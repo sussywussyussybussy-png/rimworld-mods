@@ -13092,3 +13092,302 @@ def grave_hag(p, side):
         _eel(p, side, pts, taper(n, 0.05, 0.07), skin, None, lambda d, p: _rnd_dots(p, d, lambda t, v: (0.06 * math.sin(t * 5.0) + 0.04 * v, -0.66 + 1.16 * t), 18, 92, 0.01, 0.018, spot, 0.0, 1.0, 1.0))
         for a in (-0.06, -0.02, 0.02, 0.06): p.line([(a * 0.5, 0.6), (a, 0.68)], feel, 3)
 make('Fish_Pit_GraveHag', grave_hag)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 10 (9 Dec): long bodies
+def _ax(side):
+    # along/across to picture coordinates: from the side along is x (head at +x), from above along is y (head at +y)
+    return (lambda a, o: (a, o)) if side else (lambda a, o: (o, a))
+
+def _rings(p, pts, radii, col, step=2, w=2, f=0.9, d=None, i0=1):
+    # lines across a tube, every step points, as rings or segments
+    for i in range(i0, len(pts) - 1, step):
+        (x0, y0), (x1, y1) = pts[i - 1], pts[i + 1]
+        L = math.hypot(x1 - x0, y1 - y0) or 1.0
+        nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+        x, y = pts[i]; r = radii[i] * f
+        p.line([(x - nx * r, y - ny * r), (x + nx * r, y + ny * r)], col, w, d)
+
+def _off(pts, radii, i, f):
+    # a point f of the way out from the middle line of a tube at point i (f < 0: the other side)
+    (x0, y0), (x1, y1) = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+    L = math.hypot(x1 - x0, y1 - y0) or 1.0
+    return (pts[i][0] - (y1 - y0) / L * radii[i] * f, pts[i][1] + (x1 - x0) / L * radii[i] * f)
+
+def brine_leech(p, side):
+    # a brine leech: a flat dark red leech as long as an arm, ringed all along, a big round sucker at its tail end and a
+    # small one at its head; from the side it is arched up mid-step, inching along
+    skin, ring, sucker = C('7a1a22'), C('9a3038'), C('5a1018')
+    n = 22
+    if side:
+        pts = path(lambda u: (-0.5 + 1.0 * u, 0.12 - 0.34 * math.sin(u * math.pi)), n)
+        rad = [0.05 + 0.03 * math.sin(i / float(n - 1) * math.pi) for i in range(n)]
+    else:
+        pts = path(lambda u: (0.06 * math.sin(u * 4), -0.56 + 1.08 * u), n)
+        rad = [0.08 + 0.06 * math.sin(i / float(n - 1) * math.pi * 0.9 + 0.2) for i in range(n)]
+    p.part(tube(pts, rad), skin, lambda d, p: (_rings(p, pts, rad, ring, 1, 2, 0.9, d), [p.dot(pts[i][0], pts[i][1], 0.012, C('c8a020'), d) for i in range(3, n - 3, 3)]), rim=0.03)
+    t0, t1 = pts[0], pts[-1]
+    p.part(ell(t0[0], t0[1] + (0.04 if side else 0.0), 0.08 if side else 0.11, 0.035 if side else 0.11), sucker, rim=0.03)
+    p.part(ell(t1[0] + (0.03 if side else 0.0), t1[1] + (0.02 if side else 0.03), 0.05, 0.04), sucker, rim=0.03)
+    for k in (-1, 1): p.dot(t1[0] + (0.0 if side else k * 0.025), t1[1] - (0.02 if side else 0.0), 0.008, C('1a1a1a'))
+make('Fish_Pit_BrineLeech', brine_leech)
+
+def wreck_conger(p, side):
+    # a wreck conger: a thick grey conger eel, pale underneath, with a heavy head, a big eye, thick lips and one long fin
+    # running round its back and tail
+    skin, belly, fin, eye = C('6a7078'), C('c8ccd0'), C('4a5058'), C('d8d8c8')
+    A = _ax(side); n = 24
+    pts = [A(*q) for q in path(lambda u: (-0.82 + 1.18 * u, 0.1 * math.sin(u * 6.0) * (1 - u)), n)]
+    rad = taper(n, 0.03, 0.12)
+    p.part(tube(pts, [r + 0.03 for r in rad]), fin, ol=False, rim=0.0)
+    p.part(tube(pts, rad), skin, lambda d, p: p.line([_off(pts, rad, i, 0.55) for i in range(3, n)], belly, 4, d) if side else None, rim=0.03)
+    hx, hy = A(0.44, 0.0)
+    p.part(ell(hx, hy, 0.16 if side else 0.11, 0.11 if side else 0.16), skin, lambda d, p: p.line([A(0.42, 0.06), A(0.6, 0.04)], C('2a2e34'), 3, d) if side else None, rim=0.03)
+    if side:
+        p.dot(0.48, -0.04, 0.03, eye, ol=OL); p.dot(0.49, -0.04, 0.014, C('0a0a0a'))
+        p.part(ell(0.3, 0.06, 0.05, 0.03, 0.4), fin, rim=0.02)
+    else:
+        for s in (-1, 1): p.dot(s * 0.08, 0.5, 0.025, eye, ol=OL); p.part(ell(s * 0.14, 0.32, 0.05, 0.03, s * 0.4), fin, rim=0.02)
+make('Fish_Pit_WreckConger', wreck_conger)
+
+def leviathan(p, side):
+    # the leviathan: a sea serpent too long to see the end of, black with a gold belly-stripe and a row of gold lights
+    # down its whole length, a long armoured head with gold eyes; here its coils wind out of the picture
+    skin, gold, light, eye = C('1a1a22'), C('c8a040'), C('ffe890'), C('ffd040')
+    A = _ax(side); n = 40
+    pts = [A(*q) for q in path(lambda u: (-0.95 + 1.45 * u, 0.3 * math.sin(u * 7.5) * (1 - 0.7 * u)), n)]
+    rad = [0.06 + 0.05 * (i / float(n - 1)) for i in range(n)]
+    p.part(tube(pts, rad), skin, lambda d, p: (p.line([_off(pts, rad, i, 0.6) for i in range(n)], gold, 4, d),
+                                              [p.shine(*(_off(pts, rad, i, -0.2) + (0.025, light))) for i in range(2, n - 2, 3)]), rim=0.03)
+    for i in range(2, n - 2, 3): x, y = _off(pts, rad, i, -0.2); p.dot(x, y, 0.014, light)
+    hx, hy = A(0.56, 0.0)
+    head = [A(0.46, -0.1), A(0.62, -0.08), A(0.76, -0.02), A(0.76, 0.03), A(0.6, 0.08), A(0.46, 0.1)] if side else \
+           [A(0.46, -0.13), A(0.66, -0.1), A(0.78, -0.03), A(0.78, 0.03), A(0.66, 0.1), A(0.46, 0.13)]
+    p.part(head, skin, lambda d, p: p.line([A(0.5, 0.05 if side else -0.08), A(0.72, 0.02 if side else -0.02)], gold, 3, d), rim=0.03)
+    for s in ((1,) if side else (-1, 1)):
+        x, y = A(0.6, -0.04 if side else s * 0.07)
+        p.shine(x, y, 0.04, eye); p.dot(x, y, 0.02, eye, ol=OL)
+make('Fish_Pit_Leviathan', leviathan, 0.36)
+
+def black_gulper(p, side):
+    # a black gulper: a black eel that is mostly mouth, a huge loose pouch of a jaw hanging open, tiny eyes at the very
+    # front, a long whip of a tail, and red lights along its body and at the tail's tip
+    skin, inside, red = C('16161c'), C('3a1a24'), C('f83a3a')
+    A = _ax(side); n = 22
+    pts = [A(*q) for q in path(lambda u: (-0.84 + 0.96 * u, 0.12 * math.sin(u * 8.0) * (1 - u)), n)]
+    rad = taper(n, 0.008, 0.05)
+    p.part(tube(pts, rad), skin, rim=0.02)
+    for i in range(6, n - 1, 4): p.dot(pts[i][0], pts[i][1], 0.012, red)
+    p.shine(pts[0][0], pts[0][1], 0.04, red); p.dot(pts[0][0], pts[0][1], 0.016, red)
+    if side:
+        p.part([(0.08, -0.04), (0.56, -0.24), (0.6, -0.18), (0.18, 0.0), (0.62, 0.2), (0.56, 0.3), (0.08, 0.06)], skin, lambda d, p: p.part([(0.16, -0.01), (0.52, -0.16), (0.5, 0.2), (0.16, 0.02)], inside, ol=False, rim=0.0), rim=0.03)
+        p.dot(0.58, -0.2, 0.012, C('c8c8d0'))
+    else:
+        p.part([(-0.05, 0.1), (-0.3, 0.56), (-0.24, 0.62), (0.0, 0.42), (0.24, 0.62), (0.3, 0.56), (0.05, 0.1)], skin, lambda d, p: p.part([(0.0, 0.18), (-0.22, 0.52), (0.22, 0.52)], inside, ol=False, rim=0.0), rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.26, 0.58, 0.012, C('c8c8d0'))
+make('Fish_Pit_Gulper', black_gulper)
+
+def wolf_eel(p, side):
+    # a wolf eel: a long grey eel spotted dark, with a heavy grumpy face (big lips, a lumpy brow, a jutting chin) and a
+    # long fin down its back
+    skin, spot, fin, lip = C('8a8e90'), C('3a3e44'), C('6a6e72'), C('a8a49a')
+    A = _ax(side); n = 24
+    pts = [A(*q) for q in path(lambda u: (-0.8 + 1.14 * u, 0.08 * math.sin(u * 5.0 + 1)), n)]
+    rad = taper(n, 0.02, 0.1)
+    if side: p.part(tube([_off(pts, rad, i, -0.5) for i in range(n)], [r * 0.9 for r in rad]), fin, ol=False, rim=0.0)
+    p.part(tube(pts, rad), skin, lambda d, p: [p.dot(*(_off(pts, rad, i, f) + (0.016 + 0.006 * (i % 2), spot, d))) for i in range(3, n - 1, 2) for f in ((-0.4, 0.3) if i % 4 == 1 else (0.0,))], rim=0.03)
+    if side:
+        p.part(ell(0.42, 0.0, 0.14, 0.11), skin, lambda d, p: [p.dot(x, y, 0.018, spot, d) for (x, y) in ((0.36, -0.06), (0.42, 0.06))], rim=0.03)
+        p.part(ell(0.42, -0.1, 0.08, 0.03, -0.2), dim(skin, 0.15), rim=0.02)
+        p.part(ell(0.54, 0.05, 0.06, 0.04, 0.3), lip, rim=0.02); p.part(ell(0.54, -0.01, 0.05, 0.03, -0.1), lip, rim=0.02)
+        p.dot(0.46, -0.05, 0.02, C('d8d0a0'), ol=OL); p.dot(0.465, -0.05, 0.009, C('0a0a0a'))
+    else:
+        p.part(ell(0.0, 0.42, 0.12, 0.14), skin, lambda d, p: p.dot(0.0, 0.38, 0.018, spot, d), rim=0.03)
+        p.part(ell(0.0, 0.56, 0.08, 0.04), lip, rim=0.02)
+        for s in (-1, 1): p.part(ell(s * 0.07, 0.46, 0.04, 0.025, s * 0.4), dim(skin, 0.15), rim=0.02); p.dot(s * 0.09, 0.44, 0.016, C('d8d0a0'), ol=OL)
+make('Fish_Pit_WolfEel', wolf_eel)
+
+def basilosaurus(p, side):
+    # a basilosaurus: an early whale as long and thin as a serpent, brown-grey and paler beneath, with small front
+    # flippers, two tiny stub back legs far down its body, a small fluke, and a long jaw of white teeth
+    skin, belly, tooth = C('6a6458'), C('b8b0a0'), C('f4f0e4')
+    A = _ax(side); n = 30
+    pts = [A(*q) for q in path(lambda u: (-0.8 + 1.2 * u, 0.05 * math.sin(u * 4.0)), n)]
+    rad = [0.03 + 0.07 * math.sin(min(1.0, i / float(n - 1) * 1.3) * math.pi / 2) for i in range(n)]
+    if side:
+        stubs(p, [(-0.3, 0.09)], [(-0.26, 0.08)], skin, (0.02, 0.035))
+    else:
+        stubs(p, [(s * 0.08, -0.3) for s in (-1, 1)], [], skin, (0.035, 0.02))
+    t = pts[0]
+    p.part([A(-0.8, 0.0), A(-0.92, -0.1 if side else -0.14), A(-0.88, 0.0), A(-0.92, 0.1 if side else 0.14)] if True else None, skin, rim=0.02)
+    p.part(tube(pts, rad), skin, lambda d, p: p.line([_off(pts, rad, i, 0.5) for i in range(4, n)], belly, 4, d) if side else None, rim=0.03)
+    if side:
+        p.part(ell(0.22, 0.1, 0.07, 0.03, 0.6), skin, rim=0.02)
+        p.part([(0.36, -0.06), (0.7, -0.01), (0.7, 0.01), (0.38, 0.04)], skin, rim=0.03)
+        p.part([(0.38, 0.04), (0.66, 0.03), (0.38, 0.08)], skin, rim=0.03)
+        for k in range(6): x = 0.42 + k * 0.045; p.part([(x, 0.02), (x + 0.012, 0.045), (x + 0.024, 0.02)], tooth, ol=False, rim=0.0)
+        p.dot(0.42, -0.03, 0.016, C('1a1a1a'))
+    else:
+        for s in (-1, 1): p.part(ell(s * 0.12, 0.22, 0.07, 0.03, s * -0.5), skin, rim=0.02)
+        p.part([(-0.07, 0.36), (-0.02, 0.72), (0.02, 0.72), (0.07, 0.36)], skin, lambda d, p: [p.dot(s * 0.035, 0.46 + k * 0.05, 0.008, tooth, d) for s in (-1, 1) for k in range(5)], rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.07, 0.4, 0.014, C('1a1a1a'))
+make('Fish_Pit_Basilosaurus', basilosaurus, 0.38)
+
+def oarfish(p, side):
+    # an oarfish: a long flat silver ribbon of a fish, with a red crest running its whole back and long red plumes
+    # streaming up off its head; it hangs upright in the water, so the side view stands it on its tail
+    silver, sheen, red = C('d8dce4'), C('aab4c4'), C('e8384a')
+    n = 30
+    if side:
+        pts = path(lambda u: (0.08 * math.sin(u * 6.0), 0.82 - 1.5 * u), n)       # tail at the bottom, head at the top
+        rad = taper(n, 0.025, 0.06)
+        for i in range(2, n - 1): x, y = _off(pts, rad, i, 1.0); p.line([(x, y), (x + 0.05, y - 0.01)], red, 3)
+        p.part(tube(pts, rad), silver, ol=False, rim=0.0)
+        for i in range(2, n, 2): p.dot(*(_off(pts, rad, i, -0.2) + (0.01, sheen)))
+        hx, hy = pts[-1]
+        for k in range(4): p.line(path(lambda u, k=k: (hx + 0.02 + 0.08 * u + 0.03 * k, hy - 0.02 - 0.12 * u - 0.03 * k * u), 6), red, 4)
+        p.dot(hx - 0.01, hy + 0.04, 0.018, C('1a1a1a'), ol=OL)
+    else:
+        pts = path(lambda u: (0.1 * math.sin(u * 6.0), -0.82 + 1.5 * u), n)
+        rad = taper(n, 0.018, 0.05)
+        p.part(tube(pts, rad), silver, ol=False, rim=0.0)
+        p.line(pts[2:], red, 4)
+        hx, hy = pts[-1]
+        for k in (-1, 0, 1): p.line([(hx, hy), (hx + k * 0.06, hy + 0.14)], red, 4)
+make('Fish_Pit_Oarfish', oarfish, 0.38)
+
+def bloodworm(p, side):
+    # a bloodworm: a fat soft red worm in rings, sliding in and out of the floor, so its tail end is lost in it; at its
+    # front a pale bulb of a mouth with four black hooked jaws
+    skin, ring, mouth, jaw, floor = C('c82a3a'), C('e05a66'), C('f0b0b0'), C('1a1a1a'), C('5a2a30')
+    A = _ax(side); n = 26
+    pts = [A(*q) for q in path(lambda u: (-0.7 + 1.1 * u, 0.22 * math.sin(u * 5.5 + 0.6)), n)]
+    rad = taper(n, 0.07, 0.09)
+    p.part(tube(pts, rad), skin, lambda d, p: _rings(p, pts, rad, ring, 1, 2, 0.95, d), rim=0.03)
+    x, y = pts[0]
+    p.part(ell(x, y, 0.14 if side else 0.11, 0.05 if side else 0.11), floor, rim=0.02)
+    hx, hy = A(0.48, 0.0)
+    p.part(ell(hx, hy, 0.07, 0.07), mouth, rim=0.03)
+    for k in range(4):
+        a = k * math.pi / 2 + 0.6
+        p.line([(hx + 0.04 * math.cos(a), hy + 0.04 * math.sin(a)), (hx + 0.08 * math.cos(a + 0.3), hy + 0.08 * math.sin(a + 0.3))], jaw, 3)
+make('Fish_Pit_Bloodworm', bloodworm)
+
+def pompeii_worm(p, side):
+    # a pompeii worm: a grey papery tube stuck to the side of a vent, a pale worm in it with a fleecy grey back, and a
+    # bright red feathery plume opening out of the top
+    tube_c, fleece, red, worm = C('8a8680'), C('b8b4ac'), C('e8303a'), C('f0dcd0')
+    if side:
+        p.part([(-0.12, 0.6), (-0.1, -0.1), (0.1, -0.1), (0.12, 0.6)], tube_c, lambda d, p: [p.line([(-0.11, y), (0.11, y + 0.02)], dim(tube_c, 0.2), 2, d) for y in (0.0, 0.14, 0.28, 0.42, 0.56)], rim=0.03)
+        p.part(ell(0.0, -0.16, 0.08, 0.08), worm, lambda d, p: [p.dot(x, -0.2, 0.016, fleece, d) for x in (-0.04, 0.0, 0.04)], rim=0.03)
+        for k in range(9):
+            a = math.pi * (0.15 + 0.7 * k / 8.0)
+            pts = path(lambda u, a=a: (0.36 * u * -math.cos(a), -0.2 - 0.36 * u * math.sin(a)), 8)
+            p.line(pts, red, 4)
+            for (x, y) in pts[2::2]: p.line([(x, y), (x + 0.03 * math.cos(a + 1.2), y - 0.03 * math.sin(a + 1.2))], red, 2)
+    else:
+        p.part(ell(0, 0, 0.16, 0.16), tube_c, rim=0.03)
+        for k in range(12):
+            a = k * math.pi / 6
+            pts = path(lambda u, a=a: (0.4 * u * math.cos(a), 0.4 * u * math.sin(a)), 8)
+            p.line(pts, red, 4)
+            for (x, y) in pts[2::2]: p.line([(x, y), (x + 0.03 * math.cos(a + 1.2), y + 0.03 * math.sin(a + 1.2))], red, 2)
+        p.part(ell(0, 0, 0.08, 0.08), worm, lambda d, p: [p.dot(x, y, 0.016, fleece, d) for (x, y) in ((-0.03, 0.0), (0.03, 0.02), (0.0, -0.03))], rim=0.03)
+make('Fish_Pit_PompeiiWorm', pompeii_worm)
+
+def bobbit_worm(p, side):
+    # a bobbit worm: a very long worm, rainbow-sheened brown and violet in many segments with fringed sides, its tail
+    # lost in a mound of pink sand, and at its head scissor jaws and five short feelers standing up like weeds
+    skin, sheen, fringe, sand, jaw, feel = C('6a4a5a'), C('a880c8'), C('c89a60'), C('f0b8b8'), C('e8d8b0'), C('d8a050')
+    A = _ax(side); n = 30
+    pts = [A(*q) for q in path(lambda u: (-0.72 + 1.18 * u, 0.2 * math.sin(u * 6.5)), n)]
+    rad = taper(n, 0.04, 0.06)
+    for i in range(1, n - 1):
+        for f in (1.4, -1.4): x, y = _off(pts, rad, i, f); p.dot(x, y, 0.014, fringe)
+    p.part(tube(pts, rad), skin, lambda d, p: (_rings(p, pts, rad, sheen, 1, 2, 0.8, d), p.line([_off(pts, rad, i, -0.35) for i in range(n)], lit(sheen, 0.3), 2, d)), rim=0.03)
+    x, y = pts[0]
+    p.part(ell(x, y + (0.04 if side else 0.0), 0.18 if side else 0.15, 0.08 if side else 0.15), sand, lambda d, p: [p.dot(x + dx, y + dy, 0.01, dim(sand, 0.2), d) for (dx, dy) in ((-0.08, 0.02), (0.04, 0.05), (0.08, -0.02))], rim=0.03)
+    hx, hy = pts[-1]
+    for k in range(5):
+        a = -math.pi / 2 + (k - 2) * 0.35 if side else math.pi / 2 + (k - 2) * 0.35
+        p.line([(hx, hy), (hx + 0.14 * math.cos(a), hy + 0.14 * math.sin(a))], feel, 3)
+    for s in (-1, 1):
+        q0 = A(0.0, 0.0)
+        a0, a1 = A(0.04, s * 0.04), A(0.12, s * 0.015)
+        p.part([(hx + a0[0] * 0.3, hy + a0[1] * 0.3), (hx + a1[0], hy + a1[1]), (hx + a0[0], hy + a0[1])], jaw, rim=0.02)
+make('Fish_Pit_BobbitWorm', bobbit_worm)
+
+def pitch_lamprey(p, side):
+    # a pitch lamprey: a glossy black eel-shape with no jaws, only a round sucker of a mouth ringed in pale teeth, a row
+    # of seven round gill holes behind its eye, and two low fins on its back
+    skin, sheen, tooth, mouth = C('2a2a34'), C('5a5a6a'), C('e8e0c8'), C('6a2a2a')
+    A = _ax(side); n = 24
+    pts = [A(*q) for q in path(lambda u: (-0.8 + 1.2 * u, 0.1 * math.sin(u * 5.0)), n)]
+    rad = taper(n, 0.02, 0.07)
+    if side:
+        for (i0, i1) in ((6, 11), (13, 18)): p.part(tube([_off(pts, rad, i, -0.8) for i in range(i0, i1)], [0.03] * (i1 - i0)), skin, rim=0.02)
+    p.part(tube(pts, rad), skin, lambda d, p: p.line([_off(pts, rad, i, -0.4) for i in range(2, n)], sheen, 3, d), rim=0.03)
+    if side:
+        for k in range(7): p.dot(0.22 + k * 0.025, 0.0, 0.008, C('8a8a96'))
+        p.dot(0.32 + 0.0, -0.03, 0.012, C('c8c8d0'))
+        p.part(ell(0.46, 0.02, 0.04, 0.08), skin, lambda d, p: (p.part(ell(0.47, 0.02, 0.025, 0.06), mouth, ol=False, rim=0.0), [p.dot(0.47, 0.02 + k * 0.022, 0.008, tooth, d) for k in (-2, -1, 0, 1, 2)]), rim=0.03)
+    else:
+        for s in (-1, 1):
+            for k in range(7): p.dot(s * 0.05, 0.26 - k * 0.025, 0.007, C('8a8a96'))
+        hx, hy = pts[-1]
+        p.part(ell(hx, hy + 0.04, 0.08, 0.08), skin, lambda d, p: (p.part(ell(hx, hy + 0.04, 0.055, 0.055), mouth, ol=False, rim=0.0), [p.dot(hx + 0.04 * math.cos(k * math.pi / 5), hy + 0.04 + 0.04 * math.sin(k * math.pi / 5), 0.008, tooth, d) for k in range(10)]), rim=0.03)
+make('Fish_Pit_PitchLamprey', pitch_lamprey)
+
+def eelpout(p, side):
+    # an eelpout: a soft pink fish like an eel with a frog's face, a broad flat head and a wide mouth, small eyes high
+    # up, round fan fins behind the head, and one soft fin running round its tapering back end
+    skin, fin, belly, eye = C('e8a8a0'), C('d8908a'), C('f4d4cc'), C('2a1a1a')
+    A = _ax(side); n = 20
+    pts = [A(*q) for q in path(lambda u: (-0.72 + 1.0 * u, 0.06 * math.sin(u * 4.0)), n)]
+    rad = taper(n, 0.02, 0.11)
+    if side:
+        p.part(tube(pts, [r + 0.03 for r in rad]), fin, ol=False, rim=0.0)
+    p.part(tube(pts, rad), skin, lambda d, p: p.line([_off(pts, rad, i, 0.55) for i in range(4, n)], belly, 4, d) if side else None, rim=0.03)
+    if side:
+        p.part(ell(0.38, 0.0, 0.16, 0.12, bump=lambda t: 1.0 if math.sin(t) > 0 else 0.85), skin, lambda d, p: (p.part(ell(0.4, 0.07, 0.12, 0.04), belly, ol=False, rim=0.0), p.line([(0.4, 0.04), (0.54, 0.02)], C('8a4a4a'), 3, d)), rim=0.03)
+        p.part(ell(0.2, 0.06, 0.07, 0.06), fin, rim=0.02)
+        p.dot(0.44, -0.08, 0.02, eye, ol=C('f4e8a0'))
+    else:
+        for s in (-1, 1): p.part(ell(s * 0.16, 0.18, 0.08, 0.06), fin, rim=0.02)
+        p.part(ell(0.0, 0.38, 0.16, 0.14), skin, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.07, 0.42, 0.018, eye, ol=C('f4e8a0'))
+make('Fish_Pit_Eelpout', eelpout)
+
+def shipworm(p, side):
+    # a shipworm: not a worm but a clam, a long soft pale grey-pink body with a pair of small white ridged shells at its
+    # head that it bores with, and at the tail two little siphons and two hard feathery pallets that close its hole
+    skin, shell, ridge, pallet = C('e8d4cc'), C('f4f0e8'), C('c8c0b4'), C('a8968a')
+    A = _ax(side); n = 22
+    pts = [A(*q) for q in path(lambda u: (-0.66 + 1.0 * u, 0.12 * math.sin(u * 4.5 + 0.5)), n)]
+    rad = taper(n, 0.035, 0.06)
+    p.part(tube(pts, rad), skin, lambda d, p: p.line([_off(pts, rad, i, 0.0) for i in range(n)], dim(skin, 0.12), 3, d), rim=0.03)
+    x, y = pts[0]
+    for s in (-1, 1):
+        e = A(-0.8, s * 0.06)
+        p.line([(x, y), (e[0], e[1])], skin, 5)
+        p.part(ell(e[0], e[1], 0.025, 0.025), pallet, rim=0.02)
+    hx, hy = A(0.4, 0.0)
+    for s in (-1, 1):
+        c = A(0.42, s * 0.05)
+        p.part(ell(c[0], c[1], 0.07, 0.07), shell, lambda d, p, c=c: [p.line([(c[0], c[1]), (c[0] + 0.06 * math.cos(a), c[1] + 0.06 * math.sin(a))], ridge, 2, d) for a in [k * math.pi / 4 for k in range(8)]], rim=0.03)
+make('Fish_Pit_Shipworm', shipworm)
+
+def pearlfish(p, side):
+    # a pearlfish: a thin clear fish like a glass eel, pointed at the tail, its silver gut showing through it near the
+    # front; this one has half its tail coated in pearl from a clam that closed on it
+    glass, gut, pearl, eye = C('d8e8ec'), C('a8b8c8'), C('f8f0f4'), C('2a2a30')
+    A = _ax(side); n = 22
+    pts = [A(*q) for q in path(lambda u: (-0.66 + 1.1 * u, 0.08 * math.sin(u * 5.0)), n)]
+    rad = taper(n, 0.006, 0.06)
+    p.part(tube(pts, rad), glass, lambda d, p: p.line([_off(pts, rad, i, 0.2) for i in range(n - 9, n - 2)], gut, 5, d), rim=0.03)
+    for i in range(0, 7): x, y = pts[i]; p.dot(x, y, rad[i] + 0.016, pearl, ol=C('c8b8c0'))
+    x, y = pts[3]; p.dot(x - 0.008, y - 0.008, 0.008, C('ffffff'))
+    hx, hy = pts[-1]
+    if side: p.dot(hx - 0.02, hy - 0.02, 0.018, eye)
+    else:
+        for s in (-1, 1): p.dot(hx + s * 0.03, hy - 0.02, 0.014, eye)
+make('Fish_Pit_Pearlfish', pearlfish)

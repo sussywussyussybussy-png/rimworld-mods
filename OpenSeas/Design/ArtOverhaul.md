@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish).
 
-Done: 524 of 627.
+Done: 538 of 627.
 
 ### bonyfish (75)
 
@@ -238,26 +238,26 @@ Done: 524 of 627.
 - [x] Fish_Pit_UnbottomWyrm
 - [x] Fish_Pit_NightMoray
 - [x] Fish_Pit_GraveHag
-- [ ] Fish_Pit_BrineLeech
-- [ ] Fish_Pit_WreckConger
-- [ ] Fish_Pit_Leviathan
-- [ ] Fish_Pit_Gulper
-- [ ] Fish_Pit_WolfEel
+- [x] Fish_Pit_BrineLeech
+- [x] Fish_Pit_WreckConger
+- [x] Fish_Pit_Leviathan
+- [x] Fish_Pit_Gulper
+- [x] Fish_Pit_WolfEel
 - [x] Fish_Pit_MagmaWyrm
-- [ ] Fish_Pit_Basilosaurus
-- [ ] Fish_Pit_Oarfish
+- [x] Fish_Pit_Basilosaurus
+- [x] Fish_Pit_Oarfish
 - [x] Fish_Pit_NebulaEel (redesigned)
 - [x] Fish_Pit_StormEel
-- [ ] Fish_Pit_Bloodworm
+- [x] Fish_Pit_Bloodworm
 - [x] Fish_Pit_HelmetEel
 - [x] Fish_Pit_VeinEel
 - [x] Fish_Pit_ShelfMoray
-- [ ] Fish_Pit_PompeiiWorm
-- [ ] Fish_Pit_BobbitWorm
-- [ ] Fish_Pit_PitchLamprey
-- [ ] Fish_Pit_Eelpout
-- [ ] Fish_Pit_Shipworm
-- [ ] Fish_Pit_Pearlfish
+- [x] Fish_Pit_PompeiiWorm
+- [x] Fish_Pit_BobbitWorm
+- [x] Fish_Pit_PitchLamprey
+- [x] Fish_Pit_Eelpout
+- [x] Fish_Pit_Shipworm
+- [x] Fish_Pit_Pearlfish
 - [ ] Fish_Pit_GlassEel
 - [ ] Fish_Pit_PearlDragon
 - [ ] Fish_Pit_LeviathanCalf
