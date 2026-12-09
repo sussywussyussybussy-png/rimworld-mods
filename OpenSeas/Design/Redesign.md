@@ -407,6 +407,9 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - gorgonopsid (the sabre-toothed hunter from before the dinosaurs): unbottom gorgonopsid (unbottom)
 - gossamer worm (Tomopteris, a swimming worm that glows): veil gossamer worm (glowing curtain)
 - spectral bat (a big hunting bat; the third bat, wings open, unlike the hanging flying fox): cloak spectral bat (glowing curtain)
+- fire ant (the second ant; floats in rafts): brine fire ant (brine lake)
+- sanderling (a shorebird): brine sanderling (brine lake)
+- basilisk (a lizard that runs on water): brine basilisk (brine lake)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -488,18 +491,18 @@ keeps it; a later floor's copy of it (same body, attacks and behaviour) is remad
 a real animal of a different species is kept but given ways and attacks of its own. Kept creatures get ways
 (PitWays.cs) so that no two on a floor share them. The copies to remake, by the kind they copy:
 
-- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp are remade.
+- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp (done, redesign 60) are remade.
 - starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish, rust star are remade.
 - sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
-- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine, lattice,
+- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice,
   crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
   turnkey crab are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle, archivist turtle are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
   shark are remade.
-- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith, sky ray, brine skater, reflection (done, redesign 57) are remade.
+- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith, sky ray, brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
   keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
@@ -536,7 +539,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the mirror floor (redesign 57, 9 Dec): twinfish (Mend), pale sole (Shy), lookdown (Dazzle), glassjaw (Grip), mirror urchin (ShellUp; was the mirror starfish, a copy of the aurora starfish; the second urchin, after the comet urchin, with short spines), reflection horned frog (none: the ambush is its way; was the reflection, a ray)
 - [x] the unbottom (redesign 58, 9 Dec): crownfish (Curious), unbottom drifter (Shy), cookiecutter shark (Leech), starless eel (Grip), unbottom gorgonopsid (none: the hunt; was the unbottom wyrm, a copy of the rime serpent; still one of the awe creatures), vampire squid (Ink: glowing slime)
 - [x] the glowing curtain (redesign 59, 9 Dec): veil gossamer worm (Dazzle; was the veil jelly), chain siphon (Zap), lanternfish (Alarm), cloak spectral bat (Grip; was the cloak squid, a cuttle; out of the sperm whale's squid diet), barreleye (Shy), stoplight loosejaw (none: the hunt)
-- [ ] the brine lake: brine shrimp, coelacanth, brine crab, brine leech, goblin shark, brine skater
+- [x] the brine lake (redesign 60, 9 Dec): brine fire ant (Venom; was the brine shrimp, a copy of the frost krill), coelacanth (ShellUp), brine sanderling (Shy; was the brine crab), brine leech (Leech), goblin shark (Grip), brine basilisk (Ink: a slap of brine; was the brine skater, a ray)
 - [ ] the sponge cathedral: lattice crab, sea pig, basket shrimp, glass octopus, deep angler, glass rockfish
 - [ ] the ship graveyard: barnacle turtle, goliath grouper, shipworm, wreck conger, wreck wraith, ghost net
 - [ ] the kraken's garden: krakenling, sperm whale, flamboyant cuttlefish, kraken, colossal squid, humboldt squid

@@ -547,6 +547,15 @@ namespace OpenSeas
             { "Fish_Pit_Lanternfish", Alarm },               // the cloud breaks up
             { "Fish_Pit_CloakSquid", Grip },                 // the cloak opens and it drops on you, and holds
             { "Fish_Pit_Barreleye", Shy },                   // the green eyes turn, and it is gone
+            // redesign 60 (9 Dec): the brine lake (the brine shrimp, the brine crab and the brine skater, copies of the frost
+            // krill, the coral-backed crab and the rays, are now a brine fire ant, a brine sanderling and a brine basilisk;
+            // the rest kept)
+            { "Fish_Pit_BrineShrimp", Venom },               // the raft boils up over a hand, stinging
+            { "Fish_Pit_Coelacanth", ShellUp },              // its heavy old scales take the blow
+            { "Fish_Pit_BrineCrab", Shy },                   // it runs ahead of you, and runs
+            { "Fish_Pit_BrineLeech", Leech },                // it fastens on what is warm, and feeds
+            { "Fish_Pit_GoblinShark", Grip },                // the jaws shoot out, and hold
+            { "Fish_Pit_BrineSkater", Ink },                 // a slap of brine in the face, and it is gone across the lake
         };
 
         public static int Of(Thing t)

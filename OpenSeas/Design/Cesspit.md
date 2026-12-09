@@ -4811,3 +4811,12 @@ paddles, still shed from the curtain by day to drift between the chains, which t
 bat that hangs wrapped in its wings among the chains at night and drops on what drifts close (Grip); it is out of the
 sperm whale's squid diet (PitHunt.Diets). Both keep their violet glow. The chain siphon's threads sting a diver who
 comes close (Zap), the lanternfish cloud breaks up, the barreleye keeps off.
+
+### Redesign 60 (9 Dec), the brine lake
+
+Three of the brine lake's six were copies: the brine shrimp (a swarm like the frost krill) is now the brine fire ant,
+whose rafts of thousands float on the brine itself and drift along the shore like red clouds, stinging (Venom); the
+brine crab is now the brine sanderling, a little round shorebird that runs the line where the brine meets the sea and
+never goes in (Shy); the brine skater (a ray) is now the brine basilisk, a crested lizard that runs across the brine on
+its hind feet at night and slaps salt in the face of whoever corners it (Ink). The coelacanth's old scales take a blow
+(ShellUp), the brine leech feeds (Leech), the goblin shark's shooting jaws hold (Grip).

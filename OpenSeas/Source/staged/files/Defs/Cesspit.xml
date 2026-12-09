@@ -6021,8 +6021,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineShrimp</defName>
-    <label>brine shrimp</label>
-    <description>A little red shrimp, the only thing that lives in the brine lake itself. By day they swarm the shore in red clouds.\n\nFound nowhere but the cesspit. Salty already; cooks use it as a seasoning.</description>
+    <label>brine fire ant</label>
+    <description>A little red-brown ant with a dark swollen hind end and a sting. Nothing else lives on the brine lake itself, and these only by not touching it: thousands of them lock their legs together into a raft that floats on the heavy water, the queen and the young in the middle, and by day the rafts drift along the shore like red clouds. Put a hand on a raft and it boils up over the hand, stinging.\n\nFound nowhere but the cesspit. Salty already, and sour with the stings; cooks use it as a seasoning.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineShrimp</texPath>
     </graphicData>
@@ -7641,8 +7641,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineCrab</defName>
-    <label>brine crab</label>
-    <description>A pale pink crab that walks the brine lake's shore by day, along the line where the heavy brine meets the sea, picking up what the brine has pickled. It never goes in; what goes in does not come out.\n\nFound nowhere but the cesspit. Already salted through; cooks boil it in fresh water to take some out.</description>
+    <label>brine sanderling</label>
+    <description>A small round shorebird, pale grey above and white below with a blush of brine pink, a black patch at the bend of the wing and a short black bill. By day little flocks of them run the brine lake's shore along the line where the heavy brine meets the sea, out as it draws back and back as it comes on, picking up what the brine has pickled. They never go in; what goes in does not come out. Walk at them and they run ahead of you, and run, and run.\n\nFound nowhere but the cesspit. Already salted through; cooks soak it in fresh water first.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineCrab</texPath>
     </graphicData>
@@ -7653,8 +7653,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineSkater</defName>
-    <label>brine skater</label>
-    <description>A flat grey ray that skims across the brine lake's surface at night as if it were ice, its wing tips making long ripples on the heavy water. It is the only thing that can touch the brine and not be pickled.\n\nFound nowhere but the cesspit. Firm, white and salty; grilled in thick slices.</description>
+    <label>brine basilisk</label>
+    <description>A slender lizard, grey-green and salted white, with a tall crest at the back of its head, a sail down its back and another along its long tail. At night it comes down to the brine lake and runs straight out across it on its hind feet, so fast it never sinks, leaving a line of ripples on the heavy water; it is the only thing that can touch the brine and not be pickled. Corner it and it slaps the brine into your face, and the salt in your eyes is the last you see of it.\n\nFound nowhere but the cesspit. Firm, white and salty; grilled whole on a stick.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineSkater</texPath>
     </graphicData>

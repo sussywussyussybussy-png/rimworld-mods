@@ -9212,3 +9212,74 @@ def cloak_spectral_bat(p, side):
             p.eye(s * 0.025, 0.17, 0.01, C('e0a020'))
         p.part([(-0.015, 0.2), (0, 0.25), (0.015, 0.2)], ear, rim=0.006)
 make('Fish_Pit_CloakSquid', cloak_spectral_bat, 0.55)
+
+# ------------------------------------------------------------------ redesign 60 (9 Dec): the brine lake
+def brine_fire_ant(p, side):
+    # a fire ant: a red-brown head and body, a darker swollen hind end with a sting, a narrow waist with two little
+    # knots, elbowed feelers; stubs. (They float on the brine in rafts of thousands, legs locked.)
+    red, gaster, dark, feel = C('b04a28'), C('6a2418'), C('3a140c'), C('d07050')
+    if side:
+        stubs(p, [(-0.02, 0.07), (0.06, 0.07), (0.14, 0.07)], [(0.02, 0.065), (0.1, 0.065), (0.18, 0.065)], C('8a3a20'), (0.014, 0.035))
+        p.part(ell(-0.2, 0.0, 0.13, 0.09, 0.1), gaster, lambda d, p: [p.line([(x, -0.07), (x, 0.07)], dark, 3, d) for x in (-0.24, -0.16)], rim=0.014)
+        p.part([(-0.33, 0.04), (-0.38, 0.08), (-0.33, 0.06)], dark, rim=0.006)
+        for x in (-0.06, -0.01): p.part(ell(x, -0.01, 0.025, 0.035), red, rim=0.01)
+        p.part(ell(0.09, -0.01, 0.08, 0.05, -0.1), red, rim=0.012)
+        p.part(ell(0.24, -0.02, 0.07, 0.065), red, rim=0.012)
+        p.line([(0.27, -0.06), (0.32, -0.16), (0.42, -0.14)], feel, 3)
+        p.part([(0.3, 0.0), (0.35, 0.03), (0.3, 0.04)], dark, rim=0.006)
+        p.eye(0.27, -0.03, 0.012, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.08, 0.08), (0.08, 0.08), (-0.09, 0.02), (0.09, 0.02), (-0.08, -0.04), (0.08, -0.04)], [], C('8a3a20'), (0.035, 0.014))
+        p.part(ell(0, -0.22, 0.1, 0.13), gaster, lambda d, p: [p.line([(-0.08, y), (0.08, y)], dark, 3, d) for y in (-0.26, -0.18)], rim=0.014)
+        for y in (-0.08, -0.03): p.part(ell(0, y, 0.03, 0.025), red, rim=0.01)
+        p.part(ell(0, 0.05, 0.05, 0.08), red, rim=0.012)
+        p.part(ell(0, 0.19, 0.07, 0.07), red, rim=0.012)
+        for s in (-1, 1):
+            p.line([(s * 0.04, 0.24), (s * 0.12, 0.32), (s * 0.1, 0.42)], feel, 3)
+            p.eye(s * 0.05, 0.21, 0.012, C('1a1a1a'))
+make('Fish_Pit_BrineShrimp', brine_fire_ant, 0.35)
+
+def brine_sanderling(p, side):
+    # a sanderling: a small round shorebird, pale grey above, white below blushed brine-pink, a black patch at the bend of
+    # the wing, a short straight black bill, black eye; dark stubs
+    grey, white, pink, black = C('a8a8a4'), C('f4f0ee'), C('f0d4d0'), C('1e1e1e')
+    if side:
+        stubs(p, [(0.0, 0.11)], [(0.05, 0.105)], C('3a3a3a'), (0.018, 0.04))
+        merged(p, [lambda e: ell(-0.02, 0.0, 0.17 - e, 0.1 - e, -0.08, 60), lambda e: ell(0.15, -0.06, 0.07 - e, 0.065 - e)], pink,
+               lambda d, p: p.line([(-0.1, 0.05), (0.08, 0.05)], white, 10, d))
+        p.part([(0.0, -0.09), (-0.28, -0.05), (-0.1, 0.02), (0.08, -0.02)], grey, rim=0.01)
+        p.part(ell(0.15, -0.09, 0.06, 0.035), grey, rim=0.0)
+        p.part(ell(0.05, -0.03, 0.03, 0.022), black, rim=0.006)
+        p.part([(0.21, -0.07), (0.34, -0.06), (0.21, -0.045)], black, rim=0.006)
+        p.eye(0.17, -0.08, 0.011, C('0a0a0a'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], C('3a3a3a'), (0.025, 0.025))
+        p.part([(-0.04, -0.14), (0, -0.25), (0.04, -0.14)], grey, rim=0.01)
+        p.part(ell(0, -0.02, 0.1, 0.16), grey, rim=0.014)
+        for s2 in (-1, 1): p.part(ell(s2 * 0.075, 0.05, 0.02, 0.02), black, rim=0.0)
+        p.part(ell(0, 0.15, 0.065, 0.065), grey, rim=0.012)
+        p.part([(-0.012, 0.2), (0, 0.33), (0.012, 0.2)], black, rim=0.006)
+        for s2 in (-1, 1): p.eye(s2 * 0.04, 0.16, 0.01, C('0a0a0a'))
+make('Fish_Pit_BrineCrab', brine_sanderling, 0.5)
+
+def brine_basilisk(p, side):
+    # a basilisk lizard: slender, grey-green salted white, a tall crest on the back of its head, a sail down its back and
+    # another on its long tail, big hind stubs it runs across the water on; a pale stripe down the side
+    body, crest, stripe, dark = C('7a8a78'), C('9aaa94'), C('dce0d0'), C('3a4438')
+    if side:
+        stubs(p, [(-0.14, 0.08), (0.12, 0.07)], [(-0.08, 0.075), (0.16, 0.065)], C('5a6a58'), (0.03, 0.04))
+        p.part([(-0.2, -0.04), (-0.32, -0.16), (-0.46, -0.08), (-0.56, 0.0), (-0.3, 0.0)], crest, rim=0.01)
+        p.part([(-0.12, -0.04), (-0.06, -0.18), (0.04, -0.2), (0.12, -0.06)], crest, rim=0.01)
+        merged(p, [lambda e: ell(-0.02, 0.0, 0.17 - e, 0.06 - e), lambda e: tube([(-0.16, 0.0), (-0.4, 0.02), (-0.7, 0.05)], [0.05 - e, 0.03 - e, 0.01]),
+                   lambda e: ell(0.2, -0.02, 0.07 - e, 0.045 - e)], body,
+               lambda d, p: p.line([(-0.12, 0.02), (0.16, 0.01)], stripe, 4, d))
+        p.part([(0.17, -0.05), (0.13, -0.16), (0.21, -0.06)], crest, rim=0.008)
+        p.eye(0.22, -0.03, 0.012, C('c8a020'))
+    else:
+        stubs(p, [(-0.09, -0.12), (0.09, -0.12), (-0.08, 0.1), (0.08, 0.1)], [], C('5a6a58'), (0.04, 0.03))
+        merged(p, [lambda e: ell(0, 0.0, 0.065 - e, 0.17 - e), lambda e: tube([(0, -0.16), (0.03, -0.4), (0.0, -0.68)], [0.05 - e, 0.03 - e, 0.01]),
+                   lambda e: ell(0, 0.22, 0.05 - e, 0.07 - e)], body,
+               lambda d, p: (p.line([(0, 0.12), (0, -0.14)], crest, 7, d), p.line([(0.0, -0.2), (0.02, -0.42)], crest, 5, d)))
+        p.line([(0, 0.2), (0, 0.27)], crest, 6)
+        for s in (-1, 1): p.eye(s * 0.035, 0.24, 0.012, C('c8a020'))
+make('Fish_Pit_BrineSkater', brine_basilisk, 0.55)
