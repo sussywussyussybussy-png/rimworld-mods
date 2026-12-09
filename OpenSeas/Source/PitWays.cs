@@ -524,6 +524,14 @@ namespace OpenSeas
             { "Fish_Pit_MarrowEel", Grip },                  // it bites if found, and holds
             { "Fish_Pit_ChoirSpider", Chill },               // a tuatara's bite, as cold as the bones
             { "Fish_Pit_Chimaera", Spines },                 // the venomous spine on its back
+            // redesign 57 (9 Dec): the mirror floor (the mirror starfish and the reflection, copies of the aurora starfish
+            // and the rays, are now a mirror urchin and a reflection horned frog; the rest kept). The reflection has no
+            // way: the ambush is its way (PitAmbush).
+            { "Fish_Pit_Twinfish", Mend },                   // the pair: one tends the other
+            { "Fish_Pit_PaleSole", Shy },                    // it has no reflection, and keeps off
+            { "Fish_Pit_Lookdown", Dazzle },                 // the mirror side turns full on a diver
+            { "Fish_Pit_Glassjaw", Grip },                   // the jaw shuts like a glass trap
+            { "Fish_Pit_MirrorStar", ShellUp },              // spines flat: a silver stone no blade will open
         };
 
         public static int Of(Thing t)

@@ -158,7 +158,7 @@ namespace OpenSeas
             string knew = known ? " " + who + " knew what to look for, and is ready." : "";
             switch (name)
             {
-                case "Fish_Pit_Reflection": return "The floor under " + who + " rises: it was not the floor, it was a reflection." + knew;
+                case "Fish_Pit_Reflection": return "The floor under " + who + " rises: it was not the floor, it was a reflection, and the reflection is all mouth: a reflection horned frog." + knew;
                 case "Fish_Pit_PlinthOctopus": return "The statue beside " + who + " moves: it was a plinth octopus." + knew;
                 case "Fish_Pit_BobbitWorm": return "The sand at " + who + "'s feet opens: a bobbit worm, its jaws as wide as a door." + knew;
                 case "Fish_Pit_TarCroc": return "A log in the tar beside " + who + " opens its jaws: it was a tar croc." + knew;

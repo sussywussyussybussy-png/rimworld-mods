@@ -335,7 +335,7 @@ namespace OpenSeas
                 case "Fish_Pit_BoneWorm": return i == 0 ? "plume" : "roots";
                 case "Fish_Pit_Chimaera": return i == 0 ? "spine" : "teeth";
                 case "Fish_Pit_Lookdown": return i == 0 ? "nip" : "fins";
-                case "Fish_Pit_Reflection": return i == 0 ? "sting" : "wings";
+                case "Fish_Pit_Reflection": return i == 0 ? "jaws" : "tongue";
                 case "Fish_Pit_Cookiecutter": return i == 0 ? "plug bite" : "lips";
                 case "Fish_Pit_VampireSquid": return i == 0 ? "beak" : "cloak";
                 case "Fish_Pit_FireflySquid": return i == 0 ? "beak" : "arms";
@@ -862,7 +862,7 @@ namespace OpenSeas
                 case "Fish_Pit_MoonCuttle": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_GhostShrimp": return i == 0 ? "teeth" : "tail";
                 case "Fish_Pit_ChoirSpider": return i == 0 ? "teeth" : "tail";
-                case "Fish_Pit_MirrorStar": return i == 0 ? "arms" : "arms";
+                case "Fish_Pit_MirrorStar": return i == 0 ? "short spines" : "teeth";
                 case "Fish_Pit_UnbottomWyrm": return i == 0 ? "fangs" : "coils";
                 case "Fish_Pit_NightMoray": return i == 0 ? "teeth" : "coils";
                 case "Fish_Pit_KelpDragon": return i == 0 ? "snout" : "snout";

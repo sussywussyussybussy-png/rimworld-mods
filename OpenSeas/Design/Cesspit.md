@@ -4783,3 +4783,13 @@ spider like the giant sea spider) is now the choir tuatara: a bone-pale reptile 
 a soft crest down its back, that walks the bone sand slowly at night and listens to the hum; its bite is as cold as the
 bones (Chill). The choristers fall silent and scatter (Alarm), the bone carp grubs off, the bone-eating worm's larvae
 drift free when it dies (Brood), the marrow eel holds, the chimaera's spine stabs.
+
+### Redesign 57 (9 Dec), the mirror floor
+
+The mirror starfish (one more starfish like the aurora starfish) is now the mirror urchin: a flat silver urchin with
+short thick spines, under the floor by day and out over its reflection at night, that draws its spines flat into a
+silver stone when touched (ShellUp); it keeps its glow, and its roe is still the treasure. The reflection (a
+mirror-skinned ray) is now the reflection horned frog: a table-broad frog silvered like the floor that buries itself
+with only its eyes showing and rises under a diver, all mouth. It is still the floor's ambusher (PitAmbush: the feeling
+that the floor is looking back; the ambush message now ends "the reflection is all mouth"). The twinfish tend each
+other, the pale sole keeps off, the lookdown flashes its mirror side, the glassjaw's jaw grips.

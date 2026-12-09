@@ -5662,8 +5662,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MirrorStar</defName>
-    <label>mirror starfish</label>
-    <description>A silver starfish, bumpy with white, that shines like the mirror floor. By day it lies under it; at night it crawls out, very slowly, over its own reflection.\n\nFound nowhere but the cesspit. Its roe is the treasure: a little cup of silver eggs.</description>
+    <label>mirror urchin</label>
+    <description>A sea urchin, flattened and as silver as the mirror floor, bumpy with white, with short thick silver spines all over it and a faint shine across its back. By day it lies under the floor; at night it crawls out, very slowly, over its own reflection, and grazes. Touch it and it draws its spines down flat and is a silver stone no blade will open, until it is left alone.\n\nFound nowhere but the cesspit. Its roe is the treasure: a spoonful of gold under the silver.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorStar</texPath>
     </graphicData>
@@ -7269,8 +7269,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Reflection</defName>
-    <label>reflection</label>
-    <description>A ray with skin like a mirror, that lies flat on the mirror floor at night and is the floor, until a diver walks over it and sees their own face looking up. Then it rises.\n\nFound nowhere but the cesspit. Clean white meat in thick wings; the skin is tanned for mirrors.</description>
+    <label>reflection horned frog</label>
+    <description>A frog as broad as a table and nearly as flat, its skin silvered like the mirror floor, with a pointed horn of eyelid over each eye and a mouth as wide as the rest of it. At night it settles into the mirror floor until only its eyes show, and is the floor, until a diver walks over it and sees their own face looking up. Then it rises, and the reflection is all mouth.\n\nFound nowhere but the cesspit. Clean white meat, like a big frog's legs.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Reflection</texPath>
     </graphicData>

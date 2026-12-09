@@ -32,7 +32,7 @@ namespace OpenSeas
             { "Fish_Pit_EmberGoby", new ColorInt(255, 140, 60, 0) },
             { "Fish_Pit_Drifter", new ColorInt(200, 200, 255, 0) },
             { "Fish_Pit_AuroraLongneck", new ColorInt(110, 255, 170, 0) },
-            { "Fish_Pit_MirrorStar", new ColorInt(230, 240, 255, 0) },
+            { "Fish_Pit_MirrorStar", new ColorInt(230, 240, 255, 0) },      // a mirror urchin (redesign 57)
             { "Fish_Pit_FrostKrill", new ColorInt(160, 220, 255, 0) },
             { "Fish_Pit_AuroraStar", new ColorInt(120, 255, 190, 0) },
             { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder bombardier beetle (redesign 54)

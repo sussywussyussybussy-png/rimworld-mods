@@ -9086,3 +9086,52 @@ def choir_tuatara(p, side):
         p.line(zz, C('7a7468'), 3)
         for s in (-1, 1): p.eye(s * 0.05, 0.3, 0.016, C('1a1a1a'))
 make('Fish_Pit_ChoirSpider', choir_tuatara, 0.55)
+
+# ------------------------------------------------------------------ redesign 57 (9 Dec): the mirror floor
+def mirror_urchin(p, side):
+    # a sea urchin, flattened, silver as the floor, bumpy with white, with short, thick silver spines all over and a
+    # faint shine across it; the mouth underneath. Short spines, unlike the comet urchin's long streaming ones
+    silver, spine, bump, shine, dark = C('b8c0c8'), C('d8e0e8'), C('f4f6f8'), C('ffffff', 150), C('6a7480')
+    if side:
+        for k in range(15):
+            a = math.pi + k * math.pi / 14
+            x, y = 0.26 * math.cos(a), 0.15 * math.sin(a)
+            p.line([(x * 0.9, y * 0.9), (x * 1.3, y * 1.3 - 0.01)], C('9aa4ae'), 7)
+            p.line([(x * 0.9, y * 0.9), (x * 1.28, y * 1.28 - 0.01)], spine, 4)
+        p.part(ell(0, 0.0, 0.26, 0.15, 0, 60, a0=math.pi, a1=2 * math.pi) + [(0.26, 0.04), (-0.26, 0.04)], silver,
+               lambda d, p: ([p.dot(x, y, 0.016, bump, d) for x, y in ((-0.16, -0.04), (-0.08, -0.1), (0.02, -0.12), (0.12, -0.08), (0.18, -0.02), (-0.02, -0.04), (0.08, -0.02))],
+                             p.line([(-0.14, -0.1), (-0.04, -0.13)], shine, 5, d)), rim=0.016)
+    else:
+        for k in range(24):
+            a = k * 2 * math.pi / 24
+            p.line([(0.2 * math.cos(a), 0.2 * math.sin(a)), (0.31 * math.cos(a + 0.05), 0.31 * math.sin(a + 0.05))], C('9aa4ae'), 7)
+            p.line([(0.2 * math.cos(a), 0.2 * math.sin(a)), (0.3 * math.cos(a + 0.05), 0.3 * math.sin(a + 0.05))], spine, 4)
+        p.part(ell(0, 0, 0.23, 0.23, 0, 60), silver,
+               lambda d, p: ([p.dot(r * math.cos(a), r * math.sin(a), 0.016, bump, d) for r in (0.08, 0.16) for a in [k * math.pi / 5 + (0.3 if r > 0.1 else 0) for k in range(10)]],
+                             [p.line([(0, 0), (0.2 * math.cos(k * 2 * math.pi / 5), 0.2 * math.sin(k * 2 * math.pi / 5))], dark, 2, d) for k in range(5)],
+                             p.line([(-0.12, 0.08), (-0.02, 0.14)], shine, 6, d)), rim=0.016)
+make('Fish_Pit_MirrorStar', mirror_urchin, 0.4)
+
+def reflection_horned_frog(p, side):
+    # a horned frog: a broad, flat, round frog that is mostly mouth, its skin silvered like the mirror floor with a
+    # streak of shine across it, a pointed horn of eyelid over each eye; buried, only the eyes show; stubs
+    silver, belly, shine, horn, line = C('a8b2bc'), C('d0d8de'), C('ffffff', 140), C('8a949e'), C('3a4048')
+    if side:
+        stubs(p, [(-0.16, 0.1), (0.12, 0.1)], [(-0.1, 0.09), (0.18, 0.09)], C('8a949e'), (0.04, 0.035))
+        p.part(ell(0.0, 0.0, 0.3, 0.13, 0, 60, a0=math.pi, a1=2 * math.pi) + [(0.3, 0.03), (0.2, 0.09), (-0.2, 0.09), (-0.3, 0.03)], silver,
+               lambda d, p: (p.line([(0.3, 0.02), (0.12, 0.04), (0.02, 0.03)], line, 3, d),
+                             p.line([(-0.2, -0.06), (-0.04, -0.11)], shine, 6, d),
+                             p.part([(0.04, 0.05), (0.26, 0.05), (0.18, 0.085), (-0.1, 0.085)], belly, rim=0.0)), rim=0.016)
+        p.part(ell(0.15, -0.12, 0.05, 0.04), silver, rim=0.012)
+        p.part([(0.11, -0.14), (0.14, -0.21), (0.18, -0.14)], horn, rim=0.008)
+        p.eye(0.16, -0.12, 0.02, C('c89030'))
+    else:
+        stubs(p, [(-0.24, 0.1), (0.24, 0.1), (-0.22, -0.16), (0.22, -0.16)], [], C('8a949e'), (0.05, 0.04))
+        p.part(ell(0, -0.02, 0.27, 0.27, 0, 60), silver,
+               lambda d, p: (p.line([(-0.24, 0.12), (0, 0.24), (0.24, 0.12)], line, 3, d),
+                             p.line([(-0.16, -0.06), (-0.02, 0.04)], shine, 7, d)), rim=0.016)
+        for s in (-1, 1):
+            p.part(ell(s * 0.11, 0.1, 0.06, 0.055), silver, rim=0.012)
+            p.part([(s * 0.06, 0.12), (s * 0.13, 0.22), (s * 0.16, 0.12)], horn, rim=0.008)
+            p.eye(s * 0.11, 0.09, 0.024, C('c89030'))
+make('Fish_Pit_Reflection', reflection_horned_frog, 0.6)
