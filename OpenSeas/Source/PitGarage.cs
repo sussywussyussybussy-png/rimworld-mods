@@ -9,6 +9,10 @@
 //    (PitLog.jobsDone), and does it at last, for whoever's car it was. JobJoy recreation and OS_PitThought_JobDone
 //    (+3). The first job the colony ever does, out in the workshop the car on the ramp starts at the first turn and
 //    sounds its horn once. ErrorOnce 81224277 (the tick hook in PitHunt).
+//  - The oil trail (round 1011). A sump snail leaves a black, slippery trail wherever it goes. Anything hunting that
+//    comes within SlickReach of a sump snail skids on it and goes down in a heap: stunned SkidStun ticks, and not again
+//    for SkidCool ticks (skidAt, by hunter). The first skid of a dive gets a message (oilSkid); after that, a mote.
+//    The divers know where the snails are and step round. ErrorOnce 81224278.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +25,9 @@ namespace OpenSeas
         public const string Key = "Garage", PumpDef = "OS_PitFeature_PetrolPump", Floor = "OS_PitGarageConcrete", WhaleDef = "Fish_Pit_CharabancWhale";
         public const float Reach = 2f, JobJoy = 0.15f, WhaleReach = 6f;
         public const int JobLooks = 2;
+        public const string SumpDef = "Fish_Pit_SumpSnail";
+        public const float SlickReach = 1.9f;
+        public const int SkidStun = 240, SkidCool = 1500;
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
         public static readonly string[] Jobs =
@@ -52,6 +59,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            OilTrail(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
             List<Thing> pumps = map.listerThings.ThingsOfDef(def);
@@ -68,6 +76,34 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the oil trail (round 1011)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void OilTrail(Map map, PitMapMemory mem)
+        {
+            List<Pawn> snails = PitLido.Alive(map, SumpDef);
+            if (snails.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn h in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(h) || h.Downed) continue;
+                int at;
+                if (mem.skidAt.TryGetValue(h.thingIDNumber, out at) && now - at < SkidCool) continue;
+                Pawn snail = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i] != h && snails[i].Position.InHorDistOf(h.Position, SlickReach)) { snail = snails[i]; break; }
+                if (snail == null) continue;
+                mem.skidAt[h.thingIDNumber] = now;
+                try { if (h.stances != null && h.stances.stunner != null) h.stances.stunner.StunFor(SkidStun, snail, false, false); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.OilTrail: " + e, 81224278); } catch { } }
+                MoteMaker.ThrowText(h.DrawPos, map, "*skids*", 3f);
+                if (!mem.oilSkid)
+                {
+                    mem.oilSkid = true;
+                    Messages.Message("The " + h.LabelShort + " came across the floor of the drowned motor garage after the divers and hit the trail a sump snail had left, black and slick as the floor of an inspection pit, and its fins went out from under it, and it went round twice and down in a heap among the tyres. The divers know where the snails go, and step round.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                }
             }
         }
 
