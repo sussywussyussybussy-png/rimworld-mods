@@ -11,7 +11,7 @@
 //    the colony needs most: somebody hurt (Heal), hunger (Food), or else silver, or fine weather. Dives later, the
 //    first handful a diver scoops off the wishing floor has the colony's own coin in it, and the wish comes true, or,
 //    one time in four, it does not (Grant). Kept in PitBottles (wishBy, wishKind).
-//  - THE PENNY SHARK RATTLES (round 621, Rattle). Its stomach is full of swallowed coins. Any diver within fourteen
+//  - THE PENNY SHARK RATTLES (round 621, Rattle; a penny gharial since redesign 79). Its stomach is full of swallowed coins. Any diver within fourteen
 //    cells of one hears it before it can see them (it sees six at night): "*rattle*" over the diver, and once a shark a
 //    message says which way it is. A manhunting one rattles louder: a diver it is coming for hears it every few seconds.
 // (Round 676: what a wish does at home is Come, so the drowned observatory's comet flying fish can grant one too.)
@@ -83,7 +83,7 @@ namespace OpenSeas
                 }
             }
             try { Rattle(map, ours); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the penny shark's rattle: " + e, 81224011); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the penny gharial's rattle: " + e, 81224011); }
             ThingDef bucketDef = DefDatabase<ThingDef>.GetNamedSilentFail(Bucket);
             if (bucketDef == null) return;
             List<Thing> buckets = map.listerThings.ThingsOfDef(bucketDef);
@@ -131,7 +131,7 @@ namespace OpenSeas
                     if (!heardShark.Contains(f.thingIDNumber))
                     {
                         heardShark.Add(f.thingIDNumber);
-                        Messages.Message(p.LabelShort + " hears coins rattling in the dark to the " + Way(p.Position, f.Position) + (hunting ? ": a penny shark, with a stomach full of money, and it is coming." : ": a penny shark, with a stomach full of money, and it has not seen them yet."), new LookTargets(f), MessageTypeDefOf.CautionInput, false);
+                        Messages.Message(p.LabelShort + " hears coins rattling in the dark to the " + Way(p.Position, f.Position) + (hunting ? ": a penny gharial, with a stomach full of money, and it is coming." : ": a penny gharial, with a stomach full of money, and it has not seen them yet."), new LookTargets(f), MessageTypeDefOf.CautionInput, false);
                     }
                 }
             }

@@ -185,6 +185,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Salt", "the salt cathedral", "A nave cut out of a mountain of rock salt, white and rose, so high the roof is lost; pillars of salt in rows down it, some of them worn into the shapes of people, and a light coming up through the floor as if through a window. Nothing rots here. Nothing has, for a very long time.",
                 A("Fish_Pit_Saltfin", "Fish_Pit_HaliteCrab", "Fish_Pit_SaltSunfish"), A("Fish_Pit_PillarEel", "Fish_Pit_BrineShark", "Fish_Pit_CenserJelly")),
             // ---- round 618
+            // Fish_Pit_BucketCrab is a bucket sandgrouse, Fish_Pit_RopeEel a rope gordian worm, Fish_Pit_WishJelly a wish puffin, Fish_Pit_PennyShark a penny gharial and Fish_Pit_Grubber a coin sengi since redesign 79 (9 Dec).
             new PitBiome(9, -1, "Wishes", "the wishing floor", "A floor of coins, ankle-deep, copper gone green and silver gone black and new brass shining, going on into the dark: every coin anybody ever threw down a well, and every one with a wish on it. Buckets hang down on ropes out of nowhere, and sometimes the ropes jerk.",
                 A("Fish_Pit_Coinfish", "Fish_Pit_BucketCrab", "Fish_Pit_RopeEel"), A("Fish_Pit_WishJelly", "Fish_Pit_PennyShark", "Fish_Pit_Grubber")),
             // ---- round 623

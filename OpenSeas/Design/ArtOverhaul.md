@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 397 of 627.
+Done: 402 of 627.
 
 ### bonyfish (75)
 
@@ -119,7 +119,7 @@ Done: 397 of 627.
 - [ ] Fish_Pit_CataractJelly
 - [x] Fish_Pit_SteamJelly
 - [x] Fish_Pit_CenserJelly (redesigned)
-- [ ] Fish_Pit_WishJelly
+- [x] Fish_Pit_WishJelly
 - [ ] Fish_Pit_TankJelly
 - [x] Fish_Pit_MothJelly (redesigned)
 - [ ] Fish_Pit_CurtainJelly
@@ -264,7 +264,7 @@ Done: 397 of 627.
 - [ ] Fish_Pit_Floater
 - [x] Fish_Pit_LadleEel
 - [x] Fish_Pit_PillarEel (redesigned)
-- [ ] Fish_Pit_RopeEel
+- [x] Fish_Pit_RopeEel
 - [x] Fish_Pit_SockEel (redesigned)
 - [x] Fish_Pit_SteamEel (redesigned)
 - [x] Fish_Pit_CuckooEel (redesigned)
@@ -298,7 +298,7 @@ Done: 397 of 627.
 
 - [ ] Fish_Pit_LidCrab
 - [x] Fish_Pit_PotHermit
-- [ ] Fish_Pit_BucketCrab
+- [x] Fish_Pit_BucketCrab
 - [x] Fish_Pit_ClerkCrab (redesigned)
 - [x] Fish_Pit_LoofahCrab (redesigned)
 - [ ] Fish_Pit_PromptCrab
@@ -533,7 +533,7 @@ Done: 397 of 627.
 - [x] Fish_Pit_PrunerCrab
 - [ ] Fish_Pit_LashMite
 - [x] Fish_Pit_HaliteCrab (redesigned)
-- [ ] Fish_Pit_Grubber
+- [x] Fish_Pit_Grubber
 - [ ] Fish_Pit_Turnkey
 - [x] Fish_Pit_MannequinCrab (redesigned)
 
@@ -626,7 +626,7 @@ Done: 397 of 627.
 - [x] Fish_Pit_EggWarden
 - [x] Fish_Pit_KeelShark
 - [x] Fish_Pit_BrineShark (redesigned)
-- [ ] Fish_Pit_PennyShark
+- [x] Fish_Pit_PennyShark
 - [x] Fish_Pit_NightPorter (redesigned)
 - [x] Fish_Pit_ScaldShark (redesigned)
 - [ ] Fish_Pit_Understudy

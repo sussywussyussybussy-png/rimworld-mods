@@ -707,6 +707,17 @@ namespace OpenSeas
             { "Fish_Pit_Scullion", Shy },                    // the dozens of them slip away under the stoves
             { "Fish_Pit_SteamJelly", Dazzle },               // it flashes its eyespots and is gone
             { "Fish_Pit_StockpotTurtle", Scald },            // the stockpot on its back is simmering
+            // redesign 79 (9 Dec): the wishing floor (the bucket crab, the rope eel, the wish jelly, the penny shark and the coin
+            // grubber, copies of the crabs, the coiling eels, the jellies and the hunting sharks, are now a bucket sandgrouse,
+            // a rope gordian worm, a wish puffin, a penny gharial (still rattles with coins and hunts at night, PitWishes, and
+            // still has silver and a blank coin in it, PitKeepsakes; no way) and a coin sengi; the coinfish and the penny
+            // turtle (the rare visitor) kept)
+            { "Fish_Pit_Coinfish", Dazzle },                 // the shoal flickers like new coins
+            { "Fish_Pit_BucketCrab", Mend },                 // it carries water in its feathers to the hurt
+            { "Fish_Pit_RopeEel", Grip },                    // it wraps round whatever takes hold of it
+            { "Fish_Pit_WishJelly", Alarm },                 // the flock bursts up in a rain of coins
+            { "Fish_Pit_Grubber", Shy },                     // it is gone along its runs in a flash
+            { "Fish_Pit_PennyTurtle", ShellUp },             // it draws in under its shell of coins
         };
 
         public static int Of(Thing t)

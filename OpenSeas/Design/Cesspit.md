@@ -5003,3 +5003,15 @@ the great pots, stirring them, and comes paddling over to divers for scraps (Cur
 pale green moths come down to the stoves at night and rise off them in clouds like steam, and flash their eyespots when touched
 (Dazzle). Ways for the others: the sugarfish Alarm, the scullion Shy, the stockpot turtle Scald (the pot on its back simmers;
 it is still smelled, and still full of meals when butchered); the cleaver prawn hunts, and has none.
+
+### Redesign 79 (9 Dec), the wishing floor
+
+Five of the wishing floor's seven were copies of kinds found elsewhere, and are now new animals with new ways. The bucket crab
+is a bucket sandgrouse, a plump barred ground bird that soaks its belly feathers in the buckets and carries the water to its
+hurt (Mend). The rope eel is a rope gordian worm, a knotted horsehair worm as long as a rope that hangs among the bucket ropes
+and wraps round whatever takes hold of it (Grip). The wish jelly is a wish puffin: the flocks fly the coins up into the dark at
+night, a row crosswise in each bill, and burst up together when one is hurt (Alarm). The penny shark is a penny gharial, a
+thin-snouted verdigris crocodile whose stomach is full of swallowed coins: it still rattles as it comes, still hunts divers at
+night (PitWishes; the message now names it), and still has silver and a blank coin in it when butchered (PitKeepsakes). The
+coin grubber is a coin sengi, an elephant shrew that turns the coins over with its trunk of a nose and races off along its runs
+(Shy). The coinfish (Dazzle) and the penny turtle (ShellUp, the rare visitor) are kept.

@@ -10346,3 +10346,120 @@ def steam_luna_moth(p, side):
         p.part(ell(0, 0.0, 0.04, 0.16), body, rim=0.008)
         p.part(ell(0, 0.17, 0.035, 0.035), body, rim=0.006)
 make('Fish_Pit_SteamJelly', steam_luna_moth, 0.75)
+
+# ------------------------------------------------------------------ redesign 79 (9 Dec): the wishing floor
+def penny_gharial(p, side):
+    # a gharial: a long low crocodilian, olive-grey-green like verdigris, with a very long, very thin snout full of
+    # small teeth ending in a round knob, a long flattened tail with a ridge of scutes; its stomach full of coins; stubs
+    green, scute, belly, tooth, dark = C('5a7a62'), C('3a5a44'), C('b8c0a0'), C('f0ead8'), C('2a3a2c')
+    if side:
+        stubs(p, [(-0.14, 0.06), (0.06, 0.06)], [(-0.1, 0.055), (0.1, 0.055)], dark, (0.03, 0.03))
+        p.part([(-0.16, -0.04), (-0.5, 0.0), (-0.16, 0.05)], green, lambda d, p: [p.line([(x, -0.03 + (x + 0.16) * 0.1), (x - 0.02, -0.06 + (x + 0.16) * 0.1)], scute, 3, d) for x in (-0.2, -0.28, -0.36)], rim=0.008)
+        p.part(ell(-0.04, 0.0, 0.16, 0.06), green, lambda d, p: p.line([(-0.18, 0.04), (0.1, 0.04)], belly, 5, d), rim=0.01)
+        p.part(ell(0.15, -0.01, 0.06, 0.045), green, rim=0.008)
+        p.part([(0.19, -0.02), (0.46, -0.01), (0.46, 0.01), (0.19, 0.02)], green, rim=0.006)
+        p.dot(0.47, 0.0, 0.018, green)
+        for x in (0.24, 0.3, 0.36, 0.42): p.dot(x, 0.015, 0.004, tooth)
+        p.eye(0.15, -0.045, 0.01, C('c8a030'))
+    else:
+        stubs(p, [(-0.08, -0.1), (0.08, -0.1), (-0.08, 0.08), (0.08, 0.08)], [], dark, (0.035, 0.025))
+        p.part([(-0.05, -0.16), (0.0, -0.54), (0.05, -0.16)], green, lambda d, p: [p.line([(-0.02, y), (0.02, y)], scute, 3, d) for y in (-0.22, -0.3, -0.38)], rim=0.008)
+        p.part(ell(0, 0.0, 0.08, 0.17), green, lambda d, p: [p.line([(-0.05, y), (0.05, y)], scute, 3, d) for y in (-0.1, -0.04, 0.02, 0.08)], rim=0.01)
+        p.part(ell(0, 0.18, 0.05, 0.05), green, rim=0.008)
+        p.part([(-0.015, 0.22), (-0.012, 0.5), (0.012, 0.5), (0.015, 0.22)], green, rim=0.006)
+        p.dot(0, 0.51, 0.022, green)
+        for sd in (-1, 1): p.eye(sd * 0.03, 0.19, 0.01, C('c8a030'))
+make('Fish_Pit_PennyShark', penny_gharial, 1.0)
+
+def bucket_sandgrouse(p, side):
+    # a sandgrouse: a plump pigeon-shaped ground bird, sandy buff finely barred, an orange face, a black-and-white band
+    # across the breast, a pointed tail, short feathered stubs; its belly feathers soak up water to carry home
+    sand, barc, face, band, white, dark = C('c8a874'), C('8a6a44'), C('d8903a'), C('2a2420'), C('f0ece0'), C('8a7a5a')
+    if side:
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.095)], dark, (0.02, 0.02))
+        p.part([(-0.14, -0.01), (-0.34, 0.02), (-0.14, 0.05)], sand, rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.15 - e, 0.09 - e), lambda e: ell(0.13, -0.05, 0.06 - e, 0.055 - e)], sand,
+               lambda d, p: [p.line([(x, -0.06), (x - 0.03, 0.08)], barc, 2, d) for x in (-0.12, -0.06, 0.0)])
+        p.part([(0.08, -0.02), (0.13, -0.02), (0.1, 0.08), (0.05, 0.08)], white, rim=0.0)
+        p.part([(0.1, -0.02), (0.13, -0.02), (0.1, 0.07), (0.07, 0.07)], band, rim=0.0)
+        p.part(ell(0.15, -0.05, 0.04, 0.035), face, rim=0.0)
+        p.part([(0.19, -0.06), (0.23, -0.05), (0.19, -0.035)], C('6a6a6a'), rim=0.0)
+        p.eye(0.15, -0.06, 0.009, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], dark, (0.02, 0.02))
+        p.part([(-0.04, -0.14), (0.0, -0.34), (0.04, -0.14)], sand, rim=0.008)
+        p.part(ell(0, -0.02, 0.11, 0.15), sand, lambda d, p: [p.line([(-0.1, y), (0.1, y)], barc, 2, d) for y in (-0.12, -0.06, 0.0)], rim=0.012)
+        p.part([(-0.1, 0.07), (0.1, 0.07), (0.09, 0.1), (-0.09, 0.1)], band, rim=0.0)
+        p.part(ell(0, 0.14, 0.06, 0.06), face, rim=0.01)
+        p.part([(-0.015, 0.19), (0, 0.23), (0.015, 0.19)], C('6a6a6a'), rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.035, 0.15, 0.008, C('101010'))
+make('Fish_Pit_BucketCrab', bucket_sandgrouse, 0.7)
+
+def rope_gordian_worm(p, side):
+    # a gordian (horsehair) worm, as long as a rope: a smooth brown cord as thick as a thumb, looped and knotted on
+    # itself, the tail end split in two; it hangs down out of the dark like an old well rope
+    brown, dark, hi = C('8a6a40'), C('4a3420'), C('b8986a')
+    pts = []
+    for i in range(240):
+        t = i / 239.0
+        x = -0.36 + 0.72 * t + 0.1 * math.sin(t * 17.0)
+        y = 0.12 * math.sin(t * 11.0) + 0.05 * math.cos(t * 23.0)
+        pts.append((x, y) if side else (-y, x))
+    for (x, y) in pts: p.dot(x, y, 0.03, dark)
+    for (x, y) in pts: p.dot(x, y, 0.022, brown)
+    for (x, y) in pts[10:230:2]: p.dot(x - 0.006, y - 0.008, 0.007, hi)
+    (ax, ay) = pts[0]
+    for dy in (-1, 1):
+        q = [(ax - 0.06 * k / 6.0, ay + dy * 0.05 * k / 6.0) for k in range(7)] if side else [(ax + dy * 0.05 * k / 6.0, ay - 0.06 * k / 6.0) for k in range(7)]
+        for (x, y) in q: p.dot(x, y, 0.016, brown)
+make('Fish_Pit_RopeEel', rope_gordian_worm, 1.1)
+
+def wish_puffin(p, side):
+    # a puffin: a small round black-and-white seabird, a white face, a huge triangular bill striped red, yellow and
+    # blue-grey, orange stubs; it carries a row of coins crosswise in its bill
+    black, white, red, yellow, grey, coin = C('1e1c1c'), C('f2f0ec'), C('d8502a'), C('e8c040'), C('6a7a8a'), C('d8b050')
+    if side:
+        stubs(p, [(0.0, 0.12)], [(0.04, 0.115)], C('e87a2a'), (0.02, 0.02))
+        p.part([(-0.12, 0.0), (-0.24, 0.02), (-0.12, 0.05)], black, rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.14 - e, 0.1 - e), lambda e: ell(0.12, -0.06, 0.07 - e, 0.065 - e)], black, None)
+        p.part(ell(0.0, 0.05, 0.1, 0.06), white, rim=0.0)
+        p.part(ell(0.13, -0.06, 0.05, 0.045), white, rim=0.0)
+        p.part([(0.17, -0.1), (0.27, -0.05), (0.17, -0.0)], red, lambda d, p: p.line([(0.18, -0.09), (0.18, -0.01)], grey, 4, d), rim=0.0)
+        p.part([(0.17, -0.07), (0.21, -0.06), (0.21, -0.03), (0.17, -0.03)], yellow, rim=0.0)
+        for k in range(3): p.dot(0.22 + k * 0.012, 0.0 + k * 0.005, 0.02, coin)
+        p.eye(0.13, -0.07, 0.009, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], C('e87a2a'), (0.02, 0.02))
+        p.part([(-0.04, -0.12), (0.0, -0.22), (0.04, -0.12)], black, rim=0.008)
+        p.part(ell(0, -0.01, 0.11, 0.13), black, rim=0.012)
+        p.part(ell(0, 0.13, 0.065, 0.06), white, rim=0.01)
+        p.part([(-0.035, 0.17), (0, 0.26), (0.035, 0.17)], red, rim=0.0)
+        for sd in (-1, 1):
+            for k in range(2): p.dot(sd * (0.05 + k * 0.035), 0.21, 0.02, coin)
+            p.eye(sd * 0.03, 0.14, 0.008, C('101010'))
+make('Fish_Pit_WishJelly', wish_puffin, 0.7)
+
+def coin_sengi(p, side):
+    # a sengi (an elephant shrew): a small round brown-and-grey body, a long thin twitching trunk of a nose, big dark
+    # eyes ringed white, large round ears, a long thin tail; stubs
+    fur, belly, nose, ring, ear, dark = C('8a6a4a'), C('d8c8a8'), C('6a4a3a'), C('f0ece0'), C('9a7a5a'), C('4a3a2a')
+    if side:
+        stubs(p, [(-0.06, 0.08), (0.06, 0.08)], [(-0.03, 0.075), (0.09, 0.075)], dark, (0.02, 0.03))
+        p.line([(-0.16, 0.02), (-0.3, 0.06), (-0.42, 0.04)], nose, 3)
+        p.part(ell(-0.02, 0.0, 0.15, 0.08), fur, lambda d, p: p.line([(-0.12, 0.06), (0.1, 0.06)], belly, 5, d), rim=0.01)
+        p.part(ell(0.15, -0.03, 0.06, 0.05), fur, rim=0.008)
+        p.part(ell(0.12, -0.09, 0.03, 0.035), ear, rim=0.006)
+        p.part(tube([(0.2, -0.02), (0.3, 0.0), (0.36, 0.03)], [0.022, 0.014, 0.01]), nose, rim=0.006)
+        p.dot(0.16, -0.04, 0.016, ring)
+        p.dot(0.162, -0.04, 0.011, C('101010'))
+    else:
+        stubs(p, [(-0.07, -0.08), (0.07, -0.08), (-0.07, 0.06), (0.07, 0.06)], [], dark, (0.03, 0.02))
+        p.line([(0, -0.14), (0.03, -0.3), (0.0, -0.42)], nose, 3)
+        p.part(ell(0, -0.02, 0.08, 0.14), fur, rim=0.01)
+        p.part(ell(0, 0.14, 0.05, 0.06), fur, rim=0.008)
+        for sd in (-1, 1):
+            p.part(ell(sd * 0.05, 0.12, 0.03, 0.025), ear, rim=0.006)
+            p.dot(sd * 0.035, 0.16, 0.014, ring)
+            p.dot(sd * 0.035, 0.16, 0.009, C('101010'))
+        p.part(tube([(0, 0.19), (0, 0.28), (0.02, 0.36)], [0.022, 0.014, 0.01]), nose, rim=0.006)
+make('Fish_Pit_Grubber', coin_sengi, 0.7)

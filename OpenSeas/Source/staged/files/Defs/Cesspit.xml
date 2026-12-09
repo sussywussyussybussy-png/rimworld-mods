@@ -8925,8 +8925,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BucketCrab</defName>
-    <label>bucket crab</label>
-    <description>A broad crab whose round brown back is like the bottom of an old wooden well bucket, studded grey where the iron rivets were, that sidles over the coins of the wishing floor by day. Turned over, it sounds hollow.\n\nFound nowhere but the cesspit. Sweet, clean claw meat; it tastes faintly of well water. Found nowhere but the wishing floor, below the unbottom.</description>
+    <label>bucket sandgrouse</label>
+    <description>A plump bird like a pigeon, sandy buff finely barred with brown, with an orange face, a black-and-white band across its breast and a pointed tail. Its kind live where water is far, and the males fly to it and soak their belly feathers, which hold water like a sponge, and fly back with it for the young to drink. These walk the wishing floor by day, and when a bucket comes down out of the dark with water in it they wade in and soak themselves, and carry it to any of their kind that is hurt or thirsty.\n\nFound nowhere but the cesspit. Good eating, like a small partridge.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BucketCrab</texPath>
     </graphicData>
@@ -8937,8 +8937,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RopeEel</defName>
-    <label>rope eel</label>
-    <description>A long brown eel, twisted and fibrous like old well rope, that hangs down out of the dark above the wishing floor by day as if it had been let down for somebody. Divers have grabbed it, thinking it was.\n\nFound nowhere but the cesspit. Chewy, smoky, good braised a long time. Found nowhere but the wishing floor, below the unbottom.</description>
+    <label>rope gordian worm</label>
+    <description>A worm as long as a well rope and as thick as a thumb, smooth and brown and stiff as wire, with its tail end split in two; its kind tie themselves into knots, alone or in tangles of a dozen, so tight that they are named for the knot nobody could untie. These hang down out of the dark over the wishing floor by day, among the bucket ropes and looking just like them, and the only way to tell is to take hold of one: the worm's way is to wrap round whatever takes hold of it, and not let go.\n\nFound nowhere but the cesspit. Not eaten; it is all wire.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RopeEel</texPath>
     </graphicData>
@@ -8949,8 +8949,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WishJelly</defName>
-    <label>wish jelly</label>
-    <description>A little clear jelly with a coin in it, that rises off the wishing floor at night, carrying the coin up and up as if to take it back to whoever threw it. Nobody has seen one reach the top.\n\nFound nowhere but the cesspit. Crisp and cool; mind the coin. Found nowhere but the wishing floor, below the unbottom.</description>
+    <label>wish puffin</label>
+    <description>A small round seabird, black above and white below, with a white face, orange feet and a huge triangular bill striped red, yellow and blue-grey. Its kind carry fish home a dozen at a time, lined up crosswise in the bill; these carry coins. At night they come down to the wishing floor in flocks and fill their bills, a row of coins each, and fly up with them into the dark, where nobody has followed them; it is said they are taking the wishes up. Hurt one and the whole flock bursts up together in a whirr of wings and a rain of dropped coins.\n\nFound nowhere but the cesspit. Dark, oily meat that tastes of fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishJelly</texPath>
     </graphicData>
@@ -8961,8 +8961,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PennyShark</defName>
-    <label>penny shark</label>
-    <description>A shark the green of old copper, its skin all over verdigris, that hunts the wishing floor at night with its mouth open, swallowing coins and divers alike. Its stomach rattles. It hunts divers.\n\nFound nowhere but the cesspit. Firm and metallic at the edges; the coins in it pay for the cooking. Found nowhere but the wishing floor, below the unbottom.</description>
+    <label>penny gharial</label>
+    <description>A long, low crocodile, green as verdigris, with a ridged flat tail and a very long, very thin snout set with small teeth and ending in a round knob. Its kind swallow stones to steady themselves in the water, and their stomachs have been found full of other things: bangles, rings, coins. This one swallows coins, from the wishing floor, by the hundred, and they rattle in it when it moves, so that divers hear it in the dark long before it can see them. At night it hunts them.\n\nFound nowhere but the cesspit. Its meat is white and firm; there is silver in its stomach, and a coin or two with no wish on it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PennyShark</texPath>
     </graphicData>
@@ -8973,8 +8973,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Grubber</defName>
-    <label>coin grubber</label>
-    <description>A long-legged grey crab that comes out on the wishing floor at night and turns the coins over one by one, reading them, and keeping the ones it likes under its shell. Nobody knows what it likes.\n\nFound nowhere but the cesspit. Sweet leg meat, if you can get it out of the legs. Found nowhere but the wishing floor, below the unbottom.</description>
+    <label>coin sengi</label>
+    <description>A small round animal, brown above and pale below, with big dark eyes ringed in white, large round ears, a long thin tail and a long, thin, twitching trunk of a nose that never stops moving. Its kind keep runs cleared through the leaf litter and race along them faster than anything their size; these keep runs through the wishing floor's coins, and at night they turn the coins over one by one with their noses, eating what lives under them and carrying the odd coin back along their runs to keep. They are gone in a flash if a diver comes near.\n\nFound nowhere but the cesspit. Tiny; eaten roasted on a skewer.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Grubber</texPath>
     </graphicData>

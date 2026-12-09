@@ -473,11 +473,11 @@ namespace OpenSeas
                 case "Fish_Pit_CenserJelly": return i == 0 ? "mouths" : "tube";
                 case "Fish_Pit_RoseRay": return i == 0 ? "spines" : "test";
                 case "Fish_Pit_Coinfish": return i == 0 ? "mouth" : "sides";
-                case "Fish_Pit_BucketCrab": return i == 0 ? "claws" : "bucket";
-                case "Fish_Pit_RopeEel": return i == 0 ? "jaws" : "coils";
-                case "Fish_Pit_WishJelly": return i == 0 ? "arms" : "bell";
+                case "Fish_Pit_BucketCrab": return i == 0 ? "bill" : "wings";
+                case "Fish_Pit_RopeEel": return i == 0 ? "coils" : "knot";
+                case "Fish_Pit_WishJelly": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_PennyShark": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_Grubber": return i == 0 ? "claws" : "legs";
+                case "Fish_Pit_Grubber": return i == 0 ? "teeth" : "nose";
                 case "Fish_Pit_PennyTurtle": return i == 0 ? "beak" : "shell";
                 case "Fish_Pit_Gawper": return i == 0 ? "mouth" : "eyes";
                 case "Fish_Pit_GlassLicker": return i == 0 ? "sucker" : "fins";

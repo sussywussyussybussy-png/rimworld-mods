@@ -34,7 +34,7 @@ namespace OpenSeas
                 case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;
                 case "Fish_Pit_BarnacleShark": OldHarpoon(made); break;
                 case "Fish_Pit_WishingStar": Wish(butcher); break;
-                // round 619: the coins in the penny shark's stomach, some with nothing on them yet
+                // round 619: the coins in the penny shark's stomach, some with nothing on them yet (a penny gharial since redesign 79)
                 case "Fish_Pit_PennyShark": Add(made, ThingDefOf.Silver, 15); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 2); break;
                 case "Fish_Pit_PennyTurtle": Add(made, ThingDefOf.Silver, 60); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 3); break;
                 // round 642: the soapfish's lather and the loofah star's skin, dried: bath salts
