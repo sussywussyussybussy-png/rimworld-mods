@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> caskNear = new Dictionary<int, int>();      // round 1060: diver -> looks at a cask
+        public List<int> tappedBy = new List<int>();                            // round 1060: divers who have tapped a cask, this dive
         public bool shireSeen;                                                  // round 1058: the shire whale has been, this dive
         public bool halfDay;                                                    // round 1057: the smith's half-day closing has been, this dive
         public Dictionary<int, int> shoeAt = new Dictionary<int, int>();        // round 1056: farrier shark -> tick it last shod a diver
@@ -906,6 +908,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref caskNear, "osCaskNear", LookMode.Value, LookMode.Value);
+            if (caskNear == null) caskNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref tappedBy, "osTappedBy", LookMode.Value);
+            if (tappedBy == null) tappedBy = new List<int>();
             Scribe_Values.Look(ref shireSeen, "osShireSeen", false);
             Scribe_Values.Look(ref halfDay, "osHalfDay", false);
             Scribe_Collections.Look(ref shoeAt, "osShoeAt", LookMode.Value, LookMode.Value);

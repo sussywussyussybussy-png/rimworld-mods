@@ -12691,6 +12691,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CaskCrab</defName>
+    <label>cask crab</label>
+    <description>A round-backed crab the colour of old oak staves, its shell knotted with dark spots like the knots in a cask's staves, that rolls itself along the cellar floor of the drowned brewery by day the way a cellarman rolls a barrel.\n\nFound nowhere but the cesspit. Sweet and nutty. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CaskCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrothJelly</defName>
+    <label>froth jelly</label>
+    <description>A creamy white jelly with a heart the deep amber of a pint of best, that rises slowly through the water of the drowned brewery by day like the head on a glass, and settles again.\n\nFound nowhere but the cesspit. Light and malty. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrothJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MaltSnail</defName>
+    <label>malt snail</label>
+    <description>A snail with a glossy shell the warm brown of roasted malt, ringed paler like a grain of barley, that creeps over the malting floor of the drowned brewery by day, and everything it passes smells sweetly of the mash.\n\nFound nowhere but the cesspit. Tender and sweet. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MaltSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BungEel</defName>
+    <label>bung eel</label>
+    <description>A long eel the pale tan of a wooden bung, banded darker like the grain of the wood, that lies in the cellar of the drowned brewery at night with its head stuck fast in a cask's bung hole, and pulls free with a pop.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BungEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CopperCuttle</defName>
+    <label>copper cuttle</label>
+    <description>A cuttlefish the bright reddish brown of a brewer's copper, banded with a darker green like verdigris, that hangs over the cold copper of the drowned brewery at night and is warm to the touch, as if the copper were still on the boil.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CopperCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DraymanShark</defName>
+    <label>drayman shark</label>
+    <description>A broad dark-brown shark with a pale belly and fins tipped the tan of a drayman's leather apron, that hunts the brewery yard of the drowned brewery at night, and whatever it catches it hauls off like a barrel onto a dray.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DraymanShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VatWhale</defName>
+    <label>vat whale</label>
+    <description>A vast round whale the dark brown of a brewing vat, speckled pale like the scale inside an old vat, with a pale belly, very rarely in the drowned brewery, which comes slowly through the vat house as if to be filled.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned brewery, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VatWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -22170,6 +22254,57 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1060: the drowned brewery (PitBrewery) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cask</defName>
+    <label>drowned cask</label>
+    <description>An oak cask on its stillage in the cellar of a drowned brewery, laid down for an occasion and never tapped, with whose it was and what it was for chalked on its head, and a little row of pewter tankards waiting beside it.\n\nA diver who stands at it a while can tap one of the casks at last, for the occasion it was laid down for. A different cask for every diver; the colony remembers every one it has tapped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cask</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Tapped</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tapped a cask</label>
+        <description>In the cellar of the drowned brewery I tapped a cask that was laid down for somebody's big day and never broached, and drank to it out of a pewter tankard. Better late than never.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Brewery</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitBreweryFlags</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Cask</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Brewery</defName>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Brewery</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 1059: the smithy's horseshoe, given at the last job (PitSmithy, Building_PitHomeHorseshoe); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeHorseshoe</defName>

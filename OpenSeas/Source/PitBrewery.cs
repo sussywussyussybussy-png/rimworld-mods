@@ -1,0 +1,100 @@
+// THE DROWNED BREWERY (round 1060), a stratum below the unbottom. A country brewery sunk whole: the copper cold, the
+// mash tun still full, the cooling trays, a dray in the yard with no horse, flagstones sticky with spilt wort
+// (OS_PitBreweryFlags), and down in the cellar sixteen casks laid down on their stillages for an occasion and never
+// tapped (OS_PitFeature_Cask), each chalked on its head with whose it was and what it was for. By day cask crabs, froth
+// jellies and malt snails; at night bung eels, copper cuttles, and the drayman shark, which hunts. Very rarely the vat
+// whale.
+//  - A CASK TAPPED (round 1060). A diver who stands at a cask (within Reach) TapLooks looks, once a dive each
+//    (tappedBy), reads the chalk on one of Casks, one the colony has not tapped yet if any (PitLog.casksTapped), and taps
+//    it at last, for the occasion it was laid down for. TapJoy recreation and OS_PitThought_Tapped (+3). The first cask
+//    the colony ever taps, the smell of malt comes up through the whole brewery and the copper ticks as if it were
+//    warming. ErrorOnce 81224319 (the tick hook in PitHunt).
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitBrewery
+    {
+        public const string Key = "Brewery", CaskDef = "OS_PitFeature_Cask", Floor = "OS_PitBreweryFlags", WhaleDef = "Fish_Pit_VatWhale";
+        public const float Reach = 2.5f, TapJoy = 0.15f;
+        public const int TapLooks = 2;
+
+        // "whose it was|what it was for"
+        public static readonly string[] Casks = {
+            "the squire|his son's coming of age, to be broached on the day and not before",
+            "the Harvest Home|the supper in the tithe barn, the year the wheat came in so heavy",
+            "the bell-ringers|the night they rang the full peal at last, all five thousand changes",
+            "a young couple at the mill cottages|their wedding, laid down the week he asked her",
+            "the cricket club|the match against the next village, win or lose",
+            "the brewer's old mother|her ninetieth birthday, which she said she would not see, and did",
+            "the lifeboat crew|the first rescue of the winter, whenever it came",
+            "the hop-pickers|the last day of picking, when the bins are emptied and everyone is paid",
+            "the schoolmaster|the day the new schoolroom opened, with a half-day for the children",
+            "the drayman|his last round before he gave up the horses, after forty years",
+            "the village|the coronation, with a bonfire on the green",
+            "the choir|Christmas Eve, after the carols round the houses",
+            "a sailor's widow|the day her boy came home from sea, which she was sure would be soon",
+            "the band|the first summer concert on the new bandstand",
+            "the brewer himself|the day his own boy was old enough to learn the trade",
+            "the night the water came|a cask with no name, only a date, chalked the morning of the flood"
+        };
+
+        public static string Whose(int i) { string s = Casks[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string ForWhat(int i) { string s = Casks[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CaskDef);
+            if (def == null) return;
+            List<Thing> casks = map.listerThings.ThingsOfDef(def);
+            if (casks.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.tappedBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(casks, p.Position, Reach);
+                if (t == null) { mem.caskNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.caskNear.TryGetValue(p.thingIDNumber, out n);
+                mem.caskNear[p.thingIDNumber] = ++n;
+                if (n < TapLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*chalk on a cask head*", 3f); continue; }
+                mem.caskNear.Remove(p.thingIDNumber);
+                mem.tappedBy.Add(p.thingIDNumber);
+                Tap(p, t, map);
+            }
+        }
+
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Casks.Length; i++) if (log == null || !log.casksTapped.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Casks.Length);
+        }
+
+        static void Tap(Pawn p, Thing cask, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.casksTapped.Count == 0;
+            bool isNew = log != null && !log.casksTapped.Contains(Whose(i));
+            if (isNew) log.casksTapped.Add(Whose(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += TapJoy;
+            PitThoughts.Give(p, "OS_PitThought_Tapped");
+            MoteMaker.ThrowText(cask.DrawPos, map, "*tap, tap, and the spile out*", 5f);
+            Messages.Message(p.LabelShort + " wiped the silt off the head of a cask in the cellar of the drowned brewery and read the chalk on it: " + Whose(i) + ", for " + ForWhat(i) + ". Laid down for the occasion and never tapped. " + p.LabelShort + " took the mallet down off its hook and knocked the tap in, the way the cellarman did, and drew off a little into a pewter tankard from the shelf, and drank to it. Tapped at last." + (first ? " And as the first cask was broached the smell of malt came up through the whole brewery, warm and sweet, and somewhere above, the cold copper ticked, as if it were warming for a brew." : "") + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}
