@@ -11098,7 +11098,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SundaeCrab</defName>
     <label>sundae crab</label>
-    <description>A small round crab, pale pink, its shell heaped with bright red knobs and coloured flecks like a sundae with cherries and sprinkles, that potters about the drowned ice-cream parlour by day under the little wire chairs.\n\nFound nowhere but the cesspit. Sweet and cold; very fresh. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <description>A small round crab, pale pink, its shell heaped with bright red knobs and coloured flecks like a sundae with cherries and sprinkles, that potters about the drowned ice-cream parlour by day under the little wire chairs. Gather three or more round it and it brings a sundae for the table, with a spoon each.\n\nFound nowhere but the cesspit. Sweet and cold; very fresh. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SundaeCrab</texPath>
     </graphicData>
@@ -18504,6 +18504,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>covered in sprinkles</label>
         <description>I walked through a snail's trail in the drowned ice-cream parlour and now I am covered in hundreds and thousands, every colour. They will not brush off. I look like a cake. I feel like a cake.</description>
         <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Sundae</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sundae to share</label>
+        <description>A crab in the drowned ice-cream parlour brought us a sundae the size of a bucket and a spoon each, and we ate it together from all sides until our spoons met in the middle.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SundaeWithMe</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>shared a sundae with me</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>

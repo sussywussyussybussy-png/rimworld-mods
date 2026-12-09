@@ -18,6 +18,10 @@
 //    (sprinkledUntil, diver -> until), into the night. Speckled all over against the chequered tiles, they are hard to
 //    make out: the knickerbocker shark sees them SprinkleSight as far (PitParlour.Sprinkled, in PitHunt's seen).
 //    OS_PitThought_Sprinkled (+1).
+//  - THE SUNDAE (round 873). By day, when SundaeDivers divers or more are within SundaeReach of a sundae crab at once,
+//    once a dive (sundaeShared), it brings a sundae for the table, the size of a bucket, with a spoon each: every one
+//    of them gets SundaeCones cones (OS_PitIceCream) and OS_PitThought_Sundae (+4), and OS_PitThought_SundaeWithMe
+//    for each of the others (+6 opinion).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +42,9 @@ namespace OpenSeas
         public const string SnailDef = "Fish_Pit_SprinkleSnail", SharkDef = "Fish_Pit_KnickerbockerShark";
         public const float SprinkleReach = 1.5f, SprinkleSight = 0.5f;
         public const int SprinkleTicks = 30000;
+        public const string CrabDef = "Fish_Pit_SundaeCrab";
+        public const float SundaeReach = 4f;
+        public const int SundaeDivers = 3, SundaeCones = 2;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -70,6 +77,7 @@ namespace OpenSeas
             if (mem == null) return;
             BrainFreeze(map, mem);
             Sprinkles(map, mem);
+            if (!mem.sundaeShared) Sundae(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -113,6 +121,38 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_NewFlavour");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Flavour(i) + "*", 4f);
             Messages.Message(p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for. The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the sundae (round 873)
+        static void Sundae(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            foreach (Pawn c in PitLido.Alive(map, CrabDef))
+            {
+                var at = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, SundaeReach)) at.Add(p);
+                if (at.Count < SundaeDivers) continue;
+                mem.sundaeShared = true;
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(ConeDef);
+                ThoughtDef od = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_SundaeWithMe");
+                var names = new List<string>();
+                foreach (Pawn p in at)
+                {
+                    names.Add(p.LabelShort);
+                    if (td != null)
+                    {
+                        Thing t = ThingMaker.MakeThing(td);
+                        t.stackCount = SundaeCones;
+                        if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    }
+                    PitThoughts.Give(p, "OS_PitThought_Sundae");
+                    if (od != null && p.needs != null && p.needs.mood != null)
+                        foreach (Pawn o in at) if (o != p) p.needs.mood.thoughts.memories.TryGainMemory(od, o);
+                }
+                MoteMaker.ThrowText(c.DrawPos, map, "*one sundae, " + at.Count + " spoons*", 5f);
+                Messages.Message("A sundae crab saw " + string.Join(", ", names.ToArray()) + " together round a table in the drowned ice-cream parlour and went away, and came back staggering under a sundae the size of a bucket, every flavour, sauce and wafers and sprinkles and a cherry on the top, with a long spoon for each of them. They ate it together, from all sides, until their spoons met in the middle, and took the rest away in cones.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- hundreds and thousands (round 872)
