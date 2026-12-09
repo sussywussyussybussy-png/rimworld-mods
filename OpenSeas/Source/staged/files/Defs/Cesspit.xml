@@ -10598,7 +10598,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NewsreelSquid</defName>
     <label>newsreel squid</label>
-    <description>A squid grey all over, every grey of an old film, faintly speckled like film grain, that comes into the drowned cinema only at night and hangs in front of the screen, as if it were the news from somewhere a long time ago.\n\nFound nowhere but the cesspit. Firm and grey; tastes of an old summer. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <description>A squid grey all over, every grey of an old film, faintly speckled like film grain, that comes into the drowned cinema only at night and hangs in front of the screen, as if it were the news from somewhere a long time ago. Get near one at night and the news it plays is yours.\n\nFound nowhere but the cesspit. Firm and grey; tastes of an old summer. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NewsreelSquid</texPath>
     </graphicData>
@@ -16214,6 +16214,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Newsreel</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we were on the newsreel</label>
+        <description>A squid in the drowned cinema played the news at night, in black and white, with a brass band, and it was about us. About home. Somebody down there has been keeping up with how we're doing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_Popcorn</defName>
     <durationDays>1</durationDays>

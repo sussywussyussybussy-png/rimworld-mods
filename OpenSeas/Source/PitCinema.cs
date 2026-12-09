@@ -33,6 +33,9 @@
 //    for popcorn, once a dive each (popcorn). Mostly it is popcorn: PopcornHandful OS_PitPopcorn, a snack, and
 //    OS_PitThought_Popcorn stage 0 (+1). PinchChance of the time it is the crab: a pinch on the hand (a scratch) and
 //    stage 1 (-2), and no popcorn. ErrorOnce 81224171.
+//  - THE NEWSREEL (round 817). At night, once a dive (newsreel), a newsreel squid within NewsReach of a diver plays the
+//    news, and the news is the colony's: NewsItems headlines made from home (the colony's best hands, its days, its
+//    numbers, its dead, what the divers have seen down here). Every diver on the layer has OS_PitThought_Newsreel (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -59,6 +62,9 @@ namespace OpenSeas
         public const string PopcornCrabDef = "Fish_Pit_PopcornCrab", PopcornDef = "OS_PitPopcorn";
         public const float PopcornReach = 2f, PinchChance = 0.3f;
         public const int PopcornHandful = 3;
+        public const string NewsreelDef = "Fish_Pit_NewsreelSquid";
+        public const float NewsReach = 5f;
+        public const int NewsItems = 3;
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -100,6 +106,7 @@ namespace OpenSeas
             LateShow(map, mem, seats);
             LargerThanLife(map, mem);
             Popcorn(map, mem, seats);
+            Newsreel(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -138,6 +145,68 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the newsreel (round 817)
+        static void Newsreel(Map map, PitMapMemory mem)
+        {
+            if (mem.newsreel || !PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, NewsreelDef);
+            if (squids.Count == 0) return;
+            List<Pawn> divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            Pawn who = null, sq = null;
+            foreach (Pawn p in divers)
+            {
+                if (p.Downed) continue;
+                for (int i = 0; i < squids.Count; i++) if (squids[i].Position.InHorDistOf(p.Position, NewsReach)) { sq = squids[i]; break; }
+                if (sq != null) { who = p; break; }
+            }
+            if (who == null) return;
+            mem.newsreel = true;
+            List<string> heads = Headlines(map);
+            heads.Shuffle();
+            var shown = new List<string>();
+            for (int i = 0; i < NewsItems && i < heads.Count; i++) shown.Add(heads[i]);
+            foreach (Pawn p in divers) PitThoughts.Give(p, "OS_PitThought_Newsreel");
+            MoteMaker.ThrowText(sq.DrawPos, map, "*NEWS*", 4f);
+            Messages.Message("A newsreel squid hung in front of the drowned cinema's screen, and the screen went grey and jumped, and a brass fanfare played from nowhere, and it was the news. It was our news. " + string.Join(" ", shown.ToArray()), new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static List<string> Headlines(Map here)
+        {
+            var h = new List<string>();
+            Map home = null;
+            try { home = Find.AnyPlayerHomeMap; } catch { }
+            List<Pawn> folk = new List<Pawn>();
+            if (home != null) folk.AddRange(home.mapPawns.FreeColonistsSpawned);
+            folk.AddRange(here.mapPawns.FreeColonistsSpawned);
+            h.Add("COLONY STILL STANDING, DAY " + GenDate.DaysPassed + "!");
+            if (folk.Count > 0) h.Add("A COLONY OF " + folk.Count + ", AND NOT ONE OF THEM WHERE THEY OUGHT TO BE!");
+            Pawn best = null; SkillRecord bestSk = null;
+            foreach (Pawn p in folk)
+            {
+                if (p.skills == null) continue;
+                foreach (SkillRecord sk in p.skills.skills)
+                    if (!sk.TotallyDisabled && (bestSk == null || sk.Level > bestSk.Level)) { best = p; bestSk = sk; }
+            }
+            if (best != null) h.Add(best.LabelShort.ToUpper() + ": FINEST " + bestSk.def.label.ToUpper() + " HAND ON THE RIM, SAY EXPERTS!");
+            Pawn oldest = null;
+            foreach (Pawn p in folk) if (p.ageTracker != null && (oldest == null || p.ageTracker.AgeBiologicalYears > oldest.ageTracker.AgeBiologicalYears)) oldest = p;
+            if (oldest != null) h.Add(oldest.LabelShort.ToUpper() + ", " + oldest.ageTracker.AgeBiologicalYears + ", \"NOT DONE YET\"!");
+            if (home != null)
+            {
+                try { h.Add("COLONY WORTH " + ((int)home.wealthWatcher.WealthTotal) + " SILVER! WHERE DOES IT ALL GO?"); } catch { }
+            }
+            PitLog log = PitLog.Get;
+            if (log != null)
+            {
+                h.Add("DIVERS SEE " + log.seen.Count + " KINDS OF CREATURE IN THE PIT! " + (log.seen.Count > 100 ? "SCIENTISTS BAFFLED!" : "MORE TO COME!"));
+                h.Add(log.filmsSeen.Count + " FILMS SEEN THAT NOBODY MADE! CRITICS: \"WHO?\"");
+            }
+            int dead = 0;
+            try { foreach (Pawn p in Find.WorldPawns.AllPawnsDead) if (p.Faction == Faction.OfPlayer) dead++; } catch { }
+            if (dead > 0) h.Add("AND WE REMEMBER " + dead + " WHO ARE NOT WITH US. A MINUTE'S QUIET.");
+            return h;
         }
 
         // ---------------------------------------------------------------- popcorn (round 816)

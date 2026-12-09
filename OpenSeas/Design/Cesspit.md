@@ -856,6 +856,9 @@ What it means for the build:
 - A film reel to take home from the projection room, for a projector at home in the finale.
 - Newsreel squids: at night one shows the colony's own news, something that happened at home, flickering in black and white.
 - The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
+- A film reel to take home from the projection room, for a projector at home in the finale.
+- The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
+- A cinema ticket stub that admits one, for the drowned toyshop's penny arcade next.
 
 ## Done
 
@@ -2355,3 +2358,8 @@ Joy (half again a seat's worth) and "larger than life" (OS_PitThought_LargerThan
 Popcorn (PitCinema.Popcorn): a diver at a row of seats with a popcorn crab within 2 cells reaches down into the dark, once a dive each.
 Seven times in ten it is popcorn: three OS_PitPopcorn (a Foods snack in a red-and-white striped box, new icon, a little Gluttonous joy) and "popcorn in the dark" (+1). Three times in ten it is the crab: a one-point scratch and "pinched by the popcorn" (-2), and no popcorn.
 Memory: mem.popcorn. ErrorOnce 81224171 (the scratch). The popcorn crab's description now says what happens when you reach down.
+
+### Round 817, the newsreel
+The newsreel (PitCinema.Newsreel): at night, once a dive, a newsreel squid within 5 cells of a diver plays the news, and the news is the colony's.
+Three headlines are drawn from home (PitCinema.Headlines): the days survived, how many colonists, the colony's best hand at its best skill, the oldest colonist, the home map's wealth, the creatures seen in the pit, the films seen, and a minute's quiet for the colony's dead.
+Every diver on the layer gets "we were on the newsreel" (OS_PitThought_Newsreel, +3, two days). Memory: mem.newsreel. The newsreel squid's description now says its news is yours.
