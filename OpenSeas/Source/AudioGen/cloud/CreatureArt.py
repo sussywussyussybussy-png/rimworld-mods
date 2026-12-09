@@ -2744,9 +2744,25 @@ ALL = {
     'Fish_Pit_HomingWhale': (lambda p: mourningwhale_top(p, **HOMING_WHALE), lambda p: mourningwhale_side(p, **HOMING_WHALE)),
 }
 
+_BEST = []
+def bestiary():
+    # the art overhaul (Bestiary.py): a creature drawn there wins over its old drawing here
+    if not _BEST:
+        try:
+            import Bestiary
+            _BEST.append(Bestiary)
+        except ImportError:
+            _BEST.append(None)
+    return _BEST[0]
+
 def render(name):
-    top, side = ALL[name]
-    k = SCALE.get(name, 0.46)
+    b = bestiary()
+    if b is not None and name in b.UNIQUE:
+        top, side = b.UNIQUE[name]
+        k = b.SCALE.get(name, SCALE.get(name, 0.46))
+    else:
+        top, side = ALL[name]
+        k = SCALE.get(name, 0.46)
     if side is not None:
         p = Pic(k); side(p); east = p.done()
     if top is not None:

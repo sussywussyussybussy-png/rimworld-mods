@@ -17,6 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
+**PAUSED for the art overhaul (9 Dec):** the user asked for a complete visual overhaul, every creature its own drawing and then the home gifts and items; the feature rounds wait until it is done. Work from `Design/ArtOverhaul.md`. When it is finished, the pigeon loft resumes at round 1115.
+
 **State at round 1114:** the cesspit runs to round 1114. Below the unbottom there are new strata every ten rounds
 (lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 `PitStars.cs`, nursery 680
 `PitNursery.cs`, post office 690 `PitPost.cs`, fairground 700 `PitFair.cs`, menagerie 710 `PitMenagerie.cs`, finished
