@@ -10845,8 +10845,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TripodCrab</defName>
-    <label>tripod crab</label>
-    <description>A long-legged grey crab, mottled like a lens cap, that stands very still with its legs braced out like a camera tripod, in the drowned photographer's studio by day, and waits for somebody to say smile. Gather every diver round one and it will take a group photograph.\n\nFound nowhere but the cesspit. Thin and sweet; mostly leg. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <label>tripod giraffe</label>
+    <description>A giraffe gone grey as a lens cap with age, patched dark on pale, its long neck held quite still, that stands in the drowned photographer's studio by day with its legs braced out like a camera tripod, not moving, not blinking, for hours, as if waiting for somebody to say smile. Gather every diver round one and it will take a group photograph. Go at one and it lopes off, all neck and knees.\n\nFound nowhere but the cesspit. Lean and long; mostly neck. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TripodCrab</texPath>
     </graphicData>
@@ -10857,8 +10857,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FlashbulbJelly</defName>
-    <label>flashbulb jelly</label>
-    <description>A round clear jelly with a bright white heart, that drifts about the drowned photographer's studio by day and, now and then, without warning, goes off: a flash, and then a pop, and then it is dim for a while. Everything near it is dazzled, hunters too, and a hunter dazzled loses the trail.\n\nFound nowhere but the cesspit. Bright and fizzing; a little tart. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <label>flashbulb ostracod</label>
+    <description>An ostracod, a seed shrimp as big as a plum, a tiny thing folded up inside a round clear two-halved shell like a bean, with feathered feelers out of the gape and a bright white heart, that drifts about the drowned photographer's studio by day and, now and then, without warning, goes off: a flash, and then a pop, and then it is dim for a while. Everything near it is dazzled, hunters too, and a hunter dazzled loses the trail.\n\nFound nowhere but the cesspit. Bright and fizzing; a little tart. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlashbulbJelly</texPath>
     </graphicData>
@@ -10869,8 +10869,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SepiaSnail</defName>
-    <label>sepia snail</label>
-    <description>A snail in every shade of brown, faded at the edges like an old photograph, that creeps along the drowned photographer's studio's frames by day and leaves everything it passes over a little browner and a little older. Let it creep over your clothes and the plainest thing you wear comes out vintage: worn, and a step finer.\n\nFound nowhere but the cesspit. Mellow and dark; tastes of the past. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <label>sepia moth</label>
+    <description>A moth as big as a hand, in every shade of brown and faded to cream at the edges like an old photograph, speckled like the grain in one, that flutters about the drowned photographer's studio's frames by day and settles on anything cloth, and leaves it a little browner and a little older. Let it settle on your clothes and the plainest thing you wear comes out vintage: worn, and a step finer. Catch one and it leaves a dust of brown scales in your hand and is gone.\n\nFound nowhere but the cesspit. Mellow and dark; tastes of an attic. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaSnail</texPath>
     </graphicData>
@@ -10881,8 +10881,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NegativeSquid</defName>
-    <label>negative squid</label>
-    <description>A squid in reverse, black where it should be pale and pale where it should be dark, with white eyes, that comes out at night in the drowned photographer's studio and hangs in the dark among the drying prints. It turns a diver who comes close into a negative like itself, and for an hour the hunters take them for a gap in the dark, all but the shutter shark.\n\nFound nowhere but the cesspit. Strange: sweet where it looks sour, and the other way round. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <label>negative zebra</label>
+    <description>A zebra the wrong way round, black where a zebra is white and white where it is black, its mane pale and its muzzle pale and its eyes white-rimmed and dark, that comes out at night in the drowned photographer's studio and stands among the drying prints. It turns a diver who comes close into a negative like itself, and for an hour the hunters take them for a gap in the dark, all but the shutter owl. Startle one and it barks, and every zebra in the studio is off.\n\nFound nowhere but the cesspit. Lean and dark; strange to look at on the plate. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NegativeSquid</texPath>
     </graphicData>
@@ -10893,8 +10893,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DarkroomCuttle</defName>
-    <label>darkroom cuttle</label>
-    <description>A cuttlefish the deep red of a darkroom safelight, glowing faintly, that comes out at night in the drowned photographer's studio and drifts over the developing trays, and where it goes the pictures come up. Bring it a photograph from the studio and it will fix it, and frame it.\n\nFound nowhere but the cesspit. Sharp, a little chemical; better than it sounds. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <label>darkroom mole</label>
+    <description>A star-nosed mole, plump and velvet-black, almost blind, with great pink spade hands and on the end of its nose a star of twenty-two fleshy pink rays that glows a deep safelight red in the dark, that comes up out of the boards at night in the drowned photographer's studio and goes along the developing trays, and where its nose goes the pictures come up. Bring it a photograph from the studio and it will fix it, and frame it. Its bite numbs, as it numbs the worms it keeps.\n\nFound nowhere but the cesspit. Sharp, a little chemical; better than it sounds. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DarkroomCuttle</texPath>
     </graphicData>
@@ -10905,8 +10905,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShutterShark</defName>
-    <label>shutter shark</label>
-    <description>A black shark, sleek as a camera body, with a round dark eye like a lens that opens and shuts with a click, that hunts the drowned photographer's studio at night and strikes in the flash, when nobody can see. A flash blinds everything but it: it shuts its eye, and after a flash, a jelly's or a camera's, it sees twice as far.\n\nFound nowhere but the cesspit. Dense and dark; it keeps well. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <label>shutter owl</label>
+    <description>An eagle owl as big as a man, black-brown and mottled as an old camera body, with ear tufts and two huge orange eyes ringed in black and grey like lenses in their barrels, that shut, when it blinks, with a click, like a shutter. It hunts the drowned photographer's studio at night and strikes in the flash, when nobody can see: a flash blinds everything but it, for it shuts its eyes, and after a flash, an ostracod's or a camera's, it sees twice as far. It reads negatives. Its talons do not let go.\n\nFound nowhere but the cesspit. Dense and dark; tastes of developer. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShutterShark</texPath>
     </graphicData>
@@ -10917,8 +10917,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SepiaWhale</defName>
-    <label>sepia whale</label>
-    <description>A vast whale all in browns and creams, faded and speckled like an old print, a little blurred at the edges, that very rarely comes into the drowned photographer's studio, and is not so much a whale as a photograph of one, very old, of a whale that was somewhere once. Everything near it goes brown and cream at the edges, divers too, and they find themselves, for a moment, inside an old photograph.\n\nFound nowhere but the cesspit. Mellow and old; it tastes of a summer long ago. Found nowhere but the drowned photographer's studio, very rarely, below the unbottom.</description>
+    <label>sepia thylacine</label>
+    <description>A thylacine, the striped wolf that is not a wolf, as big as a cart and all in browns and creams, faded and speckled like an old print and a little blurred at the edges, that very rarely comes pacing into the drowned photographer's studio, up and down, up and down, as the last one did in its cage, and is not so much a thylacine as a photograph of one, very old, of one that was somewhere once. Everything near it goes brown and cream at the edges, divers too, and they find themselves, for a moment, inside an old photograph.\n\nFound nowhere but the cesspit. You would have to be a monster; and there are none left to be one to. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaWhale</texPath>
     </graphicData>
@@ -19675,21 +19675,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>seeing spots</label>
-        <description>A jelly went off in my face in the drowned studio like a flashbulb. I can still see the shape of it whenever I blink.</description>
+        <description>An ostracod went off in my face in the drowned studio like a flashbulb. I can still see the shape of it whenever I blink.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
       <li>
         <label>saved by the flash</label>
-        <description>Something was coming for me in the drowned studio, and a jelly went off like a flashbulb, and it was blinded, and so was I, and when I could see again it had gone. Saved by a photograph nobody took.</description>
+        <description>Something was coming for me in the drowned studio, and an ostracod went off like a flashbulb, and it was blinded, and so was I, and when I could see again it had gone. Saved by a photograph nobody took.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 842: a portrait fixed and framed by a darkroom cuttle (PitStudio); not built, only given -->
+  <!-- round 842: a portrait fixed and framed by a darkroom mole (PitStudio); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitFramedPortrait</defName>
     <label>framed portrait</label>
-    <description>A photograph from the drowned studio, fixed in the red light of a darkroom cuttle: deeper and sharper than it was, brown and cream and gold, in a heavy dark wooden frame with a gilt slip that was not there before. It is of a colonist, as they never were, and it looks out at the room as if it knows something about the colonist that the colonist does not.\n\nVery beautiful. Stand it in a room. Diners at a sushi bar like eating under it.</description>
+    <description>A photograph from the drowned studio, fixed in the red light of a darkroom mole's nose: deeper and sharper than it was, brown and cream and gold, in a heavy dark wooden frame with a gilt slip that was not there before. It is of a colonist, as they never were, and it looks out at the room as if it knows something about the colonist that the colonist does not.\n\nVery beautiful. Stand it in a room. Diners at a sushi bar like eating under it.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFramedPortrait</texPath>
@@ -19721,7 +19721,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>fixed in the red light</label>
-        <description>A cuttle the colour of a darkroom lamp hung over me in the drowned studio, and my photograph came out fixed, and framed. It's going on a wall at home. Me, as I never was, looking down at me, as I am.</description>
+        <description>A mole with a nose the colour of a darkroom lamp went over my pack in the drowned studio, and my photograph came out fixed, and framed. It's going on a wall at home. Me, as I never was, looking down at me, as I am.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -19733,12 +19733,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>an old photograph</label>
-        <description>The sepia whale went past me in the drowned studio and for a moment I was in an old photograph of myself as a child. The child looked right at me. I hope I was what they wanted.</description>
+        <description>The sepia thylacine went past me in the drowned studio and for a moment I was in an old photograph of myself as a child. The child looked right at me. I hope I was what they wanted.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
       <li>
         <label>an old photograph</label>
-        <description>The sepia whale went past me in the drowned studio and for a moment I was in an old photograph, and someone we lost was in it with me, alive, about to say something. I didn't hear what. I'd give anything to hear what.</description>
+        <description>The sepia thylacine went past me in the drowned studio and for a moment I was in an old photograph, and someone we lost was in it with me, alive, about to say something. I didn't hear what. I'd give anything to hear what.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -19750,7 +19750,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a group photograph</label>
-        <description>We had our photograph taken together in the drowned studio, all of us, standing very still for a very long time round a crab. We look so serious in it. We look like we belong together.</description>
+        <description>We had our photograph taken together in the drowned studio, all of us, standing very still for a very long time round a giraffe. We look so serious in it. We look like we belong together.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -19775,7 +19775,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>vintage</label>
-        <description>A snail crept over my clothes in the drowned studio and they came out faded, brown and cream, like something out of an old photograph. They look better. Everything looks better old.</description>
+        <description>A moth settled on my clothes in the drowned studio and they came out faded, brown and cream, like something out of an old photograph. They look better. Everything looks better old.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -19787,7 +19787,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>in negative</label>
-        <description>A squid in the drowned studio turned me into a negative of myself. My hands are black and my nails are white. My shadow is pale. Nothing that hunts down there could see me, and I'm not sure I could see me either.</description>
+        <description>A zebra in the drowned studio turned me into a negative of myself. My hands are black and my nails are white. My shadow is pale. Nothing that hunts down there could see me, and I'm not sure I could see me either.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
     </stages>

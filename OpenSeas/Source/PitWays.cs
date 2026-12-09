@@ -193,6 +193,13 @@ namespace OpenSeas
             { "Fish_Pit_YeastSquid", Curious },              // a piglet comes to see what you've got
             { "Fish_Pit_FlourCuttle", Dazzle },              // flour in your eyes
             { "Fish_Pit_RollingPinShark", Numb },            // flattened
+            // the drowned photographer's studio (redesign 21)
+            { "Fish_Pit_TripodCrab", Shy },                  // a giraffe lopes off, all neck and knees
+            { "Fish_Pit_FlashbulbJelly", Dazzle },           // the flash
+            { "Fish_Pit_SepiaSnail", Shed },                 // a moth leaves its scales in your hand
+            { "Fish_Pit_NegativeSquid", Alarm },             // a zebra barks and they're all off
+            { "Fish_Pit_DarkroomCuttle", Numb },             // a mole's numbing bite
+            { "Fish_Pit_ShutterShark", Grip },               // an owl's talons do not let go
         };
 
         public static int Of(Thing t)

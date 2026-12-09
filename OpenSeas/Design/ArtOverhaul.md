@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 142 of 627.
+Done: 149 of 627.
 
 ### bonyfish (75)
 
@@ -135,7 +135,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_IcesJelly
 - [x] Fish_Pit_MarbleJelly
 - [x] Fish_Pit_DoughJelly
-- [ ] Fish_Pit_FlashbulbJelly
+- [x] Fish_Pit_FlashbulbJelly
 - [ ] Fish_Pit_RoomServiceJelly
 - [ ] Fish_Pit_DiscoBallJelly
 - [ ] Fish_Pit_WaferJelly
@@ -318,7 +318,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_PopcornCrab
 - [x] Fish_Pit_TinSoldierCrab
 - [x] Fish_Pit_CrustyCrab
-- [ ] Fish_Pit_TripodCrab
+- [x] Fish_Pit_TripodCrab
 - [ ] Fish_Pit_BellhopCrab
 - [ ] Fish_Pit_RollerCrab
 - [ ] Fish_Pit_SundaeCrab
@@ -370,7 +370,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_ReelSnail
 - [x] Fish_Pit_SpinningTopSnail
 - [x] Fish_Pit_BunSnail
-- [ ] Fish_Pit_SepiaSnail
+- [x] Fish_Pit_SepiaSnail
 - [ ] Fish_Pit_DoormanSnail
 - [ ] Fish_Pit_OrganistSnail
 - [ ] Fish_Pit_SprinkleSnail
@@ -411,7 +411,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_UsheretteCuttle
 - [x] Fish_Pit_PuppetCuttle
 - [x] Fish_Pit_FlourCuttle
-- [ ] Fish_Pit_DarkroomCuttle
+- [x] Fish_Pit_DarkroomCuttle
 - [ ] Fish_Pit_ChambermaidCuttle
 - [ ] Fish_Pit_SkateKeyCuttle
 - [ ] Fish_Pit_ScoopCuttle
@@ -459,7 +459,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_NewsreelSquid
 - [x] Fish_Pit_JackInTheBoxSquid
 - [x] Fish_Pit_YeastSquid
-- [ ] Fish_Pit_NegativeSquid
+- [x] Fish_Pit_NegativeSquid
 - [ ] Fish_Pit_SleepwalkerSquid
 - [ ] Fish_Pit_CouplesSkateSquid
 - [ ] Fish_Pit_BrainFreezeSquid
@@ -647,7 +647,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_LateShowShark
 - [x] Fish_Pit_NutcrackerShark
 - [x] Fish_Pit_RollingPinShark
-- [ ] Fish_Pit_ShutterShark
+- [x] Fish_Pit_ShutterShark
 - [ ] Fish_Pit_DoNotDisturbShark
 - [ ] Fish_Pit_SpeedSkateShark
 - [ ] Fish_Pit_KnickerbockerShark
@@ -696,7 +696,7 @@ Done: 142 of 627.
 - [x] Fish_Pit_OrchidWhale
 - [x] Fish_Pit_SilverScreenWhale
 - [x] Fish_Pit_WeddingCakeWhale
-- [ ] Fish_Pit_SepiaWhale
+- [x] Fish_Pit_SepiaWhale
 - [ ] Fish_Pit_HoneymoonWhale
 - [ ] Fish_Pit_MirrorballWhale
 - [ ] Fish_Pit_NeapolitanWhale

@@ -4054,3 +4054,182 @@ def wedding_cake_swan(p, side):
         p.part([(-0.04, 0.66), (0, 0.8), (0.04, 0.66)], bill, rim=0.02)
         p.dot(0, 0.66, 0.025, knob)
 make('Fish_Pit_WeddingCakeWhale', wedding_cake_swan, 0.55)
+
+# ------------------------------------------------------------------ redesign 21 (9 Dec): the drowned photographer's studio
+def tripod_giraffe(p, side):
+    # a giraffe gone grey as a lens cap with age: a short sloping body patched dark grey on pale, a long neck held
+    # stock still, a small head with two knobbed horns, big ears, a tufted tail; stub legs braced out like a tripod's
+    pale, patch, mane, horn = C('d8d4cc'), C('6a6660'), C('5a5650'), C('3a3632')
+    rnd = __import__('random').Random(2101)
+    if side:
+        stubs(p, [(-0.4, 0.4), (0.06, 0.42)], [(-0.3, 0.38), (0.16, 0.4)], pale, (0.07, 0.1), [0.3, -0.3, 0.3, -0.3])
+        p.part(tube([(-0.5, 0.16), (-0.6, 0.34)], [0.02, 0.015]), pale, lambda d, p: p.dot(-0.6, 0.34, 0.035, mane, d), rim=0.02)
+        pts = [(rnd.uniform(-0.5, 0.36), rnd.uniform(-0.6, 0.26)) for i in range(30)]
+        merged(p, [lambda e: ell(-0.16, 0.18, 0.36 - e, 0.18 - e, -0.2, 80), lambda e: tube([(0.08, 0.06), (0.22, -0.3), (0.32, -0.6)], [0.1 - e, 0.08 - e, 0.07 - e]),
+                   lambda e: ell(0.4, -0.64, 0.14 - e, 0.07 - e, 0.3)], pale,
+               lambda d, p: [p.dot(x, y, 0.045, patch, d) for x, y in pts] + [p.line([(0.04, 0.02), (0.26, -0.56)], mane, 10, d)])
+        for x in (0.32, 0.38): p.part(tube([(x, -0.68), (x - 0.02, -0.8)], [0.012, 0.012]), horn, lambda d, p, x=x: p.dot(x - 0.02, -0.8, 0.025, horn, d), rim=0.02)
+        p.part(ell(0.26, -0.68, 0.05, 0.025, -0.4), pale, rim=0.02)
+        p.eye(0.38, -0.66, 0.016, OL, False)
+    else:
+        stubs(p, [(-0.24, -0.34), (0.24, -0.34), (-0.24, 0.06), (0.24, 0.06)], [], pale, (0.09, 0.08), [-0.6, 0.6, 0.6, -0.6])
+        p.part(tube([(0, -0.44), (0, -0.62)], [0.02, 0.015]), pale, lambda d, p: p.dot(0, -0.62, 0.035, mane, d), rim=0.02)
+        pts = [(rnd.uniform(-0.16, 0.16), rnd.uniform(-0.42, 0.7)) for i in range(30)]
+        merged(p, [lambda e: ell(0, -0.16, 0.18 - e, 0.3 - e, 0, 80), lambda e: tube([(0, 0.1), (0, 0.6)], [0.08 - e, 0.06 - e]), lambda e: ell(0, 0.7, 0.07 - e, 0.13 - e)], pale,
+               lambda d, p: [p.dot(x, y, 0.045, patch, d) for x, y in pts] + [p.line([(0, 0.1), (0, 0.56)], mane, 10, d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.64, 0.05, 0.025), pale, rim=0.02)
+            p.dot(s * 0.04, 0.62, 0.025, horn)
+make('Fish_Pit_TripodCrab', tripod_giraffe, 0.55)
+
+def flashbulb_ostracod(p, side):
+    # an ostracod, a seed shrimp: a round two-halved shell like a clear bean, a bright white heart inside it going off
+    # in a burst of light, little feathered feelers out of the gape, the rays of the flash all round
+    shell, heart, ray, feel, hinge = C('c8d8e0', 210), C('ffffff'), C('fff8d0', 200), C('a8b8c0'), C('8a9aa4')
+    for k in range(16):
+        a = k * 2 * math.pi / 16
+        p.line([(0.42 * math.cos(a), 0.42 * math.sin(a)), (0.7 * math.cos(a), 0.7 * math.sin(a))], ray, 10 if k % 2 else 5)
+    if side:
+        for k in (0, 1): p.line([(0.26, 0.1), (0.46, 0.18 + k * 0.08), (0.5, 0.3 + k * 0.04)], feel, 5)
+        def deco(d, p):
+            p.dot(0.04, 0.0, 0.16, C('fff4c0'), d); p.dot(0.04, 0.0, 0.1, heart, d)
+            p.line(ell(-0.04, -0.02, 0.3, 0.22, 0, 30, 3.5, 4.6), C('ffffff', 220), 12, d)
+        p.part(ell(0, 0, 0.36, 0.28, 0.1, 80), shell, deco, rim=0.04)
+        p.line([(-0.34, -0.06), (0.34, 0.02)], hinge, 6)
+        p.dot(0.22, -0.08, 0.03, C('1a1a1a'))
+    else:
+        for s in (-1, 1): p.line([(s * 0.08, 0.3), (s * 0.2, 0.46), (s * 0.3, 0.52)], feel, 5)
+        def deco(d, p):
+            p.dot(0, 0.0, 0.14, C('fff4c0'), d); p.dot(0, 0.0, 0.09, heart, d)
+        p.part(ell(0, 0, 0.26, 0.36, 0, 80), shell, deco, rim=0.04)
+        p.line([(0, -0.34), (0, 0.34)], hinge, 6)
+make('Fish_Pit_FlashbulbJelly', flashbulb_ostracod, 0.55)
+
+def sepia_moth(p, side):
+    # a moth in every shade of brown faded to cream at the edges like an old photograph: broad soft wings speckled and
+    # banded, a furry body, feathery feelers; at rest its wings fold back like a tent
+    wing, band, edge, body, feel = C('a8845a'), C('6a5038'), C('e8dcc0'), C('8a6a48'), C('5a4630')
+    rnd = __import__('random').Random(2103)
+    if side:
+        stubs(p, [(0.0, 0.14), (0.14, 0.14)], [], body, (0.02, 0.05), 0.3)
+        sp = [(rnd.uniform(-0.5, 0.2), rnd.uniform(-0.22, 0.06)) for i in range(16)]
+        p.part([(0.26, -0.02), (0.1, -0.26), (-0.5, -0.24), (-0.62, 0.0), (-0.4, 0.1), (0.22, 0.08)], wing,
+               lambda d, p: [p.line([(-0.58, 0.0), (-0.4, -0.2)], edge, 30, d), p.line([(-0.2, -0.22), (-0.24, 0.08)], band, 12, d), p.line([(0.02, -0.22), (0.0, 0.08)], band, 12, d)] + [p.dot(x, y, 0.015, band, d) for x, y in sp], rim=0.04)
+        p.part(ell(0.32, 0.0, 0.09, 0.08), body, rim=0.03)
+        for k in (0, 1): p.line(path(lambda u, k=k: (0.38 + 0.12 * u, -0.04 - 0.2 * u + 0.05 * k * u), 6), feel, 6)
+        p.eye(0.37, 0.0, 0.016, OL, False)
+    else:
+        for s in (-1, 1):
+            sp = [(s * rnd.uniform(0.12, 0.6), rnd.uniform(-0.3, 0.3)) for i in range(14)]
+            p.part([(s * 0.06, 0.2), (s * 0.5, 0.34), (s * 0.74, 0.18), (s * 0.66, -0.06), (s * 0.06, -0.02)], wing,
+                   lambda d, p, s=s, sp=sp: [p.line([(s * 0.7, 0.16), (s * 0.62, -0.04)], edge, 30, d), p.line([(s * 0.3, 0.3), (s * 0.3, -0.04)], band, 12, d)] + [p.dot(x, y, 0.015, band, d) for x, y in sp if y > -0.02], rim=0.04)
+            p.part([(s * 0.06, -0.02), (s * 0.5, -0.06), (s * 0.5, -0.32), (s * 0.08, -0.22)], dim(wing, 0.08),
+                   lambda d, p, s=s: p.line([(s * 0.46, -0.08), (s * 0.44, -0.3)], edge, 24, d), rim=0.04)
+            p.line(path(lambda u, s=s: (s * (0.04 + 0.14 * u), 0.3 + 0.2 * u), 6), feel, 6)
+        p.part(ell(0, 0.0, 0.07, 0.3), body, rim=0.03)
+        p.part(ell(0, 0.28, 0.07, 0.06), body, rim=0.03)
+make('Fish_Pit_SepiaSnail', sepia_moth, 0.6)
+
+def negative_zebra(p, side):
+    # a zebra in negative: black where a zebra is white and white where it is dark, stripes the wrong way round, a
+    # pale mane standing up, a pale muzzle where it should be dark, white-rimmed dark eyes; stub legs
+    black, white, muzz = C('1a1a1e'), C('f4f4f0'), C('d8d8d4')
+    if side:
+        stubs(p, [(-0.42, 0.32), (0.12, 0.32)], [(-0.34, 0.3), (0.2, 0.3)], black, (0.07, 0.1))
+        p.part(tube([(-0.56, -0.02), (-0.66, 0.16)], [0.025, 0.02]), black, lambda d, p: p.dot(-0.66, 0.18, 0.04, white, d), rim=0.02)
+        merged(p, [lambda e: ell(-0.14, 0.06, 0.44 - e, 0.22 - e, 0, 80), lambda e: tube([(0.18, 0.0), (0.36, -0.2)], [0.12 - e, 0.09 - e]), lambda e: tube([(0.36, -0.22), (0.64, -0.06)], [0.09 - e, 0.06 - e])], black,
+               lambda d, p: [p.line([(x, -0.2), (x + 0.06, 0.3)], white, 22, d) for x in (-0.48, -0.36, -0.24, -0.12, 0.0, 0.12)] + [p.line([(0.2, 0.0 - k * 0.07), (0.34, 0.04 - k * 0.08)], white, 14, d) for k in range(3)]
+                            + [p.line([(0.44, -0.2), (0.48, -0.06)], white, 10, d)])
+        p.line([(0.16, -0.12), (0.34, -0.3)], white, 24)
+        p.part(ell(0.62, -0.06, 0.07, 0.06), muzz, rim=0.03)
+        p.part([(0.32, -0.26), (0.34, -0.38), (0.4, -0.26)], black, rim=0.02)
+        p.dot(0.44, -0.16, 0.03, white); p.dot(0.44, -0.16, 0.016, black)
+    else:
+        stubs(p, [(-0.2, -0.36), (0.2, -0.36), (-0.2, 0.12), (0.2, 0.12)], [], black, (0.08, 0.08))
+        p.part(tube([(0, -0.5), (0, -0.68)], [0.025, 0.02]), black, lambda d, p: p.dot(0, -0.7, 0.04, white, d), rim=0.02)
+        merged(p, [lambda e: ell(0, -0.12, 0.2 - e, 0.42 - e, 0, 80), lambda e: tube([(0, 0.26), (0, 0.66)], [0.09 - e, 0.06 - e])], black,
+               lambda d, p: [p.line([(-0.2, y), (0.2, y + 0.04)], white, 22, d) for y in (-0.44, -0.3, -0.16, -0.02, 0.12, 0.34, 0.46)] + [p.line([(0, 0.24), (0, 0.56)], white, 14, d)])
+        p.part(ell(0, 0.68, 0.06, 0.05), muzz, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.07, 0.52, 0.03, white); p.dot(s * 0.07, 0.52, 0.016, black)
+make('Fish_Pit_NegativeSquid', negative_zebra, 0.55)
+
+def darkroom_mole(p, side):
+    # a star-nosed mole: a plump velvet-black body, great pink spade hands turned out, no eyes to speak of, a long thin
+    # tail, and on the end of its nose a star of twenty-two fleshy rays, glowing safelight red
+    velvet, hand, star, glow = C('2a2228'), C('e8a0a0'), C('e83a3a'), C('ff6a5a')
+    if side:
+        p.part(tube([(-0.38, 0.04), (-0.6, 0.1), (-0.72, 0.06)], [0.04, 0.03, 0.02]), velvet, rim=0.03)
+        stubs(p, [(-0.2, 0.2)], [(-0.12, 0.19)], hand, (0.06, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.38 - e, 0.2 - e, 0, 80), lambda e: tube([(0.3, 0.02), (0.46, 0.04)], [0.12 - e, 0.06 - e])], velvet,
+               lambda d, p: p.line(ell(-0.1, -0.06, 0.26, 0.1, 0, 14, 3.4, 4.6), C('4a4248'), 20, d))
+        p.part(ell(0.18, 0.18, 0.12, 0.07, -0.3), hand, lambda d, p: [p.line([(0.12 + k * 0.04, 0.2), (0.14 + k * 0.04, 0.26)], dim(hand, 0.3), 4, d) for k in range(4)], rim=0.03)
+        for k in range(11):
+            a = -math.pi / 2 + k * math.pi / 10
+            p.part(ell(0.54 + 0.08 * math.cos(a), 0.04 + 0.08 * math.sin(a), 0.06, 0.024, a, 12), star, rim=0.01)
+        p.dot(0.55, 0.04, 0.045, glow)
+    else:
+        p.part(tube([(0, -0.38), (0.04, -0.6), (0, -0.72)], [0.04, 0.03, 0.02]), velvet, rim=0.03)
+        stubs(p, [(-0.16, -0.24), (0.16, -0.24)], [], hand, (0.06, 0.05))
+        for s in (-1, 1): p.part(ell(s * 0.24, 0.14, 0.13, 0.08, s * 0.5), hand, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.04, 0.2 - e, 0.36 - e, 0, 80), lambda e: tube([(0, 0.3), (0, 0.44)], [0.1 - e, 0.05 - e])], velvet)
+        for k in range(22):
+            a = k * 2 * math.pi / 22
+            p.part(ell(0.085 * math.cos(a), 0.54 + 0.085 * math.sin(a), 0.06, 0.022, a, 12), star, rim=0.01)
+        p.dot(0, 0.54, 0.05, glow)
+make('Fish_Pit_DarkroomCuttle', darkroom_mole, 0.6)
+
+def shutter_owl(p, side):
+    # an eagle owl black-brown as a camera body: a great round head with two huge orange eyes like lenses ringed in
+    # black and grey like a lens barrel, ear tufts, a hooked black beak, mottled breast, wings folded; stub talons
+    body, mott, ring, lens, beak = C('3a3028'), C('6a5a48'), C('8a8a90'), C('f08a1a'), C('1a1a1a')
+    rnd = __import__('random').Random(2106)
+    mt = [(rnd.uniform(-0.25, 0.25), rnd.uniform(-0.1, 0.4)) for i in range(26)]
+    if side:
+        stubs(p, [(0.0, 0.5)], [(0.08, 0.48)], C('8a7a60'), (0.06, 0.05))
+        p.part([(-0.2, 0.3), (-0.5, 0.5), (-0.4, 0.56), (-0.1, 0.42)], body, rim=0.04)
+        merged(p, [lambda e: ell(-0.02, 0.18, 0.24 - e, 0.34 - e, 0, 80), lambda e: ell(0.06, -0.26, 0.24 - e, 0.22 - e)], body,
+               lambda d, p: [p.line([(x, y), (x + 0.02, y + 0.04)], mott, 8, d) for x, y in mt])
+        p.part(ell(-0.06, 0.18, 0.18, 0.28, 0.15, 60), dim(body, 0.15), lambda d, p: [p.line([(-0.2, y), (0.06, y + 0.03)], mott, 8, d) for y in (0.0, 0.12, 0.24)], rim=0.04)
+        p.part([(-0.04, -0.4), (-0.02, -0.58), (0.06, -0.42)], body, rim=0.03)
+        p.part(ell(0.22, -0.26, 0.1, 0.11), ring, rim=0.03)
+        p.dot(0.24, -0.26, 0.075, lens); p.dot(0.25, -0.26, 0.035, beak); p.dot(0.22, -0.29, 0.015, C('ffffff'))
+        p.part([(0.26, -0.16), (0.34, -0.12), (0.28, -0.04)], beak, rim=0.02)
+    else:
+        stubs(p, [(-0.1, 0.26), (0.1, 0.26)], [], C('8a7a60'), (0.05, 0.05))
+        p.part([(-0.12, -0.4), (0, -0.66), (0.12, -0.4)], body, rim=0.04)
+        merged(p, [lambda e: ell(0, -0.1, 0.3 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.3, 0.26 - e, 0.22 - e)], body,
+               lambda d, p: [p.line([(x, y - 0.4), (x + 0.02, y - 0.36)], mott, 8, d) for x, y in mt])
+        for s in (-1, 1):
+            p.part(ell(s * 0.2, -0.16, 0.12, 0.3, s * 0.15, 60), dim(body, 0.15), lambda d, p, s=s: [p.line([(s * 0.12, y), (s * 0.28, y + 0.03)], mott, 8, d) for y in (-0.3, -0.16, -0.02)], rim=0.04)
+            p.part([(s * 0.14, 0.46), (s * 0.2, 0.62), (s * 0.24, 0.44)], body, rim=0.03)
+            p.part(ell(s * 0.12, 0.32, 0.1, 0.1), ring, rim=0.03)
+            p.dot(s * 0.12, 0.32, 0.07, lens); p.dot(s * 0.12, 0.32, 0.033, beak); p.dot(s * 0.1, 0.35, 0.014, C('ffffff'))
+        p.part([(-0.04, 0.24), (0, 0.16), (0.04, 0.24)], beak, rim=0.02)
+make('Fish_Pit_ShutterShark', shutter_owl, 0.55)
+
+def sepia_thylacine(p, side):
+    # a thylacine, all in browns and creams like an old print: a long lean dog-shaped body, dark stripes across the
+    # back and haunches, a stiff thick tail running straight out of the body, a long head with a jaw that opens very
+    # wide, rounded upright ears; speckled with the grain of an old photograph; stub legs
+    fur, stripe, cream, grain = C('b89a70'), C('5a4430'), C('e8dcc0'), C('8a7458')
+    rnd = __import__('random').Random(2107)
+    gr = [(rnd.uniform(-0.6, 0.7), rnd.uniform(-0.3, 0.3)) for i in range(40)]
+    if side:
+        stubs(p, [(-0.36, 0.28), (0.18, 0.28)], [(-0.28, 0.26), (0.26, 0.26)], fur, (0.07, 0.09))
+        p.part(tube([(-0.5, 0.0), (-0.72, 0.06), (-0.86, 0.12)], [0.07, 0.045, 0.02]), fur, rim=0.03)
+        merged(p, [lambda e: ell(-0.1, 0.04, 0.44 - e, 0.18 - e, 0, 80), lambda e: ell(0.42, -0.04, 0.16 - e, 0.12 - e), lambda e: tube([(0.5, -0.02), (0.74, 0.04)], [0.09 - e, 0.05 - e])], fur,
+               lambda d, p: [p.line([(x, -0.14), (x + 0.04, 0.06)], stripe, 18, d) for x in (-0.48, -0.38, -0.28, -0.18, -0.08)] + [p.line([(-0.4, 0.16), (0.3, 0.16)], cream, 40, d), p.line([(0.5, 0.06), (0.74, 0.08)], cream, 20, d)]
+                            + [p.dot(x, y, 0.01, grain, d) for x, y in gr])
+        p.part(ell(0.38, -0.18, 0.045, 0.07), fur, rim=0.03)
+        p.line([(0.52, 0.04), (0.74, 0.06)], OL, 4)
+        p.eye(0.5, -0.06, 0.018, OL, False)
+        p.dot(0.75, 0.04, 0.02, stripe)
+    else:
+        stubs(p, [(-0.2, -0.3), (0.2, -0.3), (-0.2, 0.18), (0.2, 0.18)], [], fur, (0.08, 0.07))
+        p.part(tube([(0, -0.5), (0, -0.7), (0, -0.86)], [0.07, 0.045, 0.02]), fur, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.08, 0.17 - e, 0.44 - e, 0, 80), lambda e: ell(0, 0.42, 0.12 - e, 0.14 - e), lambda e: tube([(0, 0.5), (0, 0.72)], [0.08 - e, 0.05 - e])], fur,
+               lambda d, p: [p.line([(-0.17, y), (0.17, y + 0.03)], stripe, 18, d) for y in (-0.48, -0.38, -0.28, -0.18, -0.08)] + [p.dot(y * 0.25, x * 0.7, 0.01, grain, d) for x, y in gr])
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.34, 0.04, 0.06), fur, rim=0.03)
+            p.eye(s * 0.06, 0.46, 0.016, OL, False)
+make('Fish_Pit_SepiaWhale', sepia_thylacine, 0.55)

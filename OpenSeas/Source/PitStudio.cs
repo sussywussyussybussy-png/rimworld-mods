@@ -1,48 +1,50 @@
 // THE DROWNED PHOTOGRAPHER'S STUDIO (round 840), a stratum below the unbottom. A portrait studio sunk whole: dark
 // polished boards (OS_PitStudioBoards) under painted backdrops gone soft with the water, a velvet chair, a potted palm,
 // and big wooden portrait cameras on tripods (OS_PitFeature_PortraitCamera) with black cloths over their backs, their
-// brass lenses all turned on the chair. On the walls, in frames, photographs of people nobody knows. By day tripod crabs
-// stand stock still among the stands, flashbulb jellies drift and go off, and sepia snails fade everything they creep
-// over; at night negative squid hang among the drying prints, darkroom cuttles glow red over the trays, and the shutter
-// shark hunts in the flash. Very rarely the sepia whale comes in, which is not so much a whale as a photograph of one.
+// brass lenses all turned on the chair. On the walls, in frames, photographs of people nobody knows. By day tripod giraffes
+// stand stock still among the stands, flashbulb ostracods drift and go off, and sepia moths fade everything they
+// settle on; at night negative zebras stand among the drying prints, darkroom moles glow red over the trays, and the
+// shutter owl hunts in the flash. Very rarely the sepia thylacine comes in, which is not so much a thylacine as a
+// photograph of one.
+// Redesign 21 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - SITTING FOR A PORTRAIT (round 840). A diver who stands at a camera (within Reach) CameraLooks looks sits for a
 //    portrait, once a dive each (satForPortrait): the cloth lifts by itself, a flash, and a photograph slides out of the
 //    back of the camera, already developed, and it is of the diver, but as they never were: one of Portraits, one the
 //    colony has not been given yet if any (PitLog.portraitsTaken). They keep it: OS_PitPhotograph, new art.
 //    OS_PitThought_SatForAPortrait (+3). ErrorOnce 81224179.
-//  - THE FLASH (round 841). By day each flashbulb jelly, once a dive (flashGone), goes off when a diver comes within
+//  - THE FLASH (round 841). By day each flashbulb ostracod, once a dive (flashGone), goes off when a diver comes within
 //    FlashReach of it: a white flash and a pop. The diver is dazzled (stunned FlashStunDiver ticks), but so is every wild
 //    creature within FlashBlind cells, for FlashStunHunter ticks, and any of them that was hunting loses the trail and
 //    gives up the hunt. OS_PitThought_Flashbulb stage 1 (+2, saved by the flash) if a hunter was dazzled, else stage 0
 //    (-1, seeing spots).
-//  - THE DARKROOM (round 842). At night a darkroom cuttle that comes within FixReach of a diver carrying a photograph from
-//    the studio, once a dive each (photoFixed), drifts over it glowing red, like a safelight over a tray, and fixes it:
+//  - THE DARKROOM (round 842). At night a darkroom mole that comes within FixReach of a diver carrying a photograph from
+//    the studio, once a dive each (photoFixed), goes over it with its nose glowing red, like a safelight over a tray, and fixes it:
 //    the photograph is gone, and in its place a framed portrait, OS_PitFramedPortrait (new art), a minified piece of
 //    furniture for home, beautiful (Beauty). PitLog.portraitsFramed. OS_PitThought_RedLight (+2).
-//  - AN OLD PHOTOGRAPH (round 843). A diver within SepiaReach of the sepia whale and in sight of it, once a dive each
+//  - AN OLD PHOTOGRAPH (round 843). A diver within SepiaReach of the sepia thylacine and in sight of it, once a dive each
 //    (sepiaSeen), goes brown and cream at the edges, like everything near it, and for a moment is inside an old
 //    photograph: of a colonist who died (PitStage.Mourned), as they were, OS_PitThought_OldPhotograph stage 1 (+4); or,
 //    if there is nobody to mourn, of the diver themselves as a child, by their childhood backstory, stage 0 (+3).
 //  - THE GROUP PHOTOGRAPH (round 844). By day, once a dive (groupTaken), when every diver on the layer, at least two,
-//    stands within GroupReach of the same tripod crab, it braces its legs and holds very still, and so do they, a long
+//    stands within GroupReach of the same tripod giraffe, it braces its legs and holds very still, and so do they, a long
 //    exposure (each stunned GroupHold ticks): a group photograph. Every diver gets a photograph (OS_PitPhotograph,
-//    which a darkroom cuttle will frame), OS_PitThought_GroupPhoto (+3), and thinks the better of every other diver in
+//    which a darkroom mole will frame), OS_PitThought_GroupPhoto (+3), and thinks the better of every other diver in
 //    it (OS_PitThought_InThePhotoWithMe, an opinion memory, +5 for 10 days). PitLog.groupPhotos.
-//  - IN THE FLASH (round 845). The shutter shark is the one thing the flash does not blind: when a flashbulb jelly goes
-//    off, a shutter shark within FlashBlind shuts its lens-eye with a click (it is not stunned and does not give up a
-//    hunt), and for ShutterTicks after any flash on the layer (shutterUntil) every shutter shark sees ShutterSight times
+//  - IN THE FLASH (round 845). The shutter owl is the one thing the flash does not blind: when a flashbulb ostracod goes
+//    off, a shutter owl within FlashBlind shuts its great eyes with a click (it is not stunned and does not give up a
+//    hunt), and for ShutterTicks after any flash on the layer (shutterUntil) every shutter owl sees ShutterSight times
 //    as far, in the white afterglow when nothing else can see (PitStudio.InTheFlash, in PitHunt's sight check). The
-//    flash's message says so when one heard it. Since the jellies are day life and the sharks night life and they only
+//    flash's message says so when one heard it. Since the ostracods are day life and the owls night life and they only
 //    meet in the changeover hours, a camera's flash counts too: a diver who sits for a portrait at night sets off the
-//    afterglow (shutterUntil), and the shutter sharks come looking.
-//  - VINTAGE (round 846). By day a sepia snail that comes within SnailReach of a diver, once a dive each (sepiaFaded),
-//    creeps over the plainest thing they are wearing that has a quality (the lowest quality, Legendary excepted) and
+//    afterglow (shutterUntil), and the shutter owls come looking.
+//  - VINTAGE (round 846). By day a sepia moth that comes within SnailReach of a diver, once a dive each (sepiaFaded),
+//    settles on the plainest thing they are wearing that has a quality (the lowest quality, Legendary excepted) and
 //    fades it to sepia: it is a step finer (quality +1), as old things are, and older (VintageWear of its hit points
-//    gone). OS_PitThought_Vintage (+1). A diver wearing nothing it can fade is only crept over.
-//  - IN NEGATIVE (round 847). At night a negative squid that comes within NegativeReach of a diver, once a dive each
+//    gone). OS_PitThought_Vintage (+1). A diver wearing nothing it can fade is only settled on.
+//  - IN NEGATIVE (round 847). At night a negative zebra that comes within NegativeReach of a diver, once a dive each
 //    (negativeTurned), turns them inside out, like itself: for NegativeTicks they are a negative, dark where they were
 //    pale and pale where they were dark (inverted, diver -> until), and in the dark of the studio hunters take them for a
-//    gap in the dark and do not start after them (PitStudio.InNegative, in PitHunt), all but the shutter shark, which
+//    gap in the dark and do not start after them (PitStudio.InNegative, in PitHunt), all but the shutter owl, which
 //    reads negatives. OS_PitThought_InNegative (-1).
 //  - A FACE ON THE WALL (round 848). Framed portraits (round 842) within a sushi bar's stock radius are a face on the
 //    wall for the diners: FaceStars, and FacePerFrame more for every frame there, at most FaceMax; the review names one
@@ -198,13 +200,13 @@ namespace OpenSeas
                 {
                     FishPawn f = all[i] as FishPawn;
                     if (f == null || f == jelly || f.Dead || f.Faction != null || !f.Position.InHorDistOf(jelly.Position, FlashBlind)) continue;
-                    if (f.Fish != null && f.Fish.defName == SharkDef) { clicked = true; continue; }     // the shutter shark shuts its eye (round 845)
+                    if (f.Fish != null && f.Fish.defName == SharkDef) { clicked = true; continue; }     // the shutter owl shuts its eye (round 845)
                     try { if (f.stances != null && f.stances.stunner != null) f.stances.stunner.StunFor(FlashStunHunter, jelly, false, false); } catch { }
                     if (f.InMentalState && f.MentalState != null) { f.MentalState.RecoverFromState(); dazzled++; }
                 }
                 PitThoughts.Give(diver, "OS_PitThought_Flashbulb", dazzled > 0 ? 1 : 0);
                 MoteMaker.ThrowText(jelly.DrawPos, map, "*FLASH* *pop*", 5f);
-                Messages.Message("A flashbulb jelly went off in " + diver.LabelShort + "'s face in the drowned studio, a white flash that filled the whole room and then a pop, and for a moment they could see nothing at all but the shape of it." + (dazzled > 0 ? " Neither could anything else. When the spots cleared, whatever had been coming after them had lost the trail and given up." : "") + (clicked ? " But somewhere close, in the middle of the flash, something went click, like a shutter, and when the white went out of the room it was looking straight at them." : ""), new LookTargets(diver), dazzled > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A flashbulb ostracod went off in " + diver.LabelShort + "'s face in the drowned studio, a white flash that filled the whole room and then a pop, and for a moment they could see nothing at all but the shape of it." + (dazzled > 0 ? " Neither could anything else. When the spots cleared, whatever had been coming after them had lost the trail and given up." : "") + (clicked ? " But somewhere close, in the middle of the flash, something went click, like a shutter, and when the white went out of the room it was looking straight at them." : ""), new LookTargets(diver), dazzled > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -234,7 +236,7 @@ namespace OpenSeas
                 if (log != null) log.portraitsFramed++;
                 PitThoughts.Give(p, "OS_PitThought_RedLight");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a red glow*", 4f);
-                Messages.Message("A darkroom cuttle drifted down out of the dark of the drowned studio and hung over " + p.LabelShort + ", glowing deep red, like the safelight over a developing tray, and the photograph in their pack grew warm, and when they took it out it was fixed: deeper, sharper, done, and in a heavy dark frame that had not been there before. A portrait for a wall at home." + (log != null ? " (" + log.portraitsFramed + " framed.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A darkroom mole came up out of the boards of the drowned studio and went over " + p.LabelShort + "'s pack, the star on the end of its nose glowing deep red, like the safelight over a developing tray, and the photograph in their pack grew warm, and when they took it out it was fixed: deeper, sharper, done, and in a heavy dark frame that had not been there before. A portrait for a wall at home." + (log != null ? " (" + log.portraitsFramed + " framed.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -256,13 +258,13 @@ namespace OpenSeas
                 if (dead != null)
                 {
                     PitThoughts.Give(p, "OS_PitThought_OldPhotograph", 1);
-                    text = "The sepia whale turned slowly in the drowned studio, and everything near it went brown and cream and soft at the edges, " + p.LabelShort + " too, and for a moment they were inside an old photograph, and " + dead.LabelShort + " was in it with them, alive, exactly as they were, squinting into a sun, about to say something. Then the whale moved on, and the colour came back, and " + dead.LabelShort + " did not.";
+                    text = "The sepia thylacine paced slowly past in the drowned studio, and everything near it went brown and cream and soft at the edges, " + p.LabelShort + " too, and for a moment they were inside an old photograph, and " + dead.LabelShort + " was in it with them, alive, exactly as they were, squinting into a sun, about to say something. Then the thylacine paced on, and the colour came back, and " + dead.LabelShort + " did not.";
                 }
                 else
                 {
                     PitThoughts.Give(p, "OS_PitThought_OldPhotograph", 0);
                     string child = p.story != null && p.story.Childhood != null ? p.story.Childhood.TitleShortFor(p.gender) : null;
-                    text = "The sepia whale turned slowly in the drowned studio, and everything near it went brown and cream and soft at the edges, " + p.LabelShort + " too, and for a moment they were inside an old photograph, and in it they were a child" + (string.IsNullOrEmpty(child) ? "" : ("aeiou".IndexOf(char.ToLower(child[0])) >= 0 ? ", an " : ", a ") + child.ToLower() + ", just as they were then") + ", looking straight out at themselves, as if to ask how it all turned out.";
+                    text = "The sepia thylacine paced slowly past in the drowned studio, and everything near it went brown and cream and soft at the edges, " + p.LabelShort + " too, and for a moment they were inside an old photograph, and in it they were a child" + (string.IsNullOrEmpty(child) ? "" : ("aeiou".IndexOf(char.ToLower(child[0])) >= 0 ? ", an " : ", a ") + child.ToLower() + ", just as they were then") + ", looking straight out at themselves, as if to ask how it all turned out.";
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a long time ago*", 5f);
                 Messages.Message(text, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
@@ -303,7 +305,7 @@ namespace OpenSeas
                 PitLog log = PitLog.Get;
                 if (log != null) log.groupPhotos++;
                 MoteMaker.ThrowText(crabs[c].DrawPos, map, "*nobody move*", 5f);
-                Messages.Message("A tripod crab in the drowned studio braced its long legs and went very still, and somehow " + string.Join(", ", names.ToArray()) + " were all standing round it, and somehow they knew to go still too, and they held it, a long time, the way people used to have to, nobody breathing, until something far off said, there. Each of them found a photograph in their pack afterwards, all of them together, standing very straight, not smiling, in a studio none of them would ever have chosen. They look like a family.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A tripod giraffe in the drowned studio braced its long legs and went very still, and somehow " + string.Join(", ", names.ToArray()) + " were all standing round it, and somehow they knew to go still too, and they held it, a long time, the way people used to have to, nobody breathing, until something far off said, there. Each of them found a photograph in their pack afterwards, all of them together, standing very straight, not smiling, in a studio none of them would ever have chosen. They look like a family.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -332,13 +334,13 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*fading*", 3f);
                 if (plain == null)
                 {
-                    Messages.Message("A sepia snail crept slowly over " + p.LabelShort + " in the drowned studio, and everything it passed over went a little brown, a little faded, and then, when it had gone, came back.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("A sepia moth fluttered slowly over " + p.LabelShort + " in the drowned studio, and everything it settled on went a little brown, a little faded, and then, when it had gone, came back.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 pq.SetQuality(pq.Quality + 1, ArtGenerationContext.Colony);
                 if (plain.def.useHitPoints) plain.HitPoints = Math.Max(1, plain.HitPoints - (int)(plain.MaxHitPoints * VintageWear));
                 PitThoughts.Give(p, "OS_PitThought_Vintage");
-                Messages.Message("A sepia snail crept slowly over " + p.LabelShort + "'s " + plain.def.label + " in the drowned studio, and where it went the colour went brown and cream and soft, like something in an old photograph, and when it had gone it stayed that way: older, a little worn, and somehow finer than it was (" + pq.Quality.GetLabel() + " now). Vintage.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A sepia moth settled softly on " + p.LabelShort + "'s " + plain.def.label + " in the drowned studio, and where it went the colour went brown and cream and soft, like something in an old photograph, and when it had gone it stayed that way: older, a little worn, and somehow finer than it was (" + pq.Quality.GetLabel() + " now). Vintage.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -359,11 +361,11 @@ namespace OpenSeas
                 mem.inverted[p.thingIDNumber] = now + NegativeTicks;
                 PitThoughts.Give(p, "OS_PitThought_InNegative");
                 MoteMaker.ThrowText(s.DrawPos, map, "*inside out*", 4f);
-                Messages.Message("A negative squid hung in front of " + p.LabelShort + " among the drying prints in the drowned studio, black where a squid should be pale, its white eyes looking, and when it went " + p.LabelShort + " was like it: a negative of themselves, dark where they had been pale and pale where they had been dark. For an hour the things that hunt in the dark will take them for a hole in it, and pass by. All but one, that reads negatives.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A negative zebra stood in front of " + p.LabelShort + " among the drying prints in the drowned studio, black where a zebra should be white and white where it should be black, its pale eyes looking, and when it went " + p.LabelShort + " was like it: a negative of themselves, dark where they had been pale and pale where they had been dark. For an hour the things that hunt in the dark will take them for a hole in it, and pass by. All but one, that reads negatives.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
-        // a diver in negative is a gap in the dark: no hunter but a shutter shark starts after them
+        // a diver in negative is a gap in the dark: no hunter but a shutter owl starts after them
         public static bool InNegative(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null) return false;

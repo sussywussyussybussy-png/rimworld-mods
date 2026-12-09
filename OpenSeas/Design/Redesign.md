@@ -197,6 +197,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - rabbit: flour rabbit (bakery; the moon hare is a sea hare)
 - rhinoceros: rolling pin rhinoceros (bakery)
 - swan: wedding cake swan (bakery)
+- giraffe: tripod giraffe (studio)
+- ostracod (seed shrimp): flashbulb ostracod (studio; the tick firefly and firefly squid are the other flashers)
+- moth (a true moth): sepia moth (studio; the mirror sea moth is a fish and the moth sea butterfly a sea snail)
+- zebra: negative zebra (studio)
+- mole (star-nosed): darkroom mole (studio)
+- owl (eagle owl): shutter owl (studio)
+- thylacine: sepia thylacine (studio)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -213,7 +220,7 @@ flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), o
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
 (eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
-gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike), oarfish, barracuda (scald barracuda), scorpion (bone scorpion), sea pig (a sea cucumber), moon hare (a sea hare).
+gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike), oarfish, barracuda (scald barracuda), scorpion (bone scorpion), sea pig (a sea cucumber), moon hare (a sea hare), firefly (tick firefly), firefly squid, tiger shark (menagerie tiger shark).
 
 ## The floors
 
@@ -242,7 +249,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned cinema** (redesign 18, 9 Dec): popcorn earwig (still pinches the hand that reaches for popcorn), ices cone worm (an ice-cream-cone worm; comes round at the interval), reel millipede (coils up like a reel; leads up to the projection room), newsreel parrot (an African grey; reads the colony's news), usherette lanternfly (its lit snout for a torch), late show tarpon (the hunter; takes the ones out of their seats), silver screen gorilla (the rare one; the films play on its silver back)
 - [x] **the drowned toyshop** (redesign 19, 9 Dec): tin soldier ant (the escort), marble volvox (the marbles you slip on, or keep), spinning top phalarope, jack-in-the-box meerkat (springs up and shrieks; hunters hear), puppet chameleon (walks in jerks as if on strings), nutcracker hyena (the hunter; feed it a nut), teddy koala (the rare one; pick it and a teddy is left)
 - [x] **the drowned bakery** (redesign 20, 9 Dec): crusty sparrow (the crumbs; the hidden oven), dough camel (rises under a diver in danger), bun hedgehog (sticky buns), yeast piglet (breathes on the bread), flour rabbit (flours a diver), rolling pin rhinoceros (the hunter; follows white footprints by smell), wedding cake swan (the rare one; cut by two together)
-- [ ] **the drowned photographer's studio** (Studio): TripodCrab (tripod crab), FlashbulbJelly (flashbulb jelly), SepiaSnail (sepia snail), NegativeSquid (negative squid), DarkroomCuttle (darkroom cuttle), ShutterShark (shutter shark), SepiaWhale (sepia whale)
+- [x] **the drowned photographer's studio** (redesign 21, 9 Dec): tripod giraffe (the group photograph), flashbulb ostracod (the flash), sepia moth (vintage), negative zebra (in negative), darkroom mole (a star-nosed mole; fixes and frames), shutter owl (the hunter; sees in the flash, reads negatives), sepia thylacine (the rare one; an old photograph of one)
 - [ ] **the drowned grand hotel** (Hotel): BellhopCrab (bellhop crab), RoomServiceJelly (room-service jelly), DoormanSnail (doorman snail), SleepwalkerSquid (sleepwalker squid), ChambermaidCuttle (chambermaid cuttle), DoNotDisturbShark (do-not-disturb shark), HoneymoonWhale (honeymoon whale)
 - [ ] **the drowned roller rink** (Rink): RollerCrab (roller crab), DiscoBallJelly (disco-ball jelly), OrganistSnail (organist snail), CouplesSkateSquid (couples-skate squid), SkateKeyCuttle (skate-key cuttle), SpeedSkateShark (speed-skate shark), MirrorballWhale (mirrorball whale)
 - [ ] **the drowned ice-cream parlour** (Parlour): SundaeCrab (sundae crab), WaferJelly (wafer jelly), SprinkleSnail (sprinkle snail), BrainFreezeSquid (brain-freeze squid), ScoopCuttle (scoop cuttle), KnickerbockerShark (knickerbocker shark), NeapolitanWhale (neapolitan whale)
