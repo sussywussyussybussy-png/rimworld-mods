@@ -32,6 +32,11 @@
 //    heavy and all at once, and like a ball it cannot turn. When it comes within RollReach of a diver who is on the move,
 //    the diver steps aside, and it goes straight on past them RollPast cells and into whatever is there, stunned for
 //    RollStun ticks. A diver who stands still is a pin. Each shark only once every RollCool ticks (rolledAt).
+//  - THE PERFECT GAME (round 977). The first time a diver comes within WhaleReach of the perfect-game whale in a dive
+//    (perfectSeen), it goes the whole length of the alley in one long, straight, perfect roll, and every pin at the end of
+//    every lane goes down at once, and every scoreboard chalks up a strike in its last frame: every diver on the layer
+//    reads one, one each, one the colony has not finished yet if any (the quickest way through the sixteen), and
+//    finishes it. FrameJoy and OS_PitThought_LastFrame for each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -44,7 +49,7 @@ namespace OpenSeas
     public static class PitLanes
     {
         public const string Key = "Lanes", LaneDef = "OS_PitFeature_BowlingLane", Floor = "OS_PitLanesMaple", WhaleDef = "Fish_Pit_PerfectGameWhale";
-        public const float Reach = 2f, FrameJoy = 0.15f;
+        public const float Reach = 2f, FrameJoy = 0.15f, WhaleReach = 6f;
         public const int LaneLooks = 2;
         public const string GutterDef = "Fish_Pit_GutterEel";
         public const float GutterReach = 2.5f, GutterDanger = 8f;
@@ -93,6 +98,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.perfectSeen) PerfectGame(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LaneDef);
             if (def == null) return;
             List<Thing> lanes = map.listerThings.ThingsOfDef(def);
@@ -137,6 +143,33 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_LastFrame");
             MoteMaker.ThrowText(lane.DrawPos, map, "*CRASH*", 5f);
             Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the perfect game (round 977)
+        static void PerfectGame(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.perfectSeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.gamesFinished.Contains(Whose(i));
+                    if (isNew) log.gamesFinished.Add(Whose(i));
+                    read.Add(p.LabelShort + " finished the game of " + Whose(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FrameJoy;
+                    PitThoughts.Give(p, "OS_PitThought_LastFrame");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a perfect game*", 6f);
+                Messages.Message("The perfect-game whale went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- the gutter (round 971)
