@@ -20481,6 +20481,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 979: the alley's skittles, given at the last game (PitLanes, Building_PitHomeSkittles); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeSkittles</defName>
+    <label>alley's skittles</label>
+    <description>Nine little maple pins with red bands round their necks, standing in a diamond on a scuffed board, and a ball the size of an apple in a cup at one end: a set of skittles that turned up in the ball rack of the drowned bowling alley on the night the last game was finished, as if somebody had left it out for whoever came next.\n\nEvery evening after supper, if two or more are about in its room, they play a game, and the house record is chalked on the underside of the board.</description>
+    <thingClass>OpenSeas.Building_PitHomeSkittles</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeSkittles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>5</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>650</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastGame</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last game</label>
+        <description>They say every pin in the drowned bowling alley stood up at once, and the last game on the last scoreboard, the one with the name rubbed out, has our name on it now, and a strike in every frame.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last game</label>
+        <description>Every pin on every lane stood up at once, like the whole alley taking a breath, and somebody chalked our name on the last game of the night the water came. I watched them write it.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Skittles</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a game of skittles</label>
+        <description>We played skittles after supper with the set from the drowned bowling alley. Nobody minded who won.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the house record</label>
+        <description>I set the house record at skittles tonight, and it is chalked on the board for everyone to see.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 969: the broker's keys, given at the last pledge (PitPawnshop, Building_PitHomeKeys); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeKeys</defName>

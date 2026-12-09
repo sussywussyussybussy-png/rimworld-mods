@@ -41,6 +41,15 @@
 //    tenpin crab knocked down in a strike (pinsDown), once a dive each diver (pinsSet), stands it and every other
 //    knocked-down one within SetGather of it back up in a triangle, as the pin boys did, and they stay: they can take
 //    another strike. SetJoy recreation.
+//  - THE LAST GAME (round 979, the bowling alley finished). When the colony has finished all sixteen games
+//    (PitLog.gamesFinished), the next time a diver is on the layer every pin on every lane stands up at once, and every
+//    scoreboard is wiped clean, and the name on the last one, the game of the night the water came, the one rubbed out,
+//    is chalked in again: the colony's. Every hunt on the layer ends; every diver there has their recreation filled; every
+//    colonist has OS_PitThought_LastGame (+6 there, +3 elsewhere); a letter; and the diver who came in first is given the
+//    alley's skittles, OS_PitHomeSkittles (Building_PitHomeSkittles, new art): every evening at PlayHour, if two or more
+//    are awake in its room, they play a game of skittles, PlayJoy recreation each, and OS_PitThought_Skittles (+2), or +3
+//    for whoever beats the house record, which it keeps. From then on nothing hunts in the bowling alley
+//    (PitLanes.Closed, in PitHunt). PitLog.lanesClosed. ErrorOnce 81224255.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -72,6 +81,7 @@ namespace OpenSeas
         public const float RollReach = 2.5f;
         public const int RollPast = 8, RollStun = 240, RollCool = 1200;
         public const float SetReach = 2f, SetGather = 6f, SetJoy = 0.1f;
+        public const string HomeDef = "OS_PitHomeSkittles";
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -103,6 +113,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.lanesClosed && fin.gamesFinished.Count >= Games.Length) { LastGame(map, fin); return; }
             if (!mem.perfectSeen) PerfectGame(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LaneDef);
             if (def == null) return;
@@ -149,6 +161,47 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_LastFrame");
             MoteMaker.ThrowText(lane.DrawPos, map, "*CRASH*", 5f);
             Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the last game (round 979)
+        static void LastGame(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.lanesClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.LastGame: " + e, 81224255); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastGame", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last game*", 6f);
+            Find.LetterStack.ReceiveLetter("The last game", col + " has finished every game on the scoreboards of the drowned bowling alley now, from the Tuesday ladies' league final to the county champion's record, and bowled the last frame of every one of them, the frame the water stopped, and got whoever it was what they needed.\n\nAnd when " + names.ToCommaList(true) + " came down, every pin on every lane stood up at once, with a sound like a whole alley taking a breath, and every scoreboard was wiped clean, as they are at closing. All but the last one: the game of the night the water came, whose name had been rubbed out. On that one, slowly, in chalk, somebody wrote a name in again, and it was " + col + "'s, and under it, in every frame, a strike.\n\nThe strike shark lay along the end of the farthest lane like a ball in the return and did not move. The shoe jellies hung in their pigeonholes. And in the rack where the balls are kept there was a little set of skittles that had not been there before, nine pins and a ball on a board, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, whoever is about plays a game.\n\nThe bowling alley is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.lanesClosed;
         }
 
         // ---------------------------------------------------------------- the perfect game (round 977)
@@ -415,6 +468,70 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The alley's skittles, given at the last game (round 979).
+    public class Building_PitHomeSkittles : Building
+    {
+        public const int PlayHour = 19, Pins = 9;
+        public const float PlayJoy = 0.15f;
+        int lastDay = -1, games, best = -1;
+        string bestBy;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeSkittlesDay", -1);
+            Scribe_Values.Look(ref games, "osHomeSkittlesGames", 0);
+            Scribe_Values.Look(ref best, "osHomeSkittlesBest", -1);
+            Scribe_Values.Look(ref bestBy, "osHomeSkittlesBestBy", null);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PlayHour) return;
+                lastDay = day;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var players = new List<Pawn>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Awake() && p.GetRoom() == room) players.Add(p);
+                if (players.Count < 2) return;
+                games++;
+                Pawn top = null;
+                int topScore = -1;
+                var scores = new List<string>();
+                foreach (Pawn p in players)
+                {
+                    int n = 0;
+                    for (int ball = 0; ball < 3; ball++) n += Rand.RangeInclusive(0, Pins);
+                    if (Rand.Chance(0.05f)) n = Pins * 3;
+                    scores.Add(p.LabelShort + " " + n);
+                    if (n > topScore) { topScore = n; top = p; }
+                }
+                bool record = topScore > best;
+                if (record) { best = topScore; bestBy = top.LabelShort; }
+                foreach (Pawn p in players)
+                {
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += PlayJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Skittles", record && p == top ? 1 : 0);
+                }
+                MoteMaker.ThrowText(DrawPos, Map, topScore >= Pins * 3 ? "*all nine, three times*" : "*clatter*", 4f);
+                Messages.Message("After supper " + players.Count + " of them set up the skittles from the drowned bowling alley and played a game: " + string.Join(", ", scores.ToArray()) + ". " + (record ? top.LabelShort + " set a new house record, " + topScore + ", and it was chalked on the board." : "The house record stands: " + best + ", " + bestBy + "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the alley's skittles: " + e, 81224255); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Games played: " + games + (best >= 0 ? "\nHouse record: " + best + " (" + bestBy + ")" : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
