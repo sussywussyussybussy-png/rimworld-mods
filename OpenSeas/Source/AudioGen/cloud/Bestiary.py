@@ -13948,3 +13948,292 @@ def evening_gourami(p, side):
     else:
         for s in (-1, 1): p.dot(s * 0.06, 0.32, 0.022, C('f8f0d0'), ol=OL)
 make('Fish_Pit_EveningRay', evening_gourami)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 13 (9 Dec): seals, sea cows, shrimps; three remade (redesign 87)
+def _pinniped(p, side, fur, L=0.42, H=0.15, head=(0.12, 0.1), snout=0.0, flip=None, body_deco=None, head_deco=None, eye=0.024, tail='flippers', tail_col=None):
+    # a seal or sea cow: a long rounded body, a head at +x, a fore flipper, and at the back either two hind flippers
+    # held together (tail='flippers') or a sea cow's fluke ('fluke') or a long fin ('fin')
+    fl = flip or dim(fur, 0.2); tc = tail_col or fl
+    hx = L * 0.95 + head[0] * 0.6
+    if side:
+        if tail == 'flippers': p.part([(-L, 0.0), (-L - 0.2, -0.1), (-L - 0.18, 0.12)], tc, rim=0.03)
+        elif tail == 'fluke': p.part([(-L + 0.04, 0.0), (-L - 0.12, -0.04), (-L - 0.2, -0.12), (-L - 0.14, 0.0), (-L - 0.2, 0.12), (-L - 0.12, 0.04)], tc, rim=0.03)
+        else: p.part([(-L + 0.06, -0.03), (-L - 0.3, -0.12), (-L - 0.34, 0.0), (-L - 0.3, 0.12), (-L + 0.06, 0.03)], tc, rim=0.03)
+        p.part(ell(-0.04, 0.02, L, H), fur, body_deco, rim=0.03)
+        p.part([(L * 0.3, H * 0.5), (L * 0.1, H + 0.1), (L * 0.32, H + 0.08)], fl, rim=0.03)
+        p.part(ell(hx, -0.03, head[0], head[1]), fur, head_deco, rim=0.03)
+        if snout: p.part(ell(hx + head[0] * 0.8, 0.0, snout, head[1] * 0.6), fur, rim=0.03)
+        p.dot(hx + head[0] * 0.3, -0.06, eye, C('1a1410'), ol=OL)
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.1, L * 0.35), (s * (0.28 + H), L * 0.1), (s * 0.12, L * 0.12)], fl, rim=0.03)
+            if tail == 'flippers': p.part([(0, -L), (s * 0.12, -L - 0.2), (s * 0.02, -L - 0.04)], tc, rim=0.03)
+        if tail == 'fluke': p.part([(0, -L + 0.04), (-0.22, -L - 0.12), (0, -L - 0.06), (0.22, -L - 0.12)], tc, rim=0.03)
+        elif tail == 'fin': p.part([(-0.04, -L + 0.06), (-0.1, -L - 0.3), (0.1, -L - 0.3), (0.04, -L + 0.06)], tc, rim=0.03)
+        p.part(ell(0, -0.02, H, L), fur, body_deco, rim=0.03)
+        p.part(ell(0, hx, head[1], head[0]), fur, head_deco, rim=0.03)
+        if snout: p.part(ell(0, hx + head[0] * 0.8, head[1] * 0.6, snout), fur, rim=0.03)
+        for s in (-1, 1): p.dot(s * head[1] * 0.45, hx + head[0] * 0.2, eye, C('1a1410'), ol=OL)
+
+def curator_ibis(p, side):
+    # a curator ibis (redesign 87; was the curator ray): a great white ibis with a bare black head and neck, a long
+    # curved black bill like a scribe's pen, black plumes over its tail; stub legs
+    white, black, plume = C('f4f2ec'), C('1e1e22'), C('2a2a30')
+    if side:
+        stubs(p, [(-0.02, 0.24)], [(0.04, 0.23)], black, (0.025, 0.05))
+        for k in range(3): p.part(tube([(-0.24, 0.0 + k * 0.03), (-0.44, 0.06 + k * 0.05), (-0.52, 0.14 + k * 0.04)], [0.025, 0.02, 0.01]), plume, ol=False, rim=0.0)
+        p.part(ell(-0.04, 0.04, 0.26, 0.15), white, lambda d, p: p.line([(-0.2, 0.0), (0.1, -0.04)], C('d8d4cc'), 3, d), rim=0.03)
+        p.part(tube([(0.18, -0.02), (0.26, -0.18), (0.24, -0.32)], [0.045, 0.035, 0.035]), black, ol=False, rim=0.0)
+        p.part(ell(0.26, -0.34, 0.06, 0.05), black, rim=0.03)
+        p.part(tube(path(lambda u: (0.3 + 0.32 * u, -0.34 + 0.2 * u * u), 10), taper(10, 0.022, 0.008)), black, ol=False, rim=0.0)
+        p.dot(0.27, -0.36, 0.012, C('c83a3a'))
+    else:
+        for s in (-1, 1): p.part([(s * 0.12, 0.1), (s * 0.3, -0.04), (s * 0.24, -0.3), (s * 0.06, -0.2)], white, lambda d, p, s=s: p.line([(s * 0.26, -0.1), (s * 0.24, -0.28)], black, 5, d), rim=0.03)
+        for k in (-1, 0, 1): p.part(tube([(k * 0.03, -0.24), (k * 0.06, -0.48)], [0.025, 0.012]), plume, ol=False, rim=0.0)
+        p.part(ell(0, -0.04, 0.15, 0.26), white, rim=0.03)
+        p.part(tube([(0, 0.18), (0.02, 0.34)], [0.04, 0.035]), black, ol=False, rim=0.0)
+        p.part(ell(0.02, 0.38, 0.05, 0.06), black, rim=0.03)
+        p.part(tube(path(lambda u: (0.02 + 0.14 * u * u, 0.42 + 0.3 * u), 10), taper(10, 0.022, 0.008)), black, ol=False, rim=0.0)
+make('Fish_Pit_CuratorRay', curator_ibis)
+
+def sawdust_flounder(p, side):
+    # a sawdust flounder: a broad flat oval fish fringed all round with a soft fin, speckled the tan of sawdust, both
+    # eyes on its upper side
+    skin, fin, speck, belly = C('c8a878'), C('b09060'), C('7a5a38'), C('f0e8d8')
+    if side:
+        p.part(ell(0.0, 0.0, 0.46, 0.06), fin, rim=0.02)
+        p.part(ell(0.0, 0.0, 0.4, 0.045), skin, lambda d, p: p.part(ell(0.0, 0.03, 0.36, 0.015), belly, ol=False, rim=0.0), rim=0.03)
+        p.part([(-0.38, 0.0), (-0.56, -0.08), (-0.56, 0.08)], fin, rim=0.02)
+        for x in (0.28, 0.34): p.dot(x, -0.05, 0.018, C('f0e0a0'), ol=OL)
+    else:
+        p.part([(0.0, -0.36), (-0.12, -0.56), (0.12, -0.56)], fin, rim=0.02)
+        p.part(ell(0, 0, 0.36, 0.42), fin, lambda d, p: [p.line([(0.33 * math.cos(a), 0.39 * math.sin(a)), (0.27 * math.cos(a), 0.33 * math.sin(a))], dim(fin, 0.2), 2, d) for a in [k * math.pi / 14 for k in range(28)]], rim=0.03)
+        p.part(ell(0, 0, 0.28, 0.34), skin, lambda d, p: _rnd_dots(p, d, lambda t, v: (0.26 * v * math.sin(t * math.pi), -0.32 + 0.64 * t), 60, 17, 0.006, 0.016, speck, 0.0, 1.0, 1.0), rim=0.03)
+        for (x, y) in ((0.06, 0.26), (0.12, 0.2)): p.dot(x, y, 0.024, C('f0e0a0'), ol=OL); p.dot(x, y, 0.01, C('0a0a0a'))
+make('Fish_Pit_SawdustFlounder', sawdust_flounder)
+
+def beam_ray(p, side):
+    # a beam ray: a wide dark ray with a ring of small white lights round its back, one side of the ring bright and the
+    # rest dim, as if a lighthouse beam were going round
+    skin, belly, dimc, bright = C('22283a'), C('5a6278'), C('8a92b0'), C('fffbe0')
+    def ring(d, p):
+        for k in range(14):
+            a = k * math.pi / 7
+            x, y = 0.24 * math.cos(a), 0.02 + 0.2 * math.sin(a)
+            if k in (0, 1, 13): p.shine(x, y, 0.05, bright); p.dot(x, y, 0.022, bright, d)
+            else: p.dot(x, y, 0.014, dimc, d)
+    _ray(p, side, skin, belly, 'diamond', W=0.72, Lf=0.3, Lb=0.34, tail=0.52, tail_w=0.028, deco=ring)
+    if side:
+        p.shine(0.1, -0.06, 0.04, bright); p.dot(0.1, -0.06, 0.016, bright)
+make('Fish_Pit_BeamRay', beam_ray)
+
+def leopard_seal(p, side):
+    # a leopard seal: a long slim grey seal, pale beneath and spotted black, with a big flat reptile-like head and a wide
+    # gape
+    fur, spot, belly = C('8a9098'), C('1e2026'), C('c8ccd0')
+    def spots(d, p):
+        pts = ((-0.34, -0.02), (-0.22, 0.05), (-0.1, -0.06), (0.04, 0.04), (0.16, -0.05), (0.26, 0.03)) if side else ((-0.05, -0.34), (0.06, -0.22), (-0.06, -0.08), (0.05, 0.04), (-0.04, 0.16))
+        for (x, y) in pts: p.dot(x, y, 0.018, spot, d)
+        if side: p.line([(-0.4, 0.08), (0.36, 0.08)], belly, 5, d)
+    _pinniped(p, side, fur, L=0.46, H=0.12, head=(0.17, 0.1), snout=0.08, body_deco=spots,
+              head_deco=(lambda d, p: p.line([(0.48, 0.02), (0.72, 0.03)], C('2a1a1a'), 3, d)) if side else None, eye=0.02)
+make('Fish_Pit_LeopardSeal', leopard_seal)
+
+def sea_otter(p, side):
+    # a sea otter floating on its back: a brown furry body belly-up, a pale grey face with whiskers, short paws holding
+    # a clam and a stone on its chest, and a flat tail and hind feet up out of the water
+    fur, face, paw, clam, stone = C('6a4a30'), C('d8ccb8'), C('4a3220'), C('c8b8d8'), C('8a8a90')
+    if side:
+        p.part(ell(-0.4, -0.08, 0.12, 0.04, -0.4), paw, rim=0.03)
+        p.part(ell(-0.04, 0.02, 0.38, 0.12, bump=lambda t: 1.0 if math.sin(t) > 0 else 0.8), fur, rim=0.03)
+        p.part(ell(0.0, -0.1, 0.07, 0.05), stone, rim=0.02); p.part(ell(0.06, -0.13, 0.06, 0.04), clam, rim=0.02)
+        for x in (-0.04, 0.1): p.part(ell(x, -0.1, 0.035, 0.05), paw, rim=0.02)
+        p.part(ell(0.38, -0.04, 0.11, 0.1), fur, lambda d, p: p.part(ell(0.42, -0.04, 0.08, 0.07), face, ol=False, rim=0.0), rim=0.03)
+        p.dot(0.44, -0.1, 0.016, C('1a1410')); p.dot(0.49, -0.04, 0.014, C('2a1a1a'))
+        for dy in (-0.01, 0.02): p.line([(0.48, -0.02), (0.58, dy)], C('f0e8d8'), 2)
+    else:
+        p.part(tube([(0, -0.34), (0, -0.56)], [0.07, 0.06]), fur, rim=0.03)
+        for s in (-1, 1): p.part(ell(s * 0.1, -0.36, 0.05, 0.08, s * 0.3), paw, rim=0.02)
+        p.part(ell(0, -0.02, 0.17, 0.36), fur, lambda d, p: p.part(ell(0, 0.0, 0.1, 0.26), lit(fur, 0.12), ol=False, rim=0.0), rim=0.03)
+        p.part(ell(-0.03, 0.06, 0.07, 0.05), stone, rim=0.02); p.part(ell(0.04, 0.1, 0.06, 0.045), clam, rim=0.02)
+        for s in (-1, 1): p.part(ell(s * 0.08, 0.1, 0.04, 0.035), paw, rim=0.02)
+        p.part(ell(0, 0.4, 0.12, 0.11), face, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.05, 0.42, 0.016, C('1a1410'))
+        p.dot(0, 0.48, 0.016, C('2a1a1a'))
+make('Fish_Pit_SeaOtter', sea_otter)
+
+def harp_seal(p, side):
+    # a harp seal: a silver-grey seal with a black face and a black harp-shaped mark across its back, and beside it its
+    # white fluffy pup
+    fur, mark, pup = C('c0c4c8'), C('1e2024'), C('f8f6f0')
+    def harp(d, p):
+        if side: p.line(path(lambda u: (-0.3 + 0.5 * u, -0.06 + 0.1 * math.sin(u * math.pi)), 12), mark, 6, d)
+        else:
+            for s in (-1, 1): p.line(path(lambda u, s=s: (s * (0.1 - 0.04 * math.sin(u * math.pi)), -0.3 + 0.46 * u), 12), mark, 6, d)
+    _pinniped(p, side, fur, L=0.38, H=0.14, head=(0.11, 0.1), body_deco=harp, head_deco=lambda d, p: p.part(ell(0.42, -0.02, 0.09, 0.07) if side else ell(0, 0.42, 0.08, 0.09), mark, ol=False, rim=0.0), eye=0.022)
+    if side:
+        p.part(ell(0.1, 0.3, 0.18, 0.08), pup, lambda d, p: [p.dot(x, 0.27, 0.008, C('e0dcd4'), d) for x in (-0.02, 0.06, 0.14)], rim=0.03)
+        p.part(ell(0.3, 0.28, 0.06, 0.05), pup, rim=0.03); p.dot(0.32, 0.27, 0.016, C('1a1a1a'))
+    else:
+        p.part(ell(0.32, -0.1, 0.09, 0.18), pup, rim=0.03); p.part(ell(0.32, 0.12, 0.06, 0.06), pup, rim=0.03)
+        for s in (-1, 1): p.dot(0.32 + s * 0.025, 0.14, 0.012, C('1a1a1a'))
+make('Fish_Pit_HarpSeal', harp_seal)
+
+def bloomback_dugong(p, side):
+    # a bloomback dugong: a big slow grey-brown sea cow with a down-turned snout and a whale-like fluke, a whole flower
+    # bed on its back: pink and white blooms, green weed and moss
+    skin, moss, pink, white, weed = C('8a8478'), C('6a8a4a'), C('f0a0c0'), C('f8f4f0'), C('4a7a3a')
+    def bed(d, p):
+        if side:
+            p.part(ell(-0.04, -0.1, 0.3, 0.06), moss, ol=False, rim=0.0)
+        else:
+            p.part(ell(0, -0.04, 0.12, 0.3), moss, ol=False, rim=0.0)
+    _pinniped(p, side, skin, L=0.42, H=0.15, head=(0.12, 0.1), snout=0.06, body_deco=bed, tail='fluke', eye=0.016)
+    blooms = ((-0.24, -0.16), (-0.12, -0.2), (0.0, -0.18), (0.12, -0.16), (-0.18, -0.12), (0.06, -0.12)) if side else ((-0.06, -0.24), (0.06, -0.14), (-0.04, -0.02), (0.05, 0.1), (0.0, 0.2), (-0.07, 0.12))
+    for k, (x, y) in enumerate(blooms):
+        if side: p.line([(x, y + 0.04), (x + 0.01, y - 0.02)], weed, 3)
+        col = (pink, white)[k % 2]
+        for a in range(5): p.dot(x + 0.022 * math.cos(a * 1.26), y + 0.022 * math.sin(a * 1.26), 0.016, col)
+        p.dot(x, y, 0.012, C('f0d040'))
+make('Fish_Pit_BloombackDugong', bloomback_dugong)
+
+def steller_sea_cow(p, side):
+    # Steller's sea cow: a vast dark sea cow as long as a boat, its skin rough and cracked like old bark, a small head, a
+    # blunt bristly snout, stubby flippers and a broad forked fluke
+    bark, crack, snout = C('3a3430'), C('1e1a18'), C('5a504a')
+    def barkline(d, p):
+        import random
+        r = random.Random(41)
+        for i in range(16):
+            x, y = (r.uniform(-0.4, 0.34), r.uniform(-0.12, 0.12)) if side else (r.uniform(-0.14, 0.14), r.uniform(-0.4, 0.34))
+            q = (x + r.uniform(-0.06, 0.06), y + r.uniform(-0.05, 0.05))
+            p.line([(x, y), q], crack, 3, d)
+    _pinniped(p, side, bark, L=0.48, H=0.18, head=(0.1, 0.09), snout=0.05, body_deco=barkline, tail='fluke', flip=snout, eye=0.014)
+make('Fish_Pit_StellerSeaCow', steller_sea_cow, 0.38)
+
+def aurora_siren(p, side):
+    # an aurora siren: a long pale seal-like creature that tapers into a long trailing tail fin, spotted with green
+    # lights in drifting curtains, with big dark eyes and its mouth open, singing
+    skin, light, glow, fin = C('dce4e8'), C('5af0a0'), C('a0f8c8'), C('b8c8d0')
+    def lights(d, p):
+        for k in range(4):
+            for i in range(5):
+                if side: x, y = -0.36 + k * 0.18 + 0.02 * i, -0.1 + i * 0.045
+                else: x, y = -0.1 + i * 0.045, -0.36 + k * 0.18 + 0.02 * i
+                p.dot(x, y, 0.014, light, d)
+    _pinniped(p, side, skin, L=0.4, H=0.12, head=(0.12, 0.1), body_deco=lights, tail='fin', tail_col=fin, eye=0.03)
+    if side:
+        p.shine(-0.1, -0.02, 0.1, glow)
+        p.part(ell(0.6, 0.0, 0.03, 0.025), C('3a2a3a'), rim=0.0)
+        for k in range(3): p.line(path(lambda u, k=k: (0.66 + 0.16 * u, -0.06 - 0.06 * k + 0.03 * math.sin(u * 8)), 8), glow, 2)
+    else:
+        p.shine(0, -0.1, 0.1, glow)
+make('Fish_Pit_AuroraSiren', aurora_siren)
+
+def old_jumbo(p, side):
+    # old jumbo, an elephant seal: a vast grey seal mottled darker, its neck thick and creased, a great drooping trunk of
+    # a nose over its mouth, and long white whiskers
+    fur, mottle, crease, whisk = C('7a7670'), C('5a5650'), C('4a4640'), C('f0ece0')
+    def mot(d, p):
+        _rnd_dots(p, d, (lambda t, v: (-0.4 + 0.76 * t, 0.15 * v)) if side else (lambda t, v: (0.16 * v, -0.4 + 0.76 * t)), 18, 3, 0.02, 0.04, mottle, 0.0, 1.0, 1.0)
+        for k in range(3):
+            if side: p.line([(0.3 + k * 0.04, -0.14), (0.28 + k * 0.04, 0.14)], crease, 3, d)
+            else: p.line([(-0.18, 0.3 + k * 0.04), (0.18, 0.28 + k * 0.04)], crease, 3, d)
+    _pinniped(p, side, fur, L=0.46, H=0.2, head=(0.13, 0.12), body_deco=mot, eye=0.018)
+    if side:
+        p.part(tube([(0.62, -0.06), (0.72, 0.0), (0.72, 0.1)], [0.05, 0.045, 0.035]), mottle, ol=False, rim=0.0)
+        for dy in (-0.02, 0.02, 0.06): p.line([(0.64, 0.04), (0.8, dy + 0.04)], whisk, 2)
+    else:
+        p.part(tube([(0, 0.6), (0, 0.72)], [0.06, 0.045]), mottle, ol=False, rim=0.0)
+        for s in (-1, 1):
+            for dx in (0.08, 0.12): p.line([(s * 0.05, 0.64), (s * (0.05 + dx), 0.7)], whisk, 2)
+make('Fish_Pit_SeaElephant', old_jumbo, 0.4)
+
+def prism_electric_catfish(p, side):
+    # a prism electric catfish (redesign 87; was the prism mantis shrimp): a fat soft pale grey-pink catfish blotched
+    # darker, hardly a fin on its back, a rounded tail, little eyes, three pairs of long whiskers, and the crystals
+    # round it flashing every colour as it fires
+    skin, blot, fin, whisk = C('d8b8b0'), C('8a6a6a'), C('c8a8a0'), C('f0e0d8')
+    cols = (C('f05a5a'), C('f0d040'), C('5af0a0'), C('5ab0f0'), C('b06af0'))
+    for k, (x, y) in enumerate(((-0.5, -0.32), (0.5, -0.34), (-0.46, 0.34), (0.48, 0.32), (0.0, -0.5))):
+        p.shine(x, y, 0.08, cols[k])
+        p.part([(x, y - 0.1), (x + 0.05, y), (x, y + 0.1), (x - 0.05, y)], cols[k], rim=0.02)
+    B_ = Body(-0.4, 0.44, lambda t: 0.06 + 0.16 * blob(t, 0.62), lambda t: 0.06 + 0.17 * blob(t, 0.62), lambda t: 0.04 + 0.16 * blob(t, 0.66))
+    M = B_.M(side)
+    caudal(p, side, B_, 'round', fin, 0.8)
+    if side: p.part([M(0.25, -1), M(0.4, -1), M(0.3, -1.5)], fin, rim=0.02)
+    p.part(B_.side_pts() if side else B_.top_pts(), skin, lambda d, p: _rnd_dots(p, d, M, 14, 23, 0.02, 0.04, blot, 0.1, 0.85, 0.8), rim=0.03)
+    for k in range(3):
+        if side: p.line(path(lambda u, k=k: (0.42 + 0.2 * u, 0.02 + k * 0.04 + 0.08 * u * (k - 1)), 8), whisk, 2)
+        else:
+            for s in (-1, 1): p.line(path(lambda u, k=k, s=s: (s * (0.04 + 0.2 * u), 0.42 + k * 0.03 - 0.06 * u * k), 8), whisk, 2)
+    if side: p.dot(0.34, -0.04, 0.014, C('1a1a1a'))
+    else:
+        for s in (-1, 1): p.dot(s * 0.07, 0.34, 0.012, C('1a1a1a'))
+make('Fish_Pit_MantisShrimp', prism_electric_catfish)
+
+def _shrimp(p, side, shell, L=0.4, H=0.1, ant=None, stripe=None, tail_col=None, legs=True, x0=0.0, y0=0.0, s=1.0):
+    # a shrimp: from the side an arched segmented body, a fan tail at -x, long feelers forward; from above straight
+    A = _ax(side); ac = ant or lit(shell, 0.2); tc = tail_col or shell
+    def P(a, o): q = A(a * s + x0, o * s); return (q[0] + (0 if side else y0), q[1] + (y0 if side else 0))
+    n = 8
+    segs = [P(-L + 2 * L * i / (n - 1.0), (0.06 * math.sin(i / (n - 1.0) * math.pi) * -1) if side else 0.0) for i in range(n)]
+    for k in (-1, 1): p.part([P(-L + 0.02, 0.0), P(-L - 0.14, k * 0.08), P(-L - 0.16, 0.0)], tc, rim=0.02)
+    if legs and side: stubs(p, [P(x, H * 0.9) for x in (-0.06, 0.06, 0.18)], [], dim(shell, 0.1), (0.015 * s, 0.03 * s))
+    for i, (x, y) in enumerate(segs):
+        r = H * s * (0.6 + 0.4 * math.sin(i / (n - 1.0) * math.pi * 0.9 + 0.2))
+        p.part(ell(x, y, r * (0.9 if side else 1.0), r), shell, rim=0.02)
+    if stripe: p.line(segs[:-1], stripe, 4)
+    hx, hy = segs[-1]
+    for k in (-1, 1):
+        p.line([(hx, hy), P(L + 0.4, k * 0.06 - (0.08 if side else 0.0))], ac, 2)
+    p.dot(*(P(L - 0.02, -0.06 if side else 0.05) + (0.014 * s, C('1a1a1a'))))
+    if not side: p.dot(*(P(L - 0.02, -0.05) + (0.014 * s, C('1a1a1a'))))
+
+def tooth_cleaner(p, side):
+    # a tooth cleaner: a little white shrimp with a red line down its back and long white feelers, here standing on the
+    # edge of a black tooth it is picking clean
+    _shrimp(p, side, C('f4f2ee'), L=0.36, H=0.1, ant=C('ffffff'), stripe=C('e02a2a'))
+    if side: p.part([(-0.5, 0.2), (-0.1, 0.16), (0.3, 0.2), (0.0, 0.5)], C('2a2a2e'), rim=0.03)
+make('Fish_Pit_ToothCleaner', tooth_cleaner)
+
+def shard_lancetfish(p, side):
+    # a shard lancetfish (redesign 87; was the shard mantis): a long slim fish as clear as glass flowers, a tall sail of
+    # a fin along its back, big eyes, a cold blue light in its belly, and a long jaw of glass fangs
+    glass, sail, blue, fang, eye = C('cfe4ee'), C('a8d0e4'), C('5ab0ff'), C('f4fcff'), C('1a2a3a')
+    B_ = Body(-0.64, 0.6, lambda t: 0.03 + 0.06 * blob(t, 0.7), lambda t: 0.03 + 0.06 * blob(t, 0.7), lambda t: 0.02 + 0.04 * blob(t, 0.7))
+    M = B_.M(side)
+    if side:
+        p.part([M(0.2, -1), (-0.3, -0.34), (0.0, -0.4), (0.3, -0.34), M(0.85, -1)], sail, lambda d, p: [p.line([M(t, -1), (M(t, -1)[0], -0.36 + abs(t - 0.55) * 0.3)], C('8ab8d0'), 2, d) for t in (0.3, 0.42, 0.54, 0.66, 0.78)], rim=0.02)
+    caudal(p, side, B_, 'fork', sail, 0.7)
+    p.part(B_.side_pts() if side else B_.top_pts(), glass, lambda d, p: p.line([M(0.15, 0.0), M(0.85, 0.0)], C('9ab8c8'), 2, d), rim=0.03)
+    x, y = M(0.55, 0.3 if side else 0.0); p.shine(x, y, 0.06, blue); p.dot(x, y, 0.025, blue)
+    if side:
+        p.part([(0.56, -0.02), (0.74, 0.0), (0.56, 0.04)], glass, rim=0.02)
+        for k in range(5): xx = 0.58 + k * 0.03; p.line([(xx, 0.0), (xx + 0.005, 0.03 + (0.03 if k in (1, 3) else 0.0))], fang, 3)
+        p.dot(0.52, -0.03, 0.03, C('d8f0ff'), ol=OL); p.dot(0.525, -0.03, 0.014, eye)
+    else:
+        p.part([(-0.03, 0.56), (0.0, 0.74), (0.03, 0.56)], glass, rim=0.02)
+        for s in (-1, 1): p.dot(s * 0.04, 0.52, 0.022, C('d8f0ff'), ol=OL)
+make('Fish_Pit_ShardMantis', shard_lancetfish)
+
+def basket_shrimp(p, side):
+    # basket shrimp: a tall curved white glass sponge, a lattice horn with a sieve-lid on top (a Venus' flower basket),
+    # and inside it, seen through the lattice, a pair of little pink-clear shrimp
+    sponge, lace, lid = C('eef2f0'), C('b0c0c4'), C('d8e0e0')
+    if side:
+        horn = [(-0.08, 0.6), (-0.14, 0.2), (-0.16, -0.2), (-0.1, -0.56), (0.12, -0.6), (0.12, -0.2), (0.1, 0.2), (0.04, 0.6)]
+        p.part(horn, sponge, rim=0.03)
+        for k in range(8):
+            y = 0.5 - k * 0.14
+            p.line([(-0.15, y), (0.12, y - 0.06)], lace, 2); p.line([(-0.15, y - 0.06), (0.12, y)], lace, 2)
+        p.part(ell(0.01, -0.6, 0.12, 0.03), lid, lambda d, p: [p.dot(x, -0.6, 0.008, lace, d) for x in (-0.06, -0.02, 0.02, 0.06)], rim=0.02)
+        for (yy, k) in ((-0.2, 0), (0.14, 1)):
+            p.part([(-0.08, yy), (-0.12, yy - 0.04), (-0.12, yy + 0.04)], C('e8a0a0'), ol=False, rim=0.0)
+            p.part(ell(-0.01, yy, 0.08, 0.035), C('f0b8b8'), ol=False, rim=0.0)
+            p.line([(0.07, yy - 0.01), (0.11, yy - 0.06)], C('f0b8b8'), 2); p.dot(0.05, yy - 0.01, 0.01, C('1a1a1a'))
+    else:
+        p.part(ell(0, 0, 0.2, 0.2), sponge, lambda d, p: [p.line([(0.08 * math.cos(a), 0.08 * math.sin(a)), (0.19 * math.cos(a), 0.19 * math.sin(a))], lace, 2, d) for a in [k * math.pi / 8 for k in range(16)]], rim=0.03)
+        p.part(ell(0, 0, 0.09, 0.09), lid, rim=0.02)
+        for (xx, k) in ((-0.03, 0), (0.03, 1)): p.dot(xx, 0.0, 0.02, C('f0b8b8'))
+make('Fish_Pit_BasketShrimp', basket_shrimp)

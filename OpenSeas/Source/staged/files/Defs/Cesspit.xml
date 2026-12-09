@@ -6141,8 +6141,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MantisShrimp</defName>
-    <label>prism mantis shrimp</label>
-    <description>A bright green shrimp with stalked eyes that see colours nobody has names for. By day it sits in the mouths of the prism caves, and what comes too close it punches, hard enough to crack a shell or a diving mask.\n\nFound nowhere but the cesspit. Sweet, and worth the bruises.</description>
+    <label>prism electric catfish</label>
+    <description>A fat soft catfish as big as a dog, pale grey-pink and blotched darker, with hardly a fin on its back, little eyes, and three pairs of long whiskers round a wide lipped mouth; the whole of its skin is a battery. By day it sits in the mouths of the prism caves with its whiskers spread, and what comes too close it shocks, hard enough to drop a diver to their knees. As it fires, the crystals all round it light up in every colour at once, colours nobody has names for, and then go dark again.\n\nFound nowhere but the cesspit. Sweet and soft; it does not tingle once it is dead, whatever people say.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MantisShrimp</texPath>
     </graphicData>
@@ -6981,8 +6981,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShardMantis</defName>
-    <label>shard mantis</label>
-    <description>A mantis shrimp of clear glass with a cold blue light in it, that hides among the glass flowers at night. Its punch goes through a diving suit's glass as if it were not there.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>shard lancetfish</label>
+    <description>A long slim fish as clear as the glass flowers it hides among, with a cold blue light in its belly, a tall sail of a fin all down its back, big eyes, and a long mouth full of fangs of real glass, two of them longer than the rest. At night it hangs among the glass garden's stems so still and so clear that it is one more of them, until something comes past; and its bite goes through a diving suit's glass as if it were not there. It eats anything, its own kind included, and what it eats is often found whole in its stomach.\n\nFound nowhere but the cesspit. Watery, soft meat, but the fangs are kept: they cut glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShardMantis</texPath>
     </graphicData>
@@ -9069,8 +9069,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CuratorRay</defName>
-    <label>curator ray</label>
-    <description>A great pale ray with two short horns like the arms of a pair of spectacles, that very rarely glides the length of the upturned aquarium, slowly, stopping at every tank. Every fish in the place goes still for it. When it reaches a diver, it stops, and looks for a long time.\n\nFound nowhere but the cesspit. Delicate, sweet, and very old; it tastes of somewhere careful. Found nowhere but the upturned aquarium, very rarely, below the unbottom.</description>
+    <label>curator ibis</label>
+    <description>A great white ibis as tall as a person, with a bare black head and neck, a long curved black bill like a scribe's pen, and black plumes trailing over its tail. In the old stories it was the bird of the god of writing, who kept the record of everything there is. Very rarely it wades the length of the upturned aquarium, slowly, stopping at every tank to look in, first with one eye and then with the other, and every fish in the place goes still for it. When it reaches a diver, it stops, and looks for a long time.\n\nFound nowhere but the cesspit. Lean dark meat that nobody feels quite right about eating.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CuratorRay</texPath>
     </graphicData>
@@ -14448,11 +14448,11 @@
     </comps>
   </ThingDef>
 
-  <!-- round 625: the curator ray's brass label, brought home (PitAquarium) -->
+  <!-- round 625: the curator ibis's brass label, brought home (PitAquarium) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitCuratorLabel</defName>
     <label>curator's label</label>
-    <description>A little brass plaque, the kind that is screwed to the glass of a tank, left by the curator ray of the upturned aquarium at the feet of the diver it labelled. It is in no language, and anybody can read it.\n\nSet down in reach of a sushi bar, every diner reads it, and the review is a quarter of a star better.</description>
+    <description>A little brass plaque, the kind that is screwed to the glass of a tank, left by the curator ibis of the upturned aquarium at the feet of the diver it labelled. It is in no language, and anybody can read it.\n\nSet down in reach of a sushi bar, every diner reads it, and the review is a quarter of a star better.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitCuratorLabel</texPath>

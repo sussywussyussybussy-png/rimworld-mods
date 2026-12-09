@@ -135,7 +135,7 @@ namespace OpenSeas
                 A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie")),
             // Fish_Pit_GlassSquid is a glass springhare since redesign 65 (9 Dec).
             new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
-                A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly")),
+                A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly")),   // MantisShrimp: a prism electric catfish since redesign 87
             // the fossil bed kept all its creatures in the redesign; they got their ways in redesign 66 (9 Dec).
             new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.",
                 A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys")),
@@ -165,7 +165,7 @@ namespace OpenSeas
                 A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly")),
             // Fish_Pit_GlassSnail is a glass kakapo, Fish_Pit_Jewelfish a jewel treehopper and Fish_Pit_Lighteater a light-eater aye-aye since redesign 74 (9 Dec).
             new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
-                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),
+                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),   // ShardMantis: a shard lancetfish since redesign 87
             // Fish_Pit_BrassCrab is a brass ostrich, Fish_Pit_RustStar a rust okapi, Fish_Pit_Clapper a clapper oropendola, Fish_Pit_HelmetEel a helmet giant water bug and Fish_Pit_PortholeOctopus a porthole jumping spider since redesign 75 (9 Dec).
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
                 A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus")),
@@ -457,7 +457,7 @@ namespace OpenSeas
             { "Kitchen", "Fish_Pit_StockpotTurtle" },
             { "Salt", "Fish_Pit_RoseRay" },
             { "Wishes", "Fish_Pit_PennyTurtle" },
-            { "Aquarium", "Fish_Pit_CuratorRay" },
+            { "Aquarium", "Fish_Pit_CuratorRay" },   // a curator ibis since redesign 87 (was a ray, the fifth rare great ray)
             { "Lost", "Fish_Pit_UnclaimedWhale" },
             { "Bath", "Fish_Pit_BathMatron" },
             { "Stage", "Fish_Pit_Diva" },

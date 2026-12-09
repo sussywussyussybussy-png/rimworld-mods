@@ -587,7 +587,7 @@ namespace OpenSeas
             { "Fish_Pit_Cowrie", Brood },                    // it was sitting on its eggs
             // redesign 65 (9 Dec): the prism caves (the glass squid, a copy of the firefly squid, is now a glass springhare;
             // the rest kept)
-            { "Fish_Pit_MantisShrimp", Shock },              // the punch stuns
+            { "Fish_Pit_MantisShrimp", Shock },              // its shock stuns (a prism electric catfish since redesign 87)
             { "Fish_Pit_Parrotfish", ShellUp },              // it wraps itself in its cocoon of slime
             { "Fish_Pit_Mandarinfish", Curious },            // it pecks round your feet
             { "Fish_Pit_CombJelly", Dazzle },                // its combs flash every colour at once
@@ -662,7 +662,7 @@ namespace OpenSeas
             // redesign 74 (9 Dec): the glass garden (the glass snail, the jewelfish and the light-eater, copies of the conches,
             // the shoaling fish and the sea slugs, are now a glass kakapo, a jewel treehopper (still glows, PitGlow, now
             // green-gold) and a light-eater aye-aye (still drinks the light, and its dish does, PitGlow); the petal angel,
-            // the shard mantis and the glass eel kept; the shard mantis hunts, and has no way)
+            // the shard mantis and the glass eel kept; the shard mantis hunts, and has no way; a shard lancetfish since redesign 87)
             { "Fish_Pit_PetalAngel", Mend },                 // it drinks from the flowers, and they heal it
             { "Fish_Pit_GlassSnail", Curious },              // it walks up to divers to look at them
             { "Fish_Pit_Jewelfish", Dazzle },                // they jump all at once, and the helmets flash
@@ -721,7 +721,7 @@ namespace OpenSeas
             // redesign 80 (9 Dec): the upturned aquarium (the tank jelly and the turnkey crab, copies of the jellies and the
             // crabs, are now a tank barn owl and a turnkey dimetrodon (still the night hunter the tanks do not stop, PitAquarium,
             // and still gives up the key, PitKeepsakes; no way); the gawper, the glass-licker, the docent, the snorer and the
-            // curator ray (the rare visitor; no way; it still inspects and labels divers) kept)
+            // curator ray (the rare visitor; no way; it still inspects and labels divers) kept; a curator ibis since redesign 87)
             { "Fish_Pit_Gawper", Curious },                  // it looks at the diver instead of the tanks
             { "Fish_Pit_GlassLicker", ShellUp },             // an armoured catfish, it clamps down under its plates
             { "Fish_Pit_Docent", Mend },                     // it tends the shoal it leads

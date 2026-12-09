@@ -538,7 +538,7 @@ namespace OpenSeas
         public bool reported;                                              // the clerk shrimp has punched a ticket this dive (round 631)
         public int lostFinds;                                              // the lost property office's shelves (round 630)
         public bool toldKey, toldGlass;                                     // behind the aquarium's glass (round 626)
-        public int labelled = -1;                                           // the diver the curator ray labelled (round 624)
+        public int labelled = -1;                                           // the diver the curator ibis labelled (round 624; the curator ray until redesign 87)
         public int coins;                                                   // handfuls of coins taken from the wishing floor (round 618)
         public List<int> buckets = new List<int>();                         // well buckets that have let something down (round 618)
         public bool toldDark;                                               // a diver with the light-eater's eyes went unseen (round 617)

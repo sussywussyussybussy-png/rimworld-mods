@@ -7,7 +7,7 @@
 //    glass: their breath comes back a little every few seconds (CesspitBody.Gulp), as if somebody meant them to.
 //  - FEEDING TIME. Once a day at noon, something far above shakes a tin, and flakes come drifting down over one of the
 //    divers (OS_PitFlakes, edible, plain). A message says so.
-//  - THE CURATOR (round 624, Inspect). When the curator ray (the rare visitor) stays within three cells of a diver for
+//  - THE CURATOR (round 624, Inspect). When the curator ibis (the rare visitor; was the curator ray, redesign 87) stays within three cells of a diver for
 //    eight looks (about half a minute), it has inspected them, and they are labelled: a letter gives the label, in no
 //    language, and what it seems to say (their name, their kind, where they live, what they eat). For the rest of the
 //    dive the aquarium's fish come to look at a labelled diver first, three at a time, and a labelled diver does not
@@ -43,7 +43,7 @@
 //    the last exhibit cooks instead: a simple meal, left by the door for whoever is waiting there, and a little cooking
 //    learned (unless they cannot cook, in which case they only lay a place).
 //  - ALREADY TAGGED (round 634). A diver who woke up tagged in the lost property office (the night porter's brown paper
-//    tag round the ankle, PitLost) is, as far as the curator ray is concerned, already catalogued: it labels them as soon
+//    tag round the ankle, PitLost) is, as far as the curator ibis is concerned, already catalogued: it labels them as soon
 //    as it comes near, without the long look.
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
@@ -393,7 +393,7 @@ namespace OpenSeas
                     GenPlace.TryPlaceThing(plaque, p.Position, map, ThingPlaceMode.Near);
                 }
                 Find.LetterStack.ReceiveLetter("Inspected by the curator",
-                    (Tagged(p) ? "The curator ray came up to " + p.LabelShort + ", saw the brown paper tag the night porter had tied round their ankle, and nodded, as if it had been expecting them: already catalogued. And then" : "The curator ray has stopped in front of " + p.LabelShort + " and looked for a long time, the way it looks into the tanks, and") + " when it moved on there was a label on " + p.LabelShort + "'s suit, small and brass, in no language at all. Somehow everybody can read it:\n\n"
+                    (Tagged(p) ? "The curator ibis came up to " + p.LabelShort + ", saw the brown paper tag the night porter had tied round their ankle, and nodded, as if it had been expecting them: already catalogued. And then" : "The curator ibis has stopped in front of " + p.LabelShort + " and looked for a long time, first with one eye and then with the other, the way it looks into the tanks, and") + " when it moved on there was a label on " + p.LabelShort + "'s suit, small and brass, in no language at all. Somehow everybody can read it:\n\n"
                     + "    " + p.LabelShort.ToUpper() + "\n    " + Kind(p) + "\n    Habitat: " + Habitat(p) + "\n    Feeds on: " + Feeds(p) + "\n    Not to be tapped on.\n\n"
                     + "For the rest of the dive the aquarium's fish come to look at " + p.LabelShort + " before anybody else, and " + p.LabelShort + " finds they do not mind.",
                     LetterDefOf.PositiveEvent, new LookTargets(p));

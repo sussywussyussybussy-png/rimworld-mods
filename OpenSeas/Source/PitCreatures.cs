@@ -311,7 +311,7 @@ namespace OpenSeas
                 case "Fish_Pit_PageLouse": return i == 0 ? "mandibles" : "legs";
                 case "Fish_Pit_InkSquid": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_PetalAngel": return i == 0 ? "hooks" : "wings";
-                case "Fish_Pit_ShardMantis": return i == 0 ? "glass club" : "feelers";
+                case "Fish_Pit_ShardMantis": return i == 0 ? "glass fangs" : "sail";
                 case "Fish_Pit_BrassCrab": return i == 0 ? "kick" : "beak";
                 case "Fish_Pit_HelmetEel": return i == 0 ? "beak" : "forelegs";
                 case "Fish_Pit_Featherfin": return i == 0 ? "nip" : "wing fins";
@@ -485,7 +485,7 @@ namespace OpenSeas
                 case "Fish_Pit_TankJelly": return i == 0 ? "talons" : "beak";
                 case "Fish_Pit_Turnkey": return i == 0 ? "jaws" : "claws";
                 case "Fish_Pit_Snorer": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_CuratorRay": return i == 0 ? "barb" : "wings";
+                case "Fish_Pit_CuratorRay": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_Tagfish": return i == 0 ? "mouthparts" : "legs";
                 case "Fish_Pit_SockEel": return i == 0 ? "mouth" : "cerata";
                 case "Fish_Pit_ClerkCrab": return i == 0 ? "snapping claw" : "small claw";
@@ -829,7 +829,7 @@ namespace OpenSeas
                 case "Fish_Pit_BasketCuttle": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_PeregrineShark": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_HomingWhale": return i == 0 ? "beak" : "feet";
-                case "Fish_Pit_MantisShrimp": return i == 0 ? "club" : "feelers";
+                case "Fish_Pit_MantisShrimp": return i == 0 ? "mouth" : "shock";
                 case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
                 case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";
                 case "Fish_Pit_Mosasaur": return i == 0 ? "jaws" : "tail";

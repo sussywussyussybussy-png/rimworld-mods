@@ -5086,3 +5086,15 @@ rays that came now and then and glided over their floors, with nearly the same s
 - the evening ray is the evening gourami, a cow-sized sunset-coloured gourami that gulps air at the upside-down sea's
   floor and blows bubble nests (lips, feelers; slow); the bubbles still come down twice as thick while it is there.
 Same defNames and places.
+
+## Redesign 87: three more copies
+
+There were three mantis shrimps, all punchers: the ratchet mantis (clockworks), the prism mantis shrimp (prism caves)
+and the shard mantis (glass garden). The ratchet mantis keeps.
+- The prism mantis shrimp is the prism electric catfish: a fat pale whiskered catfish that sits in the cave mouths by
+  day and shocks what comes close (mouth, shock; Shock, as before); the crystals flash every colour as it fires.
+- The shard mantis is the shard lancetfish: a clear slim fish with a sail fin and glass fangs, still the glass
+  garden's night hunter, whose bite goes through a suit's glass (glass fangs, sail).
+- The curator ray, a fifth rare great ray, is the curator ibis: a great white ibis with a black head and a long curved
+  black bill, the bird of the old god of writing. It still inspects a diver for about half a minute and labels them,
+  and leaves the brass label; the letter now says it looked "first with one eye and then with the other" (bill, wings).
