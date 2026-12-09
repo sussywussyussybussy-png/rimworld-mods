@@ -45,6 +45,14 @@
 //    signs the town's visitors' register that lies open on the shelf under it, once ever each diver (PitLog.registerIds;
 //    their names in PitLog.registerNames, kept for the finale). SignJoy and OS_PitThought_Signed (+2), and the message
 //    reads out the names already above theirs, from earlier dives.
+//  - The freedom of the town (round 1009, the finale). When every notice has been read out (PitLog.noticesRead reaches
+//    Notices.Length), the next time divers are on the layer the drowned town gives them the freedom of the town: every
+//    hunter on the layer recovers, every diver there has their recreation filled, every colonist has
+//    OS_PitThought_FreedomOfTheTown (+6 there, +3 at home), and the letter reads out the register's names as the
+//    freemen of the town. The town clock from the tower is given to one of them, minified, as OS_PitHomeTownClock
+//    (Building_PitHomeTownClock: at NoonHour every day it strikes twelve, and every awake colonist in its room has
+//    OS_PitThought_Noon, +3 for those whose names are in the register and +2 for the rest). Then the town hall is
+//    closed (PitLog.townHallClosed; Closed, a hush in PitHunt). ErrorOnce 81224276.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -72,6 +80,7 @@ namespace OpenSeas
         public const string BuntingDef = "Fish_Pit_BuntingJelly";
         public const int PartyHour = 14, PartyCrowd = 3;
         public const float SignJoy = 0.1f;
+        public const string HomeDef = "OS_PitHomeTownClock";
         public const float PartyJoy = 0.2f, PartyFood = 0.15f;
 
         // "what the notice was|who it was for": sixteen notices never read out.
@@ -104,6 +113,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.townHallClosed && fin.noticesRead.Count >= Notices.Length) { Freedom(map, fin); return; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -130,6 +141,49 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the freedom of the town (round 1009, the finale)
+        static void Freedom(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.townHallClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.Freedom: " + e, 81224276); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_FreedomOfTheTown", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            var freemen = new List<string>(log.registerNames);
+            foreach (Pawn p in there) if (!freemen.Contains(p.LabelShort)) freemen.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the freedom of the town*", 6f);
+            Find.LetterStack.ReceiveLetter("The freedom of the town", col + " has read out every notice on the noticeboards of the drowned town hall now, from the jumble sale to the meeting about the sea wall, every one of them pinned up and never read, and every one of them heard at last.\n\nAll but the last, the one put up on the night the water came, whose paper was gone and only its drawing pins left. When " + names.ToCommaList(true) + " came down, it was back on the board, in fresh ink, and it said: the freedom of the town is hereby given to the following, and their names were all on it. " + freemen.ToCommaList(true) + ".\n\nThe town clock struck, all the way to twelve. The bunting jellies came out across the square, though it was not two o'clock. The stamp crabs stamped every hand APPROVED, twice. The mayor shark took off its hat and kept it off, and lay down on the steps of the hall like a dog on a warm day, and did not hunt anyone. And up the stairs in the tower, the little clock that stood on the clockmaker's bench beside the great one, the one he set the town by, was off its bench, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, at noon every day, it strikes twelve.\n\nThe town hall is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.townHallClosed;
         }
 
         // ---------------------------------------------------------------- the register (round 1008)
@@ -436,6 +490,52 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- the town clock, at home (round 1009)
+    public class Building_PitHomeTownClock : Building
+    {
+        public const int NoonHour = 12;
+        int lastDay = -1, noons;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeTownClockDay", -1);
+            Scribe_Values.Look(ref noons, "osHomeTownClockNoons", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != NoonHour) return;
+                lastDay = day;
+                noons++;
+                MoteMaker.ThrowText(DrawPos, Map, "*ding... (twelve times)*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool freeman = log != null && log.registerIds.Contains(p.thingIDNumber);
+                    PitThoughts.Give(p, "OS_PitThought_Noon", freeman ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the town hall's clock: " + e, 81224276); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Noons it has struck: " + noons + (log != null ? "\nFreemen of the drowned town: " + log.registerNames.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

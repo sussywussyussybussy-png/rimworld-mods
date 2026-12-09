@@ -226,6 +226,7 @@ namespace OpenSeas
             if (PitHospital.Visiting(map)) return;   // visiting hours in the drowned cottage hospital (round 985)
             if (PitWeather.Closed(map)) return;      // the drowned weather station after the last forecast (round 999)
             if (PitTownHall.Applause(map)) return;   // the ribbon is cut and the drowned town applauds (round 1003)
+            if (PitTownHall.Closed(map)) return;     // the drowned town hall after the freedom of the town (round 1009)
             if (PitHospital.Closed(map)) return;     // the drowned cottage hospital after the last patient (round 989)
             if (PitLanes.Closed(map)) return;        // the drowned bowling alley after the last game (round 979)
             if (PitPawnshop.Closed(map)) return;     // the drowned pawnshop after the last pledge (round 969)

@@ -21070,6 +21070,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1009: the town hall's clock, given at the freedom of the town (PitTownHall, Building_PitHomeTownClock); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeTownClock</defName>
+    <label>town hall clock</label>
+    <description>A little brass-cased bracket clock with a white enamel face, a carrying handle on top, and a bell behind a fretwork panel: the clock that stood on the clockmaker's bench in the tower of the drowned town hall, beside the great one, and that he set the town by. Given on the day the drowned town gave the freedom of the town.\n\nAt noon every day it strikes twelve, and whoever is about in its room is glad to hear it, and gladder still if their name is in the town's register.</description>
+    <thingClass>OpenSeas.Building_PitHomeTownClock</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeTownClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>750</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FreedomOfTheTown</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the freedom of the town</label>
+        <description>They say the drowned town gave the freedom of the town to us, all our names on the last notice, in fresh ink. Its clock is here now, and strikes at noon.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the freedom of the town</label>
+        <description>The last notice was back on the board, in fresh ink, and my name was on it: the freedom of the town. The clock struck twelve, the bunting came out, and even the mayor shark took off its hat.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Noon</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the clock struck noon</label>
+        <description>The clock from the drowned town hall struck twelve. It keeps good time. It's nice to know where you are in the day.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a freeman's noon</label>
+        <description>The clock from the drowned town hall struck twelve, and my name is in that town's register. I have the freedom of it. Somewhere down there, it is noon for me too.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 999: the station's barometer, given at the last forecast (PitWeather, Building_PitHomeBarometer); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeBarometer</defName>
