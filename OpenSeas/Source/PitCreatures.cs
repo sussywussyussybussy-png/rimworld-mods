@@ -418,7 +418,7 @@ namespace OpenSeas
                 case "Fish_Pit_AsphaltSturgeon": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_BrimstoneHellbender": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_ChoirmasterAngler": return i == 0 ? "jaws" : "baton";
-                case "Fish_Pit_LookingGlassRay": return i == 0 ? "mouth" : "wings";
+                case "Fish_Pit_LookingGlassRay": return i == 0 ? "tongue" : "tail";
                 case "Fish_Pit_DriftingEye": return i == 0 ? "threads" : "lid";
                 case "Fish_Pit_LanternWhaleShark": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_PickledPlesiosaur": return i == 0 ? "jaws" : "flippers";
@@ -426,13 +426,13 @@ namespace OpenSeas
                 case "Fish_Pit_BarnacleShark": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_PaperArgonaut": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_PearlDragon": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_PrismCuttle": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_PrismCuttle": return i == 0 ? "beak" : "feet";
                 case "Fish_Pit_Hallucigenia": return i == 0 ? "mouth" : "spines";
                 case "Fish_Pit_WishingStar": return i == 0 ? "mouth" : "arms";
                 case "Fish_Pit_LeviathanCalf": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MoonHare": return i == 0 ? "mouth" : "foot";
                 case "Fish_Pit_ToothFairy": return i == 0 ? "mouth" : "wings";
-                case "Fish_Pit_ThunderRay": return i == 0 ? "mouth" : "wings";
+                case "Fish_Pit_ThunderRay": return i == 0 ? "beak" : "talons";
                 case "Fish_Pit_PacemakerJelly": return i == 0 ? "threads" : "bell";
                 case "Fish_Pit_StoneCarp": return i == 0 ? "stone jaws" : "stone tail";
                 case "Fish_Pit_Bookworm": return i == 0 ? "mouth" : "tail";
@@ -451,7 +451,7 @@ namespace OpenSeas
                 case "Fish_Pit_CassiopeaJelly": return i == 0 ? "arms" : "bell";
                 case "Fish_Pit_KeelShark": return i == 0 ? "fangs" : "net";
                 case "Fish_Pit_MoonGazer": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_EveningRay": return i == 0 ? "mouth" : "wings";
+                case "Fish_Pit_EveningRay": return i == 0 ? "lips" : "feelers";
                 case "Fish_Pit_LashMite": return i == 0 ? "mouthparts" : "legs";
                 case "Fish_Pit_Tearfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_Floater": return i == 0 ? "end" : "knots";

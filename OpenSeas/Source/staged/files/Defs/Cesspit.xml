@@ -649,8 +649,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>saw myself in the looking-glass ray</label>
-        <description>A silver ray went by under me and there I was, looking back up out of it. Not bad, if I say so myself.</description>
+        <label>saw myself in the looking-glass arowana</label>
+        <description>A silver fish as long as a boat went by under me and there I was in every one of its scales, looking back up out of them. Not bad, if I say so myself.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -661,8 +661,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>saw myself in the looking-glass ray</label>
-        <description>A silver ray went by under me and there I was, looking back up out of it. I did not need to see that, down there of all places.</description>
+        <label>saw myself in the looking-glass arowana</label>
+        <description>A silver fish as long as a boat went by under me and there I was in every one of its scales, looking back up out of them. I did not need to see that, down there of all places.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
@@ -8265,8 +8265,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LookingGlassRay</defName>
-    <label>looking-glass ray</label>
-    <description>A ray so smooth and silver that it is a moving mirror: a diver looking down at it sees themselves looking back, which pleases some more than others. It comes to the mirror floor now and then and lies on it, and then there is no telling where the ray ends and the floor begins.\n\nFound nowhere but the cesspit. Mild, firm meat; the skin is polished and hung as a looking glass.</description>
+    <label>looking-glass arowana</label>
+    <description>A long blade of a fish, an arowana grown as long as a boat: a straight back, a mouth that opens upward like a drawbridge with two little feelers at the chin, and every scale on it the size of a hand and polished like a mirror. A diver who looks at it sees themselves a hundred times over, one in each scale, which pleases some more than others. It comes to the mirror floor now and then and lies along it, and then there is no telling where the fish ends and the floor begins. Its tongue is bone, and it bites with that.\n\nFound nowhere but the cesspit. Mild, firm meat; the scales are kept, and a dozen of them make a looking-glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LookingGlassRay</texPath>
     </graphicData>
@@ -8361,8 +8361,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PrismCuttle</defName>
-    <label>prism cuttle</label>
-    <description>A cuttlefish whose skin splits the light like the prism caves themselves, rippling in every colour there is, faster than the eye can follow. When it comes to the caves, now and then, divers who watch it too long see colours afterwards that have no names.\n\nFound nowhere but the cesspit. Tender and sweet, and the ink is every colour too; it is used to write menus.</description>
+    <label>prism kingfisher</label>
+    <description>A kingfisher grown as big as a goose, with a long straight dagger of a beak, a big head and a short tail, and stub legs it hardly uses. Its feathers have no colour in them at all: what looks like blue is the light split apart in them, the way the prism caves split it, so as it turns it flashes blue and green and copper and colours between, faster than the eye can follow. It comes to the prism caves now and then, sits very still on a crystal, and then drops like a stone into the water after a fish. Divers who watch it too long see colours afterwards that have no names.\n\nFound nowhere but the cesspit. Little meat on it, and tender; nobody keeps the feathers, as out of the caves they are only grey.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrismCuttle</texPath>
     </graphicData>
@@ -8433,8 +8433,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThunderRay</defName>
-    <label>thunder ray</label>
-    <description>A great black ray with white sparks crackling all over its back from wingtip to wingtip, that comes very rarely into the drowned sky and flies, slow and huge, through its clouds. The water smells of storms for days after. The rain jellies follow it like gulls follow a ship.\n\nFound nowhere but the cesspit. Firm meat that tingles on the tongue; it is cooked on its own sparks.</description>
+    <label>thunder teratorn</label>
+    <description>A teratorn, a bird from before the world went cold and the biggest that ever flew: black, with wings as wide as a boat held long and still, a bare grey head, a hooked beak, and white sparks crackling along its feathers from wingtip to wingtip. The old stories called it the thunderbird and said its wingbeats were the thunder. It comes very rarely into the drowned sky and flies slow and huge through the clouds there, hardly moving its wings, and the water smells of storms for days after. The rain pitohuis follow it like gulls follow a ship.\n\nFound nowhere but the cesspit. Dark, strong meat that tingles on the tongue; the feathers crackle for a week.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThunderRay</texPath>
     </graphicData>
@@ -8661,8 +8661,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EveningRay</defName>
-    <label>evening ray</label>
-    <description>A great ray the colour of a sunset, rose and gold above and violet beneath, that comes very rarely to the upside-down sea. While it is there the whole sea goes golden, the light comes from below like evening, and the falling bubbles come down thick as rain.\n\nFound nowhere but the cesspit. Sweet, faintly smoky, and warm in the mouth long after; diners say it tastes like the end of a good day. Found nowhere but the upside-down sea, very rarely, below the unbottom.</description>
+    <label>evening gourami</label>
+    <description>A gourami grown as big as a cow: a deep round-sided fish the colour of a sunset, rose and gold above and violet beneath, with a small pouting mouth, a long fin trailing under it, and two thread-thin feelers it touches everything with. It breathes air, and in the upside-down sea the air is down at the floor, so it comes there to gulp it, and blows it back out as bubble nests, great foaming rafts of them that break and fall. It comes very rarely; while it is there the whole sea goes golden, the light comes from below like evening, and the falling bubbles come down thick as rain.\n\nFound nowhere but the cesspit. Sweet, faintly smoky, and warm in the mouth.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EveningRay</texPath>
     </graphicData>

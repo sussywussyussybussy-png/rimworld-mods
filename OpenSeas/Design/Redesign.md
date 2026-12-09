@@ -133,6 +133,10 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - razorfish (shrimpfish): whistle razorfish (station)
 - tardigrade: coal tardigrade (station; the dust bear at the hollow moon is one too, kept as its day creature)
 - rotifer: brinicle rotifer (brinicle field rare visitor; redesign 85, was the white water bear, a third tardigrade)
+- kingfisher: prism kingfisher (prism caves rare visitor; redesign 86, was the prism cuttlefish)
+- arowana: looking-glass arowana (mirror floor rare visitor; redesign 86, was the looking-glass ray)
+- teratorn (the giant bird of the old world; the drayman lammergeier is the vulture, a different body): thunder teratorn (drowned sky rare visitor; redesign 86, was the thunder ray)
+- gourami (a giant gourami; the windsock betta is the other bubble-nester, a different body): evening gourami (upside-down sea rare visitor; redesign 86, was the evening ray)
 - swordfish: guard swordfish (station)
 - railroad worm (glowworm): tail-lamp glowworm (station)
 - comb jelly chain: night mail (station)
@@ -555,14 +559,14 @@ a real animal of a different species is kept but given ways and attacks of its o
 - starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish (done, redesign 64), rust star (done, redesign 75) are remade.
 - sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider (done, redesign 68: a silver moonrat) are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid (done, redesign 65: a glass springhare) are remade.
-- cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
+- cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish (done, redesign 86) are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice (done, redesign 61),
   crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab (done, redesign 75), pot hermit (done, redesign 78), bucket (done, redesign 79), prompt (done, redesign 81), tooth hermit (done, redesign 69), pruner (done, redesign 76), coin grubber (done, redesign 79) and
   turnkey crab (done, redesign 80) are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle (done, redesign 73) are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden (done, redesign 76), penny shark (done, redesign 79), keel (done, redesign 77), menagerie tiger (done, redesign 82)
   shark are remade.
-- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
+- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade; of the four rare great rays only the golden manta keeps, and the looking-glass, thunder and evening rays (done, redesign 86) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
   keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam (done, redesign 78), wish (done, redesign 79), tank (done, redesign 80), curtain (done, redesign 81), ghost-light (done, redesign 81) and cataract jelly (done, redesign 84) are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet (done, redesign 75), shelf moray (done, redesign 73), ladle (done, redesign 78), rope (done, redesign 79), brood (done, redesign 76),
@@ -626,3 +630,4 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear
 - [x] the open eye (redesign 84, 9 Dec): lash mite (Alarm), tearfish (Mend), floater (Shy: always off to one side), cataract slime mould (Leech: it spreads over what it touches; still clouds the eye at night; was the cataract jelly, a copy of the jellies), lid crab (ShellUp: its shell shuts over its face; still the night hunter), sandmonger (Ink: a puff of grit)
 - [x] the brinicle field rare visitor (redesign 85, 9 Dec): the white water bear was a third giant tardigrade, after the coal tardigrade and the dust bear; it is now the brinicle rotifer, a dog-sized bdelloid rotifer with a ringed telescoping body, a forked toe and a double wheel-crown of beating hairs, that still thaws out of the brinicles now and then and inches away (no way: rare visitors get none). Found during art overhaul 9.
+- [x] four rare visitors (redesign 86, 9 Dec): the prism cuttlefish (a copy of the moon and flamboyant cuttles) is the prism kingfisher, whose colourless feathers split the light; three of the four rare great rays, near-identical in body, stats and ways (each came rarely and glided over its floor), are remade: the looking-glass ray is the looking-glass arowana (mirror scales; divers still see themselves, PitThoughts), the thunder ray the thunder teratorn (the thunderbird; the rain pitohuis follow it) and the evening ray the evening gourami (it gulps air at the upside-down sea's floor and blows bubble nests; the bubbles still come down twice as thick, PitUnderside). The golden manta keeps. No ways: rare visitors get none. Found during art overhaul 12.

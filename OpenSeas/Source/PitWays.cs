@@ -691,7 +691,7 @@ namespace OpenSeas
             // redesign 77 (9 Dec): the upside-down sea (the keel shark, a copy of the hunting sharks, is now a keel ogre-faced
             // spider, still the night hunter, no way; the upside-down catfish, the blue dragon (still stings, PitStings), the
             // blue button, the upside-down jelly, the moon-gazer (still shows divers the moon below, PitUnderside) and the
-            // evening ray (the rare visitor, no way; it still thickens the bubbles) kept)
+            // evening ray (the rare visitor, no way; it still thickens the bubbles) kept; it is the evening gourami since redesign 86)
             { "Fish_Pit_UpsideDownCatfish", Alarm },         // the shoal scatters, belly-up
             { "Fish_Pit_BlueDragon", Spines },               // the stings it stole sting whoever touches it
             { "Fish_Pit_BlueButton", Zap },                  // its fringe stings whoever drifts beside it

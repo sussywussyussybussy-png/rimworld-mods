@@ -5073,3 +5073,16 @@ water bear (brinicle field rare visitor). The white water bear is now the brinic
 rotifer, ringed and telescoping, with a forked toe and a double crown of beating hairs like two wheels turning. It
 still lies frozen in the brinicles for thousands of years and now and then thaws and inches away like a leech.
 Attacks: crown and toe. Same defName, stats and place; no way, as rare visitors get none.
+
+## Redesign 86: four rare visitors
+
+The prism cuttlefish was a copy of the moon and flamboyant cuttlefish; it is now the prism kingfisher, a goose-sized
+kingfisher whose feathers have no colour of their own but split the light (beak, feet). Four rare visitors were great
+rays that came now and then and glided over their floors, with nearly the same stats; the golden manta keeps, and:
+- the looking-glass ray is the looking-glass arowana, a boat-long silver arowana with hand-sized mirror scales
+  (tongue, tail); a diver in sight of it still sees themselves (the thoughts now name the arowana);
+- the thunder ray is the thunder teratorn, the biggest bird that ever flew, black with sparks along its wings, the
+  thunderbird of the old stories (beak, talons; a little more temper);
+- the evening ray is the evening gourami, a cow-sized sunset-coloured gourami that gulps air at the upside-down sea's
+  floor and blows bubble nests (lips, feelers; slow); the bubbles still come down twice as thick while it is there.
+Same defNames and places.

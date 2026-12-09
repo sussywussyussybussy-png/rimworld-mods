@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish). Round 11: fourteen more (glass eel to flamboyant cuttlefish; snails share a new snail body).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish). Round 11: fourteen more (glass eel to flamboyant cuttlefish; snails share a new snail body). Round 12: squids and rays (prism cuttlefish to evening ray; four of them remade in redesign 86: the prism kingfisher, the looking-glass arowana, the thunder teratorn and the evening gourami).
 
-Done: 552 of 627.
+Done: 566 of 627.
 
 ### bonyfish (75)
 
@@ -405,7 +405,7 @@ Done: 552 of 627.
 
 - [x] Fish_Pit_CloakSquid
 - [x] Fish_Pit_FlamboyantCuttle
-- [ ] Fish_Pit_PrismCuttle
+- [x] Fish_Pit_PrismCuttle
 - [x] Fish_Pit_FurCuttle (redesigned)
 - [x] Fish_Pit_MaskCuttle (redesigned)
 - [x] Fish_Pit_PrefectCuttle (redesigned)
@@ -444,14 +444,14 @@ Done: 552 of 627.
 
 ### squid (29)
 
-- [ ] Fish_Pit_ColossalSquid
+- [x] Fish_Pit_ColossalSquid
 - [x] Fish_Pit_GlassSquid
-- [ ] Fish_Pit_InkSquid
-- [ ] Fish_Pit_VampireSquid
-- [ ] Fish_Pit_FireflySquid
-- [ ] Fish_Pit_Orthocone
+- [x] Fish_Pit_InkSquid
+- [x] Fish_Pit_VampireSquid
+- [x] Fish_Pit_FireflySquid
+- [x] Fish_Pit_Orthocone
 - [x] Fish_Pit_GlimmerSquid
-- [ ] Fish_Pit_HumboldtSquid
+- [x] Fish_Pit_HumboldtSquid
 - [x] Fish_Pit_Astronomer (redesigned)
 - [x] Fish_Pit_PriceTagSquid (redesigned)
 - [x] Fish_Pit_TangoSquid (redesigned)
@@ -477,18 +477,18 @@ Done: 552 of 627.
 ### ray (25)
 
 - [x] Fish_Pit_GargoyleRay
-- [ ] Fish_Pit_FrostRay
+- [x] Fish_Pit_FrostRay
 - [x] Fish_Pit_WreckWraith
 - [x] Fish_Pit_SkyRay
 - [x] Fish_Pit_Reflection
-- [ ] Fish_Pit_ObsidianRay
+- [x] Fish_Pit_ObsidianRay
 - [x] Fish_Pit_BrineSkater
 - [x] Fish_Pit_Constellation (redesigned)
-- [ ] Fish_Pit_Batfish
-- [ ] Fish_Pit_GoldenManta
-- [ ] Fish_Pit_LookingGlassRay
-- [ ] Fish_Pit_ThunderRay
-- [ ] Fish_Pit_EveningRay
+- [x] Fish_Pit_Batfish
+- [x] Fish_Pit_GoldenManta
+- [x] Fish_Pit_LookingGlassRay
+- [x] Fish_Pit_ThunderRay
+- [x] Fish_Pit_EveningRay
 - [x] Fish_Pit_RoseRay (redesigned)
 - [ ] Fish_Pit_CuratorRay
 - [x] Fish_Pit_TowelRay (redesigned)

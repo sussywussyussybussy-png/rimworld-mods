@@ -2,8 +2,8 @@
 // surface. Every 250 ticks on a cesspit layer, from PitHunt:
 //  - THE BUBBLES FALL. Now and then (one chance in twelve each 250 ticks, for each of the colony's pawns on the
 //    layer) a falling bubble is caught in a diver's helmet: a breath, some of the air they have used comes back
-//    (CesspitBody.Gulp: three hundredths of it). The first time on a dive, a message says so. While the evening ray
-//    (the rare visitor) is there, the bubbles come down twice as thick.
+//    (CesspitBody.Gulp: three hundredths of it). The first time on a dive, a message says so. While the evening gourami
+//    (the rare visitor; was the evening ray, redesign 86) is there, blowing its bubble nests, the bubbles come down twice as thick.
 //  - THE MOON BELOW. At night a diver who keeps near a moon-gazer (within 3 cells) for long enough (about an hour all
 //    told) looks down with it into the dark, and sees a moon there: "saw the moon below" (+5 for a day), once a dive.
 // What they remember is kept with the layer (PitMapMemory). Not tested in the game. C# 5.

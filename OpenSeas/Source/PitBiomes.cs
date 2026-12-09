@@ -430,7 +430,7 @@ namespace OpenSeas
             // round 580
             { "Sulphur", "Fish_Pit_BrimstoneHellbender" },
             { "Bone", "Fish_Pit_ChoirmasterAngler" },
-            { "Mirror", "Fish_Pit_LookingGlassRay" },
+            { "Mirror", "Fish_Pit_LookingGlassRay" },   // a looking-glass arowana since redesign 86 (was a ray, one of four rare great rays)
             { "Unbottom", "Fish_Pit_DriftingEye" },
             { "Curtain", "Fish_Pit_LanternWhaleShark" },
             { "BrineLake", "Fish_Pit_PickledPlesiosaur" },
@@ -439,21 +439,21 @@ namespace OpenSeas
             // round 581: every layer place has one now
             { "Kraken", "Fish_Pit_PaperArgonaut" },
             { "Pearl", "Fish_Pit_PearlDragon" },
-            { "Prism", "Fish_Pit_PrismCuttle" },
+            { "Prism", "Fish_Pit_PrismCuttle" },   // a prism kingfisher since redesign 86 (was a cuttlefish, a copy of the moon and flamboyant cuttles)
             { "Fossil", "Fish_Pit_Hallucigenia" },
             { "Starfall", "Fish_Pit_WishingStar" },
             { "Leviathan", "Fish_Pit_LeviathanCalf" },
             { "Hollow", "Fish_Pit_MoonHare" },
             { "Maw", "Fish_Pit_ToothFairy" },
             // round 582: the strata below the unbottom, half as often (StrataRareChance)
-            { "DrownedSky", "Fish_Pit_ThunderRay" },
+            { "DrownedSky", "Fish_Pit_ThunderRay" },   // a thunder teratorn since redesign 86 (was a ray)
             { "Heart", "Fish_Pit_PacemakerJelly" },
             { "Hall", "Fish_Pit_StoneCarp" },
             { "Library", "Fish_Pit_Bookworm" },
             { "GlassGarden", "Fish_Pit_Hummingfish" },
             { "BellField", "Fish_Pit_ClockworkSnail" },
             { "Orchard", "Fish_Pit_EggMother" },
-            { "Underside", "Fish_Pit_EveningRay" },
+            { "Underside", "Fish_Pit_EveningRay" },   // an evening gourami since redesign 86 (was a ray)
             { "Kitchen", "Fish_Pit_StockpotTurtle" },
             { "Salt", "Fish_Pit_RoseRay" },
             { "Wishes", "Fish_Pit_PennyTurtle" },

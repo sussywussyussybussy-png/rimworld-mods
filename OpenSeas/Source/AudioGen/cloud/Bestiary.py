@@ -13639,3 +13639,312 @@ def flamboyant_cuttle(p, side):
         p.part(ell(0, 0, 0.14, 0.3), skin, lambda d, p: [p.line(path(lambda u, y=y: (-0.13 + 0.26 * u, y + 0.03 * math.sin(u * 6)), 8), c, 6, d) for y, c in ((-0.2, purple), (-0.08, white), (0.04, purple), (0.16, white))], rim=0.03)
         for s in (-1, 1): p.dot(s * 0.11, 0.22, 0.026, C('f8e8a0'), ol=OL)
 make('Fish_Pit_FlamboyantCuttle', flamboyant_cuttle)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 12 (9 Dec): squids, rays, and four rare visitors remade (redesign 86)
+def _squid(p, side, skin, L=0.5, R=0.13, fin=None, fin_size=0.14, arms=8, arm_len=0.3, arm_w=0.03, tent=0.5, club=None,
+           eye=(C('f0f0e0'), 0.04), deco=None, arm_col=None, arm_deco=None, x0=0.0):
+    # a squid: from the side a torpedo mantle pointing back (-x) with a fin at its end, a head with a big eye, and arms
+    # and two long tentacles reaching forward; from above the same, head at +y. deco(d, p) on the mantle
+    A = _ax(side); ac = arm_col or skin
+    hx = x0 + 0.06
+    for k in range(arms):
+        o = (k - (arms - 1) / 2.0) * (0.06 if side else 0.05) * (R / 0.13)
+        pts = [A(*q) for q in path(lambda u, o=o, k=k: (hx + 0.1 + arm_len * u, o * (1 + 0.6 * u) + 0.03 * math.sin(u * 4 + k) * u), 10)]
+        p.part(tube(pts, taper(10, arm_w, arm_w * 0.3)), ac, ol=False, rim=0.0)
+        if arm_deco: arm_deco(pts)
+    for s in (-1, 1):
+        pts = [A(*q) for q in path(lambda u, s=s: (hx + 0.1 + (arm_len + tent) * u, s * 0.03 + s * 0.06 * math.sin(u * 3)), 14)]
+        p.part(tube(pts, taper(14, arm_w * 0.6, arm_w * 0.5)), ac, ol=False, rim=0.0)
+        x, y = pts[-1]
+        if club: club(x, y)
+        else: p.part(ell(x, y, 0.035, 0.035), ac, ol=False, rim=0.0)
+    if fin:
+        fx, fy = A(x0 - L + 0.08, 0.0)
+        for s in (-1, 1) if not side else (1,):
+            if side: p.part([A(x0 - L + 0.22, 0.0), A(x0 - L - 0.02, -R - fin_size * 0.7), A(x0 - L - 0.04, R + fin_size * 0.7)], fin, rim=0.03)
+            else: p.part([A(x0 - L + 0.26, 0.0), A(x0 - L + 0.06, s * (R + fin_size)), A(x0 - L - 0.04, 0.0)], fin, rim=0.03)
+    mant = [A(*q) for q in path(lambda u: (x0 - L + (L + 0.02) * u, 0.0), 12)]
+    p.part(tube(mant, [R * (0.25 + 0.75 * math.sin(min(1.0, u / 0.7) * math.pi / 2)) for u in [i / 11.0 for i in range(12)]]), skin, deco, rim=0.03)
+    hpt = A(hx, 0.0)
+    p.part(ell(hpt[0], hpt[1], (0.1 if side else R * 0.85), (R * 0.85 if side else 0.1)), skin, rim=0.03)
+    for s in ((1,) if side else (-1, 1)):
+        ex, ey = A(hx, -0.02 if side else s * R * 0.7)
+        p.dot(ex, ey, eye[1], eye[0], ol=OL); p.dot(ex + 0.005, ey, eye[1] * 0.45, C('0a0a0a'))
+
+def colossal_squid(p, side):
+    # a colossal squid: a vast heavy red squid, broad in the mantle, with eyes like dinner plates and clubs on its two
+    # tentacles set with swivelling hooks
+    skin, fin, hook = C('a8282a'), C('8a1e22'), C('f0e8d0')
+    def club(x, y):
+        p.part(ell(x, y, 0.06, 0.04), skin, rim=0.02)
+        for k in range(4): p.line([(x - 0.04 + k * 0.025, y - 0.03), (x - 0.03 + k * 0.025, y - 0.05)], hook, 2)
+    _squid(p, side, skin, L=0.52, R=0.2, fin=fin, fin_size=0.14, arm_len=0.3, arm_w=0.045, tent=0.25, club=club, eye=(C('e8e0b0'), 0.07),
+           deco=lambda d, p: [p.dot(*(_ax(side)(x, o) + (0.02, lit(skin, 0.15), d))) for (x, o) in ((-0.36, 0.06), (-0.2, -0.08), (-0.1, 0.05))])
+make('Fish_Pit_ColossalSquid', colossal_squid, 0.38)
+
+def ink_squid(p, side):
+    # an ink squid: a black squid with pale eyes, trailing a long line of its own ink behind it in marks like writing
+    skin, ink, eye = C('16141c'), C('3a3448'), C('d8e0f0')
+    A = _ax(side)
+    trail = [A(*q) for q in path(lambda u: (-0.5 - 0.36 * u, 0.06 * math.sin(u * 9)), 18)]
+    p.line(trail, ink, 4)
+    for i in range(1, 17, 2): x, y = trail[i]; p.line([(x, y), (x + (0.02 if side else 0.04), y + (0.04 if side else 0.02))], ink, 3)
+    _squid(p, side, skin, L=0.44, R=0.11, fin=C('2a2834'), arm_len=0.26, tent=0.24, eye=(eye, 0.04),
+           deco=lambda d, p: p.line([A(-0.38, -0.05), A(0.0, -0.06)], C('4a4658'), 3, d))
+make('Fish_Pit_InkSquid', ink_squid)
+
+def vampire_squid(p, side):
+    # a vampire squid: a small red-black squid with big blue dog-like eyes, two ear-like fins on its mantle, and a cloak
+    # of dark webbing between its arms, their tips lit blue
+    skin, web, fin, tip = C('6a1a2a'), C('3a0e18'), C('8a2a3a'), C('7ad0ff')
+    A = _ax(side)
+    if side:
+        p.part([(0.16, -0.06), (0.5, -0.26), (0.62, -0.04), (0.6, 0.12), (0.5, 0.28), (0.16, 0.08)], web, rim=0.03)
+        for (x, y) in ((0.5, -0.26), (0.62, -0.04), (0.6, 0.12), (0.5, 0.28)): p.shine(x, y, 0.03, tip); p.dot(x, y, 0.016, tip)
+    else:
+        p.part([(x, y) for (x, y) in ((-0.06, 0.16), (-0.3, 0.44), (-0.1, 0.56), (0.0, 0.5), (0.1, 0.56), (0.3, 0.44), (0.06, 0.16))], web, rim=0.03)
+        for (x, y) in ((-0.3, 0.44), (-0.1, 0.56), (0.1, 0.56), (0.3, 0.44)): p.shine(x, y, 0.03, tip); p.dot(x, y, 0.016, tip)
+    for s in (-1, 1):
+        fx, fy = A(-0.18, s * 0.2)
+        if side and s == 1: continue
+        p.part(ell(fx, fy, 0.07 if side else 0.08, 0.05 if side else 0.06, (-0.6 if side else s * 0.4)), fin, rim=0.03)
+    p.part(ell(*(A(-0.06, 0.0) + ((0.26, 0.15) if side else (0.15, 0.26)))), skin, rim=0.03)
+    for s in ((1,) if side else (-1, 1)):
+        ex, ey = A(0.12, -0.04 if side else s * 0.1)
+        p.dot(ex, ey, 0.05, C('6ab8f0'), ol=OL); p.dot(ex + 0.006, ey, 0.022, C('0a0a0a'))
+make('Fish_Pit_VampireSquid', vampire_squid)
+
+def firefly_squid(p, side):
+    # firefly squid: tiny blue-violet squid covered in little blue lights, here a few of them together
+    skin, light = C('6a5a9a'), C('5ad0ff')
+    for (dx, dy, sc) in ((0.0, 0.0, 1.0), (-0.36, 0.3, 0.7), (0.3, -0.34, 0.6)):
+        def one(pp=p):
+            pass
+        A = _ax(side)
+        cx, cy = (dx, dy) if side else (dy, dx)
+        L = 0.24 * sc; R = 0.06 * sc
+        mant = [A(cx * 0 + q[0], q[1]) for q in path(lambda u: (-L + L * u, 0.0), 8)]
+        mant = [(x + cx, y + cy) for (x, y) in mant]
+        for k in range(5):
+            pts = [A(*q) for q in path(lambda u, k=k: (0.05 * sc + 0.16 * sc * u, (k - 2) * 0.018 * sc * (1 + u)), 6)]
+            p.line([(x + cx, y + cy) for (x, y) in pts], skin, 2)
+        p.part(tube(mant, [R * 0.4, R * 0.7, R, R, R, R, R, R * 0.9]), skin, rim=0.02)
+        for i in range(1, 8): x, y = mant[i]; p.dot(x, y, 0.01 * sc + 0.004, light)
+        hx, hy = A(0.02 * sc, 0.0); p.dot(hx + cx, hy + cy, 0.02 * sc, light, ol=OL)
+make('Fish_Pit_FireflySquid', firefly_squid)
+
+def orthocone(p, side):
+    # an orthocone: a squid-like animal in a long straight rust-red cone of a shell, ringed, pointing back like a spear,
+    # with a hood at its open end and a crown of short arms hanging down in front
+    shell, ring, skin, hood = C('a8583a'), C('7a3a24'), C('d8a088'), C('8a4a34')
+    A = _ax(side)
+    for k in range(9):
+        o = (k - 4) * 0.025
+        pts = [A(*q) for q in path(lambda u, o=o: (0.26 + 0.22 * u, o * (1 + u) + (0.08 * u if side else 0.0)), 8)]
+        p.part(tube(pts, taper(8, 0.025, 0.01)), skin, ol=False, rim=0.0)
+    cone = [A(-0.9, 0.0), A(0.22, -0.13), A(0.22, 0.13)]
+    p.part(cone, shell, lambda d, p: [p.line([A(x, -0.13 * (x + 0.9) / 1.12), A(x, 0.13 * (x + 0.9) / 1.12)], ring, 3, d) for x in [-0.7 + k * 0.1 for k in range(10)]], rim=0.03)
+    p.part(ell(*(A(0.26, 0.0) + ((0.07, 0.13) if side else (0.13, 0.07)))), hood, rim=0.03)
+    for s in ((1,) if side else (-1, 1)):
+        ex, ey = A(0.27, -0.06 if side else s * 0.08); p.dot(ex, ey, 0.025, C('f0e0a0'), ol=OL)
+make('Fish_Pit_Orthocone', orthocone, 0.4)
+
+def humboldt_squid(p, side):
+    # a humboldt squid: a strong red squid as long as a person, flashing red and white in patches as it hunts in packs;
+    # here two of the pack, one flashed white
+    red, white, fin = C('c83a3a'), C('f4e0dc'), C('a82a2a')
+    A = _ax(side)
+    def patches(col):
+        return lambda d, p: [p.dot(*(A(x, o) + (0.03, col, d))) for (x, o) in ((-0.4, 0.0), (-0.28, 0.05), (-0.16, -0.05), (-0.06, 0.03))]
+    _squid(p, side, red, L=0.56, R=0.09, fin=fin, fin_size=0.08, arms=6, arm_len=0.22, arm_w=0.028, tent=0.16, eye=(C('f8f0d0'), 0.03))
+    for k, x in enumerate((-0.48, -0.36, -0.24, -0.12)):
+        a, b = A(x, -0.07), A(x + 0.07, 0.07)
+        p.part([A(x, -0.065), A(x + 0.06, -0.065), A(x + 0.06, 0.065), A(x, 0.065)], white, ol=False, rim=0.0)
+make('Fish_Pit_HumboldtSquid', humboldt_squid)
+
+def _ray(p, side, skin, belly, shape='diamond', W=0.62, Lf=0.36, Lb=0.36, tail=0.6, tail_w=0.03, deco=None, snout=0.0, tail_col=None):
+    # a ray or skate: from above a flat diamond or disc of wings, head at +y, a whip or stout tail; from the side a thin
+    # flat lens with the tail behind
+    tc = tail_col or skin
+    if side:
+        p.part(tube([(-0.3, 0.0), (-0.3 - tail, 0.02)], [tail_w * 1.6, tail_w * 0.5]), tc, ol=False, rim=0.0)
+        p.part(ell(0.04, 0.0, 0.46, 0.07, bump=lambda t: 1.0 if math.sin(t) < 0 else 0.6), skin, lambda d, p: p.part(ell(0.04, 0.035, 0.42, 0.025), belly, ol=False, rim=0.0), rim=0.03)
+        p.dot(0.3 + snout * 0.5, -0.04, 0.018, C('1a1a1a'), ol=OL)
+    else:
+        p.part(tube([(0.0, -Lb + 0.1), (0.0, -Lb - tail)], [tail_w * 1.6, tail_w * 0.5]), tc, ol=False, rim=0.0)
+        if shape == 'diamond': pts = [(0.0, Lf + snout), (W * 0.6, Lf * 0.3), (W, 0.0), (W * 0.55, -Lb * 0.6), (0.0, -Lb), (-W * 0.55, -Lb * 0.6), (-W, 0.0), (-W * 0.6, Lf * 0.3)]
+        else: pts = ell(0, 0, W, (Lf + Lb) / 2.0)
+        p.part(pts, skin, deco, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.07, Lf * 0.55, 0.018, C('1a1a1a'), ol=OL)
+
+def frost_ray(p, side):
+    # a frost ray: a pale blue skate with a pointed snout, dotted all over with white like frost on a window, two small
+    # fins near the end of its thick tail
+    skin, belly, frost = C('a8c8e0'), C('eef4f8'), C('ffffff')
+    _ray(p, side, skin, belly, 'diamond', W=0.56, Lf=0.36, Lb=0.3, tail=0.48, tail_w=0.035, snout=0.12,
+         deco=lambda d, p: _rnd_dots(p, d, lambda t, v: (v * 0.5 * (1 - abs(t - 0.5) * 1.6), -0.28 + 0.62 * t), 40, 7, 0.008, 0.02, frost, 0.0, 1.0, 1.0))
+    if not side:
+        for y in (-0.5, -0.62): p.part(ell(0, y, 0.035, 0.04), skin, rim=0.02)
+make('Fish_Pit_FrostRay', frost_ray)
+
+def obsidian_ray(p, side):
+    # an obsidian ray: a ray of black glass with cracks of orange light running all through it, a glassy shine along
+    # its edge, and a tail ending in a shard of obsidian like a knife
+    glass, crack, shine = C('16141c'), C('f8901e'), C('5a5a70')
+    def deco(d, p):
+        import random
+        r = random.Random(29)
+        for i in range(9):
+            x, y = r.uniform(-0.4, 0.4), r.uniform(-0.2, 0.3)
+            pts = [(x, y)]
+            for k in range(3): x += r.uniform(-0.1, 0.1); y += r.uniform(-0.08, 0.08); pts.append((x, y))
+            p.line(pts, crack, 3, d)
+        p.line([(-0.5, 0.06), (0.0, 0.34), (0.3, 0.2)], shine, 4, d)
+    _ray(p, side, glass, C('2a2830'), 'diamond', W=0.62, Lf=0.34, Lb=0.34, tail=0.5, tail_w=0.03, deco=deco)
+    if side: p.part([(-0.78, 0.0), (-0.96, -0.04), (-0.84, 0.05)], C('2a2a34'), rim=0.02); p.line([(-0.1, -0.03), (0.2, -0.05)], crack, 3)
+    else: p.part([(-0.04, -0.82), (0.0, -1.0), (0.05, -0.82)], C('2a2a34'), rim=0.02)
+make('Fish_Pit_ObsidianRay', obsidian_ray)
+
+def red_lipped_batfish(p, side):
+    # a red-lipped batfish: a flat brown fish with a pointed snout-horn, bright red lips, and fins like little arms and
+    # legs that it walks on; a stubby tail
+    skin, belly, lip, fin = C('8a6a4a'), C('d8c0a0'), C('e8202a'), C('6a503a')
+    if side:
+        p.part(ell(-0.16, 0.16, 0.06, 0.03, 0.4), fin, rim=0.02); p.part(ell(0.06, 0.16, 0.07, 0.03, -0.4), fin, rim=0.02)
+        p.part([(-0.28, 0.0), (-0.5, -0.08), (-0.5, 0.08)], fin, rim=0.02)
+        p.part(ell(0.0, 0.04, 0.3, 0.1, bump=lambda t: 1.0 if math.sin(t) < 0 else 0.7), skin, lambda d, p: p.part(ell(0.02, 0.1, 0.26, 0.03), belly, ol=False, rim=0.0), rim=0.03)
+        p.part([(0.26, -0.02), (0.38, -0.06), (0.28, 0.02)], skin, rim=0.02)
+        p.part(ell(0.3, 0.06, 0.04, 0.025), lip, rim=0.02)
+        p.dot(0.2, -0.04, 0.022, C('f0d870'), ol=OL); p.dot(0.2, -0.04, 0.01, C('0a0a0a'))
+    else:
+        for s in (-1, 1): p.part(ell(s * 0.28, 0.06, 0.1, 0.05, s * 0.5), fin, rim=0.02); p.part(ell(s * 0.14, -0.2, 0.07, 0.035, s * -0.5), fin, rim=0.02)
+        p.part(tube([(0, -0.2), (0, -0.46)], [0.07, 0.03]), skin, rim=0.02)
+        p.part([(0.0, -0.24), (-0.26, 0.08), (-0.16, 0.26), (0.0, 0.32), (0.16, 0.26), (0.26, 0.08)], skin, lambda d, p: [p.dot(x, y, 0.016, C('a8885a'), d) for (x, y) in ((-0.1, 0.0), (0.1, 0.02), (0.0, -0.1), (0.0, 0.12))], rim=0.03)
+        p.part([(-0.02, 0.32), (0.0, 0.42), (0.02, 0.32)], skin, rim=0.02)
+        p.part(ell(0, 0.3, 0.06, 0.03), lip, rim=0.02)
+        for s in (-1, 1): p.dot(s * 0.08, 0.2, 0.02, C('f0d870'), ol=OL)
+make('Fish_Pit_Batfish', red_lipped_batfish)
+
+def golden_manta(p, side):
+    # a golden manta: a great manta ray the colour of old gold, wider than a boat, long pointed wings swept back, two
+    # rolled horn-fins at its wide mouth, a pale belly and a short whip tail
+    gold, belly, dark, hi = C('c8a040'), C('f0e4c0'), C('8a6a28'), C('f8e090')
+    if side:
+        p.part(tube([(-0.3, 0.0), (-0.7, 0.04)], [0.03, 0.01]), dark, ol=False, rim=0.0)
+        p.part([(-0.1, -0.04), (0.06, -0.36), (0.16, -0.36), (0.2, -0.04)], gold, rim=0.03)
+        p.part(ell(0.04, 0.0, 0.42, 0.08), gold, lambda d, p: p.part(ell(0.04, 0.04, 0.38, 0.03), belly, ol=False, rim=0.0), rim=0.03)
+        p.part(ell(0.48, 0.04, 0.07, 0.025, 0.5), dark, rim=0.02)
+        p.dot(0.34, -0.03, 0.018, C('1a1a1a'), ol=OL)
+    else:
+        p.part(tube([(0, -0.2), (0, -0.72)], [0.03, 0.01]), dark, ol=False, rim=0.0)
+        wing = [(0.0, 0.3), (0.3, 0.2), (0.82, -0.1), (0.86, -0.18), (0.36, -0.12), (0.0, -0.28), (-0.36, -0.12), (-0.86, -0.18), (-0.82, -0.1), (-0.3, 0.2)]
+        p.part(wing, gold, lambda d, p: (p.line([(-0.6, -0.08), (0.0, 0.1), (0.6, -0.08)], hi, 4, d), [p.dot(x, y, 0.02, dark, d) for (x, y) in ((-0.2, 0.0), (0.2, 0.0), (0.0, -0.12))]), rim=0.03)
+        for s in (-1, 1): p.part(ell(s * 0.11, 0.36, 0.035, 0.08, s * -0.2), dark, rim=0.02); p.dot(s * 0.17, 0.26, 0.018, C('1a1a1a'), ol=OL)
+make('Fish_Pit_GoldenManta', golden_manta, 0.42)
+
+def prism_kingfisher(p, side):
+    # a prism kingfisher (redesign 86; was the prism cuttlefish): a goose-sized kingfisher with a long dagger beak, a big
+    # head and a short tail, its colourless feathers splitting the light into blue, green and copper bands; stub legs
+    blue, green, copper, cream, beak = C('3a8ad8'), C('3ac0a0'), C('e0803a'), C('f8e8d0'), C('2a2a2a')
+    def bands(d, p, pts):
+        for k, col in enumerate((blue, green, copper, blue)):
+            a, b = pts[k], pts[k + 1]
+            p.line([a, b], col, 7, d)
+    if side:
+        stubs(p, [(0.0, 0.22)], [(0.06, 0.21)], C('e05a3a'), (0.025, 0.035))
+        p.part([(-0.2, -0.02), (-0.5, 0.02), (-0.5, 0.1), (-0.2, 0.08)], blue, rim=0.03)
+        p.part(ell(-0.02, 0.06, 0.24, 0.15), copper, lambda d, p: p.part(ell(0.0, 0.0, 0.2, 0.09), blue, ol=False, rim=0.0), rim=0.03)
+        p.part([(-0.16, -0.02), (0.08, -0.06), (0.14, 0.02), (-0.2, 0.08)], green, lambda d, p: bands(d, p, [(-0.14, 0.0), (-0.06, -0.01), (0.02, -0.02), (0.08, -0.03), (0.12, 0.0)]), rim=0.03)
+        p.part(ell(0.22, -0.08, 0.12, 0.11), blue, lambda d, p: (p.part(ell(0.26, -0.02, 0.06, 0.03), cream, ol=False, rim=0.0), p.line([(0.14, -0.06), (0.3, -0.08)], green, 5, d)), rim=0.03)
+        p.part([(0.32, -0.12), (0.62, -0.06), (0.32, -0.04)], beak, rim=0.02)
+        p.dot(0.26, -0.1, 0.022, C('0a0a0a'), ol=OL); p.dot(0.255, -0.105, 0.007, C('ffffff'))
+        for (x, y) in ((-0.36, -0.16), (0.42, -0.24), (-0.1, -0.24)): p.dot(x, y, 0.012, [blue, green, copper][int(x * 10) % 3])
+    else:
+        for s in (-1, 1): p.part([(s * 0.1, 0.12), (s * 0.5, 0.02), (s * 0.46, -0.12), (s * 0.12, -0.1)], blue, lambda d, p, s=s: bands(d, p, [(s * 0.14, 0.06), (s * 0.24, 0.04), (s * 0.34, 0.02), (s * 0.42, 0.0), (s * 0.46, -0.04)]), rim=0.03)
+        p.part([(-0.06, -0.2), (-0.08, -0.42), (0.08, -0.42), (0.06, -0.2)], blue, rim=0.03)
+        p.part(ell(0, 0.0, 0.13, 0.24), green, lambda d, p: p.line([(0, -0.2), (0, 0.18)], copper, 6, d), rim=0.03)
+        p.part(ell(0, 0.26, 0.1, 0.1), blue, rim=0.03)
+        p.part([(-0.03, 0.32), (0.0, 0.62), (0.03, 0.32)], beak, rim=0.02)
+        for s in (-1, 1): p.dot(s * 0.07, 0.28, 0.018, C('0a0a0a'), ol=OL)
+make('Fish_Pit_PrismCuttle', prism_kingfisher)
+
+def looking_glass_arowana(p, side):
+    # a looking-glass arowana (redesign 86; was the looking-glass ray): a long straight silver blade of a fish, its
+    # mouth turned up like a drawbridge with two chin feelers, long fins set far back, and every scale a round mirror
+    silver, mirror, rimc, fin = C('c8d0d8'), C('eef4fa'), C('8a96a4'), C('a8b0bc')
+    B_ = Body(-0.66, 0.66, lambda t: 0.06 + 0.1 * blob(t, 0.6), lambda t: 0.06 + 0.1 * blob(t, 0.6), lambda t: 0.03 + 0.06 * blob(t, 0.6))
+    M = B_.M(side)
+    if side:
+        p.part([M(0.08, -1), M(0.3, -1), M(0.12, -2.2)], fin, rim=0.02)
+        p.part([M(0.08, 1), M(0.32, 1), M(0.12, 2.2)], fin, rim=0.02)
+    caudal(p, side, B_, 'round', fin, 0.7)
+    def scales(d, p):
+        for i in range(10):
+            for v in ((-0.5, 0.0, 0.5) if side else (-0.4, 0.4)):
+                x, y = M(0.14 + i * 0.075, v + (0.25 if i % 2 else 0.0) * (1 if side else 0))
+                p.dot(x, y, 0.03 if side else 0.022, mirror, d, ol=rimc); p.dot(x - 0.008, y - 0.008, 0.008, C('ffffff'), d)
+    p.part(B_.side_pts() if side else B_.top_pts(), silver, scales, rim=0.03)
+    if side:
+        p.part([(0.58, -0.04), (0.7, -0.12), (0.66, 0.0)], silver, rim=0.02)
+        for k in (0, 1): p.line([(0.6, 0.0), (0.7 + 0.02 * k, 0.06 + 0.02 * k)], fin, 3)
+        p.dot(0.54, -0.04, 0.025, C('f8f0c8'), ol=OL); p.dot(0.545, -0.04, 0.011, C('0a0a0a'))
+    else:
+        for s in (-1, 1): p.dot(s * 0.04, 0.56, 0.018, C('f8f0c8'), ol=OL); p.line([(s * 0.01, 0.66), (s * 0.04, 0.74)], fin, 3)
+make('Fish_Pit_LookingGlassRay', looking_glass_arowana, 0.42)
+
+def thunder_teratorn(p, side):
+    # a thunder teratorn (redesign 86; was the thunder ray): the biggest bird that ever flew, black, its long wings held
+    # out still, a bare grey head and hooked pale beak, white sparks crackling along its feathers; stub legs
+    black, edge, head, beak, spark = C('1e1e24'), C('3a3a46'), C('8a8a90'), C('e8d8b0'), C('f4f8ff')
+    def sparks(pts):
+        for (x, y) in pts:
+            p.line([(x, y), (x + 0.03, y - 0.04), (x + 0.0, y - 0.05), (x + 0.04, y - 0.1)], spark, 2)
+    if side:
+        stubs(p, [(-0.02, 0.14)], [(0.04, 0.13)], head, (0.025, 0.035))
+        p.part([(-0.3, -0.02), (-0.56, 0.0), (-0.54, 0.08), (-0.3, 0.06)], black, rim=0.03)
+        p.part([(-0.16, -0.02), (-0.06, -0.5), (0.1, -0.56), (0.16, -0.04)], black, lambda d, p: [p.line([(x, -0.06), (x + 0.04, -0.46)], edge, 3, d) for x in (-0.08, 0.0, 0.08)], rim=0.03)
+        p.part(ell(0.0, 0.04, 0.32, 0.11), black, rim=0.03)
+        p.part(tube([(0.26, 0.0), (0.38, -0.08)], [0.04, 0.035]), head, ol=False, rim=0.0)
+        p.part(ell(0.42, -0.1, 0.07, 0.06), head, rim=0.03)
+        p.part([(0.46, -0.12), (0.58, -0.1), (0.56, -0.04), (0.47, -0.07)], beak, rim=0.02)
+        p.dot(0.44, -0.12, 0.012, C('c83a2a'))
+        sparks([(-0.06, -0.34), (0.06, -0.46), (-0.3, -0.04), (0.1, -0.08)])
+    else:
+        for s in (-1, 1):
+            wing = [(s * 0.1, 0.12), (s * 0.5, 0.14), (s * 0.84, 0.06), (s * 0.9, -0.02), (s * 0.82, -0.06), (s * 0.5, -0.06), (s * 0.12, -0.12)]
+            p.part(wing, black, lambda d, p, s=s: [p.line([(s * x, 0.08), (s * (x + 0.06), -0.06)], edge, 3, d) for x in (0.6, 0.68, 0.76, 0.84)], rim=0.03)
+        p.part([(-0.08, -0.22), (-0.14, -0.4), (0.14, -0.4), (0.08, -0.22)], black, rim=0.03)
+        p.part(ell(0, 0.0, 0.11, 0.26), black, rim=0.03)
+        p.part(ell(0, 0.3, 0.06, 0.07), head, rim=0.03)
+        p.part([(-0.03, 0.36), (0.0, 0.46), (0.03, 0.36)], beak, rim=0.02)
+        sparks([(-0.7, 0.1), (-0.42, 0.12), (0.36, 0.12), (0.7, 0.08), (0.0, -0.1)])
+make('Fish_Pit_ThunderRay', thunder_teratorn, 0.38)
+
+def evening_gourami(p, side):
+    # an evening gourami (redesign 86; was the evening ray): a deep round-sided gourami the colour of a sunset, rose and
+    # gold above and violet beneath, a small pouting mouth, a long trailing fin, two thread feelers, and a raft of bubbles
+    rose, gold, violet, fin, bub = C('e88a8a'), C('f0c050'), C('8a5ab8'), C('c87aa8'), C('f4f0f8')
+    B_ = Body(-0.4, 0.44, lambda t: 0.1 + 0.26 * blob(t, 0.55), lambda t: 0.1 + 0.26 * blob(t, 0.55), lambda t: 0.04 + 0.08 * blob(t, 0.55))
+    M = B_.M(side)
+    for (x, y, r) in ((0.5, -0.5, 0.05), (0.6, -0.42, 0.035), (0.42, -0.6, 0.03), (0.66, -0.56, 0.04), (0.54, -0.66, 0.025)):
+        if side: p.dot(x, y, r, bub, ol=C('a8a0c0'))
+        else: p.dot(y + 0.0 if False else x - 0.1, -y + 0.1, r, bub, ol=C('a8a0c0'))
+    if side:
+        p.part([M(0.1, 1), M(0.55, 1), (0.1, 0.5), (-0.2, 0.36)], fin, rim=0.02)
+        p.part([M(0.15, -1), M(0.5, -1), (-0.04, -0.42)], fin, rim=0.02)
+    caudal(p, side, B_, 'round', fin, 0.9)
+    for s in ((1,) if side else (-1, 1)):
+        x0, y0 = M(0.7, 1) if side else (s * 0.08, 0.18)
+        p.line(path(lambda u, s=s: (x0 + (-0.3 * u if side else s * 0.3 * u), y0 + (0.3 * u if side else -0.36 * u)), 10), C('f8d8a0'), 2)
+    p.part(B_.side_pts() if side else B_.top_pts(), rose, rim=0.03)
+    if side:
+        p.part([M(0.04 + i / 22.0, 0.15) for i in range(21)] + [M(0.04 + (20 - i) / 22.0, 0.94) for i in range(21)], violet, ol=False, rim=0.0)
+        p.part([M(0.04 + i / 22.0, -0.3) for i in range(21)] + [M(0.04 + (20 - i) / 22.0, 0.15) for i in range(21)], gold, ol=False, rim=0.0)
+    else:
+        p.line([M(0.1, 0.0), M(0.9, 0.0)], gold, 6)
+    if side:
+        p.dot(0.32, -0.06, 0.03, C('f8f0d0'), ol=OL); p.dot(0.325, -0.06, 0.013, C('1a1a1a'))
+        p.part(ell(0.44, 0.0, 0.025, 0.02), C('c86a6a'), rim=0.02)
+    else:
+        for s in (-1, 1): p.dot(s * 0.06, 0.32, 0.022, C('f8f0d0'), ol=OL)
+make('Fish_Pit_EveningRay', evening_gourami)

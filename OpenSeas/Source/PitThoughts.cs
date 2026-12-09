@@ -68,7 +68,7 @@ namespace OpenSeas
                 Messages.Message(first.LabelShort + " stops to listen: the aurora siren is singing, a high slow song with no end.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // THE LOOKING-GLASS RAY (round 589): a diver in sight of it sees their own face looking back, and it depends on the face
+        // THE LOOKING-GLASS AROWANA (round 589; since redesign 86, was the looking-glass ray): a diver in sight of it sees their own face looking back, and it depends on the face
         static void Mirror(Map map, FishPawn f)
         {
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
