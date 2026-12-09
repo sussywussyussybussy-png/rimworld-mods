@@ -560,41 +560,80 @@ def tumble_snake(p, side):
         for s in (-1, 1): p.eye(hx + s * 0.04, hy, 0.018, eye)
 make('Fish_Pit_TumbleShark', tumble_snake)
 
+def merged(p, parts, col, deco=None, rim=0.04, inset=0.014):
+    # several overlapping parts drawn as one body: outlined all round the outside, no lines where they join.
+    # parts: functions of an inset (0 for the outline pass) giving the points of each part
+    for f in parts: p.part(f(0.0), col, rim=rim)
+    for i, f in enumerate(parts): p.part(f(inset), col, deco if i == 0 else None, ol=False, rim=rim)
+
 def dryer_bear(p, side):
-    # a big bear with thick cream fur fluffy as a towel out of the dryer, swimming: round ears, a dark nose, paddling paws
-    fur, shade, nose = C('efe4cc'), C('d8c8a8'), C('3a2e2a')
-    fluff = lambda a: 1.0 + 0.035 * math.sin(a * 23)
-    rnd = __import__('random').Random(41)
-    curls = lambda xs, ys, n: [(rnd.uniform(*xs), rnd.uniform(*ys)) for i in range(n)]
+    # a big bear, a polar bear's build: long heavy body, a hump of muscle at the shoulders, a long neck and narrow head,
+    # small round ears, a black nose; thick legs on broad paws with dark claws; thick cream fur, shaggy at the belly
+    fur, far, shade, nose = C('f0e6cc'), C('d4c6a4'), C('c9b892'), C('2e2622')
+    shag = lambda a: 1.0 + 0.03 * math.sin(a * 19) + 0.015 * math.sin(a * 41)
+    strokes = []
+    rnd = __import__('random').Random(43)
+    def fur_deco(pts):
+        def d(dd, p):
+            for x, y in pts:
+                L = rnd.uniform(0.05, 0.08)
+                p.line([(x, y), (x - L * 0.5, y + L * 0.25), (x - L, y + L * 0.2)], shade, 4, dd)
+        return d
+    def leg(pts, radii, col, clawdir):
+        # a thick leg ending in a broad paw, one body with it, and four dark claws on the paw's front edge
+        (px, py), (qx, qy) = pts[-2], pts[-1]
+        ax, ay = qx - px, qy - py
+        m = math.hypot(ax, ay) or 1.0
+        ux, uy = ax / m, ay / m
+        merged(p, [lambda e: tube(pts, [r - e for r in radii]),
+                   lambda e: ell(qx + ux * 0.02, qy + uy * 0.02, radii[-1] * 1.25 - e, radii[-1] * 0.8 - e, math.atan2(uy, ux) + math.pi / 2)], col)
+        cx, cy = clawdir
+        for k in range(4):
+            o = (k - 1.5) * radii[-1] * 0.55
+            bx, by = qx + ux * (radii[-1] * 0.7) - uy * o, qy + uy * (radii[-1] * 0.7) + ux * o
+            p.line([(bx, by), (bx + cx * 0.04, by + cy * 0.04)], nose, 5)
     if side:
-        for x, ph in ((-0.35, 0.4), (0.25, -0.3)):
-            p.part(tube([(x, 0.15), (x - 0.06 + 0.06 * ph, 0.42), (x + 0.04 + 0.1 * ph, 0.5)], [0.09, 0.08, 0.07]), shade, rim=0.04)
-        cs = curls((-0.6, 0.3), (-0.25, 0.15), 30)
-        p.part(ell(-0.12, 0.02, 0.56, 0.3, 0, 96, bump=fluff), fur, lambda d, p: [p.line([(x, y), (x + 0.03, y - 0.02), (x + 0.05, y)], shade, 4, d) for x, y in cs], rim=0.04)
-        p.part(ell(-0.66, -0.06, 0.07, 0.06, bump=fluff), fur, rim=0.04)
-        for x, ph in ((-0.45, -0.2), (0.15, 0.4)):
-            p.part(tube([(x, 0.18), (x + 0.04 * ph, 0.44), (x + 0.1 + 0.08 * ph, 0.52)], [0.1, 0.09, 0.08]), fur, rim=0.04)
-        p.part(ell(0.5, -0.14, 0.22, 0.19, 0, 64, bump=fluff), fur, rim=0.04)
-        p.part(ell(0.44, -0.3, 0.06, 0.06, bump=fluff), fur, rim=0.04)
-        p.part(ell(0.7, -0.08, 0.13, 0.09, 0.15), lit(fur, 0.1), rim=0.04)
-        p.dot(0.82, -0.08, 0.035, nose)
-        p.line([(0.74, 0.0), (0.82, 0.01)], nose, 3)
-        p.eye(0.58, -0.18, 0.022, nose, False)
-        p.dot(0.44, -0.3, 0.03, shade)
+        for x0, x1 in ((-0.42, -0.38), (0.12, 0.2)):
+            leg([(x0 + 0.05, 0.05), (x1 + 0.02, 0.25), (x1 + 0.05, 0.38)], [0.12, 0.1, 0.085], far, (1, 0.25))
+        for x0, x1 in ((-0.5, -0.47), (0.05, 0.11)):
+            leg([(x0, 0.02), (x0 + 0.01, 0.24), (x1, 0.4)], [0.14, 0.11, 0.09], fur, (1, 0.25))
+        pts = [(rnd.uniform(-0.55, 0.25), rnd.uniform(-0.18, 0.08)) for i in range(16)]
+        merged(p, [
+            lambda e: ell(-0.15, 0.0, 0.5 - e, 0.22 - e, 0.0, 120, bump=lambda a: shag(a) + (0.09 * abs(math.sin(a * 22)) if math.sin(a) > 0.35 else 0.0)),  # body, shaggy at the belly
+            lambda e: ell(0.14, -0.09, 0.24 - e, 0.2 - e, -0.2, 64, bump=shag),                     # shoulder hump
+            lambda e: ell(-0.5, -0.01, 0.18 - e, 0.2 - e, 0.0, 48, bump=shag),                      # rump
+            lambda e: tube([(0.22, -0.03), (0.4, -0.07), (0.52, -0.07)], [0.15 - e, 0.13 - e, 0.12 - e]),  # neck
+        ], fur, fur_deco(pts))
+        p.part(ell(-0.67, -0.05, 0.05, 0.045, bump=shag), fur, rim=0.04)                 # stub of a tail
+        merged(p, [
+            lambda e: ell(0.6, -0.08, 0.14 - e, 0.12 - e, 0.1, 48, bump=shag),
+            lambda e: tube([(0.62, -0.04), (0.76, -0.01), (0.84, 0.01)], [0.085 - e, 0.07 - e, 0.055 - e]),
+        ], fur)
+        p.part(ell(0.53, -0.19, 0.045, 0.045), fur, rim=0.04)
+        p.dot(0.53, -0.19, 0.022, shade)
+        p.dot(0.87, 0.005, 0.032, nose)
+        p.line([(0.77, 0.045), (0.85, 0.04)], nose, 3)
+        p.eye(0.66, -0.09, 0.02, nose, False)
     else:
+        pts = [(rnd.uniform(-0.2, 0.2), rnd.uniform(-0.5, 0.25)) for i in range(16)]
         for s in (-1, 1):
-            for y, ph in ((-0.3, 1), (0.25, -1)):
-                p.part(tube([(s * 0.26, y), (s * 0.46, y + 0.08 * ph), (s * 0.52, y + 0.2 * ph)], [0.09, 0.08, 0.075]), fur, rim=0.04)
-        cs = curls((-0.25, 0.25), (-0.5, 0.3), 34)
-        p.part(ell(-0.0, -0.12, 0.33, 0.55, 0, 96, bump=fluff), fur, lambda d, p: [p.line([(x, y), (x + 0.03, y - 0.02), (x + 0.05, y)], shade, 4, d) for x, y in cs], rim=0.04)
-        p.part(ell(0, -0.68, 0.07, 0.07, bump=fluff), fur, rim=0.04)
-        p.part(ell(0, 0.5, 0.2, 0.2, 0, 64, bump=fluff), fur, rim=0.04)
+            leg([(s * 0.16, 0.12), (s * 0.32, 0.22), (s * 0.42, 0.34)], [0.12, 0.1, 0.085], fur, (s * 0.5, 1))
+            leg([(s * 0.16, -0.42), (s * 0.3, -0.52), (s * 0.4, -0.6)], [0.13, 0.105, 0.09], fur, (s * 0.5, -1))
+        merged(p, [
+            lambda e: ell(0.0, -0.16, 0.27 - e, 0.48 - e, 0.0, 96, bump=shag),                   # body
+            lambda e: ell(0.0, 0.14, 0.24 - e, 0.2 - e, 0.0, 64, bump=shag),                      # shoulders
+            lambda e: tube([(0, 0.25), (0, 0.42)], [0.15 - e, 0.12 - e]),                          # neck
+        ], fur, fur_deco(pts))
+        p.part(ell(0, -0.66, 0.05, 0.05, bump=shag), fur, rim=0.04)
+        merged(p, [
+            lambda e: ell(0, 0.5, 0.13 - e, 0.13 - e, 0.0, 48, bump=shag),
+            lambda e: tube([(0, 0.55), (0, 0.7)], [0.08 - e, 0.06 - e]),
+        ], fur)
         for s in (-1, 1):
-            p.part(ell(s * 0.16, 0.38, 0.06, 0.06, bump=fluff), fur, rim=0.04)
-            p.dot(s * 0.16, 0.38, 0.03, shade)
-            p.eye(s * 0.08, 0.56, 0.02, nose, False)
-        p.part(ell(0, 0.68, 0.09, 0.08), lit(fur, 0.1), rim=0.04)
-        p.dot(0, 0.74, 0.035, nose)
+            p.part(ell(s * 0.11, 0.42, 0.045, 0.045), fur, rim=0.04)
+            p.dot(s * 0.11, 0.42, 0.022, shade)
+            p.eye(s * 0.06, 0.55, 0.018, nose, False)
+        p.dot(0, 0.73, 0.03, nose)
 make('Fish_Pit_DryerSeal', dryer_bear, 0.5)
 
 # ------------------------------------------------------------------ redesign 2 (9 Dec): the fallen stars
