@@ -1797,6 +1797,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WarmDryer</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warm as a dryer</label>
+        <description>There was a seal asleep in a dryer in the drowned launderette, and the warmth coming off it was like standing by the dryer at home on a cold night with the towels going round. I didn't go any closer. I wanted to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WokeTheSeal</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>woke the dryer seal</label>
+        <description>Somebody went too close and woke the seal asleep in the dryer in the drowned launderette. You should have heard it. We were told. Everyone knows you don't wake it.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_OddSock</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9894,7 +9918,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DryerSeal</defName>
     <label>dryer seal</label>
-    <description>A plump seal with thick cream fur, fluffy as a towel straight out of the dryer and warm all through, that very rarely is found curled up asleep in the drowned launderette's biggest dryer, and should not, on any account, be woken.\n\nFound nowhere but the cesspit. Rich and warm; tastes of clean towels. Found nowhere but the drowned launderette, very rarely, below the unbottom.</description>
+    <description>A plump seal with thick cream fur, fluffy as a towel straight out of the dryer and warm all through, that very rarely is found curled up asleep in the drowned launderette's biggest dryer, and should not, on any account, be woken. Asleep, it is as warm to stand near as a dryer on a cold night; go too close and it wakes, and is not pleased.\n\nFound nowhere but the cesspit. Rich and warm; tastes of clean towels. Found nowhere but the drowned launderette, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DryerSeal</texPath>
     </graphicData>

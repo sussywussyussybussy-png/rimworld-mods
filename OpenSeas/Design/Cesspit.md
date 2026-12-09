@@ -164,7 +164,7 @@ What it means for the build:
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
     **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; still to come, something living in the dryer). After it **the drowned school** (790: rows of little desks, a blackboard that
+    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken). After it **the drowned school** (790: rows of little desks, a blackboard that
     writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
@@ -776,6 +776,7 @@ What it means for the build:
 - For the launderette: a sock drawer at home that shows every pair the colony has found, and is warm to put on in winter
 - For the launderette: the tumble shark tumbles a caught diver round the room instead of biting, dizzy and sick, and drops them somewhere else
 - For the launderette: change for the machines: a diver who feeds one a silver coin gets a wash, and their gear comes out cleaner
+- For the launderette: tiptoe past the dryer seal and take a warm towel from under it, a towel that dries a wet diver at once at home
 
 ## Done
 
@@ -2150,3 +2151,6 @@ The ballroom is struck as built in Cesspit.md. Next is the drowned launderette a
 The drowned launderette (`PitLaunderette.cs`), a new stratum below the unbottom: black and white launderette lino (`OS_PitLaunderetteLino`) and rows of washing machines (`OS_PitFeature_WashingMachine`, in clusters of five, new art: a white enamel machine with a porthole door, lit inside, a sock going round; a pale glow).
 A lost sock in every one: a diver who stands at a machine a moment ("*whirr, slosh*") opens it and finds one sock, one of sixteen (an argyle, a bed sock, a sock for something with one foot...). Each machine opens once a dive. The colony keeps its odd socks (PitLog.socksOdd): if the other one of a sock is already kept, it is a pair at last (PitLog.socksPaired, "a pair at last", +4 for three days); otherwise one more odd sock ("found an odd sock", +1).
 Seven creatures: odd-sock crab, suds jelly, lint fish by day; spin-cycle squid, ironing ray, tumble shark (hunter) by night; the dryer seal, rare. ErrorOnce 81224157 for the launderette's tick.
+
+### Round 781, do not wake the dryer seal
+Do not wake the dryer seal: while the rare dryer seal is asleep in the drowned launderette ("*zzz*"), a diver within 6 cells of it, but not too close, is "warm as a dryer" (+2). A diver who stays within 2.5 cells for two checks ("*shh*" the first time) wakes it: "*HRRMPH*", a big threat message, it hunts (a permanent manhunter), and every diver on the floor is "woke the dryer seal" (-3). Once woken it stays woken that dive (PitMapMemory.sealWoken, dryerNear; the name sealNear was taken already). The seal's description says so.

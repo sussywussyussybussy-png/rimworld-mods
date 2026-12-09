@@ -8,6 +8,10 @@
 //    opens it: there is one sock inside, one of Socks. Each machine opens once a dive (machinesOpened). The colony
 //    keeps its odd socks (PitLog.socksOdd): a sock whose other one is already waiting there makes a pair at last
 //    (PitLog.socksPaired; "a pair at last", +4), otherwise it is one more odd sock ("found an odd sock", +1).
+//  - DO NOT WAKE THE DRYER SEAL (round 781). When the dryer seal is asleep in the launderette it is warm as a dryer:
+//    a diver within WarmReach of it, but not too close, is "warm as a dryer" (+2). A diver who goes within WakeReach
+//    WakeLooks looks wakes it (sealWoken): it is not pleased, and it hunts whoever is nearest (a manhunter), and every
+//    diver on the floor is "woke the dryer seal" (-3). Asleep, it says so ("*zzz*").
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +25,8 @@ namespace OpenSeas
         public const string Key = "Launderette", MachineDef = "OS_PitFeature_WashingMachine", Lino = "OS_PitLaunderetteLino", SealDef = "Fish_Pit_DryerSeal";
         public const float Reach = 1.5f;
         public const int OpenLooks = 2;
+        public const float WarmReach = 6f, WakeReach = 2.5f;
+        public const int WakeLooks = 2;
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -49,6 +55,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            Seal(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MachineDef);
             if (def == null) return;
             List<Thing> machines = map.listerThings.ThingsOfDef(def);
@@ -90,6 +97,40 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_OddSock");
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". Only the one. The colony keeps it, with the other odd socks (" + odd + "), in case the other turns up.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the dryer seal (round 781)
+        static void Seal(Map map, PitMapMemory mem)
+        {
+            if (mem.sealWoken) return;
+            List<Pawn> seals = PitLido.Alive(map, SealDef);
+            if (seals.Count == 0) return;
+            Pawn seal = seals[0];
+            if (seal.InMentalState) { mem.sealWoken = true; return; }
+            if (Rand.Chance(0.3f)) MoteMaker.ThrowText(seal.DrawPos, map, "*zzz*", 2f);
+            Pawn waker = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                if (p.Position.InHorDistOf(seal.Position, WakeReach))
+                {
+                    int n;
+                    mem.dryerNear.TryGetValue(p.thingIDNumber, out n);
+                    mem.dryerNear[p.thingIDNumber] = ++n;
+                    if (n >= WakeLooks && waker == null) waker = p;
+                    else MoteMaker.ThrowText(p.DrawPos, map, "*shh*", 2f);
+                    continue;
+                }
+                mem.dryerNear.Remove(p.thingIDNumber);
+                if (p.Position.InHorDistOf(seal.Position, WarmReach)) PitThoughts.Give(p, "OS_PitThought_WarmDryer");
+            }
+            if (waker == null) return;
+            mem.sealWoken = true;
+            mem.dryerNear.Clear();
+            seal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_WokeTheSeal");
+            MoteMaker.ThrowText(seal.DrawPos, map, "*HRRMPH*", 5f);
+            Messages.Message(waker.LabelShort + " has gone too close to the dryer in the drowned launderette and woken the dryer seal, which was asleep in it, warm, and had been asleep for a very long time. It is not pleased. It is coming out.", new LookTargets(seal), MessageTypeDefOf.ThreatBig, false);
         }
 
         // the nearest machine to a cell that has not been opened this dive, or null
