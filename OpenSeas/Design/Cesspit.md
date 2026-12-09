@@ -4646,3 +4646,13 @@ tree frogs that open their gold-ringed red eyes at the hunters in the dark, a to
 off by their kit (the hunter), and, very rarely, a charabanc paraceratherium in cream and bottle green that pulls up on
 the forecourt for the works outing. Every feature works as before; the defNames stay. Ways: Curious, Alarm, Mend,
 ShellUp, Dazzle, Grip.
+
+### Redesign 39 (9 Dec), the drowned boatyard made over
+
+The boatyard's crab, snail, jelly, eel, cuttle, shark and whale are now caulking termites, soldiers that come up through
+the planking and seal every gap behind a diver as they would a breach in the mound, tar stingless bees that daub warm
+resin pitch the hunters stick in, canvas sailfish that raise their great fins like sails and run a diver off before the
+current, a keel bittern that freezes dead straight with its bill to the sky and rights a diver out of a break, plumb-line
+bagworms hanging true on their silk in heavy grey cases, an adze wolverine that takes shavings off a diver with its claws
+(the hunter), and, very rarely, a figurehead thylacoleo, a marsupial lion navy and gilt like a ship's carved lion, going
+down the slip. Every feature works as before; the defNames stay. Ways: Brood, Grip, Dazzle, Shy, ShellUp, Leech.

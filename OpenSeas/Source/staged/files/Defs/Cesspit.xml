@@ -12357,8 +12357,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CaulkingCrab</defName>
-    <label>caulking crab</label>
-    <description>A tar-black crab blotched all over with pale tufts like oakum, that works along the seams of the half-built boats in the drowned boatyard by day, pressing oakum and tar into every gap with its claws.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <label>caulking termite</label>
+    <description>A termite, a soldier, pale and soft-bodied with a great hard tar-brown head and mandibles like a caulking iron, that comes up by day through the planking of the drowned boatyard, where the colony has its mound in the old tar store; soldiers rush to any breach in a mound and seal it, and these do the same for a diver, following them a little way and working mud and oakum and tar into every gap they came through with their heads, tap, tap, tap, as tight as a hull. Kill one and the mound pours out more.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned boatyard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CaulkingCrab</texPath>
     </graphicData>
@@ -12369,8 +12369,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TarSnail</defName>
-    <label>tar snail</label>
-    <description>A snail with a glossy shell as black and sticky as a tar pot, banded with amber where the light gets into it, that creeps up the slipway of the drowned boatyard by day and leaves a smell of warm pitch behind it.\n\nFound nowhere but the cesspit. Tender, a little smoky. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <label>tar stingless bee</label>
+    <description>A stingless bee, small, glossy black and hairless, with smoky wings and a sweet resiny smell, that cannot sting but builds with resin, gathering it in the drowned boatyard by day from the tar pots and the pitch on the hulls and daubing it, warm and sticky, on everything it lands on; anything hunting that comes after the divers where they have been gets it on its feet and its belly and is stuck in it. Its bite is nothing, but a stingless bee defends its nest by gumming whatever attacks it up with resin, and these do too.\n\nFound nowhere but the cesspit. Too small to eat; the honey is good. Found nowhere but the drowned boatyard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarSnail</texPath>
     </graphicData>
@@ -12381,8 +12381,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SailJelly</defName>
-    <label>sail jelly</label>
-    <description>A pale jelly the colour of old canvas, with red patches at its heart like the patches on a working sail, that fills and billows in the current over the drowned boatyard by day as if it were waiting for a mast.\n\nFound nowhere but the cesspit. Light and mild. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <label>canvas sailfish</label>
+    <description>A sailfish, slim and steel-blue above and silver below, with a long spear of a bill and a great dorsal fin that runs nearly the length of its back and folds down into a groove, and when it raises it, it fills like a canvas sail catching the wind, blue and spotted dark; it hangs about the slipways of the drowned boatyard by day in small schools, and when something comes hunting a diver near one, it raises its sail and takes them under it and runs before the current with them, the fastest thing in the sea. A sailfish lights up when it is excited, and whatever hurts one gets a flash of electric blue in the face.\n\nFound nowhere but the cesspit. Firm and rich, like swordfish. Found nowhere but the drowned boatyard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SailJelly</texPath>
     </graphicData>
@@ -12393,8 +12393,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KeelEel</defName>
-    <label>keel eel</label>
-    <description>A long straight eel the colour of seasoned oak, banded with paler grain, that lies along the bottom of the building slip in the drowned boatyard at night as straight as a keel laid for a boat nobody finished.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <label>keel bittern</label>
+    <description>A bittern, a stocky heron streaked oak-brown and buff from chin to tail like the grain in a plank, with a dagger bill and yellow eyes, that stands at night in the dark of the drowned boatyard and, when anything looks at it, points its bill to the sky and freezes, dead straight and dead still, like the keel of a boat stood up on end before anything else is built on it; a diver who is beside themselves and sees one can't help but stop and look, and come back to themselves. It is shy, and slips away into the dark if you go near.\n\nFound nowhere but the cesspit. Lean and fishy. Found nowhere but the drowned boatyard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KeelEel</texPath>
     </graphicData>
@@ -12405,8 +12405,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PlumbLineCuttle</defName>
-    <label>plumb-line cuttle</label>
-    <description>A lead-grey cuttlefish that hangs dead still in the water of the drowned boatyard at night, straight down from nothing, like a plumb bob on its line, and shows true for anyone who looks.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <label>plumb-line bagworm</label>
+    <description>A bagworm, the caterpillar of a moth, that lives in a little case it builds round itself out of silk and grit and the shavings off the boatyard floor, lead-grey and heavy at the bottom like a plumb bob, and that comes out at night to hang from the beams of the drowned boatyard on a single line of silk, dead straight down from nothing, and shows true for anyone who looks; a shipwright could check a frame by it. Touch it and it pulls itself in and shuts its case, and nothing gets in.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned boatyard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlumbLineCuttle</texPath>
     </graphicData>
@@ -12417,8 +12417,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AdzeShark</defName>
-    <label>adze shark</label>
-    <description>A slate-grey shark with fins edged steel-pale like the blade of a shipwright's adze, that hunts the drowned boatyard at night and takes a shaving off whatever it catches.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <label>adze wolverine</label>
+    <description>A wolverine, a thickset, low, shaggy dark brown animal like a small bear, with a broad pale band down each side from shoulder to tail and long curved pale claws as sharp as an adze's blade, that hunts the drowned boatyard at night; going past a diver close, it takes a shaving off them with its claws as an adze takes a shaving off a plank, a long thin curl of their clothes, and then stops to watch it drift away, the way a shipwright does. Its bite tears and drains.\n\nFound nowhere but the cesspit. Dark and strong. Found nowhere but the drowned boatyard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AdzeShark</texPath>
     </graphicData>
@@ -12429,8 +12429,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FigureheadWhale</defName>
-    <label>figurehead whale</label>
-    <description>A vast navy-blue whale flecked with gilt like the paint on a ship's figurehead, very rarely in the drowned boatyard, which goes slowly down the slipway and out into the dark as if it were being launched.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned boatyard, very rarely, below the unbottom.</description>
+    <label>figurehead thylacoleo</label>
+    <description>A thylacoleo, the marsupial lion of the old world long gone, with a short heavy head, a great thumb-claw on each hand and teeth like shears, vast here, its coat navy-dark and flecked all over with gilt, its mane-less head proud and still as the carved lion on the bow of a ship of the line; very rarely it goes down the slipway of the drowned boatyard and out into the dark as if it were being launched, and every name board in the shed comes loose in its wake.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned boatyard, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FigureheadWhale</texPath>
     </graphicData>
@@ -22172,7 +22172,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitCaulked</defName>
     <label>caulked behind</label>
-    <description>A caulking crab in the drowned boatyard followed this one a little way and caulked every gap they came through with oakum and tar, as tight as a hull. Nothing hunting from further off can come after them that way. Something close still can. It will work loose in a while.</description>
+    <description>Caulking termites in the drowned boatyard followed this one a little way and caulked every gap they came through with mud, oakum and tar, as tight as a hull. Nothing hunting from further off can come after them that way. Something close still can. It will work loose in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.5, 0.4, 0.3)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22187,7 +22187,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitTrue</defName>
     <label>showing true</label>
-    <description>This one lined their eye up with a plumb-line cuttle in the drowned boatyard, hanging dead straight down like a plumb bob, and has kept the line. Their aim is steadier. It will drift in a while.</description>
+    <description>This one lined their eye up with a plumb-line bagworm in the drowned boatyard, hanging dead straight down on its silk like a plumb bob, and has kept the line. Their aim is steadier. It will drift in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.62, 0.66)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22254,7 +22254,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitTarred</defName>
     <label>stuck in pitch</label>
-    <description>Warm pitch from a tar snail in the drowned boatyard has got onto this one's fins and belly and holds on. It drags itself along, slow and sticky. It will wear off in a while.</description>
+    <description>Warm pitch from the tar stingless bees in the drowned boatyard has got onto this one's feet and belly and holds on. It drags itself along, slow and sticky. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.3, 0.25, 0.2)</defaultLabelColor>
     <isBad>true</isBad>
@@ -22293,7 +22293,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>on an even keel</label>
-        <description>I was beside myself in the drowned boatyard, and then there was a keel eel lying dead straight along the floor in front of me, like the keel of a boat before anything is built on it. I stopped and looked at it, and came back to myself.</description>
+        <description>I was beside myself in the drowned boatyard, and then there was a keel bittern in front of me, frozen dead straight with its bill to the sky, like the keel of a boat stood on end before anything is built on it. I stopped and looked at it, and came back to myself.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

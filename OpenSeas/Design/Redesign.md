@@ -323,6 +323,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - tree frog (red-eyed; the hopscotch frog is a ground frog): goggle tree frog (garage)
 - leopard (the big cat): tow-truck leopard (garage)
 - paraceratherium (a hornless rhinoceros of the old world): charabanc paraceratherium (garage)
+- termite (soldier): caulking termite (boatyard)
+- stingless bee (a bee; resin, not a sting): tar stingless bee (boatyard)
+- sailfish (a billfish): canvas sailfish (boatyard)
+- bittern (a heron; the tenpin crane is the crane): keel bittern (boatyard)
+- bagworm (a case moth larva; the sepia moth is the adult kind, a different body): plumb-line bagworm (boatyard)
+- wolverine (a mustelid; the knickerbocker badger is the other): adze wolverine (boatyard)
+- thylacoleo (the marsupial lion of the old world): figurehead thylacoleo (boatyard)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -386,7 +393,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned weather station** (redesign 36, 9 Dec): barometer groundhog (pops up to look at the weather; whistles), rain-gauge water strider (skates on the rain gauges), windsock betta (its streaming fins point the way out), isobar orb-weaver (spins its web flat as a weather chart), cloud alpaca (its breath a sea-fret), squall harpy eagle (the hunter; the barometers fall before it), rainbow megatherium (the rare one; rears up like a rainbow, after which it clears)
 - [x] **the drowned town hall** (redesign 37, 9 Dec): stamp peccary (its round flat snout stamps APPROVED), ballot wild dog (the pack votes by sneezing), bunting bee-eater (perches in rows across the square), ribbon coati (its banded tail across the doorway, to be cut), minute secretary bird (takes the minutes; quills behind its head), mayor mandrill (the hunter; respects the stamp, bows to the chain), chain-of-office deinotherium (the rare one; a gold chain of patches round its shoulders)
 - [x] **the drowned motor garage** (redesign 38, 9 Dec): spanner kea (goes over kit like a mechanic), sump oilbird (so oily it leaves a slick), inner-tube moose (hollow hair floats it; floats a downed diver up), dipstick echidna (checks levels with its snout), goggle tree frog (flashes its red eyes), tow-truck leopard (the hunter; drags a downed diver off), charabanc paraceratherium (the rare one; cream and bottle green like a motor coach)
-- [ ] **the drowned boatyard** (Boatyard): CaulkingCrab (caulking crab), TarSnail (tar snail), SailJelly (sail jelly), KeelEel (keel eel), PlumbLineCuttle (plumb-line cuttle), AdzeShark (adze shark), FigureheadWhale (figurehead whale)
+- [x] **the drowned boatyard** (redesign 39, 9 Dec): caulking termite (soldiers seal the gaps behind a diver), tar stingless bee (daubs resin pitch the hunters stick in), canvas sailfish (raises its sail and runs a diver off before the current), keel bittern (freezes dead straight, bill up; rights a break), plumb-line bagworm (hangs true on its silk), adze wolverine (the hunter; takes shavings off with its claws), figurehead thylacoleo (the rare one; a marsupial lion navy and gilt like a carved figurehead)
 - [ ] **the drowned watermill** (Mill): MillstoneCrab (millstone crab), SackSnail (sack snail), ChaffJelly (chaff jelly), MillraceEel (millrace eel), HopperCuttle (hopper cuttle), SluiceShark (sluice shark), WaterwheelWhale (waterwheel whale)
 - [ ] **the drowned pottery** (Pottery): ClayCrab (clay crab), GlazeSnail (glaze snail), SlipJelly (slip jelly), ThrowingEel (throwing eel), SaggerCuttle (sagger cuttle), KilnShark (kiln shark), BottleKilnWhale (bottle-kiln whale)
 - [ ] **the drowned smithy** (Smithy): AnvilCrab (anvil crab), BellowsJelly (bellows jelly), HorseshoeSnail (horseshoe snail), TongsEel (tongs eel), QuenchCuttle (quench cuttle), FarrierShark (farrier shark), ShireWhale (shire whale)

@@ -2,27 +2,28 @@
 // slipway running down into the dark with a launching cradle on it (OS_PitFeature_Slipway), a shed with a half-built
 // boat standing in its frames, a steam box for bending planks, ropes and blocks and tar pots, wide tarred planking
 // (OS_PitBoatyardPlanking), and along the shed wall a board of sixteen boats' names, painted and never launched. By day
-// caulking crabs, tar snails and sail jellies; at night keel eels, plumb-line cuttles, and the adze shark, which hunts.
-// Very rarely the figurehead whale.
+// caulking termites, tar stingless bees and canvas sailfish; at night keel bitterns, plumb-line bagworms, and the adze
+// wolverine, which hunts. Very rarely the figurehead thylacoleo.
+// Redesign 39 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A LAUNCH (round 1020). A diver who stands at a slipway (within Reach) LaunchLooks looks, once a dive each
 //    (launchedBy), reads one of Boats off the board, one the colony has not launched yet if any (PitLog.boatsLaunched),
 //    and launches it at last, down the slip and away into the dark, for whoever it was built for. LaunchJoy recreation
 //    and OS_PitThought_Launched (+3). The first boat the colony ever launches, the half-built boat in the shed creaks
 //    in its frames and moves an inch toward the slip. ErrorOnce 81224284 (the tick hook in PitHunt).
-//  - Under sail (round 1021). A standing diver with a sail jelly within SailReach and something hunting within
-//    SailThreat, once a dive each diver (sailedBy): the jelly fills like a sail and carries them off before the
+//  - Under sail (round 1021). A standing diver with a canvas sailfish within SailReach and something hunting within
+//    SailThreat, once a dive each diver (sailedBy): the sailfish raises its sail and carries them off before the
 //    current, SailMin to SailMax cells, to the standable cell (of those sampled) furthest from the hunter. The opposite
 //    of the motor garage's tow. ErrorOnce 81224285.
-//  - Pitch (round 1022). A tar snail leaves warm pitch wherever it creeps. Anything hunting that comes within
-//    PitchReach of a tar snail gets it on its fins and belly and is stuck in it: OS_PitTarred for a while (moving much
+//  - Pitch (round 1022). A tar stingless bee leaves warm pitch wherever it goes. Anything hunting that comes within
+//    PitchReach of a tar stingless bee gets it on its feet and belly and is stuck in it: OS_PitTarred for a while (moving much
 //    slower), and not again until it has worn off (the hediff is the cooldown). Unlike the garage's oil, which knocks a
 //    hunter down for a moment, the pitch holds on. The first of a dive gets a message (pitchStuck). ErrorOnce 81224286.
-//  - A shaving (round 1023, a danger with a catch). A hunting adze shark within ShaveReach of a diver takes a shaving
-//    off them with its blade-edged fins, like an adze off a plank: one piece of their worn apparel, chosen at random,
-//    loses ShaveFrac of its hit points (never below 1). Then the shark stops to look at the shaving curling away, a
+//  - A shaving (round 1023, a danger with a catch). A hunting adze wolverine within ShaveReach of a diver takes a shaving
+//    off them with its long curved claws, like an adze off a plank: one piece of their worn apparel, chosen at random,
+//    loses ShaveFrac of its hit points (never below 1). Then the wolverine stops to look at the shaving curling away, a
 //    short stun (ShaveStun), and it will not shave that diver again for ShaveCool ticks (shavedAt, by diver).
 //    ErrorOnce 81224287.
-//  - Showing true (round 1024). The plumb-line cuttle hangs dead straight down, like a plumb bob, and shows true for
+//  - Showing true (round 1024). The plumb-line bagworm hangs dead straight down on its silk, like a plumb bob, and shows true for
 //    anyone who looks. A diver within PlumbReach of one, once a dive each (trueBy), lines their eye up with it and
 //    keeps the line: OS_PitTrue for a while (a steadier aim). ErrorOnce 81224288.
 //  - The launching party (round 1025). At high water, PartyHour, once a dive (launchParty): if PartyCrowd or more
@@ -30,18 +31,18 @@
 //    boat off the board (Pick, the log, so it counts toward the last launch), one of them breaks a bottle over her bow
 //    and names her, and all of them have PartyJoy recreation and OS_PitThought_LaunchParty (+4). Divers elsewhere on the
 //    layer miss it: unlike the town hall's fete, you have to be at the slip.
-//  - The figurehead whale (round 1026). The first time in a dive a standing diver comes within WhaleReach of it
-//    (figureheadSeen), the whale goes down the slipway and out into the dark as if it were being launched, and every
+//  - The figurehead thylacoleo (round 1026). The first time in a dive a standing diver comes within WhaleReach of it
+//    (figureheadSeen), it goes down the slipway and out into the dark as if it were being launched, and every
 //    name board in the shed comes loose: every diver on the layer catches one and launches her (Pick, the log,
-//    LaunchJoy, OS_PitThought_Launched, and they count as having launched one, launchedBy). And the adze shark lays
-//    down its edge: every adze shark on the layer stops hunting (RecoverFromState). ErrorOnce 81224289.
-//  - Caulked behind (round 1027). A caulking crab within CaulkReach of a standing diver, once a dive each diver
+//    LaunchJoy, OS_PitThought_Launched, and they count as having launched one, launchedBy). And the adze wolverine lays
+//    down its edge: every adze wolverine on the layer stops hunting (RecoverFromState). ErrorOnce 81224289.
+//  - Caulked behind (round 1027). A caulking termite within CaulkReach of a standing diver, once a dive each diver
 //    (caulkedBy), follows them a little way and caulks every gap they came through, oakum and tar, as tight as a hull:
 //    OS_PitCaulked for a while. While it lasts, nothing hunting further off than CaulkGap can start on them (the way
 //    behind them is sealed: SealedBehind, a per-pair skip in PitHunt); anything closer still can. ErrorOnce 81224290.
 //  - An even keel (round 1028). A diver of the colony in a mental break (any kind) who comes within KeelReach of a
-//    keel eel, once a dive each (keeledBy), sees it lying dead straight along the floor like the keel of a boat before
-//    anything else is built on it, and is righted: the break ends (RecoverFromState) and they have
+//    keel bittern, once a dive each (keeledBy), sees it frozen dead straight, bill to the sky, like the keel of a boat stood on end
+//    before anything else is built on it, and is righted: the break ends (RecoverFromState) and they have
 //    OS_PitThought_EvenKeel (+3). ErrorOnce 81224291.
 //  - The last launch (round 1029, the finale). When every boat on the board has been launched (PitLog.boatsLaunched
 //    reaches Boats.Length), the next time divers are on the layer the half-built boat in the shed is found finished in
@@ -174,7 +175,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*down the slip she goes*", 6f);
-            Find.LetterStack.ReceiveLetter("The last launch", col + " has launched every boat on the board of the drowned boatyard now, from Doris, painted on twice, to Patience, that the boatbuilder's wife waited forty years for, and every one of them has gone down the slip and away into the dark for whoever she was built for.\n\nAll but one: the half-built boat that stood in her frames in the shed on the night the water came. When " + names.ToCommaList(true) + " came down, she was not half-built any more. Somebody, nobody, had finished her in the night: planked, caulked, tarred, her mast stepped and her sail bent on, and she was standing on the launching cradle at the top of the slip. On her name board, in fresh white paint, still wet, was " + col + ".\n\nThey knocked out the chocks together and said her name out loud the way it is done, and she went down the slipway, slow, then quicker, and away into the dark, and she did not look back. The adze shark laid its edge flat along the floor and did not hunt anyone. The caulking crabs went quiet. And on the bench in the shed, where she had stood in her frames, there was a bottle with her inside it, as she had been, half-built, and " + by.LabelShort + " put it in their pack.\n\nAt home, every morning at high water, she rocks in her bottle as if the tide had come in under her.\n\nThe boatyard is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last launch", col + " has launched every boat on the board of the drowned boatyard now, from Doris, painted on twice, to Patience, that the boatbuilder's wife waited forty years for, and every one of them has gone down the slip and away into the dark for whoever she was built for.\n\nAll but one: the half-built boat that stood in her frames in the shed on the night the water came. When " + names.ToCommaList(true) + " came down, she was not half-built any more. Somebody, nobody, had finished her in the night: planked, caulked, tarred, her mast stepped and her sail bent on, and she was standing on the launching cradle at the top of the slip. On her name board, in fresh white paint, still wet, was " + col + ".\n\nThey knocked out the chocks together and said her name out loud the way it is done, and she went down the slipway, slow, then quicker, and away into the dark, and she did not look back. The adze wolverine lay down with its claws folded under it and did not hunt anyone. The caulking termites went quiet in the mound. And on the bench in the shed, where she had stood in her frames, there was a bottle with her inside it, as she had been, half-built, and " + by.LabelShort + " put it in their pack.\n\nAt home, every morning at high water, she rocks in her bottle as if the tide had come in under her.\n\nThe boatyard is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -204,7 +205,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.EvenKeel: " + e, 81224291); } catch { } }
                 PitThoughts.Give(p, "OS_PitThought_EvenKeel");
                 MoteMaker.ThrowText(c.DrawPos, map, "*steady*", 4f);
-                Messages.Message("A keel eel lay dead straight along the floor of the drowned boatyard in front of " + p.LabelShort + ", oak-coloured and still, like the keel of a boat before a single frame is set on it, and " + p.LabelShort + " stopped where they were and looked at it, and came back to themselves. They are on an even keel again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A keel bittern froze in front of " + p.LabelShort + " in the drowned boatyard, bill to the sky, oak-brown and dead straight and dead still, like the keel of a boat stood on end before a single frame is set on it, and " + p.LabelShort + " stopped where they were and looked at it, and came back to themselves. They are on an even keel again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -225,7 +226,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Caulk: " + e, 81224290); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*tap, tap, tap*", 4f);
-                Messages.Message("A caulking crab in the drowned boatyard fell in behind " + p.LabelShort + " and followed them a little way, and wherever they had come through, a gap in a fence, a door off its hinges, it worked in oakum and tar with its claws, tap, tap, tap, as tight as a hull. For a while, nothing hunting from further off can come after them that way.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("Caulking termites in the drowned boatyard came up through the planking behind " + p.LabelShort + " and followed them a little way, and wherever they had come through, a gap in a fence, a door off its hinges, they worked in mud and oakum and tar with their heads, tap, tap, tap, as tight as a hull. For a while, nothing hunting from further off can come after them that way.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -239,7 +240,7 @@ namespace OpenSeas
             return hd != null && d.health.hediffSet.HasHediff(hd);
         }
 
-        // ---------------------------------------------------------------- the figurehead whale (round 1026)
+        // ---------------------------------------------------------------- the figurehead thylacoleo (round 1026)
         static void Figurehead(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -266,10 +267,10 @@ namespace OpenSeas
                 {
                     try { if (s.MentalState != null) { s.MentalState.RecoverFromState(); laid++; } }
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Figurehead: " + e, 81224289); } catch { } }
-                    MoteMaker.ThrowText(s.DrawPos, map, "*lays down its edge*", 4f);
+                    MoteMaker.ThrowText(s.DrawPos, map, "*folds its claws*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*down the slip*", 6f);
-                Messages.Message("The figurehead whale came down the slipway of the drowned boatyard, vast and navy and flecked with gilt, slow, then quicker, and away into the dark, as if it were being launched, and in its wake every name board in the shed came loose and drifted down, and everyone down there caught one and launched her. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : "") + (laid > 0 ? " And the adze shark watched it go, and laid down its edge, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The figurehead thylacoleo came down the slipway of the drowned boatyard, vast and navy and flecked with gilt like a carved lion off a ship's bow, slow, then quicker, and away into the dark, as if it were being launched, and in its wake every name board in the shed came loose and drifted down, and everyone down there caught one and launched her. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : "") + (laid > 0 ? " And the adze wolverine watched it go, and folded its claws, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -320,7 +321,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.ShowTrue: " + e, 81224288); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*true*", 4f);
-                Messages.Message("A plumb-line cuttle hung dead still beside " + p.LabelShort + " in the dark of the drowned boatyard, straight down from nothing, like a plumb bob on its line, and " + p.LabelShort + " lined their eye up with it the way a shipwright checks a frame, and found they could keep the line. Their aim will be steadier for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A plumb-line bagworm hung dead still beside " + p.LabelShort + " in the dark of the drowned boatyard, its heavy grey case straight down from nothing on its silk, like a plumb bob on its line, and " + p.LabelShort + " lined their eye up with it the way a shipwright checks a frame, and found they could keep the line. Their aim will be steadier for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -349,7 +350,7 @@ namespace OpenSeas
                     try { if (s.stances != null && s.stances.stunner != null) s.stances.stunner.StunFor(ShaveStun, p, false, false); }
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Shaving: " + e, 81224287); } catch { } }
                     MoteMaker.ThrowText(s.DrawPos, map, "*a shaving curls off*", 4f);
-                    Messages.Message("The adze shark came past " + p.LabelShort + " in the drowned boatyard close enough to take a shaving off them with the blade-edged fin on its back, the way an adze takes a shaving off a plank: off their " + hit.LabelShort + ", a long thin curl of it. Then it stopped to watch the shaving drift away, as a shipwright does.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                    Messages.Message("The adze wolverine came past " + p.LabelShort + " in the drowned boatyard close enough to take a shaving off them with its long curved claws, the way an adze takes a shaving off a plank: off their " + hit.LabelShort + ", a long thin curl of it. Then it stopped to watch the shaving drift away, as a shipwright does.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
                     break;
                 }
             }
@@ -374,7 +375,7 @@ namespace OpenSeas
                 if (!mem.pitchStuck)
                 {
                     mem.pitchStuck = true;
-                    Messages.Message("The " + h.LabelShort + " went over the planking of the drowned boatyard where a tar snail had been, and the warm pitch it leaves took hold of its fins and its belly, and it is dragging itself along now, slow and sticky, like a boat on a dry slip.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("The " + h.LabelShort + " went over the planking of the drowned boatyard where tar stingless bees had been, and the warm pitch they leave took hold of its feet and its belly, and it is dragging itself along now, slow and sticky, like a boat on a dry slip.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
@@ -403,7 +404,7 @@ namespace OpenSeas
                 try { p.Position = to; p.Notify_Teleported(true, true); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.UnderSail: " + e, 81224285); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*under sail*", 4f);
-                Messages.Message("A sail jelly over the drowned boatyard filled out like a sail catching the wind as the " + h.LabelShort + " came for " + p.LabelShort + ", and took them under it, and ran before the current with them across the yard, out of its reach.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A canvas sailfish in the drowned boatyard raised its great fin like a sail catching the wind as the " + h.LabelShort + " came for " + p.LabelShort + ", and took them under it, and ran before the current with them across the yard, out of its reach.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

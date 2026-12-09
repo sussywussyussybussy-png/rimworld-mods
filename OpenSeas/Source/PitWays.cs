@@ -319,6 +319,13 @@ namespace OpenSeas
             { "Fish_Pit_DipstickEel", ShellUp },             // an echidna digs in and curls into its spines
             { "Fish_Pit_GoggleCuttle", Dazzle },             // a tree frog opens its red eyes all at once
             { "Fish_Pit_TowTruckShark", Grip },              // a leopard's bite holds
+            // the drowned boatyard (redesign 39)
+            { "Fish_Pit_CaulkingCrab", Brood },              // kill a termite and the mound pours out more
+            { "Fish_Pit_TarSnail", Grip },                   // a stingless bee gums its attacker up with resin
+            { "Fish_Pit_SailJelly", Dazzle },                // a sailfish lights up electric blue
+            { "Fish_Pit_KeelEel", Shy },                     // a bittern slips away into the dark
+            { "Fish_Pit_PlumbLineCuttle", ShellUp },         // a bagworm shuts its case
+            { "Fish_Pit_AdzeShark", Leech },                 // a wolverine's bite tears and drains
         };
 
         public static int Of(Thing t)

@@ -17,7 +17,7 @@
 //  - With the race (round 1032). A millrace eel within RaceReach of a standing diver, once a dive each diver (racedBy),
 //    turns and runs the length of the dry millrace beside them as if the water were still in it, and the diver goes
 //    with it, carried along the way a leaf is in a race: OS_PitInTheRace for a while (moving quicker). Not a jump, like
-//    the boatyard's sail jelly, but a pace kept up. ErrorOnce 81224295.
+//    the boatyard's canvas sailfish, but a pace kept up. ErrorOnce 81224295.
 //  - The crab turns the stone (round 1033). A diver who has ground their sack this dive and is still at the millstones
 //    (within Reach) with a millstone crab within CrabReach, once a dive each (crabTurned), finds the crab has got its
 //    claws under the runner stone's edge and is turning it, round and round, the way it grinds everything it finds: so

@@ -338,14 +338,14 @@ namespace OpenSeas
         public bool chaffShown;                                                 // round 1031: the first chaff of a dive has had its message
         public Dictionary<int, int> stonesNear = new Dictionary<int, int>();    // round 1030: diver -> looks at the millstones
         public List<int> groundBy = new List<int>();                            // round 1030: divers who have ground a sack, this dive
-        public List<int> keeledBy = new List<int>();                            // round 1028: divers a keel eel has righted out of a break, this dive
-        public List<int> caulkedBy = new List<int>();                           // round 1027: divers a caulking crab has caulked the way behind, this dive
-        public bool figureheadSeen;                                             // round 1026: the figurehead whale has gone down the slip, this dive
+        public List<int> keeledBy = new List<int>();                            // round 1028: divers a keel bittern has righted out of a break, this dive
+        public List<int> caulkedBy = new List<int>();                           // round 1027: divers caulking termites have caulked the way behind, this dive
+        public bool figureheadSeen;                                             // round 1026: the figurehead thylacoleo has gone down the slip, this dive
         public bool launchParty;                                                // round 1025: a launching party has been held at the slip, this dive
-        public List<int> trueBy = new List<int>();                              // round 1024: divers a plumb-line cuttle has shown true, this dive
-        public Dictionary<int, int> shavedAt = new Dictionary<int, int>();      // round 1023: diver -> the tick an adze shark last took a shaving off them
-        public bool pitchStuck;                                                 // round 1022: a hunter has been stuck in a tar snail's pitch, this dive
-        public List<int> sailedBy = new List<int>();                            // round 1021: divers a sail jelly has carried off under sail, this dive
+        public List<int> trueBy = new List<int>();                              // round 1024: divers a plumb-line bagworm has shown true, this dive
+        public Dictionary<int, int> shavedAt = new Dictionary<int, int>();      // round 1023: diver -> the tick an adze wolverine last took a shaving off them
+        public bool pitchStuck;                                                 // round 1022: a hunter has been stuck in a tar stingless bee's pitch, this dive
+        public List<int> sailedBy = new List<int>();                            // round 1021: divers a canvas sailfish has carried off under sail, this dive
         public Dictionary<int, int> slipNear = new Dictionary<int, int>();      // round 1020: diver -> looks at a slipway
         public List<int> launchedBy = new List<int>();                          // round 1020: divers who have launched a boat, this dive
         public List<int> dipstickedBy = new List<int>();                        // round 1018: divers a dipstick echidna has checked the levels of, this dive
