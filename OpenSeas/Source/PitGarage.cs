@@ -36,6 +36,12 @@
 //    (TestBase + TestPerLevel a level, of the two levels' average). All passed: a test certificate, OS_PitThought_Test
 //    stage 1 (+4), and the diver's name goes in the log once ever (PitLog.testsPassed). Any failed: stage 0 (-1),
 //    "failed on the" first item that failed, and they can take it again next dive.
+//  - The works outing (round 1017). The first time in a dive a standing diver comes within WhaleReach of the charabanc
+//    whale (charabancSeen), it pulls up on the forecourt like the motor coach on the day of the works outing, and every
+//    job card on the board comes loose: every diver on the layer catches one and does the job (Pick, the log, JobJoy,
+//    OS_PitThought_JobDone, and they count as having done one, servicedBy, so they can take the annual test). And the
+//    tow-truck shark is left behind at the garage: every tow-truck shark on the layer stops hunting (RecoverFromState).
+//    ErrorOnce 81224282.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -98,6 +104,7 @@ namespace OpenSeas
             Tighten(map, mem);
             if (!mem.floatedUp) FloatUp(map, mem);
             TowAway(map, mem);
+            if (!mem.charabancSeen) Outing(map, mem);
             if (!mem.gogglesShone && PitBiomes.NightNow()) GogglesShine(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
@@ -116,6 +123,41 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the works outing (round 1017)
+        static void Outing(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.charabancSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.jobsDone.Contains(Whose(i));
+                    if (isNew) log.jobsDone.Add(Whose(i));
+                    if (!mem.servicedBy.Contains(p.thingIDNumber)) mem.servicedBy.Add(p.thingIDNumber);
+                    done.Add(p.LabelShort + " saw to " + Whose(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += JobJoy;
+                    PitThoughts.Give(p, "OS_PitThought_JobDone");
+                }
+                int left = 0;
+                foreach (Pawn s in PitLido.Alive(map, TowDef))
+                {
+                    try { if (s.MentalState != null) { s.MentalState.RecoverFromState(); left++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.Outing: " + e, 81224282); } catch { } }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*left behind*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*parp parp*", 6f);
+                Messages.Message("The charabanc whale pulled up on the forecourt of the drowned motor garage, long and slow and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : "") + (left > 0 ? " And the tow-truck shark, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
