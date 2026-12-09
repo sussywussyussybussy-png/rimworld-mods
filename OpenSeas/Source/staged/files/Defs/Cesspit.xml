@@ -11314,7 +11314,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PestleCuttle</defName>
     <label>pestle cuttle</label>
-    <description>A pale cuttlefish, white and smooth as a porcelain pestle, with grey bands, that comes out at night in the drowned chemist's shop and grinds at things in the mortars behind the counter.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <description>A pale cuttlefish, white and smooth as a porcelain pestle, with grey bands, that comes out at night in the drowned chemist's shop and grinds at things in the mortars behind the counter. Once, it will grind a hunter's teeth down blunt.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PestleCuttle</texPath>
     </graphicData>

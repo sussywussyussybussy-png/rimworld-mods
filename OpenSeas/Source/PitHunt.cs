@@ -258,6 +258,7 @@ namespace OpenSeas
                     if (PitParlour.ConedOff(d, f, map)) continue;           // the knickerbocker shark took a cone instead (round 875)
                     if (PitParlour.Floating(d, map)) continue;              // floating on the fizz of a float (round 878)
                     if (PitBarber.Slippery(d, f, map)) continue;            // too slippery with lather to catch hold of (round 883)
+                    if (PitChemist.Blunted(f, map)) continue;               // its teeth ground down by a pestle cuttle (round 892)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

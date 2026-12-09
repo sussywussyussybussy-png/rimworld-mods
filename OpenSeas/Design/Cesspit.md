@@ -188,7 +188,7 @@ What it means for the build:
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home),
     the drowned barber's shop (880, built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; 887 a pole jelly takes a hunter up the pole for ever; 888 "Next!", a second cut from the back;
     finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home), and next **the drowned chemist's shop**
-    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
+    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
     water in the window, green and red and blue, that still throw coloured light across the floor, a brass weighing machine you stand on, and a
     dispensing counter with a bell, and behind it the pestle and mortar, and rows of jars of things nobody can name;
     by day pill crabs, a carboy jelly glowing green, and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark, which
@@ -1022,6 +1022,7 @@ What it means for the build:
 - Next stratum, 890: the drowned chemist's shop. Drawers to the ceiling with porcelain labels, carboys of coloured water in the window that throw coloured light across the floor, a brass weighing machine, a dispensing counter with a bell. By day pill crabs, a carboy jelly and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark; very rarely the apothecary whale. A remedy a dive from sixteen for things nobody has, the weighing machine that tells your fortune, the leech squid letting out a fever, and a finale at 899 with a carboy of coloured water for home.
 - The weighing machine that tells a diver's weight and their fortune. The carboys' coloured light, which hides a diver in a pool of colour. The leech squid letting out a fever. The pestle cuttle grinding a hunter's teeth down. The cough-drop snail clearing a diver's head. The apothecary whale, which finds the right drawer. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
 - The weighing machine that tells a diver's weight and their fortune. The carboys' coloured light, which hides a diver in a pool of colour. The pestle cuttle grinding a hunter's teeth down. The cough-drop snail clearing a diver's head. The apothecary whale, which finds the right drawer. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
+- The weighing machine that tells a diver's weight and their fortune. The carboys' coloured light, which hides a diver in a pool of colour. The cough-drop snail clearing a diver's head. The pill crab. The apothecary whale, which finds the right drawer. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
 
 ## Done
 
@@ -2777,3 +2778,6 @@ A diver who rings the bell at a dispensing counter and waits is handed a little 
 
 ### Round 891, The leech
 At night, a diver with something bad in their blood (toxic buildup, food poisoning, or any illness that makes them feel sick) who comes within two cells of a leech squid has it fasten on for a moment and draw some of it out, once a dive. Each such condition gets less severe, and the diver gets a +1 mood thought, with a shudder. A diver with nothing to draw out is left alone and can come back later. The squid's description now mentions it.
+
+### Round 892, Ground down
+A hunter that comes within three cells of a pestle cuttle while a diver is nearby has the cuttle take its teeth to the mortar and grind them down blunt. Its hunt ends and it won't hunt again for the rest of the dive. Each cuttle does this once a dive. The cuttle's description now mentions it.

@@ -13,6 +13,10 @@
 //    any illness that makes them feel sick) and comes within LeechReach of a leech squid, once a dive (leeched), has
 //    the squid fasten on for a moment and draw it out: each such condition loses LeechDraw severity.
 //    OS_PitThought_Leeched (+1, and a shudder). A diver with nothing to draw out is left alone and may come back.
+//  - GROUND DOWN (round 892). A hunter that comes within PestleReach of a pestle cuttle while a diver is within
+//    PestleWatch has the cuttle take its teeth to the mortar, as it does everything, and grind them down blunt: its hunt
+//    is over (RecoverFromState) and it will not hunt again this dive (ground; PitChemist.Blunted, per hunter, in
+//    PitHunt). Each cuttle grinds once a dive (pestleUsed). ErrorOnce 81224201.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -29,6 +33,8 @@ namespace OpenSeas
         public const int BellLooks = 2;
         public const string SquidDef = "Fish_Pit_LeechSquid";
         public const float LeechReach = 2f, LeechDraw = 0.3f;
+        public const string CuttleDef = "Fish_Pit_PestleCuttle";
+        public const float PestleReach = 3f, PestleWatch = 12f;
 
         // "name|what it is for": sixteen remedies for things nobody has ever had.
         public static readonly string[] Remedies =
@@ -60,6 +66,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             Leech(map, mem);
+            GroundDown(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -77,6 +84,51 @@ namespace OpenSeas
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
             }
+        }
+
+        // ---------------------------------------------------------------- ground down (round 892)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && !f.Downed && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void GroundDown(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.pestleUsed.Contains(c.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn f = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(c.Position, PestleReach)) { f = hunters[i]; break; }
+                if (f == null) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, PestleWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.pestleUsed.Add(c.thingIDNumber);
+                if (!mem.ground.Contains(f.thingIDNumber)) mem.ground.Add(f.thingIDNumber);
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitChemist.GroundDown: " + e, 81224201); } catch { } }
+                hunters.Remove(f);
+                MoteMaker.ThrowText(c.DrawPos, map, "*grind, grind*", 5f);
+                Messages.Message("A pestle cuttle caught hold of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned chemist's shop, and took its teeth to the mortar, as it takes everything, and went round and round with them, grind, grind, until they were ground down blunt as a row of pills. It went off into the dark with its mouth shut, and it will not be hunting anything again tonight.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Blunted(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.ground.Contains(f.thingIDNumber);
         }
 
         // ---------------------------------------------------------------- the leech (round 891)
