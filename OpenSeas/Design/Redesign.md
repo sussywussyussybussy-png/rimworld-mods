@@ -267,6 +267,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - leaf insect (a flat leaf-shaped phasmid): proof leaf insect (printworks)
 - falcon (a stooping hawk-like bird): guillotine falcon (printworks)
 - quetzalcoatlus (a giant pterosaur; the first pterosaur): broadsheet quetzalcoatlus (printworks)
+- candlefish (eulachon, an oily smelt): wick candlefish (waxworks)
+- mealybug (a waxy scale insect): drip mealybug (waxworks)
+- hyrax (a small round tailless mammal with sticky foot pads): seal hyrax (waxworks)
+- house martin (a small swallow, a mud builder): mould house martin (waxworks)
+- shield bug (man-faced stink bug): likeness shield bug (waxworks)
+- Tasmanian devil (a thickset marsupial carnivore; the first marsupial): curtain Tasmanian devil (waxworks)
+- moa (a giant wingless bird): effigy moa (waxworks)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -322,7 +329,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned bandstand** (redesign 28, 9 Dec): CornetCrab is a cornet goose (a fanfare; Alarm), SheetMusicJelly a sheet-music butterfly (sheet music; Shy), BenchSnail a park-bench wombat (a plaque; ShellUp), BatonSquid a baton mantis (a praying mantis; in time; Curious), CymbalCuttle a cymbal cicada (the crash; Shed), TubaShark a tuba lion (the hunter, oom-pah; Grip), EuphoniumWhale a euphonium parasaurolophus (the song; none)
 - [x] **the drowned telephone exchange** (redesign 29, 9 Dec): jack woodpecker (Alarm), cord velvet worm (Grip), bakelite jerboa (Shy), dial kinkajou (Curious), lamp nightjar (Dazzle), party-line serval (hunter, Leech), trunk-call macrauchenia (rare).
 - [x] **the drowned printing works** (redesign 30, 9 Dec): type packrat (Brood), ink skunk (Ink), galley Surinam toad (ShellUp), press gibbon (Mend), proof leaf insect (Shed), guillotine falcon (hunter, Grip), broadsheet quetzalcoatlus (rare).
-- [ ] **the drowned waxworks** (Waxworks): WickCrab (wick crab), DripJelly (drip jelly), SealSnail (seal snail), MouldSquid (mould squid), LikenessCuttle (likeness cuttle), CurtainShark (curtain shark), EffigyWhale (effigy whale)
+- [x] **the drowned waxworks** (redesign 31, 9 Dec): wick candlefish (Dazzle), drip mealybug (Shy), seal hyrax (Curious), mould house martin (Alarm), likeness shield bug (Venom), curtain Tasmanian devil (hunter, Leech), effigy moa (rare).
 - [ ] **the drowned fire station** (FireStation): HydrantCrab (hydrant crab), HelmetJelly (helmet jelly), BucketSnail (bucket snail), HoseSquid (hose squid), EmberCuttle (ember cuttle), AlarmShark (alarm shark), EngineWhale (engine whale)
 - [ ] **the drowned pawnshop** (Pawnshop): TicketCrab (ticket crab), LedgerSnail (ledger snail), ThreeBallJelly (three-ball jelly), GrilleEel (grille eel), TallowCuttle (tallow cuttle), BrokerShark (broker shark), PledgeWhale (pledge whale)
 - [ ] **the drowned bowling alley** (Lanes): TenpinCrab (tenpin crab), BallSnail (ball snail), ShoeJelly (shoe jelly), GutterEel (gutter eel), ScoreCuttle (score cuttle), StrikeShark (strike shark), PerfectGameWhale (perfect-game whale)

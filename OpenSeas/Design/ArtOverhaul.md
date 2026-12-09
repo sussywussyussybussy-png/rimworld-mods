@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 212 of 627.
+Done: 219 of 627.
 
 ### bonyfish (75)
 
@@ -145,7 +145,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_SheetMusicJelly
 - [x] Fish_Pit_CordJelly
 - [x] Fish_Pit_InkJelly
-- [ ] Fish_Pit_DripJelly
+- [x] Fish_Pit_DripJelly
 - [ ] Fish_Pit_HelmetJelly
 - [ ] Fish_Pit_ThreeBallJelly
 - [ ] Fish_Pit_ShoeJelly
@@ -328,7 +328,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_CornetCrab
 - [x] Fish_Pit_JackCrab
 - [x] Fish_Pit_TypeCrab
-- [ ] Fish_Pit_WickCrab
+- [x] Fish_Pit_WickCrab
 - [ ] Fish_Pit_HydrantCrab
 - [ ] Fish_Pit_TicketCrab
 - [ ] Fish_Pit_TenpinCrab
@@ -380,7 +380,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_BenchSnail
 - [x] Fish_Pit_BakeliteSnail
 - [x] Fish_Pit_GalleySnail
-- [ ] Fish_Pit_SealSnail
+- [x] Fish_Pit_SealSnail
 - [ ] Fish_Pit_BucketSnail
 - [ ] Fish_Pit_LedgerSnail
 - [ ] Fish_Pit_BallSnail
@@ -421,7 +421,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_CymbalCuttle
 - [x] Fish_Pit_LampCuttle
 - [x] Fish_Pit_ProofCuttle
-- [ ] Fish_Pit_LikenessCuttle
+- [x] Fish_Pit_LikenessCuttle
 - [ ] Fish_Pit_EmberCuttle
 - [ ] Fish_Pit_TallowCuttle
 - [ ] Fish_Pit_ScoreCuttle
@@ -469,7 +469,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_BatonSquid
 - [x] Fish_Pit_DialSquid
 - [x] Fish_Pit_PressSquid
-- [ ] Fish_Pit_MouldSquid
+- [x] Fish_Pit_MouldSquid
 - [ ] Fish_Pit_HoseSquid
 
 ### ray (25)
@@ -657,7 +657,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_TubaShark
 - [x] Fish_Pit_PartyLineShark
 - [x] Fish_Pit_GuillotineShark
-- [ ] Fish_Pit_CurtainShark
+- [x] Fish_Pit_CurtainShark
 - [ ] Fish_Pit_AlarmShark
 - [ ] Fish_Pit_BrokerShark
 - [ ] Fish_Pit_StrikeShark
@@ -706,7 +706,7 @@ Done: 212 of 627.
 - [x] Fish_Pit_EuphoniumWhale
 - [x] Fish_Pit_TrunkCallWhale
 - [x] Fish_Pit_BroadsheetWhale
-- [ ] Fish_Pit_EffigyWhale
+- [x] Fish_Pit_EffigyWhale
 - [ ] Fish_Pit_EngineWhale
 - [ ] Fish_Pit_PledgeWhale
 - [ ] Fish_Pit_PerfectGameWhale

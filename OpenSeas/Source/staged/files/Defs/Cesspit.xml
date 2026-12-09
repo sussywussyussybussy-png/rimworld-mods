@@ -11685,8 +11685,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WickCrab</defName>
-    <label>wick crab</label>
-    <description>A small cream-coloured crab with a smooth waxy shell, like a candle-end with legs, that walks the gallery of the drowned waxworks by day and smells, faintly, of a candle just blown out.\n\nFound nowhere but the cesspit. Sweet; the shell melts a little in the pan. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <label>wick candlefish</label>
+    <description>A candlefish, a slim little smelt, silver along the flanks and the waxy cream of tallow on the back, so full of oil that in the drowned waxworks a little flame burns on the fin of its back like the flame of a candle on its wick, and it swims about the gallery by day giving off a soft warm glow. Whatever lives behind the curtain of the chamber of horrors cannot abide that light, and will not come near anyone who keeps close to the candlefish. When it is hurt the flame flares up in your face.\n\nFound nowhere but the cesspit. Very rich and oily; it would burn. Found nowhere but the drowned waxworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WickCrab</texPath>
     </graphicData>
@@ -11697,8 +11697,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DripJelly</defName>
-    <label>drip jelly</label>
-    <description>A pale, creamy jelly shaped like a drop of candle wax, with short stiff tentacles like drips that have set, that hangs among the figures of the drowned waxworks by day and very slowly runs.\n\nFound nowhere but the cesspit. Light and smooth. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <label>drip mealybug</label>
+    <description>A mealybug, a soft little oval bug no bigger than a thumbnail, powdered all over in white wax and fringed with short waxy threads, so that a cluster of them hanging off a velvet rope or the chin of a wax figure looks just like drops of candle wax that have run and set. They creep very slowly about the drowned waxworks by day. Tread on one and the rest of the cluster creeps away.\n\nFound nowhere but the cesspit. Waxy. Found nowhere but the drowned waxworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DripJelly</texPath>
     </graphicData>
@@ -11709,8 +11709,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SealSnail</defName>
-    <label>seal snail</label>
-    <description>A snail with a shell as round and red and shiny as a blob of sealing wax, pressed with a faint crest, that creeps along the velvet ropes of the drowned waxworks by day.\n\nFound nowhere but the cesspit. Tender, with a faint smell of candles. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <label>seal hyrax</label>
+    <description>A hyrax, a small round brown thing the size of a rabbit, with no tail, short round ears and a sleepy face, and the soles of its feet bare, soft and rubbery, warm and a little damp, so that it can go along a velvet rope as if it were stuck to it; it creeps about the ropes of the drowned waxworks by day. Pick one up and it is warm, and press its foot to the faded card at the feet of a wax figure, as you would seal a letter, and when you lift it the card has come up clear. It is curious, and comes to see who is there.\n\nFound nowhere but the cesspit. Lean and a little gamey. Found nowhere but the drowned waxworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SealSnail</texPath>
     </graphicData>
@@ -11721,8 +11721,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MouldSquid</defName>
-    <label>mould squid</label>
-    <description>A plaster-white squid, chalky to the touch, that comes out at night in the drowned waxworks and wraps its arms round things as if to take a cast of them, and lets go, and leaves the shape behind in the water for a moment.\n\nFound nowhere but the cesspit. Firm and very white. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <label>mould house martin</label>
+    <description>A house martin, a small swallow, glossy blue-black above and snow-white below, with a white rump, a forked tail and short white-feathered legs, that comes out of the workshop of the drowned waxworks at night. Martins build their nests of mud, a beakful at a time, and these build with the wet plaster of the workshop: when something comes hunting near a diver they flock round it and plaster it, all over, a beakful at a time, faster than you can see, and leave it set fast in a plaster mould. It cracks its way out in the end. Hurt one and the rest dive at you.\n\nFound nowhere but the cesspit. Light and lean. Found nowhere but the drowned waxworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MouldSquid</texPath>
     </graphicData>
@@ -11733,8 +11733,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LikenessCuttle</defName>
-    <label>likeness cuttle</label>
-    <description>A cuttlefish the warm pink of a wax face, faintly banded, that comes out at night in the drowned waxworks, and if it looks at you long enough its skin begins, very slowly, to take on your face.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <label>likeness shield bug</label>
+    <description>A shield bug, broad and flat as a little heraldic shield, the warm pink of a wax face, that comes out at night in the drowned waxworks; there is a pattern on the back of it like a face, as there is on some shield bugs, and if it looks at you long enough the face on its back becomes your face, exactly, and it flies off down the gallery with it, and what was hunting you goes after the face instead. Pick it up and it stinks, as shield bugs do, and its juice burns.\n\nFound nowhere but the cesspit. Bitter. Better left. Found nowhere but the drowned waxworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LikenessCuttle</texPath>
     </graphicData>
@@ -11745,8 +11745,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CurtainShark</defName>
-    <label>curtain shark</label>
-    <description>A shark the deep red of a velvet curtain, with a pale belly and fin tips like gold fringe, that hunts the drowned waxworks at night from behind the curtain of the chamber of horrors.\n\nFound nowhere but the cesspit. Rich and dark; it keeps well. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <label>curtain Tasmanian devil</label>
+    <description>A Tasmanian devil, black and thickset, with a white band across its chest like a showman's sash, a big head, jaws that crack bone and little round ears that flush red when it is roused, that lives behind the curtain of the chamber of horrors in the drowned waxworks and comes out at night, hunting, screaming. It knows every figure in the place and knows which one is new. It cannot abide a light: it will not go after anyone close to the candlefish's glow. Its bite goes deep and drains you.\n\nFound nowhere but the cesspit. Strong and dark. Found nowhere but the drowned waxworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurtainShark</texPath>
     </graphicData>
@@ -11757,8 +11757,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EffigyWhale</defName>
-    <label>effigy whale</label>
-    <description>A vast whale the ivory of old wax, pale-bellied and freckled pink, very rarely in the drowned waxworks, which goes by so slowly and so still that it looks as if somebody had made it.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned waxworks, very rarely, below the unbottom.</description>
+    <label>effigy moa</label>
+    <description>A moa, a giant bird of the old world long gone, twice as tall as a man, with no wings at all, a long neck, a small head and great heavy stub feet, its feathers long and hair-like and as pale as old wax, very rarely in the drowned waxworks, going by along the gallery so slowly and so still that it might have been made; and as it passes every figure turns its head to watch it, and the faded cards at their feet come up clear in its pale light.\n\nFound nowhere but the cesspit. Rich and gamey. Found nowhere but the drowned waxworks, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EffigyWhale</texPath>
     </graphicData>
@@ -24964,7 +24964,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>saw my own face swim away</label>
-        <description>A cuttlefish in the drowned waxworks took my face, exactly, and swam off with it, and what was hunting me went after it. It saved me. I keep touching my face to check it is still there.</description>
+        <description>A shield bug in the drowned waxworks took my face, exactly, on its back, and flew off with it, and what was hunting me went after it. It saved me. I keep touching my face to check it is still there.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
     </stages>

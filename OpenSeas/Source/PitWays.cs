@@ -263,6 +263,13 @@ namespace OpenSeas
             { "Fish_Pit_PressSquid", Mend },                 // a gibbon mends quickly
             { "Fish_Pit_ProofCuttle", Shed },                // a leaf insect sheds a leg
             { "Fish_Pit_GuillotineShark", Grip },            // a falcon's talons do not let go
+            // the drowned waxworks (redesign 31)
+            { "Fish_Pit_WickCrab", Dazzle },                 // a candlefish's flame flares up
+            { "Fish_Pit_DripJelly", Shy },                   // mealybugs creep away
+            { "Fish_Pit_SealSnail", Curious },               // a hyrax comes to see who is there
+            { "Fish_Pit_MouldSquid", Alarm },                // martins dive at you together
+            { "Fish_Pit_LikenessCuttle", Venom },            // a shield bug stinks and burns
+            { "Fish_Pit_CurtainShark", Leech },              // a devil's bite holds and drains
         };
 
         public static int Of(Thing t)

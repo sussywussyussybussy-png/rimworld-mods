@@ -2,48 +2,49 @@
 // water and spotted with drips (OS_PitWaxworksCarpet), velvet ropes on brass posts, and a long gallery of wax figures
 // on low plinths (OS_PitFeature_WaxFigure) of people nobody remembers any more, their faces gone soft and running,
 // with a faded card at the feet of each; glass eyes in a tray, a chamber of horrors behind a curtain, and a workshop at
-// the back where the heads were made. By day wick crabs walk about with a little flame on their backs, drip jellies
-// hang like drops of candle wax and seal snails creep along the ropes; at night mould squid, likeness cuttles that take
-// a face, and the curtain shark, which hunts from behind the curtain. Very rarely the effigy whale goes by, slowly, as
-// if it had been made.
+// the back where the heads were made. By day wick candlefish swim about with a little flame on their backs, drip
+// mealybugs hang like drops of candle wax and seal hyraxes creep along the ropes; at night mould house martins, likeness
+// shield bugs that take a face, and the curtain Tasmanian devil, which hunts from behind the curtain. Very rarely the
+// effigy moa goes by, slowly, as if it had been made.
+// Redesign 31 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A FIGURE NAMED (round 940). A diver who stands at a wax figure (within Reach) FigureLooks looks, once a dive each
 //    (figuredBy), stoops to read the faded card at its feet, and makes out a name, and who they were: one of Figures,
 //    one the colony has not named yet if any (PitLog.figuresNamed). Somebody remembers them now. NameJoy recreation and
 //    OS_PitThought_Named (+3).
 //  - STOCK STILL (round 941). A diver who stands stock still within StillReach of a wax figure, for StillTicks or
 //    more (stillSince), is taken for one of the figures: nothing that hunts starts a hunt on them while they keep still
-//    (PitWaxworks.Still, per pair, in PitHunt). All but the curtain shark, which lives in the chamber of horrors among
+//    (PitWaxworks.Still, per pair, in PitHunt). All but the curtain Tasmanian devil, which lives in the chamber of horrors among
 //    the figures, and knows every one of them, and knows which one is new.
 //  - A LIKENESS (round 942). At night, when something is hunting within LikeWatch of a diver who is within LikeReach
-//    of a likeness cuttle, once a dive each cuttle (likenessUsed), the cuttle looks at the diver for a long moment and
-//    its skin takes on their face, exactly, and it turns and swims off down the gallery with it: and everything that was
+//    of a likeness shield bug, once a dive each bug (likenessUsed), the bug looks at the diver for a long moment and
+//    the face on its back becomes their face, exactly, and it flies off down the gallery with it: and everything that was
 //    hunting within LikeWatch of the diver stops (RecoverFromState) and goes after the face instead (a Goto job to
-//    where the cuttle went, LikeLead cells beyond it). The diver is saved by it, and does not like it at all:
+//    where the bug went, LikeLead cells beyond it). The diver is saved by it, and does not like it at all:
 //    OS_PitThought_MyFace (-1). ErrorOnce 81224228.
-//  - BEHIND THE CURTAIN (round 943). The curtain shark lives behind the curtain of the chamber of horrors, in the
-//    dark, and it cannot abide a light: it will not start a hunt on a diver who is within CandleReach of a wick crab,
-//    whose waxy shells give off a little warm glow, like a candle just lit (PitWaxworks.Candlelit, per pair, in
-//    PitHunt; only the curtain shark). The first time one is hunting on the layer in a dive (curtainWarned), the divers
-//    are told: keep near the wick crabs.
+//  - BEHIND THE CURTAIN (round 943). The curtain Tasmanian devil lives behind the curtain of the chamber of horrors, in the
+//    dark, and it cannot abide a light: it will not start a hunt on a diver who is within CandleReach of a wick candlefish,
+//    whose little flame gives off a warm glow, like a candle just lit (PitWaxworks.Candlelit, per pair, in
+//    PitHunt; only the curtain Tasmanian devil). The first time one is hunting on the layer in a dive (curtainWarned), the divers
+//    are told: keep near the wick candlefish.
 //  - SOFT WAX (round 944). Once a dive (softDone), at SoftHour, if a diver is on the layer, a warm current comes through
 //    the drowned waxworks and every figure in the place goes soft, and slumps, and runs, and the floor between them is
 //    all soft wax: every hunter on the layer is stuck in it, OS_PitWaxed, much slower for a while. But while the
 //    figures are slumped (softUntil, SoftTicks), a diver standing up straight among them is plain to see, and standing
 //    still fools nothing (PitWaxworks.Still is off). ErrorOnce 81224229.
-//  - SET IN PLASTER (round 945). At night a hunter that comes within MouldReach of a mould squid while a diver is within
-//    MouldWatch, once a dive each squid (mouldUsed), has the squid wrap its chalky arms round it as if to take a cast,
-//    and let go, and leave it set in a plaster mould: it cannot move for CastStun (stunned), and when it cracks its way
+//  - SET IN PLASTER (round 945). At night a hunter that comes within MouldReach of a mould house martin while a diver is within
+//    MouldWatch, once a dive each martin (mouldUsed), has the martins flock round it and plaster it all over
+//    with wet plaster, a beakful at a time, as martins build a nest, and leave it set in a plaster mould: it cannot move for CastStun (stunned), and when it cracks its way
 //    out there is a perfect hollow cast of it left on the floor, for a moment, before it crumbles. ErrorOnce 81224230.
 //  - THE GLASS EYES (round 946). Every wax figure has glass eyes, and they turn. When something starts a hunt on a diver
 //    who is within EyesReach of a wax figure, the glass eyes of the figures all swivel, click, to look at it, and the
 //    diver sees them do it and knows where to look: they are forewarned (OS_PitForewarned, as from the type packrats),
 //    quicker on their feet for a while (PitWaxworks.EyesTurn, called from PitHunt when a hunt starts).
-//  - THE SEAL (round 947). By day a diver who comes within SnailReach of a seal snail, once a dive each snail
-//    (sealUsed), can pick it up, and it is warm, and soft on the underside as sealing wax just melted; and if there is a
-//    wax figure within SealReach they press it to the faded card at the figure's feet, as you would seal a letter, and
+//  - THE SEAL (round 947). By day a diver who comes within SnailReach of a seal hyrax, once a dive each hyrax
+//    (sealUsed), can pick it up, and it is warm, and its foot pads soft as sealing wax just melted; and if there is a
+//    wax figure within SealReach they press its foot to the faded card at the figure's feet, as you would seal a letter, and
 //    when they lift it the card has come up clear: a figure named, one the colony has not named yet if any
 //    (PitLog.figuresNamed), and OS_PitThought_Named.
-//  - THE EFFIGY (round 948). The first time a diver comes within WhaleReach of the effigy whale in a dive (effigySeen),
+//  - THE EFFIGY (round 948). The first time a diver comes within WhaleReach of the effigy moa in a dive (effigySeen),
 //    it goes by along the gallery so slowly and so still that it might have been made, and as it passes every figure it
 //    goes by turns its head to watch it, and the faded cards at their feet come up clear in its pale light: every diver
 //    on the layer reads one, one each, one the colony has not named yet if any (the quickest way through the sixteen).
@@ -179,7 +180,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last figure*", 6f);
-            Find.LetterStack.ReceiveLetter("The last figure", col + " has named every figure in the gallery of the drowned waxworks now, all fifteen of them that had faces, from Captain Ada Merriweather to Little Tom Lantern, and somebody remembers every one of them again.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the door of the workshop at the back of the gallery opened by itself, and on the bench, under a lamp, there was the last figure, the one that was still being made on the night the water came, whose face nobody had ever seen. It was finished now. It was " + by.LabelShort + ".\n\nNot a likeness. " + by.LabelShort + ", exactly, down to the way they stand, in wax, with a card at its feet that said their name, and under it, in a careful hand: who came down here, and remembered us.\n\nEvery figure in the gallery turned its head to look. The curtain of the chamber of horrors was drawn back and tied, and the curtain shark lay along the bottom of it and did not hunt anyone. And on the bench beside the last figure there was a little one, no bigger than a doll, of " + by.LabelShort + " too, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it keeps watch.\n\nThe waxworks is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last figure", col + " has named every figure in the gallery of the drowned waxworks now, all fifteen of them that had faces, from Captain Ada Merriweather to Little Tom Lantern, and somebody remembers every one of them again.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the door of the workshop at the back of the gallery opened by itself, and on the bench, under a lamp, there was the last figure, the one that was still being made on the night the water came, whose face nobody had ever seen. It was finished now. It was " + by.LabelShort + ".\n\nNot a likeness. " + by.LabelShort + ", exactly, down to the way they stand, in wax, with a card at its feet that said their name, and under it, in a careful hand: who came down here, and remembered us.\n\nEvery figure in the gallery turned its head to look. The curtain of the chamber of horrors was drawn back and tied, and the curtain Tasmanian devil lay along the bottom of it and did not hunt anyone. And on the bench beside the last figure there was a little one, no bigger than a doll, of " + by.LabelShort + " too, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it keeps watch.\n\nThe waxworks is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -254,7 +255,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(diver, "OS_PitThought_MyFace");
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
-                Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A likeness shield bug in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and the face on its back became their face, exactly, and it opened its wings and flew off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -280,7 +281,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Named");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the effigy*", 6f);
-                Messages.Message("The effigy whale went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The effigy moa went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -305,7 +306,7 @@ namespace OpenSeas
                 if (isNew) log.figuresNamed.Add(Name(i));
                 PitThoughts.Give(d, "OS_PitThought_Named");
                 MoteMaker.ThrowText(fig.DrawPos, map, "*" + Name(i) + "*", 5f);
-                Messages.Message(d.LabelShort + " picked up a seal snail in the drowned waxworks, warm and soft underneath as sealing wax just melted, and pressed it to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(d.LabelShort + " picked up a seal hyrax in the drowned waxworks, warm, with foot pads as soft as sealing wax just melted, and pressed its foot to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -352,7 +353,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWaxworks.Mould: " + e, 81224230); } catch { } }
                 FleckMaker.ThrowDustPuff(f.Position, map, 2f);
                 MoteMaker.ThrowText(f.DrawPos, map, "*set in plaster*", 5f);
-                Messages.Message("A mould squid in the drowned waxworks wrapped its chalky arms round " + f.LabelShort + " as it came for " + d.LabelShort + ", as if to take a cast of it, and let go, and left it set fast in a plaster mould. It will be a while cracking its way out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The mould house martins in the drowned waxworks flew round " + f.LabelShort + " as it came for " + d.LabelShort + " and plastered it all over with wet plaster from the workshop, a beakful at a time, as martins build a nest, and left it set fast in a plaster mould. It will be a while cracking its way out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -384,12 +385,12 @@ namespace OpenSeas
             {
                 if (!Hunting(s)) continue;
                 mem.curtainWarned = true;
-                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain shark has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick crab, whose waxy shells glow a little, like a candle just lit. Keep near the wick crabs.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain Tasmanian devil has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick candlefish, whose little flames glow warm, like candles just lit. Keep near the wick candlefish.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
         }
 
-        // True if the hunter is the curtain shark and the diver is within CandleReach of a wick crab's glow.
+        // True if the hunter is the curtain Tasmanian devil and the diver is within CandleReach of a wick candlefish's glow.
         public static bool Candlelit(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null || f.def.defName != SharkDef) return false;
@@ -413,12 +414,12 @@ namespace OpenSeas
                 {
                     mem.stillTold.Add(p.thingIDNumber);
                     MoteMaker.ThrowText(p.DrawPos, map, "*stock still*", 4f);
-                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain shark, which knows every figure in the place.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain Tasmanian devil, which knows every figure in the place.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
             }
         }
 
-        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain shark.
+        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain Tasmanian devil.
         public static bool Still(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null || f.def.defName == SharkDef) return false;

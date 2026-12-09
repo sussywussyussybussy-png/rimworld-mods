@@ -5854,3 +5854,157 @@ def broadsheet_quetzalcoatlus(p, side):
         p.part([(-0.03, 0.48), (0, 0.72), (0.03, 0.48)], beak, rim=0.015)
         for s in (-1, 1): p.eye(s * 0.035, 0.45, 0.011, C('1a1a1a'))
 make('Fish_Pit_BroadsheetWhale', broadsheet_quetzalcoatlus, 0.6)
+
+# ------------------------------------------------------------------ redesign 31 (9 Dec): the drowned waxworks
+def wick_candlefish(p, side):
+    # a candlefish (eulachon): a slim little smelt, silver on the flanks and tallow-cream on the back, with a little
+    # candle flame burning on its back fin like a wick, and a warm glow round it
+    silver, tallow, dark, flame, core, glow = C('c8ccd0'), C('e8dcb8'), C('6a6a70'), C('f09020'), C('fff0a0'), C('f8c050', 60)
+    if side:
+        p.part([(-0.42, 0.0), (-0.56, -0.08), (-0.54, 0.0), (-0.56, 0.08)], dark, rim=0.02)
+        merged(p, [lambda e: [(-0.44 + e, 0.0), (-0.2, -0.07 + e), (0.2, -0.08 + e), (0.4 - e, 0.0), (0.2, 0.07 - e), (-0.2, 0.06 - e)]], silver,
+               lambda d, p: [p.line([(-0.36, -0.03), (0.3, -0.05)], tallow, 12, d), p.line([(-0.3, 0.02), (0.26, 0.02)], C('e8eef0'), 5, d)])
+        p.part([(-0.08, -0.07), (-0.04, -0.12), (0.02, -0.07)], tallow, rim=0.012)
+        p.line([(-0.04, -0.12), (-0.04, -0.16)], C('2a2a2a'), 4)
+        p.part([(-0.04, -0.15), (-0.08, -0.22), (-0.04, -0.34), (0.0, -0.22)], flame, lambda d, p: p.dot(-0.04, -0.21, 0.018, core, d), rim=0.01)
+        p.eye(0.3, -0.02, 0.016, C('1a1a1a'))
+    else:
+        p.part([(0, -0.42), (-0.08, -0.56), (0, -0.52), (0.08, -0.56)], dark, rim=0.02)
+        merged(p, [lambda e: ell(0, 0.0, 0.07 - e, 0.42 - e, 0, 80)], silver, lambda d, p: p.line([(0, -0.36), (0, 0.34)], tallow, 14, d))
+        p.part([(-0.05, -0.04), (0, -0.2), (0.05, -0.04), (0, 0.12)], flame, lambda d, p: p.dot(0, 0.0, 0.022, core, d), rim=0.01)
+        for s in (-1, 1): p.eye(s * 0.045, 0.3, 0.013, C('1a1a1a'))
+make('Fish_Pit_WickCrab', wick_candlefish, 0.5)
+
+def drip_mealybug(p, side):
+    # a mealybug: a soft oval bug powdered white with wax, ridged across, fringed all round with short waxy threads
+    # and two longer tail threads, like a drop of candle wax run and set; tiny stub legs
+    wax, ridge, thread, leg = C('f4f0e4'), C('d8d0c0'), C('ece6d8'), C('8a7a6a')
+    if side:
+        stubs(p, [(-0.12, 0.1), (0.0, 0.1), (0.12, 0.1)], [], leg, (0.02, 0.025))
+        for x in [-0.3 + 0.08 * k for k in range(8)]: p.line([(x, 0.06), (x - 0.03, 0.14)], thread, 7)
+        p.line([(-0.3, 0.02), (-0.56, 0.08)], thread, 7); p.line([(-0.3, 0.0), (-0.54, -0.02)], thread, 7)
+        merged(p, [lambda e: ell(0, -0.02, 0.32 - e, 0.12 - e, 0, 80)], wax,
+               lambda d, p: [p.line(ell(x, -0.02, 0.02, 0.1, 0, 10, 3.6, 5.9), ridge, 6, d) for x in (-0.2, -0.1, 0.0, 0.1, 0.2)])
+        p.line([(0.3, -0.04), (0.44, -0.12)], C('a89a88'), 4)
+    else:
+        for k in range(14):
+            y = -0.3 + 0.046 * k
+            for s in (-1, 1): p.line([(s * 0.16, y), (s * 0.24, y - 0.02)], thread, 8)
+        for s in (-1, 1): p.line([(s * 0.06, -0.3), (s * 0.12, -0.58)], thread, 8)
+        merged(p, [lambda e: ell(0, 0.0, 0.18 - e, 0.34 - e, 0, 80)], wax,
+               lambda d, p: [p.line([(-0.15, y), (0.15, y)], ridge, 6, d) for y in (-0.22, -0.12, -0.02, 0.08, 0.18)])
+        for s in (-1, 1): p.line([(s * 0.04, 0.32), (s * 0.12, 0.46)], C('a89a88'), 4)
+make('Fish_Pit_DripJelly', drip_mealybug, 0.45)
+
+def seal_hyrax(p, side):
+    # a hyrax: small, round and tailless, warm brown grizzled paler, a sleepy face with short round ears and a dark
+    # nose, a cream patch on the back, and soft bare pink foot pads on its stubs
+    fur, grizzle, dark, ear, pad = C('8a6a48'), C('a8906a'), C('3a2a1c'), C('6a5038'), C('d89080')
+    rnd = __import__('random').Random(3103)
+    if side:
+        stubs(p, [(-0.16, 0.2), (0.14, 0.2)], [(-0.08, 0.19), (0.2, 0.19)], pad, (0.045, 0.035))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.28 - e, 0.17 - e, 0, 80), lambda e: ell(0.26, -0.02, 0.12 - e, 0.11 - e)], fur,
+               lambda d, p: [p.dot(rnd.uniform(-0.28, 0.2), rnd.uniform(-0.1, 0.16), 0.014, grizzle, d) for _ in range(30)] + [p.dot(-0.06, -0.08, 0.035, C('e0c890'), d)])
+        p.part(ell(0.2, -0.13, 0.04, 0.035), ear, rim=0.02)
+        p.dot(0.38, 0.0, 0.02, dark)
+        p.eye(0.3, -0.05, 0.014, C('1a1008'))
+    else:
+        stubs(p, [(-0.17, -0.14), (0.17, -0.14), (-0.17, 0.1), (0.17, 0.1)], [], pad, (0.045, 0.04))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.27 - e, 0, 80), lambda e: ell(0, 0.24, 0.11 - e, 0.11 - e)], fur,
+               lambda d, p: [p.dot(rnd.uniform(-0.15, 0.15), rnd.uniform(-0.28, 0.32), 0.014, grizzle, d) for _ in range(30)] + [p.dot(0, -0.08, 0.04, C('e0c890'), d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.09, 0.3, 0.04, 0.035), ear, rim=0.02)
+            p.eye(s * 0.05, 0.3, 0.013, C('1a1008'))
+        p.dot(0, 0.36, 0.02, dark)
+make('Fish_Pit_SealSnail', seal_hyrax, 0.5)
+
+def mould_house_martin(p, side):
+    # a house martin: a small swallow, glossy blue-black above, snow-white below and on the rump, a short forked tail,
+    # long pointed wings, a tiny black bill with a dab of wet white plaster on it; white-feathered stub feet
+    black, sheen, white, plaster = C('1c2230'), C('34405a'), C('f6f6f2'), C('e0dcd0')
+    if side:
+        p.part([(-0.22, 0.0), (-0.5, -0.06), (-0.42, 0.0), (-0.5, 0.06), (-0.22, 0.06)], black, rim=0.02)
+        stubs(p, [(0.0, 0.16)], [], white, (0.03, 0.03))
+        merged(p, [lambda e: ell(-0.02, 0.04, 0.22 - e, 0.11 - e, 0, 80), lambda e: ell(0.2, -0.01, 0.08 - e, 0.08 - e)], black,
+               lambda d, p: [p.part(ell(0.02, 0.1, 0.2, 0.06), white, None, 0.0), p.line([(-0.2, 0.02), (-0.14, 0.02)], white, 16, d)])
+        p.part([(0.12, -0.02), (-0.44, -0.1), (-0.36, -0.03), (0.12, 0.04)], sheen, rim=0.02)
+        p.part([(0.27, -0.02), (0.33, 0.0), (0.27, 0.02)], black, rim=0.01)
+        p.dot(0.33, 0.0, 0.018, plaster)
+        p.eye(0.22, -0.03, 0.013, C('0a0a0a'))
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.12), (s * 0.5, -0.08), (s * 0.56, -0.16), (s * 0.08, -0.02)], sheen, rim=0.02)
+        p.part([(-0.07, -0.24), (-0.14, -0.48), (0, -0.36), (0.14, -0.48), (0.07, -0.24)], black, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.09 - e, 0.22 - e, 0, 80), lambda e: ell(0, 0.2, 0.08 - e, 0.08 - e)], black,
+               lambda d, p: p.line([(-0.07, -0.2), (0.07, -0.2)], white, 14, d))
+        p.part([(-0.02, 0.27), (0, 0.32), (0.02, 0.27)], black, rim=0.01)
+        p.dot(0, 0.32, 0.018, plaster)
+        for s in (-1, 1): p.eye(s * 0.04, 0.22, 0.012, C('0a0a0a'))
+make('Fish_Pit_MouldSquid', mould_house_martin, 0.5)
+
+def likeness_shield_bug(p, side):
+    # a shield bug: broad, flat and shield-shaped, the warm pink of a wax face, and on its back a pattern like a
+    # face: two dark eye-spots, a nose and a mouth; a small head with feelers, six stub legs
+    pink, rim_, mark, head = C('e8b8a0'), C('c88a70'), C('5a3428'), C('a86a50')
+    if side:
+        stubs(p, [(-0.14, 0.08), (0.0, 0.08), (0.14, 0.08)], [], head, (0.02, 0.035))
+        p.part([(-0.36, 0.04), (-0.3, -0.06), (0.1, -0.1), (0.26, -0.04), (0.3, 0.04)], pink, lambda d, p: [p.line([(-0.3, 0.02), (0.28, 0.02)], rim_, 6, d), p.dot(-0.02, -0.05, 0.02, mark, d)], rim=0.02)
+        p.part(ell(0.34, 0.01, 0.05, 0.035), head, rim=0.02)
+        p.line([(0.37, -0.01), (0.5, -0.1)], head, 4)
+    else:
+        stubs(p, [(s * 0.24, y) for y in (-0.06, 0.06, 0.18) for s in (-1, 1)], [], head, (0.04, 0.02))
+        def face(d, p):
+            for s in (-1, 1): p.dot(s * 0.09, 0.08, 0.035, mark, d); p.dot(s * 0.09, 0.08, 0.012, C('f0e0d0'), d)
+            p.line([(0, 0.06), (-0.02, -0.06), (0.02, -0.06)], mark, 5, d)
+            p.line(ell(0, -0.12, 0.08, 0.04, 0, 12, 0.2, 2.9), mark, 6, d)
+            p.line(ell(0, -0.02, 0.24, 0.34, 0, 30), rim_, 5, d)
+        p.part([(0, -0.44), (-0.24, -0.2), (-0.28, 0.18), (-0.2, 0.26), (0.2, 0.26), (0.28, 0.18), (0.24, -0.2)], pink, face, rim=0.02)
+        p.part(ell(0, 0.32, 0.07, 0.06), head, rim=0.02)
+        for s in (-1, 1): p.line([(s * 0.03, 0.36), (s * 0.12, 0.5)], head, 4)
+make('Fish_Pit_LikenessCuttle', likeness_shield_bug, 0.5)
+
+def curtain_tasmanian_devil(p, side):
+    # a Tasmanian devil: thickset and black, a white band across the chest, a big broad head with heavy jaws, small
+    # round ears flushed red inside, a short thick tail; stub legs
+    black, sheen, white, ear, mouth = C('1a1818'), C('3a3434'), C('f0ece4'), C('d05048'), C('e88a8a')
+    if side:
+        p.part(tube([(-0.3, 0.02), (-0.46, 0.08)], [0.06, 0.04]), black, rim=0.03)
+        stubs(p, [(-0.22, 0.22), (0.14, 0.22)], [(-0.14, 0.21), (0.22, 0.21)], black, (0.05, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.06, 0.28 - e, 0.17 - e, 0, 80), lambda e: ell(0.28, 0.0, 0.16 - e, 0.14 - e)], black,
+               lambda d, p: [p.line([(0.1, -0.04), (0.14, 0.2)], white, 16, d), p.line([(-0.24, -0.06), (0.04, -0.08)], sheen, 14, d)])
+        p.part(ell(0.24, -0.14, 0.05, 0.05), black, lambda d, p: p.dot(0.24, -0.14, 0.03, ear, d), rim=0.02)
+        p.line([(0.32, 0.06), (0.44, 0.04)], mouth, 6)
+        p.dot(0.44, -0.02, 0.022, C('3a2a2a'))
+        p.eye(0.34, -0.05, 0.016, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.3), (0, -0.46)], [0.06, 0.04]), black, rim=0.03)
+        stubs(p, [(-0.17, -0.18), (0.17, -0.18), (-0.17, 0.12), (0.17, 0.12)], [], black, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.28 - e, 0, 80), lambda e: ell(0, 0.28, 0.15 - e, 0.13 - e)], black,
+               lambda d, p: [p.line([(-0.15, 0.12), (0.15, 0.12)], white, 16, d), p.line([(0, -0.26), (0, 0.04)], sheen, 14, d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.12, 0.36, 0.05, 0.05), black, lambda d, p, s=s: p.dot(s * 0.12, 0.36, 0.03, ear, d), rim=0.02)
+            p.eye(s * 0.06, 0.32, 0.014, C('0a0a0a'))
+        p.dot(0, 0.41, 0.02, C('3a2a2a'))
+make('Fish_Pit_CurtainShark', curtain_tasmanian_devil, 0.55)
+
+def effigy_moa(p, side):
+    # a moa: a giant wingless bird standing tall and upright, pale as old wax, its long hair-like feathers hanging in a
+    # shaggy mantle down to its thighs, a thick neck held forward, a small flat head with a short stout bill, and
+    # great heavy stub legs
+    wax, shag, dark, bill = C('e8dcc0'), C('c8b898'), C('8a7a60'), C('a89870')
+    if side:
+        stubs(p, [(-0.1, 0.4)], [(0.04, 0.39)], dark, (0.07, 0.14))
+        merged(p, [lambda e: [(-0.36 + e, 0.0), (-0.3, -0.2 + e), (-0.08, -0.3 + e), (0.12, -0.3 + e), (0.22 - e, -0.18), (0.2 - e, 0.08), (0.06, 0.3 - e), (-0.2, 0.32 - e), (-0.34 + e, 0.2)],
+                   lambda e: tube([(0.1, -0.24), (0.2, -0.44), (0.3, -0.56)], [0.09 - e, 0.07 - e, 0.06 - e])], wax,
+               lambda d, p: [p.line([(x, -0.24), (x - 0.03, 0.3)], shag, 6, d) for x in (-0.28, -0.2, -0.12, -0.04, 0.04, 0.12)] + [p.line([(x - 0.02, 0.24), (x, 0.32)], dark, 5, d) for x in (-0.24, -0.12, 0.0, 0.1)])
+        p.part(ell(0.34, -0.6, 0.08, 0.05, 0.2), wax, rim=0.02)
+        p.part([(0.4, -0.62), (0.5, -0.56), (0.4, -0.55)], bill, rim=0.012)
+        p.eye(0.35, -0.62, 0.012, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.12, -0.04), (0.12, -0.04)], [], dark, (0.08, 0.07))
+        merged(p, [lambda e: ell(0, -0.04, 0.24 - e, 0.3 - e, 0, 80), lambda e: tube([(0, 0.2), (0, 0.44)], [0.08 - e, 0.06 - e])], wax,
+               lambda d, p: [p.line([(x, 0.2), (x * 1.2, -0.32)], shag, 6, d) for x in (-0.16, -0.08, 0.0, 0.08, 0.16)])
+        p.part(ell(0, 0.5, 0.07, 0.08), wax, rim=0.02)
+        p.part([(-0.03, 0.57), (0, 0.65), (0.03, 0.57)], bill, rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.04, 0.51, 0.011, C('1a1a1a'))
+make('Fish_Pit_EffigyWhale', effigy_moa, 0.6)

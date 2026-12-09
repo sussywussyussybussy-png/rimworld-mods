@@ -4570,3 +4570,13 @@ whose pitted back holds a page of set type, a press gibbon that swings over the 
 down like platens, a proof leaf insect whose page-shaped wings are tomorrow's paper in mirror writing, a guillotine falcon
 that stoops only in dead straight lines (the hunter), and, very rarely, a broadsheet quetzalcoatlus whose wings unfold
 like a broadsheet. Every feature works as before; the defNames stay. Ways: Brood, Ink, ShellUp, Mend, Shed, Grip.
+
+### Redesign 31 (9 Dec), the drowned waxworks made over
+
+The waxworks' crab, jelly, snail, squid, cuttle, shark and whale are now wick candlefish, oily smelts with a little candle
+flame on the back fin (the light the hunter cannot abide), drip mealybugs hanging in clusters like run candle wax, a
+seal hyrax whose soft warm foot pad is pressed to a figure's card like sealing wax, mould house martins that plaster a
+hunter into a cast a beakful at a time, a likeness shield bug whose face-patterned back becomes a diver's face and flies
+off with it, a curtain Tasmanian devil hunting from behind the chamber of horrors' curtain, and, very rarely, an effigy
+moa going by so still it might have been made. Every feature works as before; the defNames stay. Ways: Dazzle, Shy,
+Curious, Alarm, Venom, Leech.

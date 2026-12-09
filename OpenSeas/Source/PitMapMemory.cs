@@ -220,13 +220,13 @@ namespace OpenSeas
         public List<int> holdUsed = new List<int>();                            // round 922: dial kinkajous that have put a hunter on hold, this dive
         public Dictionary<int, int> holdUntil = new Dictionary<int, int>();     // round 922: hunter -> on hold until (tick)
         public List<int> crossedUsed = new List<int>();                         // round 921: cord velvet worms that have crossed a hunter's line, this dive
-        public bool effigySeen;                                                 // round 948: the effigy whale has gone by, this dive
-        public List<int> sealUsed = new List<int>();                            // round 947: seal snails pressed to a figure's card, this dive
-        public List<int> mouldUsed = new List<int>();                           // round 945: mould squid that have set a hunter in plaster, this dive
+        public bool effigySeen;                                                 // round 948: the effigy moa has gone by, this dive
+        public List<int> sealUsed = new List<int>();                            // round 947: seal hyraxes pressed to a figure's card, this dive
+        public List<int> mouldUsed = new List<int>();                           // round 945: mould house martins that have set a hunter in plaster, this dive
         public bool softDone;                                                   // round 944: the waxworks has gone soft, this dive
         public int softUntil;                                                   // round 944: the figures are slumped until (tick)
-        public bool curtainWarned;                                              // round 943: the divers have been told the curtain shark is out, this dive
-        public List<int> likenessUsed = new List<int>();                        // round 942: likeness cuttles that have taken a diver's face, this dive
+        public bool curtainWarned;                                              // round 943: the divers have been told the curtain Tasmanian devil is out, this dive
+        public List<int> likenessUsed = new List<int>();                        // round 942: likeness shield bugs that have taken a diver's face, this dive
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
