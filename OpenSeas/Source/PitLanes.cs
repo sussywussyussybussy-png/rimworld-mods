@@ -28,6 +28,10 @@
 //    feet like a pair of hired bowling shoes, red and cream: OS_PitShod for a while, light on the boards (MoveSpeed +0.3)
 //    and quiet on them, so that anything hunting on the lanes sees a shod diver only ShodSight as well (Shod, a seen
 //    multiplier in PitHunt).
+//  - THE STRIKE SHARK (round 976). The strike shark comes at what it hunts the way a ball comes down a lane, straight and
+//    heavy and all at once, and like a ball it cannot turn. When it comes within RollReach of a diver who is on the move,
+//    the diver steps aside, and it goes straight on past them RollPast cells and into whatever is there, stunned for
+//    RollStun ticks. A diver who stands still is a pin. Each shark only once every RollCool ticks (rolledAt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -55,6 +59,9 @@ namespace OpenSeas
         public const int ScoreGood = 60, ScoreGreat = 150;
         public const string ShoeDef = "Fish_Pit_ShoeJelly", ShodDef = "OS_PitShod";
         public const float ShoeReach = 1.5f, ShodSight = 0.6f;
+        public const string StrikeSharkDef = "Fish_Pit_StrikeShark";
+        public const float RollReach = 2.5f;
+        public const int RollPast = 8, RollStun = 240, RollCool = 1200;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -95,6 +102,7 @@ namespace OpenSeas
             BallReturn(map, mem);
             Scoreboard(map, mem);
             Shoes(map, mem);
+            RollPastThem(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
@@ -293,6 +301,44 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.Shoes: " + e, 81224253); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*size nine*", 4f);
                 Messages.Message("A shoe jelly in the drowned bowling alley drifted down and settled on " + p.LabelShort + "'s feet like a pair of hired bowling shoes, red and cream, a size too big, as they always are. " + p.LabelShort + " is light and quiet on the boards in them, for a while: anything hunting on the lanes will hardly hear them coming.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the strike shark (round 976)
+        static void RollPastThem(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, StrikeSharkDef);
+            if (sharks.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn s in sharks)
+            {
+                if (!Hunting(s)) continue;
+                int last;
+                if (mem.rolledAt.TryGetValue(s.thingIDNumber, out last) && now - last < RollCool) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && p.pather != null && p.pather.Moving && p.Position.InHorDistOf(s.Position, RollReach)) { d = p; break; }
+                if (d == null) continue;
+                IntVec3 dir = d.Position - s.Position;
+                float len = dir.LengthHorizontal;
+                if (len < 0.5f) dir = new IntVec3(1, 0, 0);
+                float k = (len + RollPast) / Math.Max(len, 1f);
+                IntVec3 aim = new IntVec3(s.Position.x + (int)Math.Round(dir.x * k), 0, s.Position.z + (int)Math.Round(dir.z * k));
+                Pawn shark = s, diver = d;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomCellNear(aim, map, 2, c => c.InBounds(map) && c.Standable(map) && c.GetFirstPawn(map) == null && c.DistanceToSquared(diver.Position) > 4, out to)) continue;
+                mem.rolledAt[s.thingIDNumber] = now;
+                try
+                {
+                    FleckMaker.ThrowDustPuff(s.Position, map, 1f);
+                    s.Position = to;
+                    s.Notify_Teleported(true, true);
+                    FleckMaker.ThrowDustPuff(to, map, 1.5f);
+                    if (s.stances != null) s.stances.stunner.StunFor(RollStun, d, false, false);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.RollPastThem: " + e, 81224254); } catch { } }
+                MoteMaker.ThrowText(d.DrawPos, map, "*whoosh*", 4f);
+                Messages.Message("The strike shark came at " + d.LabelShort + " the way a ball comes down a lane, straight and heavy and all at once, and " + d.LabelShort + ", who was on the move, stepped aside, and it went straight on past them and into whatever was there, CRASH, and lay among it, stunned. A ball cannot turn. (A diver who stands still is a pin.)", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

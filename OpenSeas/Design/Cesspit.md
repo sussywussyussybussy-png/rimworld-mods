@@ -204,10 +204,10 @@ What it means for the build:
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
     the drowned pawnshop (960, built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille, which what hunts a diver at the counter bites instead; 962 the broker's eye, the broker shark pricing a diver by what they have on them and hardly looking at one worth too little; 963 the ledger snail, which shows what became of the one who pawned a thing; 964 by candle-end, a tallow cuttle showing the coins nobody ever stooped for; 965 the back room, where the broker kept what he redeemed himself for its owners; 966 the three balls, three jellies juggling and everything stopping to watch; 967 in pawn, a ticket crab sending a hunter off to wait at the counter; 968 the pledge whale, in whose wake every diver redeems a pledge;
     finished in 969 with the last pledge, the broker's own keys, redeemed, and the bell over the door ringing sixteen times, and the keys for home, which lock up every night and now and then find money left on the hook), and next
-    **the drowned bowling alley** (970, being built, `PitLanes.cs`; 970 the last frame of a game the water stopped, bowled at last for whoever was playing; 971 the gutter: a gutter eel knocks something hunting a diver into the gutter, and it goes the length of the alley to the far lane, stunned, a gutter ball; 972 strike: something hunting that barrels into three or more tenpin crabs standing together knocks them all down and goes down itself, with everything hunting near it, and the divers cheer; 973 the ball return: a ball snail rolls up the return to a diver, and what they lost on the way down comes back with it, blood and breath and nerve; 974 the scoreboard: a score cuttle shows a diver the colony's score, one for everything seen to down there and ten for every place finished; 975 hired shoes: a shoe jelly settles on a diver's feet like hired bowling shoes, and they are light and quiet on the boards, and hard for what hunts to hear; still to come: long polished lanes gone dull under the water, pins still standing at
+    **the drowned bowling alley** (970, being built, `PitLanes.cs`; 970 the last frame of a game the water stopped, bowled at last for whoever was playing; 971 the gutter: a gutter eel knocks something hunting a diver into the gutter, and it goes the length of the alley to the far lane, stunned, a gutter ball; 972 strike: something hunting that barrels into three or more tenpin crabs standing together knocks them all down and goes down itself, with everything hunting near it, and the divers cheer; 973 the ball return: a ball snail rolls up the return to a diver, and what they lost on the way down comes back with it, blood and breath and nerve; 974 the scoreboard: a score cuttle shows a diver the colony's score, one for everything seen to down there and ten for every place finished; 975 hired shoes: a shoe jelly settles on a diver's feet like hired bowling shoes, and they are light and quiet on the boards, and hard for what hunts to hear; 976 the strike shark comes at a diver like a ball down a lane and cannot turn, so a diver on the move steps aside and it rolls on past into whatever is there, stunned, while a diver who stands still is a pin; still to come: long polished lanes gone dull under the water, pins still standing at
     the far ends, a ball return, racks of balls, shoes in pigeonholes, and over every lane a scoreboard with an unfinished game chalked
     on it; by day pin crabs, ball snails and shoe jellies; by night gutter eels, chalk cuttles, and the strike shark, which hunts; very
-    rarely the perfect-game whale. Ideas: the strike shark; the perfect-game whale; finished at 979 when all sixteen
+    rarely the perfect-game whale. Ideas: the perfect-game whale; finished at 979 when all sixteen
     games are finished, with something from the lanes for home).
     Strike as built and add more.
 
@@ -1233,6 +1233,8 @@ What it means for the build:
 - League night: once a season the drowned league plays, and divers can join a team.
 - Shoe pigeonholes: every size from a child's to a giant's; a diver who finds their own size gets a mood for the rest of the dive.
 - The shoe spray: a can of deodoriser spray that clears the water around a diver of every scent, and hunters lose them.
+- The approach line: a foul line painted across the approach that the strike shark will not cross, as a bowler must not; a diver behind it is safe from the shark alone.
+- Spinning: a diver who turns on the spot as it comes makes the strike shark curve away, like a hook ball.
 
 ## Done
 
@@ -3393,3 +3395,8 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
 - `PitLanes.Shoes`: a shoe jelly within ShoeReach (1.5) of a diver, once a dive each (mem.shodBy, saved as osShodBy), gives them OS_PitShod (MoveSpeed +0.3, disappears after 5000 ticks). "*size nine*" and a message. ErrorOnce 81224253.
 - `PitLanes.Shod`, a seen multiplier in PitHunt after PitPawnshop.Priced: on the bowling-alley layer, hunters see a diver with OS_PitShod only ShodSight (0.6) as well.
 - Not tested in the game.
+
+### Round 976, the drowned bowling alley, the strike shark
+- `PitLanes.RollPastThem`: a hunting strike shark that comes within RollReach (2.5) of a diver who is moving (pather.Moving) is moved RollPast (8) cells on past them, along the line from the shark through the diver, onto a free standable cell. It is then stunned for RollStun (240) ticks.
+- Each shark does this at most once every RollCool (1200) ticks (mem.rolledAt, saved as osRolledAt). A diver standing still gets no help. "*whoosh*" and a message. ErrorOnce 81224254.
+- Not tested in the game. A diver fleeing on their own is "moving", so this mostly rewards running or kiting.
