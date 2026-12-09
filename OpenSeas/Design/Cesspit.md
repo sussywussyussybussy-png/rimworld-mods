@@ -185,14 +185,17 @@ What it means for the build:
     the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home),
     the drowned ice-cream parlour (870, built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach;
-    finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home), and next **the drowned barber's shop**
-    (880, being built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; 887 a pole jelly takes a hunter up the pole for ever; 888 "Next!", a second cut from the back; still to come: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
-    so that the shop goes on for ever, hot towels that never cool, jars of blue disinfectant with combs standing in them;
-    by day lather crabs, a pole jelly striped red and white, and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark,
-    which hunts by the mirrors; very rarely the hot-towel whale. Ideas: a haircut a dive from a chair, sixteen styles nobody asks for by name, a hot
-    towel that ends a hunt, the mirrors that show a diver where the cut-throat shark is, a short back and sides, the barber's chair that turns a
-    diver round to face the other way, a shave so close nothing can catch hold, finished at 889 when every style has been cut, with the striped pole
-    for home).
+    finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home),
+    the drowned barber's shop (880, built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; 887 a pole jelly takes a hunter up the pole for ever; 888 "Next!", a second cut from the back;
+    finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home), and next **the drowned chemist's shop**
+    (890, to be built, `PitChemist.cs`: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
+    water in the window, green and red and blue, that still throw coloured light across the floor, a brass weighing machine you stand on, and a
+    dispensing counter with a bell, and behind it the pestle and mortar, and rows of jars of things nobody can name;
+    by day pill crabs, a carboy jelly glowing green, and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark, which
+    hunts by the coloured light; very rarely the apothecary whale. Ideas: a remedy a dive from the counter, sixteen remedies for things nobody has,
+    the weighing machine that tells a diver's weight and their fortune, the carboys' coloured light, the leech squid letting out a fever, the pestle
+    cuttle grinding a hunter's teeth down, a prescription to take home, finished at 899 when every remedy has been dispensed, with a carboy of
+    coloured water for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1016,6 +1019,7 @@ What it means for the build:
 - The barber's chair that turns a diver round to face the other way. The pole jelly, which goes up for ever and never gets anywhere and takes a hunter with it. A finale at 889 when every style has been cut, with the striped pole for home.
 - The barber's chair that turns a diver round to face the other way, at 888. A finale at 889 when every style has been cut: the last customer's haircut finished at last, and the striped pole for home.
 - The finale at 889, when all 16 styles have been cut: the last customer's haircut finished at last, every hunt over, and the striped pole for home, which turns every morning and smartens up whoever is in the room. Then a new stratum at 890.
+- Next stratum, 890: the drowned chemist's shop. Drawers to the ceiling with porcelain labels, carboys of coloured water in the window that throw coloured light across the floor, a brass weighing machine, a dispensing counter with a bell. By day pill crabs, a carboy jelly and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark; very rarely the apothecary whale. A remedy a dive from sixteen for things nobody has, the weighing machine that tells your fortune, the leech squid letting out a fever, and a finale at 899 with a carboy of coloured water for home.
 
 ## Done
 
@@ -2761,3 +2765,6 @@ A pole jelly with a hunter within three cells of it, while a diver is nearby, wr
 
 ### Round 888, Next!
 A diver who has had their haircut this dive, got up, and then sits by a chair again is spun round to face the other way, once a dive. Somebody, nobody, calls "Next!", and the snipping starts again from the back, where the barber left off when the shop went under. It's a second haircut in a fresh style if any are left, so one dive can bring the colony two styles nearer the finale.
+
+### Round 889, The last customer
+The drowned barber's shop is finished. When the colony has had all sixteen styles, the next time a diver is on the layer the mirrors come in close, and there in the last chair is the last customer, who has been sitting under a sheet with half a haircut since the shop went under. The scissors finish it; they pay and go out through the door. Every hunt ends, every colonist gets a mood thought (+6 there, +3 elsewhere), and a letter tells the story. One diver is given the shop's striped pole (new art) to take home. Every morning at eight it turns by itself, and everyone awake in its room smartens up: recreation and +2 mood. From then on nothing hunts in the shop.

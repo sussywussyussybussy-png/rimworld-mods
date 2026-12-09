@@ -41,6 +41,14 @@
 //    after getting up and going away from it first (turnNear), once a dive (turned), is spun round in it to face the other way, and the snipping starts again from
 //    the back, where the barber left off when the shop went under: a second haircut, a fresh style if any
 //    (Haircut with again), so that a dive can bring the colony two styles nearer the last customer.
+//  - THE LAST CUSTOMER (round 889, the shop finished). When the colony has had all sixteen styles (PitLog.stylesCut),
+//    the next time a diver is on the layer the far end of the mirrors comes near: the last customer, who has been
+//    sitting in the last chair under a sheet since the shop went under, has their haircut finished at last, and gets
+//    up, and pays, and goes out through the door. Every hunt on the layer ends; every colonist has
+//    OS_PitThought_LastCustomer (+6 there, +3 elsewhere); a letter; and a diver is given the shop's striped pole,
+//    OS_PitBarberPole (Building_PitBarberPole, new art): every morning at PoleHour it turns by itself, and everyone
+//    awake in its room smartens up, OS_PitThought_SmartenedUp (+2) and PoleJoy recreation. From then on nothing hunts in
+//    the shop (PitBarber.Closed, in PitHunt). PitLog.barberClosed. ErrorOnce 81224199.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -73,6 +81,7 @@ namespace OpenSeas
         public const string JellyDef = "Fish_Pit_PoleJelly";
         public const float PoleReach = 3f, PoleWatch = 12f;
         public const int PoleStun = 2500;
+        public const string HomePoleDef = "OS_PitBarberPole";
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -103,6 +112,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.barberClosed && fin.stylesCut.Count >= Styles.Length) { LastCustomer(map, fin); return; }
             InTheMirror(map, mem);
             Strop(map, mem);
             Lather(map, mem);
@@ -129,6 +140,46 @@ namespace OpenSeas
                 mem.turnNear[p.thingIDNumber] = -1;     // they must get up and come back for a second cut (round 888)
                 Haircut(p, c, map, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the last customer (round 889)
+        static void LastCustomer(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.barberClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.LastCustomer: " + e, 81224199); } catch { } }
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastCustomer", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomePoleDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last customer*", 6f);
+            Find.LetterStack.ReceiveLetter("The last customer", col + " has had every style the drowned barber's shop could cut now, all sixteen of them, from The Usual to The Hot Towel, and nobody ever asked for one of them by name.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the mirrors on both walls, which have always gone on for ever, began to come in closer, chair by chair, until the far end of them was right there in the shop: the last chair, and in it, under a sheet, the last customer, who has been sitting there since the shop went under, with half a haircut.\n\nThe scissors finished it. It took a long time. Nobody could see whose hands. The lather crabs came out from under the chairs to watch, and the pole jellies hung still, and the cut-throat shark lay along the floor at the back with its chin on its fins.\n\nThen the last customer sat up, and looked in the mirror, and nodded, and got up, and put a coin on the counter, and went out through the door with the little bell, and did not come back.\n\nThe mirrors went dark after that, one by one, from the far end. Somebody, nobody, took the striped pole down from outside the door and put it in " + by.LabelShort + "'s hands.\n\nAt home, every morning, it turns by itself, and everyone in the room it is in finds they have smartened themselves up.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.barberClosed;
         }
 
         // ---------------------------------------------------------------- up the pole (round 887)
@@ -424,6 +475,55 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The barber's shop's striped pole, at home (round 889): every morning at PoleHour it turns, and its room smartens up.
+    public class Building_PitBarberPole : Building
+    {
+        public const int PoleHour = 8;
+        public const float PoleJoy = 0.15f;
+        int lastDay = -1, mornings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osBarberPoleDay", -1);
+            Scribe_Values.Look(ref mornings, "osBarberPoleMornings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PoleHour) return;
+                lastDay = day;
+                mornings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*round and round*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(PoleJoy, JoyKindDefOf.Social);
+                    PitThoughts.Give(p, "OS_PitThought_SmartenedUp");
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count > 0) Messages.Message("The striped pole from the drowned barber's shop began to turn by itself, as it does every morning, red and white going up for ever, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " found they had" : " found they had all") + " straightened their collars and smoothed their hair without meaning to.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the barber's striped pole: " + e, 81224199); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Styles cut in the drowned barber's shop: " + (log != null ? log.stylesCut.Count : 0) + " of " + PitBarber.Styles.Length + "\nMornings it has turned: " + mornings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

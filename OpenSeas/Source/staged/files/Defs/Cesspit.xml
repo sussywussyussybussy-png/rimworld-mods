@@ -18864,4 +18864,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 889: the drowned barber's shop's striped pole, given at the last customer (PitBarber, Building_PitBarberPole); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBarberPole</defName>
+    <label>the barber's striped pole</label>
+    <description>A barber's pole, a glass cylinder striped red and white and a thin line of blue, with a brass ball on the top, on a little wooden plinth. It hung outside the door of the drowned barber's shop; when the colony had had every style the shop could cut and the last customer had gone out through the door at last, somebody, nobody, took it down and gave it to a diver.\n\nEvery morning it turns by itself, the stripes going up for ever, and everyone in the room it is in finds they have smartened themselves up.</description>
+    <thingClass>OpenSeas.Building_PitBarberPole</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBarberPole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastCustomer</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last customer</label>
+        <description>They say the last customer in the drowned barber's shop had their haircut finished at last, and paid, and went out through the door. We have the striped pole now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last customer</label>
+        <description>The mirrors came in close and there was the last customer, under a sheet since the shop went under, with half a haircut; and the scissors finished it, and they nodded at the mirror and paid and went out through the door. I was there.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SmartenedUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smartened up</label>
+        <description>The striped pole from the drowned barber's shop turned this morning, and I found I had straightened my collar and smoothed my hair without meaning to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
