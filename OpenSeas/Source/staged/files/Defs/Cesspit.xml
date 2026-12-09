@@ -15844,6 +15844,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 801: the gardener's shed in the drowned greenhouse (PitGreenhouse) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenShed</defName>
+    <label>gardener's shed</label>
+    <description>A little wooden shed at the far end of the drowned greenhouse, tarred black, with a felt roof gone to moss, a door with a latch, and one small window, cobwebbed, with a lamp in it that somebody lights at night. It smells of creosote and string. Something lives in it.\n\nKnock, and the door opens a crack, and a voice gives advice. At night, nothing hunts near the lamp in its window.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenShed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ShedAdvice</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>advice from the shed</label>
+        <description>I knocked at the gardener's shed in the drowned greenhouse and the door opened an inch and a voice gave me gardening advice. Good advice. I never saw who. I'm going to take it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_SeedPacket</defName>
     <durationDays>2</durationDays>

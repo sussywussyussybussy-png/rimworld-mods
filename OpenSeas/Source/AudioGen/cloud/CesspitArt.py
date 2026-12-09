@@ -1230,6 +1230,29 @@ def _feature(kind, rnd):
         d.line([(x, 66), (x, 44)], fill=(70, 130, 60, 255), width=3)
         d.ellipse([x - 12, 40, x, 50], fill=(100, 170, 80, 255), outline=OUTLINE, width=1)
         d.ellipse([x, 34, x + 12, 44], fill=(100, 170, 80, 255), outline=OUTLINE, width=1)
+    elif kind == 'GardenShed':
+        # round 801: a small tarred-black garden shed, front-on: a pent roof of mossy felt, a plank door with a latch,
+        # one small cobwebbed window with a lamp glowing in it, a watering can by the door
+        cx = 100 + rnd.randint(-4, 4)
+        tar = rnd.choice([(40, 36, 34), (48, 42, 38), (36, 38, 40)])
+        d.rectangle([cx - 70, 50, cx + 70, 186], fill=tar + (255,), outline=OUTLINE, width=4)                # the walls
+        for k in range(1, 7): d.line([(cx - 70 + k * 20, 52), (cx - 70 + k * 20, 184)], fill=tuple(v + 14 for v in tar) + (255,), width=2)
+        d.polygon([(cx - 84, 56), (cx + 84, 36), (cx + 84, 48), (cx - 84, 70)], fill=(70, 90, 60, 255), outline=OUTLINE)   # roof
+        for k in range(10):
+            x = cx - 80 + k * 17 + rnd.randint(-3, 3); y = 60 - k * 2.3
+            d.ellipse([x - 5, y - 5, x + 7, y + 3], fill=(90, 130, 70, 255))                                  # moss
+        d.rectangle([cx - 54, 92, cx - 6, 184], fill=(84, 70, 56, 255), outline=OUTLINE, width=3)             # the door
+        for k in range(1, 4): d.line([(cx - 54 + k * 12, 94), (cx - 54 + k * 12, 182)], fill=(64, 52, 42, 255), width=2)
+        d.line([(cx - 52, 112), (cx - 8, 112)], fill=(64, 52, 42, 255), width=4); d.line([(cx - 52, 164), (cx - 8, 164)], fill=(64, 52, 42, 255), width=4)
+        d.rectangle([cx - 14, 132, cx - 8, 142], fill=(150, 150, 150, 255), outline=OUTLINE, width=1)         # latch
+        d.rectangle([cx + 14, 84, cx + 56, 122], fill=(250, 204, 110, 255), outline=OUTLINE, width=4)         # window, lit
+        d.ellipse([cx + 26, 94, cx + 44, 114], fill=(255, 240, 180, 255))
+        d.line([(cx + 35, 84), (cx + 35, 122)], fill=OUTLINE, width=3); d.line([(cx + 14, 103), (cx + 56, 103)], fill=OUTLINE, width=3)
+        d.line([(cx + 16, 86), (cx + 28, 98)], fill=(230, 230, 230, 160), width=1); d.line([(cx + 16, 92), (cx + 24, 86)], fill=(230, 230, 230, 160), width=1)  # cobweb
+        wc = (110, 140, 120)
+        d.polygon([(cx + 24, 160), (cx + 52, 160), (cx + 50, 186), (cx + 26, 186)], fill=wc + (255,), outline=OUTLINE)   # watering can
+        d.line([(cx + 50, 168), (cx + 70, 150)], fill=OUTLINE, width=6); d.line([(cx + 50, 168), (cx + 70, 150)], fill=wc + (255,), width=3)
+        d.arc([cx + 26, 146, cx + 50, 170], 180, 360, fill=OUTLINE, width=4)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -3032,7 +3055,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed']
 
 def features():
     import os

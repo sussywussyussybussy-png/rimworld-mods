@@ -210,7 +210,8 @@ namespace OpenSeas
                     if (PitBallroom.Masked(d, f, map)) continue;            // a masquerade mask: not known the first time (round 773)
                     if (PitSchool.SeenAcross(d, f, map)) continue;
                     if (PitSchool.Pupil(f, map)) continue;
-                    if (PitSchool.Interviewing(f, map)) continue;           // the headmaster at parents' evening (round 796)                  // a hunter that learned its lesson in detention (round 795)          // the lollipop whale sees them across (round 793)
+                    if (PitSchool.Interviewing(f, map)) continue;
+                    if (PitGreenhouse.ByTheShed(d, map)) continue;          // the lamp in the gardener's shed (round 801)           // the headmaster at parents' evening (round 796)                  // a hunter that learned its lesson in detention (round 795)          // the lollipop whale sees them across (round 793)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);
