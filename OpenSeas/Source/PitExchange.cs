@@ -10,11 +10,17 @@
 //    (calledFor), finds a lamp lighting over a jack, and a call coming in from somebody who rang long ago and never got
 //    through: one of Calls, one the colony has not put through yet if any (PitLog.callsPut). They put it through, at
 //    last, and hear what was said. CallJoy recreation and OS_PitThought_PutThrough (+3).
+//  - CROSSED LINES (round 921). A hunter that comes within CordReach of a cord jelly while a diver is within
+//    CordWatch has the jelly plug one of its cords into it, and gets a crossed line: it is put through to somewhere
+//    else entirely. Its hunt ends (RecoverFromState) and it goes off across the exchange to a place at least
+//    WrongWay from the diver, as if somebody there had asked for it. Each jelly crosses one line a dive (crossedUsed).
+//    ErrorOnce 81224217.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -23,6 +29,8 @@ namespace OpenSeas
         public const string Key = "Exchange", BoardDef = "OS_PitFeature_Switchboard", Floor = "OS_PitExchangeLino", WhaleDef = "Fish_Pit_TrunkCallWhale";
         public const float Reach = 1.5f, CallJoy = 0.15f;
         public const int CallLooks = 2;
+        public const string JellyDef = "Fish_Pit_CordJelly";
+        public const float CordReach = 3f, CordWatch = 12f, WrongWay = 20f;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -53,6 +61,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            CrossedLines(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -91,6 +100,48 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_PutThrough");
             MoteMaker.ThrowText(board.DrawPos, map, "*putting you through*", 4f);
             Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- crossed lines (round 921)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void CrossedLines(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn j in jellies)
+            {
+                if (mem.crossedUsed.Contains(j.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn f = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(j.Position, CordReach)) { f = hunters[i]; break; }
+                if (f == null) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(f.Position, CordWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.crossedUsed.Add(j.thingIDNumber);
+                hunters.Remove(f);
+                Pawn diver = d;
+                try
+                {
+                    f.MentalState.RecoverFromState();
+                    IntVec3 away;
+                    if (CellFinder.TryFindRandomCellNear(f.Position, map, 40, c => c.Standable(map) && !c.InHorDistOf(diver.Position, WrongWay), out away) && f.jobs != null)
+                        f.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, away), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.CrossedLines: " + e, 81224217); } catch { } }
+                MoteMaker.ThrowText(f.DrawPos, map, "*wrong number*", 4f);
+                Messages.Message("A cord jelly in the drowned telephone exchange plugged one of its cords into " + f.LabelShort + " as it came for " + d.LabelShort + ", click, and it got a crossed line: it was put through to somewhere else entirely, and went off across the exchange to see who had asked for it. Nobody had. It is a wrong number, and it will be a while working that out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
