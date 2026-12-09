@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_AllPaired</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>every sock paired</label>
+        <description>Every sock in the drowned launderette has its pair now. Every single one. And the machines stopped, after all this time, as if that was all they had been waiting for. I don't know why it makes me want to cry.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_FreshWash</defName>
     <durationDays>1.5</durationDays>
     <stackLimit>1</stackLimit>
@@ -4920,6 +4932,38 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 789: the launderette's last basket, when every sock is paired (PitLaunderette, Building_PitLaundryBasket); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLaundryBasket</defName>
+    <label>the launderette's last basket</label>
+    <description>A wicker laundry basket with two handles, a little damp, a card tucked in one handle: THANK YOU. WE WERE ONLY WAITING FOR EVERYONE TO BE PAIRED. It was on the folding table in the drowned launderette the day every machine stopped.\n\nEvery morning it is full of everyone's washing, clean and folded, and nobody puts it there: everything every colonist wears is mended a little, and none of it is a dead man's any more.</description>
+    <thingClass>OpenSeas.Building_PitLaundryBasket</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLaundryBasket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>800</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
 

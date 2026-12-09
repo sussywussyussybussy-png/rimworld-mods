@@ -163,9 +163,13 @@ What it means for the build:
     has a dance, and the colony's dance card fills; the cutting-in shark, the band, masquerade masks, a chandelier down
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
-    **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift; 786 a warm towel from under the seal; 787 a service wash; 788 the crab's other sock, and suds by the sink). After it **the drowned school** (790: rows of little desks, a blackboard that
-    writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
+    ~~**The drowned launderette**~~ (780, built, `PitLaunderette.cs`: machines turning forever, a lost sock in every
+    one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
+    drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
+    Next **the drowned school** (790: rows of little desks, a blackboard that writes itself, a bell that rings for
+    lessons nobody comes to, and fish that sit the lessons in rows), and after it **the drowned greenhouse** (800:
+    panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
+    shed with something living in it).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -784,6 +788,9 @@ What it means for the build:
 - For the launderette: a towel rail at home that keeps every warm towel warm and dries a wet colonist who walks past
 - For the launderette: a load that comes out someone else's: a stranger's coat, too big, with a letter in the pocket
 - For the launderette: lint fish drifts that block a doorway in the dryer room until swept, and lint felt from them for warm hats
+- For the school: a register called every morning, and a fish that answers "present" for a colonist who died
+- For the school: detention for the hunters: a diver who rings the school bell sends every hunter to sit in rows for an hour
+- For the greenhouse: seed packets that never rotted, planted at home, grow a crop nobody has seen for a hundred years
 
 ## Done
 
@@ -2185,3 +2192,8 @@ A service wash: a diver with five silver in their pack who stays three checks at
 ### Round 788, one short of a pair, and suds by the sink
 One short of a pair: an odd-sock crab's body (PitKeepsakes) holds the other one of one of the colony's odd socks, if it has any, and that is a pair at last at once: every colonist is "a pair at last", and a message counts pairs and odd socks. If it is the colony's first pair, the sock drawer comes out of the crab too (minified, with the butchering products).
 A clean kitchen: a suds jelly within a sushi bar's stock radius does the washing up: +0.05, and a line about every plate and cup coming back squeaking clean (PitLaunderette.Suds, a new hook in SushiBar.cs, ErrorOnce 81224160). Both creatures' descriptions say so.
+
+### Round 789, every sock paired
+Every sock paired, the end of the drowned launderette: when every one of the sixteen socks has been paired at least once (checked after any pair, from a machine or a crab; PitLog.allPaired, once ever), every machine in the launderette stops for the first time, and a letter tells of the laundry basket left on the folding table. Every colonist is "every sock paired" (+6 for six days).
+The launderette's last basket (`OS_PitLaundryBasket`, `Building_PitLaundryBasket`, new icon: wicker, washing piled in it, a card; given minified to the diver, or with the crab's butchering products): every morning at seven everything every colonist on its map wears is mended by a tenth of its hit points and is no longer worn by a corpse. ErrorOnce 81224161.
+The launderette is struck as built in Cesspit.md. Next is the drowned school at 790, then the drowned greenhouse at 800.

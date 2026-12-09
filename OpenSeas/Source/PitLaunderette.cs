@@ -35,6 +35,12 @@
 //    socks, if it has any, and that is a pair at last, at once (CrabSock, from PitKeepsakes; the first pair brings the
 //    sock drawer with it, in the body). And a suds jelly hung in a dining room is a clean kitchen: SudsStars at a sushi
 //    bar within its stock radius (Suds, from the bar's stars).
+//  - EVERY SOCK PAIRED (round 789), the end of the launderette. When every one of Socks has been paired at least once
+//    (PitLog.allPaired, once ever; AllPairedCheck after any pair), every machine in the launderette stops at once, for
+//    the first time ever, and in the silence there is a laundry basket on the folding table (OS_PitLaundryBasket,
+//    Building_PitLaundryBasket); every colonist is "every sock paired" (+6). At home, every morning at BasketHour, the
+//    basket is full of everyone's washing, clean and folded: everything every colonist on the map wears is mended by
+//    BasketMend of its hit points and no longer worn by a corpse.
 //  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
 //    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
 //    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
@@ -58,6 +64,7 @@ namespace OpenSeas
         public const int WashLooks = 3, WashCost = 5;
         public const string SudsDef = "Fish_Pit_SudsJelly";
         public const float SudsStars = 0.05f;
+        public const string BasketDef = "OS_PitLaundryBasket";
         public const string RayDef = "Fish_Pit_IroningRay";
         public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
         public const int SpinEvery = 3, SpinStun = 180;
@@ -129,6 +136,7 @@ namespace OpenSeas
             {
                 PitThoughts.Give(p, "OS_PitThought_PairAtLast");
                 if (log != null && !log.sockDrawer) Drawer(p, map, log);
+                if (log != null) AllPairedCheck(log, p, map, null);
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". And the colony has its other one, found dives ago, still waiting. They match. A pair at last. (" + pairs + " pairs; " + odd + " odd socks still waiting.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             else
@@ -148,6 +156,25 @@ namespace OpenSeas
             Thing mini = dd.Minifiable ? MinifyUtility.MakeMinified(d) : d;
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("A sock drawer", "The colony's first pair of socks, found one sock at a time, dives apart, in the drowned launderette. And when " + p.LabelShort + " shut the machine there was a little chest of drawers on the folding table that had not been there before, painted white, with a paper label on the top drawer in careful handwriting: PAIRS.\n\n" + p.LabelShort + " has it. At home it keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- every sock paired (round 789)
+        static void AllPairedCheck(PitLog log, Pawn by, Map map, List<Thing> made)
+        {
+            if (log.allPaired) return;
+            for (int i = 0; i < Socks.Length; i++) if (!log.socksPaired.Contains(Socks[i])) return;
+            log.allPaired = true;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) PitThoughts.Give(c, "OS_PitThought_AllPaired");
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BasketDef);
+            if (bd != null)
+            {
+                Thing b = ThingMaker.MakeThing(bd, bd.MadeFromStuff ? GenStuff.DefaultStuffFor(bd) : null);
+                Thing mini = bd.Minifiable ? MinifyUtility.MakeMinified(b) : b;
+                if (made != null) made.Add(mini);
+                else if (by == null || by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) { if (by != null) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near); }
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("Every sock paired", "Every sock of the drowned launderette has its pair now, all sixteen, found a sock at a time, dives apart, out of the machines and out of crabs: the argyle and the bed sock and the one for something with one foot and the lilac one that smells of the ballroom.\n\nAnd down in the launderette every machine stopped. All at once. For the first time since the water came in, nothing was going round. In the silence the lights in the drums went out one by one, and on the folding table there was a laundry basket that had not been there before, wicker, with a card tucked in the handle: THANK YOU. WE WERE ONLY WAITING FOR EVERYONE TO BE PAIRED.\n\n" + col + " has it. At home, every morning, it is full of everyone's washing, clean and folded, and nobody puts it there.", LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
         }
 
         // ---------------------------------------------------------------- one short of a pair (round 788)
@@ -170,6 +197,7 @@ namespace OpenSeas
             }
             foreach (Map m in Find.Maps)
                 foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_PairAtLast");
+            AllPairedCheck(log, null, null, made);
             Messages.Message("Inside the odd-sock crab, folded small, was a sock: " + sock + ". The other one of a sock the colony has been keeping. They match. A pair at last. (" + log.socksPaired.Count + " pairs; " + log.socksOdd.Count + " odd socks still waiting.)", MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -441,6 +469,48 @@ namespace OpenSeas
                 if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*ahh*", 3f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a warm towel: " + e, 81224159); }
+        }
+    }
+
+    // The launderette's last basket (round 789): every morning, everyone's washing, clean and folded.
+    public class Building_PitLaundryBasket : Building
+    {
+        public const int BasketHour = 7;
+        public const float BasketMend = 0.1f;
+        int lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osBasketDay", -1);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != BasketHour) return;
+                lastDay = day;
+                int pieces = 0;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.apparel == null) continue;
+                    foreach (Apparel a in p.apparel.WornApparel)
+                    {
+                        if (a.def.useHitPoints && a.HitPoints < a.MaxHitPoints) { a.HitPoints = Math.Min(a.MaxHitPoints, a.HitPoints + (int)Math.Ceiling(a.MaxHitPoints * BasketMend)); pieces++; }
+                        if (a.WornByCorpse)
+                        {
+                            System.Reflection.FieldInfo f = typeof(Apparel).GetField("wornByCorpseInt", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                            if (f != null) { f.SetValue(a, false); pieces++; }
+                        }
+                    }
+                }
+                if (pieces > 0) MoteMaker.ThrowText(DrawPos, Map, "*clean washing*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the laundry basket: " + e, 81224161); }
         }
     }
 }
