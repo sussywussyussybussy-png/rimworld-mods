@@ -161,7 +161,7 @@ What it means for the build:
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
     **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
     has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -761,6 +761,7 @@ What it means for the build:
 - For the ballroom: the unmasking at midnight, when every masquerade cuttle shows what is under its bands
 - For the ballroom: a chandelier at home from forty cut-glass drops, that fills its room with little rainbows (beauty, and a mood for anyone who eats under it)
 - For the ballroom: lure the cutting-in shark under the midnight chandelier
+- For the ballroom: a ball at home, under the drowned chandelier, when the colony has danced eight dances in the ballroom
 
 ## Done
 
@@ -2110,3 +2111,7 @@ A diver carrying it, on any layer of the cesspit, is not known at first: each hu
 ### Round 774, midnight, and a chandelier comes down
 Midnight: once a dive, at midnight, one of the drowned ballroom's chandeliers creaks on its chain (a ThreatSmall message, "*creak*" over it), and about ten seconds later it comes down. Every pawn within 1.5 cells, diver or fish, takes 14 blunt damage, the chandelier is gone, and 4 to 9 cut-glass drops (`OS_PitChandelierDrops`, new icon, Beauty 1, 9 silver each) lie on the parquet. The chandelier's description says so.
 PitMapMemory: chandelierFell, fallingId, fallAt.
+
+### Round 775, a chandelier at home
+A chandelier at home: thirty cut-glass drops and thirty steel build a drowned chandelier (`OS_PitHomeChandelier`, Furniture, class `Building_PitHomeChandelier`). It reuses the ballroom chandelier's art, hangs overhead (BuildingOnTop, Standable, not an edifice, so it can be walked under and put over other things), has Beauty 30, and gives off a warm glow over 9 cells.
+From six in the evening to eleven, everyone awake in its room has "an evening under the chandelier" (+3), and now and then the drops throw "*little rainbows*". The drops' description says what they make. ErrorOnce 81224154.

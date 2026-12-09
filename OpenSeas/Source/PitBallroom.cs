@@ -27,6 +27,10 @@
 //    (fallingId, falling at fallAt, FallWarn ticks on): a diver under it has that long to get out. Then it comes down:
 //    everything within Crush cells, diver or fish, takes CrushDamage, the chandelier is gone, and DropsMin to DropsMax
 //    cut-glass drops (OS_PitChandelierDrops) lie scattered on the parquet where it fell.
+//  - A CHANDELIER AT HOME (round 775). Thirty cut-glass drops and some steel make a chandelier for a room at home
+//    (OS_PitHomeChandelier, Building_PitHomeChandelier: a warm light, beauty, hung overhead so it can be walked under).
+//    Of an evening (EveningFrom to EveningTo) everyone awake in its room has "an evening under the chandelier" (+3), and
+//    now and then the drops throw little rainbows about.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -313,4 +317,33 @@ namespace OpenSeas
             return null;
         }
     }
+
+    // A chandelier at home, from the drowned ballroom's cut-glass drops (round 775).
+    public class Building_PitHomeChandelier : Building
+    {
+        public const int EveningFrom = 18, EveningTo = 23;
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < EveningFrom || hour > EveningTo) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                bool anyone = false;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_UnderChandelier");
+                    anyone = true;
+                }
+                if (anyone && Rand.Chance(0.15f)) MoteMaker.ThrowText(DrawPos, Map, "*little rainbows*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chandelier at home: " + e, 81224154); }
+        }
+    }
+
 }

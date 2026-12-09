@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_UnderChandelier</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>an evening under the chandelier</label>
+        <description>We spent the evening under the chandelier from the drowned ballroom, and every time someone moved the little rainbows went round the walls. You could almost hear a band.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_CutInOn</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -4721,6 +4733,51 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 775: a chandelier at home from cut-glass drops (PitBallroom, Building_PitHomeChandelier) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeChandelier</defName>
+    <label>drowned chandelier</label>
+    <description>A chandelier hung from the ceiling on a chain, brass arms and candles, and the cut-glass drops from the one that came down at midnight in the drowned ballroom strung on it again, tier on tier, tinkling whenever a door opens. It is hung high enough to walk under.\n\nOf an evening, everyone in the room is the better for it, and the drops throw little rainbows about.</description>
+    <thingClass>OpenSeas.Building_PitHomeChandelier</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Chandelier/ChandelierA</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>12</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitChandelierDrops>30</OS_PitChandelierDrops>
+      <Steel>30</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(255,226,170,0)</glowColor>
+      </li>
+    </comps>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
     </thingCategories>
   </ThingDef>
 
@@ -12349,7 +12406,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitChandelierDrops</defName>
     <label>cut-glass drops</label>
-    <description>Drops of cut glass, each the size of a thumb, faceted all over, from a chandelier that came down at midnight in the drowned ballroom. Hold one up to a lamp and the whole room is full of little rainbows, turning.</description>
+    <description>Drops of cut glass, each the size of a thumb, faceted all over, from a chandelier that came down at midnight in the drowned ballroom. Hold one up to a lamp and the whole room is full of little rainbows, turning.\n\nThirty of them, with some steel, make a chandelier for a room at home.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitChandelierDrops</texPath>
