@@ -7,6 +7,10 @@
 //    (bowledBy), finds a ball on the approach and an unfinished game on the scoreboard over it, one of Games, one the
 //    colony has not finished yet if any (PitLog.gamesFinished), and bowls the last frame of it, the frame the water
 //    stopped, and gets whoever it was what they needed. FrameJoy recreation and OS_PitThought_LastFrame (+3).
+//  - THE GUTTER (round 971). A gutter eel within GutterReach of something hunting a diver (a diver within GutterDanger of
+//    it), once a dive each eel (gutterUsed), knocks it into the gutter, and it goes the way a bad ball goes, the whole
+//    length of the alley and out of sight among the pins at the far end: it is put down beside the lane farthest from
+//    that diver, stunned for GutterStun ticks. A gutter ball.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +25,9 @@ namespace OpenSeas
         public const string Key = "Lanes", LaneDef = "OS_PitFeature_BowlingLane", Floor = "OS_PitLanesMaple", WhaleDef = "Fish_Pit_PerfectGameWhale";
         public const float Reach = 2f, FrameJoy = 0.15f;
         public const int LaneLooks = 2;
+        public const string GutterDef = "Fish_Pit_GutterEel";
+        public const float GutterReach = 2.5f, GutterDanger = 8f;
+        public const int GutterStun = 300;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -56,6 +63,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> lanes = map.listerThings.ThingsOfDef(def);
             if (lanes.Count == 0) return;
+            Gutters(map, mem, lanes);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
@@ -90,6 +98,55 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_LastFrame");
             MoteMaker.ThrowText(lane.DrawPos, map, "*CRASH*", 5f);
             Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the gutter (round 971)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void Gutters(Map map, PitMapMemory mem, List<Thing> lanes)
+        {
+            List<Pawn> eels = PitLido.Alive(map, GutterDef);
+            if (eels.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn e in eels)
+            {
+                if (mem.gutterUsed.Contains(e.thingIDNumber) || Hunting(e)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn h = null, d = null;
+                foreach (Pawn a in hunters)
+                {
+                    if (!a.Spawned || !a.Position.InHorDistOf(e.Position, GutterReach)) continue;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(a.Position, GutterDanger)) { d = p; break; }
+                    if (d != null) { h = a; break; }
+                }
+                if (h == null) continue;
+                Thing far = null;
+                float fd = -1f;
+                foreach (Thing l in lanes) { float dd = l.Position.DistanceToSquared(d.Position); if (dd > fd) { fd = dd; far = l; } }
+                if (far == null) continue;
+                Thing lane = far;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomCellNear(lane.Position, map, 3, x => x.Standable(map) && !lane.OccupiedRect().Contains(x) && x.GetFirstPawn(map) == null, out to)) continue;
+                mem.gutterUsed.Add(e.thingIDNumber);
+                try
+                {
+                    FleckMaker.ThrowDustPuff(h.Position, map, 1f);
+                    h.Position = to;
+                    h.Notify_Teleported(true, true);
+                    if (h.stances != null) h.stances.stunner.StunFor(GutterStun, e, false, false);
+                }
+                catch (Exception ex) { try { Log.ErrorOnce("[Open Seas] PitLanes.Gutters: " + ex, 81224250); } catch { } }
+                MoteMaker.ThrowText(lane.DrawPos, map, "*gutter ball*", 5f);
+                Messages.Message("A gutter eel in the drowned bowling alley got under what was hunting " + d.LabelShort + " and knocked it into the gutter, and it went the way a bad ball goes, the whole length of the alley and out of sight among the pins at the far end, and lay there, stunned. A gutter ball.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
