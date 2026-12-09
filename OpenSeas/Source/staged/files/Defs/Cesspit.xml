@@ -19740,4 +19740,27 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 918: the plaque on a park-bench snail (PitBandstand) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Plaque</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in loving memory</label>
+        <description>I sat down on a snail in a drowned park, the way you sit on a bench, and it had a little brass plaque on it in memory of somebody who loved the park. I hope they knew it was there.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>in loving memory</label>
+        <description>I sat down on a snail in a drowned park, the way you sit on a bench, and the brass plaque on it had one of our dead on it. Somebody down there remembers them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>in loving memory</label>
+        <description>I sat down on a snail in a drowned park, the way you sit on a bench, and the brass plaque on it had a name I knew, somebody I was fond of. I sat with them a while.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

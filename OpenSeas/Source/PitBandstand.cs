@@ -39,6 +39,11 @@
 //    where they are: every hunt on the layer ends (RecoverFromState), every diver on the layer gets SongRest rest and
 //    SongJoy recreation and OS_PitThought_Euphonium (+4), and the colony learns a tune from it for each diver within
 //    WhaleReach, a fresh one if any (PitLog.tunesHeard): the quickest way through the sixteen. ErrorOnce 81224213.
+//  - A PLAQUE (round 918). By day a diver who comes within PlaqueReach of a park-bench snail, once a dive each
+//    (plaqueRead), sits down on it for a moment, as on a park bench, and reads the little brass plaque on its shell, as
+//    on a park bench: "In loving memory of ..., who loved this park", with the name of one of the colony's dead on it
+//    if there are any (or a stranger's), and gets PlaqueRest rest. OS_PitThought_Plaque: +1 for a stranger, +3 for one
+//    of the colony's dead, +5 for somebody they thought well of (OpinionOf at least PlaqueFond). ErrorOnce 81224214.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +71,10 @@ namespace OpenSeas
         public const float FanfareReach = 4f;
         public const int FanfareCrabs = 2;
         public const float WhaleReach = 8f, SongRest = 0.25f, SongJoy = 0.25f;
+        public const string SnailDef = "Fish_Pit_BenchSnail";
+        public const float PlaqueReach = 1.5f, PlaqueRest = 0.2f;
+        public const int PlaqueFond = 20;
+        static readonly string[] Strangers = { "Albert Pringle", "Doris May Harker", "Mr and Mrs Fenwick", "Little Tom", "Edith, who fed the ducks", "The 3rd Borough Silver Band" };
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -103,6 +112,7 @@ namespace OpenSeas
             if (!mem.gatesLocked) Gates(map, mem);
             if (!mem.fanfarePlayed) Fanfare(map, mem);
             if (!mem.euphoniumSang) Euphonium(map, mem);
+            Plaque(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -365,6 +375,42 @@ namespace OpenSeas
                 MoteMaker.ThrowText(w.DrawPos, map, "*a long low note*", 6f);
                 Messages.Message("The euphonium whale came round the drowned bandstand, very slowly, and sang, in a voice so low and warm and silver that everyone in the park sat down where they were to listen, on the grass, on the steps, on the folding chairs" + (ended > 0 ? ", and " + (ended == 1 ? "the one thing that was hunting lay down too" : "the " + ended + " things that were hunting lay down too") : "") + ". " + (learned.Count > 0 ? "There were tunes in it the colony had never heard: " + string.Join(", ", learned.ToArray()) + ". (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "Nobody could have said what it was; only that they knew it."), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- a plaque (round 918)
+        static void Plaque(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.plaqueRead.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, PlaqueReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.plaqueRead.Add(p.thingIDNumber);
+                Pawn who = null;
+                int stage = 0;
+                try
+                {
+                    var dead = new List<Pawn>();
+                    foreach (Pawn w in Find.WorldPawns.AllPawnsDead) if (w.RaceProps.Humanlike && w.Faction == Faction.OfPlayer) dead.Add(w);
+                    if (dead.Count > 0)
+                    {
+                        Pawn fond = null; int best = PlaqueFond - 1;
+                        if (p.relations != null) foreach (Pawn w in dead) { int o = p.relations.OpinionOf(w); if (o > best) { best = o; fond = w; } }
+                        who = fond != null ? fond : dead.RandomElement();
+                        stage = fond != null ? 2 : 1;
+                    }
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Plaque: " + e, 81224214); } catch { } }
+                string name = who != null ? who.Name.ToStringFull : Strangers.RandomElement();
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += PlaqueRest;
+                PitThoughts.Give(p, "OS_PitThought_Plaque", stage);
+                MoteMaker.ThrowText(s.DrawPos, map, "*in loving memory*", 4f);
+                Messages.Message(p.LabelShort + " sat down for a moment on a park-bench snail in the drowned park, as you would on a park bench, and it did not seem to mind; and there was a little brass plaque on its shell, as there is on a park bench, and it said: In loving memory of " + name + ", who loved this park." + (stage == 2 ? " They sat a while longer than they meant to." : stage == 1 ? " It was one of ours." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
