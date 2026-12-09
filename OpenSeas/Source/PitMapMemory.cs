@@ -211,6 +211,7 @@ namespace OpenSeas
         public List<int> draught = new List<int>();                             // round 897: divers served a sleeping draught at the night bell, this dive
         public bool carboyDusk;                                                 // round 898: the carboys' light has lain across the floor at dusk, this dive
         public Dictionary<int, int> callNear = new Dictionary<int, int>();      // round 920: diver -> looks at a switchboard
+        public bool trunkCalled;                                                // round 928: the trunk-call whale has called, this dive
         public Dictionary<int, int> engagedUntil = new Dictionary<int, int>();  // round 927: diver -> on the line (engaged) until (tick)
         public List<int> jackUsed = new List<int>();                            // round 926: jack crabs that have put a diver through to somewhere better, this dive
         public bool listenWarned;                                               // round 925: the divers have heard the party-line shark pick up, this dive
@@ -731,6 +732,7 @@ namespace OpenSeas
             if (jackUsed == null) jackUsed = new List<int>();
             Scribe_Collections.Look(ref engagedUntil, "osEngagedUntil", LookMode.Value, LookMode.Value);
             if (engagedUntil == null) engagedUntil = new Dictionary<int, int>();
+            Scribe_Values.Look(ref trunkCalled, "osTrunkCalled", false);
             Scribe_Collections.Look(ref holdUntil, "osHoldUntil", LookMode.Value, LookMode.Value);
             if (holdUntil == null) holdUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref requestNear, "osRequestNear", LookMode.Value, LookMode.Value);

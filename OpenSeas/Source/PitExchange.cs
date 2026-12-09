@@ -44,6 +44,11 @@
 //    (engagedUntil), and while they are on it, and still within EngagedStay of a switchboard, nothing can start a hunt
 //    on them: whatever tries to get through to them gets the engaged tone, brr-brr, brr-brr, and has to try again later
 //    (PitExchange.Engaged, per diver, in PitHunt). Once a dive each diver, as the call is.
+//  - THE TRUNK CALL (round 928). The first time a diver comes within WhaleReach of the trunk-call whale in a dive
+//    (trunkCalled), it calls, from very far away, along every switchboard in the exchange at once, and every lamp lights:
+//    a trunk call, with a call on it for every diver on the layer. Each of them hears one (one the colony has not put
+//    through yet, if any: the quickest way through the sixteen), gets CallJoy and OS_PitThought_PutThrough, and their
+//    line is engaged for EngagedTicks as if they had put it through themselves.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -74,6 +79,7 @@ namespace OpenSeas
         public const int JackHop = 30;
         public const int EngagedTicks = 2500;
         public const float EngagedStay = 3f;
+        public const float WhaleReach = 6f;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -110,6 +116,7 @@ namespace OpenSeas
             CallHome(map, mem);
             if (!mem.listenWarned) ListenWarn(map, mem);
             JackCrabs(map, mem);
+            if (!mem.trunkCalled) TrunkCall(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -353,6 +360,35 @@ namespace OpenSeas
                 mem.listenWarned = true;
                 MoteMaker.ThrowText(s.DrawPos, map, "*click*", 4f);
                 Messages.Message("Somewhere along the switchboards of the drowned telephone exchange there was a soft click, the sound of somebody picking up an extension to listen in. The party-line shark is hunting, and it hunts by ear: it hears everything that is said down here, from a long way off. A diver who keeps quiet (drafted, about their business, saying nothing) is much harder for it to hear.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+        }
+
+        // ---------------------------------------------------------------- the trunk call (round 928)
+        static void TrunkCall(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.trunkCalled = true;
+                PitLog log = PitLog.Get;
+                var heard = new List<string>();
+                int now = Find.TickManager.TicksGame;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.callsPut.Contains(Caller(i));
+                    if (isNew) log.callsPut.Add(Caller(i));
+                    heard.Add(p.LabelShort + " heard " + Caller(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CallJoy;
+                    PitThoughts.Give(p, "OS_PitThought_PutThrough");
+                    mem.engagedUntil[p.thingIDNumber] = now + EngagedTicks;
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*trunk call*", 6f);
+                Messages.Message("The trunk-call whale came along the switchboards of the drowned telephone exchange and called, from so far away that the call had been on its way for years, and every lamp on every board lit at once: a trunk call, with somebody on it for every diver down here. " + string.Join("; ", heard.ToArray()) + "." + (log != null ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " While they stay at the switchboards, their lines are engaged.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
