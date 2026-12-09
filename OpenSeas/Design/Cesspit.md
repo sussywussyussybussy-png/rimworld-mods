@@ -169,7 +169,7 @@ What it means for the build:
     ~~**The drowned school**~~ (790, built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
     dive and a gold star for the right answer, the bell and detention, the register answered for the dead, the lollipop
     whale seeing divers across, a school report at home, a hunter turned pupil, parents' evening, sports day, the school
-    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; still to come:
+    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; 802 the seed tray at home; still to come:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it), and after it **the drowned cinema** (810: rows of
     velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices).
@@ -818,6 +818,8 @@ What it means for the build:
 - The orchid whale on the roof turns the whole house pink: hunters cannot see in the pink light.
 - Who lives in the shed: when all sixteen pieces of advice are heard, the door opens all the way.
 - The thorn shark prunes: a diver it catches among the beds loses a lock of hair (cosmetic) and the bed grows taller.
+- The orchid whale on the roof: the whole house goes pink, and hunters cannot see in the pink light.
+- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
 
 ## Done
 
@@ -2262,3 +2264,6 @@ The drowned greenhouse (`PitGreenhouse.cs`), a new stratum below the unbottom: t
 
 ### Round 801, the gardener's shed
 The gardener's shed (`OS_PitFeature_GardenShed`, new art: a little tarred shed with a mossy felt roof, a plank door, a lit cobwebbed window, a watering can) stands by a wall at the start of every greenhouse dive. A diver who stands at it a moment knocks, once a dive: the door opens an inch and a voice nobody sees gives one of sixteen pieces of gardening advice ("Never cut a sunflower while it is still looking at something."), one the colony has not heard if any (PitLog.shedAdvice): "advice from the shed" (+2) and 300 Plants xp. At night the lamp in its window is lit, and nothing hunts a diver within three cells of it (PitGreenhouse.ByTheShed, a per-pair skip in PitHunt).
+
+### Round 802, the seed tray
+The seed tray: the colony's first seed packet brings home a seed tray (`OS_PitSeedTray`, `Building_PitSeedTray`, new art: a wooden tray of compost, rows of seedlings, a label stick, one pale glowing seedling), given minified to the diver with a letter (PitLog.seedTray). At home, every three days at seven in the morning, the next of the colony's seed packets comes up in it (PitLog.seedsSprouted), each doing its own strange thing (the Moon Tomato ripens all at once in the night and is warm when picked; the Tideflower opens though there is no sea for miles; the Last Summer's Sunflower turns to face the door the divers go out by), with a little harvest of berries and "something came up" (+2) for everyone in its room. Its inspect string says what is sown and when it will come up. ErrorOnce 81224166.

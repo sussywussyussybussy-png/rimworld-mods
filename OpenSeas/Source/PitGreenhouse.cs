@@ -15,6 +15,11 @@
 //    the colony has not heard if any; PitLog.shedAdvice): "advice from the shed" (OS_PitThought_ShedAdvice, +2) and
 //    AdviceXp Plants. At night the shed's window is lit, and nothing hunts a diver within ShedLight cells of it
 //    (PitGreenhouse.ByTheShed, a per-pair skip in PitHunt).
+//  - THE SEED TRAY (round 802). The colony's first seed packet brings a seed tray home (OS_PitSeedTray,
+//    Building_PitSeedTray, given minified to the diver with a letter; PitLog.seedTray). At home, every SproutDays, at
+//    SproutHour, the next packet the colony has that has not come up yet comes up in it (PitLog.seedsSprouted): a
+//    message saying what it does (Sprout), a small harvest of berries (Harvest), and everyone in its room has
+//    "something came up" (OS_PitThought_SomethingCameUp, +2). ErrorOnce 81224166.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +28,72 @@ using Verse;
 
 namespace OpenSeas
 {
+    // The seed tray at home (round 802): the colony's seed packets come up in it, one every few days.
+    public class Building_PitSeedTray : Building
+    {
+        public const int SproutDays = 3, SproutHour = 7, Harvest = 8;
+        int lastSprout = -1000, lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastSprout, "osTraySprout", -1000);
+            Scribe_Values.Look(ref lastDay, "osTrayDay", -1);
+        }
+
+        static string Next(PitLog log)
+        {
+            for (int i = 0; i < log.seedPackets.Count; i++) if (!log.seedsSprouted.Contains(log.seedPackets[i])) return log.seedPackets[i];
+            return null;
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            if (log == null) return s;
+            string add = "Come up: " + log.seedsSprouted.Count + " of " + log.seedPackets.Count + " packets (" + PitGreenhouse.Seeds.Length + " to find)";
+            string next = Next(log);
+            if (next != null) { int wait = Math.Max(0, lastSprout + SproutDays - GenDate.DaysPassed); add += "\nSown: " + next + (wait > 0 ? ", up in " + wait + " day" + (wait == 1 ? "" : "s") : ", up tomorrow morning"); }
+            else add += "\nNothing sown: the colony needs more seed packets.";
+            return s.NullOrEmpty() ? add : s + "\n" + add;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != SproutHour) return;
+                lastDay = day;
+                if (day - lastSprout < SproutDays) return;
+                PitLog log = PitLog.Get;
+                if (log == null) return;
+                string next = Next(log);
+                if (next == null) return;
+                lastSprout = day;
+                log.seedsSprouted.Add(next);
+                int i = PitGreenhouse.IndexOf(next);
+                string what = i >= 0 && i < PitGreenhouse.Sprouts.Length ? PitGreenhouse.Sprouts[i] : "came up";
+                ThingDef hd = DefDatabase<ThingDef>.GetNamedSilentFail("RawBerries");
+                if (hd != null)
+                {
+                    Thing h = ThingMaker.MakeThing(hd);
+                    h.stackCount = Harvest;
+                    GenPlace.TryPlaceThing(h, Position, Map, ThingPlaceMode.Near);
+                }
+                Room room = this.GetRoom();
+                if (room != null && !room.PsychologicallyOutdoors)
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_SomethingCameUp");
+                MoteMaker.ThrowText(DrawPos, Map, "*" + next + "*", 4f);
+                Messages.Message("Something came up in the seed tray from the drowned greenhouse: the " + next + " " + what + ". And a little harvest besides.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the seed tray: " + e, 81224166); }
+        }
+    }
+
     public static class PitGreenhouse
     {
         public const string Key = "Greenhouse", BenchDef = "OS_PitFeature_PottingBench", Tiles = "OS_PitGreenhouseTiles", WhaleDef = "Fish_Pit_OrchidWhale";
@@ -31,6 +102,28 @@ namespace OpenSeas
         public const string ShedDef = "OS_PitFeature_GardenShed";
         public const int KnockLooks = 2;
         public const float AdviceXp = 300f, ShedLight = 3f;
+        public const string TrayDef = "OS_PitSeedTray";
+
+        // What each packet does when it comes up in the seed tray at home (the same order as Seeds).
+        public static readonly string[] Sprouts =
+        {
+            "climbed the window frame overnight and flowered, and the room smells of the morning after rain",
+            "made one round marrow that glows faintly, which nobody will let the cook have",
+            "made crisp lettuces that taste, faintly, of the sea",
+            "ripened its tomatoes in the night, all at once, and they were warm when picked",
+            "flowered in tall spires of bells, which ring very quietly when anyone walks past",
+            "did nothing at all, very patiently, and then, when the cook needed an onion, there was one",
+            "grew downward over the edge of the tray and down to the floor, and is still going",
+            "came up in a neat green clump, and the room feels, somehow, as if someone has come home",
+            "came up so clear you could see the roots, and were pulled at once, as the packet said",
+            "came up, flowered and podded between one morning and the next",
+            "came up in the night, and the outer leaves are murmuring; everyone is being very good about not listening",
+            "came up pale and pink and very sweet, as if it had been grown in a cellar",
+            "came up red, gold and white, mostly when nobody was looking",
+            "opened its flowers just now, though there is no sea for miles. Somewhere, the tide is coming in",
+            "came up, and is now coming up everywhere else as well",
+            "came up very tall, and turned its one great flower round to face the door the divers go out by",
+        };
 
         // What the voice in the gardener's shed says, through the crack of the door.
         public static readonly string[] Advice =
@@ -112,10 +205,29 @@ namespace OpenSeas
             int s = fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Seeds.Length);
             bool isNew = log != null && !log.seedPackets.Contains(Name(s));
             if (isNew) log.seedPackets.Add(Name(s));
+            if (log != null && !log.seedTray) GiveTray(p, map, log);
             if (p.skills != null) p.skills.Learn(SkillDefOf.Plants, PacketXp, false);
             PitThoughts.Give(p, "OS_PitThought_SeedPacket");
             MoteMaker.ThrowText(bench.DrawPos, map, "*" + Name(s) + "*", 4f);
             Messages.Message(p.LabelShort + " took a seed packet off a potting bench in the drowned greenhouse, paper gone soft as cloth but dry inside, somehow, the seeds rattling: " + Name(s).ToUpper() + ". On the back, in small print: " + Back(s) + "." + (isNew ? " (A new packet for the colony: " + log.seedPackets.Count + " of " + Seeds.Length + ".)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the seed tray (round 802)
+        static void GiveTray(Pawn p, Map map, PitLog log)
+        {
+            log.seedTray = true;
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(TrayDef);
+            if (td == null) return;
+            Thing t = ThingMaker.MakeThing(td);
+            Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("A seed tray", "The colony's first seed packet, off a potting bench in the drowned greenhouse. And underneath where it had been lying there was a wooden seed tray, full of dark compost, damp, ready, with a white label stick pushed in at one end, blank.\n\n" + p.LabelShort + " has it. At home, every few days, it sows the next of the colony's seed packets in itself, and something comes up.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public static int IndexOf(string name)
+        {
+            for (int i = 0; i < Seeds.Length; i++) if (Name(i) == name) return i;
+            return -1;
         }
 
         // ---------------------------------------------------------------- the gardener's shed (round 801)

@@ -5107,6 +5107,38 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- round 802: the seed tray, given with the colony's first seed packet (PitGreenhouse, Building_PitSeedTray); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSeedTray</defName>
+    <label>seed tray</label>
+    <description>A wooden seed tray full of dark damp compost, with a white label stick pushed in at one end, and in rows, little seedlings of every green, and one, at the end, that is paler than the others and very faintly glowing. It was under the colony's first seed packet on a potting bench in the drowned greenhouse.\n\nEvery few days, in the morning, the next of the colony's seed packets comes up in it, and does something strange, and leaves a little harvest. Everyone in its room is glad.</description>
+    <thingClass>OpenSeas.Building_PitSeedTray</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSeedTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- round 799: the leavers' book, given on the last day of term (PitSchool, Building_PitLeaversBook); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitLeaversBook</defName>
@@ -15855,6 +15887,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SomethingCameUp</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something came up</label>
+        <description>Something came up in the seed tray this morning, from a packet out of the drowned greenhouse. Green, and growing, and very strange. Somebody meant to plant those seeds, years ago. We did it for them.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_ShedAdvice</defName>
     <durationDays>2</durationDays>
