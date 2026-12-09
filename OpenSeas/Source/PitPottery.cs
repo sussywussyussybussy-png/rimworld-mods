@@ -13,6 +13,11 @@
 //    through the hard shining trail it leaves and comes out glazed, like a pot out of the kiln: OS_PitGlazed for a good
 //    while (comfortable over a much wider range of temperatures, the heat and the cold not getting in). It lasts long
 //    enough to come home with. ErrorOnce 81224301.
+//  - A handprint (round 1042). By day a diver who comes within PrintReach of a clay crab, once ever each (by name,
+//    PitLog.handprints), is led by it to a slab of soft clay on the wedging bench and presses their hand into it, the
+//    way the crab presses itself into everything, and the slab goes up on the shelf with the pots to be fired with
+//    them. OS_PitThought_Handprint (+2). The handprints are kept for the finale: whoever has one on the shelf counts as
+//    the pottery's own. No new ErrorOnce.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -27,6 +32,8 @@ namespace OpenSeas
         public const int FireLooks = 2;
         public const string GlazeDef = "Fish_Pit_GlazeSnail", GlazedDef = "OS_PitGlazed";
         public const float GlazeReach = 1.5f;
+        public const string PrintDef = "Fish_Pit_ClayCrab";
+        public const float PrintReach = 1.9f;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -57,7 +64,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
-            if (!PitBiomes.NightNow()) Glaze(map, mem);
+            if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -74,6 +81,26 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a handprint (round 1042)
+        static void Handprint(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || log.handprints.Contains(p.LabelShort)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, PrintDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, PrintReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                log.handprints.Add(p.LabelShort);
+                PitThoughts.Give(p, "OS_PitThought_Handprint");
+                MoteMaker.ThrowText(c.DrawPos, map, "*a print in the clay*", 4f);
+                Messages.Message("A clay crab sidled up to " + p.LabelShort + " in the drowned pottery and led them to the wedging bench, where there was a slab of clay still soft, and pressed itself into the corner of it, the way it presses itself into everything, and waited. So " + p.LabelShort + " pressed their hand in beside it, and the slab went up on the shelf with the pots, to be fired with them. (" + log.handprints.Count + (log.handprints.Count == 1 ? " handprint" : " handprints") + " on the shelf.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

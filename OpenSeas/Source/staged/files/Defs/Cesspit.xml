@@ -21240,6 +21240,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Handprint</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my handprint</label>
+        <description>A clay crab in the drowned pottery led me to a slab of soft clay and pressed itself in at the corner, and I pressed my hand in beside it. It is up on the shelf with the pots now, waiting to be fired. Something of me is down there for good.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Fired</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
