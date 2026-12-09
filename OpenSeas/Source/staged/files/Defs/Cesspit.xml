@@ -7113,8 +7113,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlassSnail</defName>
-    <label>glass snail</label>
-    <description>A snail with a shell of clear glass and a pale pink foot, that grazes the glass garden's flowers by day. Where it has been, the glass is polished.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>glass kakapo</label>
+    <description>A big, fat parrot that cannot fly, as heavy as a small dog, bottle-green like old glass and finely barred with black and yellow, with a pale disc of whiskery feathers round its face like an owl's, a big pale bill and a short worn tail. It walks the glass garden by day on strong feet, climbing the stems, grazing the green moss off the glass flowers with its bill so that they shine where it has been, and it smells of honey and old cupboards. It is not afraid of anything; it walks up to divers to look at them, climbs them, and pulls at their hoses.\n\nFound nowhere but the cesspit. Rich, sweet meat; a pity to eat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSnail</texPath>
     </graphicData>
@@ -7125,8 +7125,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Lighteater</defName>
-    <label>light-eater</label>
-    <description>A dark slug with soft gold fronds on its back, that goes from glass flower to glass flower at night and drinks the light out of each cup, so that the garden goes out in patches behind it. By morning the flowers are lit again.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>light-eater aye-aye</label>
+    <description>A cat-sized, shaggy, black-brown animal with a pale face, great round eyes black from rim to rim, huge bare leathery ears, gnawing front teeth and a big bushy tail; on each hand one finger is long, bare, thin and bony, like a twig. It goes through the glass garden at night from one glowing flower to the next, tapping each with that finger and listening with its great ears, and then it puts its face to the flower and drinks the light out of it, and the flower goes dark. By morning there is a line of dead-dark flowers across the garden where it went. It does not like to be seen, and goes off at once into the dark if a lamp comes near.\n\nFound nowhere but the cesspit. Dark meat; whoever eats it has eyes as black as its own for a day.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lighteater</texPath>
     </graphicData>
@@ -8001,8 +8001,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Jewelfish</defName>
-    <label>jewelfish</label>
-    <description>A little fish that shines green and gold like a beetle's back, that darts from flower to flower in the glass garden by day and sips from each cup. Where the light catches a shoal of them it scatters across the glass like coins.\n\nFound nowhere but the cesspit. Sweet, by the handful, fried.</description>
+    <label>jewel treehopper</label>
+    <description>A small insect, finger-long, almost all of it a great shining helmet (the back of its thorax, grown out) that arches up over it in a horn and runs back to a point past its wings, metallic green shot with gold like a beetle's wing-case; under it a small dark body, clear wings and red eyes. They sit in rows along the stems of the glass garden's flowers by day, sipping sap through their beaks, looking like a row of thorns or jewels. Startle them and they jump, all at once, and the light off their helmets flashes in the eyes.\n\nFound nowhere but the cesspit. Too small to be much more than a garnish; crisp, and faintly sweet.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Jewelfish</texPath>
     </graphicData>

@@ -57,7 +57,7 @@ namespace OpenSeas
             { "Fish_Pit_CrystalJelly", new ColorInt(140, 255, 220, 0) },
             { "Fish_Pit_MeteorSnail", new ColorInt(255, 200, 120, 0) },
             { "Fish_Pit_Earthshine", new ColorInt(140, 200, 255, 0) },
-            { "Fish_Pit_Jewelfish", new ColorInt(255, 170, 230, 0) },
+            { "Fish_Pit_Jewelfish", new ColorInt(170, 230, 90, 0) },      // a jewel treehopper since redesign 74: its green-gold helmet
             { "Fish_Pit_GoldenManta", new ColorInt(255, 220, 120, 0) },
             { "Fish_Pit_LanternWhaleShark", new ColorInt(255, 220, 140, 0) },
             { "Fish_Pit_WishingStar", new ColorInt(255, 240, 170, 0) },
@@ -69,6 +69,7 @@ namespace OpenSeas
         public static bool Glows(ThingDef fish) { return fish != null && Lights.ContainsKey(fish.defName); }
 
         // called while an imagined dish's def is being made, before the game resolves it
+        // the light-eater has been an aye-aye since redesign 74 (9 Dec); it still drinks the light, and its dish does too
         public const string LightEater = "Fish_Pit_Lighteater", Eaten = "OS_PitLightEaten";
 
         public static bool Dark(ThingDef dish)

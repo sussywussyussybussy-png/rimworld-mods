@@ -163,6 +163,7 @@ namespace OpenSeas
             // Fish_Pit_PageLouse is a page cockroach, Fish_Pit_Archivist an archivist giant anteater, Fish_Pit_ShelfMoray a shelf book scorpion and Fish_Pit_CandleJelly a candle honeyguide since redesign 73 (9 Dec).
             new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",
                 A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly")),
+            // Fish_Pit_GlassSnail is a glass kakapo, Fish_Pit_Jewelfish a jewel treehopper and Fish_Pit_Lighteater a light-eater aye-aye since redesign 74 (9 Dec).
             new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
                 A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",

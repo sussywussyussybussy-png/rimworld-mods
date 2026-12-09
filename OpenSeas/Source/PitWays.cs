@@ -659,6 +659,15 @@ namespace OpenSeas
             { "Fish_Pit_Archivist", Grip },                  // it rears up and hugs with those claws
             { "Fish_Pit_InkSquid", Ink },                    // a cloud of ink, like a spilt well
             { "Fish_Pit_CandleJelly", Curious },             // it follows divers about, calling
+            // redesign 74 (9 Dec): the glass garden (the glass snail, the jewelfish and the light-eater, copies of the conches,
+            // the shoaling fish and the sea slugs, are now a glass kakapo, a jewel treehopper (still glows, PitGlow, now
+            // green-gold) and a light-eater aye-aye (still drinks the light, and its dish does, PitGlow); the petal angel,
+            // the shard mantis and the glass eel kept; the shard mantis hunts, and has no way)
+            { "Fish_Pit_PetalAngel", Mend },                 // it drinks from the flowers, and they heal it
+            { "Fish_Pit_GlassSnail", Curious },              // it walks up to divers to look at them
+            { "Fish_Pit_Jewelfish", Dazzle },                // they jump all at once, and the helmets flash
+            { "Fish_Pit_Lighteater", Shy },                  // it goes off into the dark if a lamp comes near
+            { "Fish_Pit_GlassEel", Alarm },                  // the whole glass run scatters
         };
 
         public static int Of(Thing t)

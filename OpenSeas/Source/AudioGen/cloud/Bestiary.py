@@ -9954,3 +9954,79 @@ def candle_honeyguide(p, side):
         p.part([(-0.015, 0.18), (0, 0.23), (0.015, 0.18)], bill, rim=0.0)
         for s in (-1, 1): p.eye(s * 0.03, 0.14, 0.008, C('101010'))
 make('Fish_Pit_CandleJelly', candle_honeyguide, 0.7)
+
+# ------------------------------------------------------------------ redesign 74 (9 Dec): the glass garden
+def glass_kakapo(p, side):
+    # a kakapo: a fat, flightless, ground-walking parrot, bottle-green like old glass and finely barred with black and
+    # yellow, a pale owl-like disc of whiskery feathers round the face, a big pale bill, a short worn tail; stubs
+    green, bar, disc, billc, dark = C('5a8a3a'), C('2a3a1a'), C('c8c088'), C('e0d8c0'), C('6a5a40')
+    hi = C('a8d080')
+    if side:
+        stubs(p, [(-0.06, 0.14), (0.06, 0.14)], [(-0.02, 0.135), (0.1, 0.135)], dark, (0.03, 0.04))
+        p.part([(-0.2, -0.02), (-0.36, 0.02), (-0.34, 0.08), (-0.2, 0.06)], green, rim=0.008)
+        p.part(ell(-0.04, 0.02, 0.2, 0.14), green,
+               lambda d, p: [p.line([(x, -0.1), (x - 0.04, 0.1)], bar, 2, d) for x in (-0.16, -0.1, -0.04, 0.02, 0.08)], rim=0.012)
+        p.part([(-0.16, -0.06), (0.04, -0.1), (0.02, -0.06), (-0.14, -0.03)], hi, rim=0.0)
+        p.part(ell(0.17, -0.06, 0.1, 0.1), disc, lambda d, p: [p.line([(0.2, -0.06), (0.26 + k * 0.01, -0.12 + k * 0.06)], C('a8a070'), 2, d) for k in range(3)], rim=0.01)
+        p.part([(0.24, -0.06), (0.32, -0.03), (0.28, 0.02), (0.23, -0.01)], billc, rim=0.0)
+        p.eye(0.2, -0.09, 0.012, C('101010'))
+    else:
+        stubs(p, [(-0.08, -0.02), (0.08, -0.02)], [], dark, (0.035, 0.03))
+        p.part([(-0.06, -0.18), (-0.07, -0.34), (0.07, -0.34), (0.06, -0.18)], green, rim=0.008)
+        p.part(ell(0, -0.02, 0.16, 0.2), green,
+               lambda d, p: [p.line([(-0.15, y), (0.15, y + 0.03)], bar, 2, d) for y in (-0.16, -0.1, -0.04, 0.02, 0.08)], rim=0.012)
+        p.part([(-0.05, -0.12), (-0.02, 0.08), (0.02, 0.06), (-0.01, -0.12)], hi, rim=0.0)
+        p.part(ell(0, 0.2, 0.1, 0.09), disc, rim=0.01)
+        p.part([(-0.03, 0.26), (0, 0.32), (0.03, 0.26)], billc, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.045, 0.22, 0.012, C('101010'))
+make('Fish_Pit_GlassSnail', glass_kakapo, 0.75)
+
+def jewel_treehopper(p, side):
+    # a treehopper, finger-long: a small wedge of a body under a great shining helmet (the back of its thorax) that
+    # arches up and back over it in a horn and a point, metallic green shot with gold; clear wings beneath; stubs
+    helm, gold, wing, body, dark = C('3aa060'), C('e8c040'), C('d8eef0'), C('2a5a3a'), C('1e3a28')
+    if side:
+        stubs(p, [(-0.04, 0.08), (0.06, 0.08)], [(0.0, 0.075), (0.1, 0.075)], dark, (0.016, 0.025))
+        p.part([(-0.04, 0.02), (-0.36, 0.06), (-0.04, 0.07)], wing, rim=0.006)
+        p.part(ell(0.02, 0.04, 0.14, 0.05), body, rim=0.008)
+        p.part([(0.18, 0.02), (0.16, -0.06), (0.06, -0.2), (0.02, -0.34), (-0.02, -0.18), (-0.14, -0.06), (-0.38, 0.02), (-0.1, 0.02)], helm,
+               lambda d, p: (p.line([(0.12, -0.04), (0.02, -0.28)], gold, 5, d), p.line([(0.0, -0.08), (-0.3, 0.0)], gold, 4, d)), rim=0.01)
+        p.part(ell(0.2, 0.04, 0.04, 0.04), body, rim=0.008)
+        p.dot(0.22, 0.02, 0.014, C('c03030'))
+    else:
+        stubs(p, [(-0.09, -0.02), (0.09, -0.02), (-0.1, 0.06), (0.1, 0.06)], [], dark, (0.03, 0.016))
+        for s in (-1, 1): p.part([(s * 0.03, -0.1), (s * 0.13, -0.3), (s * 0.04, -0.34)], wing, rim=0.006)
+        p.part([(-0.12, 0.12), (-0.14, 0.02), (-0.04, -0.3), (0.0, -0.42), (0.04, -0.3), (0.14, 0.02), (0.12, 0.12)], helm,
+               lambda d, p: (p.line([(0, 0.08), (0, -0.36)], gold, 5, d), [p.line([(s * 0.1, 0.06), (s * 0.03, -0.24)], gold, 3, d) for s in (-1, 1)]), rim=0.01)
+        p.part(ell(0, 0.16, 0.09, 0.05), body, rim=0.008)
+        for s in (-1, 1): p.dot(s * 0.075, 0.17, 0.018, C('c03030'))
+make('Fish_Pit_Jewelfish', jewel_treehopper, 0.6)
+
+def light_eater_aye_aye(p, side):
+    # an aye-aye: a cat-sized, shaggy black-brown animal with a pale face, great round black eyes, huge bare leathery
+    # ears, rodent-like front teeth, a big bushy tail, and one long, bare, thin, bony middle finger it taps with; stubs
+    fur, face, ear, inner, eye, dark = C('2e2824'), C('8a8070'), C('3a302a'), C('6a5048'), C('050505'), C('1a1614')
+    if side:
+        stubs(p, [(-0.12, 0.12), (0.1, 0.12)], [(-0.07, 0.115), (0.14, 0.115)], dark, (0.03, 0.04))
+        p.part([(-0.16, 0.04), (-0.34, 0.0), (-0.5, -0.14), (-0.54, -0.3), (-0.42, -0.38), (-0.3, -0.24), (-0.16, -0.08)], fur,
+               lambda d, p: [p.line([(-0.24, -0.06), (-0.48, -0.26 + k * 0.03)], C('4a403a'), 2, d) for k in (-1, 0, 1)], rim=0.01)
+        p.part(ell(-0.02, 0.02, 0.2, 0.11), fur, lambda d, p: [p.line([(x, -0.1), (x - 0.03, -0.14)], C('5a5048'), 2, d) for x in (-0.14, -0.06, 0.02)], rim=0.012)
+        p.part(ell(0.07, -0.18, 0.08, 0.1, 0.4), ear, rim=0.01)
+        p.part(ell(0.07, -0.17, 0.05, 0.07, 0.4), inner, rim=0.0)
+        p.part(ell(0.2, -0.04, 0.09, 0.08), face, rim=0.01)
+        p.dot(0.22, -0.06, 0.03, C('d8d0b8'))
+        p.dot(0.225, -0.06, 0.024, eye)
+        p.line([(0.14, 0.08), (0.2, 0.1), (0.3, 0.06), (0.38, 0.05)], C('6a5a4e'), 2)
+    else:
+        stubs(p, [(-0.11, -0.12), (0.11, -0.12), (-0.11, 0.08), (0.11, 0.08)], [], dark, (0.04, 0.03))
+        p.part([(-0.05, -0.16), (-0.15, -0.3), (-0.12, -0.46), (0.0, -0.54), (0.12, -0.46), (0.15, -0.3), (0.05, -0.16)], fur, rim=0.01)
+        p.part(ell(0, -0.02, 0.12, 0.2), fur, rim=0.012)
+        for s in (-1, 1):
+            p.part(ell(s * 0.13, 0.2, 0.08, 0.1, s * 0.5), ear, rim=0.01)
+            p.part(ell(s * 0.125, 0.2, 0.05, 0.07, s * 0.5), inner, rim=0.0)
+            p.line([(s * 0.1, 0.1), (s * 0.18, 0.24), (s * 0.2, 0.36)], C('6a5a4e'), 2)
+        p.part(ell(0, 0.2, 0.09, 0.09), face, rim=0.01)
+        for s in (-1, 1):
+            p.dot(s * 0.04, 0.22, 0.03, C('d8d0b8'))
+            p.dot(s * 0.04, 0.22, 0.024, eye)
+make('Fish_Pit_Lighteater', light_eater_aye_aye, 0.75)

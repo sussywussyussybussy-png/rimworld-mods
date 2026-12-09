@@ -4945,3 +4945,14 @@ now "A book scorpion comes out of the books beside..."; still hunts the page coc
 The candle jelly is now the candle honeyguide: a small olive bird with a flame-yellow shoulder that eats wax, going from
 candle stub to candle stub along the shelves at night, and follows divers about (Curious). The quillfish slips between
 the pages (Shy); the ink squid spills its ink (Ink).
+
+### Redesign 74 (9 Dec), the glass garden
+
+Three of the glass garden's six were copies of kinds found elsewhere, and are now new animals with new ways. The glass snail (a
+conch) is a glass kakapo: a fat, flightless, owl-faced parrot, bottle-green, that grazes the moss off the glass flowers by day and
+walks up to divers to look at them (Curious). The jewelfish (a shoaling fish) is a jewel treehopper: a finger-long insect under a
+shining green-and-gold helmet that sits in rows on the flower stems and flashes as it jumps (Dazzle); it still glows, now
+green-gold (PitGlow). The light-eater (a sea slug) is a light-eater aye-aye: a shaggy black lemur with huge ears that taps the
+glowing flowers with its long finger at night and drinks the light out of them, and slips off into the dark from a lamp (Shy);
+its dish still drinks the light and still blackens the eater's eyes (PitGlow, the light-eater's eyes). Ways for the others: the
+petal angel Mend, the glass eel Alarm; the shard mantis hunts, and has none.

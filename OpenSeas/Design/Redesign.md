@@ -437,6 +437,9 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - giant anteater (the sack aardvark and room-service pangolin are the other ant-eaters, different bodies): archivist giant anteater (drowned library)
 - pseudoscorpion (a book scorpion: no tail, no sting, long pincered arms): shelf book scorpion (drowned library)
 - honeyguide (a small bird that eats wax): candle honeyguide (drowned library)
+- kakapo (a fat flightless ground parrot; the newsreel parrot and spanner kea are the other parrots, different bodies): glass kakapo (glass garden)
+- treehopper (a small sap-sucking insect under a great helmet): jewel treehopper (glass garden)
+- aye-aye (a lemur with a long thin tapping finger; the other primates have different bodies): light-eater aye-aye (glass garden)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -541,8 +544,8 @@ a real animal of a different species is kept but given ways and attacks of its o
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade (done, redesign 72).
 - the rest, one each: bone sea scorpion (copies the ironclaw; done, redesign 67), page louse (the ember isopod; done, redesign 73), maw newt (done, redesign 69; the lava
-  newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71), glass snail and footlight snail (the conches), light-eater
-  (the sea slugs), mosaic fish (done, redesign 72) and jewelfish (the shoaling fish).
+  newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71), glass snail (done, redesign 74) and footlight snail (the conches), light-eater
+  (the sea slugs; done, redesign 74), mosaic fish (done, redesign 72) and jewelfish (the shoaling fish; done, redesign 74).
 
 
 - [x] the drowned garden (redesign 49, 9 Dec; all kept, the first of their kinds): coral-eye snapper (Alarm), weed sprite (Shy), velvet ray (Ink: a silt cloud), sleepy grouper (Grip), moon cuttlefish (Dazzle), firefly squid (Curious)
@@ -580,7 +583,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the beating heart (redesign 71, 9 Dec): bloodworm (Ink: a red cloud), pulse flea (Alarm; was the pulse crab), corpuscle water penny (ShellUp: clamps flat; was the corpuscle, a copy of the ocean sunfish), bleeding-heart dove (Mend: its mate; was the heart jelly), vein Gila monster (Venom: holds and chews; was the vein eel; still goes for divers), white cell (none: the hunt, with the pack)
 - [x] the drowned hall (redesign 72, 9 Dec): marble fairy tern (Shy; was the marble crab), mosaic quail (Alarm; was the mosaic fish, a shoaling fish; still cleans the mosaics, PitTricks and PitHistory), red-lipped batfish (Curious), hall entelodont (Grip; was the hall warden, a sea reptile; still hunts divers), plinth baboon (none: the ambush; was the plinth octopus; still the statue that moves, PitAmbush), sexton naked mole-rat (Mend; was the sexton crab; still tidies the hall, PitTidy)
 - [x] the drowned library (redesign 73, 9 Dec): page cockroach (Alarm; was the page louse, a copy of the ember isopod), quillfish (Shy), archivist giant anteater (Grip: the hug; was the archivist turtle), ink squid (Ink), shelf book scorpion (none: the ambush; was the shelf moray, a copy of the night moray; still comes out of the books, PitAmbush, and still hunts the page creatures, PitHunt), candle honeyguide (Curious; was the candle jelly)
-- [ ] the glass garden: petal angel, glass snail, jewelfish, shard mantis, light-eater, glass eel
+- [x] the glass garden (redesign 74, 9 Dec): petal angel (Mend), glass kakapo (Curious: it walks up to divers; was the glass snail, a copy of the conches), jewel treehopper (Dazzle: the helmets flash as they jump; still glows, now green-gold; was the jewelfish, a copy of the shoaling fish), shard mantis (none; the hunter), light-eater aye-aye (Shy; still drinks the light, and its dish does; was the light-eater, a copy of the sea slugs), glass eel (Alarm)
 - [ ] the field of bells: brass crab, rust star, clapper fish, helmet eel, bell ringer, porthole octopus
 - [ ] the egg orchard: egg thief, nursemaid shrimp, pruner crab, hatchling, brood eel, egg warden, egg mother
 - [ ] the upside-down sea: upside-down catfish, blue dragon, blue button, upside-down jelly, keel shark, moon-gazer, evening ray
