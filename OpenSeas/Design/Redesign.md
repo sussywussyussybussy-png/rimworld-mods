@@ -37,6 +37,11 @@ whale 44, eel 41, cuttle 36, squid 27, ray 20.
 7. Every text that names it: the floor's Pit*.cs (comments and messages), Cesspit.xml (thoughts, items, letters),
    SushiBar.cs and the rest (grep the old label).
 
+Drawing checks (the user sent back the first dryer bear because it read as a sheep): the silhouette alone must say
+what the animal is (a bear's shoulder hump, long head and thick clawed legs; not a woolly oval on sticks). Use
+`merged(...)` in Bestiary.py so a body built of several parts has one outline, put legs under the body, give fur
+strokes that follow the body (not little "^" marks, which read as wool), and look at it big before committing.
+
 One floor a round, all seven (a creature that is already its own animal, like the fallen stars' sea angel, is kept). Compile, commit, push.
 
 ## Ways (PitWays.cs)
