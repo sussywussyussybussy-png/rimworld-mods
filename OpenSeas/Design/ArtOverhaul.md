@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail.
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces).
 
-Done: 482 of 627.
+Done: 496 of 627.
 
 ### bonyfish (75)
 
@@ -128,7 +128,7 @@ Done: 482 of 627.
 - [x] Fish_Pit_GhostLightJelly
 - [x] Fish_Pit_MobileJelly (redesigned)
 - [x] Fish_Pit_CandyflossJelly (redesigned)
-- [ ] Fish_Pit_LensJelly
+- [x] Fish_Pit_LensJelly
 - [x] Fish_Pit_BathingCapJelly (redesigned)
 - [x] Fish_Pit_DomeJelly (redesigned)
 - [x] Fish_Pit_ChandelierJelly (redesigned)
@@ -168,24 +168,24 @@ Done: 482 of 627.
 
 ### ? (64)
 
-- [ ] Fish_Pit_CoralbackCrab
-- [ ] Fish_Pit_LamplighterOctopus
-- [ ] Fish_Pit_LanternJelly
-- [ ] Fish_Pit_FrostshellTurtle
-- [ ] Fish_Pit_KelpSeal
+- [x] Fish_Pit_CoralbackCrab
+- [x] Fish_Pit_LamplighterOctopus
+- [x] Fish_Pit_LanternJelly
+- [x] Fish_Pit_FrostshellTurtle
+- [x] Fish_Pit_KelpSeal
 - [ ] Fish_Pit_MourningWhale
-- [ ] Fish_Pit_RimeSerpent
-- [ ] Fish_Pit_AmberAmmonite
-- [ ] Fish_Pit_IronclawScorpion
-- [ ] Fish_Pit_AuroraLongneck
-- [ ] Fish_Pit_MoonCuttle
+- [x] Fish_Pit_RimeSerpent
+- [x] Fish_Pit_AmberAmmonite
+- [x] Fish_Pit_IronclawScorpion
+- [x] Fish_Pit_AuroraLongneck
+- [x] Fish_Pit_MoonCuttle
 - [x] Fish_Pit_GhostShrimp
 - [x] Fish_Pit_ChoirSpider
 - [x] Fish_Pit_MirrorStar
-- [ ] Fish_Pit_KelpDragon
-- [ ] Fish_Pit_FrostKrill
+- [x] Fish_Pit_KelpDragon
+- [x] Fish_Pit_FrostKrill
 - [x] Fish_Pit_CobbleCrab
-- [ ] Fish_Pit_AuroraStar
+- [x] Fish_Pit_AuroraStar
 - [x] Fish_Pit_CinderCrab
 - [ ] Fish_Pit_LavaNewt
 - [ ] Fish_Pit_TarBeetle
