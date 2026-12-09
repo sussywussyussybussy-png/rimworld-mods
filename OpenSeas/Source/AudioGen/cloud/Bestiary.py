@@ -11105,3 +11105,311 @@ def pumice_puffer(p, side):
     else: p.part(ell(0, 0.5, 0.04, 0.03), C('e8e0d0'), rim=0.04)
     fisheye(p, side, B, 0.8, -0.4, 0.04, C('c87a2a'))
 make('Fish_Pit_PumiceFish', pumice_puffer)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 2 (9 Dec): bony fish
+def _rnd_dots(p, d, M, n, seed, r0, r1, col, t0=0.1, t1=0.9, v=0.85):
+    import random
+    r = random.Random(seed)
+    for i in range(n):
+        x, y = M(r.uniform(t0, t1), r.uniform(-v, v))
+        p.dot(x, y, r.uniform(r0, r1), col, d)
+
+def garibaldi(p, side):
+    # a garibaldi: a deep, solid damselfish of pure bright orange all over, fins and all, nothing else on it, with a
+    # round-lobed tail and a sharp little face
+    skin, fin = C('f87a18'), C('f06a10')
+    B = Body(-0.5, 0.56, lambda t: 0.3 * blob(t, 0.5, 0.6) + 0.04, lambda t: 0.28 * blob(t, 0.5, 0.6) + 0.04, lambda t: 0.12 * blob(t, 0.5) + 0.02)
+    caudal(p, side, B, 'lyre', fin, 0.75)
+    dorsal(p, side, B, 0.12, 0.72, 0.12, fin, 'spiny', spines=C('d85a0a'))
+    dorsal(p, side, B, 0.12, 0.4, 0.12, fin, 'tri', where='bot')
+    side_fin(p, side, B, 0.62, 0.14, fin)
+    def deco(d, p):
+        if side: d.polygon(p.Q(spindle(B.x0, B.x1, lambda t: -B.top(t) + 0.02, lambda t: -0.08)), fill=lit(skin, 0.12))
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    fisheye(p, side, B, 0.86, -0.25, 0.045)
+make('Fish_Pit_Garibaldi', garibaldi)
+
+def spike_salmon(p, side):
+    # a spike-toothed salmon: a long heavy salmon, silver-green on the back with a red-flushed flank, a hooked jaw and
+    # two long spike teeth sticking straight out of the front of the upper jaw like tusks
+    skin, back, flush, fin, tusk = C('c8d0c8'), C('5a7a6a'), C('c85a4a'), C('4a6a5a'), C('f4ecd8')
+    B = Body(-0.68, 0.7, lambda t: 0.17 * blob(t, 0.55, 0.7) + 0.04, lambda t: 0.17 * blob(t, 0.5, 0.7) + 0.04, lambda t: 0.12 * blob(t, 0.55) + 0.02)
+    caudal(p, side, B, 'trunc', fin, 0.8)
+    dorsal(p, side, B, 0.42, 0.58, 0.12, fin, 'tri')
+    dorsal(p, side, B, 0.15, 0.2, 0.05, fin, 'low')
+    dorsal(p, side, B, 0.18, 0.32, 0.08, fin, 'tri', where='bot')
+    side_fin(p, side, B, 0.7, 0.12, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            d.polygon(p.Q([M(i / 20.0, -1) for i in range(21)] + [M(1 - i / 20.0, -0.3) for i in range(21)]), fill=back)
+            d.polygon(p.Q([M(0.15 + i * 0.035, -0.2) for i in range(21)] + [M(0.85 - i * 0.035, 0.45) for i in range(21)]), fill=flush)
+        _rnd_dots(p, d, M, 16, 31, 0.008, 0.014, C('2a3a30'), v=0.9 if not side else 0.6)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.line([(0.6, 0.06), (0.72, 0.04), (0.74, 0.08)], OL, 4)
+        p.part([(0.64, 0.0), (0.8, 0.02), (0.64, 0.04)], tusk, rim=0.03)
+    else:
+        for s in (-1, 1): p.part([(s * 0.02, 0.66), (s * 0.03, 0.84), (s * 0.05, 0.66)], tusk, rim=0.03)
+    fisheye(p, side, B, 0.88, -0.3, 0.035)
+make('Fish_Pit_SpikeSalmon', spike_salmon)
+
+def crocodile_icefish(p, side):
+    # a crocodile icefish: a long pale see-through fish, whitish-clear, with a long flat crocodile snout, big dark eyes
+    # high on its head, wide fan-like pectoral fins, and white blood that shows the bones through it
+    skin, fin, bone = C('d8e4ec', 200), C('c8d8e8', 170), C('a8b8c8')
+    B = Body(-0.66, 0.74, lambda t: 0.1 * blob(t, 0.45, 0.4) + 0.03, lambda t: 0.11 * blob(t, 0.45, 0.4) + 0.03, lambda t: 0.1 * blob(t, 0.45, 0.4) + 0.02)
+    caudal(p, side, B, 'trunc', fin, 0.6)
+    dorsal(p, side, B, 0.08, 0.4, 0.08, fin, 'low')
+    dorsal(p, side, B, 0.08, 0.4, 0.07, fin, 'low', where='bot')
+    dorsal(p, side, B, 0.5, 0.62, 0.12, fin, 'tri')
+    side_fin(p, side, B, 0.58, 0.2, fin, kind='wing')
+    def deco(d, p):
+        M = B.M(side)
+        p.line([M(0.05, 0.0), M(0.85, 0.0)], bone, 3, d)
+        for i in range(14):
+            t = 0.1 + i * 0.05
+            p.line([M(t, -0.7), M(t + 0.02, 0.0), M(t, 0.7)], bone, 1, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part([(0.6, -0.06), (0.88, -0.02), (0.88, 0.02), (0.6, 0.06)], skin, rim=0.03)
+        p.line([(0.62, 0.02), (0.88, 0.0)], OL, 2)
+    else:
+        p.part([(-0.07, 0.7), (-0.04, 0.9), (0.04, 0.9), (0.07, 0.7)], skin, rim=0.03)
+    fisheye(p, side, B, 0.84, -0.75, 0.04)
+make('Fish_Pit_Icefish', crocodile_icefish)
+
+def rattail(p, side):
+    # a rattail (a grenadier): a grey fish with a big head, big eyes, a little chin barbel and a body that tapers away
+    # behind to a long thread of a tail with no tail fin, a tall first fin on its back and a long low fringe below
+    skin, fin = C('8a8a90'), C('6a6a74')
+    B = Body(-0.86, 0.5, lambda t: 0.2 * blob(t, 0.8, 0.3, 1.8) + 0.008, lambda t: 0.2 * blob(t, 0.8, 0.3, 1.8) + 0.008, lambda t: 0.14 * blob(t, 0.8, 0.3, 1.8) + 0.006)
+    if side:
+        x, y = B.M(True)(0.72, -1)
+        p.part([(x - 0.06, y + 0.02), (x - 0.02, y - 0.2), (x + 0.05, y + 0.02)], fin, rim=0.04)
+        dorsal(p, side, B, 0.02, 0.6, 0.05, fin, 'low', where='bot')
+        dorsal(p, side, B, 0.02, 0.55, 0.04, fin, 'low')
+    side_fin(p, side, B, 0.78, 0.12, fin)
+    def deco(d, p):
+        M = B.M(side)
+        for t in (0.55, 0.65, 0.75): p.line([M(t, -0.7), M(t + 0.04, 0.7)], dim(skin, 0.2), 2, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.line([(0.44, 0.12), (0.42, 0.2)], C('b8b8c0'), 3)
+        p.line([(0.4, 0.08), (0.48, 0.06)], OL, 3)
+    fisheye(p, side, B, 0.88, -0.3, 0.06, C('5a6a7a'))
+make('Fish_Pit_Rattail', rattail)
+
+def lanternfish(p, side):
+    # a lanternfish: a small blunt-headed silver fish with big eyes, its sides and belly set with rows of round blue-
+    # green lights in a pattern of its own, a little fatty fin on its back near the tail, and a forked tail
+    skin, back, fin, light = C('c0c8d4'), C('4a5a72'), C('a8b4c4', 200), C('7af0e0')
+    B = Body(-0.6, 0.56, lambda t: 0.15 * blob(t, 0.62, 0.3) + 0.03, lambda t: 0.15 * blob(t, 0.62, 0.3) + 0.03, lambda t: 0.1 * blob(t, 0.62) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.65)
+    dorsal(p, side, B, 0.42, 0.58, 0.1, fin, 'tri')
+    dorsal(p, side, B, 0.12, 0.18, 0.05, back, 'low')
+    side_fin(p, side, B, 0.68, 0.1, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            d.polygon(p.Q([M(i / 20.0, -1) for i in range(21)] + [M(1 - i / 20.0, -0.4) for i in range(21)]), fill=back)
+            for row, v in enumerate((0.2, 0.55, 0.85)):
+                for i in range(9 - row * 2): x, y = M(0.15 + i * (0.08 + row * 0.02) + row * 0.03, v); p.dot(x, y, 0.016, light, d)
+        else:
+            d.polygon(p.Q([M(0.05, -0.4), M(0.95, -0.4), M(0.95, 0.4), M(0.05, 0.4)]), fill=back)
+            for i in range(8):
+                for s in (-0.8, 0.8): x, y = M(0.15 + i * 0.09, s); p.dot(x, y, 0.014, light, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    fisheye(p, side, B, 0.86, -0.2, 0.06)
+make('Fish_Pit_Lanternfish', lanternfish)
+
+def loosejaw(p, side):
+    # a stoplight loosejaw: a long black fish whose lower jaw is a bare frame of bone with no floor, hanging open far
+    # wider than its head, a red light under its eye and a small green one behind it, its fins set far back
+    skin, fin, bone, red, grn = C('141418'), C('24242c'), C('d8d0c8'), C('ff3a30'), C('7af0a0')
+    B = Body(-0.76, 0.48, lambda t: 0.1 * blob(t, 0.78, 0.4) + 0.025, lambda t: 0.1 * blob(t, 0.78, 0.4) + 0.025, lambda t: 0.07 * blob(t, 0.78) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.45)
+    dorsal(p, side, B, 0.04, 0.16, 0.09, fin, 'tri')
+    dorsal(p, side, B, 0.04, 0.16, 0.09, fin, 'tri', where='bot')
+    p.part(B.side_pts() if side else B.top_pts(), skin)
+    if side:
+        p.line([(0.3, 0.06), (0.62, 0.34), (0.74, 0.3)], bone, 4)
+        p.line([(0.3, 0.06), (0.36, 0.02)], bone, 4)
+        for x in (0.5, 0.58, 0.66): p.line([(x, 0.25 + (x - 0.5) * 0.4), (x + 0.01, 0.18 + (x - 0.5) * 0.4)], C('f4f4f0'), 3)
+        for x in (0.38, 0.44): p.line([(x, 0.02), (x + 0.01, 0.07)], C('f4f4f0'), 3)
+        p.part(ell(0.42, -0.02, 0.035, 0.018), red, rim=0.0); p.shine(0.42, -0.02, 0.025, red)
+        p.shine(0.34, -0.03, 0.014, grn)
+    else:
+        for s in (-1, 1):
+            p.line([(s * 0.05, 0.3), (s * 0.12, 0.62), (s * 0.03, 0.72)], bone, 4)
+            p.shine(s * 0.06, 0.38, 0.02, red)
+    fisheye(p, side, B, 0.9, -0.3, 0.03, C('4a2a2a'))
+make('Fish_Pit_Loosejaw', loosejaw)
+
+def glass_rockfish(p, side):
+    # a glass rockfish: a heavy spiny red-orange rockfish, mottled darker, with a bony ridged head crowned with short
+    # spines, big eyes, a tall spiny fin along its back with the membrane notched between, and a square tail
+    skin, fin, mottle = C('e06a3a'), C('c8502a'), C('a83a22')
+    B = Body(-0.58, 0.66, lambda t: 0.24 * blob(t, 0.55, 0.5) + 0.04, lambda t: 0.22 * blob(t, 0.5, 0.5) + 0.04, lambda t: 0.16 * blob(t, 0.55) + 0.03)
+    caudal(p, side, B, 'trunc', fin, 0.8)
+    dorsal(p, side, B, 0.4, 0.78, 0.16, fin, 'spiny', spines=C('f4d8c0'))
+    dorsal(p, side, B, 0.15, 0.38, 0.12, fin, 'sail')
+    dorsal(p, side, B, 0.15, 0.3, 0.12, fin, 'tri', where='bot', spines=C('f4d8c0'))
+    side_fin(p, side, B, 0.62, 0.18, fin, kind='wing')
+    def deco(d, p):
+        _rnd_dots(p, d, B.M(side), 16, 41, 0.025, 0.045, mottle)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        for (x, y) in ((0.62, -0.18), (0.68, -0.15), (0.56, -0.2)): p.line([(x, y), (x + 0.02, y - 0.06)], C('f4d8c0'), 3)
+        p.line([(0.6, 0.06), (0.72, 0.04)], OL, 4)
+    fisheye(p, side, B, 0.84, -0.35, 0.055, C('3a1a10'))
+make('Fish_Pit_Rockfish', glass_rockfish)
+
+def mandarinfish(p, side):
+    # a mandarinfish: a little round-headed blunt fish painted all over in wavy swirls of electric blue and orange,
+    # with big frilled blue-edged fins and big pale eyes on top of its head
+    blue, orange, fin, edge = C('2a6ae8'), C('f08a2a'), C('2a5ad0'), C('4ae0f0')
+    B = Body(-0.5, 0.5, lambda t: 0.2 * blob(t, 0.55, 0.4) + 0.04, lambda t: 0.18 * blob(t, 0.5, 0.4) + 0.04, lambda t: 0.16 * blob(t, 0.55) + 0.03)
+    caudal(p, side, B, 'round', fin, 0.65)
+    dorsal(p, side, B, 0.1, 0.5, 0.14, fin, 'sail')
+    dorsal(p, side, B, 0.55, 0.65, 0.14, orange, 'tri')
+    dorsal(p, side, B, 0.1, 0.45, 0.1, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.62, 0.15, C('f0a040'), kind='wing')
+    def deco(d, p):
+        M = B.M(side)
+        for k in range(7):
+            pts = [M(0.08 + i * 0.045, -0.9 + k * 0.28 + 0.12 * math.sin(i * 1.3 + k)) for i in range(20)]
+            p.line(pts, orange, 6, d)
+    p.part(B.side_pts() if side else B.top_pts(), blue, deco)
+    if side:
+        x, y = B.M(True)(0.3, -1)
+        p.line([(x - 0.2, y - 0.12), (x + 0.2, y - 0.13)], edge, 3)
+    fisheye(p, side, B, 0.82, -0.75, 0.05, C('1a2a3a'))
+make('Fish_Pit_Mandarinfish', mandarinfish)
+
+def leedsichthys(p, side):
+    # leedsichthys: the biggest fish there has ever been, a vast pale grey-blue body like a whale's, a huge gaping
+    # mouth with the comb of its gill-rakers showing inside, tiny eyes, long scythe-shaped side fins and a tall tail
+    skin, belly, fin, rake = C('8a9aa8'), C('d4dce0'), C('6a7a88'), C('c8b8a0')
+    B = Body(-0.68, 0.78, lambda t: 0.2 * blob(t, 0.62, 0.4) + 0.04, lambda t: 0.22 * blob(t, 0.62, 0.3) + 0.04, lambda t: 0.18 * blob(t, 0.62, 0.4) + 0.03)
+    caudal(p, side, B, 'lunate', fin, 0.9)
+    dorsal(p, side, B, 0.45, 0.6, 0.14, fin, 'tri')
+    dorsal(p, side, B, 0.25, 0.35, 0.08, fin, 'tri', where='bot')
+    side_fin(p, side, B, 0.66, 0.24, fin, kind='wing')
+    def deco(d, p):
+        M = B.M(side)
+        if side: d.polygon(p.Q(spindle(B.x0, B.x1, lambda t: 0.02, lambda t: B.bot(t) - 0.02)), fill=belly)
+        for t in (0.68, 0.72, 0.76): p.line([M(t, -0.6), M(t, 0.7)], dim(skin, 0.2), 3, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part([(0.56, -0.02), (0.8, -0.1), (0.8, 0.2), (0.56, 0.16)], C('3a2a2e'), rim=0.03)
+        for i in range(7): p.line([(0.6 + i * 0.03, -0.0), (0.6 + i * 0.03, 0.14)], rake, 2)
+    else:
+        p.part(ell(0, 0.74, 0.16, 0.06), C('3a2a2e'), rim=0.03)
+    fisheye(p, side, B, 0.92, -0.55, 0.025)
+make('Fish_Pit_Leedsichthys', leedsichthys, 0.4)
+
+def remora(p, side):
+    # a remora: a slim grey fish, darker along a stripe down its side, with a flat oval sucking disc on top of its head
+    # ridged across like the sole of a shoe, an underslung jaw jutting forward, and long low fins above and below
+    skin, stripe, fin, disc, ridge = C('9aa0a8'), C('4a4e58'), C('6a707a'), C('c8c0b0'), C('7a7060')
+    B = Body(-0.64, 0.68, lambda t: 0.1 * blob(t, 0.6) + 0.03, lambda t: 0.12 * blob(t, 0.55) + 0.03, lambda t: 0.11 * blob(t, 0.6) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.1, 0.45, 0.07, fin, 'low')
+    dorsal(p, side, B, 0.1, 0.45, 0.07, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.66, 0.1, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side: d.polygon(p.Q([M(i / 20.0, -0.15) for i in range(21)] + [M(1 - i / 20.0, 0.2) for i in range(21)]), fill=stripe)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part(ell(0.5, -0.14, 0.18, 0.035), disc, lambda d, p: [p.line([(x, -0.17), (x, -0.11)], ridge, 2, d) for x in (0.38, 0.42, 0.46, 0.5, 0.54, 0.58, 0.62)], rim=0.03)
+        p.line([(0.6, 0.06), (0.72, 0.03)], OL, 3)
+    else:
+        p.part(ell(0, 0.5, 0.075, 0.18), disc, lambda d, p: [p.line([(-0.06, y), (0.06, y)], ridge, 2, d) for y in (0.38, 0.42, 0.46, 0.5, 0.54, 0.58, 0.62)], rim=0.03)
+    fisheye(p, side, B, 0.88, -0.1, 0.035)
+make('Fish_Pit_Remora', remora)
+
+def black_swallower(p, side):
+    # a black swallower: a small long black fish with a big mouth of hooked teeth and, slung under its belly, a vast
+    # stretched pale stomach as round as a ball with the fish it has swallowed curled up inside
+    skin, fin, gut, prey = C('1a1a1e'), C('2a2a30'), C('d8d0c8', 220), C('a8a0a0')
+    B = Body(-0.66, 0.6, lambda t: 0.08 * blob(t, 0.75) + 0.03, lambda t: 0.08 * blob(t, 0.75) + 0.03, lambda t: 0.07 * blob(t, 0.75) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.45)
+    dorsal(p, side, B, 0.08, 0.4, 0.06, fin, 'low')
+    dorsal(p, side, B, 0.08, 0.35, 0.06, fin, 'low', where='bot')
+    if side:
+        p.part(ell(0.06, 0.2, 0.26, 0.2), gut, lambda d, p: (p.part(ell(0.06, 0.2, 0.18, 0.08, 0.3), prey, rim=0.0), p.dot(0.2, 0.25, 0.015, C('2a2a2a'), d)), rim=0.03)
+    else:
+        p.part(ell(0, 0.06, 0.24, 0.26), gut, lambda d, p: p.part(ell(0, 0.06, 0.08, 0.18), prey, rim=0.0), rim=0.03)
+    p.part(B.side_pts() if side else B.top_pts(), skin)
+    if side:
+        p.line([(0.44, 0.04), (0.62, 0.0)], C('3a2a2e'), 4)
+        for x in (0.48, 0.53, 0.58): p.line([(x, 0.02), (x + 0.01, 0.05)], C('f0f0f0'), 3)
+    fisheye(p, side, B, 0.88, -0.3, 0.03, C('3a3a40'))
+make('Fish_Pit_BlackSwallower', black_swallower)
+
+def earthshine_fish(p, side):
+    # an earthshine fish: a round, almost disc-shaped fish that glows a soft blue and white all over, in swirls like the
+    # clouds and seas of the earth seen from the moon, with clear fins and a ring of pale light round its edge
+    blue, white, green, fin = C('4a8ae0'), C('f0f6ff'), C('5ab070'), C('b8d8f8', 150)
+    B = Body(-0.44, 0.5, lambda t: 0.36 * blob(t, 0.5, 0.8) + 0.04, lambda t: 0.36 * blob(t, 0.5, 0.8) + 0.04, lambda t: 0.1 * blob(t, 0.5) + 0.02)
+    caudal(p, side, B, 'round', fin, 0.6)
+    dorsal(p, side, B, 0.12, 0.6, 0.06, fin, 'low')
+    dorsal(p, side, B, 0.12, 0.55, 0.06, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.6, 0.12, fin)
+    def deco(d, p):
+        M = B.M(side)
+        for (t, v, r, c) in ((0.4, -0.3, 0.09, green), (0.6, 0.4, 0.07, green), (0.3, 0.5, 0.05, green)):
+            x, y = M(t, v); p.dot(x, y, r, c, d)
+        for k in range(4):
+            pts = [M(0.1 + i * 0.045, -0.7 + k * 0.45 + 0.15 * math.sin(i * 0.8 + k * 2)) for i in range(18)]
+            p.line(pts, white, 5, d)
+    p.part(B.side_pts() if side else B.top_pts(), blue, deco)
+    fisheye(p, side, B, 0.84, -0.25, 0.045, C('2a3a6a'))
+make('Fish_Pit_Earthshine', earthshine_fish)
+
+def owlfish(p, side):
+    # an owlfish: a soft brown fish with a flat face like an owl's, ringed with a disc of paler scales, two huge round
+    # eyes set forward in it, a little hooked mouth, and soft fringed fins edged with fine fringe
+    skin, fin, disc, fringe = C('7a5a3a'), C('6a4a2e'), C('b89870'), C('c8b090')
+    B = Body(-0.56, 0.54, lambda t: 0.22 * blob(t, 0.7, 0.2) + 0.04, lambda t: 0.22 * blob(t, 0.7, 0.2) + 0.04, lambda t: 0.2 * blob(t, 0.75, 0.2) + 0.03)
+    caudal(p, side, B, 'fan', fin, 0.7)
+    dorsal(p, side, B, 0.1, 0.62, 0.1, fin, 'low', spines=fringe)
+    dorsal(p, side, B, 0.1, 0.55, 0.09, fin, 'low', where='bot', spines=fringe)
+    side_fin(p, side, B, 0.6, 0.16, fin, kind='wing')
+    def deco(d, p):
+        _rnd_dots(p, d, B.M(side), 20, 53, 0.012, 0.022, C('5a3e26'))
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part(ell(0.44, -0.04, 0.1, 0.16), disc, rim=0.03)
+        p.eye(0.46, -0.06, 0.075, (20, 14, 8, 255), True)
+        p.line([(0.53, 0.08), (0.56, 0.12)], OL, 3)
+    else:
+        p.part(ell(0, 0.42, 0.2, 0.12), disc, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.09, 0.44, 0.07, (20, 14, 8, 255), True)
+make('Fish_Pit_Owlfish', owlfish)
+
+def phoenix_fish(p, side):
+    # a phoenix fish: a long fish of red shading to gold, with tall flowing fins along back and belly and a long
+    # streaming tail whose edges burn orange and yellow like flames
+    red, gold, flame, tip = C('d8301e'), C('f0b028'), C('f87a1a'), C('f8e050')
+    B = Body(-0.62, 0.66, lambda t: 0.13 * blob(t, 0.6) + 0.03, lambda t: 0.13 * blob(t, 0.55) + 0.03, lambda t: 0.1 * blob(t, 0.6) + 0.02)
+    def fl(d, p, pts):
+        for i in range(0, len(pts) - 1, 2): p.dot(pts[i][0], pts[i][1], 0.022, tip, d)
+    if side:
+        bx = B.x(0)
+        tail = [(bx + 0.06, -0.05)] + [(bx - 0.3 - 0.06 * math.sin(k * 1.7), -0.36 + k * 0.08) for k in range(10)] + [(bx + 0.06, 0.05)]
+        p.part(tail, flame, lambda d, p: fl(d, p, tail[1:-1]), rim=0.04)
+    else:
+        caudal(p, side, B, 'fork', flame, 0.9)
+    for (t0, t1, h, w) in ((0.15, 0.75, 0.2, 'top'), (0.15, 0.5, 0.16, 'bot')):
+        dorsal(p, side, B, t0, t1, h, flame, 'spiny', where=w, spines=tip)
+    side_fin(p, side, B, 0.68, 0.14, flame, kind='wing')
+    def deco(d, p):
+        M = B.M(side)
+        if side: d.polygon(p.Q([M(i / 20.0, 0.1) for i in range(21)] + [M(1 - i / 20.0, 1) for i in range(21)]), fill=gold)
+        else: d.polygon(p.Q([M(0.1, -0.3), M(0.9, -0.3), M(0.9, 0.3), M(0.1, 0.3)]), fill=gold)
+    p.part(B.side_pts() if side else B.top_pts(), red, deco)
+    fisheye(p, side, B, 0.88, -0.25, 0.04, C('f8c040'))
+make('Fish_Pit_PhoenixFish', phoenix_fish)

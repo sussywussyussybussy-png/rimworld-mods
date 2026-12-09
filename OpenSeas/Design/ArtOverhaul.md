@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish.
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish).
 
-Done: 428 of 627.
+Done: 442 of 627.
 
 ### bonyfish (75)
 
@@ -42,21 +42,21 @@ Done: 428 of 627.
 - [x] Fish_Pit_ClownTrigger
 - [x] Fish_Pit_SergeantMajor
 - [x] Fish_Pit_PumiceFish
-- [ ] Fish_Pit_Garibaldi
-- [ ] Fish_Pit_SpikeSalmon
-- [ ] Fish_Pit_Icefish
-- [ ] Fish_Pit_Rattail
-- [ ] Fish_Pit_Lanternfish
-- [ ] Fish_Pit_Loosejaw
-- [ ] Fish_Pit_Rockfish
-- [ ] Fish_Pit_Mandarinfish
-- [ ] Fish_Pit_Leedsichthys
-- [ ] Fish_Pit_Remora
-- [ ] Fish_Pit_BlackSwallower
-- [ ] Fish_Pit_Earthshine
-- [ ] Fish_Pit_Owlfish
+- [x] Fish_Pit_Garibaldi
+- [x] Fish_Pit_SpikeSalmon
+- [x] Fish_Pit_Icefish
+- [x] Fish_Pit_Rattail
+- [x] Fish_Pit_Lanternfish
+- [x] Fish_Pit_Loosejaw
+- [x] Fish_Pit_Rockfish
+- [x] Fish_Pit_Mandarinfish
+- [x] Fish_Pit_Leedsichthys
+- [x] Fish_Pit_Remora
+- [x] Fish_Pit_BlackSwallower
+- [x] Fish_Pit_Earthshine
+- [x] Fish_Pit_Owlfish
 - [x] Fish_Pit_Jewelfish
-- [ ] Fish_Pit_PhoenixFish
+- [x] Fish_Pit_PhoenixFish
 - [ ] Fish_Pit_Titanichthys
 - [ ] Fish_Pit_AsphaltSturgeon
 - [ ] Fish_Pit_ChoirmasterAngler
