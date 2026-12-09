@@ -11266,7 +11266,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PillCrab</defName>
     <label>pill crab</label>
-    <description>A small round crab, white as a pill, its shell dotted with little round knobs in the colours of pills and lozenges, that potters about the drowned chemist's shop by day under the counter.\n\nFound nowhere but the cesspit. Clean and a little bitter. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <description>A small round crab, white as a pill, its shell dotted with little round knobs in the colours of pills and lozenges, that potters about the drowned chemist's shop by day under the counter. It brings divers the weighing machine's little printed cards: their weight, and their fortune.\n\nFound nowhere but the cesspit. Clean and a little bitter. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PillCrab</texPath>
     </graphicData>
@@ -19120,6 +19120,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>the right drawer</label>
         <description>A great blue whale read the labels on the drawers of the drowned chemist's shop one by one and found the right one for me, as if it had always known what was wrong.</description>
         <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Fortune</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my weight and my fortune</label>
+        <description>A crab brought me a little card from the weighing machine in the drowned chemist's shop, with my weight on one side and my fortune on the other, and the fortune came true at once.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

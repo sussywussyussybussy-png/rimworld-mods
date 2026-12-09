@@ -28,10 +28,15 @@
 //    (rightDrawer), it goes along the wall of drawers looking for the right one for each diver within WhaleReach, and
 //    finds it: each of them is given a remedy, a fresh one if any (PitLog.remediesGiven), an OS_PitRemedy, and
 //    OS_PitThought_RightDrawer (+4). It is the quickest way through the sixteen.
+//  - YOUR WEIGHT AND YOUR FORTUNE (round 896). By day a diver who comes within CardReach of a pill crab, once a dive
+//    (weighed), is brought a little printed card from the weighing machine in the corner: their weight in stones and
+//    pounds, and one of Fortunes, which comes true at once (more rest, more recreation, or a remedy in their pocket).
+//    OS_PitThought_Fortune (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -52,6 +57,21 @@ namespace OpenSeas
         public const float TintReach = 2f, TintSight = 0.5f;
         public const int TintTicks = 30000;
         public const float WhaleReach = 6f;
+        public const string CrabDef = "Fish_Pit_PillCrab";
+        public const float CardReach = 1.5f, FortuneRest = 0.3f, FortuneJoy = 0.3f;
+
+        // "fortune|what comes true": 0 rest, 1 recreation, 2 a remedy.
+        public static readonly string[] Fortunes =
+        {
+            "You will sleep tonight as you have not slept since you were small.|0",
+            "A weight will be lifted from you. Not this one.|0",
+            "Rest is coming, and it is closer than you think.|0",
+            "Something will make you laugh when you least expect it.|1",
+            "You have a cheerful nature and should indulge it.|1",
+            "Good company will find you before the day is out.|1",
+            "Look in your pocket.|2",
+            "What you need is already on its way to you.|2",
+        };
 
         // "name|what it is for": sixteen remedies for things nobody has ever had.
         public static readonly string[] Remedies =
@@ -87,6 +107,7 @@ namespace OpenSeas
             ClearHead(map, mem);
             Tint(map, mem);
             if (!mem.rightDrawer) RightDrawer(map, mem);
+            Fortune(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -103,6 +124,42 @@ namespace OpenSeas
                 mem.dispenseNear.Remove(p.thingIDNumber);
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- your weight and your fortune (round 896)
+        static void Fortune(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.weighed.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, CardReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.weighed.Add(p.thingIDNumber);
+                string f = Fortunes.RandomElement();
+                int k = f.IndexOf('|');
+                int what = k < 0 ? 1 : (int)(f[k + 1] - '0');
+                if (k >= 0) f = f.Substring(0, k);
+                if (what == 0 && p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += FortuneRest;
+                else if (what == 1 && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FortuneJoy;
+                else if (what == 2)
+                {
+                    ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(RemedyDef);
+                    if (td != null)
+                    {
+                        Thing t = ThingMaker.MakeThing(td);
+                        if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    }
+                }
+                float kg = p.GetStatValue(StatDefOf.Mass);
+                int lb = Mathf.RoundToInt(kg * 2.2046f);
+                PitThoughts.Give(p, "OS_PitThought_Fortune");
+                MoteMaker.ThrowText(c.DrawPos, map, "*a card*", 4f);
+                Messages.Message("A pill crab came out from under the counter of the drowned chemist's shop holding up a little printed card in one claw, the kind the brass weighing machine in the corner gives out for a penny, and gave it to " + p.LabelShort + ", though nobody had stood on the machine. On one side: " + (lb / 14) + " stone " + (lb % 14) + " lb. On the other: \"" + f + "\" It came true at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
