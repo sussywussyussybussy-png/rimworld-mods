@@ -11599,6 +11599,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TypeCrab</defName>
+    <label>type crab</label>
+    <description>A small grey crab the colour of lead type, that scuttles about the drowned printing works by day carrying a single lead letter in one claw, back to front, and putting it down somewhere else.\n\nFound nowhere but the cesspit. Sweet, with a faint mineral edge. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TypeCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_InkJelly</defName>
+    <label>ink jelly</label>
+    <description>A black jelly that trails long black ribbons of ink behind it like smoke, drifting along the drowned printing works by day and leaving the water dark where it has been.\n\nFound nowhere but the cesspit. Light; it stains the fingers. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InkJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GalleySnail</defName>
+    <label>galley snail</label>
+    <description>A snail with a round shell the dull grey of a printer's galley, swirled faintly like a smudge of ink, that creeps along the benches of the drowned printing works by day.\n\nFound nowhere but the cesspit. Tender, and a little salty. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GalleySnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PressSquid</defName>
+    <label>press squid</label>
+    <description>An iron-grey squid that comes out at night in the drowned printing works and hangs over the presses, opening and closing its arms with a slow clank, like a platen coming down.\n\nFound nowhere but the cesspit. Firm and dense. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PressSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ProofCuttle</defName>
+    <label>proof cuttle</label>
+    <description>A pale cuttlefish banded across with black lines like the lines of a printed page, that comes out at night in the drowned printing works; look closely and every line is tiny letters, all of them back to front, and held up to a mirror it reads.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ProofCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GuillotineShark</defName>
+    <label>guillotine shark</label>
+    <description>A steel-grey shark, long and straight as a blade, with a pale belly, that hunts the drowned printing works at night, fast and straight, like the guillotine coming down on a stack of paper.\n\nFound nowhere but the cesspit. Firm and clean, cut in neat slices. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GuillotineShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BroadsheetWhale</defName>
+    <label>broadsheet whale</label>
+    <description>A vast pale whale, off-white as newsprint and spotted grey all over like a page smudged with ink, very rarely in the drowned printing works, as big as a newspaper unfolded across a whole room.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned printing works, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BroadsheetWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -19906,6 +19990,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 930: the drowned printing works (PitPrinter) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PrintingPress</defName>
+    <label>drowned printing press</label>
+    <description>An iron hand press gone to rust, with an arched head cast with a crown and a date, a long bed run out on its rails, a forme of lead type locked in it, an ink slab and a roller beside it and a heavy bar to pull. There is a headline in the forme, set in type on the night the water came, and never printed.\n\nA diver who stands at it a while can ink it and pull the bar, and print it at last. A different headline for every diver; the colony remembers every one it has printed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PrintingPress</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Printed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>printed a headline</label>
+        <description>I pulled the bar on a drowned printing press and it printed a headline that had been waiting in the type since the water came. Good news, the kind nobody got to read. Somebody has read it now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Printworks</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitPrintworksBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Slate</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_PrintingPress</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Printworks</defName>
+    <label>the drowned printing works</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Printworks</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 920: the drowned telephone exchange (PitExchange) -->
   <!-- round 929: a candlestick telephone from the drowned exchange, given at the last call (PitExchange, Building_PitHomeTelephone); not built, only given -->
   <ThingDef ParentName="BuildingBase">

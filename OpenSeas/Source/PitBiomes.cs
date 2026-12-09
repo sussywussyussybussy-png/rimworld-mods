@@ -227,6 +227,8 @@ namespace OpenSeas
                 A("Fish_Pit_CornetCrab", "Fish_Pit_SheetMusicJelly", "Fish_Pit_BenchSnail"), A("Fish_Pit_BatonSquid", "Fish_Pit_CymbalCuttle", "Fish_Pit_TubaShark")),
             new PitBiome(9, -1, "Exchange", "the drowned telephone exchange", "A telephone exchange, sunk whole: a long room of switchboards gone green, with brass jacks in rows and the cords still plugged in, high stools in front of them with headsets hanging off the backs, little lamps over every jack, a supervisor's desk on a dais, and a wall of directories swollen to twice their size. Now and then, somewhere along the boards, a lamp lights, and a bell rings, and nobody answers it.",
                 A("Fish_Pit_JackCrab", "Fish_Pit_CordJelly", "Fish_Pit_BakeliteSnail"), A("Fish_Pit_DialSquid", "Fish_Pit_LampCuttle", "Fish_Pit_PartyLineShark")),
+            new PitBiome(9, -1, "Printworks", "the drowned printing works", "A newspaper's printing works, sunk whole: a long room of iron hand presses gone to rust, type cases of tiny lead letters in shallow drawers, rollers and ink slabs, a guillotine with its blade up, bales of soaked paper, and on the imposing stone the last edition, half set. The ink has never quite washed out of the water here; it hangs in it in slow black ribbons.",
+                A("Fish_Pit_TypeCrab", "Fish_Pit_InkJelly", "Fish_Pit_GalleySnail"), A("Fish_Pit_PressSquid", "Fish_Pit_ProofCuttle", "Fish_Pit_GuillotineShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -416,6 +418,7 @@ namespace OpenSeas
             { "Tailor", "Fish_Pit_BoltWhale" },
             { "Bandstand", "Fish_Pit_EuphoniumWhale" },
             { "Exchange", "Fish_Pit_TrunkCallWhale" },
+            { "Printworks", "Fish_Pit_BroadsheetWhale" },
         };
 
         // The rare visitor of this place, or null.

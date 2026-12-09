@@ -196,12 +196,11 @@ What it means for the build:
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home),
     the drowned telephone exchange (920, built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once;
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home), and next
-    **the drowned printing works** (930, to build, `PitPrinter.cs`: a print shop sunk whole, with a long room of iron presses gone to rust,
+    **the drowned printing works** (930, being built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; still to come: a print shop sunk whole, with a long room of iron presses gone to rust,
     type cases of tiny lead letters in drawers, rollers and ink slabs, a guillotine, bales of soaked paper and the day's last edition half
     printed; by day type crabs carrying single letters about, an ink jelly trailing black, and a galley snail with a page of set type on its
     back; by night a press squid that clanks, a proof cuttle that shows a page in reverse, and the guillotine shark, which hunts; very rarely
-    the broadsheet whale, the size of a newspaper unfolded. Ideas: sixteen headlines the paper never printed, printed at last, one for each
-    diver who sets one at a press; type crabs spelling out a warning; an ink jelly blacking out a diver so hunters lose them; a stop-press;
+    the broadsheet whale, the size of a newspaper unfolded. Ideas: sixteen headlines the paper never printed; type crabs spelling out a warning; an ink jelly blacking out a diver so hunters lose them; a stop-press;
     the proof cuttle's mirror writing; finished at 939 with the last edition, and a little hand press for home).
     Strike as built and add more.
 
@@ -1116,6 +1115,11 @@ What it means for the build:
 - The proof cuttle shows a page in mirror writing; a diver who reads it learns where the stairs are.
 - The guillotine shark, which hunts in straight lines only.
 - The finale at 939: the last edition, and a little hand press for home that prints a colony newsletter every week.
+- The galley snail carries a page of set type; a diver who reads it backwards learns one of the headlines without a press.
+- The press squid's clank covers footsteps: divers near it are heard less by anything hunting.
+- A misprint: now and then a headline comes out wrong, and it is funnier than the right one (a better thought).
+- The compositor's stick: a small item that lets a diver set one headline anywhere on the layer.
+- The newsboy's cry: a voice in the dark calling out the headlines the colony has printed so far.
 
 ## Done
 
@@ -3023,3 +3027,7 @@ THE LAST CALL: the drowned telephone exchange is finished. Once the colony has p
 Every hunt on the layer ends, the divers' recreation is filled, every colonist gets "the last call" (+6 there, +3 elsewhere), a letter arrives, and a diver is given a candlestick telephone (new art). From then on nothing hunts in the exchange.
 The candlestick telephone rings every day at noon. The nearest awake colonist in its room picks up: a colonist who is away rings to talk (both get +2), or else one of the exchange's old calls comes through.
 Next stratum named: the drowned printing works (930 to 939).
+
+### Round 930, The drowned printing works
+A new stratum, the drowned printing works: a sunken newspaper works with ink-black boards (new floor), three rusted iron hand presses a layer (new feature art, three variants), and seven new creatures with art. By day: type crab, ink jelly, galley snail. By night: press squid, proof cuttle, and the guillotine shark, which hunts. Very rarely: the broadsheet whale.
+A headline printed: a diver who stands at a press a while (3 looks, "*clank*", "*inking*") finds a headline set in type on the night the water came and prints it at last. Sixteen headlines, new ones first, remembered by the colony; recreation and "printed a headline" (+3). Once a dive each diver.
