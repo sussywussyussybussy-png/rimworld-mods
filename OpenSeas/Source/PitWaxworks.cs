@@ -48,6 +48,16 @@
 //    goes by turns its head to watch it, and the faded cards at their feet come up clear in its pale light: every diver
 //    on the layer reads one, one each, one the colony has not named yet if any (the quickest way through the sixteen).
 //    NameJoy and OS_PitThought_Named for each.
+//  - THE LAST FIGURE (round 949, the waxworks finished). When the colony has named all sixteen figures
+//    (PitLog.figuresNamed), the next time a diver is on the layer the workshop door at the back of the gallery opens by
+//    itself, and on the bench there is the last figure, the one that was still being made on the night the water came,
+//    and its face is finished now, and it is the face of the diver who came in first. Every hunt on the layer ends;
+//    every diver there has their recreation filled; every colonist has OS_PitThought_LastFigure (+6 there, +3
+//    elsewhere); a letter; and that diver is given a little wax figure of themselves, OS_PitHomeFigure
+//    (Building_PitHomeFigure, new art), which keeps their name: every evening at Building_PitHomeFigure.WatchHour
+//    everyone awake in its room gets OS_PitThought_WaxLikeness (+2), or, if the one it is of has died, its second
+//    stage (+4), for having their likeness still. From then on nothing hunts in the waxworks (PitWaxworks.Closed, in
+//    PitHunt). PitLog.waxworksClosed. ErrorOnce 81224232.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -79,6 +89,7 @@ namespace OpenSeas
         public const string SnailDef = "Fish_Pit_SealSnail";
         public const float SnailReach = 1.5f, SealReach = 8f;
         public const float WhaleReach = 6f;
+        public const string HomeDef = "OS_PitHomeFigure";
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -110,6 +121,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.waxworksClosed && fin.figuresNamed.Count >= Figures.Length) { LastFigure(map, fin); return; }
             if (PitBiomes.NightNow()) { Likeness(map, mem); Mould(map, mem); }
             if (!mem.curtainWarned) CurtainWarn(map, mem);
             if (!mem.effigySeen) Effigy(map, mem);
@@ -133,6 +146,49 @@ namespace OpenSeas
                 mem.figuredBy.Add(p.thingIDNumber);
                 NameFigure(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last figure (round 949)
+        static void LastFigure(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.waxworksClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWaxworks.LastFigure: " + e, 81224232); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastFigure", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Building_PitHomeFigure fig = t as Building_PitHomeFigure;
+                if (fig != null) fig.SetSubject(by);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last figure*", 6f);
+            Find.LetterStack.ReceiveLetter("The last figure", col + " has named every figure in the gallery of the drowned waxworks now, all fifteen of them that had faces, from Captain Ada Merriweather to Little Tom Lantern, and somebody remembers every one of them again.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the door of the workshop at the back of the gallery opened by itself, and on the bench, under a lamp, there was the last figure, the one that was still being made on the night the water came, whose face nobody had ever seen. It was finished now. It was " + by.LabelShort + ".\n\nNot a likeness. " + by.LabelShort + ", exactly, down to the way they stand, in wax, with a card at its feet that said their name, and under it, in a careful hand: who came down here, and remembered us.\n\nEvery figure in the gallery turned its head to look. The curtain of the chamber of horrors was drawn back and tied, and the curtain shark lay along the bottom of it and did not hunt anyone. And on the bench beside the last figure there was a little one, no bigger than a doll, of " + by.LabelShort + " too, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it keeps watch.\n\nThe waxworks is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.waxworksClosed;
         }
 
         // ---------------------------------------------------------------- a figure named (round 940)
@@ -379,6 +435,77 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A little wax figure from the drowned waxworks, at home (round 949): it is of the diver who found the last figure,
+    // and keeps their name; every evening at WatchHour everyone awake in its room is glad to have their likeness, and
+    // gladder still if they have died.
+    public class Building_PitHomeFigure : Building
+    {
+        public const int WatchHour = 20;
+        int lastDay = -1, evenings, subjectId = -1;
+        string subjectName;
+
+        public void SetSubject(Pawn p)
+        {
+            if (p == null) return;
+            subjectId = p.thingIDNumber;
+            subjectName = p.LabelShort;
+        }
+
+        public override string Label
+        {
+            get { return string.IsNullOrEmpty(subjectName) ? base.Label : "little wax " + subjectName; }
+        }
+
+        bool SubjectAlive()
+        {
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) if (c.thingIDNumber == subjectId) return true;
+            return false;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeFigureDay", -1);
+            Scribe_Values.Look(ref evenings, "osHomeFigureEvenings", 0);
+            Scribe_Values.Look(ref subjectId, "osHomeFigureSubjectId", -1);
+            Scribe_Values.Look(ref subjectName, "osHomeFigureSubjectName", null);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != WatchHour) return;
+                lastDay = day;
+                evenings++;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                bool alive = subjectId < 0 || SubjectAlive();
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_WaxLikeness", alive ? 0 : 1);
+                    there.Add(p.LabelShort);
+                }
+                string who = string.IsNullOrEmpty(subjectName) ? "somebody" : subjectName;
+                MoteMaker.ThrowText(DrawPos, Map, "*" + who + "*", 4f);
+                if (there.Count > 0) Messages.Message(alive ? "The little wax " + who + " from the drowned waxworks kept watch over the room this evening, as it does, and " + string.Join(", ", there.ToArray()) + " said goodnight to it." : "The little wax " + who + " from the drowned waxworks kept watch over the room this evening, as it does, and " + string.Join(", ", there.ToArray()) + " stopped in front of it, and remembered " + who + ", and were glad to have their likeness still.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little wax figure: " + e, 81224232); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = (string.IsNullOrEmpty(subjectName) ? "A little wax figure." : "A little wax figure of " + subjectName + (subjectId >= 0 && !SubjectAlive() ? ", who is gone now." : ".")) + "\nEvenings it has kept watch: " + evenings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -197,15 +197,17 @@ What it means for the build:
     the drowned telephone exchange (920, built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once;
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home),
     the drowned printing works (930, built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; 937 the stop press late at night, when every press stops at once and every hunter goes to see what the news is; 938 the broadsheet whale, which turns over the works like a page so that every diver reads a headline off it;
-    finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home), and next
-    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; 945 a mould squid setting a hunter fast in a plaster cast; 946 the figures' glass eyes, which all turn to look at whatever starts a hunt, and forewarn the diver; 947 a seal snail pressed to a figure's faded card, which comes up clear; 948 the effigy whale going by, which every figure turns to watch, so that every diver reads a card; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
-    wax figures of people nobody remembers any more, kings and murderers and a famous swimmer, their faces gone soft and running, glass
-    eyes in a tray, a chamber of horrors behind a curtain and a workshop at the back where the heads were made; by day wick crabs with
-    a little flame on their backs, a drip jelly, and a seal snail with a shell like a blob of sealing wax; by night a mould squid, a
-    likeness cuttle that takes a diver's face, and the curtain shark, which hunts from behind the chamber's curtain; very rarely the
-    effigy whale. Ideas: sixteen figures whose names were lost; 
-    finished at 949 with the last figure named, and a
-    little wax figure of a colonist for home).
+    finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home),
+    the drowned waxworks (940, built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; 945 a mould squid setting a hunter fast in a plaster cast; 946 the figures' glass eyes, which all turn to look at whatever starts a hunt, and forewarn the diver; 947 a seal snail pressed to a figure's faded card, which comes up clear; 948 the effigy whale going by, which every figure turns to watch, so that every diver reads a card;
+    finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
+    **the drowned fire station** (950, to build, `PitFireStation.cs`: a fire station sunk whole, red quarry tiles, a brass pole coming down
+    through a hole in the ceiling from the dormitory above, a fire engine with its ladder up and its brass all gone green, hoses in coils,
+    buckets on hooks, helmets on pegs, a great alarm bell on the wall and the day book open on the watch-room desk; by day hydrant crabs,
+    a helmet jelly like a brass fireman's helmet, and a bucket snail; by night a hose squid, an ember cuttle that glows like a coal, and
+    the alarm shark, which hunts; very rarely the engine whale, red and brass. Ideas: sixteen rescues written up in the day book that
+    nobody was ever thanked for, read at last and thanked; sliding down the pole (a diver who does it is somewhere else in a moment);
+    the alarm bell, which every hunter turns towards; the hoses, which wash a hunter back; the ember cuttle warming a cold diver; the
+    ladder up out of reach; finished at 959 with the last rescue, and a little brass fire bell for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1171,6 +1173,13 @@ What it means for the build:
 - Wax seals of the town's old families, one on each figure's card, collectable as little curios.
 - The drip jelly (still only scenery): it could drip warm wax over a diver's cold hands on the chilly layer, a small comfort thought.
 - Wax flowers: the drip jelly's drips set into little flowers on the floor that a diver can pick and take home, and they never wilt.
+- The fire station: sixteen rescues written up in the day book that nobody was ever thanked for, read at last and thanked.
+- Sliding down the brass pole: a diver who does it is somewhere else on the layer in a moment.
+- The alarm bell, which every hunter turns towards when it rings.
+- The hoses, which wash a hunter back down the station.
+- The ember cuttle, glowing like a coal, warming a cold diver.
+- The ladder up out of reach of anything that cannot climb.
+- The finale at 959: the last rescue, and a little brass fire bell for home.
 
 ## Done
 
@@ -3152,3 +3161,9 @@ The seal: by day a diver who comes within 1.5 cells of a seal snail, with a wax 
 
 ### Round 948, The effigy
 The effigy: the first time in a dive that a diver comes within 6 cells of the effigy whale, it goes by along the gallery and every wax figure turns its head to watch it. Every diver on the layer reads a figure's card: one each, new ones first, counting towards the sixteen, with recreation and "named a wax figure" (+3).
+
+### Round 949, The last figure
+THE LAST FIGURE: the drowned waxworks is finished. Once the colony has named all 16 figures, the next time a diver is on the layer the workshop door opens by itself and the last figure is on the bench, finished, with the face of the first diver there.
+Every hunt on the layer ends, the divers' recreation is filled, every colonist gets "the last figure" (+6 there, +3 elsewhere), a letter arrives, and that diver is given a little wax figure of themselves (labelled "little wax NAME"). From then on nothing hunts in the waxworks.
+The little wax figure keeps watch every evening at 20:00: everyone awake in its room gets +2; if the colonist it is of has died, it becomes "their likeness, still" (+4).
+Next stratum named: the drowned fire station (950 to 959).

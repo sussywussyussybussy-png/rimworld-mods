@@ -20075,6 +20075,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <!-- round 940: the drowned waxworks (PitWaxworks) -->
+  <!-- round 949: a little wax figure of a diver, given at the last figure (PitWaxworks, Building_PitHomeFigure); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeFigure</defName>
+    <label>little wax figure</label>
+    <description>A wax figure no bigger than a doll, on a little plinth with a card at its feet, of the diver who found the last figure in the drowned waxworks: exactly them, down to the way they stand, with glass eyes that seem to follow you round the room. The card says their name, and under it, in a careful hand: who came down here, and remembered us.\n\nEvery evening it keeps watch over the room it stands in, and everyone there is glad of it; and if the one it is of is ever gone, gladder still to have their likeness.</description>
+    <thingClass>OpenSeas.Building_PitHomeFigure</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeFigure</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastFigure</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last figure</label>
+        <description>They say the last figure in the drowned waxworks was finished at last, and it was one of us, and every figure in the gallery turned to look. There is a little wax one of them at home now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last figure</label>
+        <description>The workshop door opened by itself and the last figure in the drowned waxworks was on the bench, finished, and it was one of us, exactly, and its card said: who came down here, and remembered us. I was there.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WaxLikeness</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the little wax figure</label>
+        <description>The little wax figure from the drowned waxworks kept watch over the room this evening. I said goodnight to it. It is a good likeness.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>their likeness, still</label>
+        <description>The little wax figure from the drowned waxworks is of somebody who is gone now. I stood in front of it this evening and remembered them. I am glad we have their likeness still.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_WaxFigure</defName>
     <label>drowned wax figure</label>

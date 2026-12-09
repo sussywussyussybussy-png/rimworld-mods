@@ -61,6 +61,7 @@ namespace OpenSeas
         public List<string> figuresNamed = new List<string>();                        // wax figures named at the drowned waxworks, ever (round 940)
         public List<string> headlinesPrinted = new List<string>();                    // headlines printed at the drowned printing works, ever (round 930)
         public List<string> callsPut = new List<string>();                            // calls put through at the drowned telephone exchange, ever (round 920)
+        public bool waxworksClosed;                                                   // every figure named: the last figure (round 949)
         public bool printworksClosed;                                                 // every headline printed: the last edition (round 939)
         public bool exchangeClosed;                                                   // every call put through: the last call (round 929)
         public bool bandstandClosed;                                                  // every tune heard: the last tune (round 919)
@@ -231,6 +232,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref bandstandClosed, "osPitLogBandstandClosed", false);
             Scribe_Values.Look(ref exchangeClosed, "osPitLogExchangeClosed", false);
             Scribe_Values.Look(ref printworksClosed, "osPitLogPrintworksClosed", false);
+            Scribe_Values.Look(ref waxworksClosed, "osPitLogWaxworksClosed", false);
             Scribe_Collections.Look(ref callsPut, "osPitLogCallsPut", LookMode.Value);
             if (callsPut == null) callsPut = new List<string>();
             Scribe_Collections.Look(ref headlinesPrinted, "osPitLogHeadlinesPrinted", LookMode.Value);
