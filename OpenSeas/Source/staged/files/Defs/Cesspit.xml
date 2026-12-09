@@ -11158,7 +11158,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KnickerbockerShark</defName>
     <label>knickerbocker shark</label>
-    <description>A tall-finned shark, strawberry pink with a cream belly and chocolate-brown tips to its fins, like a knickerbocker glory, that hunts the drowned ice-cream parlour at night, and is the only thing there that is not sweet.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <description>A tall-finned shark, strawberry pink with a cream belly and chocolate-brown tips to its fins, like a knickerbocker glory, that hunts the drowned ice-cream parlour at night, and is the only thing there that is not sweet. Though it has a sweet tooth: hold out a cone and it will take that instead.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnickerbockerShark</texPath>
     </graphicData>

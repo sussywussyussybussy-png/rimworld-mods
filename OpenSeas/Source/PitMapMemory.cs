@@ -180,6 +180,7 @@ namespace OpenSeas
         public Dictionary<int, int> sprinkledUntil = new Dictionary<int, int>(); // diver -> speckled until (tick)
         public bool sundaeShared;                                               // round 873: a sundae crab has brought the sundae, this dive
         public List<int> smoothed = new List<int>();                            // round 874: divers a scoop cuttle has smoothed over, this dive
+        public Dictionary<int, int> sharkFedUntil = new Dictionary<int, int>(); // round 875: diver -> left be by the knickerbocker shark until (tick)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -617,6 +618,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref sundaeShared, "osSundaeShared", false);
             Scribe_Collections.Look(ref smoothed, "osSmoothed", LookMode.Value);
             if (smoothed == null) smoothed = new List<int>();
+            Scribe_Collections.Look(ref sharkFedUntil, "osSharkFedUntil", LookMode.Value, LookMode.Value);
+            if (sharkFedUntil == null) sharkFedUntil = new Dictionary<int, int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

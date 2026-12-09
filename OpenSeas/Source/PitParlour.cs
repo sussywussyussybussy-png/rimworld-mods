@@ -25,6 +25,9 @@
 //  - SMOOTHED OVER (round 874). At night a hurt diver within SmoothReach of a scoop cuttle, once a dive (smoothed),
 //    has every open wound smoothed over the way the cuttle smooths the tubs: each heals by SmoothHeal, and
 //    OS_PitThought_SmoothedOver (+2).
+//  - A CONE FOR THE SHARK (round 875). When the knickerbocker shark would turn on a diver carrying a cone
+//    (OS_PitIceCream), it takes the cone instead, the whole of it, and leaves that diver be for ConeTicks
+//    (sharkFedUntil); PitParlour.ConedOff, per pair, in PitHunt. A diver with no cone left is fair game.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -50,6 +53,7 @@ namespace OpenSeas
         public const int SundaeDivers = 3, SundaeCones = 2;
         public const string CuttleDef = "Fish_Pit_ScoopCuttle";
         public const float SmoothReach = 2f, SmoothHeal = 6f;
+        public const int ConeTicks = 15000;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -216,6 +220,30 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             int until;
             return mem != null && mem.sprinkledUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
+        // ---------------------------------------------------------------- a cone for the shark (round 875)
+        public static bool ConedOff(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            int now = Find.TickManager.TicksGame, until;
+            if (mem.sharkFedUntil.TryGetValue(d.thingIDNumber, out until) && now < until) return true;
+            if (d.inventory == null) return false;
+            Thing cone = null;
+            foreach (Thing t in d.inventory.innerContainer) if (t.def.defName == ConeDef) { cone = t; break; }
+            if (cone == null) return false;
+            string flav = cone.stackCount > 1 ? "one of " + d.LabelShort + "'s cones" : d.LabelShort + "'s last cone";
+            cone.SplitOff(1).Destroy();
+            mem.sharkFedUntil[d.thingIDNumber] = now + ConeTicks;
+            if (f.Spawned) MoteMaker.ThrowText(f.DrawPos, map, "*crunch*", 4f);
+            Messages.Message("The knickerbocker shark came up out of the dark of the drowned ice-cream parlour for " + d.LabelShort + ", and stopped, and looked at the cone, and took " + flav + " instead, the whole of it, wafer and all, in one bite. It will leave them be for a few hours. It does not take an empty hand.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+            return true;
         }
 
         // ---------------------------------------------------------------- brain freeze (round 871)
