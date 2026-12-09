@@ -4676,3 +4676,7 @@ until they are centred, a sagger malleefowl that keeps its mound at the right he
 against the kiln's breath, a kiln clouded leopard that opens its jaws like a kiln door and lies by the warm bricks like a
 cat on a firing night (the hunter), and, very rarely, a bottle-kiln gigantopithecus glowing from inside like a kiln at
 full fire. Every feature works as before; the defNames stay. Ways: Venom, Shed, Ink, Shy, Alarm, Scald.
+
+### Redesign 42 (9 Dec), the drowned smithy made over
+
+The drowned smithy's crab, jelly, snail, eel, cuttle, shark and whale were the same seven bodies as every other floor, so they are now seven new kinds. The anvil bellbird is a white bird whose call clangs like a hammer on an anvil, and it raises the alarm. The bellows prairie chicken booms at the cold forge with orange neck sacs blown up like coals, and it dazzles. The horseshoe gecko curls on the door the right way up for luck, and it drops its tail. The tongs dobsonfly holds hunters in jaws like tongs, and it grips. The quench desman is a cold, wet water mole from the trough, and its bite chills. The farrier rattlesnake hunts by heat and strikes like a hammer on a nail, with a venomous bite. Very rarely the shire brontotherium, a thunder beast with feathered feet, comes in to be shod. The defNames, the ring, bellows, luck, tongs, quench, shod and shire features and their numbers are unchanged; only the bodies, words, stats, attacks, ways and art changed.

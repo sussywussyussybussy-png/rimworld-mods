@@ -314,8 +314,8 @@ namespace OpenSeas
                     seen *= PitWeather.InTheMist(d, f, map);                                              // in a cloud alpaca's sea-fret (round 994)
                     seen *= PitGarage.Goggles(d, f, map);                                                 // a goggle tree frog flashes its eyes at the hunters, at night (round 1015)
                     seen *= PitPottery.Caked(d, f, map);                                                  // slip caked over its eyes by a slip archerfish (round 1043)
-                    seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench cuttle (round 1055)
-                    seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier shark, clanking (round 1056)
+                    seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench desman (round 1055)
+                    seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier rattlesnake, clanking (round 1056)
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in a smoke jelly's smoke (round 1092)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
@@ -359,7 +359,7 @@ namespace OpenSeas
                     if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor mandrill respects the town's own stamp (round 1002)
                     if (PitBoatyard.SealedBehind(d, f, map)) continue;      // caulking termites have caulked the way behind them, against hunters further off (round 1027)
                     if (PitMill.InTheChaff(f, map)) continue;               // a chaff quelea flock went up round it and it lost them (round 1031)
-                    if (PitSmithy.Lucky(d, f, map)) continue;               // a horseshoe snail's luck, used up the first time it is needed (round 1051)
+                    if (PitSmithy.Lucky(d, f, map)) continue;               // a horseshoe gecko's luck, used up the first time it is needed (round 1051)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

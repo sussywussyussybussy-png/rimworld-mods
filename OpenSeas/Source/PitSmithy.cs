@@ -1,41 +1,42 @@
 // THE DROWNED SMITHY (round 1050), a stratum below the unbottom. A village smithy sunk whole: a forge with its fire
 // out, an anvil on its elm block (OS_PitFeature_Anvil), a quenching trough, bellows, tongs and hammers on the wall, a
 // horseshoe nailed over the door, a cobbled floor gone black with scale (OS_PitSmithyCobbles), and on a nail by the
-// forge sixteen jobs chalked on slates and never done, each with a name. By day anvil crabs, bellows jellies and
-// horseshoe snails; at night tongs eels, quench cuttles, and the farrier shark, which hunts. Very rarely the shire
-// whale.
+// forge sixteen jobs chalked on slates and never done, each with a name. By day anvil bellbirds, bellows prairie
+// chickens and horseshoe geckos; at night tongs dobsonflies, quench desmans, and the farrier rattlesnake, which hunts
+// by heat. Very rarely the shire brontotherium.
+// Redesign 42 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A JOB DONE (round 1050). A diver who stands at the anvil (within Reach) JobLooks looks, once a dive each
 //    (smithedBy), reads one of Slates, one the colony has not done yet if any (PitLog.slatesDone), and does it at last
 //    on the anvil, for whoever brought it in. SmithJoy recreation and OS_PitThought_Smithed (+3). The first job the
 //    colony ever does, the anvil rings on by itself after the last stroke, a long clear note, all through the smithy.
 //    ErrorOnce 81224309 (the tick hook in PitHunt).
-//  - Luck (round 1051). By day a diver who comes within LuckReach of a horseshoe snail, once a dive each (luckyBy), finds
-//    it climbing the right way up, the way a horseshoe is hung so the luck does not run out, and picks up its luck:
+//  - Luck (round 1051). By day a diver who comes within LuckReach of a horseshoe gecko, once a dive each (luckyBy), finds
+//    it on the door curled the right way up, the way a horseshoe is hung so the luck does not run out, and picks up its luck:
 //    OS_PitLucky for a long while. The first time anything would start hunting them on any layer of the cesspit while
 //    they have it, it does not, and the luck is used up (Lucky, a per-pair skip in PitHunt that removes the hediff).
 //    Unlike the ballroom's mask, which works once on each hunter, this is one escape, carried. ErrorOnce 81224310.
-//  - Ring (round 1052). By day a diver who comes within RingReach of an anvil crab, once a dive each (rungBy), taps it,
-//    and it rings, and things answer. Every anvil on the layer rings back (a mote on each), so they can hear where the
-//    work is; and every farrier shark alive on the layer answers too, with a clang from wherever it is lying up, so they
+//  - Ring (round 1052). By day a diver who comes within RingReach of an anvil bellbird, once a dive each (rungBy), taps it,
+//    and it calls, a clang like a hammer on an anvil, and things answer. Every anvil on the layer rings back (a mote on each), so they can hear where the
+//    work is; and every farrier rattlesnake alive on the layer answers too, with a rattle from wherever it is lying up, so they
 //    can hear where the danger is. The message looks at the nearest anvil they have not yet worked at if there is one,
-//    else at the nearest farrier shark. It tells, it does not move anything. ErrorOnce 81224311.
-//  - Bellows (round 1053). When a diver does a job at an anvil (Smith) and a bellows jelly is within BellowsReach of
-//    that anvil, it breathes on the cold forge, and the coal at its heart lights it, and the forge draws up white-hot
+//    else at the nearest farrier rattlesnake. It tells, it does not move anything. ErrorOnce 81224311.
+//  - Bellows (round 1053). When a diver does a job at an anvil (Smith) and a bellows prairie chicken is within BellowsReach of
+//    that anvil, it booms at the cold forge, its orange neck sacs blown up like coals, and they light it, and the forge draws up white-hot
 //    for the first time since the water came. The job comes out the best the smith ever did, and the diver goes up
 //    wanting to make something: a crafting or work inspiration if one can start (Inspired_Creativity first, else any
 //    that can), and OS_PitThought_Bellows. ErrorOnce 81224312.
-//  - Tongs (round 1054). By night a tongs eel takes hold of a hunting farrier shark that comes within TongsReach of it
-//    while a colonist is within TongsGuard of the shark, the way the smith's tongs take hold of hot iron, and holds it:
-//    a stun of TongsHold ticks. Each shark only every TongsCool ticks (tongsAt); the first hold of a dive has a message
+//  - Tongs (round 1054). By night a tongs dobsonfly takes hold of a hunting farrier rattlesnake that comes within TongsReach of it
+//    while a colonist is within TongsGuard of the snake, the way the smith's tongs take hold of hot iron, with its tong-like jaws, and holds it:
+//    a stun of TongsHold ticks. Each rattlesnake only every TongsCool ticks (tongsAt); the first hold of a dive has a message
 //    (tongsShown), the rest only a mote. ErrorOnce 81224313.
-//  - Quench (round 1055). By night a diver who comes within QuenchReach of a quench cuttle, once a dive each (quenchedBy),
+//  - Quench (round 1055). By night a diver who comes within QuenchReach of a quench desman, once a dive each (quenchedBy),
 //    is quenched like hot iron in the trough: any scald (OS_PitScald) and heatstroke goes, and they are cold to the
-//    touch for a while (OS_PitQuenched). A farrier shark hunts by the heat of a thing, the way a farrier feels for the
+//    touch for a while (OS_PitQuenched). A farrier rattlesnake hunts by the heat of a thing, the way a farrier feels for the
 //    hot shoe, so while they are quenched it sees them at QuenchSight (Quenched, a seen multiplier in PitHunt, after
 //    the slip archerfish's). ErrorOnce 81224314.
-//  - Shod (round 1056, the farrier shark's danger). A hunting farrier shark that gets within ShoeReach of a diver, each
-//    shark every ShoeCool ticks (shoeAt), brings its bite down like a farrier's hammer on a nail and shoes them: a
-//    red-hot iron shoe nailed on, OS_PitHotShod (Moving -0.25), and while it is on they clank, and every farrier shark on
+//  - Shod (round 1056, the farrier rattlesnake's danger). A hunting farrier rattlesnake that gets within ShoeReach of a diver, each
+//    snake every ShoeCool ticks (shoeAt), brings its strike down like a farrier's hammer on a nail and shoes them: a
+//    red-hot iron shoe nailed on, OS_PitHotShod (Moving -0.25), and while it is on they clank, and every farrier rattlesnake on
 //    the layer hears it and sees them at ShodSight (Shod, a seen multiplier in PitHunt after Quenched). A quenched
 //    diver is spared: cold iron will not take a shoe. The first shoeing of a dive has a message (shoeShown).
 //    ErrorOnce 81224315.
@@ -43,11 +44,11 @@
 //    up for the half-day, the way village shops shut one afternoon a week: every shoe comes off (OS_PitHotShod removed
 //    from every colonist on the layer), and every diver within ClosingReach of an anvil sits out on the bench by the
 //    door in the sun with the smith's half-day: ClosingJoy recreation and OS_PitThought_HalfDay (+3). ErrorOnce 81224316.
-//  - The shire whale (round 1058). The first time in a dive a standing diver comes within WhaleReach of it (shireSeen),
+//  - The shire brontotherium (round 1058). The first time in a dive a standing diver comes within WhaleReach of it (shireSeen),
 //    it stands in the drowned smithy like a great shire horse waiting to be shod, and every colonist on the layer takes
 //    a slate down and does a job (a slate each into slatesDone; smithedBy; SmithJoy and OS_PitThought_Smithed). Every
-//    hot shoe comes off (OS_PitHotShod), and every farrier shark on the layer comes out of its hunt to stand and shoe
-//    the whale instead, the work it was made for. One message. ErrorOnce 81224317.
+//    hot shoe comes off (OS_PitHotShod), and every farrier rattlesnake on the layer comes out of its hunt to stand and shoe
+//    it instead, the work it was made for. One message. ErrorOnce 81224317.
 //  - The last job (round 1059, the finale). When every slate is done (PitLog.slatesDone reaches Slates.Length), the next
 //    time divers are on the layer the last slate, chalked up on the night the water came, has been done in the night by
 //    nobody: a horseshoe on the anvil, still warm, with the colony's name punched round it where the nail holes are, and
@@ -180,7 +181,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Luck: " + e, 81224310); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*the right way up*", 4f);
-                Messages.Message(p.LabelShort + " found a horseshoe snail climbing the door of the drowned smithy the right way up, the way a horseshoe is hung so the luck does not run out of it, and touched its shell for luck, the way the smith's customers touched the shoe over the door. The next time something down here goes to hunt them, it will not.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " found a horseshoe gecko on the door of the drowned smithy, curled the right way up, the way a horseshoe is hung so the luck does not run out of it, and touched its back for luck, the way the smith's customers touched the shoe over the door. The next time something down here goes to hunt them, it will not.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -215,14 +216,14 @@ namespace OpenSeas
                 Pawn near = null; float bs = 999999f;
                 for (int i = 0; i < sharks.Count; i++)
                 {
-                    MoteMaker.ThrowText(sharks[i].DrawPos, map, "*clang*", 5f);
+                    MoteMaker.ThrowText(sharks[i].DrawPos, map, "*rattle*", 5f);
                     float dd = sharks[i].Position.DistanceToSquared(p.Position);
                     if (dd < bs) { bs = dd; near = sharks[i]; }
                 }
                 if (look == null) look = near;
-                string s = p.LabelShort + " tapped the shell of an anvil crab in the drowned smithy, and it rang, a long clear note like a hammer on a cold anvil, and things answered it.";
+                string s = p.LabelShort + " tapped an anvil bellbird in the drowned smithy, and it called, a single ringing clang like a hammer on a cold anvil, and things answered it.";
                 if (rang > 0) s += " " + (rang == 1 ? "The anvil rang back" : "Every anvil on the layer rang back, " + rang + " of them,") + " where the work is waiting" + (mem.smithedBy.Contains(p.thingIDNumber) ? "." : ", and " + p.LabelShort + " can go and find a job there.");
-                if (sharks.Count > 0) s += " And from somewhere out in the dark " + (sharks.Count == 1 ? "a farrier shark" : sharks.Count + " farrier sharks") + " answered too, with a clang like a shoe going on, from where " + (sharks.Count == 1 ? "it is" : "they are") + " lying up.";
+                if (sharks.Count > 0) s += " And from somewhere out in the dark " + (sharks.Count == 1 ? "a farrier rattlesnake" : sharks.Count + " farrier rattlesnakes") + " answered too, with a dry buzzing rattle like a shoe clanking, from where " + (sharks.Count == 1 ? "it is" : "they are") + " lying up.";
                 else s += " Nothing with teeth answered. The smithy is quiet.";
                 Messages.Message(s, look != null ? new LookTargets(look) : new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
@@ -240,7 +241,7 @@ namespace OpenSeas
             try { d.health.RemoveHediff(h); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Lucky: " + e, 81224310); } catch { } }
             MoteMaker.ThrowText(d.DrawPos, map, "*lucky*", 4f);
-            Messages.Message("The " + f.LabelNoCount + " turned to go after " + d.LabelShort + ", and something caught its eye the other way, and it went off after that instead. " + d.LabelShort + "'s luck from the horseshoe snail has run out now, but it held when it mattered.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The " + f.LabelNoCount + " turned to go after " + d.LabelShort + ", and something caught its eye the other way, and it went off after that instead. " + d.LabelShort + "'s luck from the horseshoe gecko has run out now, but it held when it mattered.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             return true;
         }
 
@@ -302,7 +303,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*one last ring*", 6f);
-            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 1) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier shark lay along the cold forge and did not hunt anyone. The tongs eels lay still on the rack. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 1) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier rattlesnake lay coiled on the cold forge with its rattle still, and did not hunt anyone. The tongs dobsonflies lay still on the rack among the tongs. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -314,7 +315,7 @@ namespace OpenSeas
             return log != null && log.smithyClosed;
         }
 
-        // ---------------------------------------------------------------- the shire whale (round 1058)
+        // ---------------------------------------------------------------- the shire brontotherium (round 1058)
         static void Shire(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -350,7 +351,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*ting, ting*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a great horse, waiting*", 6f);
-                Messages.Message("The shire whale came into the drowned smithy, vast and bay-brown and feathered pale about the fins like the feet of a great shire horse, and stood there, patient, the way the big horses stood in the doorway waiting to be shod, and the whole smithy came alive round it. Everyone down there took a slate off the nail and did a job: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : "") + " Every hot shoe came off." + (stood > 0 ? " And the farrier sharks left off hunting and came and shod the whale instead, ting, ting, ting, the work they were made for." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The shire brontotherium came into the drowned smithy, vast and bay-brown, its great feet feathered pale like a shire horse's, and stood there, patient, the way the big horses stood in the doorway waiting to be shod, and the whole smithy came alive round it. Everyone down there took a slate off the nail and did a job: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : "") + " Every hot shoe came off." + (stood > 0 ? " And the farrier rattlesnakes left off hunting and came and shod the brontotherium instead, ting, ting, ting, the work they were made for." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -408,7 +409,7 @@ namespace OpenSeas
                 if (h != null) { p.health.RemoveHediff(h); cooled = true; }
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*hsssss*", 4f);
-                Messages.Message("A quench cuttle came up out of the trough of the drowned smithy and wrapped " + p.LabelShort + " in its cold, the way the smith plunged a hot shoe into the trough, and " + (cooled ? "the heat went out of them all at once in a hiss of bubbles, and " : "") + p.LabelShort + " has gone cold to the touch. The farrier sharks hunt by the heat of a thing, and for a while they will hardly be able to find " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A quench desman came up out of the trough of the drowned smithy and pressed its cold wet fur round " + p.LabelShort + ", the way the smith plunged a hot shoe into the trough, and " + (cooled ? "the heat went out of them all at once in a hiss of bubbles, and " : "") + p.LabelShort + " has gone cold to the touch. The farrier rattlesnakes hunt by the heat of a thing, and for a while they will hardly be able to find " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -421,7 +422,7 @@ namespace OpenSeas
             return hd != null && d.health.hediffSet.HasHediff(hd) ? QuenchSight : 1f;
         }
 
-        // ---------------------------------------------------------------- shod (round 1056, the farrier shark's danger)
+        // ---------------------------------------------------------------- shod (round 1056, the farrier rattlesnake's danger)
         static void Shoe(Map map, PitMapMemory mem)
         {
             HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
@@ -452,7 +453,7 @@ namespace OpenSeas
                 if (!mem.shoeShown)
                 {
                     mem.shoeShown = true;
-                    Messages.Message("A farrier shark caught up with " + p.LabelShort + " in the drowned smithy and brought its bite down like a farrier's hammer on a nail, and when it let go there was a shoe on them, red-hot iron nailed on the way the smith shod a horse. It will clank with every step until it works loose, and every farrier shark on the layer can hear it. (A diver quenched cold by a quench cuttle will not take a shoe.)", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+                    Messages.Message("A farrier rattlesnake caught up with " + p.LabelShort + " in the drowned smithy and struck like a farrier's hammer on a nail, and when it let go there was a shoe on them, red-hot iron nailed on the way the smith shod a horse. It will clank with every step until it works loose, and every farrier rattlesnake on the layer can hear it. (A diver quenched cold by a quench desman will not take a shoe.)", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
                 }
             }
         }
@@ -493,7 +494,7 @@ namespace OpenSeas
                 if (!mem.tongsShown)
                 {
                     mem.tongsShown = true;
-                    Messages.Message("A farrier shark went for " + guarded.LabelShort + " across the drowned smithy, and a tongs eel lying along the tool rack took hold of it by the tail, the way the smith's tongs take hold of a shoe out of the fire, and held it there, thrashing, while the iron cooled. The tongs eels will do that, at night, to any farrier shark that comes near them hunting.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("A farrier rattlesnake went for " + guarded.LabelShort + " across the drowned smithy, and a tongs dobsonfly lying along the tool rack took hold of it with its great crossed jaws, the way the smith's tongs take hold of a shoe out of the fire, and held it there, thrashing, while the iron cooled. The tongs dobsonflies will do that, at night, to any farrier rattlesnake that comes near them hunting.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
@@ -521,7 +522,7 @@ namespace OpenSeas
                 }
                 if (pick != null && ih.TryStartInspiration(pick, "the forge of the drowned smithy, drawing white-hot", false)) inspired = pick.label;
             }
-            Messages.Message("While " + p.LabelShort + " worked, a bellows jelly drifted over the cold forge and breathed on it, slow and deep, the way the bellows did when the smith's boy worked the handle, and the coal it carries in its heart caught the forge alight. It drew up white-hot for the first time since the water came, and the job came out the best the smith ever did." + (inspired != null ? " " + p.LabelShort + " has come away wanting to make something (" + inspired + ")." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("While " + p.LabelShort + " worked, a bellows prairie chicken strutted up to the cold forge and boomed at it, slow and deep, its orange neck sacs blown up like coals, the way the bellows did when the smith's boy worked the handle, and the glow of them caught the forge alight. It drew up white-hot for the first time since the water came, and the job came out the best the smith ever did." + (inspired != null ? " " + p.LabelShort + " has come away wanting to make something (" + inspired + ")." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 289 of 627.
+Done: 296 of 627.
 
 ### bonyfish (75)
 
@@ -156,7 +156,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_SailJelly
 - [x] Fish_Pit_ChaffJelly
 - [x] Fish_Pit_SlipJelly
-- [ ] Fish_Pit_BellowsJelly
+- [x] Fish_Pit_BellowsJelly
 - [ ] Fish_Pit_FrothJelly
 - [ ] Fish_Pit_CreamJelly
 - [ ] Fish_Pit_TwineJelly
@@ -286,7 +286,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_KeelEel
 - [x] Fish_Pit_MillraceEel
 - [x] Fish_Pit_ThrowingEel
-- [ ] Fish_Pit_TongsEel
+- [x] Fish_Pit_TongsEel
 - [ ] Fish_Pit_BungEel
 - [ ] Fish_Pit_WheyEel
 - [ ] Fish_Pit_HawserEel
@@ -339,7 +339,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_CaulkingCrab
 - [x] Fish_Pit_MillstoneCrab
 - [x] Fish_Pit_ClayCrab
-- [ ] Fish_Pit_AnvilCrab
+- [x] Fish_Pit_AnvilCrab
 - [ ] Fish_Pit_CaskCrab
 - [ ] Fish_Pit_ChurnCrab
 - [ ] Fish_Pit_HempCrab
@@ -391,7 +391,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_TarSnail
 - [x] Fish_Pit_SackSnail
 - [x] Fish_Pit_GlazeSnail
-- [ ] Fish_Pit_HorseshoeSnail
+- [x] Fish_Pit_HorseshoeSnail
 - [ ] Fish_Pit_MaltSnail
 - [ ] Fish_Pit_CurdSnail
 - [ ] Fish_Pit_OakumSnail
@@ -432,7 +432,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_PlumbLineCuttle
 - [x] Fish_Pit_HopperCuttle
 - [x] Fish_Pit_SaggerCuttle
-- [ ] Fish_Pit_QuenchCuttle
+- [x] Fish_Pit_QuenchCuttle
 - [ ] Fish_Pit_CopperCuttle
 - [ ] Fish_Pit_ButterCuttle
 - [ ] Fish_Pit_KnotCuttle
@@ -668,7 +668,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_AdzeShark
 - [x] Fish_Pit_SluiceShark
 - [x] Fish_Pit_KilnShark
-- [ ] Fish_Pit_FarrierShark
+- [x] Fish_Pit_FarrierShark
 - [ ] Fish_Pit_DraymanShark
 - [ ] Fish_Pit_MilkmaidShark
 - [ ] Fish_Pit_RopemakerShark
@@ -717,7 +717,7 @@ Done: 289 of 627.
 - [x] Fish_Pit_FigureheadWhale
 - [x] Fish_Pit_WaterwheelWhale
 - [x] Fish_Pit_BottleKilnWhale
-- [ ] Fish_Pit_ShireWhale
+- [x] Fish_Pit_ShireWhale
 - [ ] Fish_Pit_VatWhale
 - [ ] Fish_Pit_HerdWhale
 - [ ] Fish_Pit_BellWhale

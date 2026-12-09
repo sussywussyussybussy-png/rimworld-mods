@@ -340,6 +340,13 @@ namespace OpenSeas
             { "Fish_Pit_ThrowingEel", Shy },                 // a genet slips off into the dark
             { "Fish_Pit_SaggerCuttle", Alarm },              // a malleefowl's booming call
             { "Fish_Pit_KilnShark", Scald },                 // a kiln leopard's bite scalds
+            // the drowned smithy (redesign 42)
+            { "Fish_Pit_AnvilCrab", Alarm },                 // a bellbird clangs until the smithy rings
+            { "Fish_Pit_BellowsJelly", Dazzle },             // a prairie chicken flashes its orange sacs
+            { "Fish_Pit_HorseshoeSnail", Shed },             // a gecko drops its tail
+            { "Fish_Pit_TongsEel", Grip },                   // a dobsonfly's tong jaws hold
+            { "Fish_Pit_QuenchCuttle", Chill },              // a desman's bite is trough-cold
+            { "Fish_Pit_FarrierShark", Venom },              // a rattlesnake's venom
         };
 
         public static int Of(Thing t)

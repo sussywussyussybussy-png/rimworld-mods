@@ -12609,8 +12609,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AnvilCrab</defName>
-    <label>anvil crab</label>
-    <description>A heavy crab the black-grey of a smith's anvil, its shell flecked with pale scale like hammered iron, that sits on the anvil block of the drowned smithy by day and rings, very faintly, when anything touches it.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <label>anvil bellbird</label>
+    <description>A bellbird, a pigeon-sized bird pure white all over but for a bare blue-black face and throat hung with little black bristles, that perches by day in the rafters of the drowned smithy and calls, the loudest call of any bird, a single ringing clang exactly like a hammer brought down on a cold anvil; tap one and it rings, and every anvil on the layer rings back, and everything with teeth answers from wherever it is lying up. Startle one and it clangs and clangs until the whole smithy rings.\n\nFound nowhere but the cesspit. Lean and small. Found nowhere but the drowned smithy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AnvilCrab</texPath>
     </graphicData>
@@ -12621,8 +12621,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BellowsJelly</defName>
-    <label>bellows jelly</label>
-    <description>A leathery brown jelly that swells and empties slowly like a pair of forge bellows, with a glowing orange heart like a coal it is keeping alight, that drifts over the cold forge of the drowned smithy by day.\n\nFound nowhere but the cesspit. Light and smoky. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <label>bellows prairie chicken</label>
+    <description>A prairie chicken, a stout barred brown grouse with long dark feathers that stand up behind its head like horns, and on each side of its neck a bare sac it blows up into a round bright orange ball like a coal fanned red, then lets out with a deep, hollow boom like a pair of bellows; they strut and boom by day round the cold forge of the drowned smithy, and when a smith is at work one breathes its boom on the coals, and the forge draws up white-hot. Hurt one and it flashes its sacs at you, a burst of orange.\n\nFound nowhere but the cesspit. Dark, rich game. Found nowhere but the drowned smithy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellowsJelly</texPath>
     </graphicData>
@@ -12633,8 +12633,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HorseshoeSnail</defName>
-    <label>horseshoe snail</label>
-    <description>A snail with a round shell the rusty brown of an old horseshoe, that creeps up the door of the drowned smithy by day toward the horseshoe nailed over it.\n\nFound nowhere but the cesspit. Tender and earthy. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <label>horseshoe gecko</label>
+    <description>A gecko, a little soft-skinned lizard with velvety skin, pale buff banded with rust like old iron, great lidless golden eyes and toes padded so that it can run up glass, that lives by day on the door of the drowned smithy and rests there curled in a U, the right way up, like a horseshoe hung so the luck does not run out of it; a house gecko on the door is lucky, and a diver who touches it carries a little of the luck away with them. Catch it by the tail and the tail comes off in your hand, and it is gone.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned smithy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HorseshoeSnail</texPath>
     </graphicData>
@@ -12645,8 +12645,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TongsEel</defName>
-    <label>tongs eel</label>
-    <description>A long eel the dull black of forged iron, banded with paler bright metal where it has been worn, that lies across the tool rack of the drowned smithy at night and takes hold of whatever it bites like a pair of smith's tongs.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <label>tongs dobsonfly</label>
+    <description>A dobsonfly, a great long-bodied insect as long as your hand, iron-black and soft-bodied, with four big veined smoky wings folded flat over its back and, on the male, a pair of mandibles as long as its body, crossed like a smith's tongs, that comes out at night and lies along the tool rack of the drowned smithy among the real tongs; when anything comes hunting near a colonist it takes hold of it with them, the way the smith's tongs take hold of a shoe out of the fire, and holds it. What it gets hold of, it holds.\n\nFound nowhere but the cesspit. Do not eat dobsonflies. Found nowhere but the drowned smithy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TongsEel</texPath>
     </graphicData>
@@ -12657,8 +12657,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_QuenchCuttle</defName>
-    <label>quench cuttle</label>
-    <description>A slate-blue cuttlefish banded darker, as cold to the touch as the water in a quenching trough, that hangs over the trough of the drowned smithy at night, and where it passes, anything hot hisses and goes dark.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <label>quench desman</label>
+    <description>A desman, a water mole, slate-grey and sleek with waterproof fur always cold and wet, a long, flat, scaly tail, webbed hind feet and a long flexible twitching trunk of a nose, that lives in the quenching trough of the drowned smithy and comes up out of it at night; one that finds a diver presses its cold wet fur round them the way the smith plunged a hot shoe into the trough, and the heat goes out of them in a hiss of bubbles. Its bite is as cold as the trough water.\n\nFound nowhere but the cesspit. Small and fishy. Found nowhere but the drowned smithy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QuenchCuttle</texPath>
     </graphicData>
@@ -12669,8 +12669,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FarrierShark</defName>
-    <label>farrier shark</label>
-    <description>A grey shark with a pale belly and fins tipped red-hot orange like iron fresh from the fire, that hunts the drowned smithy at night, and its bite comes down like a farrier's hammer on a nail.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <label>farrier rattlesnake</label>
+    <description>A rattlesnake, a heavy pit viper, ash-grey patterned down its back in dark diamonds edged in pale, with a broad flat head, a heat-pit on each side of its face below the eye, and a rattle of hard segments at the end of its tail that buzzes like a shoe clanking; it hunts the drowned smithy at night by the heat of a thing, the way a farrier feels for the hot shoe, and strikes like a farrier's hammer on a nail. It cannot find what is cold. Its bite is venomous.\n\nFound nowhere but the cesspit. Lean and white, like chicken. Found nowhere but the drowned smithy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FarrierShark</texPath>
     </graphicData>
@@ -12681,8 +12681,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShireWhale</defName>
-    <label>shire whale</label>
-    <description>A vast bay-brown whale flecked with white, with long pale fins feathered like the hairy feet of a shire horse, very rarely in the drowned smithy, which comes slowly up to the smithy door as if to be shod, and waits.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned smithy, very rarely, below the unbottom.</description>
+    <label>shire brontotherium</label>
+    <description>A brontotherium, a thunder beast of the old world long gone, a cousin of the horse as big as an elephant, bay-brown with a forked blunt horn on its nose like a catapult and great round feet feathered with long pale hair like a shire horse's; very rarely it comes into the drowned smithy and stands there, patient, the way the big horses stood in the doorway waiting to be shod, and the whole smithy comes alive round it.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned smithy, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShireWhale</texPath>
     </graphicData>
@@ -21809,7 +21809,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitHotShod</defName>
     <label>shod with hot iron</label>
-    <description>A farrier shark in the drowned smithy brought its bite down like a hammer on a nail and left an iron shoe on this one. It is heavy, it clanks with every step, and every farrier shark on the layer can hear it until it works loose.</description>
+    <description>A farrier rattlesnake in the drowned smithy struck like a hammer on a nail and left an iron shoe on this one. It is heavy, it clanks with every step, and every farrier rattlesnake on the layer can hear it until it works loose.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.8, 0.45, 0.25)</defaultLabelColor>
     <isBad>true</isBad>
@@ -21834,7 +21834,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitQuenched</defName>
     <label>quenched</label>
-    <description>A quench cuttle in the drowned smithy wrapped this one in its cold, the way a hot shoe is plunged into the trough. They are cold to the touch, and the farrier sharks, which hunt by the heat of a thing, can hardly find them.</description>
+    <description>A quench desman in the drowned smithy pressed its cold wet fur round this one, the way a hot shoe is plunged into the trough. They are cold to the touch, and the farrier rattlesnakes, which hunt by the heat of a thing, can hardly find them.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.45, 0.6, 0.75)</defaultLabelColor>
     <isBad>false</isBad>
@@ -21853,7 +21853,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the forge drew up white-hot</label>
-        <description>A bellows jelly breathed on the cold forge in the drowned smithy, and it lit, and the job I did there came out the best the smith ever did.</description>
+        <description>A bellows prairie chicken boomed at the cold forge in the drowned smithy, and it lit, and the job I did there came out the best the smith ever did.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -21861,7 +21861,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitLucky</defName>
     <label>lucky</label>
-    <description>This one touched a horseshoe snail in the drowned smithy for luck, climbing the right way up so the luck does not run out of it. The first time something in the cesspit goes to hunt them, it will not. Then the luck is used up.</description>
+    <description>This one touched a horseshoe gecko in the drowned smithy for luck, curled the right way up so the luck does not run out of it. The first time something in the cesspit goes to hunt them, it will not. Then the luck is used up.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.35, 0.2)</defaultLabelColor>
     <isBad>false</isBad>
