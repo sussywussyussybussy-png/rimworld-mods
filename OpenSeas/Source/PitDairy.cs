@@ -13,6 +13,10 @@
 //    (churnedBy), takes a turn at the churn with it, round and round the way the crab turns, until the butter comes
 //    with the slap and thud a dairymaid listens for: ChurnXp Cooking experience (the knack of knowing when it is done)
 //    and OS_PitThought_ButterCame (+2). ErrorOnce 81224329.
+//  - The cream of the crop (round 1072). By day a diver who comes within CreamReach of a cream jelly, once a dive each
+//    (creamedBy), watches it rise slowly to the top of the water the way cream rises to the top of the pan, and comes
+//    up the same: OS_PitCreamOfTheCrop for a long while (SocialImpact +0.2), so people listen to them and are won over,
+//    the cream of the crop. It lasts long enough to bring home and use there. ErrorOnce 81224330.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -27,6 +31,8 @@ namespace OpenSeas
         public const int UnwrapLooks = 2;
         public const string ChurnDef = "Fish_Pit_ChurnCrab";
         public const float ChurnReach = 1.9f, ChurnXp = 1500f;
+        public const string CreamDef = "Fish_Pit_CreamJelly", CropDef = "OS_PitCreamOfTheCrop";
+        public const float CreamReach = 1.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -61,6 +67,8 @@ namespace OpenSeas
             {
                 try { Churn(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Churn: " + e, 81224329); } catch { } }
+                try { Cream(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Cream: " + e, 81224330); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
@@ -97,6 +105,26 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_ButterCame");
                 MoteMaker.ThrowText(c.DrawPos, map, "*slap, thud*", 4f);
                 Messages.Message(p.LabelShort + " found a churn crab turning round and round on the floor of the drowned dairy, and took a turn at the old churn beside it, round and round in time with it, the way the dairymaid did of a morning, until the butter came, with the slap and thud she used to listen for. " + p.LabelShort + " has the knack of it now, knowing when a thing is done.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the cream of the crop (round 1072)
+        static void Cream(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CropDef);
+            if (hd == null) return;
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.creamedBy.Contains(p.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, CreamDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, CreamReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.creamedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(j.DrawPos, map, "*rises to the top*", 4f);
+                Messages.Message("A cream jelly rose slowly up past " + p.LabelShort + " in the drowned dairy, thick and ivory with a buttercup heart, the way the cream rises to the top of a pan of milk left to stand overnight, and " + p.LabelShort + " has come up the same: the cream of the crop. People will listen to them, for a while, and be won over.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

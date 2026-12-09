@@ -22476,6 +22476,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1070: the drowned dairy (PitDairy) -->
+  <HediffDef>
+    <defName>OS_PitCreamOfTheCrop</defName>
+    <label>the cream of the crop</label>
+    <description>A cream jelly in the drowned dairy rose to the top of the water beside this one, the way cream rises in the pan, and they came up the same. People listen to them and are won over. It will settle in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.88, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_ButterCame</defName>
     <durationDays>1</durationDays>
