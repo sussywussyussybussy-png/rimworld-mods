@@ -44,6 +44,11 @@
 //    silence after it every hunter on the layer stops its hunt (RecoverFromState) and goes to look at the nearest press,
 //    to see what the news is (a Goto job). And there is news: a late headline set in the stop-press column, one the
 //    colony has not printed yet if any (PitLog.headlinesPrinted). ErrorOnce 81224225.
+//  - THE BROADSHEET (round 938). The first time a diver comes within WhaleReach of the broadsheet whale in a dive
+//    (broadsheetRead), it turns slowly over the works, as a newspaper is turned to the next page, and its flanks are a
+//    whole broadsheet, columns and columns of it, and every diver on the layer reads a headline off it as it goes over:
+//    one each, one the colony has not printed yet if any (the quickest way through the sixteen). PrintJoy and
+//    OS_PitThought_Printed for each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -74,6 +79,7 @@ namespace OpenSeas
         public const float StraightSight = 1.4f;
         public const int LineSlack = 1;
         public const int StopHour = 23;
+        public const float WhaleReach = 6f;
 
         // What a diver makes of a headline read back to front, when they make the wrong thing of it.
         static readonly string[] Misreads =
@@ -114,6 +120,7 @@ namespace OpenSeas
             if (mem == null) return;
             LookOut(map, mem);
             if (!mem.lineWarned) LineWarn(map, mem);
+            if (!mem.broadsheetRead) Broadsheet(map, mem);
             if (!mem.stopPressed && GenLocalDate.HourOfDay(map) == StopHour) StopPress(map, mem);
             Ink(map, mem);
             if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
@@ -326,6 +333,33 @@ namespace OpenSeas
             int dx = Math.Abs(d.Position.x - f.Position.x), dz = Math.Abs(d.Position.z - f.Position.z);
             bool square = dx <= LineSlack || dz <= LineSlack || Math.Abs(dx - dz) <= LineSlack;
             return square ? StraightSight : 0f;
+        }
+
+        // ---------------------------------------------------------------- the broadsheet (round 938)
+        static void Broadsheet(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.broadsheetRead = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.headlinesPrinted.Contains(Headline(i));
+                    if (isNew) log.headlinesPrinted.Add(Headline(i));
+                    read.Add(p.LabelShort + " read " + Headline(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += PrintJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Printed");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the broadsheet*", 6f);
+                Messages.Message("The broadsheet whale turned slowly over the drowned printing works, as a newspaper is turned to the next page, and its flanks were a whole broadsheet, columns and columns of it, and everyone down there read a headline off it as it went over. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- stop press (round 937)
