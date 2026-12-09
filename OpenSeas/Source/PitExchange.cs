@@ -15,6 +15,11 @@
 //    else entirely. Its hunt ends (RecoverFromState) and it goes off across the exchange to a place at least
 //    WrongWay from the diver, as if somebody there had asked for it. Each jelly crosses one line a dive (crossedUsed).
 //    ErrorOnce 81224217.
+//  - HOLD THE LINE (round 922). At night a hunter that comes within HoldReach of a dial squid while a diver is within
+//    HoldWatch has the squid turn slowly round in front of it like a dial going back, and say, in an operator's voice,
+//    hold the line, please: and it holds. Its hunt ends (RecoverFromState) and for HoldTicks it will not start another
+//    on anyone (holdUntil; PitExchange.OnHold, per hunter, in PitHunt), waiting to be put through, listening to a
+//    little tune. Each squid holds one hunter a dive (holdUsed). ErrorOnce 81224218.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -31,6 +36,9 @@ namespace OpenSeas
         public const int CallLooks = 2;
         public const string JellyDef = "Fish_Pit_CordJelly";
         public const float CordReach = 3f, CordWatch = 12f, WrongWay = 20f;
+        public const string SquidDef = "Fish_Pit_DialSquid";
+        public const float HoldReach = 3f, HoldWatch = 12f;
+        public const int HoldTicks = 7500;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -62,6 +70,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             CrossedLines(map, mem);
+            HoldTheLine(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -142,6 +151,48 @@ namespace OpenSeas
                 MoteMaker.ThrowText(f.DrawPos, map, "*wrong number*", 4f);
                 Messages.Message("A cord jelly in the drowned telephone exchange plugged one of its cords into " + f.LabelShort + " as it came for " + d.LabelShort + ", click, and it got a crossed line: it was put through to somewhere else entirely, and went off across the exchange to see who had asked for it. Nobody had. It is a wrong number, and it will be a while working that out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- hold the line (round 922)
+        static void HoldTheLine(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            if (squids.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn s in squids)
+            {
+                if (mem.holdUsed.Contains(s.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn f = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(s.Position, HoldReach)) { f = hunters[i]; break; }
+                if (f == null) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(f.Position, HoldWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.holdUsed.Add(s.thingIDNumber);
+                mem.holdUntil[f.thingIDNumber] = Find.TickManager.TicksGame + HoldTicks;
+                hunters.Remove(f);
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.HoldTheLine: " + e, 81224218); } catch { } }
+                MoteMaker.ThrowText(s.DrawPos, map, "*hold the line, please*", 4f);
+                Messages.Message("A dial squid turned slowly round in front of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned telephone exchange, the way a dial goes back after a number, and said, in an operator's voice, very politely: hold the line, please. And it held. It is waiting to be put through, listening to a little tune, and it will not be hunting anyone for some hours yet.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool OnHold(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.holdUntil.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
