@@ -1587,6 +1587,25 @@ def _feature(kind, rnd):
         wave = [0, 6, 8, 4, -2, -7, -7, -3, 3, 7, 7, 2, -4, -8, -6, -1]
         pts = [(70 + k * 6, 152 + wave[k]) for k in range(16)]
         d.line(pts, fill=(232, 200, 60, 255), width=5)                                                           # tape measure
+    elif kind == 'TailorsDummy':
+        # round 904: a tailor's dummy, a headless padded torso on a turned wooden stand with three feet, wearing half a
+        # jacket with the white tacking stitches still in, and a tape measure round its neck
+        cx = 100 + rnd.randint(-4, 4)
+        cols = [(70, 80, 120), (110, 60, 56), (84, 96, 74), (150, 138, 116), (64, 64, 70)]
+        c = rnd.choice(cols); cd = tuple(int(v * 0.7) for v in c)
+        wood = (150, 104, 60)
+        d.line([(cx, 128), (cx, 176)], fill=wood + (255,), width=8); d.line([(cx, 128), (cx, 176)], fill=OUTLINE, width=1)
+        for dx in (-30, 0, 30): d.line([(cx, 176), (cx + dx, 190)], fill=wood + (255,), width=6)               # the feet
+        d.ellipse([cx - 8, 10, cx + 8, 26], fill=wood + (255,), outline=OUTLINE, width=2)                       # the knob
+        d.polygon([(cx - 40, 30), (cx + 40, 30), (cx + 46, 60), (cx + 30, 92), (cx + 36, 130), (cx - 36, 130), (cx - 30, 92), (cx - 46, 60)],
+                  fill=(222, 208, 176, 255), outline=OUTLINE)                                                     # the linen body
+        side = rnd.choice((-1, 1))
+        d.polygon([(cx, 34), (cx + side * 40, 30), (cx + side * 46, 60), (cx + side * 30, 92), (cx + side * 36, 132), (cx, 132)], fill=c + (255,), outline=OUTLINE)   # half a jacket
+        d.line([(cx + side * 6, 36), (cx + side * 14, 80)], fill=cd + (255,), width=3)                            # lapel
+        for k in range(8): d.line([(cx + side * 3, 40 + k * 12), (cx + side * 3, 46 + k * 12)], fill=(250, 250, 250, 255), width=2)   # tacking
+        for k in range(3): d.ellipse([cx + side * 10 - 3, 92 + k * 12, cx + side * 10 + 3, 98 + k * 12], fill=(220, 200, 120, 255))
+        d.line([(cx - 22, 30), (cx - 12, 70), (cx - 8, 78)], fill=(232, 200, 60, 255), width=4)                   # tape measure
+        d.line([(cx + 22, 30), (cx + 12, 70), (cx + 8, 82)], fill=(232, 200, 60, 255), width=4)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -4005,7 +4024,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy']
 
 def features():
     import os

@@ -29,6 +29,11 @@
 //    fitting at a cutting table this dive comes at once, at the first look, and is made exactly to measure: their worst
 //    garment is made MeasuredSteps qualities better instead of one, still only up to MendUpTo.
 //    OS_PitThought_Measured (+1).
+//  - THE DUMMIES (round 904). Once a dive (dummiesSet) a tailor's dummy in a half-finished suit is stood near each
+//    cutting table, up to DummiesMost (OS_PitTailorsDummy, new art). A hunter that comes within DummyReach of a dummy
+//    while it is within DummyWatch of a diver takes the dummy for one, as anything would in that light, and goes for it
+//    instead: it carries the dummy off into the dark in a cloud of horsehair stuffing, its hunt over
+//    (RecoverFromState), and the dummy is gone. Each dummy goes once. ErrorOnce 81224206.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +57,9 @@ namespace OpenSeas
         public const string JellyDef = "Fish_Pit_TapeJelly";
         public const float TapeReach = 2f;
         public const int MeasuredSteps = 2;
+        public const string DummyDef = "OS_PitTailorsDummy";
+        public const float DummyReach = 3f, DummyWatch = 12f;
+        public const int DummiesMost = 6;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -85,6 +93,7 @@ namespace OpenSeas
             ChalkLine(map, mem);
             Pin(map, mem);
             Measure(map, mem);
+            Dummies(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -251,6 +260,51 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Measured");
                 MoteMaker.ThrowText(p.DrawPos, map, "*" + chest + ", " + waist + ", " + leg + "*", 4f);
                 Messages.Message("A tape-measure jelly drifted up to " + p.LabelShort + " in the drowned tailor's shop and laid its tapes across them, very lightly, chest and waist and inside leg, and somewhere in the shop a piece of chalk wrote it all down on the floor in a neat round hand: chest " + chest + ", waist " + waist + ", inside leg " + leg + ". Their fitting at a cutting table this dive will be made exactly to measure.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the dummies (round 904)
+        static void Dummies(Map map, PitMapMemory mem)
+        {
+            ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DummyDef);
+            if (dd == null) return;
+            if (!mem.dummiesSet)
+            {
+                mem.dummiesSet = true;
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
+                if (td == null) return;
+                int placed = 0;
+                foreach (Thing t in map.listerThings.ThingsOfDef(td))
+                {
+                    if (placed >= DummiesMost) break;
+                    IntVec3 at;
+                    if (!CellFinder.TryFindRandomCellNear(t.Position, map, 3, c => c.Standable(map) && c.GetFirstBuilding(map) == null && !c.InHorDistOf(t.Position, 1.5f), out at)) continue;
+                    try { GenSpawn.Spawn(ThingMaker.MakeThing(dd), at, map); placed++; }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.Dummies: " + e, 81224206); } catch { } }
+                }
+                return;
+            }
+            List<Thing> dummies = map.listerThings.ThingsOfDef(dd);
+            if (dummies.Count == 0) return;
+            foreach (Pawn f in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(f)) continue;
+                Thing dummy = Near(dummies, f.Position, DummyReach);
+                if (dummy == null) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(f.Position, DummyWatch)) { d = p; break; }
+                if (d == null) continue;
+                IntVec3 at = dummy.Position;
+                try
+                {
+                    f.MentalState.RecoverFromState();
+                    dummy.Destroy(DestroyMode.Vanish);
+                    for (int i = 0; i < 3; i++) FleckMaker.ThrowDustPuff(at, map, 1.0f);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.Dummies: " + e, 81224206); } catch { } }
+                MoteMaker.ThrowText(at.ToVector3Shifted(), map, "*horsehair*", 4f);
+                Messages.Message(f.LabelShort + " was coming for " + d.LabelShort + " through the drowned tailor's shop when it saw one of the tailor's dummies standing there in its half-finished suit, and took it for a diver, as anything would in that light, and went for it instead. It carried the dummy off into the dark in a cloud of horsehair stuffing, very pleased with itself, and it will not be back tonight.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

@@ -19378,4 +19378,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 904: the tailor's dummies, stood out near the cutting tables each dive (PitTailor.Dummies) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitTailorsDummy</defName>
+    <label>tailor's dummy</label>
+    <description>A headless padded linen torso on a turned wooden stand with three feet, wearing half a jacket with the white tacking stitches still in it and a tape measure round its neck. In the light of the drowned tailor's shop it looks very like somebody standing still and waiting.\n\nAnything that hunts here may take it for a diver and carry it off instead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TailorsDummy</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <destroyable>true</destroyable>
+  </ThingDef>
 </Defs>
