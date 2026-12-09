@@ -20277,6 +20277,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_BackRoom</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the broker's back room</label>
+        <description>The door behind the counter in the drowned pawnshop was open, and in the back room were the things the broker could not bear to sell, redeemed out of his own pocket and kept in brown paper for the people who pawned them. Nobody ever knew. I know.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <GenStepDef>
     <defName>OS_CesspitLayer9_Pawnshop</defName>
     <order>10</order>

@@ -25,6 +25,11 @@
 //    holds its light down to the boards like a candle-end, and the diver sees what nobody ever stooped for in the dark of
 //    the shop: a few coins (CoinsMin to CoinsMax silver) dropped by people who were counting every one of them, put down
 //    by their feet. In the morning, before anybody was looking, they would have gone back to the till; nobody is looking.
+//  - THE BACK ROOM (round 965). Once the colony has redeemed BackRoomAfter pledges, the first diver in a dive to redeem
+//    one (backRoomOpened) finds the door behind the counter standing open, and in the broker's back room the things he
+//    could not bear to sell: pledges he redeemed himself, out of his own pocket, and kept on a shelf for the people who
+//    pawned them, each wrapped in brown paper with a name on it. The diver comes away inspired (a random inspiration
+//    that can happen to them) and with OS_PitThought_BackRoom (+4).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +47,7 @@ namespace OpenSeas
         public const float GrilleReach = 1.5f, GrilleBite = 2.5f;
         public const int GrilleStun = 240, GrilleCool = 1500;
         public const string SharkDef = "Fish_Pit_BrokerShark";
+        public const int BackRoomAfter = 8;
         public const string TallowDef = "Fish_Pit_TallowCuttle";
         public const float TallowReach = 2f;
         public const int CoinsMin = 8, CoinsMax = 25;
@@ -119,6 +125,8 @@ namespace OpenSeas
                 mem.pawnNear.Remove(p.thingIDNumber);
                 mem.redeemedBy.Add(p.thingIDNumber);
                 Redeem(p, t, map);
+                PitLog bl = PitLog.Get;
+                if (!mem.backRoomOpened && bl != null && bl.pledgesRedeemed.Count >= BackRoomAfter) { mem.backRoomOpened = true; BackRoom(p, map); }
             }
         }
 
@@ -194,6 +202,31 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
                 Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the back room (round 965)
+        static void BackRoom(Pawn p, Map map)
+        {
+            string inspired = null;
+            try
+            {
+                InspirationHandler ih = p.mindState != null ? p.mindState.inspirationHandler : null;
+                if (ih != null && !ih.Inspired)
+                {
+                    var can = new List<InspirationDef>();
+                    foreach (InspirationDef d in DefDatabase<InspirationDef>.AllDefsListForReading)
+                        if (d.Worker != null && d.Worker.InspirationCanOccur(p)) can.Add(d);
+                    if (can.Count > 0)
+                    {
+                        InspirationDef pick = can.RandomElement();
+                        if (ih.TryStartInspiration(pick, "the broker's back room", false)) inspired = pick.label;
+                    }
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.BackRoom: " + e, 81224245); } catch { } }
+            PitThoughts.Give(p, "OS_PitThought_BackRoom");
+            MoteMaker.ThrowText(p.DrawPos, map, "*the back room*", 5f);
+            Messages.Message("When " + p.LabelShort + " looked up from the ledger, the door behind the counter of the drowned pawnshop was standing open, and beyond it was the broker's back room, and on its shelf the things he could not bear to sell: pledges he had redeemed himself, out of his own pocket, and kept for the people who pawned them, each wrapped in brown paper with a name on it, waiting. Nobody had ever known." + (inspired != null ? " " + p.LabelShort + " came away from it inspired (" + inspired + ")." : " " + p.LabelShort + " came away from it thinking better of people."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- by candle-end (round 964)
