@@ -19124,7 +19124,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <ThoughtDef>
-    <defName>OS_PitThought_Fortune</defName>
+    <defName>OS_PitThought_WeightAndFortune</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

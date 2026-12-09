@@ -31,7 +31,7 @@
 //  - YOUR WEIGHT AND YOUR FORTUNE (round 896). By day a diver who comes within CardReach of a pill crab, once a dive
 //    (weighed), is brought a little printed card from the weighing machine in the corner: their weight in stones and
 //    pounds, and one of Fortunes, which comes true at once (more rest, more recreation, or a remedy in their pocket).
-//    OS_PitThought_Fortune (+2).
+//    OS_PitThought_WeightAndFortune (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -157,7 +157,7 @@ namespace OpenSeas
                 }
                 float kg = p.GetStatValue(StatDefOf.Mass);
                 int lb = Mathf.RoundToInt(kg * 2.2046f);
-                PitThoughts.Give(p, "OS_PitThought_Fortune");
+                PitThoughts.Give(p, "OS_PitThought_WeightAndFortune");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a card*", 4f);
                 Messages.Message("A pill crab came out from under the counter of the drowned chemist's shop holding up a little printed card in one claw, the kind the brass weighing machine in the corner gives out for a penny, and gave it to " + p.LabelShort + ", though nobody had stood on the machine. On one side: " + (lb / 14) + " stone " + (lb % 14) + " lb. On the other: \"" + f + "\" It came true at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
