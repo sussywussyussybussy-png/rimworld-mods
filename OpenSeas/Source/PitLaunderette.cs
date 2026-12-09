@@ -23,6 +23,9 @@
 //    (OS_PitSockDrawer, Building_PitSockDrawer; PitLog.sockDrawer): its inspection lists every pair and how many odd
 //    socks are waiting. On a cold morning (outdoors below freezing, ColdFrom to ColdTo) everyone awake in its room puts
 //    on a pair and has "warm socks" (+2, +1 more for every PairsPerStep pairs, up to +5).
+//  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
+//    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
+//    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -232,6 +235,14 @@ namespace OpenSeas
     {
         public const int ColdFrom = 6, ColdTo = 9, PairsPerStep = 4;
         public const float Freezing = 0f;
+        public const int GiftDays = 4, GiftFrom = 7, GiftTo = 10;
+        int lastGift = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastGift, "osSockGiftDay", -1);
+        }
 
         public override void TickRare()
         {
@@ -242,6 +253,7 @@ namespace OpenSeas
                 PitLog log = PitLog.Get;
                 if (log == null || log.socksPaired.Count == 0) return;
                 int hour = GenLocalDate.HourOfDay(Map);
+                Gift(log, hour);
                 if (hour < ColdFrom || hour > ColdTo || Map.mapTemperature.OutdoorTemp >= Freezing) return;
                 Room room = this.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors) return;
@@ -250,6 +262,30 @@ namespace OpenSeas
                     if (p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_WarmSocks", stage);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sock drawer: " + e, 81224158); }
+        }
+
+        void Gift(PitLog log, int hour)
+        {
+            int day = GenDate.DaysPassed;
+            if (lastGift < 0) { lastGift = day; return; }
+            if (day - lastGift < GiftDays || hour < GiftFrom || hour > GiftTo) return;
+            Room room = this.GetRoom();
+            if (room == null) return;
+            var here = new List<Pawn>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p.Awake() && !p.Downed && p.GetRoom() == room) here.Add(p);
+            if (here.Count == 0) return;
+            Pawn giver = here.RandomElement();
+            var others = new List<Pawn>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p != giver && p.needs != null && p.needs.mood != null) others.Add(p);
+            if (others.Count == 0) return;
+            Pawn to = others.RandomElement();
+            lastGift = day;
+            ThoughtDef gd = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_GiftSocks");
+            if (gd != null) to.needs.mood.thoughts.memories.TryGainMemory(gd, giver);
+            PitThoughts.Give(giver, "OS_PitThought_GaveSocks");
+            string pair = log.socksPaired[Rand.Range(0, log.socksPaired.Count)];
+            MoteMaker.ThrowText(DrawPos, Map, "*a pair for you*", 3f);
+            Messages.Message(giver.LabelShort + " has taken a pair of socks out of the sock drawer, " + pair.Replace("a ", "").Replace("an ", "") + ", both of them, found a sock at a time in the drowned launderette, and given them to " + to.LabelShort + ".", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public override string GetInspectString()

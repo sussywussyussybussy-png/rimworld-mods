@@ -1797,6 +1797,31 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_GiftSocks</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>gave me socks</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GaveSocks</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave a pair of socks</label>
+        <description>I gave someone a pair of socks out of the drawer, a proper pair, found one sock at a time in a drowned launderette. You should have seen their face.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WarmSocks</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>1</stackLimit>
@@ -4878,7 +4903,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitSockDrawer</defName>
     <label>sock drawer</label>
-    <description>A little chest of three drawers painted white, a bit swollen with damp so the drawers stick, with a paper label on the top one in careful handwriting: PAIRS. It turned up on a folding table in the drowned launderette when the colony made its first pair of socks.\n\nIt keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on, the warmer the more pairs there are.</description>
+    <description>A little chest of three drawers painted white, a bit swollen with damp so the drawers stick, with a paper label on the top one in careful handwriting: PAIRS. It turned up on a folding table in the drowned launderette when the colony made its first pair of socks.\n\nIt keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on, the warmer the more pairs there are. Every few days somebody gives a pair to somebody else.</description>
     <thingClass>OpenSeas.Building_PitSockDrawer</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSockDrawer</texPath>
