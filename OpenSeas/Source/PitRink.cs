@@ -18,6 +18,10 @@
 //    skates, it does not: the diver laces up and the two of them go a lap of the rink flat out, and the diver wins, by
 //    a nose (outskated). For LapTicks after (lapUntil, diver -> until) the shark does not start after them
 //    (PitRink.Outskated, in PitHunt). OS_PitThought_Outskated (+3). A diver without skates is fair game.
+//  - THE SKATE KEY (round 863). At night a skate-key cuttle that comes within KeyReach of a diver, once a dive each
+//    (keyTightened), finds the loosest thing about them, the worn apparel or the weapon in hand with the least of its
+//    hit points left (below KeyBelow), and tightens it, a turn of the key, back to whole. OS_PitThought_Tightened (+1).
+//    Nothing loose: it tightens their laces and goes.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -36,6 +40,8 @@ namespace OpenSeas
         public const float CoupleReach = 3f;
         public const string SharkDef = "Fish_Pit_SpeedSkateShark";
         public const int LapTicks = 2500;
+        public const string CuttleDef = "Fish_Pit_SkateKeyCuttle";
+        public const float KeyReach = 2f, KeyBelow = 0.95f;
 
         // The pairs: "size and name inside|what they are like".
         public static readonly string[] Pairs =
@@ -67,6 +73,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             if (!mem.couplesSkated) CouplesSkate(map, mem);
+            SkateKey(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -152,6 +159,48 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*couples only*", 5f);
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- the skate key (round 863)
+        static Thing Loosest(Pawn p)
+        {
+            Thing best = null;
+            float worst = KeyBelow;
+            var gear = new List<Thing>();
+            if (p.apparel != null) foreach (Apparel a in p.apparel.WornApparel) gear.Add(a);
+            if (p.equipment != null && p.equipment.Primary != null) gear.Add(p.equipment.Primary);
+            foreach (Thing t in gear)
+            {
+                if (!t.def.useHitPoints || t.MaxHitPoints <= 0) continue;
+                float f = (float)t.HitPoints / t.MaxHitPoints;
+                if (f < worst) { worst = f; best = t; }
+            }
+            return best;
+        }
+
+        static void SkateKey(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.keyTightened.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, KeyReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.keyTightened.Add(p.thingIDNumber);
+                Thing t = Loosest(p);
+                MoteMaker.ThrowText(c.DrawPos, map, "*click, click*", 4f);
+                if (t == null)
+                {
+                    Messages.Message("A skate-key cuttle in the drowned roller rink went all over " + p.LabelShort + " in the dark looking for something loose, and found nothing, and tightened their laces instead, and went.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                t.HitPoints = t.MaxHitPoints;
+                PitThoughts.Give(p, "OS_PitThought_Tightened");
+                Messages.Message("A skate-key cuttle in the drowned roller rink went all over " + p.LabelShort + " in the dark, the way you go over a skate before a race, and found the loosest thing about them, their " + t.LabelNoCount + ", and gave it a turn of the key, click, click, and it was whole again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
