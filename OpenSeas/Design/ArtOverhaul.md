@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 369 of 627.
+Done: 373 of 627.
 
 ### bonyfish (75)
 
@@ -103,7 +103,7 @@ Done: 369 of 627.
 - [ ] Fish_Pit_MoonJelly
 - [ ] Fish_Pit_LionsMane
 - [ ] Fish_Pit_BoxJelly
-- [ ] Fish_Pit_HeartJelly
+- [x] Fish_Pit_HeartJelly
 - [x] Fish_Pit_RainJelly
 - [ ] Fish_Pit_ManOWar
 - [ ] Fish_Pit_GhostNet
@@ -210,7 +210,7 @@ Done: 369 of 627.
 - [ ] Fish_Pit_MarbleCrab
 - [ ] Fish_Pit_PageLouse
 - [ ] Fish_Pit_BrassCrab
-- [ ] Fish_Pit_PulseCrab
+- [x] Fish_Pit_PulseCrab
 - [ ] Fish_Pit_PlinthOctopus
 - [ ] Fish_Pit_YetiCrab
 - [ ] Fish_Pit_Leatherback
@@ -248,7 +248,7 @@ Done: 369 of 627.
 - [x] Fish_Pit_StormEel
 - [ ] Fish_Pit_Bloodworm
 - [ ] Fish_Pit_HelmetEel
-- [ ] Fish_Pit_VeinEel
+- [x] Fish_Pit_VeinEel
 - [ ] Fish_Pit_ShelfMoray
 - [ ] Fish_Pit_PompeiiWorm
 - [ ] Fish_Pit_BobbitWorm
@@ -556,7 +556,7 @@ Done: 369 of 627.
 
 ### mola (5)
 
-- [ ] Fish_Pit_Corpuscle
+- [x] Fish_Pit_Corpuscle
 - [ ] Fish_Pit_Clapper
 - [ ] Fish_Pit_SnowballSunfish
 - [ ] Fish_Pit_EggMother

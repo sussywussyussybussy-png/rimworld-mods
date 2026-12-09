@@ -4906,3 +4906,15 @@ pairs at night, divers too, and pins what it catches under its sickle claw (Grip
 pitohui: a rain-grey songbird with a black hood whose poison feathers burn and numb whoever brushes one (it still
 stings, PitStings, and its blue sheen still shines at night, PitGlow); a peck numbs too (Numb). The featherfin flock
 goes up together (Alarm); the owlfish's way is the hunt.
+
+### Redesign 71 (9 Dec), the beating heart
+
+Four copies remade, all now creatures of blood and beat. The pulse crab is now the pulse flea: thumb-sized, glossy
+red-brown, sitting still and leaping only on the beat, all at once; startle one and the lot are off (Alarm). The
+corpuscle, a copy of the ocean sunfish, is now the corpuscle water penny: a coin-sized copper-red beetle larva that
+clings flat and tumbles round the layer in red rivers when the floor beats; touched, it clamps flat (ShellUp). The
+heart jelly is now the bleeding-heart dove: a plump grey-blue ground dove with a red splash on its white breast like a
+wound, walking the floor at night in pairs and cooing on the beat; its mate stays with a hurt one (Mend). The vein eel
+is now the vein Gila monster: a heavy beaded lizard, blue-black banded red, that comes up out of the floor at night and
+goes for divers (still a hunter of divers); it holds on and chews its venom in (Venom). The bloodworm bleeds a red cloud
+(Ink); the white cell's way is the hunt, with the pack.

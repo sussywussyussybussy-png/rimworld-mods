@@ -631,6 +631,15 @@ namespace OpenSeas
             { "Fish_Pit_CloudWhale", Spines },               // whatever hits it, the tail club comes round
             { "Fish_Pit_StormEel", Grip },                   // pinned under the sickle claw
             { "Fish_Pit_RainJelly", Numb },                  // a peck from one numbs too
+            // redesign 71 (9 Dec): the beating heart (the pulse crab, the corpuscle, the heart jelly and the vein eel, copies of
+            // the coral-backed crab, the ocean sunfish, the jellies and the eels, are now a pulse flea, a corpuscle water
+            // penny, a bleeding-heart dove and a vein Gila monster; the bloodworm and the white cell kept; the white cell's
+            // way is the hunt, with the pack)
+            { "Fish_Pit_Bloodworm", Ink },                   // it bleeds a red cloud into the water
+            { "Fish_Pit_PulseCrab", Alarm },                 // the lot of them are off, beat or no beat
+            { "Fish_Pit_Corpuscle", ShellUp },               // it clamps itself down flat
+            { "Fish_Pit_HeartJelly", Mend },                 // its mate stays with it and preens it
+            { "Fish_Pit_VeinEel", Venom },                   // it holds, and chews the venom in
         };
 
         public static int Of(Thing t)

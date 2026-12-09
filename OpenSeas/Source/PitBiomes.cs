@@ -154,6 +154,7 @@ namespace OpenSeas
             // Fish_Pit_SkyRay is a sky flying snake, Fish_Pit_CloudWhale a cloud ankylosaurus, Fish_Pit_StormEel a storm deinonychus and Fish_Pit_RainJelly a rain pitohui since redesign 70 (9 Dec).
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
                 A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish")),
+            // Fish_Pit_PulseCrab is a pulse flea, Fish_Pit_Corpuscle a corpuscle water penny, Fish_Pit_HeartJelly a bleeding-heart dove and Fish_Pit_VeinEel a vein Gila monster since redesign 71 (9 Dec).
             new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
                 A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell")),
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",

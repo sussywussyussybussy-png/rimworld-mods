@@ -6909,8 +6909,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HeartJelly</defName>
-    <label>heart jelly</label>
-    <description>A deep red jelly with a light in the middle that beats in time with the layer. At night the beating heart is full of them, and they sting.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>bleeding-heart dove</label>
+    <description>A plump ground dove, grey-blue above with a sheen, white beneath, and on the white breast a bright red splash like a fresh wound, as if it had been stabbed and walked on. The beating heart is full of them at night, walking its warm floor in pairs and picking at it, and cooing low in time with the beat. When one is hurt its mate stays with it and preens it, and will not leave.\n\nFound nowhere but the cesspit. Small and tender, like pigeon.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HeartJelly</texPath>
     </graphicData>
@@ -7041,8 +7041,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PulseCrab</defName>
-    <label>pulse crab</label>
-    <description>A red crab that only moves on the beat: every time the beating heart's floor swells, all the pulse crabs take one step, together, and then stop. Between beats they could be stones.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>pulse flea</label>
+    <description>A flea as big as a thumb, glossy red-brown, flattened from side to side and plated in overlapping bands, with a small head, mouthparts pointing down and great hind legs folded under it. They live on the beating heart's warm floor by day and do not walk: they sit, and when the floor beats they leap, every one of them on the same beat, so that the whole floor seems to jump in a spray of red. Startle one and the lot of them are off, beat or no beat.\n\nFound nowhere but the cesspit. Crunchy; roasted in a pan and salted, like grasshoppers.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PulseCrab</texPath>
     </graphicData>
@@ -7053,8 +7053,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_VeinEel</defName>
-    <label>vein eel</label>
-    <description>A blue-black eel with red bands, as thick as an arm, that comes up out of the beating heart's floor at night as if it had been inside it. It goes for divers, and it does not let go.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>vein Gila monster</label>
+    <description>A heavy, slow lizard as long as an arm, with a broad blunt head and a short fat tail it keeps its fat in, its skin all small round beads, blue-black blotched and banded with red the colour of the floor. It spends the day down in the beating heart's soft red floor and comes up at night, slowly, and goes for divers slowly too; but when it bites it holds on and chews, and its venom runs in along its teeth as it chews. It does not let go to be shaken off.\n\nFound nowhere but the cesspit. Fatty in the tail; the venom glands are cut out first.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VeinEel</texPath>
     </graphicData>
@@ -7929,8 +7929,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Corpuscle</defName>
-    <label>corpuscle</label>
-    <description>A little red disc, dented in the middle, that tumbles through the beating heart's water by day in rivers of thousands, all going the same way, round and round the layer. Nobody has found where the river starts.\n\nFound nowhere but the cesspit. Iron-tasting and rich; a spoonful of them in a stew is a meal.</description>
+    <label>corpuscle water penny</label>
+    <description>A flat round disc no bigger than a coin, copper-red, made of overlapping plates with a fringed rim, which is the larva of a beetle: its head and legs are all hidden underneath. Water pennies cling flat to the beating heart's floor, and when the floor beats they lose their hold and tumble, thousands of them, round and round the layer in red rivers, until they find a hold again. Touch one and it clamps itself down flat and does not come up.\n\nFound nowhere but the cesspit. Too small to cook one by one; scooped up by the panful and fried crisp.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Corpuscle</texPath>
     </graphicData>

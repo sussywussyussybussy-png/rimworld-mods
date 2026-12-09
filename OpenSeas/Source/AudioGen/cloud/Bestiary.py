@@ -9653,3 +9653,88 @@ def rain_pitohui(p, side):
         p.part([(-0.02, 0.21), (0, 0.29), (0.02, 0.21)], bill, rim=0.0)
         for s in (-1, 1): p.dot(s * 0.045, 0.16, 0.012, C('c02020'))
 make('Fish_Pit_RainJelly', rain_pitohui, 0.7)
+
+# ------------------------------------------------------------------ redesign 71 (9 Dec): the beating heart
+def pulse_flea(p, side):
+    # a flea, thumb-sized: a glossy red-brown body flattened from side to side, plated in overlapping bands, a small head
+    # with the mouthparts pointing down, and big hind stubs it leaps with
+    shell, band, shine, dark = C('8a3020'), C('5a1c14'), C('c86a50'), C('3a120c')
+    if side:
+        stubs(p, [(-0.1, 0.12), (0.04, 0.1)], [(-0.04, 0.12), (0.1, 0.1)], dark, (0.035, 0.05))
+        p.part(ell(-0.02, 0.0, 0.2, 0.13, 0.15, 60), shell,
+               lambda d, p: ([p.line([(x, -0.12), (x - 0.02, 0.12)], band, 3, d) for x in (-0.12, -0.05, 0.02, 0.09)],
+                             p.line([(-0.12, -0.08), (0.06, -0.1)], shine, 5, d)), rim=0.012)
+        p.part(ell(0.18, 0.02, 0.06, 0.05), shell, rim=0.01)
+        p.line([(0.2, 0.06), (0.22, 0.12)], dark, 3)
+        p.eye(0.19, 0.0, 0.01, C('100404'))
+    else:
+        stubs(p, [(-0.06, -0.08), (0.06, -0.08), (-0.05, 0.04), (0.05, 0.04)], [], dark, (0.03, 0.04))
+        p.part(ell(0, -0.02, 0.07, 0.2), shell,
+               lambda d, p: ([p.line([(-0.06, y), (0.06, y)], band, 3, d) for y in (-0.12, -0.05, 0.02, 0.09)], p.line([(0, -0.16), (0, 0.1)], shine, 4, d)), rim=0.012)
+        p.part(ell(0, 0.2, 0.045, 0.05), shell, rim=0.01)
+        for s in (-1, 1): p.dot(s * 0.025, 0.21, 0.01, C('100404'))
+make('Fish_Pit_PulseCrab', pulse_flea, 0.55)
+
+def corpuscle_water_penny(p, side):
+    # a water penny: the larva of a riffle beetle, a flat round copper-red disc made of overlapping plates with a fringed
+    # rim, that clings flat to whatever it is on; the legs and head are all hidden underneath
+    copper, plate, rim_c, dark = C('b8482c'), C('8c3220'), C('e0866a'), C('5a1c10')
+    if side:
+        p.part([(-0.22, 0.04), (-0.18, -0.02), (-0.08, -0.06), (0.08, -0.06), (0.18, -0.02), (0.22, 0.04)], copper,
+               lambda d, p: [p.line([(x, -0.05), (x, 0.03)], plate, 2, d) for x in (-0.12, -0.06, 0.0, 0.06, 0.12)], rim=0.01)
+        p.line([(-0.22, 0.045), (0.22, 0.045)], rim_c, 4)
+    else:
+        p.part(ell(0, 0, 0.22, 0.24, 0, 60), rim_c, rim=0.01)
+        p.part(ell(0, 0, 0.19, 0.21, 0, 60), copper,
+               lambda d, p: ([p.line([(-0.18, y), (0.18, y)], plate, 2, d) for y in (-0.12, -0.06, 0.0, 0.06, 0.12)], p.line([(0, -0.19), (0, 0.19)], plate, 2, d)), rim=0.0)
+        p.part(ell(0, 0.16, 0.08, 0.04), plate, rim=0.0)
+make('Fish_Pit_Corpuscle', corpuscle_water_penny, 0.4)
+
+def bleeding_heart_dove(p, side):
+    # a bleeding-heart dove: a plump ground dove, grey-blue above with a sheen, white beneath, and on the white breast a
+    # bright red splash like a wound; a short dark bill, a small round head; pink stubs
+    back, breast, red, wingc, bill, legs = C('7a8aa0'), C('f2eee8'), C('d02028'), C('6a7488'), C('2a2a30'), C('d89090')
+    if side:
+        stubs(p, [(0.0, 0.12)], [(0.05, 0.115)], legs, (0.022, 0.035))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.18 - e, 0.11 - e, -0.05, 60), lambda e: ell(0.14, -0.06, 0.07 - e, 0.07 - e)], breast, None)
+        p.part([(0.16, -0.12), (0.06, -0.1), (-0.12, -0.06), (-0.36, -0.02), (-0.34, 0.03), (-0.1, 0.02), (0.08, -0.02), (0.2, -0.06)], back, rim=0.01)
+        p.part([(0.04, -0.06), (-0.22, -0.02), (-0.04, 0.04), (0.06, 0.0)], wingc, rim=0.008)
+        p.part(ell(0.1, 0.04, 0.045, 0.05), red, rim=0.0)
+        p.part([(0.2, -0.07), (0.26, -0.06), (0.2, -0.05)], bill, rim=0.0)
+        p.eye(0.16, -0.08, 0.011, C('101010'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], legs, (0.025, 0.025))
+        p.part([(-0.05, -0.16), (-0.07, -0.36), (0.07, -0.36), (0.05, -0.16)], back, rim=0.008)
+        p.part(ell(0, -0.02, 0.13, 0.18), back, rim=0.012)
+        for s in (-1, 1): p.part([(s * 0.05, 0.08), (s * 0.13, 0.02), (s * 0.11, -0.16), (s * 0.05, -0.18)], wingc, rim=0.008)
+        p.part(ell(0, 0.15, 0.07, 0.07), back, rim=0.012)
+        p.part([(-0.015, 0.21), (0, 0.26), (0.015, 0.21)], bill, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.04, 0.16, 0.01, C('101010'))
+make('Fish_Pit_HeartJelly', bleeding_heart_dove, 0.6)
+
+def vein_gila_monster(p, side):
+    # a Gila monster: a heavy, slow, beaded lizard with a broad blunt head and a short fat tail (where it keeps its fat),
+    # its skin all small round beads, blue-black blotched and banded with red; a venomous bite that holds; stubs
+    black, red, bead, dark = C('2a2838'), C('c83a3a'), C('4a4860'), C('1a1824')
+    def beads(xs, ys, d, p):
+        for x in xs:
+            for y in ys: p.dot(x, y, 0.008, bead, d)
+    if side:
+        stubs(p, [(-0.16, 0.1), (0.14, 0.1)], [(-0.1, 0.095), (0.2, 0.095)], dark, (0.045, 0.04))
+        merged(p, [lambda e: ell(-0.02, 0.0, 0.22 - e, 0.09 - e), lambda e: tube([(-0.2, 0.0), (-0.38, 0.02), (-0.5, 0.03)], [0.075 - e, 0.06 - e, 0.02]),
+                   lambda e: ell(0.26, -0.01, 0.1 - e, 0.065 - e)], black,
+               lambda d, p: beads((-0.3, -0.13, 0.0, 0.14), (-0.04, 0.02), d, p))
+        for x, w in ((-0.36, 0.035), (-0.2, 0.05), (-0.06, 0.05), (0.08, 0.045)):
+            p.part([(x - w, -0.07), (x + w * 0.6, -0.08), (x + w, -0.02), (x + w * 0.5, 0.06), (x - w * 0.8, 0.05), (x - w * 0.4, -0.01)], red, rim=0.0)
+        p.part(ell(0.2, -0.02, 0.03, 0.02), red, rim=0.0)
+        p.eye(0.28, -0.03, 0.011, C('0a0a0a'))
+    else:
+        stubs(p, [(-0.13, -0.12), (0.13, -0.12), (-0.13, 0.12), (0.13, 0.12)], [], dark, (0.05, 0.04))
+        merged(p, [lambda e: ell(0, 0.0, 0.11 - e, 0.22 - e), lambda e: tube([(0, -0.2), (0.01, -0.38), (0, -0.5)], [0.075 - e, 0.06 - e, 0.02]),
+                   lambda e: ell(0, 0.27, 0.075 - e, 0.1 - e)], black,
+               lambda d, p: beads((-0.05, 0.05), (-0.28, -0.12, 0.0, 0.14), d, p))
+        for y, w in ((-0.36, 0.035), (-0.2, 0.05), (-0.06, 0.05), (0.08, 0.045)):
+            hw = 0.05 if y < -0.3 else 0.085
+            p.part([(-hw, y - w * 0.6), (-hw * 0.2, y - w), (hw * 0.7, y - w * 0.7), (hw, y + w * 0.4), (hw * 0.1, y + w), (-hw * 0.8, y + w * 0.6)], red, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.045, 0.3, 0.011, C('0a0a0a'))
+make('Fish_Pit_VeinEel', vein_gila_monster, 0.75)
