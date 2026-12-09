@@ -21290,6 +21290,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1050: the drowned smithy (PitSmithy) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Bellows</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the forge drew up white-hot</label>
+        <description>A bellows jelly breathed on the cold forge in the drowned smithy, and it lit, and the job I did there came out the best the smith ever did.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitLucky</defName>
     <label>lucky</label>

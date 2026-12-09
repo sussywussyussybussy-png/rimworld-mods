@@ -19,6 +19,11 @@
 //    work is; and every farrier shark alive on the layer answers too, with a clang from wherever it is lying up, so they
 //    can hear where the danger is. The message looks at the nearest anvil they have not yet worked at if there is one,
 //    else at the nearest farrier shark. It tells, it does not move anything. ErrorOnce 81224311.
+//  - Bellows (round 1053). When a diver does a job at an anvil (Smith) and a bellows jelly is within BellowsReach of
+//    that anvil, it breathes on the cold forge, and the coal at its heart lights it, and the forge draws up white-hot
+//    for the first time since the water came. The job comes out the best the smith ever did, and the diver goes up
+//    wanting to make something: a crafting or work inspiration if one can start (Inspired_Creativity first, else any
+//    that can), and OS_PitThought_Bellows. ErrorOnce 81224312.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -35,6 +40,8 @@ namespace OpenSeas
         public const float LuckReach = 1.9f;
         public const string RingDef = "Fish_Pit_AnvilCrab", SharkDef = "Fish_Pit_FarrierShark";
         public const float RingReach = 1.9f;
+        public const string BellowsDef = "Fish_Pit_BellowsJelly";
+        public const float BellowsReach = 5f;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -190,6 +197,34 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Smithed");
             MoteMaker.ThrowText(anvil.DrawPos, map, "*ting, ting, ting*", 5f);
             Messages.Message(p.LabelShort + " took a slate off the nail by the forge of the drowned smithy, a job chalked up and never done: " + Whose(i) + ", " + What(i) + ". " + p.LabelShort + " took a hammer down off the wall and did it, there on the anvil, ting, ting, ting, and the iron came up red under the hammer with no fire in the forge at all, and when it was done they wiped the slate. Done at last." + (first ? " And after the last stroke the anvil rang on by itself, a long clear note, all through the smithy and out of the door." : "") + (isNew ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            try { Bellows(p, anvil, map); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Bellows: " + e, 81224312); } catch { } }
+        }
+
+        // ---------------------------------------------------------------- the bellows (round 1053)
+        static void Bellows(Pawn p, Thing anvil, Map map)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, BellowsDef);
+            Pawn j = null;
+            for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(anvil.Position, BellowsReach)) { j = jellies[i]; break; }
+            if (j == null) return;
+            MoteMaker.ThrowText(j.DrawPos, map, "*whoomf*", 5f);
+            PitThoughts.Give(p, "OS_PitThought_Bellows");
+            string inspired = null;
+            if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
+            {
+                InspirationHandler ih = p.mindState.inspirationHandler;
+                InspirationDef pick = DefDatabase<InspirationDef>.GetNamedSilentFail("Inspired_Creativity");
+                if (pick == null || pick.Worker == null || !pick.Worker.InspirationCanOccur(p))
+                {
+                    List<InspirationDef> can = new List<InspirationDef>();
+                    foreach (InspirationDef d in DefDatabase<InspirationDef>.AllDefsListForReading)
+                        if (d.Worker != null && d.Worker.InspirationCanOccur(p)) can.Add(d);
+                    pick = can.Count > 0 ? can.RandomElement() : null;
+                }
+                if (pick != null && ih.TryStartInspiration(pick, "the forge of the drowned smithy, drawing white-hot", false)) inspired = pick.label;
+            }
+            Messages.Message("While " + p.LabelShort + " worked, a bellows jelly drifted over the cold forge and breathed on it, slow and deep, the way the bellows did when the smith's boy worked the handle, and the coal it carries in its heart caught the forge alight. It drew up white-hot for the first time since the water came, and the job came out the best the smith ever did." + (inspired != null ? " " + p.LabelShort + " has come away wanting to make something (" + inspired + ")." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
