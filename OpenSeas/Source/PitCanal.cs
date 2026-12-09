@@ -16,6 +16,9 @@
 //    wound the paddles and the navvies who dug the cut hauled up the spoil, and goes away with the swing of it:
 //    OS_PitBackIntoIt for a good while (MiningSpeed +0.25, in the hediff), long enough to bring home and dig with
 //    there. (The apiary's comb crab makes building quicker; this is the digging.) ErrorOnce 81224359.
+//  - Bracing (round 1102). By day a diver who comes within SluiceReach of a sluice jelly, once a dive each (bracedBy),
+//    is caught in the cold green rush that streams off it, like standing under an opened paddle, and comes out of it
+//    gasping and wide awake: SluiceRest rest at once, and OS_PitThought_Braced (+2, half a day). ErrorOnce 81224360.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -30,6 +33,8 @@ namespace OpenSeas
         public const int WorkLooks = 2;
         public const string WindlassDef = "Fish_Pit_WindlassCrab", BackDef = "OS_PitBackIntoIt";
         public const float WindlassReach = 1.9f;
+        public const string SluiceDef = "Fish_Pit_SluiceJelly";
+        public const float SluiceReach = 1.9f, SluiceRest = 0.25f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -64,6 +69,8 @@ namespace OpenSeas
             {
                 try { Windlass(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Windlass: " + e, 81224359); } catch { } }
+                try { Sluice(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Sluice: " + e, 81224360); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
             if (def == null) return;
@@ -101,6 +108,25 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*click, click, click*", 4f);
                 Messages.Message(p.LabelShort + " crouched by a windlass crab on the paddle gear of the drowned canal lock and watched it turn, and turn, slow and steady, the pawl clicking over the rack, never snatching at it and never stopping, the way the lock-keepers wound the paddles and the navvies who dug the cut hauled up the spoil. " + p.LabelShort + " has the swing of it now, and for a good while any digging they do will go quicker: put your back into it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- bracing (round 1102)
+        static void Sluice(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.bracedBy.Contains(p.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, SluiceDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, SluiceReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.bracedBy.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += SluiceRest;
+                PitThoughts.Give(p, "OS_PitThought_Braced");
+                MoteMaker.ThrowText(j.DrawPos, map, "*whoosh*", 4f);
+                Messages.Message(p.LabelShort + " came too close to a sluice jelly in the chamber of the drowned canal lock and was caught in the cold green rush that streams off it, like standing right under a paddle as it is wound open, and came out of it gasping, and laughing, and wide awake.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

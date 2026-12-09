@@ -23330,6 +23330,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1100: the drowned canal lock (PitCanal) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Braced</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bracing</label>
+        <description>A sluice jelly in the drowned canal lock caught me in its rush, cold and green, like standing under an opened paddle. I came out gasping and wide awake.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitBackIntoIt</defName>
     <label>put your back into it</label>
