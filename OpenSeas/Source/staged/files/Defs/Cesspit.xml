@@ -12607,6 +12607,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AnvilCrab</defName>
+    <label>anvil crab</label>
+    <description>A heavy crab the black-grey of a smith's anvil, its shell flecked with pale scale like hammered iron, that sits on the anvil block of the drowned smithy by day and rings, very faintly, when anything touches it.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AnvilCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BellowsJelly</defName>
+    <label>bellows jelly</label>
+    <description>A leathery brown jelly that swells and empties slowly like a pair of forge bellows, with a glowing orange heart like a coal it is keeping alight, that drifts over the cold forge of the drowned smithy by day.\n\nFound nowhere but the cesspit. Light and smoky. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellowsJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HorseshoeSnail</defName>
+    <label>horseshoe snail</label>
+    <description>A snail with a round shell the rusty brown of an old horseshoe, that creeps up the door of the drowned smithy by day toward the horseshoe nailed over it.\n\nFound nowhere but the cesspit. Tender and earthy. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HorseshoeSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TongsEel</defName>
+    <label>tongs eel</label>
+    <description>A long eel the dull black of forged iron, banded with paler bright metal where it has been worn, that lies across the tool rack of the drowned smithy at night and takes hold of whatever it bites like a pair of smith's tongs.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TongsEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_QuenchCuttle</defName>
+    <label>quench cuttle</label>
+    <description>A slate-blue cuttlefish banded darker, as cold to the touch as the water in a quenching trough, that hangs over the trough of the drowned smithy at night, and where it passes, anything hot hisses and goes dark.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QuenchCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FarrierShark</defName>
+    <label>farrier shark</label>
+    <description>A grey shark with a pale belly and fins tipped red-hot orange like iron fresh from the fire, that hunts the drowned smithy at night, and its bite comes down like a farrier's hammer on a nail.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned smithy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FarrierShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShireWhale</defName>
+    <label>shire whale</label>
+    <description>A vast bay-brown whale flecked with white, with long pale fins feathered like the hairy feet of a shire horse, very rarely in the drowned smithy, which comes slowly up to the smithy door as if to be shod, and waits.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned smithy, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShireWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -21203,6 +21287,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Weather</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1050: the drowned smithy (PitSmithy) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Anvil</defName>
+    <label>drowned anvil</label>
+    <description>A smith's anvil on its elm block in a drowned smithy, black and bright where the hammer falls, with the cold forge behind it and, on a nail beside it, a bunch of slates with jobs chalked on them, each with a name, never done.\n\nA diver who stands at it a while can do one of the jobs at last, for whoever brought it in. A different job for every diver; the colony remembers every one it has done.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Anvil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Smithed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>did a job at the anvil</label>
+        <description>I took a slate off the nail in the drowned smithy, a job chalked up and never done, and did it on the anvil, ting, ting, ting, with the iron red under the hammer and no fire in the forge. Then I wiped the slate. Done at last.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Smithy</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitSmithyCobbles</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Anvil</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Smithy</defName>
+    <label>the drowned smithy</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Smithy</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1040: the drowned pottery (PitPottery) -->

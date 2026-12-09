@@ -179,6 +179,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned watermill: " + e, 81224293); }
             try { PitPottery.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned pottery: " + e, 81224300); }
+            try { PitSmithy.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned smithy: " + e, 81224309); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

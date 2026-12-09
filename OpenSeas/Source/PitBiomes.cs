@@ -251,6 +251,8 @@ namespace OpenSeas
                 A("Fish_Pit_MillstoneCrab", "Fish_Pit_SackSnail", "Fish_Pit_ChaffJelly"), A("Fish_Pit_MillraceEel", "Fish_Pit_HopperCuttle", "Fish_Pit_SluiceShark")),
             new PitBiome(9, -1, "Pottery", "the drowned pottery", "A country pottery sunk whole: a great bottle kiln, cold, its door bricked up for a firing that never came, kick wheels with a pot still standing on each, drying racks of greenware, a slip tank, a clay store, and along the shelves rows of pots made to order and never fired, each with a name scratched into its foot. Somewhere, very faintly, the creak of a kick wheel.",
                 A("Fish_Pit_ClayCrab", "Fish_Pit_GlazeSnail", "Fish_Pit_SlipJelly"), A("Fish_Pit_ThrowingEel", "Fish_Pit_SaggerCuttle", "Fish_Pit_KilnShark")),
+            new PitBiome(9, -1, "Smithy", "the drowned smithy", "A village smithy sunk whole: a forge with its fire out and the bellows hanging slack, an anvil on its elm block, a quenching trough, tongs and hammers on the wall, a horseshoe nailed over the door, and on a nail by the forge a bunch of slates with jobs chalked on them, each with a name, never done. Somewhere, very faintly, a hammer on an anvil.",
+                A("Fish_Pit_AnvilCrab", "Fish_Pit_BellowsJelly", "Fish_Pit_HorseshoeSnail"), A("Fish_Pit_TongsEel", "Fish_Pit_QuenchCuttle", "Fish_Pit_FarrierShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -452,6 +454,7 @@ namespace OpenSeas
             { "Boatyard", "Fish_Pit_FigureheadWhale" },
             { "Mill", "Fish_Pit_WaterwheelWhale" },
             { "Pottery", "Fish_Pit_BottleKilnWhale" },
+            { "Smithy", "Fish_Pit_ShireWhale" },
         };
 
         // The rare visitor of this place, or null.
