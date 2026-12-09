@@ -34,6 +34,11 @@
 //    the others: the diver is moved HaulDist cells further from the nearest other colonist (or any way, if alone),
 //    and the shark comes with them, alongside. The catch: a drayman only lifts empties, and a diver who has tapped a
 //    cask this dive (tappedBy) is a full cask, too heavy to shift. ErrorOnce 81224324.
+//  - The beanfeast (round 1067). At FeastHour, once a dive (beanfeast), if any awake diver is within FeastReach of a
+//    cask, it is the brewery's beanfeast, the works outing and supper the brewer stood his men once a year: trestles in
+//    the yard, a cask on the end of every table. One more cask is tapped for the log (PitLog.casksTapped), every diver
+//    there has FeastFood food, FeastJoy recreation and OS_PitThought_Beanfeast (+4), and every drayman shark on the layer
+//    has the evening off (RecoverFromState). One diver is enough. ErrorOnce 81224325.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -60,6 +65,8 @@ namespace OpenSeas
         public const string DraymanDef = "Fish_Pit_DraymanShark";
         public const float HaulReach = 1.5f;
         public const int HaulCool = 3000, HaulDist = 7;
+        public const int FeastHour = 19;
+        public const float FeastReach = 6f, FeastFood = 0.3f, FeastJoy = 0.3f;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -110,6 +117,11 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> casks = map.listerThings.ThingsOfDef(def);
             if (casks.Count == 0) return;
+            if (!mem.beanfeast && GenLocalDate.HourOfDay(map) == FeastHour)
+            {
+                try { Beanfeast(map, mem, casks); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Beanfeast: " + e, 81224325); } catch { } }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.tappedBy.Contains(p.thingIDNumber)) continue;
@@ -145,6 +157,37 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the beanfeast (round 1067)
+        static void Beanfeast(Map map, PitMapMemory mem, List<Thing> casks)
+        {
+            var guests = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(casks, p.Position, FeastReach) != null) guests.Add(p);
+            if (guests.Count == 0) return;
+            mem.beanfeast = true;
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.casksTapped.Contains(Whose(i));
+            if (isNew) log.casksTapped.Add(Whose(i));
+            var names = new List<string>();
+            foreach (Pawn p in guests)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += FeastFood;
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FeastJoy;
+                PitThoughts.Give(p, "OS_PitThought_Beanfeast");
+            }
+            int off = 0;
+            foreach (Pawn s in PitLido.Alive(map, DraymanDef))
+            {
+                if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                MoteMaker.ThrowText(s.DrawPos, map, "*the evening off*", 3f);
+            }
+            Thing at = Near(casks, guests[0].Position, FeastReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*the beanfeast*", 5f);
+            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman shark had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- hauled off (round 1066, the drayman shark's danger)
