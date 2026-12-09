@@ -21039,6 +21039,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1020: the drowned boatyard (PitBoatyard) -->
   <HediffDef>
+    <defName>OS_PitTrue</defName>
+    <label>showing true</label>
+    <description>This one lined their eye up with a plumb-line cuttle in the drowned boatyard, hanging dead straight down like a plumb bob, and has kept the line. Their aim is steadier. It will drift in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.62, 0.66)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>5000~5000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.02</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitTarred</defName>
     <label>stuck in pitch</label>
     <description>Warm pitch from a tar snail in the drowned boatyard has got onto this one's fins and belly and holds on. It drags itself along, slow and sticky. It will wear off in a while.</description>

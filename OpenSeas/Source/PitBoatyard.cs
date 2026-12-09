@@ -22,6 +22,9 @@
 //    loses ShaveFrac of its hit points (never below 1). Then the shark stops to look at the shaving curling away, a
 //    short stun (ShaveStun), and it will not shave that diver again for ShaveCool ticks (shavedAt, by diver).
 //    ErrorOnce 81224287.
+//  - Showing true (round 1024). The plumb-line cuttle hangs dead straight down, like a plumb bob, and shows true for
+//    anyone who looks. A diver within PlumbReach of one, once a dive each (trueBy), lines their eye up with it and
+//    keeps the line: OS_PitTrue for a while (a steadier aim). ErrorOnce 81224288.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -42,6 +45,8 @@ namespace OpenSeas
         public const string AdzeDef = "Fish_Pit_AdzeShark";
         public const float ShaveReach = 1.5f, ShaveFrac = 0.2f;
         public const int ShaveStun = 120, ShaveCool = 2500;
+        public const string PlumbDef = "Fish_Pit_PlumbLineCuttle", TrueDef = "OS_PitTrue";
+        public const float PlumbReach = 2f;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -76,6 +81,7 @@ namespace OpenSeas
             UnderSail(map, mem);
             Pitch(map, mem);
             Shaving(map, mem);
+            ShowTrue(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SlipDef);
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
@@ -92,6 +98,27 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- showing true (round 1024)
+        static void ShowTrue(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TrueDef);
+            if (hd == null) return;
+            List<Pawn> bobs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.trueBy.Contains(p.thingIDNumber)) continue;
+                if (bobs == null) { bobs = PitLido.Alive(map, PlumbDef); if (bobs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < bobs.Count; i++) if (bobs[i].Position.InHorDistOf(p.Position, PlumbReach)) { c = bobs[i]; break; }
+                if (c == null) continue;
+                mem.trueBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.ShowTrue: " + e, 81224288); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*true*", 4f);
+                Messages.Message("A plumb-line cuttle hung dead still beside " + p.LabelShort + " in the dark of the drowned boatyard, straight down from nothing, like a plumb bob on its line, and " + p.LabelShort + " lined their eye up with it the way a shipwright checks a frame, and found they could keep the line. Their aim will be steadier for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
