@@ -39,6 +39,11 @@
 //    the yard, a cask on the end of every table. One more cask is tapped for the log (PitLog.casksTapped), every diver
 //    there has FeastFood food, FeastJoy recreation and OS_PitThought_Beanfeast (+4), and every drayman shark on the layer
 //    has the evening off (RecoverFromState). One diver is enough. ErrorOnce 81224325.
+//  - The vat whale (round 1068). The first time in a dive a standing diver comes within WhaleReach of it (vatSeen), it
+//    comes through the vat house vast and round as the great vat, and every cask in the cellar answers it, every tap
+//    running at once: every colonist on the layer taps a cask (a cask each into casksTapped; tappedBy, so the drayman
+//    cannot lift them; TapJoy and OS_PitThought_Tapped), and every drayman shark on the layer leaves off hunting.
+//    One message. ErrorOnce 81224326.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -49,7 +54,7 @@ namespace OpenSeas
     public static class PitBrewery
     {
         public const string Key = "Brewery", CaskDef = "OS_PitFeature_Cask", Floor = "OS_PitBreweryFlags", WhaleDef = "Fish_Pit_VatWhale";
-        public const float Reach = 2.5f, TapJoy = 0.15f;
+        public const float Reach = 2.5f, TapJoy = 0.15f, WhaleReach = 6f;
         public const int TapLooks = 2;
         public const string RollDef = "Fish_Pit_CaskCrab";
         public const float RollReach = 1.9f;
@@ -97,6 +102,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.vatSeen)
+            {
+                try { VatWhale(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.VatWhale: " + e, 81224326); } catch { } }
+            }
             if (PitBiomes.NightNow())
             {
                 try { Bung(map, mem); }
@@ -156,6 +166,41 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the vat whale (round 1068)
+        static void VatWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.vatSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.casksTapped.Contains(Whose(i));
+                    if (isNew) log.casksTapped.Add(Whose(i));
+                    if (!mem.tappedBy.Contains(p.thingIDNumber)) mem.tappedBy.Add(p.thingIDNumber);
+                    mem.caskNear.Remove(p.thingIDNumber);
+                    done.Add(p.LabelShort + " drank to " + Whose(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += TapJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Tapped");
+                }
+                int off = 0;
+                foreach (Pawn s in PitLido.Alive(map, DraymanDef))
+                {
+                    if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*stands and stares*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*vast and round as the great vat*", 6f);
+                Messages.Message("The vat whale came through the vat house of the drowned brewery, vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman shark stood and stared after it and forgot what it was hauling." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
