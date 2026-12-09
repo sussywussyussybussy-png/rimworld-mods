@@ -29,6 +29,11 @@
 //    for each hunter in a dive (sunflowerTurned), every sunflower turns at once to face it ("*turns*"), with a warning
 //    that names it and shows where it is. A diver within SunflowerReach of a sunflower when it turns has "the
 //    sunflowers turned" (OS_PitThought_SunflowersTurned, -1: it is not a nice thing to see), and learns where it is.
+//  - SUNFLOWER SEEDS (round 805). A diver who stands at a sunflower SeedLooks looks picks its head, once a dive each
+//    (seedsPicked), and has SeedCount sunflower seeds (OS_PitSunflowerSeeds, a snack). But never cut a sunflower while it
+//    is still looking at something: while anything on the layer is hunting, a diver who has heard that piece of the
+//    shed's advice (PitLog.shedAdvice holds LookingAdvice) leaves it be for the dive; one who has not cuts it anyway, has "cut a
+//    sunflower that was looking" (OS_PitThought_CutALookingSunflower, -3), and the hunter it was looking at comes for them (its enemyTarget; ErrorOnce 81224167).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -116,6 +121,8 @@ namespace OpenSeas
         public const string SunflowerDef = "OS_PitFeature_Sunflower";
         public const int Sunflowers = 6;
         public const float SunflowerReach = 4f;
+        public const string SeedsDef = "OS_PitSunflowerSeeds";
+        public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14;
 
         // What each packet does when it comes up in the seed tray at home (the same order as Seeds).
         public static readonly string[] Sprouts =
@@ -247,6 +254,7 @@ namespace OpenSeas
             }
             List<Thing> flowers = map.listerThings.ThingsOfDef(sd);
             if (flowers.Count == 0) return;
+            Pick(map, mem, flowers);
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -260,6 +268,54 @@ namespace OpenSeas
                         if (flowers[i].Position.InHorDistOf(p.Position, SunflowerReach)) { PitThoughts.Give(p, "OS_PitThought_SunflowersTurned"); break; }
                 }
                 Messages.Message("Every sunflower in the drowned greenhouse has turned at once, with a dry rustle, the great heads swinging round together on their stalks, to face the same way: towards the " + f.LabelNoCount + ", which has started hunting.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- sunflower seeds (round 805)
+        static void Pick(Map map, PitMapMemory mem, List<Thing> flowers)
+        {
+            FishPawn looking = null;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.InMentalState) { looking = f; break; }
+            }
+            PitLog log = PitLog.Get;
+            bool warned = log != null && log.shedAdvice.Contains(LookingAdvice);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.seedsPicked.Contains(p.thingIDNumber)) continue;
+                Thing fl = Near(flowers, p.Position, Reach);
+                if (fl == null) { mem.flowerNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.flowerNear.TryGetValue(p.thingIDNumber, out n);
+                mem.flowerNear[p.thingIDNumber] = ++n;
+                if (n < SeedLooks) continue;
+                mem.flowerNear.Remove(p.thingIDNumber);
+                if (looking != null && warned)
+                {
+                    mem.seedsPicked.Add(p.thingIDNumber);
+                    Messages.Message(p.LabelShort + " reached up for a sunflower's head in the drowned greenhouse, and stopped, and remembered the voice in the shed: never cut a sunflower while it is still looking at something. It was. They left it be.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                mem.seedsPicked.Add(p.thingIDNumber);
+                ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SeedsDef);
+                if (sd != null)
+                {
+                    Thing s = ThingMaker.MakeThing(sd);
+                    s.stackCount = SeedCount;
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(s)) GenPlace.TryPlaceThing(s, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                MoteMaker.ThrowText(fl.DrawPos, map, "*snap*", 3f);
+                if (looking == null)
+                {
+                    Messages.Message(p.LabelShort + " reached up and broke the great heavy head off a sunflower in the drowned greenhouse, and it was full of seed, black and grey striped, a pocketful at least.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    continue;
+                }
+                PitThoughts.Give(p, "OS_PitThought_CutALookingSunflower");
+                try { looking.mindState.enemyTarget = p; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a sunflower cut while looking: " + e, 81224167); }
+                Messages.Message(p.LabelShort + " broke the head off a sunflower in the drowned greenhouse while it was still looking at something, and in the silence after the snap, the thing it had been looking at, the " + looking.LabelNoCount + ", turned round. Slowly. And looked at " + p.LabelShort + " instead.", new LookTargets(looking), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 

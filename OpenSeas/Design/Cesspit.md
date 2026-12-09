@@ -169,7 +169,7 @@ What it means for the build:
     ~~**The drowned school**~~ (790, built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
     dive and a gold star for the right answer, the bell and detention, the register answered for the dead, the lollipop
     whale seeing divers across, a school report at home, a hunter turned pupil, parents' evening, sports day, the school
-    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; 802 the seed tray at home; 803 the orchid whale turns the house pink; 804 the sunflowers turn to face the hunters; still to come:
+    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; 802 the seed tray at home; 803 the orchid whale turns the house pink; 804 the sunflowers turn to face the hunters; 805 sunflower seeds, and never cutting one that is looking; still to come:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it), and after it **the drowned cinema** (810: rows of
     velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices).
@@ -824,6 +824,8 @@ What it means for the build:
 - The sunflowers all turn at once to face something coming down the aisle.
 - Sunflower seeds: a diver who picks a head that is not looking at anything gets seeds that make a fine snack at home.
 - The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
+- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
+- The greenhouse finale (809): every packet sown at home, and the greenhouse flowers all at once, up through the glass.
 
 ## Done
 
@@ -2277,3 +2279,6 @@ In the pink: while the orchid whale (the rare) lives on the greenhouse layer it 
 
 ### Round 804, the sunflowers turn
 The sunflowers: at the start of a greenhouse dive six tall drowned sunflowers (`OS_PitFeature_Sunflower`, new art: a thick swaying stalk, big leaves, a bowed seed head with a petal or two gone) stand about the house. Whenever anything on the layer starts hunting, the first time for each hunter in a dive, every sunflower turns at once to face it ("*turns*"), with a warning naming the hunter and showing where it is. A diver near a sunflower when it turns has "the sunflowers turned" (-1).
+
+### Round 805, sunflower seeds
+Sunflower seeds: a diver who stands at a drowned sunflower a moment breaks off its head, once a dive, and has ten drowned sunflower seeds (`OS_PitSunflowerSeeds`, new art; a salty snack, eaten for joy). But never cut a sunflower while it is still looking at something: while anything on the layer is hunting, a diver whose colony has heard that advice through the gardener's shed door remembers it and leaves the flower be; one whose colony has not cuts it anyway, has "cut a sunflower that was looking" (-3), and the hunter it was looking at turns round and comes for them instead. ErrorOnce 81224167.

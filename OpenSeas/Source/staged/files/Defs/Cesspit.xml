@@ -15898,6 +15898,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 805: sunflower seeds from a drowned sunflower (PitGreenhouse) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitSunflowerSeeds</defName>
+    <label>drowned sunflower seeds</label>
+    <description>Sunflower seeds, black striped with grey, out of the head of a sunflower that grew up in the drowned greenhouse towards a sun it had not seen in years. They are dry inside, somehow, and salty, and very good to crack between the teeth one after another when there is nothing much to do.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSunflowerSeeds</texPath>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Seed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.1</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>2</MarketValue>
+      <Nutrition>0.04</Nutrition>
+      <Mass>0.02</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CutALookingSunflower</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cut a sunflower that was looking</label>
+        <description>I broke the head off a sunflower in the drowned greenhouse while it was still looking at something. And the something turned round and looked at me. Somebody should have told me. Somebody probably tried.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_SunflowersTurned</defName>
     <durationDays>1</durationDays>
