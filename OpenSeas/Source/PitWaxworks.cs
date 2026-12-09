@@ -34,6 +34,10 @@
 //    MouldWatch, once a dive each squid (mouldUsed), has the squid wrap its chalky arms round it as if to take a cast,
 //    and let go, and leave it set in a plaster mould: it cannot move for CastStun (stunned), and when it cracks its way
 //    out there is a perfect hollow cast of it left on the floor, for a moment, before it crumbles. ErrorOnce 81224230.
+//  - THE GLASS EYES (round 946). Every wax figure has glass eyes, and they turn. When something starts a hunt on a diver
+//    who is within EyesReach of a wax figure, the glass eyes of the figures all swivel, click, to look at it, and the
+//    diver sees them do it and knows where to look: they are forewarned (OS_PitForewarned, as from the type crabs),
+//    quicker on their feet for a while (PitWaxworks.EyesTurn, called from PitHunt when a hunt starts).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -61,6 +65,7 @@ namespace OpenSeas
         public const string SquidDef = "Fish_Pit_MouldSquid";
         public const float MouldReach = 3f, MouldWatch = 12f;
         public const int CastStun = 1500;
+        public const float EyesReach = 6f;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -180,6 +185,22 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
                 Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the glass eyes (round 946)
+        public static void EyesTurn(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.health == null) return;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
+            if (def == null) return;
+            Thing fig = Near(map.listerThings.ThingsOfDef(def), d.Position, EyesReach);
+            if (fig == null) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PitPrinter.ForewarnedDef);
+            if (hd != null && !d.health.hediffSet.HasHediff(hd)) d.health.AddHediff(hd);
+            MoteMaker.ThrowText(fig.DrawPos, map, "*click*", 4f);
+            Messages.Message("The glass eyes of every wax figure near " + d.LabelShort + " swivelled, click, all at once, to look at " + f.LabelShort + ", and " + d.LabelShort + " saw them do it and knew where to look. They are forewarned, and quicker on their feet for a while.", new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- set in plaster (round 945)

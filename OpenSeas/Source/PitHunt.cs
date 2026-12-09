@@ -291,6 +291,8 @@ namespace OpenSeas
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);
+                        try { PitWaxworks.EyesTurn(d, f, map); }            // the wax figures' glass eyes turn to look at it (round 946)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the glass eyes: " + e, 81224231); }
                         string ambush = null;
                         try { ambush = PitAmbush.Strike(f, d); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambush: " + e, 81223971); }
