@@ -51,6 +51,7 @@ namespace OpenSeas
         public bool lineDone;
         public List<string> keeperLog = new List<string>();                         // the drowned lighthouse keeper's log, an entry a dive (PitLighthouse, round 731)
         public int stairSteps;
+        public int wallflowerDances;                                                 // times the wallflower whale has been asked to dance (round 776)
         public List<string> danceCard = new List<string>();                        // dances danced in the drowned ballroom, ever (round 770)
         public List<string> skySeen = new List<string>();                          // constellations of the sky that never was, seen on the drowned planetarium's dome (round 760)
         public Dictionary<int, int> skyLooks = new Dictionary<int, int>();            // colonist -> times they have looked up at the planetarium's dome (round 769)
@@ -133,6 +134,7 @@ namespace OpenSeas
             if (skySeen == null) skySeen = new List<string>();
             Scribe_Collections.Look(ref danceCard, "osPitLogDanceCard", LookMode.Value);
             if (danceCard == null) danceCard = new List<string>();
+            Scribe_Values.Look(ref wallflowerDances, "osPitLogWallflowerDances", 0);
             Scribe_Values.Look(ref galaWon, "osPitLogGalaWon", false);
             Scribe_Collections.Look(ref keeperLog, "osPitLogKeeperLog", LookMode.Value);
             if (keeperLog == null) keeperLog = new List<string>();

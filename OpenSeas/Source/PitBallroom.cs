@@ -31,6 +31,11 @@
 //    (OS_PitHomeChandelier, Building_PitHomeChandelier: a warm light, beauty, hung overhead so it can be walked under).
 //    Of an evening (EveningFrom to EveningTo) everyone awake in its room has "an evening under the chandelier" (+3), and
 //    now and then the drops throw little rainbows about.
+//  - THE WALLFLOWER (round 776). When the wallflower whale is in the ballroom, a diver who stands by it (within
+//    AskReach) AskLooks looks asks it to dance, once a dive (whaleAsked). Nobody ever has. It dances, very slowly, and
+//    the diver is "asked the wallflower" (+8); it gives them its dance card (OS_PitWallflowerCard), blank but for their
+//    name. A diver carrying the card who dances alone in the ballroom is never alone: they are "danced together".
+//    PitLog.wallflowerDances counts the times.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +58,9 @@ namespace OpenSeas
         public const string DropsDef = "OS_PitChandelierDrops";
         public const int FallHour = 0, FallWarn = 600, DropsMin = 4, DropsMax = 9;
         public const float Crush = 1.5f, CrushDamage = 14f;
+        public const string CardDef = "OS_PitWallflowerCard";
+        public const float AskReach = 3.5f;
+        public const int AskLooks = 2;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -101,6 +109,7 @@ namespace OpenSeas
             if (chandeliers.Count == 0) return;
             Band(map, mem, chandeliers);
             Midnight(map, mem, chandeliers);
+            Wallflower(map, mem);
             if (chandeliers.Count == 0) return;
             var ready = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -177,7 +186,12 @@ namespace OpenSeas
                     if (found.Count > 0) { fish = found.RandomElement(); break; }
                 }
                 partner = fish != null ? Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.def.label) : null;
-                PitThoughts.Give(p, "OS_PitThought_HadADance");
+                if (fish == null && Carries(p, CardDef))
+                {
+                    partner = "the wallflower whale's dance card, held to their chest";
+                    PitThoughts.Give(p, "OS_PitThought_DancedTogether");
+                }
+                else PitThoughts.Give(p, "OS_PitThought_HadADance");
             }
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(d) + "*", 4f);
             int n = log != null ? log.danceCard.Count : 0;
@@ -214,6 +228,42 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
+        }
+
+        // ---------------------------------------------------------------- the wallflower (round 776)
+        static void Wallflower(Map map, PitMapMemory mem)
+        {
+            if (mem.whaleAsked) return;
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (whales.Count == 0) return;
+            Pawn whale = whales[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(whale.Position, AskReach)) { mem.whaleNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.whaleNear.TryGetValue(p.thingIDNumber, out n);
+                mem.whaleNear[p.thingIDNumber] = ++n;
+                if (n < AskLooks) { MoteMaker.ThrowText(whale.DrawPos, map, "*looks at the floor*", 2f); continue; }
+                mem.whaleAsked = true;
+                mem.whaleNear.Clear();
+                PitThoughts.Give(p, "OS_PitThought_AskedTheWallflower");
+                PitLog log = PitLog.Get;
+                if (log != null) log.wallflowerDances++;
+                ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(CardDef);
+                if (cd != null && !Carries(p, CardDef)) GenPlace.TryPlaceThing(ThingMaker.MakeThing(cd), p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(whale.DrawPos, map, "*me?*", 4f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*the Wallflower's Waltz*", 4f);
+                Messages.Message(p.LabelShort + " has crossed the drowned ballroom to the wallflower whale, where it sits by the wall, and asked it to dance. Nobody ever has. It looked behind itself to see who they meant. Then it danced, very slowly, the whole length of the floor, and the band, wherever it is, played the Wallflower's Waltz. Afterwards it gave them its dance card: every line blank but one, and on that one, their name.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        static bool Carries(Pawn p, string defName)
+        {
+            if (p == null || p.inventory == null) return false;
+            ThingOwner held = p.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++) if (held[i].def.defName == defName) return true;
+            return false;
         }
 
         // ---------------------------------------------------------------- midnight (round 774)

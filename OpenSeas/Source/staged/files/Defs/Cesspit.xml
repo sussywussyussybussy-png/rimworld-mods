@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_AskedTheWallflower</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked the wallflower</label>
+        <description>There was a whale sitting by the wall in the drowned ballroom, and nobody had ever asked it to dance, so I did. It looked behind itself to see who I meant. Then we danced the whole length of the floor. I have its dance card. My name is the only one on it.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_UnderChandelier</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>1</stackLimit>
@@ -9703,7 +9715,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WallflowerWhale</defName>
     <label>wallflower whale</label>
-    <description>A vast pale lilac whale, freckled all over, that very rarely comes to the drowned ballroom and sits by the wall all night, quite still, looking at the dancing, and nobody ever asks it to dance.\n\nFound nowhere but the cesspit. Soft and rich; tastes of the last dance. Found nowhere but the drowned ballroom, very rarely, below the unbottom.</description>
+    <description>A vast pale lilac whale, freckled all over, that very rarely comes to the drowned ballroom and sits by the wall all night, quite still, looking at the dancing, and nobody ever asks it to dance. Somebody could.\n\nFound nowhere but the cesspit. Soft and rich; tastes of the last dance. Found nowhere but the drowned ballroom, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WallflowerWhale</texPath>
     </graphicData>
@@ -12401,6 +12413,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
+  </ThingDef>
+  <!-- round 776: the wallflower whale's dance card (PitBallroom) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitWallflowerCard</defName>
+    <label>wallflower's dance card</label>
+    <description>A little folded card, lilac, a bit soggy, with a tiny pencil on a cord, and inside it the dances of the drowned ballroom in a column, and against each a line for a partner's name, every line blank but one. The wallflower whale gave it to a diver who asked it to dance. Their name is on that one.\n\nA diver carrying it who dances alone in the drowned ballroom is never alone.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWallflowerCard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>150</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
   <!-- round 774: cut-glass drops from a fallen chandelier (PitBallroom) -->
   <ThingDef ParentName="ResourceBase">

@@ -161,7 +161,7 @@ What it means for the build:
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
     **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
     has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home; 776 the wallflower asked to dance). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -762,6 +762,7 @@ What it means for the build:
 - For the ballroom: a chandelier at home from forty cut-glass drops, that fills its room with little rainbows (beauty, and a mood for anyone who eats under it)
 - For the ballroom: lure the cutting-in shark under the midnight chandelier
 - For the ballroom: a ball at home, under the drowned chandelier, when the colony has danced eight dances in the ballroom
+- For the ballroom: the wallflower whale, once asked, comes back more often, and one day it asks a diver
 
 ## Done
 
@@ -2115,3 +2116,7 @@ PitMapMemory: chandelierFell, fallingId, fallAt.
 ### Round 775, a chandelier at home
 A chandelier at home: thirty cut-glass drops and thirty steel build a drowned chandelier (`OS_PitHomeChandelier`, Furniture, class `Building_PitHomeChandelier`). It reuses the ballroom chandelier's art, hangs overhead (BuildingOnTop, Standable, not an edifice, so it can be walked under and put over other things), has Beauty 30, and gives off a warm glow over 9 cells.
 From six in the evening to eleven, everyone awake in its room has "an evening under the chandelier" (+3), and now and then the drops throw "*little rainbows*". The drops' description says what they make. ErrorOnce 81224154.
+
+### Round 776, asking the wallflower to dance
+The wallflower: when the rare wallflower whale is in the drowned ballroom, a diver who stands beside it a moment ("*looks at the floor*") asks it to dance, once a dive. Nobody ever has. It says "*me?*", they dance the Wallflower's Waltz the length of the floor, and the diver is "asked the wallflower" (+8 for five days). PitLog.wallflowerDances counts the times.
+It gives them its dance card (`OS_PitWallflowerCard`, new icon, lilac, one name on it; Beauty 4), unless they already carry one. A diver carrying it who would dance alone in the ballroom dances with the card held to their chest and is "danced together" (+5) instead of "had a dance". The whale's description now ends "Somebody could."
