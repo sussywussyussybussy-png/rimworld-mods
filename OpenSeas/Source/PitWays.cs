@@ -172,6 +172,13 @@ namespace OpenSeas
             { "Fish_Pit_HawkmothSquid", Alarm },             // one bat shrieks and they all go
             { "Fish_Pit_NightshadeCuttle", Venom },          // the loris's poison bite
             { "Fish_Pit_ThornShark", Grip },                 // the butcher bird does not let go
+            // the drowned cinema (redesign 18)
+            { "Fish_Pit_PopcornCrab", Brood },               // an earwig mother's brood scatters under the seats
+            { "Fish_Pit_IcesJelly", ShellUp },               // a cone worm pulls into its cornet
+            { "Fish_Pit_ReelSnail", Ink },                   // a millipede oozes something bitter
+            { "Fish_Pit_NewsreelSquid", Curious },           // a parrot comes to see who is in
+            { "Fish_Pit_UsheretteCuttle", Dazzle },          // the usherette's torch in your eyes
+            { "Fish_Pit_LateShowShark", Chill },             // the worst part of the picture
         };
 
         public static int Of(Thing t)

@@ -176,6 +176,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - slow loris: nightshade loris (greenhouse)
 - shrike: thorn shrike (greenhouse)
 - armadillo (pink fairy armadillo): orchid armadillo (greenhouse)
+- earwig: popcorn earwig (cinema)
+- ice-cream-cone worm (Pectinaria): ices cone worm (cinema)
+- millipede: reel millipede (cinema)
+- parrot (African grey): newsreel parrot (cinema; the prism parrotfish is a fish)
+- lanternfly: usherette lanternfly (cinema)
+- tarpon: late show tarpon (cinema)
+- gorilla (silverback): silver screen gorilla (cinema)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -192,7 +199,7 @@ flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), o
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
 (eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
-gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike).
+gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike), oarfish, barracuda (scald barracuda), scorpion (bone scorpion).
 
 ## The floors
 
@@ -218,7 +225,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned ballroom** (redesign 15, 9 Dec): waltz grebe (dances in pairs; comes back for a hurt partner), chandelier gnat (a cave glowworm, its beaded threads among the drops), sequin sardine (the shoal), tango lionfish (venomous spines), masquerade angelfish (the mask), cutting-in frigatebird (the hunter; takes partners as frigatebirds take food), wallflower tapir (the rare one; the dance card)
 - [x] **the drowned school** (redesign 16, 9 Dec): chalk foram (a giant foraminiferan in a chalk shell), pencil fish (kept: a pencilfish already; redrawn, and its shoal scatters), hopscotch frog (sports day), truant clownfish (the class clown; the school play), prefect caddisfly (a larva in a blazer case), headmaster marabou (the hunter; parents' evening), lollipop elephant (the rare one; the crossing)
 - [x] **the drowned greenhouse** (redesign 17, 9 Dec): potting gopher (a pocket gopher; the seed packet is in its cheek pouch now), greenfly water flea (a Daphnia; still outnumbers the ladybirds into blight), lucky ladybird (still lucky on the hand), hawkmoth bat (a nectar bat at the glass), nightshade loris (a slow loris; the poison bite), thorn shrike (the hunter; the butcher bird does the pruning), orchid armadillo (the rare one; a pink fairy armadillo, the pink light through its shell)
-- [ ] **the drowned cinema** (Cinema): PopcornCrab (popcorn crab), IcesJelly (ices jelly), ReelSnail (reel snail), NewsreelSquid (newsreel squid), UsheretteCuttle (usherette cuttle), LateShowShark (late show shark), SilverScreenWhale (silver screen whale)
+- [x] **the drowned cinema** (redesign 18, 9 Dec): popcorn earwig (still pinches the hand that reaches for popcorn), ices cone worm (an ice-cream-cone worm; comes round at the interval), reel millipede (coils up like a reel; leads up to the projection room), newsreel parrot (an African grey; reads the colony's news), usherette lanternfly (its lit snout for a torch), late show tarpon (the hunter; takes the ones out of their seats), silver screen gorilla (the rare one; the films play on its silver back)
 - [ ] **the drowned toyshop** (Toyshop): TinSoldierCrab (tin soldier crab), MarbleJelly (marble jelly), SpinningTopSnail (spinning top snail), JackInTheBoxSquid (jack-in-the-box squid), PuppetCuttle (puppet cuttle), NutcrackerShark (nutcracker shark), TeddySeal (teddy seal)
 - [ ] **the drowned bakery** (Bakery): CrustyCrab (crusty crab), DoughJelly (dough jelly), BunSnail (bun snail), YeastSquid (yeast squid), FlourCuttle (flour cuttle), RollingPinShark (rolling pin shark), WeddingCakeWhale (wedding cake whale)
 - [ ] **the drowned photographer's studio** (Studio): TripodCrab (tripod crab), FlashbulbJelly (flashbulb jelly), SepiaSnail (sepia snail), NegativeSquid (negative squid), DarkroomCuttle (darkroom cuttle), ShutterShark (shutter shark), SepiaWhale (sepia whale)

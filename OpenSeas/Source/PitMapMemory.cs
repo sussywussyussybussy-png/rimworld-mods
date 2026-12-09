@@ -483,11 +483,11 @@ namespace OpenSeas
         public List<int> toyWound = new List<int>();                            // divers who have wound a tin toy, this dive
         public bool newsreel;                                                   // round 817: the newsreel has played, this dive
         public List<int> popcorn = new List<int>();                             // round 816: divers who reached for popcorn, this dive
-        public List<int> whaleWatched = new List<int>();                        // round 815: divers who watched the films on the silver screen whale, this dive
+        public List<int> whaleWatched = new List<int>();                        // round 815: divers who watched the films on the silver screen gorilla, this dive
         public bool lateShow; public int lateShowUntil;                         // round 814: the late show, this dive, and when it ends
         public bool reelChanged;                                                // round 813: the reel changed in the projection room, this dive
         public bool interval; public int intervalUntil;                         // round 812: the interval, this dive, and when it ends
-        public List<int> shownToSeat = new List<int>();                         // round 811: divers an usherette cuttle has shown to a seat
+        public List<int> shownToSeat = new List<int>();                         // round 811: divers an usherette lanternfly has shown to a seat
         public int film = -1;                                                   // round 810: the film on the drowned cinema's screen this dive
         public Dictionary<int, int> seatNear = new Dictionary<int, int>();    // diver -> looks at a row of seats
         public List<int> watched = new List<int>();                             // divers who have watched the film, this dive

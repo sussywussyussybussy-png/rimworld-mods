@@ -3529,3 +3529,193 @@ def orchid_armadillo(p, side):
         merged(p, [lambda e: ell(0, 0.48, 0.12 - e, 0.1 - e), lambda e: tube([(0, 0.54), (0, 0.72)], [0.06 - e, 0.025 - e])], skin)
         for s in (-1, 1): p.eye(s * 0.06, 0.5, 0.014, OL, False)
 make('Fish_Pit_OrchidWhale', orchid_armadillo, 0.6)
+
+# ------------------------------------------------------------------ redesign 18 (9 Dec): the drowned cinema
+def popcorn_earwig(p, side):
+    # an earwig: a long flat segmented body, pale butter-yellow blotched white like popcorn, short wing cases at the
+    # front, a small head with long feelers, and a pair of curved pincers at the tail end; six stubs
+    body, blot, dark, pin = C('f0d888'), C('fff8e0'), C('b89a50'), C('8a5a28')
+    rnd = __import__('random').Random(1801)
+    if side:
+        stubs(p, [(x, 0.1) for x in (-0.05, 0.12, 0.28)], [(x + 0.06, 0.09) for x in (-0.05, 0.12, 0.28)], dark, (0.025, 0.06), 0.3)
+        p.part([(-0.5, -0.02), (-0.72, -0.1), (-0.86, -0.02), (-0.82, 0.0), (-0.72, -0.05), (-0.5, 0.04)], pin, rim=0.03)
+        p.part([(-0.5, 0.02), (-0.74, 0.06), (-0.86, 0.0), (-0.84, 0.04), (-0.72, 0.1), (-0.5, 0.07)], dim(pin, 0.2), rim=0.03)
+        bl = [(rnd.uniform(-0.45, 0.3), rnd.uniform(-0.06, 0.04)) for i in range(10)]
+        p.part(tube([(-0.52, 0.03), (-0.1, 0.0), (0.3, 0.0)], [0.08, 0.1, 0.09]), body,
+               lambda d, p: [p.line([(x, -0.09), (x, 0.09)], dark, 4, d) for x in [-0.45 + k * 0.07 for k in range(7)]] + [p.dot(x, y, 0.03, blot, d) for x, y in bl], rim=0.04)
+        p.part(ell(0.16, -0.04, 0.16, 0.07), dim(body, 0.08), rim=0.03)
+        p.part(ell(0.4, 0.0, 0.08, 0.065), dark, rim=0.03)
+        for k in (0, 1): p.line(path(lambda u, k=k: (0.46 + 0.3 * u, -0.03 - 0.16 * u + k * 0.05 * u), 8), dark, 4)
+        p.eye(0.43, -0.02, 0.014, OL, False)
+    else:
+        stubs(p, [(s * 0.13, y) for y in (0.0, 0.12, 0.24) for s in (-1, 1)], [], dark, (0.06, 0.025), [0.3, -0.3, 0.0, 0.0, -0.3, 0.3])
+        for s in (-1, 1): p.part([(s * 0.02, -0.5), (s * 0.12, -0.7), (s * 0.06, -0.86), (s * 0.04, -0.82), (s * 0.07, -0.7), (s * 0.0, -0.55)], pin, rim=0.03)
+        bl = [(rnd.uniform(-0.06, 0.06), rnd.uniform(-0.45, 0.3)) for i in range(10)]
+        p.part(tube([(0, -0.52), (0, -0.1), (0, 0.3)], [0.1, 0.12, 0.1]), body,
+               lambda d, p: [p.line([(-0.11, y), (0.11, y)], dark, 4, d) for y in [-0.45 + k * 0.07 for k in range(7)]] + [p.dot(x, y, 0.03, blot, d) for x, y in bl], rim=0.04)
+        p.part(ell(0, 0.18, 0.11, 0.14), dim(body, 0.08), lambda d, p: p.line([(0, 0.06), (0, 0.3)], dark, 4, d), rim=0.03)
+        p.part(ell(0, 0.4, 0.07, 0.08), dark, rim=0.03)
+        for s in (-1, 1): p.line(path(lambda u, s=s: (s * (0.04 + 0.22 * u), 0.46 + 0.3 * u), 8), dark, 4)
+make('Fish_Pit_PopcornCrab', popcorn_earwig, 0.6)
+
+def ices_cone_worm(p, side):
+    # an ice-cream-cone worm: a neat cone built of sand grains in pastel pink, mint and cream like a cornet, the worm's
+    # head out of the wide end with two combs of stiff golden bristles fanned like a scoop, a soft pink tail tip
+    cone, grain, pink, mint, gold, soft = C('e8c890'), C('c8a070'), C('f4b8c8'), C('b8e8cc'), C('e8b830'), C('f0c0c8')
+    rnd = __import__('random').Random(1802)
+    if side:
+        p.part(ell(-0.6, 0.0, 0.05, 0.04), soft, rim=0.03)
+        pts = [(-0.56, -0.03), (0.3, -0.24), (0.3, 0.24), (-0.56, 0.03)]
+        gr = [(rnd.uniform(-0.5, 0.28), rnd.uniform(-1, 1), rnd.choice([pink, mint, C('fff4e0'), grain])) for i in range(70)]
+        p.part(pts, cone, lambda d, p: [p.dot(x, v * (0.03 + 0.21 * (x + 0.56) / 0.86), 0.03, c, d) for x, v, c in gr], rim=0.04)
+        p.part(ell(0.34, 0.0, 0.08, 0.22), pink, rim=0.04)
+        for s in (-1, 1):
+            for k in range(8):
+                a = s * (0.15 + k * 0.12)
+                p.line([(0.38, s * 0.06), (0.38 + 0.3 * math.cos(a), s * 0.06 + 0.3 * math.sin(a))], gold, 8)
+        p.part(ell(0.42, 0.0, 0.06, 0.1), pink, rim=0.03)
+    else:
+        p.part(ell(0.0, -0.6, 0.04, 0.05), soft, rim=0.03)
+        pts = [(-0.03, -0.56), (-0.24, 0.3), (0.24, 0.3), (0.03, -0.56)]
+        gr = [(rnd.uniform(-1, 1), rnd.uniform(-0.5, 0.28), rnd.choice([pink, mint, C('fff4e0'), grain])) for i in range(70)]
+        p.part(pts, cone, lambda d, p: [p.dot(v * (0.03 + 0.21 * (y + 0.56) / 0.86), y, 0.03, c, d) for v, y, c in gr], rim=0.04)
+        p.part(ell(0.0, 0.34, 0.22, 0.08), pink, rim=0.04)
+        for s in (-1, 1):
+            for k in range(8):
+                a = math.pi / 2 - s * (0.15 + k * 0.12)
+                p.line([(s * 0.06, 0.38), (s * 0.06 + 0.3 * math.cos(a), 0.38 + 0.3 * math.sin(a))], gold, 8)
+        p.part(ell(0.0, 0.42, 0.1, 0.06), pink, rim=0.03)
+make('Fish_Pit_IcesJelly', ices_cone_worm, 0.6)
+
+def reel_millipede(p, side):
+    # a pill-backed millipede half coiled: the tail end wound tight into a flat spiral like a reel of film, the front
+    # walking out of it, dark film-brown rings edged silver, a fringe of tiny stubs all along, a round head with short
+    # feelers
+    ring, edge, leg, head = C('3a2e2a'), C('c8ccd4'), C('6a5a50'), C('2a201c')
+    spiral = path(lambda u: (-0.3 + (0.04 + 0.26 * u) * math.cos(u * 11.0), (0.04 + 0.26 * u) * math.sin(u * 11.0)), 60)
+    ex = spiral[-1]
+    front = path(lambda u: (ex[0] + 0.75 * u, ex[1] - 0.06 * math.sin(u * math.pi)), 16) if side else None
+    def segs(pts, w):
+        for i, (x, y) in enumerate(pts):
+            if i % 2: p.dot(x, y, w, OL)
+        for i, (x, y) in enumerate(pts):
+            p.dot(x, y, w - 0.012, ring)
+            if i % 2 == 0: p.dot(x, y, w * 0.45, edge)
+    if not side:
+        spiral = [(y, x) for x, y in spiral]
+        ex = spiral[-1]
+        front = path(lambda u: (ex[0] - 0.06 * math.sin(u * math.pi), ex[1] + 0.75 * u), 16)
+    for (x, y) in front[1::2]:
+        for s in (-1, 1):
+            if side: p.dot(x, y + 0.085, 0.022, leg)
+            else: p.dot(x + s * 0.085, y, 0.022, leg)
+    segs(spiral[8:], 0.075)
+    segs(front, 0.075)
+    hx, hy = front[-1]
+    if side:
+        p.part(ell(hx + 0.06, hy, 0.07, 0.065), head, rim=0.03)
+        for k in (0, 1): p.line([(hx + 0.1, hy - 0.02), (hx + 0.2, hy - 0.1 + k * 0.08)], leg, 4)
+    else:
+        p.part(ell(hx, hy + 0.06, 0.065, 0.07), head, rim=0.03)
+        for s in (-1, 1): p.line([(hx + s * 0.02, hy + 0.1), (hx + s * 0.1, hy + 0.2)], leg, 4)
+make('Fish_Pit_ReelSnail', reel_millipede, 0.65)
+
+def newsreel_parrot(p, side):
+    # an African grey parrot: every grey of an old film, scalloped paler at the feather edges like film grain, a bare
+    # white face, a heavy black hooked beak, a short bright red tail; stub feet
+    grey, pale, face, beak, red = C('8a8e94'), C('b8bcc2'), C('e8e8e4'), C('1c1c1e'), C('d82a28')
+    rnd = __import__('random').Random(1804)
+    if side:
+        p.part([(-0.4, 0.06), (-0.72, 0.22), (-0.74, 0.3), (-0.36, 0.16)], red, rim=0.04)
+        stubs(p, [(0.0, 0.3)], [(0.08, 0.29)], C('4a4a50'), (0.05, 0.05))
+        sc = [(rnd.uniform(-0.35, 0.25), rnd.uniform(-0.15, 0.2)) for i in range(30)]
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.38 - e, 0.24 - e, -0.35, 80), lambda e: ell(0.3, -0.18, 0.17 - e, 0.16 - e)], grey,
+               lambda d, p: [p.line(ell(x, y, 0.035, 0.025, 0, 10, 0.2, math.pi - 0.2), pale, 4, d) for x, y in sc])
+        p.part([(-0.3, -0.02), (0.18, -0.12), (0.1, 0.16), (-0.42, 0.14)], dim(grey, 0.12), lambda d, p: [p.line([(-0.3 + k * 0.1, 0.02), (-0.36 + k * 0.1, 0.14)], pale, 4, d) for k in range(5)], rim=0.04)
+        p.part(ell(0.38, -0.18, 0.08, 0.07), face, rim=0.02)
+        p.part([(0.44, -0.24), (0.56, -0.22), (0.6, -0.12), (0.56, -0.06), (0.52, -0.12), (0.44, -0.12)], beak, rim=0.02)
+        p.eye(0.38, -0.19, 0.025, C('f0e8c0'))
+    else:
+        p.part([(-0.08, -0.38), (-0.12, -0.62), (0.12, -0.62), (0.08, -0.38)], red, rim=0.04)
+        stubs(p, [(-0.08, -0.12), (0.08, -0.12)], [], C('4a4a50'), (0.05, 0.05))
+        sc = [(rnd.uniform(-0.18, 0.18), rnd.uniform(-0.3, 0.25)) for i in range(30)]
+        merged(p, [lambda e: ell(0, -0.04, 0.24 - e, 0.38 - e, 0, 80), lambda e: ell(0, 0.34, 0.15 - e, 0.15 - e)], grey,
+               lambda d, p: [p.line(ell(x, y, 0.025, 0.035, 0, 10, -0.8, 0.8 + math.pi), pale, 4, d) for x, y in sc])
+        for s in (-1, 1): p.part([(s * 0.1, 0.2), (s * 0.26, 0.0), (s * 0.2, -0.4), (s * 0.08, -0.36)], dim(grey, 0.12), rim=0.04)
+        p.part(ell(0, 0.44, 0.1, 0.06), face, rim=0.02)
+        p.part([(-0.05, 0.46), (0, 0.6), (0.05, 0.46)], beak, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.08, 0.4, 0.022, C('f0e8c0'))
+make('Fish_Pit_NewsreelSquid', newsreel_parrot, 0.6)
+
+def usherette_lanternfly(p, side):
+    # a lanternfly: a long upturned snout lit at the tip like a torch, wing cases deep red banded and spotted with gold
+    # like an usherette's uniform, gold underwings, a stout body; six stubs
+    red, gold, snout, lamp, body = C('a81c24'), C('e8b830'), C('c84a30'), C('ffe080'), C('3a2a28')
+    if side:
+        stubs(p, [(x, 0.12) for x in (-0.12, 0.04, 0.18)], [], body, (0.025, 0.06), 0.3)
+        p.part(ell(0.0, 0.04, 0.32, 0.1, 0.0, 60), body, rim=0.03)
+        p.part(tube([(0.28, -0.02), (0.48, -0.14), (0.62, -0.32)], [0.06, 0.045, 0.04]), snout, rim=0.03)
+        p.part(ell(0.64, -0.35, 0.07, 0.07), lamp, rim=0.03)
+        p.part([(0.28, -0.04), (-0.1, -0.16), (-0.62, -0.16), (-0.7, -0.06), (-0.3, 0.02), (0.22, 0.02)], red,
+               lambda d, p: [p.line([(-0.6, -0.1), (0.2, -0.06)], gold, 18, d)] + [p.dot(x, -0.12, 0.03, gold, d) for x in (-0.4, -0.2, 0.0)], rim=0.04)
+        p.eye(0.26, -0.04, 0.022, C('2a2020'))
+    else:
+        stubs(p, [(s * 0.12, y) for y in (-0.06, 0.06, 0.16) for s in (-1, 1)], [], body, (0.06, 0.025), [0.3, -0.3, 0.0, 0.0, -0.3, 0.3])
+        for s in (-1, 1):
+            p.part([(s * 0.04, 0.12), (s * 0.4, -0.1), (s * 0.44, -0.32), (s * 0.06, -0.2)], gold, rim=0.04)
+            p.part([(s * 0.02, 0.22), (s * 0.28, 0.12), (s * 0.3, -0.5), (s * 0.04, -0.62)], red,
+                   lambda d, p, s=s: [p.line([(s * 0.06, 0.1), (s * 0.24, -0.4)], gold, 16, d)] + [p.dot(s * 0.18, y, 0.03, gold, d) for y in (0.08, -0.12, -0.3)], rim=0.04)
+        p.part(ell(0, 0.22, 0.1, 0.07), body, rim=0.03)
+        p.part(tube([(0, 0.26), (0.02, 0.5), (0.05, 0.68)], [0.06, 0.045, 0.04]), snout, rim=0.03)
+        p.part(ell(0.05, 0.72, 0.07, 0.07), lamp, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.08, 0.24, 0.02, C('2a2020'))
+make('Fish_Pit_UsheretteCuttle', usherette_lanternfly, 0.6)
+
+def late_show_tarpon(p, side):
+    # a tarpon: a long heavy silver fish in great round scales like sequins catching a projector's beam, a jutting
+    # upturned lower jaw, a big eye, one tall dorsal fin trailing a long thread, a deep forked tail
+    silver, scale, back, fin = C('d8dce4'), C('a8b0bc'), C('7a8698'), C('a0aab8')
+    B = Body(-0.62, 0.74, lambda t: 0.05 + 0.2 * blob(t, 0.5, 0.7), lambda t: 0.05 + 0.18 * blob(t, 0.5, 0.7), lambda t: 0.04 + 0.14 * blob(t, 0.5))
+    caudal(p, side, B, 'fork', fin, 0.9)
+    dorsal(p, side, B, 0.42, 0.56, 0.18, fin, 'tri')
+    dorsal(p, side, B, 0.3, 0.42, 0.1, fin, 'tri', where='bot')
+    side_fin(p, side, B, 0.7, 0.13, fin)
+    def deco(d, p):
+        M = B.M(side)
+        for i in range(9):
+            for j in range(-2, 3):
+                x, y = M(0.08 + i * 0.09, j * 0.38)
+                p.line(ell(x, y, 0.045, 0.045, 0, 12, -1.2, 1.2), scale, 5, d)
+        if side: p.line([M(t / 14.0, -0.85) for t in range(15)], back, 40, d)
+        else: p.line([(0, B.x(0.05)), (0, B.x(0.95))], back, 40, d)
+    p.part(B.side_pts() if side else B.top_pts(), silver, deco, rim=0.04)
+    if side:
+        p.part([(0.6, 0.02), (0.82, -0.06), (0.8, 0.0), (0.62, 0.08)], silver, rim=0.03)
+        p.eye(0.6, -0.04, 0.045)
+    else:
+        for s in (-1, 1): p.eye(s * 0.08, 0.6, 0.04)
+make('Fish_Pit_LateShowShark', late_show_tarpon, 0.5)
+
+def silver_screen_gorilla(p, side):
+    # a silverback gorilla: a vast black hunched body, the broad back gone silver-white in a saddle like a screen, a
+    # great head with a high crest and heavy brow, long arms on knuckle stubs
+    black, silver, skin, brow = C('1e1e22'), C('d4d6dc'), C('3a3a40'), C('2a2a30')
+    if side:
+        stubs(p, [(-0.42, 0.32), (0.3, 0.34)], [(-0.34, 0.3), (0.38, 0.32)], black, (0.1, 0.1))
+        merged(p, [lambda e: ell(-0.12, 0.02, 0.46 - e, 0.3 - e, -0.15, 96), lambda e: ell(0.32, 0.04, 0.16 - e, 0.32 - e, -0.3),
+                   lambda e: ell(0.42, -0.24, 0.17 - e, 0.17 - e), lambda e: ell(0.38, -0.4, 0.08 - e, 0.06 - e)], black,
+               lambda d, p: p.line(path(lambda u: (-0.5 + 0.8 * u, -0.12 - 0.12 * math.sin(u * math.pi)), 14), silver, 110, d))
+        p.part(tube([(0.3, -0.06), (0.5, 0.1), (0.52, 0.3)], [0.11, 0.09, 0.08]), black, lambda d, p: p.line([(0.32, -0.04), (0.48, 0.12)], C('3a3a42'), 10, d), rim=0.04)
+        p.part(ell(0.54, 0.34, 0.08, 0.06), skin, rim=0.03)
+        p.part(ell(0.5, -0.2, 0.09, 0.1), skin, lambda d, p: p.line([(0.42, -0.28), (0.6, -0.26)], brow, 16, d), rim=0.03)
+        p.eye(0.52, -0.24, 0.016, C('6a4a30'))
+        p.dot(0.57, -0.15, 0.02, brow)
+    else:
+        stubs(p, [(-0.42, 0.22), (0.42, 0.22), (-0.26, -0.48), (0.26, -0.48)], [], black, (0.11, 0.1))
+        for s in (-1, 1): p.part(tube([(s * 0.22, 0.2), (s * 0.4, 0.12), (s * 0.44, 0.22)], [0.12, 0.1, 0.09]), black, rim=0.04)
+        merged(p, [lambda e: ell(0, -0.06, 0.36 - e, 0.48 - e, 0, 96), lambda e: ell(0, 0.42, 0.18 - e, 0.17 - e)], black,
+               lambda d, p: [p.dot(x * 0.05, -0.16 + y * 0.05, 0.07, silver, d) for x in range(-5, 6) for y in range(-6, 6) if (x / 5.2) ** 2 + (y / 6.2) ** 2 < 1.0])
+        p.part(ell(0, 0.5, 0.11, 0.08), skin, rim=0.03)
+        p.line([(-0.12, 0.44), (0.12, 0.44)], brow, 16)
+        for s in (-1, 1): p.eye(s * 0.06, 0.48, 0.016, C('6a4a30'))
+make('Fish_Pit_SilverScreenWhale', silver_screen_gorilla, 0.55)

@@ -1,43 +1,44 @@
 // THE DROWNED CINEMA (round 810), a stratum below the unbottom. A picture house sunk whole: red patterned carpet
 // (OS_PitCinemaCarpet) down the aisles, rows of tip-up velvet seats (OS_PitFeature_CinemaSeats) gone soft and dark,
-// a screen at the far end that is still lit, and on it, flickering, a film that nobody ever made. By day popcorn crabs
-// scuttle under the seats, ices jellies drift up and down the aisles and reel snails unspool in the projection room; at
-// night newsreel squid hang before the screen, usherette cuttles show nobody to their seats, and the late show shark,
-// silver as the screen, hunts the aisles. Very rarely the silver screen whale hangs before the screen and the film plays
-// on its side instead.
+// a screen at the far end that is still lit, and on it, flickering, a film that nobody ever made. By day popcorn earwigs
+// creep under the seats, ices cone worms go up and down the aisles and reel millipedes wind round the projection room;
+// at night newsreel parrots read the news before the screen, usherette lanternflies show nobody to their seats, and the
+// late show tarpon, silver as the screen, hunts the aisles. Very rarely the silver screen gorilla sits before the screen
+// and the film plays on its back instead.
+// Redesign 18 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - THE FILM NOBODY MADE (round 810). Each dive the screen shows one of Films (film, chosen when the first diver sits,
 //    one the colony has not seen if any; PitLog.filmsSeen). A diver who stands at a row of seats (within Reach)
 //    SeatLooks looks sits and watches it, once a dive each (watched): the film's story in a message, "a film nobody
 //    made" (OS_PitThought_FilmNobodyMade, +3), and FilmJoy recreation.
-//  - THE USHERETTE'S TORCH (round 811). A diver who comes within UsherReach of an usherette cuttle is shown to a seat,
+//  - THE USHERETTE'S TORCH (round 811). A diver who comes within UsherReach of an usherette lanternfly is shown to a seat,
 //    once a dive (shownToSeat): "*this way, please*", "shown to my seat" (OS_PitThought_ShownToSeat, +2). From then on,
 //    for the dive, while they are at a row of seats (within Reach) nothing hunts them: they have a ticket and they are
 //    in their seat (PitCinema.Seated, a per-pair skip in PitHunt).
 //  - THE INTERVAL (round 812). At IntervalHour, once a dive (interval), the lights come up in the drowned cinema: any
-//    hunt stops and for IntervalTicks nothing starts one (PitCinema.Interval, a map-wide hush in PitHunt). If any ices
-//    jellies are about they come round, and every diver on the layer gets a tub of ices (OS_PitIcesTub, a snack). Every
+//    hunt stops and for IntervalTicks nothing starts one (PitCinema.Interval, a map-wide hush in PitHunt). If any ices cone
+//    worms are about they come round, and every diver on the layer gets a tub of ices (OS_PitIcesTub, a snack). Every
 //    diver has "the interval" (OS_PitThought_Interval, +2).
-//  - THE PROJECTION ROOM (round 813). Once a dive (reelChanged), a diver within ReelReach of a reel snail follows its
-//    silver trail up to the projection room and changes the reel: the film on the screen becomes another, one the colony
+//  - THE PROJECTION ROOM (round 813). Once a dive (reelChanged), a diver within ReelReach of a reel millipede follows it
+//    up to the projection room and changes the reel: the film on the screen becomes another, one the colony
 //    has not seen if any, and every diver may sit and watch again this dive. OS_PitThought_ChangedTheReel (+2) and
 //    ReelXp Crafting.
 //  - THE LATE SHOW (round 814). At LateShowHour, once a dive (lateShow), the late show starts and runs LateShowTicks: a
 //    new film goes up (one the colony has not seen if any) and every diver may watch again. While it runs, a late show
-//    shark never starts after a diver within Reach of a row of seats (PitCinema.InTheirSeat, in PitHunt) - it is the
+//    tarpon never starts after a diver within Reach of a row of seats (PitCinema.InTheirSeat, in PitHunt) - it is the
 //    ones out of their seats it takes. A diver in a seat when it starts has OS_PitThought_LateShow (+3).
-//  - LARGER THAN LIFE (round 815). While the silver screen whale lives on the layer, a diver within WhaleReach of it, in
-//    its line of sight, once a dive each (whaleWatched), watches the films that play on its flank: WhaleFilms of them one
+//  - LARGER THAN LIFE (round 815). While the silver screen gorilla lives on the layer, a diver within WhaleReach of it, in
+//    its line of sight, once a dive each (whaleWatched), watches the films that play on its back: WhaleFilms of them one
 //    after another, the ones the colony has not seen first, every one counted as seen (PitLog.filmsSeen). Joy, and
 //    OS_PitThought_LargerThanLife (+4).
-//  - POPCORN (round 816). A diver at a row of seats with a popcorn crab within PopcornReach reaches down into the dark
+//  - POPCORN (round 816). A diver at a row of seats with a popcorn earwig within PopcornReach reaches down into the dark
 //    for popcorn, once a dive each (popcorn). Mostly it is popcorn: PopcornHandful OS_PitPopcorn, a snack, and
-//    OS_PitThought_Popcorn stage 0 (+1). PinchChance of the time it is the crab: a pinch on the hand (a scratch) and
+//    OS_PitThought_Popcorn stage 0 (+1). PinchChance of the time it is the earwig: a pinch on the hand (a scratch) and
 //    stage 1 (-2), and no popcorn. ErrorOnce 81224171.
-//  - THE NEWSREEL (round 817). At night, once a dive (newsreel), a newsreel squid within NewsReach of a diver plays the
+//  - THE NEWSREEL (round 817). At night, once a dive (newsreel), a newsreel parrot within NewsReach of a diver reads the
 //    news, and the news is the colony's: NewsItems headlines made from home (the colony's best hands, its days, its
 //    numbers, its dead, what the divers have seen down here). Every diver on the layer has OS_PitThought_Newsreel (+3).
 //  - A REEL TO TAKE HOME (round 818). The diver who changes the reel keeps the old one, OS_PitFilmReel (a reel of a
-//    film nobody made, a little beautiful); and half the time a butchered reel snail gives one (PitCinema.SnailReel, from
+//    film nobody made, a little beautiful); and half the time a butchered reel millipede gives one (PitCinema.SnailReel, from
 //    PitKeepsakes). PitLog.reelsTaken counts them, for the projector at home.
 //  - THE END (round 819, the finale). Once all sixteen films are seen (PitLog.filmsSeen), the next tick a diver is on
 //    the layer (PitLog.theEnd, once ever) the seventeenth film plays: the one about the colony, cast list and all, to an
@@ -92,7 +93,7 @@ namespace OpenSeas
             "The Last Train|a train goes through a dark country with its windows lit and nobody gets off; there is a seat on it with your name",
             "Upstairs|people walk about on a ceiling, and look down, and wave",
             "The Drowning of the Town|a town goes under the sea one street at a time, the band playing in the square to the last",
-            "Cartoon: Popcorn Pete|a crab steals popcorn from under the seats, and is chased, and gets away, and the audience cheers",
+            "Cartoon: Popcorn Pete|an earwig steals popcorn from under the seats, and is chased, and gets away, and the audience cheers",
             "Interval|it is just the word INTERVAL for ninety minutes, and somehow it is gripping",
             "The Mermaid Who Was Not|a woman with a fish's tail insists she is a fish with a woman's top half, and wins the argument",
             "Newsreel, Year Unknown|a parade in a city that does not exist, for a victory in a war nobody fought, and everyone is so happy",
@@ -184,7 +185,7 @@ namespace OpenSeas
             for (int i = 0; i < NewsItems && i < heads.Count; i++) shown.Add(heads[i]);
             foreach (Pawn p in divers) PitThoughts.Give(p, "OS_PitThought_Newsreel");
             MoteMaker.ThrowText(sq.DrawPos, map, "*NEWS*", 4f);
-            Messages.Message("A newsreel squid hung in front of the drowned cinema's screen, and the screen went grey and jumped, and a brass fanfare played from nowhere, and it was the news. It was our news. " + string.Join(" ", shown.ToArray()), new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("A newsreel parrot perched in front of the drowned cinema's screen, grey as an old film, and the screen went grey and jumped, and the parrot did the brass fanfare itself, and read the news in a clipped bright newsreel voice. It was our news. " + string.Join(" ", shown.ToArray()), new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static List<string> Headlines(Map here)
@@ -242,7 +243,7 @@ namespace OpenSeas
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] popcorn: " + e, 81224171); } catch { } }
                     PitThoughts.Give(p, "OS_PitThought_Popcorn", 1);
                     MoteMaker.ThrowText(c.DrawPos, map, "*snip*", 4f);
-                    Messages.Message(p.LabelShort + " reached down into the dark beside their seat in the drowned cinema for a bit of dropped popcorn, and picked up a pale, puffed, buttery piece of it, and the piece of it pinched them. It was a popcorn crab. It went off under the seats, offended.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " reached down into the dark beside their seat in the drowned cinema for a bit of dropped popcorn, and picked up a pale, puffed, buttery piece of it, and the piece of it pinched them. It was a popcorn earwig. It went off under the seats, offended.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(PopcornDef);
@@ -292,7 +293,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_LargerThanLife");
                 MoteMaker.ThrowText(w.DrawPos, map, "*flicker*", 4f);
-                Messages.Message("The silver screen whale hung in the dark of the drowned cinema in front of " + p.LabelShort + " and turned onto its side, slowly, and the projector's beam fell on its great pale flank, and the films played on it, larger than life, one after another: " + string.Join(", ", titles.ToArray()) + ". Nobody made any of them." + (fresh > 0 && log != null ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The silver screen gorilla sat in the dark of the drowned cinema in front of " + p.LabelShort + " and turned its back to them, slowly, and the projector's beam fell on its great silver back, and the films played on it, larger than life, one after another: " + string.Join(", ", titles.ToArray()) + ". Nobody made any of them." + (fresh > 0 && log != null ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -319,7 +320,7 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_LateShow");
             }
             bool sharks = PitLido.Alive(map, SharkDef).Count > 0;
-            Messages.Message("Eleven o'clock. The lights in the drowned cinema went down to nothing, and the screen flickered, and the late show began: \"" + Title(f) + "\". Anyone may sit and watch it." + (sharks ? " Something long and pale has started down the aisles. The late show shark leaves alone anyone in their seat. Anyone out of their seat, it takes." : "") + (seated > 0 ? " (" + seated + " in their seats already.)" : ""), new LookTargets(divers[0]), sharks ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
+            Messages.Message("Eleven o'clock. The lights in the drowned cinema went down to nothing, and the screen flickered, and the late show began: \"" + Title(f) + "\". Anyone may sit and watch it." + (sharks ? " Something long and pale has started down the aisles. The late show tarpon leaves alone anyone in their seat. Anyone out of their seat, it takes." : "") + (seated > 0 ? " (" + seated + " in their seats already.)" : ""), new LookTargets(divers[0]), sharks ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
         }
 
         public static bool LateShowOn(Map map)
@@ -364,7 +365,7 @@ namespace OpenSeas
                 bool kept = GiveReel(p, map);
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Crafting, ReelXp, false);
                 MoteMaker.ThrowText(s.DrawPos, map, "*click, whirr*", 4f);
-                Messages.Message(p.LabelShort + " followed the reel snail's thin silver trail up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The snail had unspooled itself. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and threaded on the snail's, and the beam flickered, and a new film began down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again." + (kept ? " " + p.LabelShort + " kept the old reel." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " followed a reel millipede up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The millipede wound itself up beside it, like a reel. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and threaded on a new one from the shelf, and the beam flickered, and a new film began down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again." + (kept ? " " + p.LabelShort + " kept the old reel." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -431,7 +432,7 @@ namespace OpenSeas
             made.Add(ThingMaker.MakeThing(td));
             PitLog log = PitLog.Get;
             if (log != null) log.reelsTaken++;
-            Messages.Message("Wound tight inside the reel snail's shell, where the snail should have been, was a reel of film. Held up to the light, the frames are of a film nobody made.", MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Wound tight in the coil of the reel millipede, as if it had been keeping it, was a reel of film. Held up to the light, the frames are of a film nobody made.", MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the interval (round 812)
@@ -457,7 +458,7 @@ namespace OpenSeas
                 Thing t = ThingMaker.MakeThing(td);
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
             }
-            Messages.Message("The film stopped. The word INTERVAL came up on the screen, and the lights came up in the drowned cinema, dim and gold, and everything in the place stopped what it was doing and sat, waiting, as you do at the interval." + (ices ? " Down the aisles came the ices jellies, in a tray-shaped shoal, and every diver found a little tub of ices in their hand, with a wooden spoon." : "") + " For half an hour, nothing in here will hunt anybody.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The film stopped. The word INTERVAL came up on the screen, and the lights came up in the drowned cinema, dim and gold, and everything in the place stopped what it was doing and sat, waiting, as you do at the interval." + (ices ? " Down the aisles came the ices cone worms, in a tray-shaped crowd, and every diver found a little tub of ices in their hand, with a wooden spoon." : "") + " For half an hour, nothing in here will hunt anybody.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static bool Interval(Map map)
@@ -483,7 +484,7 @@ namespace OpenSeas
                 mem.shownToSeat.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_ShownToSeat");
                 MoteMaker.ThrowText(u.DrawPos, map, "*this way, please*", 4f);
-                Messages.Message("An usherette cuttle in the drowned cinema came up the aisle to " + p.LabelShort + " and looked at them, and turned, and went ahead of them down the dark aisle, slowly, as if lighting the way with a torch, and stopped at a row of seats, and waited. " + p.LabelShort + " has been shown to a seat. While they are in it, nothing in here will touch them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("An usherette lanternfly in the drowned cinema came up the aisle to " + p.LabelShort + " and looked at them, and turned, and went ahead of them down the dark aisle, slowly, lighting the way with the lamp on the end of its snout, and stopped at a row of seats, and waited. " + p.LabelShort + " has been shown to a seat. While they are in it, nothing in here will touch them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

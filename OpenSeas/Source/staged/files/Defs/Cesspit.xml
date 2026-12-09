@@ -10593,8 +10593,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PopcornCrab</defName>
-    <label>popcorn crab</label>
-    <description>A small crab, puffed and pale butter-yellow all over, blotched white like a piece of popcorn, that scuttles under the drowned cinema's seats by day after the dropped popcorn, and is mistaken for it. Reach down beside your seat where one is and you will find popcorn, or a crab, and it does not like being picked up.\n\nFound nowhere but the cesspit. Light and salty; a little buttery. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <label>popcorn earwig</label>
+    <description>An earwig as long as a hand, flat and many-ringed, pale butter-yellow blotched with white so that curled up it looks like a piece of popcorn, with a pair of curved pincers at its tail end, that creeps under the drowned cinema's seats by day after the dropped popcorn. Reach down beside your seat where one is and you will find popcorn, or an earwig, and it does not like being picked up. Kill a mother and the brood she was keeping scatters out under the seats.\n\nFound nowhere but the cesspit. Light and salty; a little buttery. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PopcornCrab</texPath>
     </graphicData>
@@ -10605,8 +10605,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_IcesJelly</defName>
-    <label>ices jelly</label>
-    <description>A little jelly in soft pastel pink with a mint-green heart, like a tub of ice cream at the interval, that drifts up and down the drowned cinema's aisles by day in a tray-shaped shoal.\n\nFound nowhere but the cesspit. Cold and sweet; eat it with a little wooden spoon. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <label>ices cone worm</label>
+    <description>An ice-cream-cone worm, a soft pink worm that builds itself a perfect cornet out of grains of sand in strawberry pink, mint and vanilla, one grain at a time, and goes about head-first out of the wide end of it with two combs of stiff gold bristles fanned out like a scoop, up and down the drowned cinema's aisles by day. At the interval they come round in a tray-shaped crowd. Touch one and it pulls into its cone.\n\nFound nowhere but the cesspit. Cold and sweet; eat it with a little wooden spoon. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IcesJelly</texPath>
     </graphicData>
@@ -10617,8 +10617,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ReelSnail</defName>
-    <label>reel snail</label>
-    <description>A snail with a flat round dark shell wound in a tight spiral like a reel of film, that goes slowly round the drowned cinema's projection room by day, unspooling a thin silver trail behind it. Follow the trail and it leads up to the projector, and you can change the reel.\n\nFound nowhere but the cesspit. Soft and rich; reel to reel. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <label>reel millipede</label>
+    <description>A millipede as long as an arm, dark film-brown, every ring edged in silver, that winds the back half of itself up flat and tight like a reel of film and walks about with the front half, round and round the drowned cinema's projection room by day, and up and down the iron ladder to it. Follow one and it leads up to the projector, and you can change the reel. Hurt one and it oozes something bitter that smells of almonds; leave it be.\n\nFound nowhere but the cesspit. Soft and rich; reel to reel. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ReelSnail</texPath>
     </graphicData>
@@ -10629,8 +10629,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NewsreelSquid</defName>
-    <label>newsreel squid</label>
-    <description>A squid grey all over, every grey of an old film, faintly speckled like film grain, that comes into the drowned cinema only at night and hangs in front of the screen, as if it were the news from somewhere a long time ago. Get near one at night and the news it plays is yours.\n\nFound nowhere but the cesspit. Firm and grey; tastes of an old summer. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <label>newsreel parrot</label>
+    <description>A grey parrot, every grey of an old film and scalloped paler like film grain, with a bare white face, a black hooked beak and a short bright red tail, that comes into the drowned cinema only at night and perches in front of the screen, and does the fanfare itself, and reads the news, in the clipped bright voice of an old newsreel, as if it had heard it all a long time ago. Get near one at night and the news it reads is yours. It comes to see who is in.\n\nFound nowhere but the cesspit. Firm and grey; tastes of an old summer. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NewsreelSquid</texPath>
     </graphicData>
@@ -10641,8 +10641,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UsheretteCuttle</defName>
-    <label>usherette cuttle</label>
-    <description>A cuttlefish deep red banded in gold, like an usherette's uniform, that goes up and down the drowned cinema's aisles at night showing nobody to their seats, as if it carried a torch. It will show a diver to theirs, and nothing touches anyone in their seat.\n\nFound nowhere but the cesspit. Sweet, and very polite. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <label>usherette lanternfly</label>
+    <description>A lanternfly as big as a hand, its wing cases deep red banded and spotted in gold like an usherette's uniform, with a long upturned snout lit at the tip like a torch, that goes up and down the drowned cinema's aisles at night showing nobody to their seats. It will show a diver to theirs, and nothing touches anyone in their seat. Startle one and it flashes its torch in your eyes.\n\nFound nowhere but the cesspit. Sweet, and very polite. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UsheretteCuttle</texPath>
     </graphicData>
@@ -10653,8 +10653,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LateShowShark</defName>
-    <label>late show shark</label>
-    <description>A long shark the silver-grey of a cinema screen, pale and flickering, that comes down the drowned cinema's aisles at night when the late show starts, and anyone it finds out of their seat it takes, in the dark, without a sound. Anyone in their seat it passes by.\n\nFound nowhere but the cesspit. Strong and pale; not for the faint-hearted. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <label>late show tarpon</label>
+    <description>A tarpon longer than a diver, silver all over in great round scales like sequins that catch the projector's beam, with a jutting upturned jaw and a big cold eye, that comes down the drowned cinema's aisles at night when the late show starts, and anyone it finds out of their seat it takes, in the dark, without a sound. Anyone in their seat it passes by. What it bites goes cold, as at the worst part of the picture.\n\nFound nowhere but the cesspit. Strong and pale, and very bony; not for the faint-hearted. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LateShowShark</texPath>
     </graphicData>
@@ -10665,8 +10665,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SilverScreenWhale</defName>
-    <label>silver screen whale</label>
-    <description>A vast pale whale, silver-white all over and flecked with grey like film grain, that very rarely comes into the drowned cinema and hangs in front of the screen, and the film plays on its side instead, larger than life. Stand where it can see you and it will turn and show you three of them.\n\nFound nowhere but the cesspit. Rich and silvery; tastes of the pictures. Found nowhere but the drowned cinema, very rarely, below the unbottom.</description>
+    <label>silver screen gorilla</label>
+    <description>A gorilla the size of a house, black all over but for the great saddle of its back, gone silver-white as a cinema screen, that very rarely comes into the drowned cinema and sits down in front of the screen with its back to the projector, and the film plays on its back instead, larger than life. Stand where it can see you and it will turn its back to you, slowly, and show you three of them.\n\nFound nowhere but the cesspit. You would have to be a monster. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SilverScreenWhale</texPath>
     </graphicData>
@@ -15923,7 +15923,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitFilmReel</defName>
     <label>reel of film</label>
-    <description>A dull silver film reel with five round holes round the hub, wound thick with dark film. Held up to the light, the frames are of a film nobody made, from the projection room of the drowned cinema, or from inside a reel snail's shell, which is much the same thing.\n\nKept on the same map as the drowned cinema's projector, every reel makes its evening films a little better.</description>
+    <description>A dull silver film reel with five round holes round the hub, wound thick with dark film. Held up to the light, the frames are of a film nobody made, from the projection room of the drowned cinema, or from the coil of a reel millipede, which is much the same thing.\n\nKept on the same map as the drowned cinema's projector, every reel makes its evening films a little better.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFilmReel</texPath>
@@ -18814,7 +18814,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>we were on the newsreel</label>
-        <description>A squid in the drowned cinema played the news at night, in black and white, with a brass band, and it was about us. About home. Somebody down there has been keeping up with how we're doing.</description>
+        <description>A parrot in the drowned cinema read the news at night, in a newsreel voice, and did the brass band itself, and it was about us. About home. Somebody down there has been keeping up with how we're doing.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -18831,7 +18831,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
       <li>
         <label>pinched by the popcorn</label>
-        <description>I reached down in the dark of the drowned cinema for a bit of popcorn and the popcorn pinched me. It was a crab. It was a crab dressed as popcorn. In the cinema.</description>
+        <description>I reached down in the dark of the drowned cinema for a bit of popcorn and the popcorn pinched me. It was an earwig. It was an earwig dressed as popcorn. In the cinema.</description>
         <baseMoodEffect>-2</baseMoodEffect>
       </li>
     </stages>
@@ -18840,7 +18840,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitIcesTub</defName>
     <label>tub of ices</label>
-    <description>A little cardboard tub of ice cream, half strawberry and half vanilla, with a flat wooden spoon, handed out at the interval in the drowned cinema by a shoal of ices jellies. It is still cold. It is always still cold.</description>
+    <description>A little cardboard tub of ice cream, half strawberry and half vanilla, with a flat wooden spoon, handed out at the interval in the drowned cinema by a crowd of ices cone worms. It is still cold. It is always still cold.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitIcesTub</texPath>
     </graphicData>
@@ -18872,7 +18872,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>larger than life</label>
-        <description>A whale the size of a house turned onto its side in front of me in the drowned cinema, and the films played on it, three of them, one after another, so big I could see the grain. I'll never see a film that size again. I'll never see those films again either.</description>
+        <description>A gorilla the size of a house turned its back to me in the drowned cinema, and the films played on its silver back, three of them, one after another, so big I could see the grain. I'll never see a film that size again. I'll never see those films again either.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -18896,7 +18896,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>changed the reel</label>
-        <description>A snail led me up to the projection room of the drowned cinema, and the projector was still running, with nobody there, and I changed the reel. I chose what everyone down there watched next. It felt like being let in on something.</description>
+        <description>A millipede led me up to the projection room of the drowned cinema, and the projector was still running, with nobody there, and I changed the reel. I chose what everyone down there watched next. It felt like being let in on something.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -18920,7 +18920,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>shown to my seat</label>
-        <description>A cuttlefish in an usherette's colours showed me to my seat in the drowned cinema, down the dark aisle, as if it had a torch. I felt looked after. I felt like I'd paid.</description>
+        <description>A lanternfly in an usherette's colours showed me to my seat in the drowned cinema, down the dark aisle, with its own lit snout for a torch. I felt looked after. I felt like I'd paid.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
