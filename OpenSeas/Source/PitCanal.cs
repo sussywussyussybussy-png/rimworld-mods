@@ -36,6 +36,11 @@
 //    the little cabin range, steering and cooking at once, the way the boat women did, with a hip against the tiller
 //    and the pot on the stove and never a bump on the bank: they pick up the trick of doing two things at once in a
 //    small space, OS_PitHipOnTheTiller for a good while (CookSpeed +0.3, in the hediff). ErrorOnce 81224363.
+//  - Dragged under (round 1106). A hunting paddle shark that comes within DragReach of a diver drags them down into the
+//    rush of the sluice, round and over in the cold green roar of an opened paddle: OS_PitSluiceDragged for a while
+//    (breathing and moving down, a little pain), and it does not come back to them for DragCool ticks (draggedAt, per
+//    shark). A diver braced by a sluice jelly that dive (bracedBy, round 1102) is wide awake to it and kicks free.
+//    ErrorOnce 81224364.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -58,6 +63,9 @@ namespace OpenSeas
         public const float LeggerReach = 2.5f;
         public const string TillerDef = "Fish_Pit_TillerCuttle", HipDef = "OS_PitHipOnTheTiller";
         public const float TillerReach = 1.9f;
+        public const string SharkDef = "Fish_Pit_PaddleShark", DraggedDef = "OS_PitSluiceDragged";
+        public const float DragReach = 2.5f;
+        public const int DragCool = 3000;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -104,6 +112,8 @@ namespace OpenSeas
                 try { Tiller(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Tiller: " + e, 81224363); } catch { } }
             }
+            try { Drag(map, mem); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Drag: " + e, 81224364); } catch { } }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
             if (def == null) return;
             List<Thing> gates = map.listerThings.ThingsOfDef(def);
@@ -219,6 +229,46 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*steady as she goes*", 4f);
                 Messages.Message(p.LabelShort + " found a tiller cuttle at the stern of a drowned narrowboat in the canal lock, one arm on the tiller and the rest busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- dragged under (round 1106)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void Drag(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef dragged = DefDatabase<HediffDef>.GetNamedSilentFail(DraggedDef);
+            if (dragged == null) return;
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.draggedAt.TryGetValue(s.thingIDNumber, out at) && now - at < DragCool) continue;
+                Pawn d = null; float best = DragReach * DragReach + 0.01f;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || p.health == null) continue;
+                    float dd = p.Position.DistanceToSquared(s.Position);
+                    if (dd <= best) { best = dd; d = p; }
+                }
+                if (d == null) continue;
+                mem.draggedAt[s.thingIDNumber] = now;
+                if (mem.bracedBy.Contains(d.thingIDNumber))
+                {
+                    MoteMaker.ThrowText(d.DrawPos, map, "*kicks free*", 4f);
+                    Messages.Message("The paddle shark came out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle to drag them down into the rush of the sluice, but " + d.LabelShort + " was wide awake to it, braced by a sluice jelly's cold rush earlier, and kicked free before it could pull them under. The paddle shark turned away into the dark.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                Hediff old = d.health.hediffSet.GetFirstHediffOfDef(dragged);
+                if (old != null) d.health.RemoveHediff(old);
+                d.health.AddHediff(dragged);
+                MoteMaker.ThrowText(d.DrawPos, map, "*dragged under*", 4f);
+                Messages.Message("The paddle shark came out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle and dragged them down into the rush of the sluice, round and over in the cold green roar of an opened paddle, before it let them go. They came up choking and bruised and hardly able to stand. (A diver braced by a sluice jelly that dive would have kicked free.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 

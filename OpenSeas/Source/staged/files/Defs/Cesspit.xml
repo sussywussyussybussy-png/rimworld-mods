@@ -23331,6 +23331,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1100: the drowned canal lock (PitCanal) -->
   <HediffDef>
+    <defName>OS_PitSluiceDragged</defName>
+    <label>dragged under</label>
+    <description>The paddle shark in the drowned canal lock dragged this one down into the rush of the sluice, round and over in the roar of an opened paddle, before it let them go. Choking, bruised and unsteady. It will pass.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.35, 0.55, 0.45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.1</painOffset>
+        <capMods>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitHipOnTheTiller</defName>
     <label>a hip on the tiller</label>
     <description>This one watched a tiller cuttle in the drowned canal lock steer and cook at once, the way the boat women did, a hip against the tiller and the pot on the stove, and has the trick of it: anything they cook goes quicker. It will wear off in a while.</description>

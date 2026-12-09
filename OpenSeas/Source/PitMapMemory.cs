@@ -266,6 +266,7 @@ namespace OpenSeas
         public List<int> sealedBy = new List<int>();                            // round 1083: divers an oakum snail has sealed a pack for, this dive
         public List<int> boundBy = new List<int>();                             // round 1082: divers a twine jelly has bundled up, this dive
         public List<int> spunBy = new List<int>();                              // round 1081: divers who have spun a yarn by a hemp crab, this dive
+        public Dictionary<int, int> draggedAt = new Dictionary<int, int>();     // round 1106: paddle shark -> tick it last dragged a diver under
         public List<int> steeredBy = new List<int>();                           // round 1105: divers who have watched a tiller cuttle, this dive
         public List<int> leggedBy = new List<int>();                            // round 1104: divers who have legged it with a legger eel, this dive
         public List<int> puddledBy = new List<int>();                           // round 1103: divers coated in clay by a puddle snail, this dive
@@ -981,6 +982,8 @@ namespace OpenSeas
             if (boundBy == null) boundBy = new List<int>();
             Scribe_Collections.Look(ref spunBy, "osSpunBy", LookMode.Value);
             if (spunBy == null) spunBy = new List<int>();
+            Scribe_Collections.Look(ref draggedAt, "osDraggedAt", LookMode.Value, LookMode.Value);
+            if (draggedAt == null) draggedAt = new Dictionary<int, int>();
             Scribe_Collections.Look(ref steeredBy, "osSteeredBy", LookMode.Value);
             if (steeredBy == null) steeredBy = new List<int>();
             Scribe_Collections.Look(ref leggedBy, "osLeggedBy", LookMode.Value);
