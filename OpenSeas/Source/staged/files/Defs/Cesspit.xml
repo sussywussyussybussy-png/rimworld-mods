@@ -10518,7 +10518,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrchidWhale</defName>
     <label>orchid whale</label>
-    <description>A vast pale whale flushed orchid pink and freckled in mauve, like the throat of a flower, that very rarely comes into the drowned greenhouse and lies along the glass roof, and the whole house goes pink with the light through it.\n\nFound nowhere but the cesspit. Rich and perfumed; tastes of a hothouse. Found nowhere but the drowned greenhouse, very rarely, below the unbottom.</description>
+    <description>A vast pale whale flushed orchid pink and freckled in mauve, like the throat of a flower, that very rarely comes into the drowned greenhouse and lies along the glass roof, and the whole house goes pink with the light through it. Hunters see only half as far in the pink.\n\nFound nowhere but the cesspit. Rich and perfumed; tastes of a hothouse. Found nowhere but the drowned greenhouse, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrchidWhale</texPath>
     </graphicData>
@@ -15887,6 +15887,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_InThePink</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the pink</label>
+        <description>A whale the colour of an orchid lay down on the roof of the drowned greenhouse and everything went pink. The tiles, the leaves, my own hands. Like being inside a flower. I wasn't afraid of anything down there for a while.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_SomethingCameUp</defName>
     <durationDays>2</durationDays>

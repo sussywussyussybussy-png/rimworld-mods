@@ -20,6 +20,10 @@
 //    SproutHour, the next packet the colony has that has not come up yet comes up in it (PitLog.seedsSprouted): a
 //    message saying what it does (Sprout), a small harvest of berries (Harvest), and everyone in its room has
 //    "something came up" (OS_PitThought_SomethingCameUp, +2). ErrorOnce 81224166.
+//  - IN THE PINK (round 803). While the orchid whale, the rare, lives on the layer it lies along the glass roof and
+//    the whole house goes pink with the light through it: every hunter sees PinkSight as far (PitGreenhouse.Pink, in
+//    PitHunt beside the lighthouse fog). The first time in a dive (pinkSeen) every diver on the layer has "in the pink"
+//    (OS_PitThought_InThePink, +3), and a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -103,6 +107,7 @@ namespace OpenSeas
         public const int KnockLooks = 2;
         public const float AdviceXp = 300f, ShedLight = 3f;
         public const string TrayDef = "OS_PitSeedTray";
+        public const float PinkSight = 0.5f;
 
         // What each packet does when it comes up in the seed tray at home (the same order as Seeds).
         public static readonly string[] Sprouts =
@@ -179,6 +184,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BenchDef);
             if (def == null) return;
             Shed(map, mem);
+            PinkHouse(map, mem);
             List<Thing> benches = map.listerThings.ThingsOfDef(def);
             if (benches.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -210,6 +216,28 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_SeedPacket");
             MoteMaker.ThrowText(bench.DrawPos, map, "*" + Name(s) + "*", 4f);
             Messages.Message(p.LabelShort + " took a seed packet off a potting bench in the drowned greenhouse, paper gone soft as cloth but dry inside, somehow, the seeds rattling: " + Name(s).ToUpper() + ". On the back, in small print: " + Back(s) + "." + (isNew ? " (A new packet for the colony: " + log.seedPackets.Count + " of " + Seeds.Length + ".)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- in the pink (round 803)
+        static void PinkHouse(Map map, PitMapMemory mem)
+        {
+            if (mem.pinkSeen) return;
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (whales.Count == 0) return;
+            List<Pawn> divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (divers.Count == 0) return;
+            mem.pinkSeen = true;
+            foreach (Pawn p in divers) PitThoughts.Give(p, "OS_PitThought_InThePink");
+            MoteMaker.ThrowText(whales[0].DrawPos, map, "*the house goes pink*", 5f);
+            Messages.Message("The orchid whale has come into the drowned greenhouse and lain down along the glass roof, the whole length of it, and the light through it has turned the house pink: the tiles, the beds, the canes, the divers' hands. In the pink light nothing hunting can see half so far.", new LookTargets(whales[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Pink(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            return PitLido.Alive(map, WhaleDef).Count > 0;
         }
 
         // ---------------------------------------------------------------- the seed tray (round 802)
