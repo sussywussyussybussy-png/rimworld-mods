@@ -25,7 +25,7 @@ Round 17 (9 Dec), the last: the sperm whale (a battering-ram head, a narrow toot
 
 Done: 627 of 627.
 
-Items done: 145 of 278 (see Items, at the end).
+Items done: 170 of 278 (see Items, at the end).
 
 ### bonyfish (75)
 
@@ -743,6 +743,8 @@ Items round 1 (9 Dec): the empty bottle (now upright and clear, its cork beside 
 
 Items round 2 (9 Dec): every home gift and keepsake checked against its description and against the others on contact sheets. Redrawn: the rattle box (a square pink boxfish skin, not a ball), the wick-light (a charred curl of stick with a flame, not a candle in a sconce), the greasepaint (tawny and black, the margay understudy's colours, not pink), the mother's roe (a round glass pot with its lid thrown back, not the caviar's jar in gold), the ropewalk gate bell (a small bronze bell on an iron scroll bracket off a gatepost, with a long laid-up rope, unlike the fire bell) and the barometer (a big round brass dial on a round mount, unlike the town clock). Kept after a closer look: the sushi bar and counter (alike only when shrunk: lanterns and plates on one, fish on ice, a board and a rice bowl on the other), the two star charts, the star lamp and projector lens, the two music boxes and the two key rings. The home gifts and keepsakes are done.
 
+Items round 3 (9 Dec): the gear, plants and harvests. The three suits and two liners were one body outline in five tints (they are greys, tinted by the defs' colours); each now has its own from its description: the garden suit loose canvas with a collar ring and steel bands at the joints, the deep suit a ribbed barrel with short thick limbs and a porthole, the abyss suit dark overlapping plates round a glowing pump-heart with tubes down the limbs, the heated liner thin and close with zigzag wires and a battery, the cooled liner thin with shining tubes and a fin at the back. The bladder, tank, helmet and pressure charm were checked and kept. The eight harvests were the growing plant shrunk; each is now a heap of what it gives (golden bell floats, clear ribbons, the white anemone heart, curled glowing fern tips, a violet-specked moss cushion, chestnut-like lily bulbs, silver pearls, glowing teal bulbs). The eight plants were checked and kept.
+
 ### Home gifts and keepsakes (145)
 
 - [x] Hole (OS_PitHole)
@@ -893,37 +895,37 @@ Items round 2 (9 Dec): every home gift and keepsake checked against its descript
 
 ### Gear (9)
 
-- [ ] Gear/OS_PitBladder (OS_PitBladder)
-- [ ] Gear/OS_PitTank (OS_PitTank)
-- [ ] Gear/OS_PitHelmet (OS_PitHelmet)
-- [ ] Gear/OS_PitSuitGarden (OS_PitSuitGarden)
-- [ ] Gear/OS_PitSuitDeep (OS_PitSuitDeep)
-- [ ] Gear/OS_PitSuitAbyss (OS_PitSuitAbyss)
-- [ ] Gear/OS_PitLinerHeated (OS_PitLinerHeated)
-- [ ] Gear/OS_PitLinerCooled (OS_PitLinerCooled)
-- [ ] Gear/OS_PitCharm (OS_PitCharm)
+- [x] Gear/OS_PitBladder (OS_PitBladder)
+- [x] Gear/OS_PitTank (OS_PitTank)
+- [x] Gear/OS_PitHelmet (OS_PitHelmet)
+- [x] Gear/OS_PitSuitGarden (OS_PitSuitGarden)
+- [x] Gear/OS_PitSuitDeep (OS_PitSuitDeep)
+- [x] Gear/OS_PitSuitAbyss (OS_PitSuitAbyss)
+- [x] Gear/OS_PitLinerHeated (OS_PitLinerHeated)
+- [x] Gear/OS_PitLinerCooled (OS_PitLinerCooled)
+- [x] Gear/OS_PitCharm (OS_PitCharm)
 
 ### Plants (8)
 
-- [ ] Plants/BellKelp (OS_PitPlant_BellKelp)
-- [ ] Plants/GlassKelp (OS_PitPlant_GlassKelp)
-- [ ] Plants/SnowAnemone (OS_PitPlant_SnowAnemone)
-- [ ] Plants/SmokeFern (OS_PitPlant_SmokeFern)
-- [ ] Plants/InkMoss (OS_PitPlant_InkMoss)
-- [ ] Plants/ChoirLily (OS_PitPlant_ChoirLily)
-- [ ] Plants/MirrorPearlweed (OS_PitPlant_MirrorPearlweed)
-- [ ] Plants/DeepLantern (OS_PitPlant_DeepLantern)
+- [x] Plants/BellKelp (OS_PitPlant_BellKelp)
+- [x] Plants/GlassKelp (OS_PitPlant_GlassKelp)
+- [x] Plants/SnowAnemone (OS_PitPlant_SnowAnemone)
+- [x] Plants/SmokeFern (OS_PitPlant_SmokeFern)
+- [x] Plants/InkMoss (OS_PitPlant_InkMoss)
+- [x] Plants/ChoirLily (OS_PitPlant_ChoirLily)
+- [x] Plants/MirrorPearlweed (OS_PitPlant_MirrorPearlweed)
+- [x] Plants/DeepLantern (OS_PitPlant_DeepLantern)
 
 ### Harvest (8)
 
-- [ ] Harvest/BellKelp (OS_PitHarvest_BellKelp)
-- [ ] Harvest/GlassKelp (OS_PitHarvest_GlassKelp)
-- [ ] Harvest/SnowAnemone (OS_PitHarvest_SnowAnemone)
-- [ ] Harvest/SmokeFern (OS_PitHarvest_SmokeFern)
-- [ ] Harvest/InkMoss (OS_PitHarvest_InkMoss)
-- [ ] Harvest/ChoirLily (OS_PitHarvest_ChoirLily)
-- [ ] Harvest/MirrorPearlweed (OS_PitHarvest_MirrorPearlweed)
-- [ ] Harvest/DeepLantern (OS_PitHarvest_DeepLantern)
+- [x] Harvest/BellKelp (OS_PitHarvest_BellKelp)
+- [x] Harvest/GlassKelp (OS_PitHarvest_GlassKelp)
+- [x] Harvest/SnowAnemone (OS_PitHarvest_SnowAnemone)
+- [x] Harvest/SmokeFern (OS_PitHarvest_SmokeFern)
+- [x] Harvest/InkMoss (OS_PitHarvest_InkMoss)
+- [x] Harvest/ChoirLily (OS_PitHarvest_ChoirLily)
+- [x] Harvest/MirrorPearlweed (OS_PitHarvest_MirrorPearlweed)
+- [x] Harvest/DeepLantern (OS_PitHarvest_DeepLantern)
 
 ### Features (three drawings each) (91)
 

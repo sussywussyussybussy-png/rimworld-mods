@@ -5440,6 +5440,162 @@ def homebarometer():
     im.save(OUT + 'PitHomeBarometer.png')
 
 
+# ------------------------------------------------------------------ art overhaul, items round 3 (9 Dec): the gear
+_gear_old = gear
+
+def gear():
+    # the bladder, tank, helmet and charm as before; items round 3: the three suits and two liners each get their own
+    # outline from their descriptions, not one body in five tints (they are greys, tinted by the defs' colours)
+    _gear_old()
+    G = OUT + 'Gear/'
+    def canvas():
+        im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+    def save(im, n):
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.split()[3].point(lambda v: int(v * 0.35)))
+        out = Image.new('RGBA', im.size, (0, 0, 0, 0)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2)), (2, 3)); out.alpha_composite(im)
+        out.save(G + n + '.png')
+    def poly(d, pts, v, o, w=3):
+        d.polygon(pts, fill=_grey(v)); d.line(pts + [pts[0]], fill=_grey(o), width=w)
+    # the garden suit: loose rubbered canvas, a wide collar ring, steel bands at elbows, wrists, knees and ankles,
+    # stitched seams down the front
+    im, d = canvas()
+    for s in (-1, 1):
+        poly(d, [(64 + s * 22, 22), (64 + s * 50, 58), (64 + s * 40, 66), (64 + s * 18, 40)], 196, 60)       # sleeves
+        poly(d, [(64 + s * 2, 70), (64 + s * 26, 70), (64 + s * 30, 118), (64 + s * 8, 118)], 196, 60)       # legs
+        for (x, y) in ((64 + s * 36, 46), (64 + s * 46, 60)): d.line([(x - 6, y - 4), (x + 6, y + 6)] if s > 0 else [(x + 6, y - 4), (x - 6, y + 6)], fill=_grey(110), width=5)
+        for y in (92, 114): d.line([(64 + s * 6, y), (64 + s * 30, y)], fill=_grey(110), width=5)
+    poly(d, [(40, 18), (88, 18), (94, 76), (34, 76)], 200, 60)
+    d.ellipse([46, 8, 82, 28], fill=_grey(150), outline=_grey(60), width=3)                               # the collar ring
+    d.ellipse([54, 12, 74, 24], fill=_grey(60))
+    for k in range(6): d.line([(62, 32 + k * 7), (66, 34 + k * 7)], fill=_grey(120), width=2)            # stitching
+    save(im, 'OS_PitSuitGarden')
+    # the deep suit: built like a barrel, a round fat torso ringed with plasteel ribs, short thick arms and legs,
+    # a round porthole on the chest
+    im, d = canvas()
+    for s in (-1, 1):
+        d.ellipse([64 + s * 40 - 14, 36, 64 + s * 40 + 14, 70], fill=_grey(180), outline=_grey(50), width=3)  # thick arms
+        d.ellipse([64 + s * 42 - 10, 62, 64 + s * 42 + 10, 80], fill=_grey(140), outline=_grey(50), width=3)
+        d.rounded_rectangle([64 + s * 18 - 12, 84, 64 + s * 18 + 12, 120], 8, fill=_grey(180), outline=_grey(50), width=3)
+    d.ellipse([28, 12, 100, 96], fill=_grey(190), outline=_grey(50), width=4)                            # the barrel
+    for k in range(5):
+        y = 26 + k * 13; hw = 34 * math.sqrt(max(0.0, 1 - ((y - 54) / 42.0) ** 2))
+        d.line([(64 - hw, y), (64 + hw, y)], fill=_grey(110), width=4)
+    d.ellipse([52, 40, 76, 64], fill=_grey(240), outline=_grey(50), width=4)
+    save(im, 'OS_PitSuitDeep')
+    # the abyss suit: dark overlapping plates, angular shoulders, a glowing round pump-heart in the chest with tubes
+    # running from it down the limbs
+    im, d = canvas()
+    for s in (-1, 1):
+        poly(d, [(64 + s * 20, 16), (64 + s * 46, 20), (64 + s * 48, 36), (64 + s * 24, 34)], 120, 30)       # shoulder plates
+        poly(d, [(64 + s * 36, 34), (64 + s * 48, 36), (64 + s * 50, 76), (64 + s * 38, 76)], 140, 30)       # arms
+        for k in range(3): poly(d, [(64 + s * 4, 76 + k * 15), (64 + s * 24, 76 + k * 15), (64 + s * 24, 90 + k * 15), (64 + s * 4, 90 + k * 15)], 150 - k * 10, 30, 2)
+        d.line([(64 + s * 10, 46), (64 + s * 42, 60), (64 + s * 44, 72)], fill=_grey(230), width=2)
+        d.line([(64 + s * 8, 56), (64 + s * 14, 120)], fill=_grey(230), width=2)
+    for k in range(4): poly(d, [(38, 24 + k * 13), (90, 24 + k * 13), (88, 38 + k * 13), (40, 38 + k * 13)], 150 - k * 8, 30, 2)
+    d.ellipse([50, 34, 78, 62], fill=_grey(255), outline=_grey(30), width=3)                             # the heart
+    d.ellipse([58, 42, 70, 54], fill=_grey(200))
+    save(im, 'OS_PitSuitAbyss')
+    # the heated liner: a thin close knit undersuit, narrow, fine wires zigzagging over it, a little battery box
+    im, d = canvas()
+    for s in (-1, 1):
+        poly(d, [(64 + s * 16, 16), (64 + s * 44, 54), (64 + s * 38, 60), (64 + s * 14, 32)], 224, 90, 2)
+        poly(d, [(64 + s * 1, 64), (64 + s * 17, 64), (64 + s * 19, 120), (64 + s * 8, 120)], 224, 90, 2)
+    poly(d, [(46, 12), (82, 12), (84, 68), (44, 68)], 228, 90, 2)
+    d.arc([54, 4, 74, 20], 0, 180, fill=_grey(90), width=2)
+    pts = [(48 + (k % 2) * 32, 20 + k * 6) for k in range(8)]
+    d.line(pts, fill=_grey(110), width=2)
+    for s in (-1, 1): d.line([(64 + s * 10, 70 + k * 7) for k in range(7)], fill=_grey(110), width=2)
+    d.rectangle([56, 46, 72, 60], fill=_grey(70), outline=_grey(30), width=2)                           # the battery
+    d.rectangle([62, 42, 66, 46], fill=_grey(70))
+    save(im, 'OS_PitLinerHeated')
+    # the cooled liner: thin like the other, threaded lengthways with fine shining tubes, and a little ribbed fin
+    # standing up from the back of the shoulders
+    im, d = canvas()
+    for s in (-1, 1):
+        poly(d, [(64 + s * 16, 22), (64 + s * 44, 60), (64 + s * 38, 66), (64 + s * 14, 38)], 224, 90, 2)
+        poly(d, [(64 + s * 1, 70), (64 + s * 17, 70), (64 + s * 19, 122), (64 + s * 8, 122)], 224, 90, 2)
+    poly(d, [(46, 18), (82, 18), (84, 74), (44, 74)], 228, 90, 2)
+    poly(d, [(50, 20), (60, 2), (70, 2), (80, 20)], 170, 70, 2)                                          # the fin
+    for x in (58, 64, 70): d.line([(x, 6), (x, 20)], fill=_grey(110), width=2)
+    for x in (52, 60, 68, 76): d.line([(x, 22), (x - 2, 72)], fill=_grey(250), width=2)                  # the tubes
+    for s in (-1, 1): d.line([(64 + s * 10, 76), (64 + s * 13, 120)], fill=_grey(250), width=2); d.line([(64 + s * 18, 30), (64 + s * 40, 60)], fill=_grey(250), width=2)
+    save(im, 'OS_PitLinerCooled')
+
+
+# ------------------------------------------------------------------ items round 3: the harvests are what each plant gives,
+# a little heap of it, not the plant shrunk (they were crops of the plant drawing)
+_plants_old = plants
+
+def _harvest(kind):
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rnd = random.Random(sum(map(ord, kind)))
+    d.ellipse([18, 100, 110, 120], fill=(0, 0, 0, 50))                                                    # a shadow under the heap
+    if kind == 'BellKelp':
+        # golden bell-shaped floats, a little heap of them, crisp, a stub of stalk on each
+        for (x, y) in ((44, 86), (78, 88), (60, 70), (36, 62), (86, 64), (62, 48)):
+            d.line([(x, y - 18), (x + 4, y - 26)], fill=(90, 110, 50, 255), width=3)
+            d.polygon([(x - 14, y + 10), (x - 8, y - 12), (x, y - 18), (x + 8, y - 12), (x + 14, y + 10)], fill=(232, 182, 60, 255), outline=OUTLINE)
+            d.line([(x - 14, y + 10), (x + 14, y + 10)], fill=OUTLINE, width=3)
+            d.line([(x - 5, y - 8), (x - 7, y + 6)], fill=(255, 232, 150, 255), width=3)
+    elif kind == 'GlassKelp':
+        # clear ribbons, cool and slick, folded over one another
+        for k in range(4):
+            y0 = 40 + k * 16
+            pts = [(16 + i * 12, y0 + 10 * math.sin(i * 0.9 + k)) for i in range(9)]
+            up = [(x, y - 6) for (x, y) in pts]; dn = [(x, y + 6) for (x, y) in pts[::-1]]
+            d.polygon(up + dn, fill=(170, 230, 226, 150))
+            d.line(up, fill=(240, 255, 255, 230), width=2); d.line(dn, fill=(90, 160, 160, 255), width=2)
+    elif kind == 'SnowAnemone':
+        # the white heart: a soft round custardy mound, cold, a frost of tiny cut tentacle stubs round its top
+        d.ellipse([26, 44, 102, 112], fill=(240, 244, 250, 255), outline=OUTLINE, width=4)
+        d.ellipse([38, 54, 80, 82], fill=(255, 255, 255, 255))
+        for k in range(14):
+            a = math.pi * (1.05 + k * 0.07); x, y = 64 + 36 * math.cos(a), 78 + 32 * math.sin(a)
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(200, 226, 246, 255), outline=(120, 160, 190, 255))
+        for (x, y) in ((40, 30), (86, 34), (60, 24)): d.line([(x - 4, y), (x + 4, y)], fill=(210, 236, 255, 255), width=2); d.line([(x, y - 4), (x, y + 4)], fill=(210, 236, 255, 255), width=2)
+    elif kind == 'SmokeFern':
+        # glowing orange fern tips, curled like fiddleheads, a wisp of smoke over them
+        for (x, y, r) in ((44, 84, 16), (78, 86, 14), (60, 64, 15), (88, 62, 11)):
+            d.ellipse([x - r - 6, y - r - 6, x + r + 6, y + r + 6], fill=(255, 140, 50, 45))
+            d.arc([x - r, y - r, x + r, y + r], 60, 400, fill=(240, 110, 30, 255), width=7)
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 210, 120, 255))
+            d.line([(x + r, y), (x + r + 8, y + 18)], fill=(110, 70, 50, 255), width=4)
+        for k in range(3): d.arc([40 + k * 8, 14 + k * 4, 80 + k * 8, 44 + k * 4], 200, 330, fill=(150, 150, 160, 160), width=3)
+    elif kind == 'InkMoss':
+        # a soft black cushion of moss, speckled violet, a stain spreading out from under it
+        d.ellipse([16, 82, 112, 120], fill=(60, 30, 90, 120))
+        for (x, y, r) in ((44, 80, 24), (76, 78, 26), (60, 62, 22), (90, 92, 16), (34, 96, 16)):
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(30, 26, 40, 255), outline=OUTLINE, width=2)
+        for k in range(40):
+            x, y = rnd.randint(22, 104), rnd.randint(44, 104)
+            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(170, 110, 230, 255))
+    elif kind == 'ChoirLily':
+        # pale starchy bulbs like chestnuts, papery skins, a root-tuft beneath and a pointed tip above
+        for (x, y) in ((44, 84), (82, 86), (64, 62)):
+            d.line([(x - 6, y + 22), (x - 10, y + 30)], fill=(180, 160, 120, 255), width=2); d.line([(x + 4, y + 22), (x + 6, y + 30)], fill=(180, 160, 120, 255), width=2)
+            d.polygon([(x - 20, y + 4), (x - 12, y - 14), (x, y - 26), (x + 12, y - 14), (x + 20, y + 4), (x + 12, y + 22), (x - 12, y + 22)], fill=(236, 226, 196, 255), outline=OUTLINE)
+            d.line([(x, y - 24), (x - 6, y + 18)], fill=(206, 190, 150, 255), width=2); d.line([(x, y - 24), (x + 8, y + 18)], fill=(206, 190, 150, 255), width=2)
+    elif kind == 'MirrorPearlweed':
+        # a little heap of small silver pearls, each with a bright spot, a few rolled off
+        pts = [(rnd.randint(30, 98), rnd.randint(62, 104)) for k in range(26)] + [(rnd.randint(46, 82), rnd.randint(48, 66)) for k in range(8)] + [(22, 110), (106, 106)]
+        for (x, y) in sorted(pts, key=lambda q: q[1]):
+            d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(196, 204, 214, 255), outline=(90, 96, 110, 255), width=2)
+            d.ellipse([x - 4, y - 5, x, y - 1], fill=(255, 255, 255, 255))
+    elif kind == 'DeepLantern':
+        # glowing teal bulbs, round and soft, with a stub of their black stalk, glowing on the plate
+        for (x, y, r) in ((46, 82, 20), (82, 84, 18), (64, 58, 17)):
+            d.ellipse([x - r - 12, y - r - 12, x + r + 12, y + r + 12], fill=(90, 230, 220, 40))
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(110, 230, 220, 255), outline=OUTLINE, width=3)
+            d.ellipse([x - r // 2, y - r // 2, x + r // 3, y + r // 3], fill=(220, 255, 250, 255))
+            d.line([(x, y - r), (x + 4, y - r - 10)], fill=(30, 30, 36, 255), width=4)
+    im.save(OUT + 'Harvest/' + kind + '.png')
+
+def plants():
+    _plants_old()
+    for kind in PLANTS: _harvest(kind)
+
+
 if __name__ == '__main__':
     names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
