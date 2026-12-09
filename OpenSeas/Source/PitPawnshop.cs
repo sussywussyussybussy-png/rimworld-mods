@@ -30,6 +30,10 @@
 //    could not bear to sell: pledges he redeemed himself, out of his own pocket, and kept on a shelf for the people who
 //    pawned them, each wrapped in brown paper with a name on it. The diver comes away inspired (a random inspiration
 //    that can happen to them) and with OS_PitThought_BackRoom (+4).
+//  - THE THREE BALLS (round 966). When JuggleBalls three-ball jellies drift within JuggleReach of one another with a diver
+//    within JuggleWatch of them, once a dive (juggleSeen), they hang together like the sign over the door, and then they
+//    juggle: round and round each other, gold in the dark. Every diver within JuggleWatch gets JuggleJoy recreation and
+//    OS_PitThought_Juggled (+2), and anything hunting within JuggleWatch stops to watch, stunned for JuggleStun ticks.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,6 +52,9 @@ namespace OpenSeas
         public const int GrilleStun = 240, GrilleCool = 1500;
         public const string SharkDef = "Fish_Pit_BrokerShark";
         public const int BackRoomAfter = 8;
+        public const string JellyDef = "Fish_Pit_ThreeBallJelly";
+        public const float JuggleReach = 4f, JuggleWatch = 8f, JuggleJoy = 0.25f;
+        public const int JuggleBalls = 3, JuggleStun = 600;
         public const string TallowDef = "Fish_Pit_TallowCuttle";
         public const float TallowReach = 2f;
         public const int CoinsMin = 8, CoinsMax = 25;
@@ -113,6 +120,7 @@ namespace OpenSeas
             Grille(map, mem, counters);
             LedgerSnails(map, mem);
             CandleEnds(map, mem);
+            if (!mem.juggleSeen) ThreeBalls(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.redeemedBy.Contains(p.thingIDNumber)) continue;
@@ -201,6 +209,40 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_WhatBecame");
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
                 Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the three balls (round 966)
+        static void ThreeBalls(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count < JuggleBalls) return;
+            foreach (Pawn j in jellies)
+            {
+                int n = 0;
+                foreach (Pawn k in jellies) if (k.Position.InHorDistOf(j.Position, JuggleReach)) n++;
+                if (n < JuggleBalls) continue;
+                var watching = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(j.Position, JuggleWatch)) watching.Add(p);
+                if (watching.Count == 0) continue;
+                mem.juggleSeen = true;
+                var names = new List<string>();
+                foreach (Pawn p in watching)
+                {
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += JuggleJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Juggled");
+                    names.Add(p.LabelShort);
+                }
+                int stopped = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!Hunting(a) || !a.Position.InHorDistOf(j.Position, JuggleWatch)) continue;
+                    try { if (a.stances != null) { a.stances.stunner.StunFor(JuggleStun, j, false, false); stopped++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.ThreeBalls: " + e, 81224246); } catch { } }
+                }
+                MoteMaker.ThrowText(j.DrawPos, map, "*juggling*", 5f);
+                Messages.Message("Three of the three-ball jellies in the drowned pawnshop came together and hung there like the sign over the door, and then they juggled, round and round one another, gold in the dark, and " + names.ToCommaList(true) + " stood and watched" + (stopped > 0 ? ", and so did " + (stopped == 1 ? "the one thing that was hunting there" : "the " + stopped + " things that were hunting there") + ", stock still, until it was over" : "") + ".", new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

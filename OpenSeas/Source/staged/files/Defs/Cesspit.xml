@@ -20289,6 +20289,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Juggled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the three balls juggle</label>
+        <description>Three of the brass-gold jellies in the drowned pawnshop hung together like the sign over the door, and then they juggled, round and round one another. Even the things that hunt down there stopped to watch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <GenStepDef>
     <defName>OS_CesspitLayer9_Pawnshop</defName>
     <order>10</order>
