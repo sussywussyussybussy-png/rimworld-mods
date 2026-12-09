@@ -437,7 +437,7 @@ namespace OpenSeas
         }
 
         // a dead colonist the diver grieves for, or any dead colonist, or null
-        static Pawn Mourned(Pawn p)
+        public static Pawn Mourned(Pawn p)
         {
             if (p.needs != null && p.needs.mood != null)
                 foreach (Thought_Memory m in p.needs.mood.thoughts.memories.Memories)

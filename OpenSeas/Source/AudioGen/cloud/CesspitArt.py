@@ -1108,6 +1108,31 @@ def _feature(kind, rnd):
                     d.line([(dx, dy), (dx, dy + ln)], fill=(230, 236, 244, 200), width=1)
                     d.polygon([(dx, dy + ln), (dx - 4, dy + ln + 6), (dx, dy + ln + 13), (dx + 4, dy + ln + 6)], fill=(236, 244, 255, 235), outline=(120, 140, 170, 255))
         d.polygon([(cx, 162), (cx - 7, 172), (cx, 188), (cx + 7, 172)], fill=(236, 244, 255, 240), outline=OUTLINE)    # the last drop
+    elif kind == 'GiltMirror':
+        # round 777: a tall gilt mirror face-on: an oval of silvery-green glass, spotted at the edge, in a thick gilt
+        # frame with scrolls at top and bottom, and in the glass, faintly, two figures dancing
+        cx = 100 + rnd.randint(-4, 4)
+        gilt = rnd.choice([(206, 166, 70), (190, 150, 60), (220, 180, 90)])
+        d.ellipse([cx - 52, 10, cx + 52, 190], fill=gilt + (255,), outline=OUTLINE, width=4)                      # the frame
+        for (sy, sr) in ((14, 18), (186, 18)):                                                                  # scrolls
+            d.ellipse([cx - sr, sy - sr // 2, cx + sr, sy + sr // 2], fill=gilt + (255,), outline=OUTLINE, width=3)
+        d.ellipse([cx - 40, 24, cx + 40, 176], fill=(150, 176, 168, 255), outline=OUTLINE, width=3)              # the glass
+        for k in range(14):                                                                                    # foxing
+            ang = rnd.uniform(0, 6.283)
+            from math import cos as _cos, sin as _sin
+            x, y = cx + _cos(ang) * 34, 100 + _sin(ang) * 68
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(110, 130, 118, 255))
+        d.polygon([(cx - 30, 40), (cx - 18, 40), (cx - 34, 120)], fill=(196, 220, 214, 200))                   # a shine
+        ghost = (240, 248, 244, 150)
+        layer = Image.new('RGBA', (200, 200), (0, 0, 0, 0)); gd = ImageDraw.Draw(layer)
+        gd.ellipse([cx - 22, 70, cx - 8, 84], fill=ghost)                                                     # one, in a gown
+        gd.polygon([(cx - 34, 152), (cx - 2, 152), (cx - 10, 86), (cx - 20, 86)], fill=ghost)
+        gd.ellipse([cx + 6, 64, cx + 20, 78], fill=ghost)                                                     # one, taller
+        gd.rectangle([cx + 6, 80, cx + 20, 124], fill=ghost)
+        gd.line([(cx + 9, 124), (cx + 7, 156)], fill=ghost, width=5); gd.line([(cx + 17, 124), (cx + 21, 156)], fill=ghost, width=5)
+        gd.line([(cx - 12, 98), (cx + 8, 94)], fill=ghost, width=4)                                           # hand in hand
+        gd.line([(cx - 16, 90), (cx - 22, 72)], fill=ghost, width=3)
+        im.alpha_composite(layer); d = ImageDraw.Draw(im)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2758,7 +2783,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror']
 
 def features():
     import os

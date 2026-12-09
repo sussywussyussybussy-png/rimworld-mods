@@ -1797,6 +1797,28 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_MirrorDance</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>danced in the mirror with the departed</label>
+        <description>In a gilt mirror in the drowned ballroom I saw myself dancing with someone who died. We were laughing. When I turned round there was nobody. It hurt, and I would go back tomorrow to see it again.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>danced in the mirror with my love</label>
+        <description>In a gilt mirror in the drowned ballroom I saw myself dancing with the one I love, who was at home all along. They were treading on my feet. I want to get home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>danced in the mirror with a stranger</label>
+        <description>In a gilt mirror in the drowned ballroom I saw myself dancing with someone I have never met, who looked at me as if they knew me very well. Perhaps we haven't met yet.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_AskedTheWallflower</defName>
     <durationDays>5</durationDays>
     <stackLimit>1</stackLimit>
@@ -13920,6 +13942,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <texPath>OpenSeas/Cesspit/Features/DivingBoard</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <!-- round 777: the drowned ballroom's gilt mirrors, hung on the walls at the start of a dive (PitBallroom) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GiltMirror</defName>
+    <label>gilt mirror</label>
+    <description>A tall mirror in a gilt frame all scrolls and shells, the gilt flaking, the glass gone silvery-green and spotted at the edges, still hanging on the drowned ballroom's wall. In it, the ballroom is a little brighter than it is, and fuller.\n\nA diver who stands at it a moment sees themselves dancing, with someone who is not there.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GiltMirror</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
   </ThingDef>
   <!-- round 770: the drowned ballroom's chandelier (PitBallroom) -->

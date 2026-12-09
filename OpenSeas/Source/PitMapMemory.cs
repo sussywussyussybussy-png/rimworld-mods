@@ -133,6 +133,9 @@ namespace OpenSeas
         public Dictionary<int, int> danceNear = new Dictionary<int, int>();   // round 770: diver -> looks under a chandelier
         public List<int> danced = new List<int>();                              // divers who have had their dance, this dive
         public Dictionary<int, int> maskFooled = new Dictionary<int, int>();  // round 773: hunter -> tick a masked diver fooled it
+        public bool mirrorsHung;                                                // round 777: the gilt mirrors are up, this dive
+        public List<int> giltLooked = new List<int>();                          // divers who have looked in a gilt mirror, this dive
+        public Dictionary<int, int> mirrorNear = new Dictionary<int, int>();  // diver -> looks at a mirror
         public bool whaleAsked;                                                 // round 776: the wallflower whale has been asked to dance
         public Dictionary<int, int> whaleNear = new Dictionary<int, int>();   // diver -> looks beside the wallflower whale
         public bool chandelierFell;                                             // round 774: tonight's chandelier has come down
@@ -373,6 +376,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref bandHour, "osBandHour", -1);
             Scribe_Values.Look(ref chandelierFell, "osChandelierFell", false);
             Scribe_Values.Look(ref whaleAsked, "osWhaleAsked", false);
+            Scribe_Values.Look(ref mirrorsHung, "osMirrorsHung", false);
+            Scribe_Collections.Look(ref giltLooked, "osGiltLooked", LookMode.Value);
+            if (giltLooked == null) giltLooked = new List<int>();
+            Scribe_Collections.Look(ref mirrorNear, "osMirrorNear", LookMode.Value, LookMode.Value);
+            if (mirrorNear == null) mirrorNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref whaleNear, "osWhaleNear", LookMode.Value, LookMode.Value);
             if (whaleNear == null) whaleNear = new Dictionary<int, int>();
             Scribe_Values.Look(ref fallingId, "osFallingId", 0);

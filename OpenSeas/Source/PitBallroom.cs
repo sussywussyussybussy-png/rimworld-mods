@@ -36,6 +36,11 @@
 //    the diver is "asked the wallflower" (+8); it gives them its dance card (OS_PitWallflowerCard), blank but for their
 //    name. A diver carrying the card who dances alone in the ballroom is never alone: they are "danced together".
 //    PitLog.wallflowerDances counts the times.
+//  - THE GILT MIRRORS (round 777). At the start of a dive MirrorCount gilt mirrors (OS_PitFeature_GiltMirror) are
+//    hung on the ballroom's walls (mirrorsHung). A diver who stands at one MirrorLooks looks sees themselves in it,
+//    once a dive each (giltLooked), dancing with someone who is not there: a colonist who died (PitStage.Mourned: one
+//    they grieve for first), or the one they love, at home, or, with nobody, a stranger they have not met yet.
+//    "danced in the mirror" (OS_PitThought_MirrorDance), at a stage for each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -61,6 +66,8 @@ namespace OpenSeas
         public const string CardDef = "OS_PitWallflowerCard";
         public const float AskReach = 3.5f;
         public const int AskLooks = 2;
+        public const string MirrorDef = "OS_PitFeature_GiltMirror";
+        public const int MirrorCount = 4, MirrorLooks = 2;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -110,6 +117,7 @@ namespace OpenSeas
             Band(map, mem, chandeliers);
             Midnight(map, mem, chandeliers);
             Wallflower(map, mem);
+            Mirrors(map, mem);
             if (chandeliers.Count == 0) return;
             var ready = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -228,6 +236,78 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
+        }
+
+        // ---------------------------------------------------------------- the gilt mirrors (round 777)
+        static void Mirrors(Map map, PitMapMemory mem)
+        {
+            ThingDef md = DefDatabase<ThingDef>.GetNamedSilentFail(MirrorDef);
+            if (md == null) return;
+            if (!mem.mirrorsHung)
+            {
+                mem.mirrorsHung = true;
+                int hung = 0;
+                for (int tries = 0; tries < 400 && hung < MirrorCount; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || !ByWall(c, map)) continue;
+                    GenSpawn.Spawn(md, c, map);
+                    hung++;
+                }
+                return;
+            }
+            List<Thing> mirrors = map.listerThings.ThingsOfDef(md);
+            if (mirrors.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.giltLooked.Contains(p.thingIDNumber)) continue;
+                Thing m = Near(mirrors, p.Position, 1.5f);
+                if (m == null) { mem.mirrorNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.mirrorNear.TryGetValue(p.thingIDNumber, out n);
+                mem.mirrorNear[p.thingIDNumber] = ++n;
+                if (n < MirrorLooks) { MoteMaker.ThrowText(m.DrawPos, map, "*a shape behind you*", 2f); continue; }
+                mem.mirrorNear.Remove(p.thingIDNumber);
+                mem.giltLooked.Add(p.thingIDNumber);
+                Reflect(p, m, map);
+            }
+        }
+
+        static bool ByWall(IntVec3 c, Map map)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 n = c + GenAdj.CardinalDirections[i];
+                if (n.InBounds(map) && !n.Walkable(map)) return true;
+            }
+            return false;
+        }
+
+        static void Reflect(Pawn p, Thing mirror, Map map)
+        {
+            Pawn dead = PitStage.Mourned(p);
+            Pawn love = dead == null ? LovePartnerRelationUtility.ExistingMostLikedLovePartner(p, false) : null;
+            if (love != null && love.Map == map) love = null;
+            string text;
+            int stage;
+            if (dead != null)
+            {
+                stage = 0;
+                text = "In the gilt mirror, " + p.LabelShort + " is dancing, though they are standing quite still, and dancing with " + dead.LabelShort + ", who died. In the glass they are laughing at something. When " + p.LabelShort + " turns round there is only the ballroom.";
+            }
+            else if (love != null)
+            {
+                stage = 1;
+                text = "In the gilt mirror, " + p.LabelShort + " is dancing, though they are standing quite still, and dancing with " + love.LabelShort + ", who is at home and has never been down here. In the glass " + love.LabelShort + " is treading on their feet, as usual.";
+            }
+            else
+            {
+                stage = 2;
+                text = "In the gilt mirror, " + p.LabelShort + " is dancing, though they are standing quite still, and dancing with someone they have never met: a stranger, kind-looking, who seems to know them very well. Perhaps they have not met yet.";
+            }
+            PitThoughts.Give(p, "OS_PitThought_MirrorDance", stage);
+            MoteMaker.ThrowText(mirror.DrawPos, map, "*two in the glass*", 4f);
+            Messages.Message(text, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- the wallflower (round 776)

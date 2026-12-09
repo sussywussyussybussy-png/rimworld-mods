@@ -161,7 +161,7 @@ What it means for the build:
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
     **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
     has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home; 776 the wallflower asked to dance). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home; 776 the wallflower asked to dance; 777 the gilt mirrors). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -763,6 +763,8 @@ What it means for the build:
 - For the ballroom: lure the cutting-in shark under the midnight chandelier
 - For the ballroom: a ball at home, under the drowned chandelier, when the colony has danced eight dances in the ballroom
 - For the ballroom: the wallflower whale, once asked, comes back more often, and one day it asks a diver
+- For the ballroom: a stranger seen in the mirror turns up later as a wanderer who joins, and knows the diver's name
+- For the ballroom: break a gilt mirror (seven bad dives) or carry one home (it shows the room fuller than it is)
 
 ## Done
 
@@ -2120,3 +2122,7 @@ From six in the evening to eleven, everyone awake in its room has "an evening un
 ### Round 776, asking the wallflower to dance
 The wallflower: when the rare wallflower whale is in the drowned ballroom, a diver who stands beside it a moment ("*looks at the floor*") asks it to dance, once a dive. Nobody ever has. It says "*me?*", they dance the Wallflower's Waltz the length of the floor, and the diver is "asked the wallflower" (+8 for five days). PitLog.wallflowerDances counts the times.
 It gives them its dance card (`OS_PitWallflowerCard`, new icon, lilac, one name on it; Beauty 4), unless they already carry one. A diver carrying it who would dance alone in the ballroom dances with the card held to their chest and is "danced together" (+5) instead of "had a dance". The whale's description now ends "Somebody could."
+
+### Round 777, the gilt mirrors
+The gilt mirrors: at the start of a dive four gilt mirrors (`OS_PitFeature_GiltMirror`, new art: a gilt oval frame, foxed green glass, two ghostly dancers in it) are hung on the ballroom's walls, on open cells beside rock (PitBallroom.Mirrors; the layer GenStep has only one feature, so they are placed from the tick).
+A diver who stands at one a moment ("*a shape behind you*") sees themselves dancing with someone who is not there, once a dive each: a colonist who died (PitStage.Mourned, now public: one they grieve for first), else the one they love, if they are not on the dive, else a kind stranger they have not met yet. "danced in the mirror" (OS_PitThought_MirrorDance, three stages: +4, +3, +2 for three days). PitMapMemory: mirrorsHung, giltLooked, mirrorNear (the name "mirrored" was taken already).
