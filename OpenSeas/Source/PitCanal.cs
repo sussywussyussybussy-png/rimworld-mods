@@ -1,0 +1,102 @@
+// THE DROWNED CANAL LOCK (round 1100), a stratum below the unbottom. A lock-keeper's cottage and a flight of locks sunk
+// whole: the stone chambers with their heavy oak gates, the balance beams worn smooth by a hundred years of backs, the
+// paddle gear with its rack and pawl, the windlass on its hook by the cottage door, the lock-keeper's ledger on the
+// sill, a floor of towpath cobbles (OS_PitTowpath), and at the lock gates (OS_PitFeature_LockGate), waiting in the
+// pound above, sixteen narrowboats that were never let through, each with its name painted on the cabin side and its
+// load under a sheet, entered in the ledger and never signed out. By day windlass crabs, sluice jellies and puddle
+// snails; at night legger eels, tiller cuttles, and the paddle shark, which hunts. Very rarely the painted whale.
+//  - LET THROUGH (round 1100). A diver who stands at the lock gates (within Reach) WorkLooks looks, once a dive each
+//    (boatThroughBy), reads one of Boats in the ledger, one the colony has not let through yet if any
+//    (PitLog.boatsThrough), and works it through the lock at last: shuts the gates behind it, winds the paddles, lets the
+//    chamber fill, leans on the beam, and signs it out in the ledger. WorkJoy recreation and OS_PitThought_LetThrough
+//    (+3). The first boat the colony ever lets through, every gate on the flight swings open at once, as if the whole
+//    canal were moving again. ErrorOnce 81224358 (the tick hook in PitHunt).
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitCanal
+    {
+        public const string Key = "Canal", GateDef = "OS_PitFeature_LockGate", Floor = "OS_PitTowpath", WhaleDef = "Fish_Pit_PaintedWhale";
+        public const float Reach = 2.5f, WorkJoy = 0.15f;
+        public const int WorkLooks = 2;
+
+        // "whose|what": the boat's name and its load, as it stands in the ledger
+        public static readonly string[] Boats = {
+            "the Mary Ellen|forty ton of coal for the gasworks, and a cage of canaries for the publican's wife",
+            "the Two Sisters|bricks for the new chapel, every one of them stamped",
+            "the Kingfisher|a piano under a tarpaulin, for a schoolroom up the cut",
+            "the Perseverance|salt from the flashes, and a sack of letters nobody would carry by road",
+            "the Rose of Sharon|pottery packed in straw, and a christening mug wrapped on its own",
+            "the Lady Margaret|timber for a lock-gate that was never fitted",
+            "the Hope|lime for the fields, and the boatman's mother, going to see the sea",
+            "the Comet|a wedding party, in their best, with the cake in a hatbox on the cabin roof",
+            "the Sparrow|grain for the mill, and a dog that would not get off",
+            "the Endeavour|cast-iron railings for a park that never opened",
+            "the Water Lily|nothing at all, coming home empty and light and fast",
+            "the Bonny Jean|china clay, white as a sheet, and a boy who had run away to the boats",
+            "the Grace Darling|a doctor going up the flight in a hurry, with his bag",
+            "the Unity|stone for a bridge, numbered block by block",
+            "the Little Wonder|apples from the orchards, the whole boat smelling of them",
+            "the night the water came|a boat in the chamber with the gates shut behind it, the paddles half wound, waiting for the water to rise"
+        };
+
+        public static string Whose(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string ForWhat(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
+            if (def == null) return;
+            List<Thing> gates = map.listerThings.ThingsOfDef(def);
+            if (gates.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.boatThroughBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(gates, p.Position, Reach);
+                if (t == null) { mem.gateNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.gateNear.TryGetValue(p.thingIDNumber, out n);
+                mem.gateNear[p.thingIDNumber] = ++n;
+                if (n < WorkLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a name in the ledger*", 3f); continue; }
+                mem.gateNear.Remove(p.thingIDNumber);
+                mem.boatThroughBy.Add(p.thingIDNumber);
+                LetThrough(p, t, map);
+            }
+        }
+
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Boats.Length; i++) if (log == null || !log.boatsThrough.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Boats.Length);
+        }
+
+        static void LetThrough(Pawn p, Thing gate, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.boatsThrough.Count == 0;
+            bool isNew = log != null && !log.boatsThrough.Contains(Whose(i));
+            if (isNew) log.boatsThrough.Add(Whose(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += WorkJoy;
+            PitThoughts.Give(p, "OS_PitThought_LetThrough");
+            MoteMaker.ThrowText(gate.DrawPos, map, "*the gates swing open*", 5f);
+            Messages.Message(p.LabelShort + " found " + Whose(i) + " in the lock-keeper's ledger at the drowned canal lock, entered and never signed out: " + ForWhat(i) + ". Still waiting in the pound above the top gate. " + p.LabelShort + " took the windlass down off its hook and worked her through at last: shut the gates behind her, wound the paddles up until the water roared, let the chamber fill, leaned on the beam until the gate gave, and watched her go on up the cut, slow and low in the water, and signed her out in the ledger. Through at last." + (first ? " And as the first boat went through, every gate on the flight swung open at once, slow and heavy, as if the whole canal were moving again." : "") + (isNew ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

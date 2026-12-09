@@ -261,6 +261,8 @@ namespace OpenSeas
                 A("Fish_Pit_HempCrab", "Fish_Pit_TwineJelly", "Fish_Pit_OakumSnail"), A("Fish_Pit_HawserEel", "Fish_Pit_KnotCuttle", "Fish_Pit_RopemakerShark")),
             new PitBiome(9, -1, "Apiary", "the drowned apiary", "A cottage apiary sunk whole: a walled garden with lime trees, a row of straw skeps and white wooden hives on their benches, the smoker and the veil on a nail by the door, the honey extractor in the shed, and on the bench by the skeps a row of jars of honey put by for somebody and never fetched, each with a name on its label. Somewhere, very faintly, a hive is humming.",
                 A("Fish_Pit_CombCrab", "Fish_Pit_SmokeJelly", "Fish_Pit_PropolisSnail"), A("Fish_Pit_DroneEel", "Fish_Pit_SwarmCuttle", "Fish_Pit_QueenShark")),
+            new PitBiome(9, -1, "Canal", "the drowned canal lock", "A lock-keeper's cottage and a flight of locks sunk whole: the stone chambers with their heavy oak gates, the balance beams worn smooth by a hundred years of backs, the paddle gear and the windlass on its hook, the ledger on the sill, and in the pound above the top gate a row of painted narrowboats that were never let through, each with its name on the cabin side and its load under a sheet. Somewhere, very faintly, water is running through a paddle.",
+                A("Fish_Pit_WindlassCrab", "Fish_Pit_SluiceJelly", "Fish_Pit_PuddleSnail"), A("Fish_Pit_LeggerEel", "Fish_Pit_TillerCuttle", "Fish_Pit_PaddleShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -467,6 +469,7 @@ namespace OpenSeas
             { "Dairy", "Fish_Pit_HerdWhale" },
             { "Ropewalk", "Fish_Pit_BellWhale" },
             { "Apiary", "Fish_Pit_HiveWhale" },
+            { "Canal", "Fish_Pit_PaintedWhale" },
         };
 
         // The rare visitor of this place, or null.

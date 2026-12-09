@@ -13027,6 +13027,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WindlassCrab</defName>
+    <label>windlass crab</label>
+    <description>A squat crab the black of old iron, worn to a dull grey in patches all over like a lock-keeper's windlass where the hands go, that sits on the paddle gear of the drowned canal lock by day and turns, and turns.\n\nFound nowhere but the cesspit. Firm and sweet. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WindlassCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SluiceJelly</defName>
+    <label>sluice jelly</label>
+    <description>A clear green jelly the colour of canal water with the light coming through it, trailing long pale threads that swirl round it like the water in a filling lock, that drifts in the chamber of the drowned canal lock by day.\n\nFound nowhere but the cesspit. Light and cool. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SluiceJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PuddleSnail</defName>
+    <label>puddle snail</label>
+    <description>A snail with a smooth shell the blue-grey of puddling clay, the clay a canal is lined with to keep the water in, that creeps along the bed of the drowned canal lock by day, and where it has been there are no leaks.\n\nFound nowhere but the cesspit. Tender and earthy. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PuddleSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LeggerEel</defName>
+    <label>legger eel</label>
+    <description>A long eel the black of a tunnel roof, banded with dull brick red, that swims on its back along the drowned canal at night, pushing itself along the walls the way the leggers walked the boats through the tunnels, lying on a plank and walking on the brickwork.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeggerEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TillerCuttle</defName>
+    <label>tiller cuttle</label>
+    <description>A cuttlefish the deep green of a narrowboat's cabin side, banded with red and cream like the paintwork, that hangs at the stern of the drowned boats in the canal lock at night, quite still, as if it had its hand on the tiller.\n\nFound nowhere but the cesspit. Mild and clean. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TillerCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PaddleShark</defName>
+    <label>paddle shark</label>
+    <description>A long shark the dark green-black of deep canal water, with a pale belly and fins tipped rust-red like old paddle gear, that hunts the drowned canal lock at night, and whoever it catches is dragged down into the rush of the sluice.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaddleShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PaintedWhale</defName>
+    <label>painted whale</label>
+    <description>A vast whale the deep green of a narrowboat, cream underneath, and dotted all over, it seems, with little painted roses in red and white, like the cabin doors and the water cans of the boats, very rarely in the drowned canal lock, and the water in every pound rises when it passes, as if every gate had been opened at once.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned canal lock, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaintedWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -23243,6 +23327,57 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Apiary</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1100: the drowned canal lock (PitCanal) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LockGate</defName>
+    <label>drowned lock gates</label>
+    <description>A pair of heavy oak lock gates between stone walls in a drowned canal, with their long balance beams worn smooth and painted black and white at the ends, the paddle gear on top with its rack and pawl, and in the pound behind a painted narrowboat waiting to be let through, its name on the cabin side, entered in the lock-keeper's ledger and never signed out.\n\nA diver who stands at the gates a while can work one of the boats through at last. A different boat for every diver; the colony remembers every one it has let through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LockGate</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LetThrough</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>let a boat through</label>
+        <description>In the drowned canal lock I worked a narrowboat through that had been waiting above the top gate since the water came, and signed it out in the ledger at last. The gates are heavy. It was good to lean on the beam.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Canal</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitTowpath</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_LockGate</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Canal</defName>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Canal</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1099: the apiary's little skep, given at the last jar (PitApiary, Building_PitHomeLittleSkep); not built, only given -->

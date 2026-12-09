@@ -266,6 +266,8 @@ namespace OpenSeas
         public List<int> sealedBy = new List<int>();                            // round 1083: divers an oakum snail has sealed a pack for, this dive
         public List<int> boundBy = new List<int>();                             // round 1082: divers a twine jelly has bundled up, this dive
         public List<int> spunBy = new List<int>();                              // round 1081: divers who have spun a yarn by a hemp crab, this dive
+        public Dictionary<int, int> gateNear = new Dictionary<int, int>();      // round 1100: diver -> looks at the lock gates
+        public List<int> boatThroughBy = new List<int>();                       // round 1100: divers who have let a boat through, this dive
         public bool hiveSeen;                                                   // round 1098: the hive whale has been, this dive
         public bool toldBees;                                                   // round 1097: the bees have been told the news, this dive
         public Dictionary<int, int> stungAt = new Dictionary<int, int>();       // round 1096: queen shark -> tick it last stung a diver
@@ -974,6 +976,10 @@ namespace OpenSeas
             if (boundBy == null) boundBy = new List<int>();
             Scribe_Collections.Look(ref spunBy, "osSpunBy", LookMode.Value);
             if (spunBy == null) spunBy = new List<int>();
+            Scribe_Collections.Look(ref gateNear, "osGateNear", LookMode.Value, LookMode.Value);
+            if (gateNear == null) gateNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref boatThroughBy, "osBoatThroughBy", LookMode.Value);
+            if (boatThroughBy == null) boatThroughBy = new List<int>();
             Scribe_Values.Look(ref hiveSeen, "osHiveSeen", false);
             Scribe_Values.Look(ref toldBees, "osToldBees", false);
             Scribe_Collections.Look(ref stungAt, "osStungAt", LookMode.Value, LookMode.Value);

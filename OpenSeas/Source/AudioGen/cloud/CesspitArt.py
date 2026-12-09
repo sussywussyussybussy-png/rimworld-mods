@@ -1838,6 +1838,38 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 60 + rnd.randint(0, 120); y = 20 + rnd.randint(0, 170)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                   # weed
+    elif kind == 'LockGate':
+        # round 1100: a canal lock gate seen from the towpath: two stone walls with coping, a pair of heavy timber gates
+        # meeting in a shallow V in the dark water, each with a long balance beam reaching back over the towpath, painted
+        # black and white at the end, the paddle gear on top with its rack and pawl, and the bow of a painted narrowboat
+        # waiting in the pound behind, deep green with a red and cream band
+        stone = rnd.choice([(150, 140, 126), (140, 132, 120), (160, 148, 130)])
+        oak = rnd.choice([(92, 66, 44), (84, 60, 40), (100, 72, 48)])
+        d.rectangle([20, 70, 180, 180], fill=(34, 58, 52, 255))                                                 # the water
+        for y in range(84, 176, 14):
+            d.line([(30, y), (170, y + rnd.randint(-2, 2))], fill=(54, 84, 74, 255), width=2)                   # ripples
+        boat = rnd.choice([(36, 84, 56), (30, 74, 66), (110, 34, 30)])
+        d.polygon([(70, 70), (130, 70), (120, 100), (100, 112), (80, 100)], fill=boat + (255,), outline=OUTLINE)   # the boat's bow
+        d.line([(76, 80), (124, 80)], fill=(196, 52, 40, 255), width=4); d.line([(78, 86), (122, 86)], fill=(236, 224, 192, 255), width=3)
+        d.ellipse([94, 94, 106, 104], fill=(236, 224, 192, 255), outline=OUTLINE)                               # a painted rose
+        d.ellipse([97, 96, 103, 102], fill=(196, 52, 40, 255))
+        d.rectangle([4, 60, 30, 190], fill=stone + (255,), outline=OUTLINE, width=3)                            # the lock walls
+        d.rectangle([170, 60, 196, 190], fill=stone + (255,), outline=OUTLINE, width=3)
+        d.rectangle([2, 56, 32, 66], fill=tuple(c + 30 for c in stone) + (255,), outline=OUTLINE, width=2)       # coping
+        d.rectangle([168, 56, 198, 66], fill=tuple(c + 30 for c in stone) + (255,), outline=OUTLINE, width=2)
+        d.polygon([(30, 112), (100, 126), (100, 176), (30, 166)], fill=oak + (255,), outline=OUTLINE)           # the gates
+        d.polygon([(170, 112), (100, 126), (100, 176), (170, 166)], fill=tuple(max(0, c - 14) for c in oak) + (255,), outline=OUTLINE)
+        for k in range(1, 4):
+            y = 112 + k * 14
+            d.line([(32, y), (98, y + 14)], fill=tuple(max(0, c - 30) for c in oak) + (255,), width=2)         # planking
+            d.line([(168, y), (102, y + 14)], fill=tuple(max(0, c - 40) for c in oak) + (255,), width=2)
+        for s in (-1, 1):                                                                                       # balance beams
+            x0 = 100 + s * 6; x1 = 100 + s * 96
+            d.line([(x0, 120), (x1, 104)], fill=(28, 28, 30, 255), width=9)
+            d.line([(x1 - s * 18, 107), (x1, 104)], fill=(236, 234, 226, 255), width=7)
+            d.rectangle([100 + s * 34 - 5, 98, 100 + s * 34 + 5, 116], fill=(40, 40, 44, 255), outline=OUTLINE)  # paddle gear
+            d.rectangle([100 + s * 34 - 2, 88, 100 + s * 34 + 2, 100], fill=(70, 70, 76, 255))                   # its rack
+        d.line([(100, 124), (100, 178)], fill=OUTLINE, width=3)                                                 # where they meet
     elif kind == 'Skep':
         # round 1090: a beekeeper's bench: a plank on two stone stands with two or three domed straw skeps on it, coiled
         # rope-on-rope of straw with a little arched entrance at the foot of each, and at the end a shelf with jars of
@@ -4979,7 +5011,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate']
 
 def features():
     import os
