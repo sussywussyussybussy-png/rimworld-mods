@@ -141,6 +141,9 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public int film = -1;                                                   // round 810: the film on the drowned cinema's screen this dive
+        public Dictionary<int, int> seatNear = new Dictionary<int, int>();    // diver -> looks at a row of seats
+        public List<int> watched = new List<int>();                             // divers who have watched the film, this dive
         public List<int> ladybirdLucky = new List<int>();                       // round 808: divers a ladybird snail climbed onto, this dive
         public List<int> seedsPicked = new List<int>();                         // round 805: divers who picked a sunflower head, this dive
         public Dictionary<int, int> flowerNear = new Dictionary<int, int>();  // diver -> looks at a sunflower
@@ -436,6 +439,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref sunflowersUp, "osSunflowersUp", false);
             Scribe_Collections.Look(ref seedsPicked, "osSeedsPicked", LookMode.Value);
             Scribe_Collections.Look(ref ladybirdLucky, "osLadybirdLucky", LookMode.Value);
+            Scribe_Values.Look(ref film, "osFilm", -1);
+            Scribe_Collections.Look(ref seatNear, "osSeatNear", LookMode.Value, LookMode.Value);
+            if (seatNear == null) seatNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref watched, "osWatched", LookMode.Value);
+            if (watched == null) watched = new List<int>();
             if (ladybirdLucky == null) ladybirdLucky = new List<int>();
             if (seedsPicked == null) seedsPicked = new List<int>();
             Scribe_Collections.Look(ref flowerNear, "osFlowerNear", LookMode.Value, LookMode.Value);

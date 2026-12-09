@@ -172,7 +172,7 @@ What it means for the build:
     play; finished in 799 with the last day of term and the leavers' book). Next, ~~**the drowned greenhouse**~~ (800, built, `PitGreenhouse.cs`: seed packets
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
-    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, to build: rows of
+    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; still to come: rows of
     velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
@@ -836,6 +836,8 @@ What it means for the build:
 - The drowned cinema (810): velvet seats, a film nobody made, an usherette with a torch, ices at the interval.
 - The drowned cinema (810): velvet seats, a projector running a film nobody made, an usherette with a torch, ices at the interval.
 - The drowned toyshop (820): tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house lit inside.
+- The usherette cuttle's torch: it shows a diver to a seat, and nothing hunts them while they are sitting.
+- The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
 
 ## Done
 
@@ -2304,3 +2306,6 @@ Ladybirds and greenfly: a ladybird snail that a diver comes within reach of clim
 
 ### Round 809, the gardener
 The gardener, the end of the drowned greenhouse: when the colony has heard all sixteen pieces of the shed's advice, the next knock opens the door all the way, and the gardener comes out (an old turtle, mossy-shelled, in a darned cardigan and wellingtons), walks down the aisle with every sunflower turned to watch, nods, and goes up into the dark; the whole house blooms behind it (a letter; "the gardener came out", +6 there, +3 elsewhere). The knocker gets the gardener's watering can (`OS_PitWateringCan`, `Building_PitWateringCan`, new art): every morning at six every growing plant within six cells grows 5%. From then on the greenhouse is in bloom and nothing on its layer hunts again (PitGreenhouse.InBloom, a map-wide hush in PitHunt). ErrorOnce 81224169.
+
+### Round 810, the drowned cinema and the film nobody made
+The drowned cinema (`PitCinema.cs`), a new stratum below the unbottom: red and gold cinema carpet (`OS_PitCinemaCarpet`) and rows of tip-up velvet seats (`OS_PitFeature_CinemaSeats`, new art: three red seats with brass numbers, one tipped down). The film nobody made: each dive the screen shows one of sixteen films nobody made ("The Long Way Down", "Whale Song", "Interval", "The End"...), one the colony has not seen if any (PitLog.filmsSeen). A diver who sits in a row a moment watches it, once a dive: its story in a message, "a film nobody made" (+3), and recreation. Seven creatures: popcorn crab, ices jelly, reel snail by day; newsreel squid, usherette cuttle, late show shark (hunter) by night; the silver screen whale, rare. ErrorOnce 81224170.

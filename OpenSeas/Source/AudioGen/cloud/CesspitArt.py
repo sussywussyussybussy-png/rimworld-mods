@@ -1279,6 +1279,27 @@ def _feature(kind, rnd):
         for k in range(40):
             a = k * 2.39996; r = 2.9 * (k ** 0.5)
             d.point((hx + r * _cos(a), hy + r * 0.88 * _sin(a)), fill=(150, 110, 50, 255))
+    elif kind == 'CinemaSeats':
+        # round 810: a short row of three tip-up cinema seats, front-on: red velvet backs gone dark, brass numbers,
+        # worn pale arms, one seat tipped down
+        cx = 100 + rnd.randint(-4, 4)
+        velvet = rnd.choice([(130, 26, 36), (110, 22, 34), (140, 40, 48)])
+        dark = tuple(int(v * 0.65) for v in velvet)
+        down = rnd.randint(0, 2)
+        for k in range(3):
+            x = cx - 44 + k * 44
+            d.rounded_rectangle([x - 20, 60, x + 20, 140], radius=10, fill=velvet + (255,), outline=OUTLINE, width=4)   # back
+            d.line([(x - 12, 70), (x - 12, 132)], fill=dark + (255,), width=3); d.line([(x + 12, 70), (x + 12, 132)], fill=dark + (255,), width=3)
+            d.rectangle([x - 7, 66, x + 7, 76], fill=(206, 170, 80, 255), outline=OUTLINE, width=2)             # number plate
+            if k == down:
+                d.rounded_rectangle([x - 20, 132, x + 20, 156], radius=6, fill=velvet + (255,), outline=OUTLINE, width=4)   # seat down
+            else:
+                d.rounded_rectangle([x - 18, 132, x + 18, 146], radius=5, fill=dark + (255,), outline=OUTLINE, width=3)     # seat up
+        for k in range(4):                                                                                    # arms
+            x = cx - 66 + k * 44
+            d.rectangle([x - 4, 100, x + 4, 176], fill=(60, 44, 40, 255), outline=OUTLINE, width=2)
+            d.rounded_rectangle([x - 7, 98, x + 7, 108], radius=3, fill=(176, 140, 110, 255), outline=OUTLINE, width=2)
+        d.line([(cx - 74, 176), (cx + 74, 176)], fill=OUTLINE, width=4)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -3142,7 +3163,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats']
 
 def features():
     import os

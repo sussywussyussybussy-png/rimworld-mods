@@ -10559,6 +10559,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PopcornCrab</defName>
+    <label>popcorn crab</label>
+    <description>A small crab, puffed and pale butter-yellow all over, blotched white like a piece of popcorn, that scuttles under the drowned cinema's seats by day after the dropped popcorn, and is mistaken for it.\n\nFound nowhere but the cesspit. Light and salty; a little buttery. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PopcornCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_IcesJelly</defName>
+    <label>ices jelly</label>
+    <description>A little jelly in soft pastel pink with a mint-green heart, like a tub of ice cream at the interval, that drifts up and down the drowned cinema's aisles by day in a tray-shaped shoal.\n\nFound nowhere but the cesspit. Cold and sweet; eat it with a little wooden spoon. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IcesJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ReelSnail</defName>
+    <label>reel snail</label>
+    <description>A snail with a flat round dark shell wound in a tight spiral like a reel of film, that goes slowly round the drowned cinema's projection room by day, unspooling a thin silver trail behind it.\n\nFound nowhere but the cesspit. Soft and rich; reel to reel. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ReelSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NewsreelSquid</defName>
+    <label>newsreel squid</label>
+    <description>A squid grey all over, every grey of an old film, faintly speckled like film grain, that comes into the drowned cinema only at night and hangs in front of the screen, as if it were the news from somewhere a long time ago.\n\nFound nowhere but the cesspit. Firm and grey; tastes of an old summer. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NewsreelSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UsheretteCuttle</defName>
+    <label>usherette cuttle</label>
+    <description>A cuttlefish deep red banded in gold, like an usherette's uniform, that goes up and down the drowned cinema's aisles at night showing nobody to their seats, as if it carried a torch.\n\nFound nowhere but the cesspit. Sweet, and very polite. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UsheretteCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LateShowShark</defName>
+    <label>late show shark</label>
+    <description>A long shark the silver-grey of a cinema screen, pale and flickering, that comes down the drowned cinema's aisles at night when the late show starts, and anyone it finds out of their seat it takes, in the dark, without a sound.\n\nFound nowhere but the cesspit. Strong and pale; not for the faint-hearted. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LateShowShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SilverScreenWhale</defName>
+    <label>silver screen whale</label>
+    <description>A vast pale whale, silver-white all over and flecked with grey like film grain, that very rarely comes into the drowned cinema and hangs in front of the screen, and the film plays on its side instead, larger than life.\n\nFound nowhere but the cesspit. Rich and silvery; tastes of the pictures. Found nowhere but the drowned cinema, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SilverScreenWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -16088,6 +16172,59 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Greenhouse</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 810: the drowned cinema's seats (PitCinema) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CinemaSeats</defName>
+    <label>cinema seats</label>
+    <description>A row of tip-up cinema seats in red velvet gone dark and soft with the water, brass numbers on the backs, the arms worn pale where people rested their elbows, one seat tipped down as if someone has only just got up.\n\nA diver who sits in one a moment watches the film on the screen. A different one every dive. Nobody made any of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CinemaSeats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FilmNobodyMade</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a film nobody made</label>
+        <description>I sat in a wet velvet seat in the drowned cinema and watched a film that nobody ever made. I can't stop thinking about it. I keep telling people about it and they keep not understanding.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 810: the drowned cinema, a stratum below the unbottom (PitCinema) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Cinema</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitCinemaCarpet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Slate</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_CinemaSeats</feature>
+      <features>8</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Cinema</defName>
+    <label>the drowned cinema</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>12</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Cinema</li>
     </genSteps>
   </MapGeneratorDef>
 </Defs>
