@@ -22,6 +22,10 @@
 //    (keyTightened), finds the loosest thing about them, the worn apparel or the weapon in hand with the least of its
 //    hit points left (below KeyBelow), and tightens it, a turn of the key, back to whole. OS_PitThought_Tightened (+1).
 //    Nothing loose: it tightens their laces and goes.
+//  - THEIR SONG (round 864). By day an organist snail that comes within OrganReach of a diver, once a dive each
+//    (songPlayed), plays their song on the rink organ: one of Tunes, named for their childhood (their backstory's
+//    title, or "a child" if none), the one they went round to as a child; they go round to it once more. Recreation
+//    +SongJoy; OS_PitThought_TheirSong (+3). Each diver's song goes in PitLog.songsPlayed ("name|tune"), for the end.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +46,18 @@ namespace OpenSeas
         public const int LapTicks = 2500;
         public const string CuttleDef = "Fish_Pit_SkateKeyCuttle";
         public const float KeyReach = 2f, KeyBelow = 0.95f;
+        public const string OrganistDef = "Fish_Pit_OrganistSnail";
+        public const float OrganReach = 4f, SongJoy = 0.3f;
+        // what the organ plays: "{0}" is the diver's childhood, with "a" or "an"
+        public static readonly string[] Tunes =
+        {
+            "the waltz they skated to on Saturday afternoons as {0}, slow, with a wobble in the middle where the organist always fluffs it",
+            "the march the rink played to clear the floor at the end of the session, when they were {0} and never wanted to leave",
+            "a song from the radio the summer they were {0}, that they had forgotten they knew every word of",
+            "the birthday tune the rink played when they were {0}, with everyone's name in it, and this time only theirs",
+            "the slow one, the last one, that they went round to as {0} while somebody waited at the rail with their coat",
+            "a tune with no name that they went round to as {0} until they could do it without holding on",
+        };
 
         // The pairs: "size and name inside|what they are like".
         public static readonly string[] Pairs =
@@ -74,6 +90,7 @@ namespace OpenSeas
             if (mem == null) return;
             if (!mem.couplesSkated) CouplesSkate(map, mem);
             SkateKey(map, mem);
+            TheirSong(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -159,6 +176,32 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*couples only*", 5f);
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- their song (round 864)
+        static void TheirSong(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, OrganistDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.songPlayed.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, OrganReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.songPlayed.Add(p.thingIDNumber);
+                string child = p.story != null && p.story.Childhood != null ? p.story.Childhood.TitleShortFor(p.gender) : null;
+                if (string.IsNullOrEmpty(child)) child = "child";
+                child = child.ToLower();
+                string tune = string.Format(Tunes[Rand.Range(0, Tunes.Length)], Find.ActiveLanguageWorker != null ? Find.ActiveLanguageWorker.WithIndefiniteArticle(child) : "a " + child);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + SongJoy);
+                PitLog log = PitLog.Get;
+                if (log != null) log.songsPlayed.Add(p.LabelShort + "|" + tune);
+                PitThoughts.Give(p, "OS_PitThought_TheirSong");
+                MoteMaker.ThrowText(s.DrawPos, map, "*their song*", 4f);
+                Messages.Message("The organist snail at the drowned roller rink's organ saw " + p.LabelShort + " come onto the floor and, very slowly, began to play their song: " + tune + ". " + p.LabelShort + " went round to it once more, all the way, without holding on.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

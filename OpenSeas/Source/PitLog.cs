@@ -57,6 +57,7 @@ namespace OpenSeas
         public List<string> guestBook = new List<string>();                           // the drowned hotel's guest book, "name|room", ever (round 857)
         public bool studioPacked;                                                     // every portrait given: the photographer packed up (round 849)
         public List<string> skatesHired = new List<string>();                         // skates hired at the drowned roller rink, ever (round 860)
+        public List<string> songsPlayed = new List<string>();                         // divers' songs on the drowned rink's organ, "name|tune", ever (round 864)
         public bool hotelCheckedOut;                                                  // every room key held: checked out of the drowned hotel (round 859)
         public int groupPhotos;                                                       // group photographs taken by tripod crabs (round 844)
         public int portraitsFramed;                                                   // photographs fixed and framed by darkroom cuttles (round 842)
@@ -194,6 +195,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref hotelCheckedOut, "osPitLogHotelCheckedOut", false);
             Scribe_Collections.Look(ref skatesHired, "osPitLogSkatesHired", LookMode.Value);
             if (skatesHired == null) skatesHired = new List<string>();
+            Scribe_Collections.Look(ref songsPlayed, "osPitLogSongsPlayed", LookMode.Value);
+            if (songsPlayed == null) songsPlayed = new List<string>();
             Scribe_Collections.Look(ref roomKeys, "osPitLogRoomKeys", LookMode.Value);
             if (roomKeys == null) roomKeys = new List<string>();
             Scribe_Collections.Look(ref guestBook, "osPitLogGuestBook", LookMode.Value);

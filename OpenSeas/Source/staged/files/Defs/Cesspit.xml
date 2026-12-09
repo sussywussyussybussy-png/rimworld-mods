@@ -11038,7 +11038,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrganistSnail</defName>
     <label>organist snail</label>
-    <description>A broad cream snail with a round polished shell the colour of bronze organ pipes, that sits by the drowned roller rink's organ by day and, very slowly, plays it.\n\nFound nowhere but the cesspit. Rich and steady; a little sweet. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <description>A broad cream snail with a round polished shell the colour of bronze organ pipes, that sits by the drowned roller rink's organ by day and, very slowly, plays it. Come near it and it plays your song, the one you went round to as a child.\n\nFound nowhere but the cesspit. Rich and steady; a little sweet. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrganistSnail</texPath>
     </graphicData>
@@ -18164,6 +18164,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>tightened up</label>
         <description>A little grey cuttlefish went over me in the dark of the drowned roller rink like a skate before a race and found the loosest thing I had and gave it a turn of the key. Click, click. Good as new.</description>
         <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_TheirSong</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>they played my song</label>
+        <description>A snail at the organ of a drowned roller rink played the song I went round to when I was small. I went round to it again. All the way. Without holding on.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
