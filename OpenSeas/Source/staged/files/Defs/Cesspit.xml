@@ -16964,6 +16964,46 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitBakersRoll</defName>
+    <label>bread roll</label>
+    <description>A little round bread roll, glossy and golden and seeded, one of a baker's dozen that came out of a drowned bread oven on a tray behind the thirteenth loaf. Soft and white inside. It is always still warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBakersRoll</texPath>
+    </graphicData>
+    <stackLimit>26</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>MealSimple</preferability>
+      <joy>0.05</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Nutrition>0.15</Nutrition>
+      <Mass>0.05</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_BakersDozen</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a baker's dozen</label>
+        <description>One of the ovens in the drowned bakery had a whole tray of rolls in it behind the loaf. Thirteen. A baker's dozen. Something down there is still counting, and still giving you one more than you asked for.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_SomethingBaking</defName>
     <durationDays>2</durationDays>

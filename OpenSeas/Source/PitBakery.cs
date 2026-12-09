@@ -8,6 +8,9 @@
 //    each (ovenOpened): inside is a loaf, one of Loaves, one the colony has not tasted if any (PitLog.loavesTasted), and
 //    they take it out: OS_PitDrownedLoaf, a good plain meal, and the loaf's name and what it tastes of in a message.
 //    "Something baking" (OS_PitThought_SomethingBaking, +3).
+//  - A BAKER'S DOZEN (round 831). PitLog.ovensOpened counts every oven the colony has ever opened; every Dozen-th
+//    one, the loaf comes out with a baker's dozen with it: Dozen bread rolls (OS_PitBakersRoll, a snack, new art), and
+//    every diver on the layer has OS_PitThought_BakersDozen (+4).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,7 +24,8 @@ namespace OpenSeas
         public const string Key = "Bakery", OvenDef = "OS_PitFeature_BakersOven", Flags = "OS_PitBakeryFlags", WhaleDef = "Fish_Pit_WeddingCakeWhale";
         public const string LoafDef = "OS_PitDrownedLoaf";
         public const float Reach = 1.5f;
-        public const int OvenLooks = 2;
+        public const int OvenLooks = 2, Dozen = 13;
+        public const string RollDef = "OS_PitBakersRoll";
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -94,7 +98,23 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_SomethingBaking");
             MoteMaker.ThrowText(oven.DrawPos, map, "*warm bread*", 4f);
+            if (log != null) { log.ovensOpened++; if (log.ovensOpened % Dozen == 0) BakersDozen(p, oven, map, log); }
             Messages.Message(p.LabelShort + " opened the iron door of a bread oven in the drowned bakery, and the heat came out, under the water, and the smell, and inside, on the hearth, risen, golden, was " + Loaf(l) + ". They broke a corner off. It tasted of " + Taste(l) + "." + (isNew ? " (" + log.loavesTasted.Count + " of " + Loaves.Length + " loaves tasted.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a baker's dozen (round 831)
+        static void BakersDozen(Pawn p, Thing oven, Map map, PitLog log)
+        {
+            ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(RollDef);
+            if (rd != null)
+            {
+                Thing t = ThingMaker.MakeThing(rd);
+                t.stackCount = Dozen;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(d, "OS_PitThought_BakersDozen");
+            MoteMaker.ThrowText(oven.DrawPos, map, "*thirteen*", 5f);
+            Messages.Message("That made " + log.ovensOpened + " ovens the colony has opened in the drowned bakery, a multiple of thirteen, and behind the loaf, on a tray, there was a baker's dozen: thirteen little bread rolls, glossy, golden, seeded, for nobody, for " + p.LabelShort + ". Somewhere in the dark of the bakery something counted them, thirteen, and was satisfied.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
