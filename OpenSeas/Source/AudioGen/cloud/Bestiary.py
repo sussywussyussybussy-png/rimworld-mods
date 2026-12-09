@@ -11964,3 +11964,266 @@ def lightkeeper(p, side):
         p.part(ell(0, B.x1 - 0.02, 0.1, 0.05), lip, rim=0.05)
     fisheye(p, side, B, 0.86, -0.4, 0.028, C('3a2a10'))
 make('Fish_Pit_Lightkeeper', lightkeeper, 0.5)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 5 (9 Dec): jellies
+# Jellies: from the side the bell leads (to +x, as a fish's head does) and the tentacles trail behind it to -x; from
+# above, the bell is a round disc and the tentacles show past its rim.
+def _bell_side(x, rx, ry, flat=0.0):
+    # a jelly's bell from the side, its dome to +x and its open mouth to -x
+    pts = [(x + rx * math.cos(a) * (1 - flat * (1 - abs(math.cos(a)))), ry * math.sin(a)) for a in [-math.pi / 2 + i * math.pi / 30 for i in range(31)]]
+    return pts + [(x - rx * 0.12, ry * 0.85), (x - rx * 0.2, 0.0), (x - rx * 0.12, -ry * 0.85)]
+
+def _trail(p, x0, y0, L, amp, freq, phase, col, w0, w1=None, n=24):
+    w1 = w0 * 0.35 if w1 is None else w1
+    pts = path(lambda u: (x0 - L * u, y0 + amp * math.sin(u * freq + phase) * u), n)
+    if w0 < 0.03: p.line(pts, col, max(2, int(w0 * 160)))
+    else: p.part(tube(pts, taper(n, w0, w1)), col, ol=False, rim=0.0)
+
+def _dotline(p, pts, r, col):
+    for (x, y) in pts: p.dot(x, y, r, col)
+
+def comb_jelly(p, side):
+    # a comb jelly: a clear egg-shaped body with no tentacles, and eight rows of tiny beating combs running from end to
+    # end that flash every colour of the rainbow
+    body, rows = C('d4e8f4'), [C('ff5050'), C('ffa030'), C('f8e840'), C('60e060'), C('40c8f8'), C('6070ff'), C('c060f0'), C('ff60c0')]
+    if side:
+        p.part(ell(0.0, 0.0, 0.5, 0.32), body, rim=0.03)
+        for k, v in enumerate((-0.8, -0.45, 0.0, 0.45, 0.8)):
+            for i in range(11):
+                a = -1.2 + i * 0.24
+                p.dot(0.46 * math.sin(a), 0.3 * v * math.cos(a * 0.6), 0.02, rows[(i + k) % 8])
+        p.dot(0.44, 0.0, 0.03, C('f0f8ff'), ol=OL)
+    else:
+        p.part(ell(0.0, 0.0, 0.34, 0.34), body, rim=0.03)
+        for k in range(8):
+            a = k * math.pi / 4
+            for i in range(5):
+                r = 0.08 + i * 0.055
+                p.dot(r * math.cos(a), r * math.sin(a), 0.02, rows[(i + k) % 8])
+make('Fish_Pit_CombJelly', comb_jelly)
+
+def moon_jelly(p, side):
+    # a moon jelly: a wide, flat, pale white saucer with four violet horseshoe rings showing through it, a fine fringe of
+    # short tentacles round the rim, and four short frilled arms hanging from the middle
+    bell, ring, fringe, arm = C('eceef6'), C('a878d8'), C('e0e4f0'), C('d8d8ec')
+    if side:
+        for y in (-0.06, 0.06): _trail(p, 0.1, y, 0.36, 0.04, 6, y * 20, arm, 0.03)
+        for i in range(12): p.line([(0.08, -0.36 + i * 0.065), (-0.02, -0.38 + i * 0.07)], fringe, 2)
+        p.part(_bell_side(0.1, 0.2, 0.4, 0.4), bell, rim=0.03)
+        for y in (-0.2, -0.07, 0.07, 0.2): p.part(ell(0.17, y, 0.035, 0.06), ring, ol=False, rim=0.0)
+    else:
+        p.part(ell(0, 0, 0.42, 0.42, bump=lambda t: 1 + 0.02 * math.sin(16 * t)), bell, rim=0.03)
+        for a in (0.785, 2.356, 3.927, 5.498):
+            cx, cy = 0.15 * math.cos(a), 0.15 * math.sin(a)
+            for k in range(9):
+                b = a + math.pi * 0.25 + k * math.pi * 1.5 / 8
+                p.dot(cx + 0.07 * math.cos(b), cy + 0.07 * math.sin(b), 0.022, ring)
+        for i in range(32):
+            a = i * math.pi / 16
+            p.line([(0.42 * math.cos(a), 0.42 * math.sin(a)), (0.47 * math.cos(a), 0.47 * math.sin(a))], fringe, 2)
+make('Fish_Pit_MoonJelly', moon_jelly)
+
+def lions_mane(p, side):
+    # a lion's mane: the biggest jelly, a broad red-gold bell, lobed at the rim, with a mane of hundreds of long hair-fine
+    # tentacles in red, orange and yellow streaming far behind and heavy folded crimson mouth-curtains in the middle
+    bell, cols, curtain = C('d86a2a'), [C('e8502a'), C('f0902a'), C('f8c850'), C('c83a2a')], C('a8282a')
+    if side:
+        for i in range(18):
+            y = -0.34 + i * 0.04
+            _trail(p, 0.0, y, 0.78 + 0.05 * math.sin(i), 0.06, 4, i, cols[i % 4], 0.008, 0.004)
+        for y in (-0.08, 0.08): _trail(p, 0.0, y, 0.5, 0.08, 5, y * 10, curtain, 0.05)
+        p.part(_bell_side(0.14, 0.24, 0.4, 0.3), bell, lambda d, p: [p.line([(0.32, 0.0), (0.06, y)], C('a84a1a'), 3, d) for y in (-0.3, -0.15, 0.0, 0.15, 0.3)], rim=0.03)
+    else:
+        for i in range(36):
+            a = i * math.pi / 18
+            p.line([(0.4 * math.cos(a), 0.4 * math.sin(a)), (0.6 * math.cos(a + 0.1), 0.6 * math.sin(a + 0.1))], cols[i % 4], 3)
+        p.part(ell(0, 0, 0.44, 0.44, bump=lambda t: 1 + 0.05 * abs(math.sin(4 * t))), bell,
+               lambda d, p: ([p.line([(0, 0), (0.42 * math.cos(a), 0.42 * math.sin(a))], C('a84a1a'), 3, d) for a in [k * math.pi / 4 for k in range(8)]], p.part(ell(0, 0, 0.14, 0.14), curtain, rim=0.0)), rim=0.03)
+make('Fish_Pit_LionsMane', lions_mane, 0.38)
+
+def box_jelly(p, side):
+    # a box jelly: a small square-sided bell clear as glass, nearly invisible, with a cluster of dark eyes on each of its
+    # four sides and a long pale tentacle from each of its four corners
+    bell, eye, tent = C('cfe2ee'), C('1a1a20'), C('c8dce8')
+    if side:
+        for y in (-0.18, 0.18): _trail(p, 0.0, y, 0.7, 0.05, 5, y * 9, tent, 0.012, 0.006)
+        p.part([(0.0, -0.22), (0.34, -0.2), (0.4, -0.12), (0.4, 0.12), (0.34, 0.2), (0.0, 0.22), (0.04, 0.0)], bell, rim=0.03)
+        for y in (-0.14, 0.14): p.dot(0.06, y, 0.022, eye); p.dot(0.1, y + 0.03, 0.012, eye)
+    else:
+        for (x, y) in ((-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2)):
+            p.line(path(lambda u, x=x, y=y: (x * (1 + 1.2 * u) + 0.03 * math.sin(u * 6), y * (1 + 1.2 * u)), 16), tent, 3)
+        p.part([(-0.24, -0.2), (-0.2, -0.24), (0.2, -0.24), (0.24, -0.2), (0.24, 0.2), (0.2, 0.24), (-0.2, 0.24), (-0.24, 0.2)], bell, rim=0.03)
+        for (x, y) in ((0, -0.19), (0.19, 0), (0, 0.19), (-0.19, 0)): p.dot(x, y, 0.022, eye)
+make('Fish_Pit_BoxJelly', box_jelly)
+
+def man_o_war(p, side):
+    # a man o' war: a gas-filled float of blue-purple, like a blown glass bag, with a pink-edged crest along its top like a
+    # sail; under it a tangle of blue polyps and long trailing blue fishing threads
+    float_, crest, poly, thread = C('9ab0f0'), C('d878c8'), C('4a5ad0'), C('4a7ae8')
+    if side:
+        for i in range(6): _trail(p, 0.1 + i * 0.04, 0.1, 0.7, 0.06, 4, i, thread, 0.012, 0.005)
+        for i in range(5): p.dot(0.0 + i * 0.07, 0.14, 0.035, poly, ol=OL)
+        p.part([(-0.3, 0.06), (-0.26, -0.1), (0.0, -0.18), (0.3, -0.12), (0.4, -0.02), (0.34, 0.08), (0.0, 0.12)], float_, rim=0.03)
+        p.part([(-0.24, -0.08), (-0.18, -0.3), (0.06, -0.36), (0.24, -0.22), (0.3, -0.1)], crest, lambda d, p: [p.line([(x, -0.1), (x + 0.02, -0.3)], C('b858a8'), 2, d) for x in (-0.14, -0.06, 0.02, 0.1, 0.18)], rim=0.03)
+    else:
+        for i in range(8):
+            a = math.pi * 0.5 + (i - 3.5) * 0.25
+            p.line(path(lambda u, a=a: (0.12 * math.cos(a) + 0.3 * u * math.cos(a), -0.12 - 0.4 * u + 0.03 * math.sin(u * 7)), 14), thread, 3)
+        p.part(ell(0, 0.0, 0.16, 0.36), float_, lambda d, p: p.line([(0, -0.32), (0, 0.32)], crest, 6, d), rim=0.03)
+make('Fish_Pit_ManOWar', man_o_war)
+
+def ghost_net(p, side):
+    # a ghost net: a grey-green jelly drawn out flat and ragged like a lost fishing net, a mesh of knotted strands with
+    # holes between, a few torn ends trailing, and a drowned float or two caught in it
+    mesh, knot, floatc = C('8aa890'), C('b8d0b8'), C('d8a040')
+    def net(cx, cy, w, h, n):
+        for i in range(n + 1):
+            y = cy - h + 2 * h * i / n
+            p.line(path(lambda u, y=y: (cx - w + 2 * w * u, y + 0.03 * math.sin(u * 9 + i)), 18), mesh, 3)
+            x = cx - w + 2 * w * i / n
+            p.line(path(lambda u, x=x: (x + 0.03 * math.sin(u * 9 + i), cy - h + 2 * h * u), 18), mesh, 3)
+        for i in range(n + 1):
+            for j in range(n + 1): p.dot(cx - w + 2 * w * i / n, cy - h + 2 * h * j / n, 0.014, knot)
+    if side:
+        net(0.0, 0.0, 0.5, 0.36, 7)
+        for y in (-0.2, 0.1, 0.3): _trail(p, -0.5, y, 0.25, 0.05, 6, y, mesh, 0.01, 0.006)
+    else:
+        net(0.0, 0.0, 0.44, 0.44, 7)
+    p.dot(0.3, -0.36 if side else 0.44, 0.05, floatc, ol=OL)
+    p.dot(-0.2, -0.36 if side else -0.44, 0.04, floatc, ol=OL)
+make('Fish_Pit_GhostNet', ghost_net)
+
+def crystal_jelly(p, side):
+    # a crystal jelly: a clear, glassy, dome-shaped bell with a hundred fine radial canals like spokes, a bright ring of
+    # green light round its rim, and a fringe of fine long tentacles
+    bell, canal, glow, tent = C('d0e8f2'), C('a8c8dc'), C('6aff9a'), C('c8e4f0')
+    if side:
+        for i in range(14): p.line(path(lambda u, i=i: (-0.02 - 0.5 * u, -0.34 + i * 0.05 + 0.03 * math.sin(u * 7 + i)), 14), tent, 1)
+        p.part(_bell_side(0.1, 0.28, 0.38, 0.1), bell, lambda d, p: [p.line([(0.36, 0.0), (0.0, y)], canal, 2, d) for y in [-0.34 + k * 0.068 for k in range(11)]], rim=0.03)
+        for i in range(11): p.shine(0.0, -0.34 + i * 0.068, 0.02, glow)
+    else:
+        for i in range(40):
+            a = i * math.pi / 20
+            p.line([(0.4 * math.cos(a), 0.4 * math.sin(a)), (0.5 * math.cos(a), 0.5 * math.sin(a))], tent, 1)
+        p.part(ell(0, 0, 0.4, 0.4), bell, lambda d, p: [p.line([(0.06 * math.cos(a), 0.06 * math.sin(a)), (0.38 * math.cos(a), 0.38 * math.sin(a))], canal, 2, d) for a in [k * math.pi / 14 for k in range(28)]], rim=0.03)
+        for i in range(28):
+            a = i * math.pi / 14
+            p.shine(0.39 * math.cos(a), 0.39 * math.sin(a), 0.018, glow)
+make('Fish_Pit_CrystalJelly', crystal_jelly)
+
+def white_cell(p, side):
+    # a white cell: a pale soft shapeless thing like a great white blood cell, lumpy-edged and reaching out in blunt
+    # lobes, full of fine granules, with a dark many-lobed nucleus inside it
+    cyto, gran, nuc = C('e8e4f0'), C('c0b8d0'), C('8a6aa8')
+    lobes = lambda t: 1 + 0.12 * math.sin(3 * t) + 0.08 * math.sin(5 * t + 1)
+    def deco(d, p):
+        import random
+        r = random.Random(151)
+        for i in range(40):
+            a = r.uniform(0, 2 * math.pi); rr = r.uniform(0, 0.32)
+            p.dot(rr * math.cos(a), rr * math.sin(a) * (0.75 if side else 1), 0.01, gran, d)
+        for (x, y) in ((-0.06, 0.0), (0.04, -0.05), (0.08, 0.05)): p.dot(x, y, 0.07, nuc, d)
+    p.part(ell(0, 0, 0.42, 0.3 if side else 0.4, bump=lobes), cyto, deco, rim=0.03)
+make('Fish_Pit_WhiteCell', white_cell)
+
+def immortal_jelly(p, side):
+    # an immortal jelly: a tiny clear bell no bigger than a fingernail with a bright red heart at its middle, four red
+    # canals reaching out from it like a cross, and a fringe of short white tentacles
+    bell, heart, tent = C('d8ecf6'), C('e02a3a'), C('f0f4f8')
+    if side:
+        for i in range(10): p.line(path(lambda u, i=i: (-0.02 - 0.18 * u, -0.18 + i * 0.04 + 0.02 * math.sin(u * 6)), 10), tent, 2)
+        p.part(_bell_side(0.06, 0.18, 0.2, 0.2), bell, lambda d, p: (p.part(ell(0.08, 0.0, 0.07, 0.06), heart, rim=0.0), p.line([(0.08, -0.16), (0.08, 0.16)], heart, 3, d)), rim=0.03)
+    else:
+        for i in range(24):
+            a = i * math.pi / 12
+            p.line([(0.2 * math.cos(a), 0.2 * math.sin(a)), (0.26 * math.cos(a), 0.26 * math.sin(a))], tent, 2)
+        p.part(ell(0, 0, 0.2, 0.2), bell, lambda d, p: (p.line([(-0.18, 0), (0.18, 0)], heart, 3, d), p.line([(0, -0.18), (0, 0.18)], heart, 3, d), p.part(ell(0, 0, 0.06, 0.06), heart, rim=0.0)), rim=0.03)
+make('Fish_Pit_ImmortalJelly', immortal_jelly, 0.3)
+
+def phantom_jelly(p, side):
+    # a phantom jelly: a great dark red bell as big as a cart, deep and smooth, and four long broad arms like curtains,
+    # folded and wavy, trailing far behind it, with no stinging threads at all
+    bell, arm, sheen = C('6a1420'), C('881a2a'), C('a83a4a')
+    if side:
+        for y in (-0.18, -0.06, 0.06, 0.18): _trail(p, 0.0, y, 0.84, 0.1, 3.5, y * 8, arm, 0.05, 0.03)
+        p.part(_bell_side(0.18, 0.32, 0.36, 0.0), bell, lambda d, p: p.line(path(lambda u: (0.44 * math.cos(-1.2 + 2.4 * u) * 0.9 + 0.08, 0.3 * math.sin(-1.2 + 2.4 * u)), 16), sheen, 4, d), rim=0.03)
+    else:
+        for a in (0.785, 2.356, 3.927, 5.498):
+            p.part(tube(path(lambda u, a=a: ((0.2 + 0.5 * u) * math.cos(a) + 0.06 * math.sin(u * 6), (0.2 + 0.5 * u) * math.sin(a)), 18), taper(18, 0.05, 0.03)), arm, ol=False, rim=0.0)
+        p.part(ell(0, 0, 0.38, 0.38), bell, lambda d, p: p.part(ell(-0.1, -0.1, 0.12, 0.08, 0.6), sheen, rim=0.0), rim=0.03)
+make('Fish_Pit_PhantomJelly', phantom_jelly, 0.4)
+
+def drifting_eye(p, side):
+    # a drifting eye: a single great eyeball, white, wet, threaded with red veins, a pale iris round a black pupil, and
+    # thin pale threads trailing under it
+    white, vein, iris, pupil, thread = C('f4f0ea'), C('d83a3a'), C('8aa8a0'), C('0a0a0c'), C('d8c8c0')
+    def veins(d, p, cx, cy, r):
+        for k in range(7):
+            a = k * 0.9 + 0.3
+            pts = path(lambda u, a=a: (cx + r * (0.95 - 0.5 * u) * math.cos(a + 0.2 * math.sin(u * 5)), cy + r * (0.95 - 0.5 * u) * math.sin(a + 0.2 * math.sin(u * 5))), 10)
+            p.line(pts, vein, 2, d)
+    if side:
+        for y in (-0.12, 0.0, 0.12): _trail(p, -0.3, y, 0.5, 0.06, 5, y * 7, thread, 0.012, 0.005)
+        p.part(ell(0, 0, 0.36, 0.36), white, lambda d, p: veins(d, p, 0, 0, 0.36), rim=0.03)
+        p.part(ell(0.22, 0.0, 0.1, 0.16), iris, lambda d, p: p.part(ell(0.25, 0.0, 0.05, 0.09), pupil, rim=0.0), rim=0.02)
+    else:
+        for x in (-0.12, 0.0, 0.12): _trail(p, x, -0.3, 0.0, 0, 0, 0, thread, 0.012)
+        for x in (-0.12, 0.0, 0.12): p.line([(x, -0.3), (x + 0.04, -0.6)], thread, 3)
+        p.part(ell(0, 0, 0.36, 0.36), white, lambda d, p: veins(d, p, 0, 0, 0.36), rim=0.03)
+        p.part(ell(0, 0.12, 0.14, 0.12), iris, lambda d, p: p.part(ell(0, 0.13, 0.07, 0.06), pupil, rim=0.0), rim=0.02)
+make('Fish_Pit_DriftingEye', drifting_eye, 0.42)
+
+def pacemaker_jelly(p, side):
+    # a pacemaker jelly: a big red barrel-shaped bell that throbs with light in slow rings, bright at the middle and
+    # fading out, like a heartbeat, with short thick red tentacles in a ring
+    bell, ring, core, tent = C('c82a3a'), C('f06a6a'), C('ffd0c0'), C('a81e2e')
+    if side:
+        for i in range(8): _trail(p, -0.02, -0.28 + i * 0.08, 0.32, 0.04, 5, i, tent, 0.025, 0.012)
+        p.part(_bell_side(0.12, 0.3, 0.36, 0.0), bell, lambda d, p: [p.part(ell(0.18, 0.0, r * 0.7, r), ring if k % 2 == 0 else bell, rim=0.0) for k, r in enumerate((0.28, 0.2, 0.13))], rim=0.03)
+        p.shine(0.18, 0.0, 0.07, core)
+    else:
+        for i in range(16):
+            a = i * math.pi / 8
+            p.part(tube([(0.36 * math.cos(a), 0.36 * math.sin(a)), (0.48 * math.cos(a), 0.48 * math.sin(a))], [0.025, 0.012]), tent, ol=False, rim=0.0)
+        p.part(ell(0, 0, 0.38, 0.38), bell, lambda d, p: [p.part(ell(0, 0, r, r), ring if k % 2 == 0 else bell, rim=0.0) for k, r in enumerate((0.3, 0.21, 0.13))], rim=0.03)
+        p.shine(0, 0, 0.08, core)
+make('Fish_Pit_PacemakerJelly', pacemaker_jelly, 0.42)
+
+def blue_button(p, side):
+    # a blue button: a flat round golden-brown disc like a coin with fine rings and spokes, and round it a fringe of bright
+    # blue tentacles, each beaded with little blue-white knobs
+    disc, ring, tent, knob = C('c8a860'), C('8a7040'), C('3a7ae8'), C('c8e8ff')
+    if side:
+        for i in range(9):
+            y = -0.3 + i * 0.075
+            pts = path(lambda u, y=y: (0.0 - 0.3 * u, y + 0.04 * math.sin(u * 5 + i)), 12)
+            p.line(pts, tent, 4)
+            for (x, yy) in pts[3::3]: p.dot(x, yy, 0.016, knob)
+        p.part([(0.0, -0.34), (0.08, -0.32), (0.08, 0.32), (0.0, 0.34)], disc, lambda d, p: [p.line([(0.04, y), (0.04, y + 0.06)], ring, 2, d) for y in (-0.26, -0.1, 0.06, 0.2)], rim=0.03)
+    else:
+        for i in range(20):
+            a = i * math.pi / 10
+            pts = [(r * math.cos(a), r * math.sin(a)) for r in (0.26, 0.33, 0.4, 0.47)]
+            p.line(pts, tent, 4)
+            for (x, y) in pts[1:]: p.dot(x, y, 0.014, knob)
+        p.part(ell(0, 0, 0.28, 0.28), disc, lambda d, p: ([p.line([(0, 0), (0.27 * math.cos(a), 0.27 * math.sin(a))], ring, 2, d) for a in [k * math.pi / 8 for k in range(16)]], [d.ellipse([p.P(-r, -r)[0], p.P(-r, -r)[1], p.P(r, r)[0], p.P(r, r)[1]], outline=ring, width=2) for r in (0.1, 0.18)]), rim=0.03)
+make('Fish_Pit_BlueButton', blue_button)
+
+def upside_down_jelly(p, side):
+    # an upside-down jelly (Cassiopea): it lies on its back, a flat pale bell underneath pulsing, and eight thick frilled
+    # arms held up above it, olive-green and brown with white-blue frills like little cauliflowers
+    bell, arm, frill, dot = C('c8c098'), C('7a8a4a'), C('d8e8f0'), C('5ab0c8')
+    if side:
+        p.part(ell(0, 0.22, 0.44, 0.08), bell, lambda d, p: [p.line([(x, 0.16), (x, 0.28)], C('a8a078'), 2, d) for x in (-0.3, -0.15, 0.0, 0.15, 0.3)], rim=0.03)
+        for k, x in enumerate((-0.3, -0.18, -0.06, 0.06, 0.18, 0.3)):
+            p.part(tube([(x * 0.6, 0.16), (x, -0.06), (x * 1.1, -0.2)], [0.03, 0.03, 0.025]), arm, ol=False, rim=0.0)
+            for (dx, dy) in ((-0.03, -0.22), (0.03, -0.24), (0.0, -0.28), (0.04, -0.14), (-0.04, -0.1)):
+                p.dot(x * 1.1 + dx, dy, 0.025, frill if (k + int(dx * 100)) % 2 else dot, ol=C('8aa0a8'))
+    else:
+        p.part(ell(0, 0, 0.42, 0.42, bump=lambda t: 1 + 0.03 * math.sin(16 * t)), bell, rim=0.03)
+        for k in range(8):
+            a = k * math.pi / 4
+            p.part(tube([(0.05 * math.cos(a), 0.05 * math.sin(a)), (0.3 * math.cos(a), 0.3 * math.sin(a))], [0.04, 0.03]), arm, ol=False, rim=0.0)
+            for (r, da) in ((0.2, 0.25), (0.28, -0.2), (0.34, 0.1), (0.14, -0.3)):
+                p.dot(r * math.cos(a + da), r * math.sin(a + da), 0.03, frill if k % 2 else dot, ol=C('8aa0a8'))
+make('Fish_Pit_CassiopeaJelly', upside_down_jelly)

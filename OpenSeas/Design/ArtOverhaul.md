@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done.
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail.
 
-Done: 468 of 627.
+Done: 482 of 627.
 
 ### bonyfish (75)
 
@@ -101,23 +101,23 @@ Done: 468 of 627.
 
 - [x] Fish_Pit_SulphurBell
 - [x] Fish_Pit_VeilJelly
-- [ ] Fish_Pit_CombJelly
-- [ ] Fish_Pit_MoonJelly
-- [ ] Fish_Pit_LionsMane
-- [ ] Fish_Pit_BoxJelly
+- [x] Fish_Pit_CombJelly
+- [x] Fish_Pit_MoonJelly
+- [x] Fish_Pit_LionsMane
+- [x] Fish_Pit_BoxJelly
 - [x] Fish_Pit_HeartJelly
 - [x] Fish_Pit_RainJelly
-- [ ] Fish_Pit_ManOWar
-- [ ] Fish_Pit_GhostNet
-- [ ] Fish_Pit_CrystalJelly
-- [ ] Fish_Pit_WhiteCell
+- [x] Fish_Pit_ManOWar
+- [x] Fish_Pit_GhostNet
+- [x] Fish_Pit_CrystalJelly
+- [x] Fish_Pit_WhiteCell
 - [x] Fish_Pit_CandleJelly
-- [ ] Fish_Pit_ImmortalJelly
-- [ ] Fish_Pit_PhantomJelly
-- [ ] Fish_Pit_DriftingEye
-- [ ] Fish_Pit_PacemakerJelly
-- [ ] Fish_Pit_BlueButton
-- [ ] Fish_Pit_CassiopeaJelly
+- [x] Fish_Pit_ImmortalJelly
+- [x] Fish_Pit_PhantomJelly
+- [x] Fish_Pit_DriftingEye
+- [x] Fish_Pit_PacemakerJelly
+- [x] Fish_Pit_BlueButton
+- [x] Fish_Pit_CassiopeaJelly
 - [x] Fish_Pit_CataractJelly
 - [x] Fish_Pit_SteamJelly
 - [x] Fish_Pit_CenserJelly (redesigned)
