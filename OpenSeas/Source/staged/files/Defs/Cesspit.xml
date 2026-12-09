@@ -20097,6 +20097,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MyFace</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw my own face swim away</label>
+        <description>A cuttlefish in the drowned waxworks took my face, exactly, and swam off with it, and what was hunting me went after it. It saved me. I keep touching my face to check it is still there.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <GenStepDef>
     <defName>OS_CesspitLayer9_Waxworks</defName>
     <order>10</order>

@@ -14,11 +14,18 @@
 //    more (stillSince), is taken for one of the figures: nothing that hunts starts a hunt on them while they keep still
 //    (PitWaxworks.Still, per pair, in PitHunt). All but the curtain shark, which lives in the chamber of horrors among
 //    the figures, and knows every one of them, and knows which one is new.
+//  - A LIKENESS (round 942). At night, when something is hunting within LikeWatch of a diver who is within LikeReach
+//    of a likeness cuttle, once a dive each cuttle (likenessUsed), the cuttle looks at the diver for a long moment and
+//    its skin takes on their face, exactly, and it turns and swims off down the gallery with it: and everything that was
+//    hunting within LikeWatch of the diver stops (RecoverFromState) and goes after the face instead (a Goto job to
+//    where the cuttle went, LikeLead cells beyond it). The diver is saved by it, and does not like it at all:
+//    OS_PitThought_MyFace (-1). ErrorOnce 81224228.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -30,6 +37,9 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_CurtainShark";
         public const float StillReach = 2f;
         public const int StillTicks = 300;
+        public const string CuttleDef = "Fish_Pit_LikenessCuttle";
+        public const float LikeReach = 3f, LikeWatch = 15f;
+        public const int LikeLead = 12;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -61,6 +71,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (PitBiomes.NightNow()) Likeness(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
@@ -100,6 +111,52 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Named");
             MoteMaker.ThrowText(figure.DrawPos, map, "*" + Name(i) + "*", 5f);
             Messages.Message(p.LabelShort + " stood a while in front of a wax figure in the drowned waxworks, its face gone soft and running, and stooped to read the faded card at its feet, and made it out at last: " + Name(i) + ", " + Card(i) + ". Somebody remembers them now." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a likeness (round 942)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void Likeness(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.likenessUsed.Contains(c.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, LikeReach)) { d = p; break; }
+                if (d == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                var after = new List<Pawn>();
+                foreach (Pawn h in hunters) if (h.Position.InHorDistOf(d.Position, LikeWatch)) after.Add(h);
+                if (after.Count == 0) continue;
+                mem.likenessUsed.Add(c.thingIDNumber);
+                Pawn diver = d;
+                IntVec3 away;
+                if (!CellFinder.TryFindRandomCellNear(c.Position, map, LikeLead * 2, x => x.Standable(map) && !x.InHorDistOf(diver.Position, LikeLead), out away)) away = c.Position;
+                foreach (Pawn h in after)
+                {
+                    hunters.Remove(h);
+                    try
+                    {
+                        h.MentalState.RecoverFromState();
+                        if (h.jobs != null) h.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, away), JobCondition.InterruptForced);
+                    }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWaxworks.Likeness: " + e, 81224228); } catch { } }
+                }
+                PitThoughts.Give(diver, "OS_PitThought_MyFace");
+                MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
+                Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- stock still (round 941)
