@@ -17,6 +17,10 @@
 //    hunt stops and for IntervalTicks nothing starts one (PitCinema.Interval, a map-wide hush in PitHunt). If any ices
 //    jellies are about they come round, and every diver on the layer gets a tub of ices (OS_PitIcesTub, a snack). Every
 //    diver has "the interval" (OS_PitThought_Interval, +2).
+//  - THE PROJECTION ROOM (round 813). Once a dive (reelChanged), a diver within ReelReach of a reel snail follows its
+//    silver trail up to the projection room and changes the reel: the film on the screen becomes another, one the colony
+//    has not seen if any, and every diver may sit and watch again this dive. OS_PitThought_ChangedTheReel (+2) and
+//    ReelXp Crafting.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -34,6 +38,8 @@ namespace OpenSeas
         public const float UsherReach = 3f;
         public const int IntervalHour = 15, IntervalTicks = 1250;
         public const string IcesDef = "Fish_Pit_IcesJelly", TubDef = "OS_PitIcesTub";
+        public const string ReelDef = "Fish_Pit_ReelSnail";
+        public const float ReelReach = 1.5f, ReelXp = 300f;
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -71,6 +77,7 @@ namespace OpenSeas
             if (seats.Count == 0) return;
             Usherettes(map, mem);
             Interval_(map, mem);
+            ChangeTheReel(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -109,6 +116,34 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the projection room (round 813)
+        static void ChangeTheReel(Map map, PitMapMemory mem)
+        {
+            if (mem.reelChanged) return;
+            List<Pawn> snails = PitLido.Alive(map, ReelDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, ReelReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.reelChanged = true;
+                int old = mem.film;
+                int f = Pick();
+                for (int k = 0; k < 8 && f == old; k++) f = Pick();
+                if (f == old) f = (old + 1) % Films.Length;
+                mem.film = f;
+                mem.watched.Clear();
+                mem.seatNear.Clear();
+                PitThoughts.Give(p, "OS_PitThought_ChangedTheReel");
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Crafting, ReelXp, false);
+                MoteMaker.ThrowText(s.DrawPos, map, "*click, whirr*", 4f);
+                Messages.Message(p.LabelShort + " followed the reel snail's thin silver trail up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The snail had unspooled itself. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and threaded on the snail's, and the beam flickered, and a new film began down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- the interval (round 812)

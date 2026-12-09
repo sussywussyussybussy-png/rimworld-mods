@@ -141,6 +141,7 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public bool reelChanged;                                                // round 813: the reel changed in the projection room, this dive
         public bool interval; public int intervalUntil;                         // round 812: the interval, this dive, and when it ends
         public List<int> shownToSeat = new List<int>();                         // round 811: divers an usherette cuttle has shown to a seat
         public int film = -1;                                                   // round 810: the film on the drowned cinema's screen this dive
@@ -443,6 +444,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ladybirdLucky, "osLadybirdLucky", LookMode.Value);
             Scribe_Values.Look(ref film, "osFilm", -1);
             Scribe_Values.Look(ref interval, "osInterval", false);
+            Scribe_Values.Look(ref reelChanged, "osReelChanged", false);
             Scribe_Values.Look(ref intervalUntil, "osIntervalUntil", 0);
             Scribe_Collections.Look(ref shownToSeat, "osShownToSeat", LookMode.Value);
             if (shownToSeat == null) shownToSeat = new List<int>();

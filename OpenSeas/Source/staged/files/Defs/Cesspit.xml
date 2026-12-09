@@ -10586,7 +10586,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ReelSnail</defName>
     <label>reel snail</label>
-    <description>A snail with a flat round dark shell wound in a tight spiral like a reel of film, that goes slowly round the drowned cinema's projection room by day, unspooling a thin silver trail behind it.\n\nFound nowhere but the cesspit. Soft and rich; reel to reel. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <description>A snail with a flat round dark shell wound in a tight spiral like a reel of film, that goes slowly round the drowned cinema's projection room by day, unspooling a thin silver trail behind it. Follow the trail and it leads up to the projector, and you can change the reel.\n\nFound nowhere but the cesspit. Soft and rich; reel to reel. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ReelSnail</texPath>
     </graphicData>
@@ -16214,6 +16214,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ChangedTheReel</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>changed the reel</label>
+        <description>A snail led me up to the projection room of the drowned cinema, and the projector was still running, with nobody there, and I changed the reel. I chose what everyone down there watched next. It felt like being let in on something.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_Interval</defName>
     <durationDays>1</durationDays>
