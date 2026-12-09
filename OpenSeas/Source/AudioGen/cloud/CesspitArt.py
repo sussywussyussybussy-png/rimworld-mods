@@ -1196,6 +1196,40 @@ def _feature(kind, rnd):
         d.ellipse([bx - 7, 134, bx + 7, 148], fill=(80, 70, 60, 255), outline=OUTLINE, width=2)               # clapper
         d.line([(bx, 148), (bx - 4, 186)], fill=(200, 180, 140, 255), width=4)                                 # rope
         d.ellipse([bx - 9, 180, bx + 1, 192], fill=(200, 180, 140, 255), outline=OUTLINE, width=2)
+    elif kind == 'PottingBench':
+        # round 800: a grey weathered potting bench, front-on: four legs, a slatted shelf below stacked with clay pots,
+        # on top a tray of seed packets standing up, a trowel, a ball of green string, a pot with a seedling
+        cx = 100 + rnd.randint(-4, 4)
+        wood = rnd.choice([(150, 146, 132), (136, 130, 118), (160, 150, 130)])
+        dark = tuple(int(v * 0.75) for v in wood)
+        for x in (cx - 76, cx - 66, cx + 66, cx + 76):                                                        # legs
+            d.line([(x, 96), (x, 190)], fill=OUTLINE, width=9); d.line([(x, 96), (x, 190)], fill=wood + (255,), width=5)
+        d.rectangle([cx - 84, 88, cx + 84, 104], fill=wood + (255,), outline=OUTLINE, width=4)                # the top
+        for k in range(4): d.line([(cx - 82 + k * 42, 90), (cx - 82 + k * 42, 102)], fill=dark + (255,), width=2)
+        d.rectangle([cx - 80, 150, cx + 80, 160], fill=dark + (255,), outline=OUTLINE, width=3)               # the shelf
+        clay = (190, 100, 64)
+        for k in range(4):                                                                                     # stacked pots
+            x = cx - 60 + k * 34 + rnd.randint(-3, 3)
+            for j in range(rnd.randint(1, 3)):
+                y = 150 - j * 8
+                d.polygon([(x - 13, y - 24), (x + 13, y - 24), (x + 9, y), (x - 9, y)], fill=clay + (255,), outline=OUTLINE)
+                d.rectangle([x - 15, y - 28, x + 15, y - 22], fill=tuple(int(v * 0.9) for v in clay) + (255,), outline=OUTLINE, width=2)
+        d.rectangle([cx - 70, 72, cx - 10, 90], fill=(120, 96, 66, 255), outline=OUTLINE, width=3)            # seed tray
+        cols = [(220, 190, 120), (200, 140, 160), (150, 190, 140), (180, 170, 210), (230, 200, 150)]
+        for k in range(5):                                                                                     # packets
+            x = cx - 66 + k * 11
+            h = rnd.randint(22, 32)
+            c = rnd.choice(cols)
+            d.rectangle([x, 76 - h, x + 10, 78], fill=c + (255,), outline=OUTLINE, width=2)
+            d.ellipse([x + 2, 76 - h + 5, x + 8, 76 - h + 11], fill=(120, 160, 80, 255))
+        d.polygon([(cx + 4, 84), (cx + 30, 80), (cx + 34, 86), (cx + 8, 88)], fill=(170, 170, 176, 255), outline=OUTLINE)   # trowel
+        d.line([(cx + 34, 83), (cx + 50, 81)], fill=(120, 80, 50, 255), width=5)
+        d.ellipse([cx + 52, 74, cx + 66, 88], fill=(90, 150, 70, 255), outline=OUTLINE, width=2)               # string
+        x = cx + 70
+        d.polygon([(x - 10, 66), (x + 10, 66), (x + 7, 88), (x - 7, 88)], fill=clay + (255,), outline=OUTLINE)  # seedling pot
+        d.line([(x, 66), (x, 44)], fill=(70, 130, 60, 255), width=3)
+        d.ellipse([x - 12, 40, x, 50], fill=(100, 170, 80, 255), outline=OUTLINE, width=1)
+        d.ellipse([x, 34, x + 12, 44], fill=(100, 170, 80, 255), outline=OUTLINE, width=1)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2998,7 +3032,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench']
 
 def features():
     import os

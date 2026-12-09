@@ -10411,6 +10411,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PottingCrab</defName>
+    <label>potting crab</label>
+    <description>A small crab with a shell the colour of a terracotta pot, rough and dusted with old soil, that sits on the drowned greenhouse's potting benches by day and digs in the pots for something it planted long ago.\n\nFound nowhere but the cesspit. Earthy and sweet; a little gritty. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PottingCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GreenflyJelly</defName>
+    <label>greenfly jelly</label>
+    <description>A little pale green jelly, soft and see-through as a new leaf, that drifts in clouds along the drowned greenhouse's glass by day and settles on every green thing it finds.\n\nFound nowhere but the cesspit. Light and green; tastes of sap. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GreenflyJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LadybirdSnail</defName>
+    <label>ladybird snail</label>
+    <description>A snail with a round glossy red shell, red as a ladybird's back, that goes slowly up the drowned greenhouse's canes by day, eating the greenfly jellies one at a time.\n\nFound nowhere but the cesspit. Soft and rich; lucky. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LadybirdSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HawkmothSquid</defName>
+    <label>hawkmoth squid</label>
+    <description>A dusty brown squid, soft and powdery as the wings of a moth, with big round staring eyes, that comes into the drowned greenhouse only at night and hangs very still at the glass, looking at the lamps of the colony far above.\n\nFound nowhere but the cesspit. Soft and dusty; tastes of night. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HawkmothSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NightshadeCuttle</defName>
+    <label>nightshade cuttle</label>
+    <description>A cuttlefish purple-black as a nightshade berry, banded in pale violet, that moves among the drowned greenhouse's beds at night, and everything it brushes against droops a little.\n\nFound nowhere but the cesspit. Dark and sweet; eat only a little. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightshadeCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThornShark</defName>
+    <label>thorn shark</label>
+    <description>A long dark green shark like a rose stem, every fin tipped with a pale thorn, that comes down the drowned greenhouse's aisles at night, and anyone it finds among the beds it prunes.\n\nFound nowhere but the cesspit. Strong and green; mind the thorns. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThornShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OrchidWhale</defName>
+    <label>orchid whale</label>
+    <description>A vast pale whale flushed orchid pink and freckled in mauve, like the throat of a flower, that very rarely comes into the drowned greenhouse and lies along the glass roof, and the whole house goes pink with the light through it.\n\nFound nowhere but the cesspit. Rich and perfumed; tastes of a hothouse. Found nowhere but the drowned greenhouse, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrchidWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -15747,6 +15831,59 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_School</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 800: the drowned greenhouse's potting benches (PitGreenhouse) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PottingBench</defName>
+    <label>potting bench</label>
+    <description>A gardener's potting bench of grey weathered wood, waist high, with a slatted shelf underneath stacked with clay pots, a trowel, a ball of green string, and on top, in a wooden tray, seed packets: paper gone soft as cloth, the pictures on them faded to ghosts, but dry inside, somehow, and the seeds still rattling.\n\nA diver who stands at it a moment takes a packet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PottingBench</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SeedPacket</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a seed packet</label>
+        <description>I took a packet of seeds off a potting bench in the drowned greenhouse. Dry inside, after all that water. They rattle when I shake it. Somebody meant to plant these, one spring.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 800: the drowned greenhouse, a stratum below the unbottom (PitGreenhouse) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Greenhouse</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitGreenhouseTiles</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_PottingBench</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Greenhouse</defName>
+    <label>the drowned greenhouse</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Greenhouse</li>
     </genSteps>
   </MapGeneratorDef>
 </Defs>

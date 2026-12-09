@@ -141,6 +141,8 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public Dictionary<int, int> benchNear = new Dictionary<int, int>();   // round 800: diver -> looks at a potting bench
+        public List<int> packetTaken = new List<int>();                         // round 800: divers who took a seed packet, this dive
         public int question = -1;                                               // round 790: the blackboard's question this dive
         public Dictionary<int, int> boardNear = new Dictionary<int, int>();   // diver -> looks at a blackboard
         public List<int> answered = new List<int>();                            // divers who have answered the question, this dive
@@ -420,6 +422,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref sealWoken, "osSealWoken", false);
             Scribe_Values.Look(ref towelTaken, "osTowelTaken", false);
             Scribe_Values.Look(ref question, "osQuestion", -1);
+            Scribe_Collections.Look(ref benchNear, "osBenchNear", LookMode.Value, LookMode.Value);
+            if (benchNear == null) benchNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref packetTaken, "osPacketTaken", LookMode.Value);
+            if (packetTaken == null) packetTaken = new List<int>();
             Scribe_Values.Look(ref bellHung, "osBellHung", false);
             Scribe_Values.Look(ref registerCalled, "osRegisterCalled", false);
             Scribe_Values.Look(ref bellRung, "osBellRung", false);

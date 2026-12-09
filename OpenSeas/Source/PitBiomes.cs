@@ -201,6 +201,8 @@ namespace OpenSeas
                 A("Fish_Pit_OddSockCrab", "Fish_Pit_SudsJelly", "Fish_Pit_LintFish"), A("Fish_Pit_SpinSquid", "Fish_Pit_IroningRay", "Fish_Pit_TumbleShark")),
             new PitBiome(9, -1, "School", "the drowned school", "A school, sunk whole: classrooms of little wooden desks in rows, each with its inkwell, coats still on the pegs, a blackboard at the front of every room with chalk writing on it that nobody has wiped off, and a bell in the corridor that rings for lessons nobody comes to. Except the fish. The fish come, and sit in rows.",
                 A("Fish_Pit_ChalkCrab", "Fish_Pit_PencilFish", "Fish_Pit_HopscotchSnail"), A("Fish_Pit_TruantSquid", "Fish_Pit_PrefectCuttle", "Fish_Pit_HeadmasterShark")),
+            new PitBiome(9, -1, "Greenhouse", "the drowned greenhouse", "A greenhouse, sunk whole: a long house of glass, every pane gone green, on terracotta tiles between raised beds, and the garden in it has gone on growing, upward into the water, bean canes and tomato vines and sunflowers taller than a diver, swaying. Down the aisles are potting benches stacked with clay pots and seed packets that never rotted. At the far end there is a gardener's shed, and something is living in it.",
+                A("Fish_Pit_PottingCrab", "Fish_Pit_GreenflyJelly", "Fish_Pit_LadybirdSnail"), A("Fish_Pit_HawkmothSquid", "Fish_Pit_NightshadeCuttle", "Fish_Pit_ThornShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -377,6 +379,7 @@ namespace OpenSeas
             { "Ballroom", "Fish_Pit_WallflowerWhale" },
             { "Launderette", "Fish_Pit_DryerSeal" },
             { "School", "Fish_Pit_LollipopWhale" },
+            { "Greenhouse", "Fish_Pit_OrchidWhale" },
         };
 
         // The rare visitor of this place, or null.

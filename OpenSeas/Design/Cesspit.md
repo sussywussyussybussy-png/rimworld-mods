@@ -169,7 +169,7 @@ What it means for the build:
     ~~**The drowned school**~~ (790, built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
     dive and a gold star for the right answer, the bell and detention, the register answered for the dead, the lollipop
     whale seeing divers across, a school report at home, a hunter turned pupil, parents' evening, sports day, the school
-    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, to build:
+    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; still to come:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it), and after it **the drowned cinema** (810: rows of
     velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices).
@@ -813,6 +813,9 @@ What it means for the build:
 - A cardboard crown keepsake from the truant squid.
 - The drowned cinema (810): velvet seats, a projector running a film nobody made, an usherette with a torch, ices at the interval.
 - A school photograph at home, the whole school in rows, the colony's divers among them.
+- The gardener's shed at the far end, and what lives in it (a hermit crab in a watering can, or the gardener's ghost in wellingtons).
+- Sowing the packets at home: a seed tray building that grows one strange plant per packet.
+- The orchid whale on the roof turns the whole house pink: hunters cannot see in the pink light.
 
 ## Done
 
@@ -2252,26 +2255,5 @@ At six in the evening, once a dive (PitMapMemory.schoolPlay), the drowned school
 ### Round 799, the last day of term
 The end of the drowned school. When the colony has learned all sixteen lessons on the blackboards (PitLog.lastDayOfTerm, once ever), the board writes END OF TERM, the bell rings by itself, every creature on the layer stops what it is doing ("*SCHOOL'S OUT*"), and the whole school goes out through the gate and up into the dark water together (a letter). Every colonist has "school's out" (+6 there, +3 elsewhere). The diver gets the leavers' book (`OS_PitLeaversBook`, `Building_PitLeaversBook`, new art: an autograph book open, every page signed with names, a fin print, a claw print, a chalk star): every afternoon at four it is home time, and everyone in its room has "home time" (+2) and 200 Intellectual xp. From then on the school is on holiday: nothing on its layer will hunt anyone ever again (PitSchool.Holiday, a map-wide hush in PitHunt). ErrorOnce 81224164.
 
-### Round 792, the register
-The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).
-
-### Round 793, the crossing
-The crossing: while the lollipop whale lives, hunters do not start after a diver within six cells of it (PitSchool.SeenAcross, a PitHunt per-pair skip); the first time each diver is seen across, a message and "seen across" (+2).
-
-### Round 794, the school report
-The school report: the colony's third gold star gives a framed school report (OS_PitSchoolReport, new art); its inspect string reads gold stars, lessons learned and a teacher's remark, and every morning at eight its room reads it (+1 could do better, +2 a credit, +4 top of the class). ErrorOnce 81224163.
-
-### Round 795, the new pupil
-The new pupil: when detention ends, one hunter on the school layer stays a pupil for the dive and never hunts again (PitSchool.Pupil in PitHunt); a pupil near a diver at a blackboard whispers the answer (+20% chance).
-
-### Round 796, parents' evening
-Parents' evening: at eight at night the headmaster shark sits at a little desk for two hours and hunts no one; a diver who sits across from it hears the colony's report read back (-1 a word with the headmaster, or +3 a glowing report from eight gold stars).
-
-### Round 797, sports day
-Sports day: at eleven the divers race on the drowned playing field by move speed and luck (a lone diver races the hopscotch snail, which wins 15% of the time); the winner gets a blue rosette (OS_PitRosette, new art, counted on the school report) and +4, the rest +1.
-
-### Round 798, the school play
-The school play: at six every diver is handed one of sixteen parts in "The Sea Comes In", and for an hour every creature is the audience and nothing hunts (PitSchool.Play); the truant squid plays the King of the Deep; applause by the best Artistic (+1/+3/+6), 400 Artistic xp each.
-
-### Round 799, the last day of term
-The last day of term, the end of the drowned school: all sixteen lessons learned, the school lets out for good (nothing hunts on its layer again, PitSchool.Holiday), "school's out" for everyone (+6/+3), and the leavers' book at home (OS_PitLeaversBook, new art; home time at four: +2 and 200 Intellectual). ErrorOnce 81224164.
+### Round 800, the drowned greenhouse and the seed packets
+The drowned greenhouse (`PitGreenhouse.cs`), a new stratum below the unbottom: terracotta greenhouse tiles (`OS_PitGreenhouseTiles`) and potting benches (`OS_PitFeature_PottingBench`, new art: a weathered grey bench, a tray of seed packets, a trowel, a seedling, clay pots on the shelf below). A diver who stands at a bench a moment takes a seed packet, once a dive each: one of sixteen (Drowned Sweet Pea, Moon Tomato, Patient Onion, Whisper Cabbage, Last Summer's Sunflower...), one the colony has not got yet if any (PitLog.seedPackets), with what the back of the packet says; "a seed packet" (+2) and 400 Plants xp. Seven creatures: potting crab, greenfly jelly, ladybird snail by day; hawkmoth squid, nightshade cuttle, thorn shark (hunter) by night; the orchid whale, rare. ErrorOnce 81224165.
