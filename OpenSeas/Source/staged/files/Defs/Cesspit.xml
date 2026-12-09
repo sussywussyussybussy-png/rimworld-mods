@@ -1797,6 +1797,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_CutInOn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cut in on</label>
+        <description>I was dancing in the drowned ballroom and a shark in a tailcoat cut in, and I was whirled off across the floor and left standing there on my own. The cheek of it.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SharkWaltz</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>danced with a shark</label>
+        <description>A shark cut in and I danced the rest of it with a shark. It held me very correctly and it never once trod on my feet, having none. I don't think anyone will ever believe me.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_HadADance</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9610,7 +9634,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CutInShark</defName>
     <label>cutting-in shark</label>
-    <description>A shark black above and white below like a tailcoat and shirtfront, that glides across the drowned ballroom at night and cuts in on any pair that is dancing, and takes one of them away, and the other is left standing alone on the floor.\n\nFound nowhere but the cesspit. Dark and strong; may I cut in? Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <description>A shark black above and white below like a tailcoat and shirtfront, that glides across the drowned ballroom at night and cuts in on any pair that is dancing, and takes one of them away, and the other is left standing alone on the floor. It will not hunt anyone it has danced with, that night.\n\nFound nowhere but the cesspit. Dark and strong; may I cut in? Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CutInShark</texPath>
     </graphicData>

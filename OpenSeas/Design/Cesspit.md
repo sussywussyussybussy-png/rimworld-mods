@@ -161,7 +161,7 @@ What it means for the build:
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
     **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
     has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, the cutting-in shark, a finale). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    to dance, a finale; 771 the cutting-in shark cuts in). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -753,6 +753,8 @@ What it means for the build:
 - For the ballroom: asking the wallflower whale to dance, and what it gives a diver who does
 - For the ballroom: masquerade masks from masquerade cuttles, and a masked diver is not known to the hunters
 - For the ballroom: the last waltz, when all sixteen dances are on the card
+- For the ballroom: a gilt mirror that shows a diver dancing with someone who is not there, and who it is
+- For the ballroom: little gold chairs along the wall; a diver who sits out three dances is a wallflower, and the wallflower whale comes to sit beside them
 
 ## Done
 
@@ -2086,3 +2088,7 @@ The planetarium is struck as built in Cesspit.md. Next is the drowned ballroom a
 The drowned ballroom (`PitBallroom.cs`), a new stratum below the unbottom: herringbone parquet (`OS_PitParquet`), gilt mirrors in the description, and chandeliers (`OS_PitFeature_Chandelier`, glowing warm, new art) swaying in the water.
 The dance card: a diver who stands under a chandelier a moment has their dance, once a dive. Two divers under chandeliers at once dance together ("danced together", +5 for two days); otherwise the partner is a waltz crab, sequin fish, tango squid or masquerade cuttle that is about, or nobody, which is allowed ("had a dance", +3). One of 16 dances is played (one not yet danced, if there is one), and PitLog.danceCard keeps the colony's dance card.
 Seven creatures: waltz crab, chandelier jelly, sequin fish by day; tango squid, masquerade cuttle, cutting-in shark (hunter) by night; the wallflower whale, rare. ErrorOnce 81224153 for the ballroom's tick.
+
+### Round 771, may I cut in?
+May I cut in? At night, when two divers are dancing together under the drowned ballroom's chandeliers and a cutting-in shark is about, it cuts in. The partner is whirled away across the floor (7 to 14 cells, stunned a moment, "cut in on", -2), and the other dances the rest of the dance with the shark ("danced with a shark", +6 for three days).
+A cutting-in shark will not hunt a diver it has danced with for the rest of that dive (PitMapMemory.sharkDanced; PitBallroom.Partnered, a new skip in PitHunt). The shark's description says so.

@@ -11,10 +11,15 @@
 //    danced yet, if there is one: they dance it together, and both are "danced together" (+5). Otherwise it is one of
 //    the ballroom's dancers that is about (a waltz crab, a sequin fish, a tango squid, a masquerade cuttle), or, with
 //    nobody, they dance it alone, which is allowed in a drowned ballroom; "had a dance" (+3) either way.
+//  - MAY I CUT IN? (round 771). At night, two divers dancing together where a cutting-in shark is about: it cuts in.
+//    The partner is spun away across the floor (SpinMin to SpinMax cells, stunned a moment, "cut in on", -2) and the
+//    shark dances the rest of the dance with the other ("danced with a shark", +6). A cutting-in shark does not hunt a
+//    diver it has danced with, for the rest of that dive (sharkDanced; Partnered, checked in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -24,6 +29,8 @@ namespace OpenSeas
         public const string Key = "Ballroom", ChandelierDef = "OS_PitFeature_Chandelier", Parquet = "OS_PitParquet", WhaleDef = "Fish_Pit_WallflowerWhale";
         public const float Reach = 1.9f;
         public const int StepLooks = 2;
+        public const string CutInDef = "Fish_Pit_CutInShark";
+        public const int SpinMin = 7, SpinMax = 14, SpinStun = 120;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -97,6 +104,27 @@ namespace OpenSeas
             bool isNew = log != null && !log.danceCard.Contains(Name(d));
             if (isNew) log.danceCard.Add(Name(d));
             string partner;
+            Pawn shark = with != null && PitBiomes.NightNow() ? Shark(map) : null;
+            if (shark != null)
+            {
+                IntVec3 to = SpinTo(with, map);
+                if (to.IsValid)
+                {
+                    if (with.pather != null) with.pather.StopDead();
+                    with.Position = to;
+                    with.Notify_Teleported(false, false);
+                    if (with.stances != null) with.stances.stunner.StunFor(SpinStun, null, false, false);
+                }
+                PitThoughts.Give(with, "OS_PitThought_CutInOn");
+                PitThoughts.Give(p, "OS_PitThought_SharkWaltz");
+                if (!mem.sharkDanced.Contains(p.thingIDNumber)) mem.sharkDanced.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(shark.DrawPos, map, "*may I cut in?*", 4f);
+                MoteMaker.ThrowText(with.DrawPos, map, "*whirled away*", 3f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(d) + "*", 4f);
+                int k = log != null ? log.danceCard.Count : 0;
+                Messages.Message(p.LabelShort + " and " + with.LabelShort + " were dancing " + Name(d) + " under the chandeliers of the drowned ballroom when the cutting-in shark glided up, in its tailcoat black and shirtfront white, and cut in. " + with.LabelShort + " was whirled away across the floor, and " + p.LabelShort + " danced the rest of it with a shark, which held them very correctly, and will not hunt them now, this dive." + (isNew ? " The colony's dance card has " + k + " of the ballroom's " + Dances.Length + " dances on it." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
             if (with != null)
             {
                 partner = with.LabelShort;
@@ -121,6 +149,37 @@ namespace OpenSeas
             int n = log != null ? log.danceCard.Count : 0;
             string who = with != null ? p.LabelShort + " and " + partner + " have danced" : partner != null ? p.LabelShort + " has danced with " + partner : p.LabelShort + " has danced, alone, which is allowed in a drowned ballroom,";
             Messages.Message(who + " under the chandeliers of the drowned ballroom, and the band, wherever it is, played " + Name(d) + ": " + How(d) + "." + (isNew ? " The colony's dance card has " + n + " of the ballroom's " + Dances.Length + " dances on it." : " It is on the colony's dance card already."), new LookTargets(p), isNew ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- may I cut in? (round 771)
+        static Pawn Shark(Map map)
+        {
+            List<Pawn> found = PitLido.Alive(map, CutInDef);
+            return found.Count > 0 ? found.RandomElement() : null;
+        }
+
+        static IntVec3 SpinTo(Pawn p, Map map)
+        {
+            for (int tries = 0; tries < 40; tries++)
+            {
+                float ang = Rand.Range(0f, 360f);
+                float r = Rand.Range((float)SpinMin, (float)SpinMax);
+                IntVec3 c = p.Position + (Vector3Utility.FromAngleFlat(ang) * r).ToIntVec3();
+                if (c.InBounds(map) && c.Standable(map) && !c.Fogged(map)) return c;
+            }
+            return IntVec3.Invalid;
+        }
+
+        // A cutting-in shark does not hunt a diver it has danced with, this dive.
+        public static bool Partnered(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || f.Fish == null || f.Fish.defName != CutInDef || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null || !mem.sharkDanced.Contains(d.thingIDNumber)) return false;
+            if (Rand.Chance(0.1f)) MoteMaker.ThrowText(f.DrawPos, map, "*bows*", 2f);
+            return true;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
