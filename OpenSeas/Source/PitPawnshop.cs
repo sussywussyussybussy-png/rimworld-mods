@@ -13,6 +13,10 @@
 //    that comes within GrilleBite of them puts its teeth into the grille instead: CLANG, and it hangs off the brass,
 //    stunned for GrilleStun ticks. Each hunter only once every GrilleCool ticks (grilleBit), so a diver can stand there a
 //    while but not for ever.
+//  - THE BROKER'S EYE (round 962). The broker shark prices whatever it hunts: what a diver is wearing, carrying and holding
+//    (Worth, market value). A diver worth less than CheapBelow is not worth its trouble, and it sees them only CheapSight
+//    as well; a diver worth more than DearAbove it wants, and sees DearSight as well. The first time it prices each diver
+//    in a dive (brokerValued) the player is told which, so a diver can go down with little on them.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -29,6 +33,8 @@ namespace OpenSeas
         public const int CounterLooks = 2;
         public const float GrilleReach = 1.5f, GrilleBite = 2.5f;
         public const int GrilleStun = 240, GrilleCool = 1500;
+        public const string SharkDef = "Fish_Pit_BrokerShark";
+        public const float CheapBelow = 400f, DearAbove = 2500f, CheapSight = 0.3f, DearSight = 1.5f;
 
         // "what was pawned|by whom, and why": sixteen pledges on the shelves that nobody ever came back for.
         public static readonly string[] Pledges =
@@ -128,6 +134,33 @@ namespace OpenSeas
                 MoteMaker.ThrowText(a.DrawPos, map, "*CLANG*", 4f);
                 Messages.Message("Something hunting came for " + d.LabelShort + " at the counter of the drowned pawnshop, and got the brass grille in its teeth instead, as a good many people must once have wanted to, and hung there off it, stunned.", new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the broker's eye (round 962)
+        public static float Worth(Pawn d)
+        {
+            float v = 0f;
+            if (d.apparel != null) foreach (Apparel a in d.apparel.WornApparel) v += a.MarketValue;
+            if (d.equipment != null) foreach (ThingWithComps t in d.equipment.AllEquipmentListForReading) v += t.MarketValue;
+            if (d.inventory != null) foreach (Thing t in d.inventory.innerContainer) v += t.MarketValue * t.stackCount;
+            return v;
+        }
+
+        public static float Priced(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            float w = Worth(d);
+            float m = w < CheapBelow ? CheapSight : w > DearAbove ? DearSight : 1f;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null && !mem.brokerValued.Contains(d.thingIDNumber))
+            {
+                mem.brokerValued.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(f.DrawPos, map, "*" + ((int)w).ToString() + "*", 4f);
+                Messages.Message("The broker shark in the drowned pawnshop looked " + d.LabelShort + " over with its cold eye, the way the broker must have looked over everything that came across the counter, and priced them at " + ((int)w).ToString() + " silver for what they had on and about them. " + (m < 1f ? "Not worth its trouble: it will hardly look at them." : m > 1f ? "It wants that: it will be watching for them." : "Worth a look, no more."), new LookTargets(d), m > 1f ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
+            }
+            return m;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
