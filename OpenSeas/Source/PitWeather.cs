@@ -29,6 +29,11 @@
 //    slowly, like a poem: every diver on the layer listens, ShipJoy recreation and OS_PitThought_ShippingForecast (+2).
 //    And if a squall shark is hunting just then, the forecast gives a gale warning for the area it is in, and points at
 //    it (the message's look target), so the divers know where it is.
+//  - THE RAINBOW WHALE (round 996). The first time a diver comes within WhaleReach of the rainbow whale in a dive
+//    (rainbowSeen), it goes over the station in a long slow arc like a rainbow after rain, and every page of the
+//    forecast book comes loose and drifts down: every diver on the layer catches one and reads it out, one each, one
+//    the colony has not read yet if any (the quickest way through the sixteen). ReadJoy and OS_PitThought_ReadOut for
+//    each. And after the rainbow whale, they say, it always clears: the home map's weather turns Clear.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -95,6 +100,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.rainbowSeen) RainbowWhale(map, mem);
             if (!mem.barometerFell && PitBiomes.NightNow()) GlassFalling(map, mem);
             ShippingForecast(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScreenDef);
@@ -139,6 +145,40 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the rainbow whale (round 996)
+        static void RainbowWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.rainbowSeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.forecastsRead.Contains(ForWhom(i));
+                    if (isNew) log.forecastsRead.Add(ForWhom(i));
+                    read.Add(p.LabelShort + " read the forecast for " + ForWhom(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ReadJoy;
+                    PitThoughts.Give(p, "OS_PitThought_ReadOut");
+                }
+                bool cleared = false;
+                try
+                {
+                    Map home = Find.AnyPlayerHomeMap;
+                    if (home != null && home != map && home.weatherManager != null && home.weatherManager.curWeather != WeatherDefOf.Clear) { home.weatherManager.TransitionTo(WeatherDefOf.Clear); cleared = true; }
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.RainbowWhale: " + e, 81224267); } catch { } }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a rainbow*", 6f);
+                Messages.Message("The rainbow whale went over the drowned weather station in one long slow arc, pale and faintly coloured like a rainbow after rain, and every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- the shipping forecast (round 995)
