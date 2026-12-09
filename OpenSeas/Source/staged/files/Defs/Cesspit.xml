@@ -10759,6 +10759,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CrustyCrab</defName>
+    <label>crusty crab</label>
+    <description>A small crab with a shell baked golden-brown and blistered like the top of a cob loaf, flecked paler like a dusting of flour, that scuttles along the drowned bakery's counters by day after the crumbs.\n\nFound nowhere but the cesspit. Crisp outside, soft in the middle. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrustyCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DoughJelly</defName>
+    <label>dough jelly</label>
+    <description>A soft pale jelly the colour of risen dough, that drifts slowly about the drowned bakery by day and swells as it goes, rising, and sinks again, and rises.\n\nFound nowhere but the cesspit. Soft and yeasty; best warm. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoughJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BunSnail</defName>
+    <label>bun snail</label>
+    <description>A snail with a round glossy shell the brown of a glazed bun, swirled like a cinnamon roll, that creeps along the drowned bakery's shelves by day leaving a sticky sweet trail.\n\nFound nowhere but the cesspit. Sweet and sticky; a little cinnamon. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BunSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_YeastSquid</defName>
+    <label>yeast squid</label>
+    <description>A pale beige squid, puffy and smooth all over like a proving dough, with dark little arms, that comes out at night in the drowned bakery and breathes on the loaves to make them rise.\n\nFound nowhere but the cesspit. Firm and sour, like a starter. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_YeastSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FlourCuttle</defName>
+    <label>flour cuttle</label>
+    <description>A cuttlefish white all over, dusty white with faint grey bands like a sieve's, that leaves a little cloud behind it wherever it goes in the drowned bakery at night, as if somebody had just clapped their floury hands.\n\nFound nowhere but the cesspit. Sweet and very fine. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlourCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RollingPinShark</defName>
+    <label>rolling pin shark</label>
+    <description>A long smooth shark the pale gold of an old wooden rolling pin, round and heavy all along its body, that rolls down the drowned bakery's aisles at night and flattens whatever it finds.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RollingPinShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WeddingCakeWhale</defName>
+    <label>wedding cake whale</label>
+    <description>A vast white whale, iced all over, it seems, white and smooth with a little pink here and there like sugar roses, that very rarely comes into the drowned bakery and lies along the counter as if it were waiting to be cut.\n\nFound nowhere but the cesspit. Rich and sweet; tastes of a celebration. Found nowhere but the drowned bakery, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeddingCakeWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -16839,6 +16923,87 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Toyshop</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 830: the drowned bakery's ovens (PitBakery) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BakersOven</defName>
+    <label>bread oven</label>
+    <description>A big domed brick bread oven with a chimney, its arched iron door half open and the fire inside still glowing orange under the water, which it cannot be, and on the hearth a loaf, rising. On a shelf under it, more loaves, cooling, for nobody.\n\nA diver who stands at it a moment opens the door and takes out what is baking. A different loaf for every diver. The colony keeps a count of the loaves it has tasted.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BakersOven</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitDrownedLoaf</defName>
+    <label>loaf from the drowned oven</label>
+    <description>A round crusty loaf, golden-brown, slashed across the top in a cross and dusted with flour, still steaming, taken out of a bread oven at the bottom of the cesspit whose fire has never gone out. Every one of them tastes of something different, and none of them tastes of the sea, except the one that does.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedLoaf</texPath>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>MealSimple</preferability>
+      <joy>0.1</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.6</Nutrition>
+      <Mass>0.3</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SomethingBaking</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something baking</label>
+        <description>I opened a bread oven at the bottom of the cesspit and there was a loaf in it, hot, and the smell. Under the water. I can still smell it. I don't think I'll ever stop smelling it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 830: the drowned bakery, a stratum below the unbottom (PitBakery) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Bakery</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitBakeryFlags</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Limestone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_BakersOven</feature>
+      <features>8</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Bakery</defName>
+    <label>the drowned bakery</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Bakery</li>
     </genSteps>
   </MapGeneratorDef>
 </Defs>

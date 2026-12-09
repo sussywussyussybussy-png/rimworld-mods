@@ -207,6 +207,8 @@ namespace OpenSeas
                 A("Fish_Pit_PopcornCrab", "Fish_Pit_IcesJelly", "Fish_Pit_ReelSnail"), A("Fish_Pit_NewsreelSquid", "Fish_Pit_UsheretteCuttle", "Fish_Pit_LateShowShark")),
             new PitBiome(9, -1, "Toyshop", "the drowned toyshop", "A toyshop, sunk whole: honey-coloured boards between tall wooden shelves going up into the dark, and on every shelf the toys, tin and wood and painted, every one of them wound up once, long ago, and still going, very slowly, under the water: robots walking to the edges of the shelves, drummers drumming, tops spinning, a rocking horse in the window rocking by itself. Somewhere at the back a dolls' house has its lights on.",
                 A("Fish_Pit_TinSoldierCrab", "Fish_Pit_MarbleJelly", "Fish_Pit_SpinningTopSnail"), A("Fish_Pit_JackInTheBoxSquid", "Fish_Pit_PuppetCuttle", "Fish_Pit_NutcrackerShark")),
+            new PitBiome(9, -1, "Bakery", "the drowned bakery", "A bakery, sunk whole: pale floury flagstones between big brick bread ovens, domed, their iron doors half open and their fires still burning orange under the water, which is impossible, and inside them loaves rising, and rising, and never stopping. Wooden counters, shelves of tins, a set of brass scales, and over it all, even down here, the smell of baking.",
+                A("Fish_Pit_CrustyCrab", "Fish_Pit_DoughJelly", "Fish_Pit_BunSnail"), A("Fish_Pit_YeastSquid", "Fish_Pit_FlourCuttle", "Fish_Pit_RollingPinShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -386,6 +388,7 @@ namespace OpenSeas
             { "Greenhouse", "Fish_Pit_OrchidWhale" },
             { "Cinema", "Fish_Pit_SilverScreenWhale" },
             { "Toyshop", "Fish_Pit_TeddySeal" },
+            { "Bakery", "Fish_Pit_WeddingCakeWhale" },
         };
 
         // The rare visitor of this place, or null.

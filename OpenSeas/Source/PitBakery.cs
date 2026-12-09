@@ -1,0 +1,106 @@
+// THE DROWNED BAKERY (round 830), a stratum below the unbottom. A bakery sunk whole: floury flagstones
+// (OS_PitBakeryFlags) between brick bread ovens (OS_PitFeature_BakersOven) whose fires have never gone out under the
+// water, glowing orange in their mouths, and loaves in them rising and rising and never stopping. By day crusty crabs
+// scuttle along the counters after crumbs, dough jellies rise and sink, and bun snails creep along the shelves; at night
+// yeast squid breathe on the loaves, flour cuttles leave clouds behind them, and the rolling pin shark rolls down the
+// aisles and flattens what it finds. Very rarely the wedding cake whale lies along the counter, waiting to be cut.
+//  - THE OVEN (round 830). A diver who stands at an oven (within Reach) OvenLooks looks opens its door, once a dive
+//    each (ovenOpened): inside is a loaf, one of Loaves, one the colony has not tasted if any (PitLog.loavesTasted), and
+//    they take it out: OS_PitDrownedLoaf, a good plain meal, and the loaf's name and what it tastes of in a message.
+//    "Something baking" (OS_PitThought_SomethingBaking, +3).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitBakery
+    {
+        public const string Key = "Bakery", OvenDef = "OS_PitFeature_BakersOven", Flags = "OS_PitBakeryFlags", WhaleDef = "Fish_Pit_WeddingCakeWhale";
+        public const string LoafDef = "OS_PitDrownedLoaf";
+        public const float Reach = 1.5f;
+        public const int OvenLooks = 2;
+
+        // The loaves in the drowned ovens: "the loaf|what it tastes of".
+        public static readonly string[] Loaves =
+        {
+            "a tide loaf|salt, and a little of the sea, and the crust crackles like surf going out over shingle",
+            "a lighthouse cob|bright, somehow, and it is warm all the way through, and keeps warm in the pocket all day",
+            "a sailor's twist|tar and rope and a long way from home, and then, at the very end, home",
+            "a sunken rye|dark and heavy and sour, and good, the way a long sleep is good",
+            "a whale-oil brioche|rich, very rich, and it leaves you a little sad, in a way you cannot explain",
+            "a moon bap|cool and pale and soft, and it tastes of exactly nothing, and it is perfect",
+            "a pearl roll|smooth, with something hard and round in the middle that is not a stone",
+            "a kelp bloomer|green and salty and alive, and it is still, very faintly, swaying",
+            "a coral plait|sweet and pink and crunchy in places, and it is better than it has any right to be",
+            "a fog loaf|nothing, at first, and then everything, all at once, like a coastline coming out of the fog",
+            "a drowned bell bread|bronze and honey, and when you break it, it rings",
+            "a mermaid's cake|something you were never meant to eat, and you are glad you did",
+            "a deep-water sourdough|old, older than the colony, older than the pit, from a starter nobody fed",
+            "a wreck loaf|smoke and ship's biscuit and a long-ago storm, and it is the best bread you have ever had",
+            "a lantern bun|a little light, and when you have eaten it you can see a little better in the dark",
+            "a thirteenth loaf|the one that is always left over in a baker's dozen, the one nobody ordered, which is the best one",
+        };
+        public static string Loaf(int i) { string s = Loaves[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Taste(int i) { string s = Loaves[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
+            if (def == null) return;
+            List<Thing> ovens = map.listerThings.ThingsOfDef(def);
+            if (ovens.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.ovenOpened.Contains(p.thingIDNumber)) continue;
+                Thing o = Near(ovens, p.Position, Reach);
+                if (o == null) { mem.ovenNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.ovenNear.TryGetValue(p.thingIDNumber, out n);
+                mem.ovenNear[p.thingIDNumber] = ++n;
+                if (n < OvenLooks) { MoteMaker.ThrowText(o.DrawPos, map, "*smells of baking*", 3f); continue; }
+                mem.ovenNear.Remove(p.thingIDNumber);
+                mem.ovenOpened.Add(p.thingIDNumber);
+                OpenOven(p, o, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the oven (round 830)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Loaves.Length; i++) if (log == null || !log.loavesTasted.Contains(Loaf(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Loaves.Length);
+        }
+
+        static void OpenOven(Pawn p, Thing oven, Map map)
+        {
+            int l = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.loavesTasted.Contains(Loaf(l));
+            if (isNew) log.loavesTasted.Add(Loaf(l));
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(LoafDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            PitThoughts.Give(p, "OS_PitThought_SomethingBaking");
+            MoteMaker.ThrowText(oven.DrawPos, map, "*warm bread*", 4f);
+            Messages.Message(p.LabelShort + " opened the iron door of a bread oven in the drowned bakery, and the heat came out, under the water, and the smell, and inside, on the hearth, risen, golden, was " + Loaf(l) + ". They broke a corner off. It tasted of " + Taste(l) + "." + (isNew ? " (" + log.loavesTasted.Count + " of " + Loaves.Length + " loaves tasted.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

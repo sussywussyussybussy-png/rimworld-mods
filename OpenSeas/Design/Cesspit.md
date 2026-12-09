@@ -176,7 +176,7 @@ What it means for the build:
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), the drowned toyshop (820, built, `PitToyshop.cs`;
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
-    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830:
+    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830, being built, `PitBakery.cs`; 830 a loaf from the drowned oven; still to come:
     ovens still warm under the water, loaves that rise and rise and never stop, a baker's dozen that is always thirteen).
     Strike as built and add more.
 
@@ -897,6 +897,9 @@ What it means for the build:
 - The drowned bakery at 830: ovens still warm under the water, loaves that rise and rise, a baker's dozen that is always thirteen; a diver who opens an oven finds a loaf the colony has never tasted.
 - Bakery creatures: a crusty crab, a dough jelly, a bun snail by day; a yeast squid, a flour cuttle, a rolling-pin shark (hunter) by night; the wedding-cake whale, rare.
 - The bakery's sushi bar link: bread from the drowned ovens as a side at the bar, the review better for every loaf the colony has tasted.
+- A baker's dozen: the thirteenth time the colony opens an oven, a thirteenth loaf comes out with it, and the colony owes the bakery nothing; or a baker's dozen of rolls at once.
+- The loaves that never stop rising: an oven left open rises out over the hearth, and a diver who stands by it too long is pushed back by dough.
+- The wedding cake whale waiting to be cut: a diver who cuts it gets a slice of wedding cake for two colonists at home, a romance nudge.
 
 ## Done
 
@@ -2461,3 +2464,8 @@ Memory: mem.marbled. The marble jelly's description now mentions slipping and th
 Closing time, the drowned toyshop's finale (PitToyshop.Closing): once all sixteen toys have been wound, the next tick a diver is on the layer, once ever (PitLog.toyshopClosed), the toymaker comes down the stairs: an old hermit crab as big as a diver wearing a dolls' house for a shell. It touches every toy, and every toy winds down and stops; it turns the sign to CLOSED. A letter.
 Every colonist gets "closing time" (OS_PitThought_ClosingTime, +6 on the layer, +3 elsewhere, eight days). A diver is given the toyshop's music box (OS_PitToyshopMusicBox, Building_PitToyshopMusicBox, new art: walnut box, mirror lid, a ballerina on a velvet turntable, a brass key): of an evening it gives recreation to everyone awake in its room and never needs winding; its inspect string counts the toys wound. ErrorOnce 81224175.
 From then on nothing hunts in the drowned toyshop (PitToyshop.Closed, a map-wide hush in PitHunt). The drowned clockworks already owned the music box names, so everything here is prefixed Toyshop; a slip that briefly re-rendered and re-pointed the clockworks' music box was caught and undone before committing. The toyshop is finished.
+
+### Round 830, the drowned bakery
+The drowned bakery (PitBakery.cs), a new stratum below the unbottom: pale floury bakery flagstones (OS_PitBakeryFlags), domed brick bread ovens whose fires still glow under the water (OS_PitFeature_BakersOven, new art in three brick colours, a loaf inside and more cooling on a shelf below), a PitBiome with its day and night rosters, the wedding cake whale as its rare visitor, GenStep and MapGenerator OS_CesspitLayer9_Bakery (warmer than most, 18 degrees), and the tick hook in PitHunt (ErrorOnce 81224176).
+The oven: a diver who stands at an oven for two looks opens it, once a dive each, and takes out a loaf, one of 16 Loaves, one the colony has not tasted if any (PitLog.loavesTasted): a tide loaf, a fog loaf, a drowned bell bread that rings when broken, a thirteenth loaf. Each is a real loaf from the drowned oven (OS_PitDrownedLoaf: a simple meal, new icon) and "something baking" (+3). Memory: mem.ovenNear, ovenOpened.
+Seven creatures: by day the crusty crab, dough jelly and bun snail; by night the yeast squid, flour cuttle and rolling pin shark (hunter, sight 3 by day, 7 at night); rare, the wedding cake whale. Two descriptions reworded to match the art.

@@ -1823,6 +1823,16 @@ NUTCRACKER_SHARK = dict(skin=C('b8202a'), belly=C('f4f0e8'), tips=C('1a1a1e'))
 TEDDY_SEAL = dict(fur=C('9a6a3a'), belly=C('c8986a'), spot=C('7a5028'))
 SCALE['Fish_Pit_TeddySeal'] = 0.6
 
+# ---- the drowned bakery (round 830)
+CRUSTY_CRAB = dict(shell=C('c88a3a'), leg=C('a86a2a'), knobbed=False, mottle=C('f0e0c0'))
+DOUGH_JELLY = dict(bell=C('f4e6cc', 200), thread=C('e8d6b4', 150), arm=C('f8eedc', 170), canal=C('d8c098'), gonad=C('e0c8a0'), core=C('fff8ea'))
+BUN_SNAIL = dict(shell=C('9a5a28'), foot=C('e8c8a0'), band=C('d89a50'))
+YEAST_SQUID = dict(mantle=C('e0caa0'), arm=C('c8b088'), eye=C('3a2a1a'))
+FLOUR_CUTTLE = dict(body=C('f4f2ee'), band=C('d8d4cc'), fin=C('ffffff', 220))
+ROLLING_PIN_SHARK = dict(skin=C('d8b478'), belly=C('f0dcb0'), tips=C('a8844a'))
+WEDDING_CAKE_WHALE = dict(skin=C('f8f6f2'), belly=C('ffffff'), mottle=C('f4b8c8'))
+SCALE['Fish_Pit_WeddingCakeWhale'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2249,6 +2259,13 @@ ALL = {
     'Fish_Pit_PuppetCuttle': (lambda p: cuttle_top(p, **PUPPET_CUTTLE), lambda p: cuttle_side(p, **PUPPET_CUTTLE)),
     'Fish_Pit_NutcrackerShark': (lambda p: shark_top(p, **NUTCRACKER_SHARK), lambda p: shark_side(p, **NUTCRACKER_SHARK)),
     'Fish_Pit_TeddySeal': (lambda p: kelpseal_top(p, **TEDDY_SEAL), lambda p: kelpseal_side(p, **TEDDY_SEAL)),
+    'Fish_Pit_CrustyCrab': (lambda p: coralback_top(p, **CRUSTY_CRAB), None),
+    'Fish_Pit_DoughJelly': (lambda p: lanternjelly_top(p, **DOUGH_JELLY), lambda p: lanternjelly_side(p, **DOUGH_JELLY)),
+    'Fish_Pit_BunSnail': (lambda p: snail_top(p, **BUN_SNAIL), lambda p: snail_side(p, **BUN_SNAIL)),
+    'Fish_Pit_YeastSquid': (lambda p: squid_top(p, **YEAST_SQUID), lambda p: squid_side(p, **YEAST_SQUID)),
+    'Fish_Pit_FlourCuttle': (lambda p: cuttle_top(p, **FLOUR_CUTTLE), lambda p: cuttle_side(p, **FLOUR_CUTTLE)),
+    'Fish_Pit_RollingPinShark': (lambda p: shark_top(p, **ROLLING_PIN_SHARK), lambda p: shark_side(p, **ROLLING_PIN_SHARK)),
+    'Fish_Pit_WeddingCakeWhale': (lambda p: mourningwhale_top(p, **WEDDING_CAKE_WHALE), lambda p: mourningwhale_side(p, **WEDDING_CAKE_WHALE)),
 }
 
 def render(name):
