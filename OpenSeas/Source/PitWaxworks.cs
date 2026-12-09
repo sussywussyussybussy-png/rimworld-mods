@@ -25,6 +25,11 @@
 //    whose waxy shells give off a little warm glow, like a candle just lit (PitWaxworks.Candlelit, per pair, in
 //    PitHunt; only the curtain shark). The first time one is hunting on the layer in a dive (curtainWarned), the divers
 //    are told: keep near the wick crabs.
+//  - SOFT WAX (round 944). Once a dive (softDone), at SoftHour, if a diver is on the layer, a warm current comes through
+//    the drowned waxworks and every figure in the place goes soft, and slumps, and runs, and the floor between them is
+//    all soft wax: every hunter on the layer is stuck in it, OS_PitWaxed, much slower for a while. But while the
+//    figures are slumped (softUntil, SoftTicks), a diver standing up straight among them is plain to see, and standing
+//    still fools nothing (PitWaxworks.Still is off). ErrorOnce 81224229.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +52,8 @@ namespace OpenSeas
         public const int LikeLead = 12;
         public const string CrabDef = "Fish_Pit_WickCrab";
         public const float CandleReach = 4f;
+        public const int SoftHour = 13, SoftTicks = 5000;
+        public const string WaxedDef = "OS_PitWaxed";
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -80,6 +87,7 @@ namespace OpenSeas
             if (mem == null) return;
             if (PitBiomes.NightNow()) Likeness(map, mem);
             if (!mem.curtainWarned) CurtainWarn(map, mem);
+            if (!mem.softDone && GenLocalDate.HourOfDay(map) == SoftHour) SoftWax(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
@@ -167,6 +175,27 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- soft wax (round 944)
+        static void SoftWax(Map map, PitMapMemory mem)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            mem.softDone = true;
+            mem.softUntil = Find.TickManager.TicksGame + SoftTicks;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(WaxedDef);
+            int stuck = 0;
+            if (hd != null)
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!Hunting(a) || a.health == null || a.health.hediffSet.HasHediff(hd)) continue;
+                    try { a.health.AddHediff(hd); stuck++; }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWaxworks.SoftWax: " + e, 81224229); } catch { } }
+                }
+            MoteMaker.ThrowText(by.DrawPos, map, "*the wax runs*", 5f);
+            Messages.Message("A warm current came through the drowned waxworks at midday, and every figure in the place went soft, and slumped, and ran, kings and lifeboatmen and the famous swimmer all sliding down into their own coats, and the floor between them went to soft wax" + (stuck > 0 ? ": " + (stuck == 1 ? "the one thing that was hunting is" : "the " + stuck + " things that were hunting are") + " stuck in it, and slow" : "") + ". But with the figures slumped, a diver standing up straight among them is plain to see: standing still will fool nothing until the wax sets again.", new LookTargets(by), MessageTypeDefOf.NeutralEvent, false);
+        }
+
         // ---------------------------------------------------------------- behind the curtain (round 943)
         static void CurtainWarn(Map map, PitMapMemory mem)
         {
@@ -216,6 +245,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             if (d.pather != null && d.pather.Moving) return false;
             PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null && Find.TickManager.TicksGame < mem.softUntil) return false;
             int since;
             return mem != null && mem.stillSince.TryGetValue(d.thingIDNumber, out since) && Find.TickManager.TicksGame - since >= StillTicks;
         }
