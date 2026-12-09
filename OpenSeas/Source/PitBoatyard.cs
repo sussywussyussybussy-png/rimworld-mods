@@ -9,6 +9,10 @@
 //    and launches it at last, down the slip and away into the dark, for whoever it was built for. LaunchJoy recreation
 //    and OS_PitThought_Launched (+3). The first boat the colony ever launches, the half-built boat in the shed creaks
 //    in its frames and moves an inch toward the slip. ErrorOnce 81224284 (the tick hook in PitHunt).
+//  - Under sail (round 1021). A standing diver with a sail jelly within SailReach and something hunting within
+//    SailThreat, once a dive each diver (sailedBy): the jelly fills like a sail and carries them off before the
+//    current, SailMin to SailMax cells, to the standable cell (of those sampled) furthest from the hunter. The opposite
+//    of the motor garage's tow. ErrorOnce 81224285.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +25,9 @@ namespace OpenSeas
         public const string Key = "Boatyard", SlipDef = "OS_PitFeature_Slipway", Floor = "OS_PitBoatyardPlanking", WhaleDef = "Fish_Pit_FigureheadWhale";
         public const float Reach = 2.5f, LaunchJoy = 0.15f, WhaleReach = 6f;
         public const int LaunchLooks = 2;
+        public const string SailDef = "Fish_Pit_SailJelly";
+        public const float SailReach = 2f, SailThreat = 8f;
+        public const int SailMin = 6, SailMax = 10;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -52,6 +59,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            UnderSail(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SlipDef);
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
@@ -69,6 +77,49 @@ namespace OpenSeas
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- under sail (round 1021)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void UnderSail(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sails = null;
+            List<Pawn> hunters = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sailedBy.Contains(p.thingIDNumber)) continue;
+                if (sails == null) { sails = PitLido.Alive(map, SailDef); if (sails.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < sails.Count; i++) if (sails[i].Position.InHorDistOf(p.Position, SailReach)) { j = sails[i]; break; }
+                if (j == null) continue;
+                if (hunters == null) { hunters = new List<Pawn>(); foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed) hunters.Add(a); if (hunters.Count == 0) return; }
+                Pawn h = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(p.Position, SailThreat)) { h = hunters[i]; break; }
+                if (h == null) continue;
+                IntVec3 to = AwayFrom(map, p, h);
+                if (!to.IsValid) continue;
+                mem.sailedBy.Add(p.thingIDNumber);
+                try { p.Position = to; p.Notify_Teleported(true, true); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.UnderSail: " + e, 81224285); } catch { } }
+                MoteMaker.ThrowText(p.DrawPos, map, "*under sail*", 4f);
+                Messages.Message("A sail jelly over the drowned boatyard filled out like a sail catching the wind as the " + h.LabelShort + " came for " + p.LabelShort + ", and took them under it, and ran before the current with them across the yard, out of its reach.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // The standable, empty cell SailMin to SailMax from the diver that is furthest from the hunter, of those sampled.
+        static IntVec3 AwayFrom(Map map, Pawn d, Pawn h)
+        {
+            IntVec3 best = IntVec3.Invalid;
+            float bestDist = -1f;
+            for (int k = 0; k < 20; k++)
+            {
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(d.Position, map, SailMax, x => x.Standable(map) && x.GetFirstPawn(map) == null && !x.InHorDistOf(d.Position, SailMin), out c)) continue;
+                float r = h.Position.DistanceTo(c);
+                if (r > bestDist) { bestDist = r; best = c; }
+            }
+            return best;
         }
 
         // ---------------------------------------------------------------- a launch (round 1020)
