@@ -308,6 +308,7 @@ namespace OpenSeas
                     seen *= PitPottery.Caked(d, f, map);                                                  // slip caked over its eyes by a slip jelly (round 1043)
                     seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench cuttle (round 1055)
                     seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier shark, clanking (round 1056)
+                    seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in a smoke jelly's smoke (round 1092)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)

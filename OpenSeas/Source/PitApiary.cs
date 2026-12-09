@@ -14,6 +14,11 @@
 //    the way the bees build comb, and goes away with the knack of it: OS_PitBusyAsABee for a good while
 //    (ConstructionSpeed +0.3, in the hediff), long enough to bring home and build with there. (The bathhouse teaches
 //    Construction by stoking; this makes the building go quicker.) ErrorOnce 81224349.
+//  - Smoked (round 1092). By day a diver who comes within SmokeReach of a smoke jelly, once a dive each (smokedBy),
+//    is wreathed in its cool grey smoke, the beekeeper's smoke that calms a hive before it is opened: OS_PitSmoked for
+//    a while, and while it lasts the queen shark finds them hard to tell from the smoke (seen x SmokeSight in PitHunt,
+//    PitApiary.Smoked, the queen shark only). Any queen shark already hunting within SmokeCalm of them when the smoke
+//    goes up is calmed at once and leaves off. ErrorOnce 81224350.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -28,6 +33,8 @@ namespace OpenSeas
         public const int OpenLooks = 2;
         public const string CombDef = "Fish_Pit_CombCrab", BusyDef = "OS_PitBusyAsABee";
         public const float CombReach = 1.9f;
+        public const string SmokeDef = "Fish_Pit_SmokeJelly", SmokedDef = "OS_PitSmoked", SharkDef = "Fish_Pit_QueenShark";
+        public const float SmokeReach = 1.9f, SmokeSight = 0.4f, SmokeCalm = 10f;
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -62,6 +69,8 @@ namespace OpenSeas
             {
                 try { Comb(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Comb: " + e, 81224349); } catch { } }
+                try { Smoke(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Smoke: " + e, 81224350); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SkepDef);
             if (def == null) return;
@@ -100,6 +109,45 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*cell by cell*", 4f);
                 Messages.Message(p.LabelShort + " crouched by a comb crab among the skeps of the drowned apiary and watched it build, cell by cell, each one perfect and each one fitted to the last without a gap, the way the bees build comb, never stopping and never hurrying. " + p.LabelShort + " has the knack of it now, and for a good while anything they build will go up quicker: busy as a bee.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- smoked (round 1092)
+        static void Smoke(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(SmokedDef);
+            if (hd == null) return;
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.smokedBy.Contains(p.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, SmokeDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, SmokeReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.smokedBy.Add(p.thingIDNumber);
+                Hediff old = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                if (old != null) p.health.RemoveHediff(old);
+                p.health.AddHediff(hd);
+                int calmed = 0;
+                foreach (Pawn s in PitLido.Alive(map, SharkDef))
+                {
+                    if (s.MentalState == null || !s.Position.InHorDistOf(p.Position, SmokeCalm)) continue;
+                    s.MentalState.RecoverFromState(); calmed++;
+                    MoteMaker.ThrowText(s.DrawPos, map, "*calmed*", 3f);
+                }
+                MoteMaker.ThrowText(j.DrawPos, map, "*a puff of smoke*", 4f);
+                Messages.Message("A smoke jelly drifted round " + p.LabelShort + " between the hives of the drowned apiary and wreathed them in its cool grey smoke, the beekeeper's smoke that calms a hive before it is opened. For a while the queen shark will hardly tell " + p.LabelShort + " from the smoke." + (calmed > 0 ? " And the queen shark, which had been hunting close by, breathed it in and went quiet, and left off." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // the queen shark finds a smoked diver hard to tell from the smoke (PitHunt's seen multiplier)
+        public static float Smoked(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.health == null || f.def.defName != SharkDef) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(SmokedDef);
+            return hd != null && d.health.hediffSet.HasHediff(hd) ? SmokeSight : 1f;
         }
 
         static int Pick()

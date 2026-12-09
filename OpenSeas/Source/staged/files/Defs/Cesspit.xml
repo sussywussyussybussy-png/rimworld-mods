@@ -23065,6 +23065,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
   <HediffDef>
+    <defName>OS_PitSmoked</defName>
+    <label>smoked</label>
+    <description>A smoke jelly in the drowned apiary wreathed this one in its cool grey smoke, the beekeeper's smoke that calms a hive. The queen shark can hardly tell them from the smoke. It will clear in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.78, 0.78, 0.76)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitBusyAsABee</defName>
     <label>busy as a bee</label>
     <description>This one watched a comb crab in the drowned apiary build, cell by cell, each fitted to the last without a gap, and has the knack of it: anything they build goes up quicker. It will wear off in a while.</description>
