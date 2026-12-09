@@ -65,10 +65,10 @@ namespace OpenSeas
         public List<int> ridden = new List<int>();                          // carousel horses ridden this dive
         public bool toldFair, toldCalliope;
         public int tunes;
-        public Dictionary<int, int> ghostFollow = new Dictionary<int, int>();   // round 705: diver -> looks following a ghost-train eel
+        public Dictionary<int, int> ghostFollow = new Dictionary<int, int>();   // round 705: diver -> looks following a ghost-train olm
         public List<int> ghostRode = new List<int>(), jumped = new List<int>(), mirrored = new List<int>();
-        public List<int> bumped = new List<int>();                               // round 707: divers bumped by a dodgem ray this dive                                                   // round 703: the calliope whale's tunes played this dive
-        public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla crab
+        public List<int> bumped = new List<int>();                               // round 707: divers bumped by a dodgem porcupinefish this dive                                                   // round 703: the calliope whale's tunes played this dive
+        public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla penguin
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
         public Dictionary<int, int> unlocking = new Dictionary<int, int>(); // the drowned menagerie (round 710): diver -> looks at a cage's lock
         public List<int> opened = new List<int>();                          // cages opened this dive

@@ -56,7 +56,7 @@ namespace OpenSeas
                 // round 686: the rattle boxfish's box, a rattle
                 case "Fish_Pit_RattleCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.RattleDef), 1); break;
                 // round 693: the postmaster's pouch, which makes a post box
-                // round 704: the calliope whale's blowhole, which still plays one note
+                // round 704: the calliope iguana's nose-pipe, which still plays one note
                 // round 713: old jumbo's whiskers, bound into a broom
                 case "Fish_Pit_DeckchairCrab": if (Rand.Chance(PitLido.ChairOdds)) { ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.ChairDef); if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc))); } break;
                 case "Fish_Pit_Lifeguard": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.WhistleDef), 1); break;

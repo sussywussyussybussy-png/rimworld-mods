@@ -115,14 +115,21 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - electric ray: dead-letter ray (post office; the one)
 - feather duster worm: inkwell fanworm (post office)
 - pelican: postmaster (post office)
+- soft coral (coral polyp): candyfloss coral (fairground)
+- penguin: hoopla penguin (fairground)
+- porcupinefish: dodgem porcupinefish (fairground)
+- olm: ghost-train olm (fairground)
+- cormorant: barker cormorant (fairground)
+- sea moth: mirror sea moth (fairground)
+- marine iguana: calliope iguana (fairground)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
-coral polyp, comb jelly (as a chain), giant clam, argonaut, cleaner shrimp, hermit
+comb jelly (as a chain), giant clam, argonaut, cleaner shrimp, hermit
 crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, 
 arrow worm, hagfish, sturgeon, 
-sea moth, batfish, pufferfish, porcupinefish, guitarfish,
-stingray (one), porpoise, penguin,
-cormorant, marine iguana, sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly),
+batfish, pufferfish, guitarfish,
+stingray (one), porpoise, 
+sea krait, crocodile (salt-water), axolotl, giant isopod, sea spider (sparingly),
 tardigrade (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
 
 Already in the game outside the redesign, so not fresh after all (check the labels in Cesspit.xml before using a kind):
@@ -130,7 +137,8 @@ anemone (snow anemone), crocodile (tar crocodile), argonaut (paper argonaut), co
 flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), octopus (eleven of them), nautilus (pearl nautilus), grouper (goliath and sleepy),
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
-(eight or more, many of them the rare visitors: no more turtles).
+(eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
+gar), hatchetfish, lookdown, carp (several).
 
 ## The floors
 
@@ -148,7 +156,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned observatory** (redesign 7, 9 Dec): lens copepod, orrery brittle star, chart wobbegong (a carpet shark, the one shark kind), comet flying fish, eclipse sea lion (the hunter), moon abalone, astronomer (a narwhal; the rare one)
 - [x] **the drowned nursery** (redesign 8, 9 Dec): cradle lancelet, rattle boxfish, barnacle mobile (goose barnacles on driftwood), lullaby pipefish, bogey frogfish (the hunter), nightlight oyster, nursemaid (a manatee; the rare one)
 - [x] **the sea's post office** (redesign 9, 9 Dec): stamp mudskipper, franking paddlefish, envelope mussel, sealing-wax fireworm, dead-letter ray (an electric ray, the one; the hunter), inkwell fanworm (a feather duster worm), postmaster (a pelican; the rare one)
-- [ ] **the drowned fairground** (Fair): CandyflossJelly (candyfloss jelly), HooplaCrab (hoopla crab), DodgemRay (dodgem ray), GhostTrainEel (ghost-train eel), BarkerShark (barker shark), MirrorCarp (mirror carp), CalliopeWhale (calliope whale)
+- [x] **the drowned fairground** (redesign 10, 9 Dec): candyfloss coral (a soft coral), hoopla penguin, dodgem porcupinefish, ghost-train olm, barker cormorant (the hunter), mirror sea moth, calliope iguana (a marine iguana; the rare one)
 - [ ] **the drowned railway station** (Station): PorterCrab (porter crab), SignalRay (signal ray), WhistleFish (whistle fish), CoalEel (coal eel), GuardShark (guard shark), TailLampSnail (tail-lamp snail), NightMail (night mail)
 - [ ] **the drowned lido** (Lido): BathingCapJelly (bathing-cap jelly), CostumeMullet (costume mullet), DeckchairCrab (deckchair crab), TurnstileEel (turnstile eel), ChlorineRay (chlorine ray), DrainShark (drain shark), Lifeguard (lifeguard)
 - [ ] **the drowned department store** (Store): MannequinCrab (mannequin crab), HatboxSnail (hatbox snail), PriceTagSquid (price-tag squid), LiftAngler (lift-operator angler), FurCuttle (fur-coat cuttle), FloorwalkerShark (floorwalker shark), GrottoSeal (grotto seal)

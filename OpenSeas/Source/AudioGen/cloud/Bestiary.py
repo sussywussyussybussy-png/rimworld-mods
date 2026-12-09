@@ -2043,3 +2043,183 @@ def postmaster_pelican(p, side):
         p.dot(0, 0.95, 0.03, hook)
         for s in (-1, 1): p.eye(s * 0.07, 0.48, 0.018, C('d8c070'))
 make('Fish_Pit_Postmaster', postmaster_pelican, 0.5)
+
+# ------------------------------------------------------------------ redesign 10 (9 Dec): the drowned fairground
+def candyfloss_coral(p, side):
+    # a soft coral let go of its rock: a pale translucent trunk branching into fluffy pink puffs of polyps, like spun sugar
+    trunk, puff, polyp, deep = C('f0d8e0', 200), C('f8a8c8'), C('fff0f6'), C('e07aa8')
+    rnd = __import__('random').Random(251)
+    fluff = lambda a: 1 + 0.08 * math.sin(a * 9) + 0.05 * math.sin(a * 17 + 1)
+    if side:
+        branches = [((0.0, 0.4), (-0.35, -0.15)), ((0.0, 0.4), (0.05, -0.3)), ((0.0, 0.4), (0.38, -0.1)), ((0.0, 0.25), (-0.2, 0.05)), ((0.0, 0.25), (0.25, 0.12))]
+        for (x0, y0), (x1, y1) in branches: p.part(tube([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2 + 0.03), (x1, y1)], [0.06, 0.04, 0.03]), trunk, rim=0.03)
+        p.part(tube([(0.0, 0.55), (0.0, 0.25)], [0.09, 0.07]), trunk, rim=0.03)
+        puffs = [(-0.35, -0.2, 0.2), (0.05, -0.36, 0.22), (0.4, -0.15, 0.2), (-0.22, 0.02, 0.15), (0.27, 0.08, 0.14)]
+    else:
+        puffs = [(0.0, 0.0, 0.26), (-0.32, -0.18, 0.2), (0.3, -0.22, 0.2), (-0.28, 0.26, 0.19), (0.3, 0.24, 0.2), (0.02, -0.42, 0.17), (0.0, 0.44, 0.16)]
+    for x, y, r in puffs:
+        dots = [(x + rnd.uniform(-r * 0.7, r * 0.7), y + rnd.uniform(-r * 0.7, r * 0.7)) for i in range(int(r * 60))]
+        p.part(ell(x, y, r, r * 0.9, rnd.uniform(0, 3), 60, bump=fluff), puff, lambda d, p, dots=dots, x=x, y=y, r=r: [p.line(ell(x + 0.02, y + 0.03, r * 0.6, r * 0.5, 0, 20, 0.3, 2.8), deep, 4, d)] + [p.dot(a, b, 0.012, polyp, d) for a, b in dots], rim=0.03)
+make('Fish_Pit_CandyflossJelly', candyfloss_coral)
+
+def hoopla_penguin(p, side):
+    # a small round penguin swimming: black back, white front, stiff little flippers, a red-orange beak and a crest of
+    # bright tufts over the eyes like prizes on a stall; no feet
+    black, white, beak, tufts = C('22242c'), C('f4f4f0'), C('e05a2a'), [C('f0d040'), C('e83a3a'), C('4a8ae8')]
+    if side:
+        p.part([(-0.5, -0.02), (-0.68, -0.06), (-0.66, 0.06), (-0.5, 0.06)], black, rim=0.04)
+        merged(p, [
+            lambda e: ell(-0.05, 0.02, 0.48 - e, 0.24 - e, 0.0, 96),
+            lambda e: ell(0.42, -0.04, 0.16 - e, 0.15 - e),
+        ], black, lambda d, p: p.part(ell(0.0, 0.12, 0.44, 0.13, 0.02, 60, 0, math.pi) + [(-0.44, 0.12)], white, ol=False))
+        p.part(ell(0.04, 0.0, 0.26, 0.07, 0.45), dim(black, 0.0), rim=0.04)
+        for k, c in enumerate(tufts):
+            p.part(tube([(0.4 + k * 0.03, -0.12), (0.26 + k * 0.07, -0.3 - k * 0.02)], [0.04, 0.02]), c, rim=0.02)
+        p.part([(0.55, -0.06), (0.74, -0.02), (0.55, 0.0)], beak, rim=0.03)
+        p.eye(0.47, -0.08, 0.022, C('c02020'))
+    else:
+        p.part([(-0.04, -0.5), (0, -0.66), (0.04, -0.5)], black, rim=0.04)
+        for s in (-1, 1): p.part(ell(s * 0.3, 0.06, 0.26, 0.06, s * -0.6), black, rim=0.04)
+        merged(p, [
+            lambda e: ell(0, -0.05, 0.24 - e, 0.48 - e, 0.0, 96),
+            lambda e: ell(0, 0.42, 0.15 - e, 0.16 - e),
+        ], black)
+        for s in (-1, 1):
+            for k, c in enumerate(tufts):
+                p.part(tube([(s * 0.08, 0.44 - k * 0.03), (s * (0.24 + k * 0.03), 0.34 - k * 0.07)], [0.04, 0.02]), c, rim=0.02)
+            p.eye(s * 0.07, 0.48, 0.02, C('c02020'))
+        p.part([(-0.04, 0.56), (0, 0.72), (0.04, 0.56)], beak, rim=0.03)
+make('Fish_Pit_HooplaCrab', hoopla_penguin)
+
+def dodgem_porcupinefish(p, side):
+    # a porcupinefish puffed up round as a ball: cherry red with silver spots like chrome, spines standing up all over,
+    # great round eyes, a parrot's beak of a mouth, little fins and a fan of a tail
+    red, silver, spine, fin = C('d82838'), C('e8eef4'), C('f4dcc8'), C('f0a0a0', 230)
+    rnd = __import__('random').Random(261)
+    if side:
+        p.part([(-0.4, -0.04), (-0.62, -0.16), (-0.66, 0.0), (-0.62, 0.16), (-0.4, 0.04)], fin, rim=0.04)
+    else:
+        p.part([(-0.04, -0.4), (-0.14, -0.62), (0, -0.58), (0.14, -0.62), (0.04, -0.4)], fin, rim=0.04)
+    for k in range(34):
+        a = k * 2 * math.pi / 34
+        p.part([(0.4 * math.cos(a - 0.05), 0.4 * math.sin(a - 0.05)), (0.52 * math.cos(a), 0.52 * math.sin(a)), (0.4 * math.cos(a + 0.05), 0.4 * math.sin(a + 0.05))], spine, rim=0.02)
+    spots = [(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3)) for i in range(16)]
+    p.part(ell(0, 0, 0.42, 0.42), red, lambda d, p: [p.dot(x, y, 0.035, silver, d) for x, y in spots if x * x + y * y < 0.1], rim=0.04)
+    if side:
+        p.part(ell(0.42, 0.06, 0.06, 0.05), C('f0e0c0'), lambda d, p: p.line([(0.37, 0.06), (0.47, 0.06)], OL, 3, d), rim=0.03)
+        p.eye(0.22, -0.1, 0.09, C('2a6a40'))
+        p.part(ell(0.0, 0.0, 0.12, 0.05, 0.6), fin, rim=0.03)
+    else:
+        for s in (-1, 1):
+            p.eye(s * 0.18, 0.22, 0.08, C('2a6a40'))
+            p.part(ell(s * 0.45, 0.0, 0.1, 0.05, s * 0.5), fin, rim=0.03)
+        p.part(ell(0, 0.42, 0.06, 0.05), C('f0e0c0'), rim=0.03)
+make('Fish_Pit_DodgemRay', dodgem_porcupinefish, 0.55)
+
+def ghost_train_olm(p, side):
+    # an olm: a long pale blind salamander, nearly white with a pink flush, a blunt flat snout with no eyes to speak of,
+    # three feathered pink gills on each side behind the head, a flat paddle of a tail fin; no legs drawn
+    skin, band, gill, fin = C('f4ece8'), C('d8ccc8'), C('f08aa0'), C('ece2de', 220)
+    if side: sp = path(lambda u: (-0.84 + 1.62 * u, 0.08 * math.sin(u * math.pi * 1.4)), 40)
+    else: sp = path(lambda u: (0.1 * math.sin(u * math.pi * 1.4), -0.84 + 1.62 * u), 40)
+    rr = [0.02 + 0.07 * min(1.0, u * 2.5) * (1 - 0.15 * max(0.0, u - 0.85) / 0.15) for u in [i / 39.0 for i in range(40)]]
+    p.part(tube(sp[:16], [r + 0.05 * (1 - i / 15.0) for i, r in enumerate(rr[:16])]), fin, rim=0.03)
+    hx, hy = sp[34]
+    for k in range(3):
+        for s in ((-1,) if side else (-1, 1)):
+            if side: tip = (hx - 0.06 - k * 0.06, hy - 0.2 - k * 0.02)
+            else: tip = (hx + s * (0.22 + k * 0.02), hy - 0.03 - k * 0.07)
+            g = path(lambda u: (hx + (tip[0] - hx) * u, hy + (tip[1] - hy) * u), 6)
+            p.line(g, OL, 16)
+            p.line(g, gill, 11)
+            for x, y in g[1:]: p.line([(x - 0.035, y + 0.015), (x + 0.035, y - 0.015)], gill, 5)
+    p.part(tube(sp, rr), skin, lambda d, p: [p.line([(sp[i][0], sp[i][1] - rr[i]), (sp[i][0], sp[i][1] + rr[i])] if side else [(sp[i][0] - rr[i], sp[i][1]), (sp[i][0] + rr[i], sp[i][1])], band, 3, d) for i in range(6, 33, 4)], rim=0.035)
+    ex, ey = sp[-3]
+    if side: p.dot(ex, ey - 0.02, 0.01, C('d0a8b0'))
+    else:
+        for s in (-1, 1): p.dot(ex + s * 0.03, ey, 0.01, C('d0a8b0'))
+make('Fish_Pit_GhostTrainEel', ghost_train_olm)
+
+def barker_cormorant(p, side):
+    # a great cormorant swimming: black with a green sheen, a long neck, a long hooked beak, a bare red throat pouch,
+    # wings half open to row with, a stiff wedge of a tail; no feet
+    black, sheen, red, beak, wing = C('1c2420'), C('2e4a3c'), C('d83a2a'), C('c8b070'), C('262e2a')
+    if side:
+        p.part([(-0.45, -0.02), (-0.8, -0.1), (-0.82, 0.02), (-0.45, 0.06)], black, rim=0.04)
+        p.part([(-0.1, -0.08), (-0.6, -0.36), (-0.66, -0.3), (-0.5, -0.22), (-0.62, -0.18), (-0.2, 0.0)], wing, lambda d, p: [p.line([(-0.15, -0.06), (-0.58 + k * 0.04, -0.3 + k * 0.05)], sheen, 3, d) for k in range(4)], rim=0.04)
+        merged(p, [
+            lambda e: ell(-0.1, 0.04, 0.42 - e, 0.17 - e, 0.0, 96),
+            lambda e: tube(path(lambda u: (0.25 + 0.22 * u, 0.0 - 0.18 * u), 8), taper(8, 0.09 - e, 0.06 - e)),
+            lambda e: ell(0.52, -0.2, 0.09 - e, 0.07 - e),
+        ], black, lambda d, p: p.line([(-0.4, 0.0), (0.2, -0.05)], sheen, 6, d))
+        p.part(ell(0.56, -0.13, 0.07, 0.04, 0.2), red, rim=0.03)
+        p.part([(0.58, -0.22), (0.9, -0.2), (0.92, -0.16), (0.88, -0.17), (0.58, -0.16)], beak, rim=0.03)
+        p.eye(0.53, -0.23, 0.018, C('30c070'))
+    else:
+        p.part([(-0.05, -0.45), (-0.1, -0.8), (0.1, -0.8), (0.05, -0.45)], black, rim=0.04)
+        for s in (-1, 1):
+            p.part([(s * 0.1, 0.1), (s * 0.55, -0.2), (s * 0.6, -0.36), (s * 0.42, -0.3), (s * 0.12, -0.15)], wing, rim=0.04)
+        merged(p, [
+            lambda e: ell(0, -0.08, 0.17 - e, 0.42 - e, 0.0, 96),
+            lambda e: tube(path(lambda u: (0.0, 0.28 + 0.2 * u), 8), taper(8, 0.08 - e, 0.06 - e)),
+            lambda e: ell(0, 0.52, 0.07 - e, 0.08 - e),
+        ], black)
+        p.part([(-0.03, 0.58), (0.03, 0.58), (0.02, 0.9), (-0.02, 0.9)], beak, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.05, 0.53, 0.016, C('30c070'))
+make('Fish_Pit_BarkerShark', barker_cormorant, 0.58)
+
+def mirror_sea_moth(p, side):
+    # a sea moth: a little armoured fish flat as a dish, two broad wing fins spread out, a long tubed snout, a thin tail
+    # in rings; its plates polished silver like a looking glass
+    silver, plate, wing, shine = C('c8d0d8'), C('8a96a4'), C('dce4ec', 220), C('ffffff')
+    if side:
+        p.part(tube(path(lambda u: (-0.15 - 0.6 * u, 0.02 + 0.03 * u), 10), taper(10, 0.06, 0.025)), silver, lambda d, p: [p.line([(-0.2 - k * 0.1, -0.04), (-0.2 - k * 0.1, 0.08)], plate, 3, d) for k in range(6)], rim=0.03)
+        p.part([(0.0, -0.02), (-0.45, -0.2), (-0.5, -0.1), (0.05, 0.04)], wing, lambda d, p: [p.line([(0.0, 0.0), (-0.45, -0.18 + k * 0.03)], plate, 2, d) for k in range(4)], rim=0.03)
+        p.part(ell(0.15, 0.02, 0.28, 0.1), silver, lambda d, p: [p.line([(0.0 + k * 0.1, -0.08), (0.0 + k * 0.1, 0.1)], plate, 3, d) for k in range(4)] + [p.line([(0.0, -0.05), (0.3, -0.06)], shine, 4, d)], rim=0.04)
+        p.part(tube([(0.4, 0.0), (0.66, -0.04)], [0.04, 0.025]), silver, rim=0.03)
+        p.eye(0.33, -0.04, 0.025)
+    else:
+        p.part(tube(path(lambda u: (0.0, -0.15 - 0.6 * u), 10), taper(10, 0.06, 0.025)), silver, lambda d, p: [p.line([(-0.06, -0.2 - k * 0.1), (0.06, -0.2 - k * 0.1)], plate, 3, d) for k in range(6)], rim=0.03)
+        for s in (-1, 1):
+            p.part([(s * 0.1, 0.12), (s * 0.62, 0.0), (s * 0.66, -0.22), (s * 0.12, -0.12)], wing, lambda d, p, s=s: [p.line([(s * 0.12, 0.0), (s * 0.62, 0.0 - k * 0.06)], plate, 2, d) for k in range(4)], rim=0.03)
+        p.part(ell(0, 0.08, 0.17, 0.3), silver, lambda d, p: [p.line([(-0.12, -0.1 + k * 0.1), (0.12, -0.1 + k * 0.1)], plate, 3, d) for k in range(4)] + [p.line([(-0.08, -0.15), (-0.06, 0.25)], shine, 5, d)], rim=0.04)
+        p.part(tube([(0.0, 0.36), (0.0, 0.62)], [0.04, 0.025]), silver, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.1, 0.3, 0.022)
+make('Fish_Pit_MirrorCarp', mirror_sea_moth)
+
+def calliope_iguana(p, side):
+    # a vast old marine iguana with no legs drawn: a long heavy body and a long flat tail, a blunt knobbled head, a crest
+    # of gilt spikes all down its back; pale cream scales patched with gold like a carousel dragon's paintwork
+    cream, gold, knob, spike = C('f0e4c8'), C('d8a838'), C('e0d0a8'), C('e8b840')
+    rnd = __import__('random').Random(271)
+    if side: sp = path(lambda u: (-0.92 + 1.7 * u, 0.06 * math.sin(u * math.pi * 1.2)), 44)
+    else: sp = path(lambda u: (0.12 * math.sin(u * math.pi * 1.2), -0.92 + 1.7 * u), 44)
+    rr = [0.015 + 0.15 * min(1.0, u * 1.8) ** 1.2 * (1 - 0.3 * max(0.0, u - 0.82) / 0.18) for u in [i / 43.0 for i in range(44)]]
+    if side:
+        for i in range(6, 40, 2):
+            x, y = sp[i]
+            h = 0.08 + 0.08 * min(1.0, i / 25.0)
+            p.part([(x - 0.05, y - rr[i] + 0.03), (x + 0.01, y - rr[i] - h), (x + 0.05, y - rr[i] + 0.03)], spike, rim=0.02)
+    else:
+        for i in range(6, 40, 2):
+            x, y = sp[i]
+            for s2 in (-1, 1):
+                p.line([(x + s2 * rr[i] * 0.8, y), (x + s2 * (rr[i] + 0.07), y + 0.03)], OL, 11)
+                p.line([(x + s2 * rr[i] * 0.8, y), (x + s2 * (rr[i] + 0.065), y + 0.03)], spike, 6)
+    patches = [(sp[i][0] + rnd.uniform(-0.03, 0.03), sp[i][1] + rnd.uniform(-0.03, 0.03)) for i in range(8, 40, 3)]
+    def deco(d, p):
+        for x, y in patches: p.dot(x, y, 0.05, gold, d)
+        for i in range(4, 42, 2): p.dot(sp[i][0], sp[i][1] + (rr[i] * 0.4 if side else 0), 0.012, knob, d)
+        if not side:
+            for i in range(6, 40, 2): p.dot(sp[i][0], sp[i][1], 0.022, spike, d)
+    p.part(tube(sp, rr), cream, deco, rim=0.04)
+    hx, hy = sp[-1]
+    if side:
+        p.part(ell(hx + 0.04, hy + 0.0, 0.17, 0.12, 0.1, bump=lambda a: 1 + 0.06 * math.sin(a * 8)), cream, lambda d, p: [p.dot(hx + 0.02 + k * 0.03, hy - 0.07, 0.014, knob, d) for k in range(3)], rim=0.04)
+        p.eye(hx + 0.04, hy - 0.04, 0.02, C('c03020'))
+        p.dot(hx + 0.12, hy - 0.02, 0.012, OL)
+        p.line([(hx + 0.04, hy + 0.04), (hx + 0.13, hy + 0.03)], OL, 3)
+    else:
+        p.part(ell(hx, hy + 0.04, 0.14, 0.17, 0, bump=lambda a: 1 + 0.06 * math.sin(a * 8)), cream, lambda d, p: [p.dot(hx + k * 0.03, hy + 0.04, 0.014, knob, d) for k in (-1, 0, 1)], rim=0.04)
+        for s in (-1, 1): p.eye(hx + s * 0.07, hy + 0.04, 0.018, C('c03020'))
+make('Fish_Pit_CalliopeWhale', calliope_iguana, 0.5)

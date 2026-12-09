@@ -1,44 +1,44 @@
 // THE DROWNED FAIRGROUND (round 700), a stratum below the unbottom. A fairground sunk whole with the lights still on:
 // a carousel of painted horses on twisted brass poles (OS_PitFeature_Galloper) that is the whole floor, turning so
 // slowly it hardly moves, stalls with striped canopies, a big wheel turning in the current, and a steam organ playing
-// three notes over and over. By day candyfloss jellies drift in pink clouds, hoopla crabs walk about with their claws
-// up, and dodgem rays bump into everything; at night ghost-train eels come out of the dark into a diver's face, mirror
-// carp hang everywhere showing the divers themselves, and the barker shark (it hunts divers) circles the stalls. Very
-// rarely, the calliope whale, whose breath plays the organ.
+// three notes over and over. By day candyfloss coral drifts in pink clouds, hoopla penguins waddle about with their
+// flippers out, and dodgem porcupinefish bump into everything; at night ghost-train olms come out of the dark into a
+// diver's face, mirror sea moths hang everywhere showing the divers themselves, and the barker cormorant (it hunts
+// divers) circles the stalls. Very rarely, the calliope iguana, whose snort plays the organ.
 //  - THE CAROUSEL (round 700). A diver who stays by a carousel horse (within Reach) Looks looks running, by day, rides
 //    it: joy (Ride), "rode the drowned carousel" (+4, stacking to three at half), one ride per horse a dive (ridden).
 //    At night the horses go round on their own, empty, and nobody can get on (toldFair, once a dive).
-//  - HOOPLA (round 701). By day a diver within RingReach of a living hoopla crab throws rings at it, a ring a look
-//    (Hoopla); each lands with chance RingLands, and at most Throws a go. A ring over the crab wins the fairground's
+//  - HOOPLA (round 701). By day a diver within RingReach of a living hoopla penguin throws rings at it, a ring a look
+//    (Hoopla); each lands with chance RingLands, and at most Throws a go. A ring over the penguin wins the fairground's
 //    prize, a goldfish in a bag (OS_PitGoldfish), once a dive each (hooplaWon); the goldfish keeps the day it was won
 //    (CompPitGoldfish) and goes on going round its bag at home.
-//  - CANDYFLOSS FOR AFTERS (round 702, Afters, from SushiBar's review). Candyfloss jelly stocked within the bar's
+//  - CANDYFLOSS FOR AFTERS (round 702, Afters, from SushiBar's review). Candyfloss coral stocked within the bar's
 //    reach is served for afters, spun up on a stick (+0.15); and a goldfish in a bag on the counter, going round,
 //    is something to look at while waiting (+0.05).
-//  - THE CALLIOPE WHALE ALIVE (round 703, Calliope). While it is on the layer its breath plays the steam organ
+//  - THE CALLIOPE IGUANA ALIVE (round 703, Calliope). While it is on the layer its breath plays the steam organ
 //    properly, whole tunes: the carousel turns for riders at night as well as by day, and a ride needs only one look;
-//    the barker sharks stop circling to listen (stunned Listen ticks each look); and a few times a dive (TuneChance a
+//    the barker cormorants stop circling to listen (stunned Listen ticks each look); and a few times a dive (TuneChance a
 //    look, Tunes at most) a whole tune comes out, and every colonist on the layer gets TuneJoy. A letter the first time.
-//  - THE STEAM ORGAN (round 704). The calliope whale butchered gives up its blowhole, a brass-ringed pipe that plays
+//  - THE STEAM ORGAN (round 704). The calliope iguana butchered gives up its nose-pipe, a brass-ringed pipe that plays
 //    one note when breathed through (OS_PitCalliopePipe); at home it makes a steam organ (OS_PitSteamOrgan, gated
 //    behind the pit bar like the other pit furniture). From six to nine in the evening the organ plays the fairground's
 //    tunes, and every colonist awake within Earshot gets "the steam organ's playing" (+3) and a little joy each hour.
-//  - NIGHT AT THE FAIR (round 705, Ghosts, Mirrors). A ghost-train eel coming within Boo of a diver at night makes
+//  - NIGHT AT THE FAIR (round 705, Ghosts, Mirrors). A ghost-train olm coming within Boo of a diver at night makes
 //    them jump ("jumped out of my skin", -1, once a dive each); a diver who follows one (within Follow) GhostLooks
 //    looks running has ridden the ghost train ("rode the ghost train", +4, once a dive). A diver at night among
-//    MirrorCount or more mirror carp (within MirrorReach) is in the hall of mirrors, once a dive: seven times in ten
+//    MirrorCount or more mirror sea moths (within MirrorReach) is in the hall of mirrors, once a dive: seven times in ten
 //    they laugh at themselves stretched and squashed (+2); otherwise one of the reflections is not them (-2).
 //  - THE GOLDFISH GROWS (round 706). A goldfish won at hoopla has a name (Names) from the day it is won. After
 //    Outgrow days it has outgrown its bag, and somebody puts it in a bowl: it becomes a goldfish bowl
 //    (OS_PitGoldfishBowl, minified where it was), named and remembering who won it, Beauty 15, blowing bubbles.
-//  - THE DODGEMS (round 707, Dodgems). By day a dodgem ray within BumpReach of a diver bumps them, one time in
+//  - THE DODGEMS (round 707, Dodgems). By day a dodgem porcupinefish within BumpReach of a diver bumps them, one time in
 //    BumpOdds a look: they are knocked a cell sideways ("*bonk!*", BumpJoy), and the first bump of a dive gives
-//    "bumped by a dodgem ray" (+2). And a dodgem ray within BumpReach of a barker shark bumps it too, knocking it
-//    still (SharkBonk ticks): the dodgem rays keep the sharks off the divers, mostly by accident.
+//    "bumped by a dodgem porcupinefish" (+2). And a dodgem porcupinefish within BumpReach of a barker cormorant bumps it too, knocking it
+//    still (SharkBonk ticks): the dodgem porcupinefish keep the sharks off the divers, mostly by accident.
 //  - TICKETS (round 708, Ticket). Every go at the fair pays out a ticket (OS_PitFairTicket, dropped at the diver's
 //    feet): a carousel ride, a hoopla win, the ghost train, the hall of mirrors, a first bump on the dodgems. At home,
 //    PrizeCost tickets are cashed in at once for a prize off the drowned fair's top shelf (CompUseEffect_PitTickets):
-//    a goldfish in a bag, a drowned stamp, chocolate, beer, or candyfloss jelly.
+//    a goldfish in a bag, a drowned stamp, chocolate, beer, or candyfloss coral.
 //  - THE BIG WHEEL (round 709), the finale. Once ever, when the colony has had a go at all five things (PitLog.fairGone),
 //    the big wheel stops for the last diver: "we did the whole fair" (+5) for everyone, a letter, and a carousel horse
 //    to take home (OS_PitCarouselHorse), which turns beside a playing steam organ and doubles its listeners' joy.
@@ -82,7 +82,7 @@ namespace OpenSeas
             if (whale != null)
             {
                 try { Calliope(map, mem, whale); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] the calliope whale: " + e, 81224092); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the calliope iguana: " + e, 81224092); }
                 night = false;                                  // the organ plays: the horses take riders, night or day
             }
             int looks = whale != null ? 1 : Looks;
@@ -145,7 +145,7 @@ namespace OpenSeas
             if (!mem.toldCalliope)
             {
                 mem.toldCalliope = true;
-                Find.LetterStack.ReceiveLetter("The calliope whale", "The calliope whale has come to the drowned fairground: a vast cream whale with gold patches on its back like gilt paintwork, and when it breathes, the blowhole plays. Not three notes now; whole tunes, wheezing and bright, the way a steam organ does.\n\nWhile it is here the carousel turns properly, night and day, and a diver need only climb on; " + (listening > 0 ? "the barker sharks have stopped circling and hang in the water, listening; " : "") + "and now and then it plays a whole tune, and everyone down here feels it.", LetterDefOf.PositiveEvent, new LookTargets(whale));
+                Find.LetterStack.ReceiveLetter("The calliope iguana", "The calliope iguana has come to the drowned fairground: a vast old marine iguana, cream and gilt like a carousel dragon, and when it snorts, its nose plays. Not three notes now; whole tunes, wheezing and bright, the way a steam organ does.\n\nWhile it is here the carousel turns properly, night and day, and a diver need only climb on; " + (listening > 0 ? "the barker cormorants have stopped circling and hang in the water, listening; " : "") + "and now and then it plays a whole tune, and everyone down here feels it.", LetterDefOf.PositiveEvent, new LookTargets(whale));
             }
             if (mem.tunes >= Tunes || !Rand.Chance(TuneChance)) return;
             mem.tunes++;
@@ -153,7 +153,7 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + TuneJoy);
             MoteMaker.ThrowText(whale.DrawPos, map, "*a whole tune*", 4f);
-            Messages.Message("The calliope whale breathed out long and slow, and the whole drowned fairground heard " + tune + ", start to finish, on the steam organ. Everybody down here stopped what they were doing for it.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The calliope iguana snorted long and slow, and the whole drowned fairground heard " + tune + ", start to finish, on the steam organ. Everybody down here stopped what they were doing for it.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string EelDef = "Fish_Pit_GhostTrainEel", CarpDef = "Fish_Pit_MirrorCarp";
@@ -204,7 +204,7 @@ namespace OpenSeas
                 mem.ghostRode.Add(id);
                 PitThoughts.Give(p, "OS_PitThought_GhostTrain", 1);
                 Ticket(p, "ghost train");
-                Messages.Message(p.LabelShort + " has followed a ghost-train eel through the drowned fairground in the dark, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side shrieking with laughter. That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has followed a ghost-train olm through the drowned fairground in the dark, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side shrieking with laughter. That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -224,8 +224,8 @@ namespace OpenSeas
                 Ticket(p, "hall of mirrors");
                 MoteMaker.ThrowText(p.DrawPos, map, laugh ? "*ha!*" : "*...who's that?*", 3f);
                 Messages.Message(laugh
-                    ? p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched tall and thin, or squashed short and wide, or with a head like a pumpkin. " + p.LabelShort + " is laughing so hard the helmet's fogging up."
-                    : p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched and squashed. Except one. In one of them there's someone else, standing just where " + p.LabelShort + " is standing, looking back. Then the carp turns, and it's gone.",
+                    ? p.LabelShort + " is in among the mirror sea moths in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched tall and thin, or squashed short and wide, or with a head like a pumpkin. " + p.LabelShort + " is laughing so hard the helmet's fogging up."
+                    : p.LabelShort + " is in among the mirror sea moths in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched and squashed. Except one. In one of them there's someone else, standing just where " + p.LabelShort + " is standing, looking back. Then the carp turns, and it's gone.",
                     new LookTargets(p), laugh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
@@ -268,7 +268,7 @@ namespace OpenSeas
                 mem.bumped.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Dodgem");
                 Ticket(p, "dodgems");
-                Messages.Message("A dodgem ray has slid up to " + p.LabelShort + " in the drowned fairground and bumped right into them, bonk, on purpose, and slid off, and come back round for another go. The dodgem rays bump everything: divers, each other, and, now and then, a barker shark, which doesn't like it at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A dodgem porcupinefish has bumbled up to " + p.LabelShort + " in the drowned fairground and bumped right into them, bonk, on purpose, and puffed up round, and gone off, and come back round for another go. The dodgem porcupinefish bump everything: divers, each other, and, now and then, a barker cormorant, which doesn't like it at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -337,7 +337,7 @@ namespace OpenSeas
             if (Near(bar, JellyDef))
             {
                 stars += JellyStars;
-                why += ", and for afters candyfloss jelly from the drowned fairground, spun up pink on a stick, which was gone the moment it touched the tongue, sweet and then salt";
+                why += ", and for afters candyfloss coral from the drowned fairground, spun up pink on a stick, which was gone the moment it touched the tongue, sweet and then salt";
             }
             if (Near(bar, GoldfishDef))
             {
@@ -386,12 +386,12 @@ namespace OpenSeas
                 if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = p.LabelShort; c.name = CompPitGoldfish.Names[Rand.Range(0, CompPitGoldfish.Names.Length)]; }
                 GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
                 Ticket(p, "hoopla");
-                Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla crab in the drowned fairground, and it went right over, and the crab stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla penguin in the drowned fairground, and it went right over, and the penguin stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
     }
 
-    // the steam organ at home, made from the calliope whale's blowhole (round 704)
+    // the steam organ at home, made from the calliope iguana's nose-pipe (round 704)
     public class Building_PitSteamOrgan : Building
     {
         public const float Earshot = 12f, Joy = 0.04f;
@@ -563,7 +563,7 @@ namespace OpenSeas
                 else
                 {
                     string[] defs = { "Chocolate", "Beer", PitFair.JellyDef };
-                    string[] words = { "a box of chocolates", "a crate of beer", "a stick of candyfloss jelly" };
+                    string[] words = { "a box of chocolates", "a crate of beer", "a stick of candyfloss coral" };
                     ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defs[k - 2]);
                     if (d != null) { prize = ThingMaker.MakeThing(d); prize.stackCount = Math.Min(d.stackLimit, k == 4 ? 4 : 6); }
                     what = words[k - 2];

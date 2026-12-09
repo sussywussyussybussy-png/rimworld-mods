@@ -116,6 +116,13 @@ namespace OpenSeas
             { "Fish_Pit_DeadLetterShark", Shock },           // an electric ray's shock
             { "Fish_Pit_InkwellSnail", ShellUp },            // a fanworm into its tube
             { "Fish_Pit_Postmaster", Curious },              // a pelican with something for a diver
+            // the drowned fairground (redesign 10)
+            { "Fish_Pit_CandyflossJelly", Shed },            // a tuft of soft coral comes away
+            { "Fish_Pit_HooplaCrab", Curious },              // a penguin comes to see what a diver has got
+            { "Fish_Pit_DodgemRay", Spines },                // a porcupinefish puffed up
+            { "Fish_Pit_GhostTrainEel", Alarm },             // the olms turn and go
+            { "Fish_Pit_BarkerShark", Grip },                // a cormorant's hooked beak holds
+            { "Fish_Pit_MirrorCarp", Dazzle },               // a sea moth flashes like a mirror
         };
 
         public static int Of(Thing t)

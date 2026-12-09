@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 65 of 627.
+Done: 72 of 627.
 
 ### bonyfish (75)
 
@@ -82,7 +82,7 @@ Done: 65 of 627.
 - [x] Fish_Pit_Lensfish (redesigned)
 - [x] Fish_Pit_CradleFry (redesigned)
 - [x] Fish_Pit_Stampfish (redesigned)
-- [ ] Fish_Pit_MirrorCarp
+- [x] Fish_Pit_MirrorCarp (redesigned)
 - [ ] Fish_Pit_KeeperWrasse
 - [ ] Fish_Pit_WhistleFish
 - [ ] Fish_Pit_FoghornCod
@@ -125,7 +125,7 @@ Done: 65 of 627.
 - [ ] Fish_Pit_CurtainJelly
 - [ ] Fish_Pit_GhostLightJelly
 - [x] Fish_Pit_MobileJelly (redesigned)
-- [ ] Fish_Pit_CandyflossJelly
+- [x] Fish_Pit_CandyflossJelly (redesigned)
 - [ ] Fish_Pit_LensJelly
 - [ ] Fish_Pit_BathingCapJelly
 - [ ] Fish_Pit_DomeJelly
@@ -271,7 +271,7 @@ Done: 65 of 627.
 - [x] Fish_Pit_CometEel (redesigned)
 - [x] Fish_Pit_LullabyEel (redesigned)
 - [x] Fish_Pit_SealingWaxEel (redesigned)
-- [ ] Fish_Pit_GhostTrainEel
+- [x] Fish_Pit_GhostTrainEel (redesigned)
 - [ ] Fish_Pit_BarsEel
 - [ ] Fish_Pit_CoalEel
 - [ ] Fish_Pit_StairEel
@@ -306,7 +306,7 @@ Done: 65 of 627.
 - [x] Fish_Pit_OrreryCrab (redesigned)
 - [x] Fish_Pit_RattleCrab (redesigned)
 - [x] Fish_Pit_FrankingCrab (redesigned)
-- [ ] Fish_Pit_HooplaCrab
+- [x] Fish_Pit_HooplaCrab (redesigned)
 - [ ] Fish_Pit_PeanutCrab
 - [ ] Fish_Pit_PorterCrab
 - [ ] Fish_Pit_DeckchairCrab
@@ -493,7 +493,7 @@ Done: 65 of 627.
 - [x] Fish_Pit_PendulumRay (redesigned)
 - [x] Fish_Pit_ChartRay (redesigned)
 - [x] Fish_Pit_EnvelopeRay (redesigned)
-- [ ] Fish_Pit_DodgemRay
+- [x] Fish_Pit_DodgemRay (redesigned)
 - [ ] Fish_Pit_SawdustFlounder
 - [ ] Fish_Pit_SignalRay
 - [ ] Fish_Pit_BeamRay
@@ -634,7 +634,7 @@ Done: 65 of 627.
 - [x] Fish_Pit_EclipseShark (redesigned)
 - [x] Fish_Pit_BogeyShark (redesigned)
 - [x] Fish_Pit_DeadLetterShark (redesigned)
-- [ ] Fish_Pit_BarkerShark
+- [x] Fish_Pit_BarkerShark (redesigned)
 - [ ] Fish_Pit_TigerShark
 - [ ] Fish_Pit_GuardShark
 - [ ] Fish_Pit_DrainShark
@@ -688,7 +688,7 @@ Done: 65 of 627.
 - [ ] Fish_Pit_BlueWhale
 - [x] Fish_Pit_UnclaimedWhale (redesigned)
 - [ ] Fish_Pit_Diva
-- [ ] Fish_Pit_CalliopeWhale
+- [x] Fish_Pit_CalliopeWhale (redesigned)
 - [ ] Fish_Pit_NightMail
 - [ ] Fish_Pit_CraterWhale
 - [ ] Fish_Pit_WallflowerWhale

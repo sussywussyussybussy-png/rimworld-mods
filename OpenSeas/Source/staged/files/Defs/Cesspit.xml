@@ -1487,12 +1487,12 @@
     <stages>
       <li>
         <label>jumped out of my skin</label>
-        <description>Something pale came out of the dark at me at the drowned fairground, right up to my face plate. It was an eel. I know it was an eel. My heart's still going.</description>
+        <description>Something pale came out of the dark at me at the drowned fairground, right up to my face plate. It was a sort of white salamander. I know that now. My heart's still going.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
       <li>
         <label>rode the ghost train</label>
-        <description>I followed a ghost eel all the way round the drowned fairground in the dark, with things coming at me, and I screamed, and I laughed, and I'd go again.</description>
+        <description>I followed a ghost-train olm all the way round the drowned fairground in the dark, with things coming at me, and I screamed, and I laughed, and I'd go again.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -1520,8 +1520,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>bumped by a dodgem ray</label>
-        <description>A great red ray came sliding up and bumped me, on purpose, and went off and came back and did it again. I bumped it back. We were at it for ages.</description>
+        <label>bumped by a dodgem</label>
+        <description>A great red porcupinefish came bumbling up and bumped me, on purpose, and puffed up like a ball, and went off and came back and did it again. I bumped it back. We were at it for ages.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -4767,7 +4767,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitSteamOrgan</defName>
     <label>steam organ</label>
-    <description>A fairground organ built round a calliope whale's blowhole: a painted case, red and gold, with a row of brass pipes along the top and two little carved figures that strike bells. From six in the evening until nine it plays the tunes the whale played at the bottom of the sea, wheezing and bright.\n\nEveryone awake within earshot cheers up, and enjoys it; twice as much with a carousel horse turning beside it.</description>
+    <description>A fairground organ built round a calliope iguana's nose-pipe: a painted case, red and gold, with a row of brass pipes along the top and two little carved figures that strike bells. From six in the evening until nine it plays the tunes the whale played at the bottom of the sea, wheezing and bright.\n\nEveryone awake within earshot cheers up, and enjoys it; twice as much with a carousel horse turning beside it.</description>
     <thingClass>OpenSeas.Building_PitSteamOrgan</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSteamOrgan</texPath>
@@ -9669,8 +9669,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CandyflossJelly</defName>
-    <label>candyfloss jelly</label>
-    <description>A soft pink jelly, frilled and fluffy at the rim like spun sugar, that drifts over the drowned fairground by day in clouds, snagging on the carousel's poles.\n\nFound nowhere but the cesspit. It dissolves on the tongue and is gone; sweet, then salt. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <label>candyfloss coral</label>
+    <description>A puff of soft coral, pink and fluffy as spun sugar, its thousand little polyps open like a cloud, that has let go of its rock and drifts over the drowned fairground by day in clouds, snagging on the carousel's poles. Grab at one and a tuft comes away in your hand, and the rest drifts on.\n\nFound nowhere but the cesspit. It dissolves on the tongue and is gone; sweet, then salt. Found nowhere but the drowned fairground, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandyflossJelly</texPath>
     </graphicData>
@@ -9681,8 +9681,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HooplaCrab</defName>
-    <label>hoopla crab</label>
-    <description>A knobbly red crab, its back crusted with yellow and bright-coloured knobs like the prizes on a stall's top shelf, that walks the drowned fairground by day with its claws up, as if it were about to throw something and win.\n\nFound nowhere but the cesspit. Sweet and rich; everybody's a winner. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <label>hoopla penguin</label>
+    <description>A small round penguin, black and white, with a crest of bright tufts over its eyes, yellow and red and blue, like the prizes on a stall's top shelf, that waddles about the drowned fairground by day with its flippers out, as if it were about to throw something and win. It comes up to divers to see what they have got.\n\nFound nowhere but the cesspit. Rich and dark; everybody's a winner. Found nowhere but the drowned fairground, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HooplaCrab</texPath>
     </graphicData>
@@ -9693,8 +9693,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DodgemRay</defName>
-    <label>dodgem ray</label>
-    <description>A broad glossy ray, cherry red with pale silver spots like a fairground car's chrome, that slides about the drowned fairground by day and bumps into everything, and everyone, on purpose.\n\nFound nowhere but the cesspit. Firm and sweet; it fights the fork. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <label>dodgem porcupinefish</label>
+    <description>A big glossy porcupinefish, cherry red with pale silver spots like a fairground car's chrome, with great round eyes, that bumbles about the drowned fairground by day and bumps into everything, and everyone, on purpose, and puffs up round as a ball when it does, all its spines standing up. Hit it and you hit the spines.\n\nFound nowhere but the cesspit. Firm and sweet, once the spines are off; it fights the fork. Found nowhere but the drowned fairground, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DodgemRay</texPath>
     </graphicData>
@@ -9705,8 +9705,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GhostTrainEel</defName>
-    <label>ghost-train eel</label>
-    <description>A long pale eel, nearly white, with faint grey bands and a crest of little pale spines down its back, that winds out of the dark at the drowned fairground at night and right up into a diver's face, and then away.\n\nFound nowhere but the cesspit. White, firm and cold; it makes you jump. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <label>ghost-train olm</label>
+    <description>A long pale olm, nearly white, a blind cave salamander with no eyes to speak of and three little pink feathered gills on each side of its head, that winds out of the dark at the drowned fairground at night and right up into a diver's face, and then away. Hurt one and the others turn and go.\n\nFound nowhere but the cesspit. White, firm and cold; it makes you jump. Found nowhere but the drowned fairground, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostTrainEel</texPath>
     </graphicData>
@@ -9717,8 +9717,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BarkerShark</defName>
-    <label>barker shark</label>
-    <description>A red shark, cream beneath, that circles the drowned fairground's stalls at night and comes in, mouth open, at anyone who stops to look. It hunts divers.\n\nFound nowhere but the cesspit. Red, firm and strong; roll up, roll up. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <label>barker cormorant</label>
+    <description>A great black cormorant with a red throat pouch and a long hooked beak, that circles the drowned fairground's stalls at night, swimming with its wings, croaking like somebody calling roll up, roll up, and comes in, beak open, at anyone who stops to look. It hunts divers, and what its beak gets hold of it holds.\n\nFound nowhere but the cesspit. Dark, firm and strong; roll up, roll up. Found nowhere but the drowned fairground, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarkerShark</texPath>
     </graphicData>
@@ -9729,8 +9729,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MirrorCarp</defName>
-    <label>mirror carp</label>
-    <description>A sleek silver fish polished like a looking glass, that hangs in the drowned fairground at night by the dozen, so that a diver sees themselves everywhere, stretched and squashed.\n\nFound nowhere but the cesspit. Mild and sweet; it tastes like you. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <label>mirror sea moth</label>
+    <description>A little sea moth, an armoured fish no longer than a hand, flat as a dish, with two broad wing fins and a long snout, its plates polished silver like a looking glass, that hangs in the drowned fairground at night by the dozen, so that a diver sees themselves everywhere, stretched and squashed. Hurt one and it flashes like a mirror in the sun.\n\nFound nowhere but the cesspit. Mild and sweet; it tastes like you. Found nowhere but the drowned fairground, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorCarp</texPath>
     </graphicData>
@@ -9741,8 +9741,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CalliopeWhale</defName>
-    <label>calliope whale</label>
-    <description>A vast pale cream whale, its back patched gold like gilt paintwork, that very rarely comes to the drowned fairground. When it breathes, the blowhole plays, a wheezing steam-organ tune, and every carousel in the place starts to turn.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the drowned fairground, very rarely, below the unbottom.</description>
+    <label>calliope iguana</label>
+    <description>A vast old marine iguana, longer than a cart, crested all down its back, its scales pale cream patched with gold like the gilt paintwork on a carousel dragon, that very rarely comes to the drowned fairground. When it snorts out the salt through its nose, the nose plays, a wheezing steam-organ tune, and every carousel in the place starts to turn.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the drowned fairground, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CalliopeWhale</texPath>
     </graphicData>
@@ -15328,7 +15328,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitGoldfish</defName>
     <label>goldfish in a bag</label>
-    <description>A little orange goldfish in a clear bag of water knotted at the top, the prize for a ring over a hoopla crab at the drowned fairground. Nobody knows what water it is in, at the bottom of the sea, or how it stays in the bag. It goes round and round.\n\nNice to have about the place. Left out somewhere for a month, it outgrows the bag, and gets a bowl.</description>
+    <description>A little orange goldfish in a clear bag of water knotted at the top, the prize for a ring over a hoopla penguin at the drowned fairground. Nobody knows what water it is in, at the bottom of the sea, or how it stays in the bag. It goes round and round.\n\nNice to have about the place. Left out somewhere for a month, it outgrows the bag, and gets a bowl.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitGoldfish</texPath>
@@ -15355,11 +15355,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
-  <!-- round 704: the calliope whale's blowhole (PitKeepsakes, PitFair) -->
+  <!-- round 704: the calliope iguana's nose-pipe (PitKeepsakes, PitFair) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitCalliopePipe</defName>
     <label>calliope pipe</label>
-    <description>The blowhole of a calliope whale, cleaned out: a short curved pipe of pale bone, ringed with something like brass where it met the skin. Breathe through it and it plays one note, bright and wheezing, the note a steam organ plays.\n\nWith steel and some work, it is the heart of a steam organ.</description>
+    <description>The salt-pipe from inside a calliope iguana's snout, cleaned out: a short curved pipe of pale bone, ringed with something like brass where it met the nostril. Breathe through it and it plays one note, bright and wheezing, the note a steam organ plays.\n\nWith steel and some work, it is the heart of a steam organ.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitCalliopePipe</texPath>
@@ -15383,7 +15383,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitFairTicket</defName>
     <label>fair ticket</label>
-    <description>A little red paper ticket from the drowned fairground, soft from the water, printed ADMIT ONE and numbered. One comes out for every go at the fair: a ride on the carousel, a ring over a hoopla crab, the ghost train, the hall of mirrors, the dodgems.\n\nTen in one stack can be cashed in, at home, for a prize off the top shelf.</description>
+    <description>A little red paper ticket from the drowned fairground, soft from the water, printed ADMIT ONE and numbered. One comes out for every go at the fair: a ride on the carousel, a ring over a hoopla penguin, the ghost train, the hall of mirrors, the dodgems.\n\nTen in one stack can be cashed in, at home, for a prize off the top shelf.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFairTicket</texPath>
