@@ -37,6 +37,10 @@
 //    once a dive for each jelly (poleUsed), wraps the hunter in its stripes and takes it up the pole with it, round and
 //    round and up for ever, never getting anywhere: its hunt is over (RecoverFromState) and it is stunned PoleStun.
 //    ErrorOnce 81224198.
+//  - NEXT! (round 888). A diver who has had their haircut this dive and sits by a chair ChairLooks looks again
+//    after getting up and going away from it first (turnNear), once a dive (turned), is spun round in it to face the other way, and the snipping starts again from
+//    the back, where the barber left off when the shop went under: a second haircut, a fresh style if any
+//    (Haircut with again), so that a dive can bring the colony two styles nearer the last customer.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -110,6 +114,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
             if (chairs.Count == 0) return;
+            Next(map, mem, chairs);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.cutFor.Contains(p.thingIDNumber)) continue;
@@ -121,7 +126,8 @@ namespace OpenSeas
                 if (n < ChairLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*snip snip*", 3f); continue; }
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
-                Haircut(p, c, map);
+                mem.turnNear[p.thingIDNumber] = -1;     // they must get up and come back for a second cut (round 888)
+                Haircut(p, c, map, false);
             }
         }
 
@@ -355,7 +361,27 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Styles.Length);
         }
 
-        static void Haircut(Pawn p, Thing chair, Map map)
+        // ---------------------------------------------------------------- next! (round 888)
+        static void Next(Map map, PitMapMemory mem, List<Thing> chairs)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || !mem.cutFor.Contains(id) || mem.turned.Contains(id)) continue;
+                Thing c = Near(chairs, p.Position, Reach);
+                if (c == null) { mem.turnNear.Remove(id); continue; }
+                int n;
+                mem.turnNear.TryGetValue(id, out n);
+                if (n < 0) continue;                    // still in the chair from the first cut
+                mem.turnNear[id] = ++n;
+                if (n < ChairLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*next!*", 3f); continue; }
+                mem.turnNear.Remove(id);
+                mem.turned.Add(id);
+                Haircut(p, c, map, true);
+            }
+        }
+
+        static void Haircut(Pawn p, Thing chair, Map map, bool again)
         {
             int i = Pick();
             PitLog log = PitLog.Get;
@@ -370,7 +396,10 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_FreshCut");
             MoteMaker.ThrowText(chair.DrawPos, map, "*" + Style(i) + "*", 4f);
-            Messages.Message(p.LabelShort + " sat down in one of the cracked red chairs of the drowned barber's shop to rest a moment, and it tipped back by itself, and a sheet settled over them, and there was a great deal of snipping from nobody at all, all round their head, for a long time. When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            string how = again
+                ? "Somebody, nobody, called \"Next!\" in the drowned barber's shop, and the chair " + p.LabelShort + " had already had their hair cut in spun them round by itself to face the other way, and the snipping started again from the back, where the barber left off when the shop went under, for a long time."
+                : p.LabelShort + " sat down in one of the cracked red chairs of the drowned barber's shop to rest a moment, and it tipped back by itself, and a sheet settled over them, and there was a great deal of snipping from nobody at all, all round their head, for a long time.";
+            Messages.Message(how + " When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // A new hairstyle that suits them, at random; false if there was none to give.
