@@ -9,6 +9,10 @@
 //    sets it in the kiln and fires it at last, for whoever ordered it. FireJoy recreation and OS_PitThought_Fired (+3).
 //    The first pot the colony ever fires, smoke comes out of the top of the cold kiln, once, in a ring.
 //    ErrorOnce 81224300 (the tick hook in PitHunt).
+//  - Glazed (round 1041). By day a diver who comes within GlazeReach of a glaze snail, once a dive each (glazedBy), walks
+//    through the hard shining trail it leaves and comes out glazed, like a pot out of the kiln: OS_PitGlazed for a good
+//    while (comfortable over a much wider range of temperatures, the heat and the cold not getting in). It lasts long
+//    enough to come home with. ErrorOnce 81224301.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +25,8 @@ namespace OpenSeas
         public const string Key = "Pottery", KilnDef = "OS_PitFeature_BottleKiln", Floor = "OS_PitPotteryBrick", WhaleDef = "Fish_Pit_BottleKilnWhale";
         public const float Reach = 2.5f, FireJoy = 0.15f;
         public const int FireLooks = 2;
+        public const string GlazeDef = "Fish_Pit_GlazeSnail", GlazedDef = "OS_PitGlazed";
+        public const float GlazeReach = 1.5f;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -51,6 +57,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow()) Glaze(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -67,6 +74,27 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- glazed (round 1041)
+        static void Glaze(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(GlazedDef);
+            if (hd == null) return;
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.glazedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, GlazeDef); if (snails.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, GlazeReach)) { c = snails[i]; break; }
+                if (c == null) continue;
+                mem.glazedBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Glaze: " + e, 81224301); } catch { } }
+                MoteMaker.ThrowText(p.DrawPos, map, "*glazed*", 4f);
+                Messages.Message(p.LabelShort + " walked through the trail a glaze snail had left across the brick floor of the drowned pottery, hard and shining and blue-green, and came out the other side glazed all over, thin as an eggshell, like a pot out of the kiln. For a good while the heat and the cold will not get in.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -21206,6 +21206,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1040: the drowned pottery (PitPottery) -->
+  <HediffDef>
+    <defName>OS_PitGlazed</defName>
+    <label>glazed</label>
+    <description>This one walked through a glaze snail's trail in the drowned pottery and came out glazed all over, thin as an eggshell and shining blue-green, like a pot out of the kiln. The heat and the cold do not get in. It will craze and flake off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.6, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-12</ComfyTemperatureMin>
+          <ComfyTemperatureMax>12</ComfyTemperatureMax>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BottleKiln</defName>
     <label>drowned bottle kiln</label>
