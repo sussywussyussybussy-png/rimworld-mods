@@ -17861,4 +17861,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GuestBook</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>signed in</label>
+        <description>The guest book at the drowned hotel's front desk had my name in it already, in a hand that was not mine, as if I had been expected. In good company, then.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>a name in the guest book</label>
+        <description>The guest book at the drowned hotel had somebody in it I lost, in their own handwriting, checked in and never checked out. So that is where they went. It looks a nice hotel.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

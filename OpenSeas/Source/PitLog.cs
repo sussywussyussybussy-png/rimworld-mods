@@ -54,6 +54,7 @@ namespace OpenSeas
         public List<string> socksOdd = new List<string>();                          // odd socks from the drowned launderette, waiting for their pair (round 780)
         public List<string> socksPaired = new List<string>();                       // socks paired at last
         public List<string> roomKeys = new List<string>();                            // room keys from the drowned hotel's front desks, ever (round 850)
+        public List<string> guestBook = new List<string>();                           // the drowned hotel's guest book, "name|room", ever (round 857)
         public bool studioPacked;                                                     // every portrait given: the photographer packed up (round 849)
         public int groupPhotos;                                                       // group photographs taken by tripod crabs (round 844)
         public int portraitsFramed;                                                   // photographs fixed and framed by darkroom cuttles (round 842)
@@ -190,6 +191,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref studioPacked, "osPitLogStudioPacked", false);
             Scribe_Collections.Look(ref roomKeys, "osPitLogRoomKeys", LookMode.Value);
             if (roomKeys == null) roomKeys = new List<string>();
+            Scribe_Collections.Look(ref guestBook, "osPitLogGuestBook", LookMode.Value);
+            if (guestBook == null) guestBook = new List<string>();
             if (portraitsTaken == null) portraitsTaken = new List<string>();
             if (loavesTasted == null) loavesTasted = new List<string>();
             if (toysWound == null) toysWound = new List<string>();

@@ -41,6 +41,11 @@
 //    once a dive (honeymooned): just married, all over again. Each gets stage 1 (+6), OS_PitThought_HoneymoonWithMe
 //    for the other (+10 opinion), a do-not-disturb sign for SuiteTicks (dndHung, which the shark respects), and the
 //    honeymoon suite's key (Room 40, SuiteRoom; into PitLog.roomKeys if the colony does not hold it yet).
+//  - THE GUEST BOOK (round 857). Ringing for service signs the diver into the guest book on the desk, in a hand not
+//    their own, with the room on their key (PitLog.guestBook, "name|room", ever). The line above theirs is the last
+//    guest the colony signed in; or, sometimes (DeadLine), the name of a colonist who died (PitStage.Mourned), in their
+//    own hand, checked in to a room and never checked out: OS_PitThought_GuestBook stage 1 (+3, they are somewhere
+//    nice), else stage 0 (+1, in good company).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -73,6 +78,7 @@ namespace OpenSeas
         public const int DoorStun = 240, SpunTicks = 2500;
         public const float WhaleReach = 5f;
         public const int SuiteTicks = 5000, SuiteRoom = 6;
+        public const float DeadLine = 0.4f;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -159,6 +165,31 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RangForService");
             MoteMaker.ThrowText(desk.DrawPos, map, "*ding*", 4f);
             Messages.Message(p.LabelShort + " rang the brass bell on the front desk of the drowned grand hotel. Ding. Nobody came, for a long time, and then a key was lying on the desk that had not been there: " + Room(i) + ", on a heavy brass fob. There is no " + Room(i) + " on the layer. But when they put their eye to the keyhole on the fob, which is not how keys work, they saw " + Inside(i) + "." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            GuestBook(p, map, Room(i));
+        }
+
+        // ---------------------------------------------------------------- the guest book (round 857)
+        static void GuestBook(Pawn p, Map map, string room)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            string above = null;
+            bool dead = false;
+            Pawn gone = Rand.Chance(DeadLine) ? PitStage.Mourned(p) : null;
+            if (gone != null)
+            {
+                above = gone.LabelShort + ", " + Room(Rand.Range(0, Rooms.Length)) + ", in their own hand, checked in and never checked out";
+                dead = true;
+            }
+            else if (log.guestBook.Count > 0)
+            {
+                string g = log.guestBook[log.guestBook.Count - 1];
+                int k = g.IndexOf('|');
+                above = k < 0 ? g : g.Substring(0, k) + ", " + g.Substring(k + 1);
+            }
+            log.guestBook.Add(p.LabelShort + "|" + room);
+            PitThoughts.Give(p, "OS_PitThought_GuestBook", dead ? 1 : 0);
+            Messages.Message("The guest book lay open on the desk. " + p.LabelShort + " was already in it, in a hand not their own, in fresh ink: " + p.LabelShort + ", " + room + ". " + (above == null ? "The line above was blank, and every line above that." : "On the line above: " + above + ".") + (dead ? " So that is where they went. It looks a nice hotel." : "") + " (" + log.guestBook.Count + " guests signed in.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- ringing twice (round 854)
