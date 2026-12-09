@@ -192,12 +192,12 @@ What it means for the build:
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home),
     the drowned tailor's shop (900, built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; 908 the bolt whale unrolling, a length of cloth by every diver and a suit hung up for each;
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home), and next **the drowned bandstand**
-    (910, being built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; still to come: out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
+    (910, being built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; still to come: out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
     chairs facing it on grass gone to weed, music stands with their sheet music still clipped on and lifting in the current, a park keeper's hut,
     flower beds, and a little lake with a boathouse; by day cornet crabs with brass bells for shells, a sheet-music jelly ruled with staves, and a
     park-bench snail; by night a baton squid, a cymbal cuttle and the tuba shark, which hunts to the oom-pah; very rarely the euphonium whale.
     Ideas: sixteen tunes the band plays that the colony learns one by one, a request slipped to the band, the interval, the
-    sheet music that a diver can take home and play, the park keeper locking the gates at dusk, finished at 919 with the band's last tune, and a
+    sheet music that a diver can take home and play, finished at 919 with the band's last tune, and a
     music stand or a little bandstand bell for home).
     Strike as built and add more.
 
@@ -1069,6 +1069,8 @@ What it means for the build:
 - The cornet crabs' fanfare. The euphonium whale's song that makes everyone sit down. The finale at 919: The Last Tune.
 - The interval: the band stops and everyone sits down. The park keeper locks the gates at dusk. The cornet crabs' fanfare for a diver.
 - The euphonium whale's song that makes everyone sit down. The boathouse. The finale at 919: The Last Tune.
+- The interval: the band stops and everyone sits down. The cornet crabs' fanfare for a diver. The euphonium whale's song that makes everyone sit down.
+- The boathouse on the little lake. The finale at 919: The Last Tune, and a little bandstand for home.
 
 ## Done
 
@@ -2911,3 +2913,7 @@ Oom-pah: the tuba shark hunts to an oom-pah it can't stop making. When a hunting
 ### Round 914, Sheet music
 Sheet music: by day a sheet-music jelly settles on a nearby diver for a moment and slides off, leaving a damp page of band music (the second cornet part). Once a dive per diver.
 The colony learns that tune from the page (new ones first), so it counts towards the sixteen. The page (OS_PitSheetMusic, new art) goes in the diver's pocket to take home and sell or keep.
+
+### Round 915, Closing time
+Closing time: once a dive at 19:00, if a diver is on the layer, an unseen park keeper goes round blowing a whistle and rattling keys, and the gates clang shut. Every hunt on the layer ends.
+For about an in-game hour afterwards nothing starts a new hunt in the park. Everyone there gets mood +2 for being locked in a park after dark.

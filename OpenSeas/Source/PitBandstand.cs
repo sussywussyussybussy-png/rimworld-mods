@@ -25,6 +25,11 @@
 //    (sheetGiven), has the jelly settle on them for a moment and slide off again, and leave behind it a page of sheet
 //    music, the part for second cornet, damp and a little foxed: one of Tunes, one the colony has not heard yet if any,
 //    which the colony learns from it (PitLog.tunesHeard), and OS_PitSheetMusic in their pocket (new art), to take home.
+//  - CLOSING TIME (round 915). Once a dive (gatesLocked), at GatesHour, if a diver is on the layer, the park keeper,
+//    whom nobody sees, goes round blowing his whistle and rattling his keys and locks the gates, and there is to be no
+//    nonsense in the park after closing: every hunt on the layer ends (RecoverFromState), and for GatesTicks nothing
+//    starts one (gatesUntil; PitBandstand.GatesShut, a hush in PitHunt). OS_PitThought_LockedIn (+2), for being locked
+//    in the park after dark, which everyone always wanted to be. ErrorOnce 81224211.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +52,7 @@ namespace OpenSeas
         public const float OompahHear = 16f;
         public const string JellyDef = "Fish_Pit_SheetMusicJelly", SheetDef = "OS_PitSheetMusic";
         public const float PageReach = 1.5f;
+        public const int GatesHour = 19, GatesTicks = 2500;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -81,6 +87,7 @@ namespace OpenSeas
             InTime(map, mem);
             Oompah(map, mem);
             SheetMusic(map, mem);
+            if (!mem.gatesLocked) Gates(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -240,6 +247,37 @@ namespace OpenSeas
                 MoteMaker.ThrowText(j.DrawPos, map, "*a page*", 4f);
                 Messages.Message("A sheet-music jelly drifted down onto " + p.LabelShort + " in the drowned park and settled on them for a moment, like a page blown off a music stand, and slid off again; and it left behind it a real page, damp and a little foxed, the part for second cornet of " + Tune(k) + ", " + What(k) + ". " + (isNew ? "Nobody in the colony had heard it before; now somebody can hum it. (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "The colony knows that one already, but it is nice to have it written down."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- closing time (round 915)
+        static void Gates(Map map, PitMapMemory mem)
+        {
+            if (GenLocalDate.HourOfDay(map) != GatesHour) return;
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Dead) there.Add(p);
+            if (there.Count == 0) return;
+            mem.gatesLocked = true;
+            mem.gatesUntil = Find.TickManager.TicksGame + GatesTicks;
+            int ended = 0;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(a)) continue;
+                try { a.MentalState.RecoverFromState(); ended++; }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Gates: " + e, 81224211); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) { PitThoughts.Give(p, "OS_PitThought_LockedIn"); names.Add(p.LabelShort); }
+            MoteMaker.ThrowText(there[0].DrawPos, map, "*peep! peep!*", 5f);
+            Messages.Message("At closing time somebody went round the drowned park blowing a whistle, peep, peep, and rattling a great bunch of keys, though nobody saw who, and the gates clanged shut one after another all round the railings and were locked. There is to be no nonsense in the park after closing: " + (ended > 0 ? (ended == 1 ? "the one thing that was hunting stopped at once, and " : "the " + ended + " things that were hunting stopped at once, and ") : "") + "nothing will start for a while. " + string.Join(", ", names.ToArray()) + (there.Count == 1 ? " is" : " are") + " locked in the park after dark, which everyone has always wanted to be.", new LookTargets(there[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool GatesShut(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.gatesLocked && Find.TickManager.TicksGame < mem.gatesUntil;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

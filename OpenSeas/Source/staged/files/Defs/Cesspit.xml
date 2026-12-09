@@ -19701,4 +19701,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
+  <!-- round 915: locked in the drowned park after closing (PitBandstand) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LockedIn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>locked in the park</label>
+        <description>The park keeper locked the gates of a drowned park at closing time with me still inside it. I have wanted to be locked in a park after dark since I was small.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
