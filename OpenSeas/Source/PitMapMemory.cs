@@ -148,6 +148,8 @@ namespace OpenSeas
         public List<int> doughRisen = new List<int>();                          // round 837: dough jellies that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty crabs, this dive
+        public List<int> negativeTurned = new List<int>();                      // round 847: divers a negative squid has turned, this dive
+        public Dictionary<int, int> inverted = new Dictionary<int, int>();    // diver -> in negative until (tick)
         public List<int> sepiaFaded = new List<int>();                          // round 846: divers a sepia snail has crept over, this dive
         public int shutterUntil;                                                // round 845: shutter sharks see far in a flash's afterglow until (tick)
         public bool groupTaken;                                                 // round 844: the group photograph has been taken, this dive
@@ -517,6 +519,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref groupTaken, "osGroupTaken", false);
             Scribe_Values.Look(ref shutterUntil, "osShutterUntil", 0);
             Scribe_Collections.Look(ref sepiaFaded, "osSepiaFaded", LookMode.Value);
+            Scribe_Collections.Look(ref negativeTurned, "osNegativeTurned", LookMode.Value);
+            if (negativeTurned == null) negativeTurned = new List<int>();
+            Scribe_Collections.Look(ref inverted, "osInverted", LookMode.Value, LookMode.Value);
+            if (inverted == null) inverted = new Dictionary<int, int>();
             if (sepiaFaded == null) sepiaFaded = new List<int>();
             if (sepiaSeen == null) sepiaSeen = new List<int>();
             if (photoFixed == null) photoFixed = new List<int>();

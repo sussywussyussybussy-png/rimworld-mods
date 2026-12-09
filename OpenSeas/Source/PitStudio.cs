@@ -39,6 +39,11 @@
 //    creeps over the plainest thing they are wearing that has a quality (the lowest quality, Legendary excepted) and
 //    fades it to sepia: it is a step finer (quality +1), as old things are, and older (VintageWear of its hit points
 //    gone). OS_PitThought_Vintage (+1). A diver wearing nothing it can fade is only crept over.
+//  - IN NEGATIVE (round 847). At night a negative squid that comes within NegativeReach of a diver, once a dive each
+//    (negativeTurned), turns them inside out, like itself: for NegativeTicks they are a negative, dark where they were
+//    pale and pale where they were dark (inverted, diver -> until), and in the dark of the studio hunters take them for a
+//    gap in the dark and do not start after them (PitStudio.InNegative, in PitHunt), all but the shutter shark, which
+//    reads negatives. OS_PitThought_InNegative (-1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -67,6 +72,9 @@ namespace OpenSeas
         public const float ShutterSight = 2f;
         public const string SnailDef = "Fish_Pit_SepiaSnail";
         public const float SnailReach = 1.5f, VintageWear = 0.15f;
+        public const string SquidDef = "Fish_Pit_NegativeSquid";
+        public const float NegativeReach = 2f;
+        public const int NegativeTicks = 2500;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -104,6 +112,7 @@ namespace OpenSeas
             Sepia(map, mem);
             if (!mem.groupTaken) Group(map, mem);
             Vintage(map, mem);
+            Negative(map, mem);
             List<Thing> cameras = map.listerThings.ThingsOfDef(def);
             if (cameras.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -315,6 +324,40 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Vintage");
                 Messages.Message("A sepia snail crept slowly over " + p.LabelShort + "'s " + plain.def.label + " in the drowned studio, and where it went the colour went brown and cream and soft, like something in an old photograph, and when it had gone it stayed that way: older, a little worn, and somehow finer than it was (" + pq.Quality.GetLabel() + " now). Vintage.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- in negative (round 847)
+        static void Negative(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squid = PitLido.Alive(map, SquidDef);
+            if (squid.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.negativeTurned.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < squid.Count; i++) if (squid[i].Position.InHorDistOf(p.Position, NegativeReach)) { s = squid[i]; break; }
+                if (s == null) continue;
+                mem.negativeTurned.Add(p.thingIDNumber);
+                mem.inverted[p.thingIDNumber] = now + NegativeTicks;
+                PitThoughts.Give(p, "OS_PitThought_InNegative");
+                MoteMaker.ThrowText(s.DrawPos, map, "*inside out*", 4f);
+                Messages.Message("A negative squid hung in front of " + p.LabelShort + " among the drying prints in the drowned studio, black where a squid should be pale, its white eyes looking, and when it went " + p.LabelShort + " was like it: a negative of themselves, dark where they had been pale and pale where they had been dark. For an hour the things that hunt in the dark will take them for a hole in it, and pass by. All but one, that reads negatives.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // a diver in negative is a gap in the dark: no hunter but a shutter shark starts after them
+        public static bool InNegative(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp != null && fp.Fish != null && fp.Fish.defName == SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.inverted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- in the flash (round 845)

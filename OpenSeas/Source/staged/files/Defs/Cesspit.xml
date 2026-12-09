@@ -10882,7 +10882,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NegativeSquid</defName>
     <label>negative squid</label>
-    <description>A squid in reverse, black where it should be pale and pale where it should be dark, with white eyes, that comes out at night in the drowned photographer's studio and hangs in the dark among the drying prints.\n\nFound nowhere but the cesspit. Strange: sweet where it looks sour, and the other way round. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <description>A squid in reverse, black where it should be pale and pale where it should be dark, with white eyes, that comes out at night in the drowned photographer's studio and hangs in the dark among the drying prints. It turns a diver who comes close into a negative like itself, and for an hour the hunters take them for a gap in the dark, all but the shutter shark.\n\nFound nowhere but the cesspit. Strange: sweet where it looks sour, and the other way round. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NegativeSquid</texPath>
     </graphicData>
@@ -17509,6 +17509,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>vintage</label>
         <description>A snail crept over my clothes in the drowned studio and they came out faded, brown and cream, like something out of an old photograph. They look better. Everything looks better old.</description>
         <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_InNegative</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in negative</label>
+        <description>A squid in the drowned studio turned me into a negative of myself. My hands are black and my nails are white. My shadow is pale. Nothing that hunts down there could see me, and I'm not sure I could see me either.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

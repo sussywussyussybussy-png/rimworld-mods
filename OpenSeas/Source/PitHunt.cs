@@ -233,6 +233,7 @@ namespace OpenSeas
                     if (PitToyshop.Cracking(f, map)) continue;              // the nutcracker shark is busy with a nut (round 825)
                     if (PitToyshop.Escorted(d, map)) continue;              // an escort of tin soldier crabs (round 826)
                     if (PitBakery.Lifted(d, map)) continue;                 // lifted out of reach by a dough jelly (round 837)
+                    if (PitStudio.InNegative(d, f, map)) continue;          // a negative of themselves, a gap in the dark (round 847)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);
