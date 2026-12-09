@@ -42,6 +42,12 @@
 //    whole mill runs (wheelSeen). Every diver on the layer tips a sack into the hopper and grinds it: a fresh sack for
 //    the log where one is left, recreation, OS_PitThought_Ground, and they count as having ground one (groundBy). Every
 //    sluice shark on the layer shuts its mouth and stops hunting (RecoverFromState). One message. ErrorOnce 81224298.
+//  - Collected after all (round 1038). By day a diver who comes within SnailReach of a sack snail, once a dive each
+//    (taggedBy), goes to lift what they take for a sack and finds a snail, with an old paper tag stuck fast to its shell
+//    and COLLECTED written across it in the miller's hand: one of Sacks the colony has not ground yet, fetched home
+//    after all, long ago, and the tag left behind. It counts for the log like a sack ground (PitLog.sacksGround), and the
+//    diver has OS_PitThought_Collected (+2). If every sack is in the log already, the tag is one they know. No new
+//    ErrorOnce.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -67,6 +73,8 @@ namespace OpenSeas
         public const float SluiceMin = 3f, SluicePull = 7f, SluiceTo = 2f;
         public const int SluiceCool = 2500;
         public const int DinnerHour = 13;
+        public const string SnailDef = "Fish_Pit_SackSnail";
+        public const float SnailReach = 1.9f;
         public const float DinnerReach = 6f, DinnerFood = 0.3f, DinnerRest = 0.1f;
 
         // "whose grain|what it was for"
@@ -103,6 +111,7 @@ namespace OpenSeas
             Trickle(map, mem);
             Sluice(map, mem);
             if (!mem.wheelSeen) Wheel(map, mem);
+            if (!PitBiomes.NightNow()) Tagged(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StonesDef);
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
@@ -165,6 +174,28 @@ namespace OpenSeas
                 mem.crabTurned.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
                 Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
+            }
+        }
+
+        // ---------------------------------------------------------------- collected after all (round 1038)
+        static void Tagged(Map map, PitMapMemory mem)
+        {
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.taggedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, SnailDef); if (snails.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, SnailReach)) { c = snails[i]; break; }
+                if (c == null) continue;
+                mem.taggedBy.Add(p.thingIDNumber);
+                int k = Pick();
+                PitLog log = PitLog.Get;
+                bool isNew = log != null && !log.sacksGround.Contains(Whose(k));
+                if (isNew) log.sacksGround.Add(Whose(k));
+                PitThoughts.Give(p, "OS_PitThought_Collected");
+                MoteMaker.ThrowText(c.DrawPos, map, "*COLLECTED*", 4f);
+                Messages.Message(p.LabelShort + " bent to lift what they took for a sack against the wall of the drowned watermill, and it was a sack snail, and stuck fast to its shell was an old paper tag: " + Whose(k) + ", for " + ForWhat(k) + ", and across it in the miller's hand, COLLECTED. Fetched home after all, long ago, and only the tag left behind." + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : " The colony knew that one already."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

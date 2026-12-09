@@ -21133,6 +21133,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Collected</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>collected after all</label>
+        <description>I went to lift a sack in the drowned watermill and it was a snail, with an old tag stuck to its shell and COLLECTED written across it. Somebody did come for theirs, after all. Not everything down there was left.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_MillDinner</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
