@@ -206,7 +206,7 @@ What it means for the build:
     finished in 969 with the last pledge, the broker's own keys, redeemed, and the bell over the door ringing sixteen times, and the keys for home, which lock up every night and now and then find money left on the hook), and next
     the drowned bowling alley (970, built, `PitLanes.cs`; 970 the last frame of a game the water stopped, bowled at last for whoever was playing; 971 the gutter: a gutter eel knocks something hunting a diver into the gutter, and it goes the length of the alley to the far lane, stunned, a gutter ball; 972 strike: something hunting that barrels into three or more tenpin crabs standing together knocks them all down and goes down itself, with everything hunting near it, and the divers cheer; 973 the ball return: a ball snail rolls up the return to a diver, and what they lost on the way down comes back with it, blood and breath and nerve; 974 the scoreboard: a score cuttle shows a diver the colony's score, one for everything seen to down there and ten for every place finished; 975 hired shoes: a shoe jelly settles on a diver's feet like hired bowling shoes, and they are light and quiet on the boards, and hard for what hunts to hear; 976 the strike shark comes at a diver like a ball down a lane and cannot turn, so a diver on the move steps aside and it rolls on past into whatever is there, stunned, while a diver who stands still is a pin; 977 the perfect-game whale rolls the length of the alley, and every pin goes down, and every diver finishes a game off a scoreboard; 978 setting up: a diver stands knocked-down tenpin crabs back up in a triangle, ready for another strike; 979 the last game;
     finished in 979 with the last game, the one of the night the water came, whose rubbed-out name is chalked in again as the colony's, every pin standing up at once, and a set of skittles for home that whoever is about plays every evening, with a house record), and next
-    **the drowned cottage hospital** (980, to build, `PitHospital.cs`: a small hospital sunk whole, wards of iron beds made up with drowned sheets, a matron's desk, a dispensary, a list of patients on a board by the door, each one who was in a bed on the night the water came; a diver who sits a while by a bed reads its chart and learns who was in it and whether they got well; day creatures like a bedpan crab, a thermometer snail, a bandage jelly; at night a drip eel, a starch cuttle, and the matron shark, which hunts; rarely a white whale like a starched sheet. Ideas: a diver hurt down there is put to bed by the ward and mended; screens drawn round a diver hide them; visiting hours; the night nurse's lamp; the last patient discharged as the finale, with something from the wards for home).
+    **the drowned cottage hospital** (980, being built, `PitHospital.cs`; 980 discharged: a diver who sits by a ward bed reads the chart at its foot and signs the patient off, DISCHARGED, WELL, as the doctor never got to; still to come: a small hospital sunk whole, wards of iron beds made up with drowned sheets, a matron's desk, a dispensary, a list of patients on a board by the door, each one who was in a bed on the night the water came; a diver who sits a while by a bed reads its chart and learns who was in it and whether they got well; day creatures like a bedpan crab, a thermometer snail, a bandage jelly; at night a drip eel, a starch cuttle, and the matron shark, which hunts; rarely a white whale like a starched sheet. Ideas: a diver hurt down there is put to bed by the ward and mended; screens drawn round a diver hide them; visiting hours; the night nurse's lamp; the last patient discharged as the finale, with something from the wards for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1239,6 +1239,10 @@ What it means for the build:
 - The drowned cottage hospital (980): a diver hurt on the layer who lies down in a drowned ward bed is tended by bandage jellies and gets up mended.
 - Screens on wheels round the beds: a diver behind one cannot be seen by what hunts.
 - Visiting hours at the hospital: at a fixed hour a bell goes and every hunter on the layer stops, as visitors are let in.
+- The dispensary: brown bottles on shelves; a diver who reads a patient's chart can take the medicine they were never given and bring it home as a herbal medicine or two.
+- The matron's desk lamp: at night, a diver near the desk lamp is seen by the divers' own side, and hunters avoid the pool of light.
+- The children's ward: a rocking horse and a tin of crayons; drawings by the patients pinned up that a diver can bring home as art.
+- A trolley that squeaks: something hunting that touches the tea trolley sets it rolling and squeaking, and every diver hears it coming.
 
 ## Done
 
@@ -3423,4 +3427,19 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Whoever beats the house record gets stage 2 (+3), and the record and its holder are kept (osHomeSkittlesBest, osHomeSkittlesBestBy). A message gives the scores.
   - Its inspect string shows games played and the house record. ErrorOnce 81224255.
 - Next, round 980: the drowned cottage hospital is named and planned in the backlog and in Part 8.
+- Not tested in the game.
+
+### Round 980, the drowned cottage hospital, discharged
+- A new stratum, **the drowned cottage hospital** (`PitHospital.cs`).
+- The layer:
+  - A new floor, OS_PitHospitalLino (ward linoleum), and a PitBiome with the linen whale as its rare.
+  - A feature, OS_PitFeature_WardBed (drawSize 2, 3 a layer, art 'WardBed' in three variants: an iron bed with sheets, pillow, blanket, a locker with a cup, and a chart on a clip at its foot whose temperatures stop).
+  - A GenStepDef and MapGeneratorDef, OS_CesspitLayer9_Hospital.
+  - A PitHunt tick hook (ErrorOnce 81224256).
+- Seven creatures, with art:
+  - By day: bedpan crab, thermometer snail, bandage jelly.
+  - By night: drip eel, starch cuttle, night-sister shark (hunts, sight 3/7). Fish_Pit_BathMatron was already taken, so the hunter is not a matron.
+  - Rare: linen whale.
+  - Descriptions were fixed to match the art.
+- Discharged: a diver at a ward bed for BedLooks (2) looks, once a dive each (mem.bedNear and dischargedBy), reads the chart at its foot, one of 16 Patients, preferring ones the colony has not discharged yet (PitLog.patientsDischarged), and writes DISCHARGED, WELL under it. They get DischargeJoy (0.15) and OS_PitThought_Discharged (+3), and the count of 16 shows.
 - Not tested in the game.

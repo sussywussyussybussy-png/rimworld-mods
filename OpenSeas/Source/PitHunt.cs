@@ -165,6 +165,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned pawnshop: " + e, 81224242); }
             try { PitLanes.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned bowling alley: " + e, 81224249); }
+            try { PitHospital.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned cottage hospital: " + e, 81224256); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

@@ -235,6 +235,8 @@ namespace OpenSeas
         public Dictionary<int, int> rolledAt = new Dictionary<int, int>();      // round 976: strike shark -> tick it last rolled past a diver
         public List<int> shodBy = new List<int>();                              // round 975: divers a shoe jelly has settled on, this dive
         public List<int> scoredBy = new List<int>();                            // round 974: divers a score cuttle has shown the colony's score, this dive
+        public Dictionary<int, int> bedNear = new Dictionary<int, int>();       // round 980: diver -> looks at a chart at the foot of a ward bed
+        public List<int> dischargedBy = new List<int>();                        // divers who have discharged a patient, this dive
         public List<int> returnedTo = new List<int>();                          // round 973: divers a ball snail has come back up the return to, this dive
         public List<int> pinsDown = new List<int>();                            // round 972: tenpin crabs knocked down in a strike, this dive
         public List<int> gutterUsed = new List<int>();                          // round 971: gutter eels that have sent a hunter down the gutter, this dive
@@ -780,6 +782,10 @@ namespace OpenSeas
             if (pressNear == null) pressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref figureNear, "osFigureNear", LookMode.Value, LookMode.Value);
             if (figureNear == null) figureNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref bedNear, "osBedNear", LookMode.Value, LookMode.Value);
+            if (bedNear == null) bedNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref dischargedBy, "osDischargedBy", LookMode.Value);
+            if (dischargedBy == null) dischargedBy = new List<int>();
             Scribe_Collections.Look(ref laneNear, "osLaneNear", LookMode.Value, LookMode.Value);
             if (laneNear == null) laneNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref bowledBy, "osBowledBy", LookMode.Value);

@@ -237,6 +237,8 @@ namespace OpenSeas
                 A("Fish_Pit_TicketCrab", "Fish_Pit_LedgerSnail", "Fish_Pit_ThreeBallJelly"), A("Fish_Pit_GrilleEel", "Fish_Pit_TallowCuttle", "Fish_Pit_BrokerShark")),
             new PitBiome(9, -1, "Lanes", "the drowned bowling alley", "A bowling alley, sunk whole: long maple lanes gone dull and pale under the water, gutters either side, the pins still standing at the far ends where nobody reset them, a ball return, racks of balls, hired shoes in pigeonholes, and over every lane a scoreboard with a game chalked on it, every one stopped in the last frame. Somewhere, very faintly, the sound of pins going down.",
                 A("Fish_Pit_TenpinCrab", "Fish_Pit_BallSnail", "Fish_Pit_ShoeJelly"), A("Fish_Pit_GutterEel", "Fish_Pit_ScoreCuttle", "Fish_Pit_StrikeShark")),
+            new PitBiome(9, -1, "Hospital", "the drowned cottage hospital", "A small country hospital, sunk whole: long wards of iron beds made up with drowned sheets, screens on wheels, drip stands, a matron's desk with a lamp on it, a dispensary of brown bottles, and at the foot of every bed a chart on a clip with a name on it, a patient who was in that bed on the night the water came and never went home. Somewhere, very faintly, a trolley's wheel squeaking.",
+                A("Fish_Pit_BedpanCrab", "Fish_Pit_ThermometerSnail", "Fish_Pit_BandageJelly"), A("Fish_Pit_DripEel", "Fish_Pit_StarchCuttle", "Fish_Pit_NightSisterShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -431,6 +433,7 @@ namespace OpenSeas
             { "FireStation", "Fish_Pit_EngineWhale" },
             { "Pawnshop", "Fish_Pit_PledgeWhale" },
             { "Lanes", "Fish_Pit_PerfectGameWhale" },
+            { "Hospital", "Fish_Pit_LinenWhale" },
         };
 
         // The rare visitor of this place, or null.

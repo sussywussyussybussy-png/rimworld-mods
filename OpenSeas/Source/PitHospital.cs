@@ -1,0 +1,101 @@
+// THE DROWNED COTTAGE HOSPITAL (round 980), a stratum below the unbottom. A small country hospital sunk whole: long wards
+// of iron beds made up with drowned sheets (OS_PitFeature_WardBed), screens on wheels, drip stands, a matron's desk, a
+// dispensary of brown bottles, green-and-cream linoleum (OS_PitHospitalLino), and at the foot of every bed a chart with a
+// name on it, a patient who was in that bed on the night the water came and never went home. By day bedpan crabs,
+// thermometer snails and bandage jellies; at night drip eels, starch cuttles, and the night-sister shark, which hunts.
+// Very rarely the linen whale, white as a starched sheet.
+//  - DISCHARGED (round 980). A diver who sits by a ward bed (within Reach) BedLooks looks, once a dive each (dischargedBy),
+//    reads the chart at its foot, one of Patients, one the colony has not discharged yet if any
+//    (PitLog.patientsDischarged), and writes DISCHARGED, WELL under it, as the doctor never got to. DischargeJoy
+//    recreation and OS_PitThought_Discharged (+3).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitHospital
+    {
+        public const string Key = "Hospital", BedDef = "OS_PitFeature_WardBed", Floor = "OS_PitHospitalLino", WhaleDef = "Fish_Pit_LinenWhale";
+        public const float Reach = 2f, DischargeJoy = 0.15f, WhaleReach = 6f;
+        public const int BedLooks = 2;
+
+        // "who was in the bed|what they were in for": sixteen patients the water kept.
+        public static readonly string[] Patients =
+        {
+            "a farmer's boy who fell off a hayrick|a broken arm, set and splinted, and very nearly mended",
+            "the postmistress|a chill on the chest, and her letters brought to her bed every morning",
+            "a young mother|her first baby, born the day before, asleep in the cot beside her",
+            "the old sexton|his heart, and he would not stop asking who was minding the churchyard",
+            "a fisherman pulled out of the harbour|half drowned, and he swore it would never happen twice",
+            "a girl from the mill|her hand, caught in a loom, and she meant to go back to it",
+            "the schoolmaster|his eyes, bandaged, and the children wrote him letters he could not read yet",
+            "a soldier home from somewhere far off|a wound that had healed and a cough that had not",
+            "twin boys|the measles, both of them, in beds side by side, scratching",
+            "the blacksmith|a burn on his arm, and he was the worst patient the ward had ever had",
+            "a very old lady who had been there longest of all|nothing anybody could name; she liked the company",
+            "the vicar's wife|an ankle broken on the bell-tower stairs",
+            "a tramp brought in off the road|frostbite, and a bath, which he objected to",
+            "the doctor's own son|the fever, and the doctor sat up with him every night",
+            "a little girl who had swallowed a button|a button, and she was very proud of it",
+            "the last patient admitted on the night the water came|nobody knows: the chart has a bed number and nothing else, not even a name"
+        };
+
+        public static string Who(int i) { string s = Patients[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string InFor(int i) { string s = Patients[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
+            if (def == null) return;
+            List<Thing> beds = map.listerThings.ThingsOfDef(def);
+            if (beds.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.dischargedBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(beds, p.Position, Reach);
+                if (t == null) { mem.bedNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.bedNear.TryGetValue(p.thingIDNumber, out n);
+                mem.bedNear[p.thingIDNumber] = ++n;
+                if (n < BedLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a chart rustles*", 3f); continue; }
+                mem.bedNear.Remove(p.thingIDNumber);
+                mem.dischargedBy.Add(p.thingIDNumber);
+                Discharge(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- discharged (round 980)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Patients.Length; i++) if (log == null || !log.patientsDischarged.Contains(Who(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Patients.Length);
+        }
+
+        static void Discharge(Pawn p, Thing bed, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.patientsDischarged.Contains(Who(i));
+            if (isNew) log.patientsDischarged.Add(Who(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += DischargeJoy;
+            PitThoughts.Give(p, "OS_PitThought_Discharged");
+            MoteMaker.ThrowText(bed.DrawPos, map, "*DISCHARGED, WELL*", 5f);
+            Messages.Message(p.LabelShort + " sat a while by a bed in the drowned cottage hospital and read the chart at its foot: " + Who(i) + ", in for " + InFor(i) + ", and a line of temperatures coming down, and down, that stopped on the night the water came. Under it, where the doctor never got to, " + p.LabelShort + " wrote DISCHARGED, WELL, and the sheets went flat, as a bed does when somebody gets up out of it to go home." + (isNew ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

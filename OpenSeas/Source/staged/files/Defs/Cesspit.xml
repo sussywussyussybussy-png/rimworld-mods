@@ -12019,6 +12019,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BedpanCrab</defName>
+    <label>bedpan crab</label>
+    <description>A flat, wide crab with a shell white as an enamel bedpan and legs the blue of its chipped rim, that shuffles under the iron beds of the drowned cottage hospital by day and keeps the floor of the ward clean.\n\nFound nowhere but the cesspit. Sweet and clean-tasting. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BedpanCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThermometerSnail</defName>
+    <label>thermometer snail</label>
+    <description>A snail with a round, glassy shell with a red line running round the inside of it like the mercury in a thermometer, that climbs the bed rails of the drowned cottage hospital by day, slowly, as if taking a temperature.\n\nFound nowhere but the cesspit. Tender, faintly sharp. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThermometerSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BandageJelly</defName>
+    <label>bandage jelly</label>
+    <description>A pale grey jelly with a warm light at its heart, trailing long pale ribbons of tentacle like unrolled bandages, that drifts down the wards of the drowned cottage hospital by day and winds itself gently round anything hurt.\n\nFound nowhere but the cesspit. Light and soothing. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BandageJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DripEel</defName>
+    <label>drip eel</label>
+    <description>A long, pale, glassy blue eel banded with white like the marks on a drip bag, that hangs from the old drip stands of the drowned cottage hospital at night.\n\nFound nowhere but the cesspit. Firm and clean. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DripEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StarchCuttle</defName>
+    <label>starch cuttle</label>
+    <description>A stiff white cuttlefish with fins folded and crisp like the corners of a starched nurse's cap, that comes out at night in the drowned cottage hospital and glides down the middle of the wards without a sound.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarchCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NightSisterShark</defName>
+    <label>night-sister shark</label>
+    <description>A long navy-blue shark with a white belly like a starched apron and the tips of its fins red, that hunts the drowned cottage hospital at night, up and down the wards, looking in on every bed.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightSisterShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LinenWhale</defName>
+    <label>linen whale</label>
+    <description>A vast whale, white as a starched sheet and faintly spotted grey like old linen, very rarely in the drowned cottage hospital, which goes down the wards so slowly that every bed it passes is made up fresh behind it.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned cottage hospital, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LinenWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20432,6 +20516,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Lanes</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 980: the drowned cottage hospital (PitHospital) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WardBed</defName>
+    <label>drowned ward bed</label>
+    <description>An iron hospital bed, its paint gone pale and its sheets still tucked in under the water with hospital corners, a pillow, a locker beside it with a cup on it, and at its foot a chart on a clip with a name on it and a line of temperatures that stops on the night the water came.\n\nA diver who sits by it a while can read the chart and sign the patient off, as the doctor never got to. A different patient for every diver; the colony remembers every one it has discharged.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WardBed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Discharged</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>signed a patient off</label>
+        <description>I sat by a bed in the drowned cottage hospital and read the chart at its foot, and wrote DISCHARGED, WELL under it, as the doctor never got to. Somebody went home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Hospital</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitHospitalLino</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_WardBed</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Hospital</defName>
+    <label>the drowned cottage hospital</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Hospital</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 960: the drowned pawnshop (PitPawnshop) -->

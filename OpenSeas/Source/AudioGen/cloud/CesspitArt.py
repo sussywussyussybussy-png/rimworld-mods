@@ -1809,6 +1809,33 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 50 + rnd.randint(0, 100); y = 60 + rnd.randint(0, 130)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                    # weed
+    elif kind == 'WardBed':
+        # round 980: an iron hospital bed seen from above: a pale painted iron frame with round knobs at the corners,
+        # white sheets turned down with hospital corners, a pillow, a grey blanket, a locker beside it with a cup, and
+        # at its foot a chart on a clip with a line of temperatures that stops
+        cx = 100 + rnd.randint(-4, 4)
+        iron = rnd.choice([(196, 214, 206), (214, 214, 220), (206, 220, 232)])
+        d.rectangle([cx - 46, 26, cx + 46, 176], fill=iron + (255,), outline=OUTLINE, width=3)                    # frame
+        for (kx, ky) in ((cx - 46, 26), (cx + 46, 26), (cx - 46, 176), (cx + 46, 176)):
+            d.ellipse([kx - 7, ky - 7, kx + 7, ky + 7], fill=(150, 160, 160, 255), outline=OUTLINE, width=2)      # knobs
+        d.rectangle([cx - 40, 32, cx + 40, 170], fill=(244, 244, 238, 255), outline=OUTLINE, width=2)            # sheet
+        blank = rnd.choice([(150, 160, 170), (170, 150, 140), (140, 160, 150)])
+        d.rectangle([cx - 40, 80, cx + 40, 170], fill=blank + (255,), outline=OUTLINE, width=2)                  # blanket
+        d.rectangle([cx - 40, 76, cx + 40, 90], fill=(250, 250, 246, 255), outline=OUTLINE, width=2)             # turn-down
+        d.rounded_rectangle([cx - 30, 38, cx + 30, 68], 10, fill=(252, 252, 250, 255), outline=OUTLINE, width=2)  # pillow
+        d.line([(cx - 20, 52), (cx + 18, 54)], fill=(214, 214, 210, 255), width=2)
+        if rnd.random() < 0.5:
+            d.rounded_rectangle([cx - 22, 100, cx + 22, 156], 14, fill=tuple(max(0, c - 22) for c in blank) + (255,))   # somebody's shape, gone
+        lx = cx + 60
+        d.rectangle([lx, 36, lx + 30, 72], fill=(170, 150, 110, 255), outline=OUTLINE, width=2)                  # locker
+        d.ellipse([lx + 8, 44, lx + 22, 58], fill=(236, 240, 244, 255), outline=OUTLINE, width=2)                # cup
+        d.rectangle([cx - 16, 170, cx + 16, 198], fill=(236, 226, 196, 255), outline=OUTLINE, width=2)           # the chart
+        d.rectangle([cx - 6, 166, cx + 6, 172], fill=(150, 150, 156, 255), outline=OUTLINE)                       # clip
+        pts = [(cx - 12 + k * 4, 186 + rnd.randint(-5, 5)) for k in range(5)]
+        d.line(pts, fill=(190, 40, 40, 255), width=2)                                                             # temperatures, stopping
+        for k in range(rnd.randint(3, 6)):
+            x = cx - 60 + rnd.randint(0, 120); y = 20 + rnd.randint(0, 170)
+            d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                     # weed
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -4358,7 +4385,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed']
 
 def features():
     import os
