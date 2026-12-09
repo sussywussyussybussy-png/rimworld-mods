@@ -4806,3 +4806,179 @@ def neapolitan_caterpillar(p, side):
             p.eye(hx + s * 0.06, hy + 0.04, 0.014, C('f6ecd6'))
             p.line([(hx + s * 0.04, hy + 0.1), (hx + s * 0.02, hy + 0.15)], C('2a1a10'), 10)
 make('Fish_Pit_NeapolitanWhale', neapolitan_caterpillar, 0.55)
+
+# ------------------------------------------------------------------ redesign 25 (9 Dec): the drowned barber's shop
+def lather_froghopper(p, side):
+    # a froghopper: a small stout bug, pale green with a blunt face and big eyes, wings folded like a roof, half
+    # hidden under a heap of its own white froth like lather on a shaving brush; stub legs
+    green, wing, froth, eyec = C('a8c878'), C('7a9a58'), C('f8fafc'), C('c84a3a')
+    rnd = __import__('random').Random(2501)
+    bub = [(rnd.uniform(-0.6, 0.1), rnd.uniform(-0.34, 0.1), rnd.uniform(0.05, 0.11)) for i in range(26)]
+    tint = [C('f0f4ff'), C('fff0f8'), C('f0fff4'), froth]
+    if side:
+        stubs(p, [(-0.1, 0.2), (0.16, 0.2)], [(-0.02, 0.19), (0.24, 0.19)], wing, (0.04, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.36 - e, 0.16 - e, 0, 80), lambda e: ell(0.34, 0.04, 0.12 - e, 0.12 - e)], green)
+        p.part([(-0.38, 0.06), (-0.1, -0.16), (0.26, -0.08), (0.2, 0.04)], wing, rim=0.03)
+        p.eye(0.4, 0.0, 0.035, eyec)
+        for i, (x, y, r) in enumerate(bub):
+            p.part(ell(x, y, r, r), tint[i % 4], lambda d, p, x=x, y=y, r=r: p.dot(x - r * 0.35, y - r * 0.35, r * 0.25, C('ffffff'), d), rim=0.015)
+    else:
+        stubs(p, [(-0.16, -0.06), (0.16, -0.06), (-0.16, 0.14), (0.16, 0.14)], [], wing, (0.05, 0.04))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.34, 0.14 - e, 0.1 - e)], green)
+        p.part([(0, 0.24), (-0.17, -0.3), (0, -0.4), (0.17, -0.3)], wing, lambda d, p: p.line([(0, 0.22), (0, -0.38)], dim(wing, 0.3), 8, d), rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.1, 0.38, 0.035, eyec)
+        for i, (x, y, r) in enumerate(bub):
+            xx, yy = y * 0.9, x * 0.9 - 0.04
+            p.part(ell(xx, yy, r, r), tint[i % 4], lambda d, p, xx=xx, yy=yy, r=r: p.dot(xx - r * 0.35, yy - r * 0.35, r * 0.25, C('ffffff'), d), rim=0.015)
+make('Fish_Pit_LatherCrab', lather_froghopper, 0.6)
+
+def pole_red_panda(p, side):
+    # a red panda: fox-red fur, a round white-masked face with red tear marks, white-edged ears, dark legs and belly,
+    # a long bushy tail ringed red and white like a barber's pole; stub legs
+    red, dark, white, ring = C('c8501e'), C('2a1a14'), C('f6f0e6'), C('f4ece0')
+    if side:
+        tl = path(lambda u: (-0.4 - 0.4 * u, 0.0 - 0.1 * math.sin(u * 2.4)), 12)
+        p.part(tube(tl, taper(12, 0.1, 0.08)), red, lambda d, p: [p.line([(x, -0.2), (x - 0.02, 0.14)], ring, 26, d) for x in (-0.5, -0.62, -0.74)], rim=0.04)
+        stubs(p, [(-0.26, 0.24), (0.18, 0.24)], [(-0.18, 0.23), (0.26, 0.23)], dark, (0.05, 0.06))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.34 - e, 0.18 - e, 0, 80), lambda e: ell(0.32, -0.04, 0.16 - e, 0.15 - e)], red,
+               lambda d, p: p.line([(-0.24, 0.18), (0.16, 0.2)], dark, 30, d))
+        for x in (0.24, 0.36): p.part(ell(x, -0.18, 0.05, 0.05), red, lambda d, p, x=x: p.dot(x, -0.18, 0.024, white, d), rim=0.03)
+        p.part(ell(0.4, -0.01, 0.1, 0.08), white, rim=0.02)
+        p.line([(0.38, -0.02), (0.36, 0.08)], red, 16)
+        p.eye(0.4, -0.05, 0.018, C('1a1a1a'))
+        p.dot(0.5, 0.01, 0.02, C('1a1a1a'))
+    else:
+        tl = path(lambda u: (0.08 * math.sin(u * 3), -0.36 - 0.44 * u), 12)
+        p.part(tube(tl, taper(12, 0.1, 0.08)), red, lambda d, p: [p.line([(-0.12, y), (0.12, y)], ring, 26, d) for y in (-0.48, -0.6, -0.72)], rim=0.04)
+        stubs(p, [(-0.18, -0.2), (0.18, -0.2), (-0.18, 0.14), (0.18, 0.14)], [], dark, (0.06, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.19 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.32, 0.16 - e, 0.15 - e)], red)
+        for s in (-1, 1): p.part(ell(s * 0.13, 0.4, 0.05, 0.05), red, lambda d, p, s=s: p.dot(s * 0.13, 0.4, 0.024, white, d), rim=0.03)
+        p.part(ell(0, 0.4, 0.1, 0.08), white, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.05, 0.4, 0.015, C('1a1a1a'))
+        p.dot(0, 0.47, 0.018, C('1a1a1a'))
+make('Fish_Pit_PoleJelly', pole_red_panda, 0.55)
+
+def moustache_wax_bumblebee(p, side):
+    # a bumblebee: round and furry, banded black and glossy amber like the lid of a tin of moustache wax, clear
+    # smoky wings, lumps of pale wax on its hind legs, a round black head; stub legs
+    black, amber, wing, wax = C('1e1a16'), C('e0a020'), C('d8e0f0', 170), C('f8eab0')
+    if side:
+        for k, a in enumerate((-0.5, -0.8)): p.part(ell(-0.02 - k * 0.08, -0.26, 0.26, 0.09, a), wing, rim=0.02)
+        stubs(p, [(-0.12, 0.28), (0.12, 0.28)], [(0.0, 0.27)], black, (0.04, 0.05))
+        p.part(ell(-0.18, 0.3, 0.07, 0.05), wax, rim=0.02)
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.34 - e, 0.26 - e, 0, 80), lambda e: ell(0.32, 0.02, 0.14 - e, 0.13 - e)], black,
+               lambda d, p: [p.line([(x, -0.24), (x, 0.3)], amber, 50, d) for x in (-0.24, 0.08)] + [p.line([(-0.36, -0.2), (-0.36, 0.2)], C('f8f0e0'), 30, d)])
+        p.line([(0.36, -0.08), (0.44, -0.24)], black, 10)
+        p.eye(0.38, 0.0, 0.03, C('3a3a40'))
+    else:
+        for s in (-1, 1):
+            for k, a in enumerate((0.3, 0.6)): p.part(ell(s * 0.26, 0.02 - k * 0.1, 0.24, 0.09, s * a), wing, rim=0.02)
+        for s in (-1, 1): p.part(ell(s * 0.2, -0.18, 0.06, 0.07), wax, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.06, 0.24 - e, 0.34 - e, 0, 80), lambda e: ell(0, 0.3, 0.13 - e, 0.12 - e)], black,
+               lambda d, p: [p.line([(-0.26, y), (0.26, y)], amber, 50, d) for y in (-0.24, 0.08)] + [p.line([(-0.16, -0.38), (0.16, -0.38)], C('f8f0e0'), 30, d)])
+        for s in (-1, 1):
+            p.line([(s * 0.05, 0.38), (s * 0.14, 0.52)], black, 10)
+            p.eye(s * 0.08, 0.34, 0.03, C('3a3a40'))
+make('Fish_Pit_WaxSnail', moustache_wax_bumblebee, 0.55)
+
+def strop_colugo(p, side):
+    # a colugo spread to glide: a wide skin from chin to toes to the tip of its tail, brown and smooth as an old leather
+    # razor strop with a sheen down the middle, mottled at the edges, a small round head with big dark eyes; stub feet
+    # at the corners of the skin
+    leather, sheen, edge, face = C('8a5a34'), C('b07a4a'), C('5a3a22'), C('a8784e')
+    if side:
+        p.part([(-0.7, 0.0), (-0.4, 0.18), (0.3, 0.16), (0.4, 0.04), (-0.4, -0.02)], leather, lambda d, p: p.line([(-0.6, 0.06), (0.3, 0.1)], sheen, 30, d), rim=0.03)
+        stubs(p, [(-0.42, 0.18), (0.28, 0.16)], [], edge, (0.04, 0.04))
+        merged(p, [lambda e: ell(-0.1, 0.0, 0.34 - e, 0.11 - e, 0, 80), lambda e: ell(0.34, -0.04, 0.12 - e, 0.11 - e)], leather)
+        p.eye(0.4, -0.06, 0.035, C('101010'))
+        p.dot(0.39, -0.075, 0.012, C('ffffff'))
+    else:
+        skin = [(0, 0.36), (0.22, 0.32), (0.56, 0.22), (0.52, -0.3), (0.22, -0.46), (0, -0.76), (-0.22, -0.46), (-0.52, -0.3), (-0.56, 0.22), (-0.22, 0.32)]
+        p.part(skin, leather, lambda d, p: [p.line([(0, -0.7), (0, 0.3)], sheen, 40, d)] + [p.dot(x, y, 0.03, edge, d) for x, y in ((0.44, 0.1), (0.42, -0.2), (-0.44, 0.1), (-0.42, -0.2), (0.12, -0.5), (-0.12, -0.5))], rim=0.03)
+        stubs(p, [(-0.56, 0.22), (0.56, 0.22), (-0.52, -0.3), (0.52, -0.3)], [], edge, (0.045, 0.045))
+        merged(p, [lambda e: ell(0, -0.06, 0.14 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.34, 0.12 - e, 0.11 - e)], face)
+        for s in (-1, 1):
+            p.eye(s * 0.06, 0.38, 0.03, C('101010'))
+make('Fish_Pit_StropSquid', strop_colugo, 0.55)
+
+def quiff_hoopoe(p, side):
+    # a hoopoe: cinnamon-pink, wings and tail barred black and white, a long thin down-curved bill, a great crest of
+    # cinnamon feathers tipped black swept up and back like a quiff; stub feet
+    cinn, black, white = C('e0a070'), C('1a1a1a'), C('f6f2ea')
+    if side:
+        p.part([(-0.26, 0.0), (-0.62, -0.02), (-0.62, 0.1), (-0.26, 0.12)], black, lambda d, p: p.line([(-0.5, -0.02), (-0.5, 0.12)], white, 18, d), rim=0.03)
+        stubs(p, [(0.0, 0.26)], [(0.08, 0.25)], C('4a4a4a'), (0.035, 0.05))
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.28 - e, 0.17 - e, -0.05, 80), lambda e: ell(0.26, -0.1, 0.11 - e, 0.11 - e)], cinn)
+        p.part(ell(-0.08, 0.04, 0.22, 0.1, -0.1), black, lambda d, p: [p.line([(x, -0.04), (x + 0.02, 0.12)], white, 18, d) for x in (-0.2, -0.08, 0.04)], rim=0.03)
+        for k in range(6):
+            a = -1.9 + k * 0.22
+            x0, y0 = 0.24, -0.18
+            x1, y1 = x0 + 0.26 * math.cos(a), y0 + 0.26 * math.sin(a)
+            p.line([(x0, y0), (x1, y1)], cinn, 22)
+            p.dot(x1, y1, 0.025, black)
+        p.line(path(lambda u: (0.34 + 0.24 * u, -0.1 + 0.06 * u * u), 8), C('8a8078'), 14)
+        p.eye(0.28, -0.12, 0.016, C('1a1a1a'))
+    else:
+        p.part([(-0.08, -0.26), (-0.1, -0.6), (0.1, -0.6), (0.08, -0.26)], black, lambda d, p: p.line([(-0.1, -0.46), (0.1, -0.46)], white, 18, d), rim=0.03)
+        merged(p, [lambda e: ell(0, -0.02, 0.17 - e, 0.28 - e, 0, 80), lambda e: ell(0, 0.28, 0.1 - e, 0.1 - e)], cinn)
+        for s in (-1, 1): p.part(ell(s * 0.13, -0.06, 0.07, 0.22, s * 0.1), black, lambda d, p, s=s: [p.line([(s * 0.08, y), (s * 0.19, y - 0.02)], white, 18, d) for y in (0.04, -0.08, -0.2)], rim=0.03)
+        for k in range(5):
+            x = -0.08 + k * 0.04
+            p.line([(x * 0.4, 0.3), (x, 0.1)], cinn, 20)
+            p.dot(x, 0.1, 0.022, black)
+        p.line([(0, 0.36), (0, 0.62)], C('8a8078'), 14)
+        for s in (-1, 1): p.eye(s * 0.06, 0.3, 0.014, C('1a1a1a'))
+make('Fish_Pit_QuiffCuttle', quiff_hoopoe, 0.55)
+
+def cut_throat_trout(p, side):
+    # a trout as long as a man: steel grey along the back, silver below, spotted black all over, a soft pink stripe
+    # down the flank, and a bright red slash under its jaw like a razor nick; a square tail, a little fatty fin
+    back, silver, spot, pink, slash, fin = C('5a6a6e'), C('d8dee0'), C('1a1a1a'), C('e8a8a8'), C('e02020'), C('7a8a88')
+    rnd = __import__('random').Random(2506)
+    if side:
+        p.part([(-0.56, 0.0), (-0.82, -0.18), (-0.78, 0.0), (-0.82, 0.18)], fin, lambda d, p: [p.dot(-0.74 + rnd.uniform(-0.04, 0.04), rnd.uniform(-0.1, 0.1), 0.012, spot, d) for i in range(5)], rim=0.03)
+        p.part([(-0.06, -0.14), (0.04, -0.28), (0.14, -0.14)], fin, rim=0.03)
+        p.part([(-0.4, -0.1), (-0.36, -0.18), (-0.3, -0.1)], fin, rim=0.02)
+        p.part([(-0.3, 0.12), (-0.24, 0.22), (-0.16, 0.12)], fin, rim=0.02)
+        sp = [(rnd.uniform(-0.56, 0.5), rnd.uniform(-0.14, 0.04)) for i in range(34)]
+        p.part(ell(0.0, 0.0, 0.62, 0.16, 0, 100), silver,
+               lambda d, p: [p.line([(-0.6, -0.08), (0.56, -0.08)], back, 60, d), p.line([(-0.56, 0.02), (0.5, 0.02)], pink, 26, d)] + [p.dot(x, y, 0.016, spot, d) for x, y in sp], rim=0.04)
+        p.part([(0.14, 0.04), (0.24, 0.14), (0.34, 0.06)], fin, rim=0.02)
+        p.line([(0.42, 0.1), (0.6, 0.08)], slash, 20)
+        p.line([(0.52, 0.0), (0.64, 0.02)], OL, 5)
+        p.eye(0.5, -0.05, 0.022, C('e8d090'))
+    else:
+        p.part([(0, -0.56), (-0.18, -0.82), (0, -0.78), (0.18, -0.82)], fin, rim=0.03)
+        for s in (-1, 1): p.part([(s * 0.12, 0.2), (s * 0.3, 0.08), (s * 0.14, 0.08)], fin, rim=0.02)
+        sp = [(rnd.uniform(-0.08, 0.08), rnd.uniform(-0.56, 0.5)) for i in range(30)]
+        p.part(ell(0, 0.0, 0.15, 0.62, 0, 100), back, lambda d, p: [p.dot(x, y, 0.016, spot, d) for x, y in sp], rim=0.04)
+        for s in (-1, 1):
+            p.line([(s * 0.12, 0.36), (s * 0.08, 0.5)], slash, 16)
+            p.eye(s * 0.08, 0.46, 0.018, C('e8d090'))
+make('Fish_Pit_CutThroatShark', cut_throat_trout, 0.55)
+
+def hot_towel_yak(p, side):
+    # a yak as big as a cart: a long shaggy white coat hanging to the floor like the nap on a fluffy towel, a high
+    # shoulder hump, a broad warm face, short curved horns, steam rising off it in wisps; stub hooves under the fringe
+    white, shade, nap, horn, nose, steam = C('f4f2ee'), C('d8d4cc'), C('e4e0d8'), C('c8bca0'), C('8a7a70'), C('e8f0f8', 150)
+    if side:
+        stubs(p, [(-0.32, 0.34), (0.2, 0.34)], [(-0.24, 0.33), (0.28, 0.33)], C('4a4a48'), (0.06, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.48 - e, 0.26 - e, 0, 80), lambda e: ell(0.1, -0.1, 0.26 - e, 0.2 - e), lambda e: ell(0.46, 0.04, 0.16 - e, 0.15 - e)], white)
+        p.part([(-0.52, 0.06), (-0.5, 0.32), (0.32, 0.32), (0.4, 0.14), (0.0, 0.2)], white,
+               lambda d, p: [p.line([(x, 0.12), (x + 0.02, 0.3)], nap, 10, d) for x in [-0.46 + k * 0.08 for k in range(11)]], rim=0.03)
+        p.line([(-0.4, -0.14), (0.2, -0.26)], shade, 20)
+        p.part(ell(0.56, 0.08, 0.07, 0.06), nose, rim=0.02)
+        p.part(tube([(0.42, -0.08), (0.48, -0.2), (0.4, -0.26)], [0.03, 0.025, 0.012]), horn, rim=0.02)
+        p.eye(0.5, 0.0, 0.016, C('1a1a1a'))
+        for x in (-0.3, 0.0, 0.26):
+            p.line(path(lambda u: (x + 0.04 * math.sin(u * 6), -0.3 - 0.22 * u), 10), steam, 14)
+    else:
+        stubs(p, [(-0.24, -0.26), (0.24, -0.26), (-0.24, 0.18), (0.24, 0.18)], [], C('4a4a48'), (0.06, 0.06))
+        merged(p, [lambda e: ell(0, -0.04, 0.32 - e, 0.48 - e, 0, 80), lambda e: ell(0, 0.46, 0.16 - e, 0.15 - e)], white,
+               lambda d, p: [p.line([(x, -0.44), (x, 0.3)], nap, 10, d) for x in (-0.2, -0.1, 0.0, 0.1, 0.2)])
+        for s in (-1, 1): p.part(tube([(s * 0.12, 0.48), (s * 0.24, 0.5), (s * 0.26, 0.6)], [0.03, 0.025, 0.012]), horn, rim=0.02)
+        p.part(ell(0, 0.58, 0.07, 0.05), nose, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.07, 0.5, 0.015, C('1a1a1a'))
+        for x, y in ((-0.12, -0.2), (0.14, 0.06), (0.0, -0.36)):
+            p.line(path(lambda u: (x + 0.1 * u, y + 0.04 * math.sin(u * 6)), 10), steam, 14)
+make('Fish_Pit_HotTowelWhale', hot_towel_yak, 0.55)

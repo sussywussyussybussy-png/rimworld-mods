@@ -11181,8 +11181,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LatherCrab</defName>
-    <label>lather crab</label>
-    <description>A small round crab, white all over and heaped up with lather like a shaving brush, the bubbles catching the light in colours like soap bubbles, that potters about the drowned barber's shop by day under the chairs. It lathers any diver it can climb, and nothing can get hold of a lathered diver, once.\n\nFound nowhere but the cesspit. Clean and soft; it tastes faintly of soap, but only faintly. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <label>lather froghopper</label>
+    <description>A froghopper, a small stout bug with a blunt face and folded wings, white and pale green, that whips up a heap of white froth all over itself like lather on a shaving brush, the bubbles catching the light in colours, and potters about the drowned barber's shop by day under the chairs. It lathers any diver it can hop onto, and nothing can get hold of a lathered diver, once. Reach for one and it is gone in a single leap, out of the froth.\n\nFound nowhere but the cesspit. Clean and soft; it tastes faintly of soap. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LatherCrab</texPath>
     </graphicData>
@@ -11193,8 +11193,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PoleJelly</defName>
-    <label>pole jelly</label>
-    <description>A round red jelly with white threads trailing from it, red and white like a barber's pole, that drifts up and down in front of the drowned barber's shop's mirrors by day, turning slowly as it goes. Once, it will wrap a hunter in its stripes and take it up with it, for ever, never getting anywhere.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <label>pole red panda</label>
+    <description>A red panda, fox-red with a white-masked face and a long bushy tail ringed red and white like a barber's pole, that climbs up and down the striped poles in front of the drowned barber's shop's mirrors by day, round and round as it goes. Once, it will wrap a hunter in its striped tail and take it up the pole with it, for ever, never getting anywhere. Corner one and it stands up on its hind legs, arms out, as tall as it can, and hisses for help.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PoleJelly</texPath>
     </graphicData>
@@ -11205,8 +11205,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaxSnail</defName>
-    <label>moustache-wax snail</label>
-    <description>A little snail with a glossy round amber shell like the lid of a tin of moustache wax, that creeps along the drowned barber's shop's shelves by day among the jars and the combs. It waxes a diver's moustache into points, or their eyebrows if there is no moustache.\n\nFound nowhere but the cesspit. Rich and a little waxy. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <label>moustache-wax bumblebee</label>
+    <description>A bumblebee as big as a plum, furry and round, banded black and glossy amber like the lid of a tin of moustache wax, its hind legs loaded with lumps of pale wax, that bumbles along the drowned barber's shop's shelves by day among the jars and the combs, humming. It waxes a diver's moustache into points, or their eyebrows if there is no moustache. It stings, if you swat.\n\nFound nowhere but the cesspit. Rich and a little waxy; honey at the middle. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaxSnail</texPath>
     </graphicData>
@@ -11217,8 +11217,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StropSquid</defName>
-    <label>strop squid</label>
-    <description>A long brown squid the colour of an old leather razor strop, that comes out at night in the drowned barber's shop and hangs itself from the chairs, quite flat. Draw a blade up and down it and it comes back keener.\n\nFound nowhere but the cesspit. Tough; beat it well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <label>strop colugo</label>
+    <description>A colugo, a flying lemur that is neither, with a wide skin from its chin to its toes to the tip of its tail, brown and smooth as an old leather razor strop, that comes out at night in the drowned barber's shop and hangs itself from the arms of the chairs, quite flat. Draw a blade up and down it and it comes back keener. A mother wraps her hurt ones in her skin, and they mend.\n\nFound nowhere but the cesspit. Tough; beat it well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StropSquid</texPath>
     </graphicData>
@@ -11229,8 +11229,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_QuiffCuttle</defName>
-    <label>quiff cuttle</label>
-    <description>A glossy black cuttlefish with grey stripes swept back along its body like a head of hair combed into a quiff, that comes out at night in the drowned barber's shop and admires itself in the mirrors. It will comb a fresh haircut into a quiff like its own, if it likes the look of it.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <label>quiff hoopoe</label>
+    <description>A hoopoe, a cinnamon-pink bird with wings barred black and white and a long thin curved bill, and on its head a crest of long feathers tipped in black that it raises up and back in a great glossy wave like a quiff, that comes out at night in the drowned barber's shop and admires itself in the mirrors, turning its head this way and that. It will comb a fresh haircut into a quiff like its own, if it likes the look of it. Corner one and it smells dreadful; that is a hoopoe's way.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QuiffCuttle</texPath>
     </graphicData>
@@ -11241,8 +11241,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CutThroatShark</defName>
-    <label>cut-throat shark</label>
-    <description>A steel-grey shark with a white belly and dark red tips to its fins, sharp as an open razor, that hunts the drowned barber's shop at night and comes at you out of the mirrors. It only ever comes from behind: catch sight of it coming in the glass, and it loses its nerve.\n\nFound nowhere but the cesspit. Lean and firm; it keeps well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <label>cut-throat trout</label>
+    <description>A trout grown as long as a man, steel grey along the back and silver below, spotted black all over, with a bright red slash under its jaw like a razor nick, that hunts the drowned barber's shop at night and comes at you out of the mirrors. It only ever comes from behind: catch sight of it coming in the glass, and it loses its nerve. Its bite bleeds and bleeds, as a cut-throat razor's does.\n\nFound nowhere but the cesspit. Lean and firm; it keeps well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CutThroatShark</texPath>
     </graphicData>
@@ -11253,8 +11253,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HotTowelWhale</defName>
-    <label>hot-towel whale</label>
-    <description>A vast soft white whale, faintly speckled like a towel that has been through a great many washes, steaming gently all over like a hot towel just out of the steamer, very rarely in the drowned barber's shop, settling over the chairs as gently as a towel over a face. Divers under it rest; anything hunting them dozes off in the steam.\n\nFound nowhere but the cesspit. Very tender, and warm all through. Found nowhere but the drowned barber's shop, very rarely, below the unbottom.</description>
+    <label>hot-towel yak</label>
+    <description>A yak as big as a cart, with a long shaggy white coat that hangs to the floor like the nap on a great fluffy towel that has been through a great many washes, steaming gently all over like a hot towel just out of the steamer, with a broad warm face and short curved horns, very rarely in the drowned barber's shop, lying down over the chairs as gently as a towel over a face. Divers under it rest; anything hunting them dozes off in the steam.\n\nFound nowhere but the cesspit. Very tender; rich and warm. Found nowhere but the drowned barber's shop, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HotTowelWhale</texPath>
     </graphicData>
@@ -20730,7 +20730,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>saw it coming</label>
-        <description>I saw the cut-throat shark coming in the mirrors of the drowned barber's shop, a hundred of it, and turned round, and it stopped. It does not like to be seen.</description>
+        <description>I saw the cut-throat trout coming in the mirrors of the drowned barber's shop, a hundred of it, and turned round, and it stopped. It does not like to be seen.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -20754,7 +20754,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a hot towel</label>
-        <description>The hot-towel whale settled over the chairs of the drowned barber's shop like a hot towel over a face, and I lay back with my eyes shut under the steam and felt every ache go out of me.</description>
+        <description>The hot-towel yak lay down over the chairs of the drowned barber's shop like a hot towel over a face, and I lay back with my eyes shut under the steam and felt every ache go out of me.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -20766,7 +20766,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>looking sharp</label>
-        <description>A cuttlefish combed my hair up into a quiff like its own in the mirrors of the drowned barber's shop, and we admired ourselves together, a hundred times over. I look sharp.</description>
+        <description>A hoopoe combed my hair up into a quiff like its crest in the mirrors of the drowned barber's shop, and we admired ourselves together, a hundred times over. I look sharp.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -20778,7 +20778,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>waxed to points</label>
-        <description>A snail waxed my moustache out into two fine curled points in the drowned barber's shop, and they will not come down, and I find I do not want them to.</description>
+        <description>A bumblebee waxed my moustache out into two fine curled points in the drowned barber's shop, and they will not come down, and I find I do not want them to.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 170 of 627.
+Done: 177 of 627.
 
 ### bonyfish (75)
 
@@ -139,7 +139,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_RoomServiceJelly
 - [x] Fish_Pit_DiscoBallJelly
 - [x] Fish_Pit_WaferJelly
-- [ ] Fish_Pit_PoleJelly
+- [x] Fish_Pit_PoleJelly
 - [ ] Fish_Pit_CarboyJelly
 - [ ] Fish_Pit_TapeJelly
 - [ ] Fish_Pit_SheetMusicJelly
@@ -322,7 +322,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_BellhopCrab
 - [x] Fish_Pit_RollerCrab
 - [x] Fish_Pit_SundaeCrab
-- [ ] Fish_Pit_LatherCrab
+- [x] Fish_Pit_LatherCrab
 - [ ] Fish_Pit_PillCrab
 - [ ] Fish_Pit_PinCrab
 - [ ] Fish_Pit_CornetCrab
@@ -374,7 +374,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_DoormanSnail
 - [x] Fish_Pit_OrganistSnail
 - [x] Fish_Pit_SprinkleSnail
-- [ ] Fish_Pit_WaxSnail
+- [x] Fish_Pit_WaxSnail
 - [ ] Fish_Pit_CoughDropSnail
 - [ ] Fish_Pit_ThimbleSnail
 - [ ] Fish_Pit_BenchSnail
@@ -415,7 +415,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_ChambermaidCuttle
 - [x] Fish_Pit_SkateKeyCuttle
 - [x] Fish_Pit_ScoopCuttle
-- [ ] Fish_Pit_QuiffCuttle
+- [x] Fish_Pit_QuiffCuttle
 - [ ] Fish_Pit_PestleCuttle
 - [ ] Fish_Pit_ChalkCuttle
 - [ ] Fish_Pit_CymbalCuttle
@@ -463,7 +463,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_SleepwalkerSquid
 - [x] Fish_Pit_CouplesSkateSquid
 - [x] Fish_Pit_BrainFreezeSquid
-- [ ] Fish_Pit_StropSquid
+- [x] Fish_Pit_StropSquid
 - [ ] Fish_Pit_LeechSquid
 - [ ] Fish_Pit_ShearsSquid
 - [ ] Fish_Pit_BatonSquid
@@ -651,7 +651,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_DoNotDisturbShark
 - [x] Fish_Pit_SpeedSkateShark
 - [x] Fish_Pit_KnickerbockerShark
-- [ ] Fish_Pit_CutThroatShark
+- [x] Fish_Pit_CutThroatShark
 - [ ] Fish_Pit_PoisonShark
 - [ ] Fish_Pit_NeedleShark
 - [ ] Fish_Pit_TubaShark
@@ -700,7 +700,7 @@ Done: 170 of 627.
 - [x] Fish_Pit_HoneymoonWhale
 - [x] Fish_Pit_MirrorballWhale
 - [x] Fish_Pit_NeapolitanWhale
-- [ ] Fish_Pit_HotTowelWhale
+- [x] Fish_Pit_HotTowelWhale
 - [ ] Fish_Pit_ApothecaryWhale
 - [ ] Fish_Pit_BoltWhale
 - [ ] Fish_Pit_EuphoniumWhale

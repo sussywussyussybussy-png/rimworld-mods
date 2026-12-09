@@ -1,40 +1,41 @@
 // THE DROWNED BARBER'S SHOP (round 880), a stratum below the unbottom. A barber's shop sunk whole: green linoleum
 // (OS_PitBarberLino) with drifts of cut hair in the corners, jars of blue disinfectant with combs standing in them,
 // mirrors facing mirrors so that the shop goes on for ever, a striped pole that still turns, and here and there a
-// cracked red leather barber's chair that still tips back (OS_PitFeature_BarberChair). By day lather crabs potter under
-// the chairs, pole jellies drift up and down in front of the mirrors and moustache-wax snails creep among the jars; at
-// night strop squid hang from the chairs, quiff cuttles admire themselves in the glass, and the cut-throat shark
-// hunts out of the mirrors. Very rarely the hot-towel whale settles over the chairs.
+// cracked red leather barber's chair that still tips back (OS_PitFeature_BarberChair). By day lather froghoppers potter
+// under the chairs, pole red pandas climb up and down in front of the mirrors and moustache-wax bumblebees bumble among
+// the jars; at night strop colugos hang from the chairs, quiff hoopoes admire themselves in the glass, and the
+// cut-throat trout hunts out of the mirrors. Very rarely the hot-towel yak lies down over the chairs.
+// Redesign 25 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A HAIRCUT (round 880). A diver who sits a while by a barber's chair (within Reach) ChairLooks looks has their hair
 //    cut, once a dive each (cutFor), by nobody, with a great deal of snipping: one of Styles, one the colony has not
 //    had yet if any (PitLog.stylesCut), and their hair really is a new style afterwards (a HairDef that suits them,
 //    picked at random). They get OS_PitThought_FreshCut (+3) and a barber's lollipop (OS_PitLollipop, a sweet, new art).
-//  - IN THE MIRROR (round 881). When a hunting cut-throat shark comes within MirrorReach of a diver, once a dive for
+//  - IN THE MIRROR (round 881). When a hunting cut-throat trout comes within MirrorReach of a diver, once a dive for
 //    each diver (mirrorWarned), the diver sees it coming in the mirrors facing mirrors, a hundred of it, and turns
-//    round; and the shark, seen, loses its nerve: its hunt is over (RecoverFromState) and it is stunned MirrorStun.
+//    round; and the trout, seen, loses its nerve: its hunt is over (RecoverFromState) and it is stunned MirrorStun.
 //    OS_PitThought_SawItComing (+1). ErrorOnce 81224195.
-//  - THE STROP (round 882). At night a diver carrying a melee weapon who comes within StropReach of a strop squid,
-//    once a dive (stropped), has it stropped: the squid hangs itself flat from a chair and the blade goes up and down
+//  - THE STROP (round 882). At night a diver carrying a melee weapon who comes within StropReach of a strop colugo,
+//    once a dive (stropped), has it stropped: the colugo hangs itself flat from a chair and the blade goes up and down
 //    it, slap, slap, and comes back one quality better (CompQuality); already legendary, it comes back whole instead.
 //    ErrorOnce 81224196.
-//  - A CLOSE SHAVE (round 883). By day a diver who comes within LatherReach of a lather crab, once a dive (latherFor),
+//  - A CLOSE SHAVE (round 883). By day a diver who comes within LatherReach of a lather froghopper, once a dive (latherFor),
 //    is lathered all over, and stays lathered (lathered) until the first time a hunter turns on them: then it cannot
 //    get hold of them at all and slides off, stunned SlipStun, and the lather is gone (PitBarber.Slippery, per pair,
 //    in PitHunt). OS_PitThought_CloseShave (+2) when it saves them.
-//  - THE HOT TOWEL (round 884). When a diver comes within TowelReach of the hot-towel whale, once a dive (towelled),
-//    it settles over the shop like a hot towel over a face: every diver within TowelReach gets TowelRest rest and
+//  - THE HOT TOWEL (round 884). When a diver comes within TowelReach of the hot-towel yak, once a dive (towelled),
+//    it lies down over the shop like a hot towel over a face: every diver within TowelReach gets TowelRest rest and
 //    OS_PitThought_HotTowel (+3), and every hunter on the layer has its hunt end (RecoverFromState) and dozes off
 //    under the steam (stunned TowelStun). ErrorOnce 81224197.
 //  - THE QUIFF (round 885). At night a diver who has had their haircut this dive and comes within QuiffReach of a quiff
-//    cuttle, once a dive (quiffed), is shown in the mirrors how to wear it: the cuttle combs it up into a quiff like its
+//    hoopoe, once a dive (quiffed), is shown in the mirrors how to wear it: the hoopoe combs it up into a quiff like its
 //    own, which counts as a style had (Style 12, "The Quiff", PitLog.stylesCut), and their hair is restyled again.
 //    OS_PitThought_LookingSharp (+2).
-//  - WAXED TO POINTS (round 886). By day a diver who comes within WaxReach of a moustache-wax snail, once a dive
-//    (waxed), has the snail climb up and wax their moustache (or, failing a moustache, their eyebrows) out into two
+//  - WAXED TO POINTS (round 886). By day a diver who comes within WaxReach of a moustache-wax bumblebee, once a dive
+//    (waxed), has the bumblebee fly up and wax their moustache (or, failing a moustache, their eyebrows) out into two
 //    fine curled points. They get OS_PitThought_Waxed (+2), and every other colonist on the layer who sees it within
 //    WaxSeen has OS_PitThought_FineMoustache of them (+5 opinion) and a laugh (WaxJoy recreation).
-//  - UP THE POLE (round 887). A pole jelly that has a hunter within PoleReach of it while a diver is within PoleWatch,
-//    once a dive for each jelly (poleUsed), wraps the hunter in its stripes and takes it up the pole with it, round and
+//  - UP THE POLE (round 887). A pole red panda that has a hunter within PoleReach of it while a diver is within PoleWatch,
+//    once a dive for each red panda (poleUsed), wraps the hunter in its striped tail and takes it up the pole with it, round and
 //    round and up for ever, never getting anywhere: its hunt is over (RecoverFromState) and it is stunned PoleStun.
 //    ErrorOnce 81224198.
 //  - NEXT! (round 888). A diver who has had their haircut this dive and sits by a chair ChairLooks looks again
@@ -98,7 +99,7 @@ namespace OpenSeas
             "Number Nine|which is like a number eight, only nobody remembers what a number eight was",
             "The Interview|very neat, very sensible, and so forgettable that nobody can describe it afterwards",
             "The Mermaid|long, and moving slightly by itself, even out of the water",
-            "The Quiff|swept up and back in a great glossy wave, like the quiff cuttle's",
+            "The Quiff|swept up and back in a great glossy wave, like the quiff hoopoe's crest",
             "The Mirror Image|the same as the person in the next chair, though there was nobody in the next chair",
             "The Hot Towel|soft and warm and steaming slightly, which does not stop",
             "The Last Customer|the one the barber was cutting when the shop went under, finished at last",
@@ -170,7 +171,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last customer*", 6f);
-            Find.LetterStack.ReceiveLetter("The last customer", col + " has had every style the drowned barber's shop could cut now, all sixteen of them, from The Usual to The Hot Towel, and nobody ever asked for one of them by name.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the mirrors on both walls, which have always gone on for ever, began to come in closer, chair by chair, until the far end of them was right there in the shop: the last chair, and in it, under a sheet, the last customer, who has been sitting there since the shop went under, with half a haircut.\n\nThe scissors finished it. It took a long time. Nobody could see whose hands. The lather crabs came out from under the chairs to watch, and the pole jellies hung still, and the cut-throat shark lay along the floor at the back with its chin on its fins.\n\nThen the last customer sat up, and looked in the mirror, and nodded, and got up, and put a coin on the counter, and went out through the door with the little bell, and did not come back.\n\nThe mirrors went dark after that, one by one, from the far end. Somebody, nobody, took the striped pole down from outside the door and put it in " + by.LabelShort + "'s hands.\n\nAt home, every morning, it turns by itself, and everyone in the room it is in finds they have smartened themselves up.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last customer", col + " has had every style the drowned barber's shop could cut now, all sixteen of them, from The Usual to The Hot Towel, and nobody ever asked for one of them by name.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the mirrors on both walls, which have always gone on for ever, began to come in closer, chair by chair, until the far end of them was right there in the shop: the last chair, and in it, under a sheet, the last customer, who has been sitting there since the shop went under, with half a haircut.\n\nThe scissors finished it. It took a long time. Nobody could see whose hands. The lather froghoppers came out from under the chairs to watch, and the pole red pandas hung still on their poles, and the cut-throat trout lay along the floor at the back with its chin on the linoleum.\n\nThen the last customer sat up, and looked in the mirror, and nodded, and got up, and put a coin on the counter, and went out through the door with the little bell, and did not come back.\n\nThe mirrors went dark after that, one by one, from the far end. Somebody, nobody, took the striped pole down from outside the door and put it in " + by.LabelShort + "'s hands.\n\nAt home, every morning, it turns by itself, and everyone in the room it is in finds they have smartened themselves up.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -212,7 +213,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.UpThePole: " + e, 81224198); } catch { } }
                 hunters.Remove(f);
                 MoteMaker.ThrowText(j.DrawPos, map, "*round and round*", 5f);
-                Messages.Message("A pole jelly drifted down over " + f.LabelShort + " as it came for " + d.LabelShort + " in the drowned barber's shop, and wrapped it round in red and white, and took it up with it, round and round and up, the way the stripes go up a barber's pole, for ever, and never getting anywhere at all. It will be a long while coming down.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A pole red panda came down its pole onto " + f.LabelShort + " as it came for " + d.LabelShort + " in the drowned barber's shop, and wrapped it round in its red and white tail, and took it up with it, round and round and up, the way the stripes go up a barber's pole, for ever, and never getting anywhere at all. It will be a long while coming down.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -241,7 +242,7 @@ namespace OpenSeas
                     if (od != null && o.needs != null && o.needs.mood != null) o.needs.mood.thoughts.memories.TryGainMemory(od, p);
                 }
                 MoteMaker.ThrowText(p.DrawPos, map, "*twirl*", 4f);
-                Messages.Message("A moustache-wax snail climbed up " + p.LabelShort + " in the drowned barber's shop, all the way to their face, and went along " + (tache ? "their moustache" : "their eyebrows, there being no moustache to be had") + " from the middle outwards, once each way, and left it waxed out into two fine curled points that will not come down." + (saw.Count > 0 ? " " + string.Join(", ", saw.ToArray()) + (saw.Count == 1 ? " has" : " have") + " not stopped looking at it, and laughing, kindly." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A moustache-wax bumblebee bumbled up to " + p.LabelShort + " in the drowned barber's shop, right up to their face, and went along " + (tache ? "their moustache" : "their eyebrows, there being no moustache to be had") + " from the middle outwards, once each way, and left it waxed out into two fine curled points that will not come down." + (saw.Count > 0 ? " " + string.Join(", ", saw.ToArray()) + (saw.Count == 1 ? " has" : " have") + " not stopped looking at it, and laughing, kindly." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -266,7 +267,7 @@ namespace OpenSeas
                 Restyle(p);
                 PitThoughts.Give(p, "OS_PitThought_LookingSharp");
                 MoteMaker.ThrowText(c.DrawPos, map, "*looking sharp*", 4f);
-                Messages.Message("A quiff cuttle came up beside " + p.LabelShort + " at the mirrors of the drowned barber's shop, in the dark, and looked at their new haircut, and at itself, and at their haircut again, and then with the tips of its arms combed it all up and back into a great glossy quiff exactly like its own, and they both turned their heads this way and that in the glass, a hundred of them, admiring." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A quiff hoopoe came up beside " + p.LabelShort + " at the mirrors of the drowned barber's shop, in the dark, and looked at their new haircut, and at itself, and at their haircut again, and then with the tip of its long bill combed it all up and back into a great glossy quiff exactly like its own, and they both turned their heads this way and that in the glass, a hundred of them, admiring." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -300,7 +301,7 @@ namespace OpenSeas
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.HotTowel: " + e, 81224197); } catch { } }
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*ahh*", 6f);
-                Messages.Message("The hot-towel whale came down over the chairs of the drowned barber's shop as gently as a towel over a face, steaming, and settled there, and " + string.Join(", ", names.ToArray()) + " lay back under the warmth of it with their eyes shut and felt every ache go out of them." + (dozed > 0 ? " The steam went all through the shop, into the corners and down the mirrors, and " + (dozed == 1 ? "the thing that was hunting them" : "the " + dozed + " things that were hunting them") + " stopped, and sighed, and dozed off where they were." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The hot-towel yak lay down over the chairs of the drowned barber's shop as gently as a towel over a face, steaming, and settled there, and " + string.Join(", ", names.ToArray()) + " lay back under the warmth of it with their eyes shut and felt every ache go out of them." + (dozed > 0 ? " The steam went all through the shop, into the corners and down the mirrors, and " + (dozed == 1 ? "the thing that was hunting them" : "the " + dozed + " things that were hunting them") + " stopped, and sighed, and dozed off where they were." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -320,7 +321,7 @@ namespace OpenSeas
                 mem.latherFor.Add(p.thingIDNumber);
                 if (!mem.lathered.Contains(p.thingIDNumber)) mem.lathered.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*lather*", 4f);
-                Messages.Message("A lather crab came out from under a chair in the drowned barber's shop and climbed " + p.LabelShort + " like a shaving brush, round and round, until they were white with lather from head to foot, bubbles and all, and it would not come off. It is very slippery.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A lather froghopper hopped out from under a chair in the drowned barber's shop onto " + p.LabelShort + " and went over them like a shaving brush, round and round, until they were white with lather from head to foot, bubbles and all, and it would not come off. It is very slippery.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -361,7 +362,7 @@ namespace OpenSeas
                     if (cq != null && cq.Quality < QualityCategory.Legendary)
                     {
                         cq.SetQuality(cq.Quality + 1, ArtGenerationContext.Colony);
-                        how = "it came back " + cq.Quality.GetLabel() + ", with an edge on it like the cut-throat shark's";
+                        how = "it came back " + cq.Quality.GetLabel() + ", with an edge on it like a cut-throat razor's";
                     }
                     else
                     {
@@ -371,7 +372,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.Strop: " + e, 81224196); } catch { } continue; }
                 MoteMaker.ThrowText(s.DrawPos, map, "*slap, slap*", 4f);
-                Messages.Message("A strop squid hung itself flat from the arm of a chair in the drowned barber's shop, brown as old leather, and held still, and somehow " + p.LabelShort + " knew what it wanted, and drew " + w.LabelShort + " up and down it, slap, slap, the way a barber strops a razor, a long time; and " + how + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A strop colugo hung itself flat from the arm of a chair in the drowned barber's shop, its skin spread brown as old leather, and held still, and somehow " + p.LabelShort + " knew what it wanted, and drew " + w.LabelShort + " up and down it, slap, slap, the way a barber strops a razor, a long time; and " + how + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -399,7 +400,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.InTheMirror: " + e, 81224195); } catch { } }
                 PitThoughts.Give(d, "OS_PitThought_SawItComing");
                 MoteMaker.ThrowText(s.DrawPos, map, "*seen*", 4f);
-                Messages.Message(d.LabelShort + " glanced up into the mirrors of the drowned barber's shop and saw the cut-throat shark coming, behind them, a hundred times over, all the way along the glass to the end of the world, and turned round. And the shark, seen, stopped dead, the way a thing does that has only ever come at people from behind, and turned aside, and lay still. It does not like to be seen coming.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(d.LabelShort + " glanced up into the mirrors of the drowned barber's shop and saw the cut-throat trout coming, behind them, a hundred times over, all the way along the glass to the end of the world, and turned round. And the trout, seen, stopped dead, the way a thing does that has only ever come at people from behind, and turned aside, and lay still. It does not like to be seen coming.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

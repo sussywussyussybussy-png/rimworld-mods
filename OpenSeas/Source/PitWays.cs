@@ -221,6 +221,13 @@ namespace OpenSeas
             { "Fish_Pit_BrainFreezeSquid", Chill },          // an arctic fox's bite is colder still
             { "Fish_Pit_ScoopCuttle", Alarm },               // a beaver slaps its tail
             { "Fish_Pit_KnickerbockerShark", Grip },         // a honey badger does not let go
+            // the drowned barber's shop (redesign 25)
+            { "Fish_Pit_LatherCrab", Shy },                  // a froghopper is gone in one leap
+            { "Fish_Pit_PoleJelly", Alarm },                 // a red panda stands up tall and hisses
+            { "Fish_Pit_WaxSnail", Venom },                  // a bumblebee stings
+            { "Fish_Pit_StropSquid", Mend },                 // a colugo wraps its hurt ones in its skin
+            { "Fish_Pit_QuiffCuttle", Ink },                 // a hoopoe smells dreadful
+            { "Fish_Pit_CutThroatShark", Leech },            // a cut-throat bite bleeds and bleeds
         };
 
         public static int Of(Thing t)

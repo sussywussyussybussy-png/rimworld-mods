@@ -188,14 +188,14 @@ namespace OpenSeas
         public Dictionary<int, int> floatUntil = new Dictionary<int, int>();    // round 878: diver -> floating until (tick)
         public Dictionary<int, int> chairNear = new Dictionary<int, int>();     // round 880: diver -> looks at a barber's chair
         public List<int> cutFor = new List<int>();                              // divers who have had a haircut, this dive
-        public List<int> mirrorWarned = new List<int>();                        // round 881: divers who saw the cut-throat shark in the mirrors, this dive
-        public List<int> stropped = new List<int>();                            // round 882: divers whose blade a strop squid has stropped, this dive
-        public List<int> latherFor = new List<int>();                           // round 883: divers a lather crab has lathered, this dive
+        public List<int> mirrorWarned = new List<int>();                        // round 881: divers who saw the cut-throat trout in the mirrors, this dive
+        public List<int> stropped = new List<int>();                            // round 882: divers whose blade a strop colugo has stropped, this dive
+        public List<int> latherFor = new List<int>();                           // round 883: divers a lather froghopper has lathered, this dive
         public List<int> lathered = new List<int>();                            // round 883: divers still lathered (until a hunter slides off)
-        public bool towelled;                                                   // round 884: the hot-towel whale has settled, this dive
-        public List<int> quiffed = new List<int>();                             // round 885: divers a quiff cuttle has combed a quiff for, this dive
-        public List<int> waxed = new List<int>();                               // round 886: divers a moustache-wax snail has waxed, this dive
-        public List<int> poleUsed = new List<int>();                            // round 887: pole jellies that have taken a hunter up, this dive
+        public bool towelled;                                                   // round 884: the hot-towel yak has settled, this dive
+        public List<int> quiffed = new List<int>();                             // round 885: divers a quiff hoopoe has combed a quiff for, this dive
+        public List<int> waxed = new List<int>();                               // round 886: divers a moustache-wax bumblebee has waxed, this dive
+        public List<int> poleUsed = new List<int>();                            // round 887: pole red pandas that have taken a hunter up, this dive
         public Dictionary<int, int> turnNear = new Dictionary<int, int>();      // round 888: diver -> looks at a chair for a second cut
         public List<int> turned = new List<int>();                              // round 888: divers spun round for a second cut, this dive
         public Dictionary<int, int> dispenseNear = new Dictionary<int, int>();      // round 890: diver -> looks at a dispensing counter
