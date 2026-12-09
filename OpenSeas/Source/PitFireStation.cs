@@ -20,6 +20,9 @@
 //    of, once a dive each squid (hoseUsed), turns its hose-coil arms on the hunter the way the watch turned the hoses on a
 //    fire: the hunter is washed back HosePush cells, straight away from the diver, and stands there streaming water,
 //    stunned for HoseStun ticks.
+//  - THE EMBER (round 954). A diver who stays within EmberReach of an ember cuttle for EmberLooks looks, once a dive each
+//    (warmedBy), warms their hands at it as at the station's stove: the cold of the deep goes out of them (EmberWarm off
+//    any hypothermia), EmberComfort comfort, and OS_PitThought_Warmed (+2). The cuttle glows brighter while it does it.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +41,9 @@ namespace OpenSeas
         public const string AlarmDef = "Fish_Pit_AlarmShark", HoseDef = "Fish_Pit_HoseSquid";
         public const float HoseReach = 3f, HoseDanger = 5f;
         public const int HosePush = 7, HoseStun = 240;
+        public const string EmberDef = "Fish_Pit_EmberCuttle";
+        public const float EmberReach = 2f, EmberWarm = 0.4f, EmberComfort = 0.3f;
+        public const int EmberLooks = 2;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -75,6 +81,7 @@ namespace OpenSeas
             if (engines.Count == 0) return;
             DownThePole(map, mem, engines);
             Hoses(map, mem);
+            Embers(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -205,6 +212,38 @@ namespace OpenSeas
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Hoses: " + e, 81224236); } catch { } }
                     break;
                 }
+            }
+        }
+
+        // ---------------------------------------------------------------- the ember (round 954)
+        static void Embers(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, EmberDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.warmedBy.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (!Hunting(cuttles[i]) && cuttles[i].Position.InHorDistOf(p.Position, EmberReach)) { c = cuttles[i]; break; }
+                if (c == null) { mem.emberNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.emberNear.TryGetValue(p.thingIDNumber, out n);
+                mem.emberNear[p.thingIDNumber] = ++n;
+                if (n < EmberLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*glowing*", 3f); continue; }
+                mem.emberNear.Remove(p.thingIDNumber);
+                mem.warmedBy.Add(p.thingIDNumber);
+                bool wasCold = false;
+                try
+                {
+                    Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) { wasCold = true; cold.Severity -= EmberWarm; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                    if (p.needs != null && p.needs.comfort != null) p.needs.comfort.CurLevel += EmberComfort;
+                    FleckMaker.ThrowFireGlow(c.DrawPos, map, 1f);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Embers: " + e, 81224237); } catch { } }
+                PitThoughts.Give(p, "OS_PitThought_Warmed");
+                MoteMaker.ThrowText(c.DrawPos, map, "*warm*", 4f);
+                Messages.Message(p.LabelShort + " crouched by an ember cuttle in the drowned fire station and held out their hands to it, as the watch must have held theirs out to the station stove on cold nights, and the cuttle glowed up like a coal when it was blown on" + (wasCold ? ", and the cold of the deep went out of " + p.LabelShort + "'s fingers" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

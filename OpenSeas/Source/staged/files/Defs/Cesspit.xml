@@ -20181,6 +20181,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Warmed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warmed by an ember</label>
+        <description>I held my hands out to an ember cuttle in the drowned fire station, the way the watch held theirs out to the stove on cold nights, and it glowed up for me. Warm, down there.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <GenStepDef>
     <defName>OS_CesspitLayer9_FireStation</defName>
     <order>10</order>
