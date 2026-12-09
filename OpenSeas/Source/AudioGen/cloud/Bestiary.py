@@ -10643,3 +10643,57 @@ def footlight_firefly(p, side):
         p.part(ell(0, 0.15, 0.06, 0.05), shield, lambda d, p: p.dot(0, 0.15, 0.016, spot, d), rim=0.006)
         for sd in (-1, 1): p.line([(sd * 0.02, 0.2), (sd * 0.06, 0.3), (sd * 0.05, 0.38)], C('6a5a4a'), 2)
 make('Fish_Pit_FootlightSnail', footlight_firefly, 0.7)
+
+# ------------------------------------------------------------------ redesign 82 (9 Dec): the drowned menagerie
+def escapologist_spiny_mouse(p, side):
+    # a spiny mouse: a small sandy-grey mouse whose back is a mat of stiff pale spines, big round ears, a white belly,
+    # a short tail; its skin tears away when it is caught and it runs off without it, and the skin grows back; stubs
+    sand, spine, belly, ear, eye, dark = C('a8906a'), C('d8ccb0'), C('ece4d4'), C('d8a8a0'), C('141010'), C('6a5a48')
+    if side:
+        stubs(p, [(-0.1, 0.08), (0.1, 0.08)], [(-0.06, 0.075), (0.14, 0.075)], dark, (0.022, 0.03))
+        p.part(tube([(-0.2, 0.04), (-0.32, 0.06), (-0.4, 0.04)], [0.02, 0.016, 0.012]), C('c8a898'), rim=0.006)
+        p.part(ell(0.0, 0.03, 0.2, 0.06), belly, rim=0.008)
+        p.part(ell(-0.02, -0.01, 0.2, 0.08), sand,
+               lambda d, p: [p.dot(x, y, 0.014, spine, d) for x in (-0.16, -0.11, -0.06, -0.01, 0.04, 0.09) for y in (-0.06, -0.03)], rim=0.01)
+        p.part(ell(0.21, 0.0, 0.08, 0.055, a=0.15), sand, rim=0.008)
+        p.part(ell(0.16, -0.08, 0.045, 0.05), ear, rim=0.006)
+        p.dot(0.22, -0.02, 0.018, eye)
+        p.dot(0.29, 0.02, 0.01, C('c87878'))
+        for sd in (-1, 1): p.line([(0.27, 0.01), (0.36, 0.01 + sd * 0.035)], C('e8e0d0'), 1)
+    else:
+        stubs(p, [(-0.09, -0.1), (0.09, -0.1), (-0.09, 0.08), (0.09, 0.08)], [], dark, (0.03, 0.022))
+        p.part(tube([(0, -0.18), (0.02, -0.3), (0.0, -0.38)], [0.02, 0.016, 0.012]), C('c8a898'), rim=0.006)
+        p.part(ell(0, -0.02, 0.1, 0.19), sand,
+               lambda d, p: [p.dot(x, y, 0.014, spine, d) for y in (-0.13, -0.08, -0.03, 0.02, 0.07, 0.12) for x in (-0.05, 0.0, 0.05)], rim=0.01)
+        p.part(ell(0, 0.22, 0.07, 0.08), sand, rim=0.008)
+        for sd in (-1, 1):
+            p.part(ell(sd * 0.075, 0.2, 0.045, 0.045), ear, rim=0.006)
+            p.dot(sd * 0.035, 0.25, 0.016, eye)
+make('Fish_Pit_Escapologist', escapologist_spiny_mouse, 0.9)
+
+def maneater_dhole(p, side):
+    # a dhole: a lean rust-red wild dog with a white throat and belly, short rounded ears, and a heavy bushy black tail;
+    # it whistles to its pair in the dark, and it was the menagerie's man-eater; stubs
+    rust, pale, black, eye, dark, nose = C('b8582a'), C('ecdcc4'), C('241a16'), C('f0c040'), C('6a3a1e'), C('1a1210')
+    if side:
+        stubs(p, [(-0.2, 0.1), (0.14, 0.1)], [(-0.15, 0.095), (0.19, 0.095)], dark, (0.03, 0.045))
+        p.part(tube([(-0.28, -0.02), (-0.38, 0.01), (-0.46, 0.07)], [0.035, 0.05, 0.04]), rust, rim=0.01)
+        p.part(ell(-0.45, 0.06, 0.055, 0.045, a=0.6), black, rim=0.006)
+        p.part(ell(-0.04, 0.0, 0.27, 0.09), rust, lambda d, p: p.part(ell(0.0, 0.065, 0.2, 0.03), pale, rim=0.0), rim=0.012)
+        p.part(ell(0.25, -0.06, 0.08, 0.07), rust, lambda d, p: p.part(ell(0.25, -0.02, 0.06, 0.03), pale, rim=0.0), rim=0.01)
+        p.part([(0.29, -0.09), (0.37, -0.065), (0.38, -0.035), (0.3, -0.02)], rust, rim=0.008)
+        p.dot(0.375, -0.055, 0.016, nose)
+        p.part(ell(0.21, -0.14, 0.035, 0.04), rust, lambda d, p: p.dot(0.21, -0.14, 0.018, pale, d), rim=0.006)
+        p.dot(0.29, -0.08, 0.016, eye)
+        p.dot(0.29, -0.08, 0.008, nose)
+    else:
+        stubs(p, [(-0.11, -0.16), (0.11, -0.16), (-0.11, 0.14), (0.11, 0.14)], [], dark, (0.035, 0.03))
+        p.part(tube([(0, -0.26), (0.03, -0.38), (0.0, -0.48)], [0.035, 0.05, 0.04]), rust, rim=0.01)
+        p.part(ell(0.0, -0.47, 0.045, 0.055), black, rim=0.006)
+        p.part(ell(0, -0.02, 0.1, 0.27), rust, lambda d, p: p.line([(0, 0.2), (0, -0.2)], C('8a3e1c'), 4, d), rim=0.012)
+        p.part(ell(0, 0.27, 0.075, 0.075), rust, rim=0.01)
+        p.part(ell(0, 0.35, 0.04, 0.05), rust, lambda d, p: p.dot(0, 0.39, 0.016, nose, d), rim=0.008)
+        for sd in (-1, 1):
+            p.part(ell(sd * 0.075, 0.26, 0.035, 0.035), rust, lambda d, p, sd=sd: p.dot(sd * 0.075, 0.26, 0.018, pale, d), rim=0.006)
+            p.dot(sd * 0.035, 0.31, 0.014, eye)
+make('Fish_Pit_TigerShark', maneater_dhole, 1.0)

@@ -9789,8 +9789,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Escapologist</defName>
-    <label>escapologist octopus</label>
-    <description>A soft dun-orange octopus that gets out of every cage in the drowned menagerie at night, one after another, and back into a different one before morning, so nobody ever knows which cage it is in.\n\nFound nowhere but the cesspit. Tender, if you can keep it on the plate. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <label>escapologist spiny mouse</label>
+    <description>A mouse no longer than a finger, sandy grey with a white belly, big round pink ears and a short bare tail, whose back is a mat of stiff pale spines. Its kind have a skin so loose and so thin that whatever takes hold of one is left holding a piece of it, and the mouse is gone, and the skin grows back, fur and spines and all, without a scar. At night in the drowned menagerie it goes out of every cage in turn, through the bars, under the door, or, if it must, by the lock: it puts one claw into the keyhole and the padlock clicks. Nobody knows how it learned that. By morning it is in a different cage, asleep in the straw.\n\nFound nowhere but the cesspit. Small and sweet; it is mostly spines. Found nowhere but the drowned menagerie, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Escapologist</texPath>
     </graphicData>
@@ -9801,8 +9801,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TigerShark</defName>
-    <label>menagerie tiger shark</label>
-    <description>A heavy brown-grey shark, pale beneath, that was the menagerie's man-eater: kept at the back, fed at seven. At night in the drowned menagerie it is out of its cage, and it hunts divers.\n\nFound nowhere but the cesspit. Strong and coarse; fed at seven. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <label>man-eater dhole</label>
+    <description>A long-legged wild dog, rust-red all over but for its white throat and belly and its heavy bushy tail, which is black, with short round ears and amber eyes. Its kind do not howl or bark but whistle to one another, a thin clear note like a keeper calling, and they hunt in a pair or a pack, running down what they hunt until it can run no more. This one was the menagerie's man-eater: its board said so, and it was kept at the back, behind a double row of bars, and fed at seven every evening. At night in the drowned menagerie it is out, and the divers hear the whistle before they see the red. Meat in the pack is the thing to have.\n\nFound nowhere but the cesspit. Strong and coarse; fed at seven. Found nowhere but the drowned menagerie, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TigerShark</texPath>
     </graphicData>

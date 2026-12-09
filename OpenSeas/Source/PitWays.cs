@@ -737,6 +737,16 @@ namespace OpenSeas
             { "Fish_Pit_CurtainJelly", Alarm },              // the whole row bursts up whirring
             { "Fish_Pit_PromptCrab", Curious },              // it follows whoever is new on the stage, listening
             { "Fish_Pit_FootlightSnail", Dazzle },           // the whole line flashes
+            // redesign 82 (9 Dec): the drowned menagerie (the escapologist octopus and the menagerie tiger shark, copies of the
+            // octopuses and the hunting sharks, are now an escapologist spiny mouse (still picks the cage locks at night) and
+            // a man-eater dhole (still the night hunter, fed at seven and cowed by old jumbo; no way); the keeper wrasse (no
+            // Shy: divers follow it), the peanut crab, the sawdust flounder, the bars eel and old jumbo (the rare visitor;
+            // no way, so divers can pat him) kept; PitMenagerie)
+            { "Fish_Pit_KeeperWrasse", Mend },               // it cleans the hurt as it cleans the cages
+            { "Fish_Pit_PeanutCrab", ShellUp },              // it shuts up like a monkey nut
+            { "Fish_Pit_SawdustFlounder", Ink },             // it kicks up a cloud of sawdust and is gone in it
+            { "Fish_Pit_Escapologist", Shed },               // its skin tears away and it runs off without it
+            { "Fish_Pit_BarsEel", Grip },                    // the bar takes hold back
         };
 
         public static int Of(Thing t)

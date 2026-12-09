@@ -464,6 +464,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - fennec (a tiny big-eared desert fox; the brain-freeze arctic fox is the other fox): ghost-light fennec (drowned theatre)
 - margay (a small spotted cat that mimics calls to hunt; the other cats are big, or a serval): understudy margay (drowned theatre)
 - firefly (a glowing beetle; the tick firefly is a sea firefly, an ostracod): footlight firefly (drowned theatre)
+- spiny mouse (a mouse with a spiny back whose skin tears away to escape; the harvest mouse, dormouse and pill hamster are the other small rodents, plain-backed): escapologist spiny mouse (drowned menagerie)
+- dhole (a rust-red whistling wild dog; the speed-skate wolf is the tall grey one, the egg warden bush dog the low short-legged one): man-eater dhole (drowned menagerie)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -554,7 +556,7 @@ a real animal of a different species is kept but given ways and attacks of its o
   crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab (done, redesign 75), pot hermit (done, redesign 78), bucket (done, redesign 79), prompt (done, redesign 81), tooth hermit (done, redesign 69), pruner (done, redesign 76), coin grubber (done, redesign 79) and
   turnkey crab (done, redesign 80) are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle (done, redesign 73) are remade.
-- hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden (done, redesign 76), penny shark (done, redesign 79), keel (done, redesign 77)
+- hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden (done, redesign 76), penny shark (done, redesign 79), keel (done, redesign 77), menagerie tiger (done, redesign 82)
   shark are remade.
 - rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
@@ -562,7 +564,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet (done, redesign 75), shelf moray (done, redesign 73), ladle (done, redesign 78), rope (done, redesign 79), brood (done, redesign 76),
   vein (done, redesign 71), storm (done, redesign 70), stair, marrow, vent, starless eel are remade where they copy one of those.
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole (done, redesign 75), wick octopus and the
-  escapologist are remade; the krakenling stays (the kraken's young).
+  escapologist (done, redesign 82) are remade; the krakenling stays (the kraken's young).
 - whales: cloud whale (a mourning whale in white) is remade (done, redesign 70).
 - sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
   remade.
@@ -615,7 +617,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the wishing floor (redesign 79, 9 Dec): coinfish (Dazzle), bucket sandgrouse (Mend: it carries water in its feathers to the hurt; was the bucket crab, a copy of the crabs), rope gordian worm (Grip; was the rope eel, a copy of the coiling eels), wish puffin (Alarm; was the wish jelly, a copy of the jellies), penny gharial (none; still rattles with coins and hunts at night, still has silver and a blank coin in it; was the penny shark, a copy of the hunting sharks), coin sengi (Shy; was the coin grubber, a copy of the crabs), penny turtle (ShellUp; the rare visitor)
 - [x] the upturned aquarium (redesign 80, 9 Dec): gawper (Curious), glass-licker (ShellUp: an armoured catfish), docent (Mend), tank barn owl (Shy; was the tank jelly, a copy of the jellies), turnkey dimetrodon (none; still the night hunter the tanks do not stop, still gives up the key; was the turnkey crab, a copy of the crabs), snorer (Spines), curator ray (the rare visitor; none; still inspects and labels divers)
 - [x] the drowned theatre (redesign 81, 9 Dec): usherfish (Mend), curtain golden pheasant (Alarm; still comes down at noon for the interval with the ice creams; was the curtain jelly, a copy of the jellies), prompt mockingbird (Curious; still prompts; was the prompt crab, a copy of the crabs), ghost-light fennec (none, so it stays by the stage; still shows the ghosts; was the ghost-light jelly, a copy of the jellies), understudy margay (none; still the night hunter that performs alone and can be applauded; was the understudy, a copy of the hunting sharks), footlight firefly (Dazzle; still leaves its lantern for a footlight at home; was the footlight snail, a copy of the conches), diva (the rare visitor; none)
-- [ ] the drowned menagerie: keeper wrasse, peanut crab, sawdust flounder, escapologist octopus, menagerie tiger shark, bars eel, old jumbo
+- [x] the drowned menagerie (redesign 82, 9 Dec): keeper wrasse (Mend; no Shy, as divers follow it to the keys), peanut crab (ShellUp), sawdust flounder (Ink: a cloud of sawdust), escapologist spiny mouse (Shed: its skin tears away; still picks the cage locks at night; was the escapologist octopus, a copy of the octopuses), man-eater dhole (none; still the night hunter, fed at seven, cowed by old jumbo, and the man-eater in the cage; was the menagerie tiger shark, a copy of the hunting sharks), bars eel (Grip: the bar takes hold back), old jumbo (the rare visitor; none, so divers can pat him)
 - [ ] the drowned lighthouse: lens jelly, foghorn cod, stair eel, wrecker angler, wick octopus, beam ray, lightkeeper
 - [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear
 - [ ] the open eye: lash mite, tearfish, floater, cataract jelly, lid crab, sandmonger

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 409 of 627.
+Done: 411 of 627.
 
 ### bonyfish (75)
 
@@ -570,7 +570,7 @@ Done: 409 of 627.
 
 ### lamplighter (3)
 
-- [ ] Fish_Pit_Escapologist
+- [x] Fish_Pit_Escapologist
 - [ ] Fish_Pit_Wickfish
 - [x] Fish_Pit_ProjectorOctopus (redesigned)
 
@@ -635,7 +635,7 @@ Done: 409 of 627.
 - [x] Fish_Pit_BogeyShark (redesigned)
 - [x] Fish_Pit_DeadLetterShark (redesigned)
 - [x] Fish_Pit_BarkerShark (redesigned)
-- [ ] Fish_Pit_TigerShark
+- [x] Fish_Pit_TigerShark
 - [x] Fish_Pit_GuardShark (redesigned)
 - [x] Fish_Pit_DrainShark (redesigned)
 - [x] Fish_Pit_FloorwalkerShark (redesigned)

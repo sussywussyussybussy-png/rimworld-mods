@@ -5041,3 +5041,12 @@ when it is not hunting, performs every part alone; applauded, it is a different 
 The footlight snail is a footlight firefly whose glowing belly lantern lights the stage from below and flashes along the line
 when touched (Dazzle); butchered, it leaves the lantern (the footlight lantern, once the footlight shell), and two still make
 a footlight at home. The usherfish (Mend) and the diva (the rare visitor; none) are kept.
+
+### Redesign 82 (9 Dec), the drowned menagerie
+The escapologist octopus (a copy of the octopuses) is an escapologist spiny mouse, a sandy mouse with a mat of pale spines
+on its back whose loose skin tears away when it is caught (Shed); it still goes out of every cage at night and picks the
+lock with one claw for a diver working there. The menagerie tiger shark (a copy of the hunting sharks) is a man-eater
+dhole, a rust-red whistling wild dog with a black-tipped tail, still the night hunter (speed 7 by night), still fed at
+seven from a diver's pack, still cowed by old jumbo, and still the man-eater behind a cage door. The keeper wrasse (Mend;
+not Shy, as divers follow it), the peanut crab (ShellUp), the sawdust flounder (Ink: a cloud of sawdust), the bars eel
+(Grip) and old jumbo (the rare visitor; none) are kept.

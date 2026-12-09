@@ -1,25 +1,25 @@
 // THE DROWNED MENAGERIE (round 710), a stratum below the unbottom. A travelling menagerie sunk with all its wagons:
 // iron cages on great wooden wheels drawn up in a ring (OS_PitFeature_Cage), each with a painted board over it, THE SEA
 // SERPENT, THE MERMAID (GENUINE), THE MAN-EATER, straw on every floor. By day keeper wrasse clean the cages, peanut
-// crabs come out in the sawdust, and sawdust flounders lie hidden underfoot; at night the escapologist octopus gets out
-// of every cage in turn, bars eels lie along the bars looking like bars, and the menagerie tiger shark, the man-eater,
-// is out and hunting divers. Very rarely, old jumbo comes back.
+// crabs come out in the sawdust, and sawdust flounders lie hidden underfoot; at night the escapologist spiny mouse gets
+// out of every cage in turn, bars eels lie along the bars looking like bars, and the man-eater dhole, the man-eater, is
+// out and hunting divers (an octopus and a tiger shark until redesign 82). Very rarely, old jumbo comes back.
 //  - OPENING THE CAGES (round 710). By day a diver who works at a cage's lock (within Reach) Looks looks running gets
 //    the door open, each cage once a dive (opened). One time in FreeOdds there is something inside, one of the
 //    menagerie's day creatures, which comes out and swims off ("let something out of its cage", +3, stacking to three
-//    at half); one time in ManEater it is the man-eater, a tiger shark, and it is out, now, in daylight; otherwise the
+//    at half); one time in ManEater it is the man-eater, a dhole, and it is out, now, in daylight; otherwise the
 //    cage is empty but for straw. At night the locks are too dark to work (toldMenagerie, once a dive).
 //  - THE PAINTED BOARD (round 711, Board, Sign). A cage opened by day gives up its painted board one time in BoardOdds
 //    (OS_PitMenagerieBoard, minified at the cage, keeping its words): Beauty 8 at home; and set up within the sushi
 //    bar's reach it brings diners in (+0.1, from SushiBar's review), to see THE MERMAID (GENUINE), which isn't there.
-//  - OLD JUMBO ALIVE (round 712, Jumbo). While the rare visitor is on the layer: the man-eater keeps away (any tiger
-//    shark within Cowed of him stops, and no cage opened has the man-eater in it); and a diver who stays beside him
+//  - OLD JUMBO ALIVE (round 712, Jumbo). While the rare visitor is on the layer: the man-eater keeps away (any man-eater
+//    dhole within Cowed of him stops, and no cage opened has the man-eater in it); and a diver who stays beside him
 //    (within PatReach) PatLooks looks pats him: "patted old jumbo" (+4), once a dive each, and he leans on them. A
 //    letter the first time.
 //  - JUMBO'S BROOM (round 713). Old jumbo butchered leaves his long grey whiskers, already bound to a stick as if he
 //    knew (OS_PitJumboBroom). Once a day a colonist sweeps with it (CompUseEffect_PitJumboBroom): every bit of filth
 //    within SweepRadius is gone, and some sawdust nobody can see besides.
-//  - BY NIGHT (round 714, Bars). An escapologist octopus within PickReach of a cage picks its lock for the diver
+//  - BY NIGHT (round 714, Bars). An escapologist spiny mouse within PickReach of a cage picks its lock for the diver
 //    working at it: the cage opens at night after all, and in one look ("*click*"; a message the first time,
 //    toldEscape). And a diver who reaches for a cage bar at night beside a bars eel (within GrabReach) gets hold of the
 //    eel instead: "*the bar moved!*", "the bar moved" (-1), once a dive each.
@@ -27,9 +27,9 @@
 //    FollowLooks looks running is led to a cage, the nearest unopened one to the wrasse (keeperCage, once a dive). That
 //    cage, opened, has the keeper's keys in it (OS_PitKeeperKeys), always: a diver carrying the keys opens any cage in
 //    the drowned menagerie in one look, by day or by night.
-//  - FED AT SEVEN (round 716, Feed). At night a menagerie tiger shark that comes within FeedReach of a diver carrying
+//  - FED AT SEVEN (round 716, Feed). At night a man-eater dhole that comes within FeedReach of a diver carrying
 //    raw meat (or fish) takes the meat instead of the diver: up to FeedAmount is gone from the diver's pack, and the
-//    shark, fed, drifts off full (stunned Full ticks). "fed the man-eater" (+2), once a dive each; at seven in the
+//    dhole, fed, slinks off full (stunned Full ticks). "fed the man-eater" (+2), once a dive each; at seven in the
 //    evening exactly it is on time, the way it was always fed, and the thought is the better one (+4).
 //  - PEANUTS (round 717, Snacks, Peanut). Peanut crabs stocked within the sushi bar's reach go out salted in a bowl
 //    on the counter, free with drinks (+0.1, from SushiBar's review). And a diver carrying peanut crabs within
@@ -114,7 +114,7 @@ namespace OpenSeas
                     if (!mem.toldEscape)
                     {
                         mem.toldEscape = true;
-                        Messages.Message("An escapologist octopus has slid down the bars beside " + p.LabelShort + " in the dark of the drowned menagerie, put the tip of one arm into the padlock, and, click, it's open. Then it went in, and out through the bars at the back, and into the next cage along. While one is near, a cage can be opened at night, at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                        Messages.Message("An escapologist spiny mouse has run down the bars beside " + p.LabelShort + " in the dark of the drowned menagerie, put one claw into the padlock, and, click, it's open. Then it went in, and out through the bars at the back, and into the next cage along. While one is near, a cage can be opened at night, at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
                 }
                 mem.unlocking.Remove(p.thingIDNumber);
