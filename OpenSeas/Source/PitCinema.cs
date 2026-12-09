@@ -29,6 +29,10 @@
 //    its line of sight, once a dive each (whaleWatched), watches the films that play on its flank: WhaleFilms of them one
 //    after another, the ones the colony has not seen first, every one counted as seen (PitLog.filmsSeen). Joy, and
 //    OS_PitThought_LargerThanLife (+4).
+//  - POPCORN (round 816). A diver at a row of seats with a popcorn crab within PopcornReach reaches down into the dark
+//    for popcorn, once a dive each (popcorn). Mostly it is popcorn: PopcornHandful OS_PitPopcorn, a snack, and
+//    OS_PitThought_Popcorn stage 0 (+1). PinchChance of the time it is the crab: a pinch on the hand (a scratch) and
+//    stage 1 (-2), and no popcorn. ErrorOnce 81224171.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +56,9 @@ namespace OpenSeas
         public const int LateShowHour = 23, LateShowTicks = 7500;
         public const float WhaleReach = 6f;
         public const int WhaleFilms = 3;
+        public const string PopcornCrabDef = "Fish_Pit_PopcornCrab", PopcornDef = "OS_PitPopcorn";
+        public const float PopcornReach = 2f, PinchChance = 0.3f;
+        public const int PopcornHandful = 3;
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -92,6 +99,7 @@ namespace OpenSeas
             ChangeTheReel(map, mem);
             LateShow(map, mem, seats);
             LargerThanLife(map, mem);
+            Popcorn(map, mem, seats);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -130,6 +138,40 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- popcorn (round 816)
+        static void Popcorn(Map map, PitMapMemory mem, List<Thing> seats)
+        {
+            List<Pawn> crabs = PitLido.Alive(map, PopcornCrabDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.popcorn.Contains(p.thingIDNumber) || Near(seats, p.Position, Reach) == null) continue;
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, PopcornReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.popcorn.Add(p.thingIDNumber);
+                if (Rand.Chance(PinchChance))
+                {
+                    try { p.TakeDamage(new DamageInfo(DamageDefOf.Scratch, 1f, 0f, -1f, c)); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] popcorn: " + e, 81224171); } catch { } }
+                    PitThoughts.Give(p, "OS_PitThought_Popcorn", 1);
+                    MoteMaker.ThrowText(c.DrawPos, map, "*snip*", 4f);
+                    Messages.Message(p.LabelShort + " reached down into the dark beside their seat in the drowned cinema for a bit of dropped popcorn, and picked up a pale, puffed, buttery piece of it, and the piece of it pinched them. It was a popcorn crab. It went off under the seats, offended.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(PopcornDef);
+                if (td != null)
+                {
+                    Thing t = ThingMaker.MakeThing(td);
+                    t.stackCount = PopcornHandful;
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                PitThoughts.Give(p, "OS_PitThought_Popcorn", 0);
+                MoteMaker.ThrowText(p.DrawPos, map, "*crunch*", 3f);
+                Messages.Message(p.LabelShort + " reached down into the dark beside their seat in the drowned cinema and found a box of popcorn, still full, still warm, which is impossible. Something pale under the seat in front watched them take it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- larger than life (round 815)

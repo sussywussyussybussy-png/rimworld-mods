@@ -173,7 +173,7 @@ What it means for the build:
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
-    anyone in their seat; 815 the silver screen whale shows three films on its side; still to come: popcorn, a reel
+    anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; still to come: a reel
     to take home, and the finale, every film seen), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
@@ -852,6 +852,9 @@ What it means for the build:
 - Popcorn crabs: a diver who sits beside one in the dark gets a handful of popcorn, and the crab gets cross.
 - Popcorn crabs: a diver who sits beside one in the dark gets a handful of popcorn, and the crab gets cross.
 - A film reel to take home from the projection room, for a projector at home in the finale.
+- The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
+- A film reel to take home from the projection room, for a projector at home in the finale.
+- Newsreel squids: at night one shows the colony's own news, something that happened at home, flickering in black and white.
 - The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
 
 ## Done
@@ -2347,3 +2350,8 @@ Memory: mem.lateShow, lateShowUntil. Also tidied the per-pair skip comments in P
 Larger than life (PitCinema.LargerThanLife): while the silver screen whale lives on the layer, a diver within 6 cells of it and in its line of sight, once a dive each, watches the films that play on its flank.
 Three films play one after another, the ones the colony has not seen first, and every one counts as seen in PitLog.filmsSeen. This is the quickest way through the sixteen films.
 Joy (half again a seat's worth) and "larger than life" (OS_PitThought_LargerThanLife, +4, three days). The whale's description says to stand where it can see you. Memory: mem.whaleWatched.
+
+### Round 816, popcorn
+Popcorn (PitCinema.Popcorn): a diver at a row of seats with a popcorn crab within 2 cells reaches down into the dark, once a dive each.
+Seven times in ten it is popcorn: three OS_PitPopcorn (a Foods snack in a red-and-white striped box, new icon, a little Gluttonous joy) and "popcorn in the dark" (+1). Three times in ten it is the crab: a one-point scratch and "pinched by the popcorn" (-2), and no popcorn.
+Memory: mem.popcorn. ErrorOnce 81224171 (the scratch). The popcorn crab's description now says what happens when you reach down.

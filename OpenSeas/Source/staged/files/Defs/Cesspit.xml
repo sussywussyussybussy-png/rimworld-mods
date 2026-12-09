@@ -10562,7 +10562,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PopcornCrab</defName>
     <label>popcorn crab</label>
-    <description>A small crab, puffed and pale butter-yellow all over, blotched white like a piece of popcorn, that scuttles under the drowned cinema's seats by day after the dropped popcorn, and is mistaken for it.\n\nFound nowhere but the cesspit. Light and salty; a little buttery. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <description>A small crab, puffed and pale butter-yellow all over, blotched white like a piece of popcorn, that scuttles under the drowned cinema's seats by day after the dropped popcorn, and is mistaken for it. Reach down beside your seat where one is and you will find popcorn, or a crab, and it does not like being picked up.\n\nFound nowhere but the cesspit. Light and salty; a little buttery. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PopcornCrab</texPath>
     </graphicData>
@@ -16185,6 +16185,52 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 816: popcorn from beside the seats in the drowned cinema (PitCinema) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitPopcorn</defName>
+    <label>popcorn</label>
+    <description>A red-and-white striped paper box of popcorn found in the dark beside a seat in the drowned cinema, still warm, though it has been underwater for as long as the cinema has. Some of it moves. Check before you eat it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPopcorn</texPath>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.1</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Nutrition>0.08</Nutrition>
+      <Mass>0.05</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Popcorn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>popcorn in the dark</label>
+        <description>I found a box of popcorn beside my seat in the drowned cinema, still warm. I didn't ask whose it was.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>pinched by the popcorn</label>
+        <description>I reached down in the dark of the drowned cinema for a bit of popcorn and the popcorn pinched me. It was a crab. It was a crab dressed as popcorn. In the cinema.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 812: a tub of ices at the interval in the drowned cinema (PitCinema) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitIcesTub</defName>
