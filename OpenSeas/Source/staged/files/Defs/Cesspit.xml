@@ -11014,7 +11014,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RollerCrab</defName>
     <label>roller crab</label>
-    <description>A small round crab, cherry red and spotted all over in white like a skating dress, that goes about the drowned roller rink by day on its leg-tips so fast and so smoothly that it looks as if it is on wheels.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <description>A small round crab, cherry red and spotted all over in white like a skating dress, that goes about the drowned roller rink by day on its leg-tips so fast and so smoothly that it looks as if it is on wheels. It will race any diver in skates a lap of the rink, and usually win.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RollerCrab</texPath>
     </graphicData>
@@ -18187,6 +18187,46 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>did the hokey-cokey</label>
         <description>We did the hokey-cokey on the floor of a drowned roller rink with the crabs, under a jelly like a mirrorball. In, out, shake it all about. I am a grown adult. It was wonderful.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSpeedBadge</defName>
+    <label>speed-skating badge</label>
+    <description>A little enamel badge, a skate wheel with silver wings, red and white, on a pin. It pinned itself to a diver who beat a roller crab in a lap of the drowned roller rink. Nobody else has one; nobody else has ever beaten a crab.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSpeedBadge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RollerRace</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>beaten by a crab</label>
+        <description>I raced a crab a lap of a drowned roller rink and it beat me by a claw, fair and square. It did not gloat. I would have gloated.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>beat a crab</label>
+        <description>I raced a crab a lap of a drowned roller rink, leaning into the turns, and I won, just, and somebody pinned a badge on me. Nobody else has beaten a crab.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

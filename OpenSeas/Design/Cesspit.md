@@ -182,7 +182,7 @@ What it means for the build:
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), the drowned grand hotel
     (850, built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab;
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
-    and next **the drowned roller rink** (860, being built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; still to come: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
+    and next **the drowned roller rink** (860, being built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; still to come: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
     roller crabs on little wheels, disco-ball jellies and the organist snail by day; by night skate-key eels, couples-skate seahorses and the speed-skate
     shark, which hunts in circles; the mirrorball whale, rare; ideas: hire a pair of skates (divers move faster), the couples' skate, the hokey-cokey,
     the organ plays a diver's song, a rink-side snack bar, finished at 869 with the last skate, lights down).
@@ -986,6 +986,7 @@ What it means for the build:
 - - The organ plays a diver's song by day (the organist snail); the hokey-cokey under the disco-ball jellies; roller crabs race a diver; the mirrorball whale sets everyone dancing; the finale at 869 with the last pair hired.
 - - The hokey-cokey under the disco-ball jellies (every diver on the floor turns round, hunters lose sight); roller crabs race a diver; the mirrorball whale sets everyone dancing; the finale at 869: last skate, the organ plays every song it has played, lights down, the rink organ's music roll for home.
 - - Roller crabs race a diver for a prize; the mirrorball whale sets everyone dancing (a dance that heals?); the finale at 869: the last pair hired, the organ plays every song it has played, the lights down, the rink's mirrorball for home.
+- - The speed-skate shark hunting in circles (it can only turn one way: a diver who goes the wrong way round is safe); the mirrorball whale sets everyone dancing; the finale at 869: the last pair hired, the organ plays every song, lights down, the rink's mirrorball for home.
 
 ## Done
 
@@ -2661,3 +2662,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 865, the hokey-cokey
 - 865: the hokey-cokey: by day two or more divers under a disco-ball jelly start it, once a dive; everyone on the floor +3, and for an hour every hunter on the layer is dazzled and sees half as far.
+
+### Round 866, the race
+- 866: by day a roller crab races a diver in skates a lap of the rink, once a dive; the diver wins by their moving (at most 85%): an enamel winged-wheel badge (new art), +3; beaten by a crab, +1.

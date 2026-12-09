@@ -31,6 +31,11 @@
 //    it all about, and turn around. For HokeyTicks (hokeyUntil) every hunter on the layer, dazzled by the spinning
 //    spots, sees HokeySight as far (PitRink.Dazzled, in PitHunt's sight). Every diver within HokeyReach * 2 has
 //    OS_PitThought_HokeyCokey (+3).
+//  - THE RACE (round 866). By day a roller crab that comes within CrabReach of a diver carrying skates, once a dive
+//    each (raced), lines up beside them and they race a lap of the rink. The diver wins with a chance of their moving
+//    capacity times RaceOdds (at most RaceMax): an enamel speed-skating badge pins itself to them (OS_PitSpeedBadge,
+//    new art; PitLog.racesWon), OS_PitThought_RollerRace stage 1 (+3); else beaten by a crab, fair and square, stage 0
+//    (+1). A diver without skates is looked at, and the crab rolls off.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -56,6 +61,8 @@ namespace OpenSeas
         public const string DiscoDef = "Fish_Pit_DiscoBallJelly";
         public const float HokeyReach = 5f, HokeySight = 0.5f;
         public const int HokeyDivers = 2, HokeyTicks = 2500;
+        public const string CrabDef = "Fish_Pit_RollerCrab", BadgeDef = "OS_PitSpeedBadge";
+        public const float CrabReach = 2f, RaceOdds = 0.6f, RaceMax = 0.85f;
         // what the organ plays: "{0}" is the diver's childhood, with "a" or "an"
         public static readonly string[] Tunes =
         {
@@ -100,6 +107,7 @@ namespace OpenSeas
             SkateKey(map, mem);
             TheirSong(map, mem);
             if (!mem.hokeyDone) Hokey(map, mem);
+            Race(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -185,6 +193,39 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*couples only*", 5f);
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- the race (round 866)
+        static void Race(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.raced.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, CrabReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                if (Skates(p) == 0) { if (Rand.Chance(0.25f)) MoteMaker.ThrowText(c.DrawPos, map, "*no skates?*", 2f); continue; }
+                mem.raced.Add(p.thingIDNumber);
+                float moving = p.health != null && p.health.capacities != null ? p.health.capacities.GetLevel(PawnCapacityDefOf.Moving) : 1f;
+                bool won = Rand.Chance(Math.Min(RaceMax, moving * RaceOdds));
+                if (won)
+                {
+                    ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BadgeDef);
+                    if (bd != null)
+                    {
+                        Thing t = ThingMaker.MakeThing(bd);
+                        if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    }
+                    PitLog log = PitLog.Get;
+                    if (log != null) log.racesWon++;
+                }
+                PitThoughts.Give(p, "OS_PitThought_RollerRace", won ? 1 : 0);
+                MoteMaker.ThrowText(c.DrawPos, map, won ? "*photo finish*" : "*crab by a claw*", 4f);
+                Messages.Message("A roller crab in the drowned roller rink rolled up beside " + p.LabelShort + " and looked at their skates and then at them, and they understood each other, and raced a lap of the rink, leaning into the turns, the organ going faster and faster. " + (won ? p.LabelShort + " won, just, and a little enamel badge, a winged wheel, was pinned to them by nobody." : "The crab won, by a claw, fair and square, and rolled off without a word."), new LookTargets(p), won ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
