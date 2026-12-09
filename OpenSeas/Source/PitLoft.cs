@@ -11,6 +11,10 @@
 //    put it in the racing clock and turn the key, and the clock strikes the time, late as it is. ClockJoy recreation
 //    and OS_PitThought_ClockedIn (+3). The first bird the colony ever clocks in, every bird in the loft coos at once, as
 //    if the whole loft had come home. ErrorOnce 81224368 (the tick hook in PitHunt).
+//  - Quick at the corn (round 1111). By day a diver who comes within GritReach of a grit crab, once a dive each
+//    (grittedBy), watches it sort the grit pan, quick and neat, a piece at a time, the way the birds peck at the corn
+//    and never miss a grain, and goes away with the knack of it: OS_PitPecking for a good while (EatingSpeed +0.3, in
+//    the hediff), so their meals are done quicker and they are back to work. ErrorOnce 81224369.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -23,6 +27,8 @@ namespace OpenSeas
         public const string Key = "Loft", LoftDef = "OS_PitFeature_Dovecote", Floor = "OS_PitLoftBoards", WhaleDef = "Fish_Pit_HomingWhale";
         public const float Reach = 2.5f, ClockJoy = 0.15f;
         public const int ClockLooks = 2;
+        public const string GritDef = "Fish_Pit_GritCrab", PeckDef = "OS_PitPecking";
+        public const float GritReach = 1.9f;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -53,6 +59,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Grit(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Grit: " + e, 81224369); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
             if (def == null) return;
             List<Thing> lofts = map.listerThings.ThingsOfDef(def);
@@ -69,6 +80,26 @@ namespace OpenSeas
                 mem.loftNear.Remove(p.thingIDNumber);
                 mem.birdClockedBy.Add(p.thingIDNumber);
                 ClockIn(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- quick at the corn (round 1111)
+        static void Grit(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PeckDef);
+            if (hd == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.grittedBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, GritDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, GritReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.grittedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(c.DrawPos, map, "*peck, peck, peck*", 4f);
+                Messages.Message(p.LabelShort + " crouched by a grit crab at the grit pans of the drowned pigeon loft and watched it sort the grit, quick and neat, a piece at a time, the way the birds peck at the corn and never miss a grain. " + p.LabelShort + " has the knack of it now, and for a good while their meals will be done quicker: quick at the corn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
