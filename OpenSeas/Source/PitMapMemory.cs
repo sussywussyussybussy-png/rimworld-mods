@@ -135,6 +135,7 @@ namespace OpenSeas
         public Dictionary<int, int> maskFooled = new Dictionary<int, int>();  // round 773: hunter -> tick a masked diver fooled it
         public Dictionary<int, int> machineNear = new Dictionary<int, int>(); // round 780: diver -> looks at a washing machine
         public List<int> machinesOpened = new List<int>();                      // washing machines opened, this dive
+        public int spinHour = -1;                                               // round 783: the hour of the last spin cycle
         public List<int> pressed = new List<int>();                             // round 782: divers an ironing ray has pressed, this dive
         public bool sealWoken;                                                  // round 781: the dryer seal has been woken
         public Dictionary<int, int> dryerNear = new Dictionary<int, int>();   // diver -> looks too close to the dryer seal
@@ -388,6 +389,7 @@ namespace OpenSeas
             if (machinesOpened == null) machinesOpened = new List<int>();
             Scribe_Values.Look(ref sealWoken, "osSealWoken", false);
             Scribe_Collections.Look(ref pressed, "osPressed", LookMode.Value);
+            Scribe_Values.Look(ref spinHour, "osSpinHour", -1);
             if (pressed == null) pressed = new List<int>();
             Scribe_Collections.Look(ref dryerNear, "osDryerNear", LookMode.Value, LookMode.Value);
             if (dryerNear == null) dryerNear = new Dictionary<int, int>();

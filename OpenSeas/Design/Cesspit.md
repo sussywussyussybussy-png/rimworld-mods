@@ -164,7 +164,7 @@ What it means for the build:
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
     **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray). After it **the drowned school** (790: rows of little desks, a blackboard that
+    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle). After it **the drowned school** (790: rows of little desks, a blackboard that
     writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
@@ -778,6 +778,7 @@ What it means for the build:
 - For the launderette: change for the machines: a diver who feeds one a silver coin gets a wash, and their gear comes out cleaner
 - For the launderette: tiptoe past the dryer seal and take a warm towel from under it, a towel that dries a wet diver at once at home
 - For the launderette: a hot-iron ray keepsake for home, that mends a little of whatever a colonist wears when they stand at it in the morning
+- For the launderette: a coin in a machine stops its spin cycle, or sets one off early
 
 ## Done
 
@@ -2158,3 +2159,6 @@ Do not wake the dryer seal: while the rare dryer seal is asleep in the drowned l
 
 ### Round 782, pressed by an ironing ray
 Pressed: an ironing ray that comes within 1.5 cells of a diver in the drowned launderette glides over them, once a dive each. Everything they wear that is worn is mended by a quarter of its hit points, and they are "neatly pressed" (+2, "*tssss*"); three times in ten it was a little too hot, and they take a 3-point burn ("*tssss* ow"). PitMapMemory.pressed. The ray's description says so.
+
+### Round 783, the spin cycle
+The spin cycle: every three hours (at 0, 3, 6...) every machine in the drowned launderette goes into its spin cycle at once ("*RRRRRRR*"), and every pawn within 2.5 cells of a machine, diver or fish, hunter or not, is thrown off its feet (stunned 180 ticks, "*whoa*"); a message counts who. The hour before, the machines "*gurgle*" as they fill, as a warning, so a diver can lure a hunter to the machines and step away. PitMapMemory.spinHour. The machine's description says so.

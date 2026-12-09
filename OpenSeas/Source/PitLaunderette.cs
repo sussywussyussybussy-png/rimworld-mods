@@ -15,6 +15,10 @@
 //  - PRESSED (round 782). An ironing ray that comes within PressReach of a diver glides over them, once a dive each
 //    (pressed): everything they are wearing is pressed, mended by PressMend of its hit points, and they are "neatly
 //    pressed" (+2); but it is hot, and BurnOdds of the time they come away with a small burn (PressBurn).
+//  - THE SPIN CYCLE (round 783). Every SpinEvery hours (spinHour) every machine in the launderette goes into its spin
+//    cycle at once: the floor shakes, and everything within SpinReach of a machine, diver or fish, hunter or not, is
+//    thrown off its feet for SpinStun ticks. Divers who know it is coming lure the hunters to the machines; the
+//    machines start filling the hour before ("*gurgle*"), as a warning.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -32,6 +36,8 @@ namespace OpenSeas
         public const int WakeLooks = 2;
         public const string RayDef = "Fish_Pit_IroningRay";
         public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
+        public const int SpinEvery = 3, SpinStun = 180;
+        public const float SpinReach = 2.5f;
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -66,6 +72,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> machines = map.listerThings.ThingsOfDef(def);
             if (machines.Count == 0) return;
+            Spin(map, mem, machines);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -103,6 +110,32 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_OddSock");
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". Only the one. The colony keeps it, with the other odd socks (" + odd + "), in case the other turns up.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the spin cycle (round 783)
+        static void Spin(Map map, PitMapMemory mem, List<Thing> machines)
+        {
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour % SpinEvery == SpinEvery - 1)
+            {
+                if (Rand.Chance(0.25f)) MoteMaker.ThrowText(machines.RandomElement().DrawPos, map, "*gurgle*", 2f);
+                return;
+            }
+            if (hour % SpinEvery != 0 || mem.spinHour == hour) return;
+            mem.spinHour = hour;
+            int divers = 0, fish = 0;
+            foreach (Pawn p in new List<Pawn>(map.mapPawns.AllPawnsSpawned))
+            {
+                if (p.Dead || p.stances == null) continue;
+                bool near = false;
+                for (int i = 0; i < machines.Count; i++) if (machines[i].Position.InHorDistOf(p.Position, SpinReach)) { near = true; break; }
+                if (!near) continue;
+                p.stances.stunner.StunFor(SpinStun, null, false, false);
+                MoteMaker.ThrowText(p.DrawPos, map, "*whoa*", 2f);
+                if (p.IsColonist) divers++; else fish++;
+            }
+            foreach (Thing m in machines) MoteMaker.ThrowText(m.DrawPos, map, "*RRRRRRR*", 3f);
+            Messages.Message("Every machine in the drowned launderette has gone into its spin cycle at once, and the whole floor is shaking" + (divers + fish > 0 ? ": " + (divers > 0 ? divers + " diver" + (divers == 1 ? "" : "s") : "") + (divers > 0 && fish > 0 ? " and " : "") + (fish > 0 ? fish + " of the launderette's creatures" : "") + " near the machines are thrown off their feet." : "."), new LookTargets(machines[0]), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- pressed (round 782)
