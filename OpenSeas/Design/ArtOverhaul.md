@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done.
 
-Done: 456 of 627.
+Done: 468 of 627.
 
 ### bonyfish (75)
 
@@ -71,25 +71,25 @@ Done: 456 of 627.
 - [x] Fish_Pit_Sandmonger
 - [x] Fish_Pit_Sugarfish
 - [x] Fish_Pit_Scullion
-- [ ] Fish_Pit_Saltfin
-- [ ] Fish_Pit_Coinfish
-- [ ] Fish_Pit_Gawper
-- [ ] Fish_Pit_GlassLicker
-- [ ] Fish_Pit_Docent
-- [ ] Fish_Pit_Snorer
+- [x] Fish_Pit_Saltfin
+- [x] Fish_Pit_Coinfish
+- [x] Fish_Pit_Gawper
+- [x] Fish_Pit_GlassLicker
+- [x] Fish_Pit_Docent
+- [x] Fish_Pit_Snorer
 - [x] Fish_Pit_Tagfish (redesigned)
-- [ ] Fish_Pit_Soapfish
-- [ ] Fish_Pit_Usherfish
+- [x] Fish_Pit_Soapfish
+- [x] Fish_Pit_Usherfish
 - [x] Fish_Pit_Cogfish (redesigned)
 - [x] Fish_Pit_Lensfish (redesigned)
 - [x] Fish_Pit_CradleFry (redesigned)
 - [x] Fish_Pit_Stampfish (redesigned)
 - [x] Fish_Pit_MirrorCarp (redesigned)
-- [ ] Fish_Pit_KeeperWrasse
+- [x] Fish_Pit_KeeperWrasse
 - [x] Fish_Pit_WhistleFish (redesigned)
-- [ ] Fish_Pit_FoghornCod
-- [ ] Fish_Pit_WreckerAngler
-- [ ] Fish_Pit_Lightkeeper
+- [x] Fish_Pit_FoghornCod
+- [x] Fish_Pit_WreckerAngler
+- [x] Fish_Pit_Lightkeeper
 - [x] Fish_Pit_CostumeMullet (redesigned)
 - [x] Fish_Pit_LiftAngler (redesigned)
 - [x] Fish_Pit_OrreryFish (redesigned)

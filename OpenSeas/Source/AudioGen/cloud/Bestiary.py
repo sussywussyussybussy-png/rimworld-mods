@@ -11704,3 +11704,263 @@ def scullion(p, side):
             for (dx, dy) in ((0.16, 0.12), (0.2, 0.04), (0.14, 0.18)): p.line([(s * 0.02, 0.52), (s * dx, 0.52 + dy)], whisk, 2)
     fisheye(p, side, B, 0.88, -0.3, 0.035)
 make('Fish_Pit_Scullion', scullion)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 4 (9 Dec): the last bony fish
+def saltfin(p, side):
+    # a saltfin: a small white fish crusted all over with salt crystals, little cubes and points standing off its back and
+    # sides so its outline glitters, with pale clear fins
+    skin, salt, fin, glint = C('e8e8e4'), C('fcfcf8'), C('d8dce0'), C('c8d8f0')
+    B = Body(-0.5, 0.52, lambda t: 0.13 * blob(t, 0.55) + 0.03, lambda t: 0.13 * blob(t, 0.5) + 0.03, lambda t: 0.1 * blob(t, 0.55) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.35, 0.6, 0.08, fin, 'tri')
+    M = B.M(side)
+    for i in range(12):
+        t = 0.1 + i * 0.07
+        for v in ((-1, 1) if side else (-1, 1)):
+            x, y = M(t, v); dy = -0.025 if (v < 0 and side) else 0.025
+            if not side: x, y = x + (0.02 if v > 0 else -0.02), y
+            p.part([(x - 0.018, y), (x - 0.012, y + dy), (x + 0.012, y + dy), (x + 0.018, y)], salt, rim=0.02)
+    def deco(d, p):
+        import random
+        r = random.Random(97)
+        for i in range(30):
+            x, y = M(r.uniform(0.08, 0.92), r.uniform(-0.85, 0.85))
+            q = r.uniform(0.01, 0.018)
+            d.polygon(p.Q([(x - q, y - q), (x + q, y - q), (x + q, y + q), (x - q, y + q)]), fill=salt if i % 3 else glint)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    fisheye(p, side, B, 0.86, -0.25, 0.035, C('5a6a8a'))
+make('Fish_Pit_Saltfin', saltfin)
+
+def coinfish(p, side):
+    # a coinfish: a slim flat fish as golden as a new coin, round-sided like a coin seen side on, flecked paler with rings
+    # as if stamped, with a milled edge of fine fins all round
+    gold, pale, fin, ring = C('e8b830'), C('f8e8a0'), C('d8a020'), C('b88a18')
+    B = Body(-0.46, 0.5, lambda t: 0.22 * blob(t, 0.5, 0.8) + 0.03, lambda t: 0.22 * blob(t, 0.5, 0.8) + 0.03, lambda t: 0.05 * blob(t, 0.5) + 0.015)
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.1, 0.8, 0.05, fin, 'spiny', spines=ring)
+    dorsal(p, side, B, 0.1, 0.75, 0.05, fin, 'spiny', where='bot', spines=ring)
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            cx, cy = M(0.5, 0.0)
+            for r in (0.12, 0.08):
+                a, b = p.P(cx - r, cy - r), p.P(cx + r, cy + r)
+                d.ellipse([a[0], a[1], b[0], b[1]], outline=ring, width=3)
+            x, y = M(0.5, 0.0); p.dot(x, y, 0.03, pale, d)
+        _rnd_dots(p, d, M, 14, 101, 0.008, 0.014, pale)
+    p.part(B.side_pts() if side else B.top_pts(), gold, deco)
+    fisheye(p, side, B, 0.86, -0.25, 0.035)
+make('Fish_Pit_Coinfish', coinfish)
+
+def gawper(p, side):
+    # a gawper: a plain silver fish with enormous round dark staring eyes, far too big for its head, and a little round
+    # open mouth, as if it is always surprised
+    skin, back, fin = C('c8ccd4'), C('8a94a4'), C('b0b8c4')
+    B = Body(-0.5, 0.5, lambda t: 0.15 * blob(t, 0.6) + 0.03, lambda t: 0.15 * blob(t, 0.55) + 0.03, lambda t: 0.13 * blob(t, 0.62) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.3, 0.55, 0.08, fin, 'tri')
+    side_fin(p, side, B, 0.62, 0.1, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side: d.polygon(p.Q([M(i / 20.0, -1) for i in range(21)] + [M(1 - i / 20.0, -0.5) for i in range(21)]), fill=back)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.eye(0.36, -0.04, 0.085, (12, 12, 18, 255), True)
+        p.dot(0.49, 0.04, 0.02, C('3a2a2a'), ol=OL)
+    else:
+        for s in (-1, 1): p.eye(s * 0.1, 0.36, 0.075, (12, 12, 18, 255), True)
+make('Fish_Pit_Gawper', gawper)
+
+def glass_licker(p, side):
+    # a glass-licker: a speckled brown armoured catfish (a pleco), flat-bellied, with a round sucker-disc mouth under its
+    # head, rows of rough plates, a tall sail fin on its back and a forked tail with a longer lower lobe
+    skin, spot, fin, lip = C('6a5236'), C('d8c098'), C('5a4430'), C('b8946a')
+    B = Body(-0.56, 0.52, lambda t: 0.16 * blob(t, 0.7, 0.4) + 0.03, lambda t: 0.08 * blob(t, 0.6) + 0.03, lambda t: 0.18 * blob(t, 0.72, 0.4) + 0.02)
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.5, 0.75, 0.2, fin, 'flag', spines=C('8a6a4a'))
+    side_fin(p, side, B, 0.68, 0.16, fin, kind='wing')
+    def deco(d, p):
+        M = B.M(side)
+        _rnd_dots(p, d, M, 40, 107, 0.01, 0.018, spot)
+        for t in (0.25, 0.4, 0.55): p.line([M(t, -0.8), M(t + 0.03, 0.8)], C('4a3a26'), 2, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side: p.part(ell(0.46, 0.08, 0.05, 0.035), lip, lambda d, p: p.dot(0.46, 0.09, 0.02, C('3a2a1e'), d), rim=0.03)
+    else: p.part(ell(0, 0.48, 0.08, 0.05), lip, rim=0.03)
+    fisheye(p, side, B, 0.86, -0.7, 0.03, C('b8946a'))
+make('Fish_Pit_GlassLicker', glass_licker)
+
+def docent(p, side):
+    # a docent: a long solemn fish, slate-blue above and white below, with a thin dark line down the middle of its back
+    # like the ribbon of a badge, a long straight face, and long even fins
+    slate, white, line, fin = C('4a6080'), C('eef0f2'), C('141a24'), C('3a5070')
+    B = Body(-0.66, 0.62, lambda t: 0.12 * blob(t, 0.5, 0.6) + 0.03, lambda t: 0.12 * blob(t, 0.5, 0.6) + 0.03, lambda t: 0.09 * blob(t, 0.5) + 0.02)
+    caudal(p, side, B, 'trunc', fin, 0.65)
+    dorsal(p, side, B, 0.15, 0.6, 0.07, fin, 'low')
+    dorsal(p, side, B, 0.15, 0.5, 0.06, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.66, 0.1, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            d.polygon(p.Q([M(i / 20.0, 0.0) for i in range(21)] + [M(1 - i / 20.0, 1) for i in range(21)]), fill=white)
+            p.line([M(0.05, -0.85), M(0.95, -0.85)], line, 3, d)
+        else:
+            p.line([M(0.05, 0.0), M(0.95, 0.0)], line, 4, d)
+    p.part(B.side_pts() if side else B.top_pts(), slate, deco)
+    fisheye(p, side, B, 0.88, -0.25, 0.035, C('3a3a3a'))
+make('Fish_Pit_Docent', docent)
+
+def snorer(p, side):
+    # a snorer: a fat speckled brown-and-cream grouper, round as a sack, asleep: its eyes shut in two curved lines, its big
+    # mouth hanging open, and its gill cover lifted mid-snore
+    skin, spot, fin, belly, mouth = C('a07a50'), C('5a3e26'), C('8a6440'), C('e8d8b8'), C('4a2a2a')
+    B = Body(-0.54, 0.6, lambda t: 0.3 * blob(t, 0.5, 0.5) + 0.04, lambda t: 0.32 * blob(t, 0.5, 0.5) + 0.04, lambda t: 0.28 * blob(t, 0.5, 0.5) + 0.04)
+    caudal(p, side, B, 'round', fin, 0.7)
+    dorsal(p, side, B, 0.2, 0.65, 0.1, fin, 'spiny', spines=dim(fin, 0.3))
+    dorsal(p, side, B, 0.15, 0.32, 0.1, fin, 'sail', where='bot')
+    side_fin(p, side, B, 0.6, 0.16, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side: d.polygon(p.Q(spindle(B.x0, B.x1, lambda t: 0.08, lambda t: B.bot(t) - 0.02)), fill=belly)
+        _rnd_dots(p, d, M, 34, 113, 0.012, 0.022, spot)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part([(0.46, 0.04), (0.62, 0.0), (0.6, 0.16), (0.46, 0.14)], mouth, rim=0.03)
+        p.line([(0.4, -0.18), (0.44, -0.15), (0.48, -0.18)], OL, 4)
+        p.line([(0.3, -0.16), (0.36, 0.0), (0.3, 0.16)], dim(skin, 0.35), 5)
+    else:
+        p.part(ell(0, 0.6, 0.12, 0.05), mouth, rim=0.03)
+        for s in (-1, 1): p.line([(s * 0.18, 0.42), (s * 0.15, 0.45), (s * 0.12, 0.42)], OL, 4)
+make('Fish_Pit_Snorer', snorer)
+
+def soapfish(p, side):
+    # a soapfish: a small brown fish with pale spots, a pointed head and a jutting lower jaw, half wrapped in a froth of
+    # white lather bubbles along its back and sides
+    skin, spot, fin, suds = C('7a4a30'), C('e8d0b0'), C('6a3e28'), C('f8f8fc')
+    B = Body(-0.5, 0.56, lambda t: 0.15 * blob(t, 0.55) + 0.03, lambda t: 0.15 * blob(t, 0.5) + 0.03, lambda t: 0.11 * blob(t, 0.55) + 0.02)
+    caudal(p, side, B, 'round', fin, 0.6)
+    dorsal(p, side, B, 0.15, 0.6, 0.08, fin, 'spiny', spines=dim(fin, 0.3))
+    side_fin(p, side, B, 0.62, 0.1, fin)
+    def deco(d, p):
+        _rnd_dots(p, d, B.M(side), 16, 127, 0.014, 0.022, spot)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    M = B.M(side)
+    import random
+    r = random.Random(131)
+    for i in range(16):
+        t = r.uniform(0.12, 0.6); v = r.choice((-1, 1)) * r.uniform(0.7, 1.0)
+        x, y = M(t, v)
+        p.dot(x + r.uniform(-0.02, 0.02), y + r.uniform(-0.03, 0.03), r.uniform(0.02, 0.035), suds, ol=C('c8ccd8'))
+    if side: p.line([(0.52, 0.06), (0.6, 0.03)], OL, 3)
+    fisheye(p, side, B, 0.86, -0.3, 0.035)
+make('Fish_Pit_Soapfish', soapfish)
+
+def usherfish(p, side):
+    # an usherfish: a slim crimson fish with a row of round brass buttons down each side like a uniform, a dark band like a
+    # collar behind the head, and neat squared fins
+    crimson, brass, collar, fin = C('b81e30'), C('e0b040'), C('3a1018'), C('981828')
+    B = Body(-0.56, 0.56, lambda t: 0.13 * blob(t, 0.55) + 0.03, lambda t: 0.13 * blob(t, 0.5) + 0.03, lambda t: 0.1 * blob(t, 0.55) + 0.02)
+    caudal(p, side, B, 'trunc', fin, 0.6)
+    dorsal(p, side, B, 0.2, 0.62, 0.07, fin, 'low')
+    dorsal(p, side, B, 0.2, 0.45, 0.06, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.66, 0.1, fin)
+    def deco(d, p):
+        M = B.M(side)
+        d.polygon(p.Q([M(0.74, -1), M(0.8, -1), M(0.8, 1), M(0.74, 1)]), fill=collar)
+        for i in range(6):
+            x, y = M(0.18 + i * 0.09, 0.15 if side else 0.6); p.dot(x, y, 0.02, brass, d)
+            if not side: x, y = M(0.18 + i * 0.09, -0.6); p.dot(x, y, 0.02, brass, d)
+    p.part(B.side_pts() if side else B.top_pts(), crimson, deco)
+    fisheye(p, side, B, 0.88, -0.25, 0.035)
+make('Fish_Pit_Usherfish', usherfish)
+
+def keeper_wrasse(p, side):
+    # a keeper wrasse: a small slim cleaner wrasse, bright blue, paler beneath, with one black stripe from snout to tail
+    # that widens toward the tail, and a pointed little face for picking
+    blue, pale, black, fin = C('3a8ae8'), C('c8e0f8'), C('101418'), C('2a70d0')
+    B = Body(-0.5, 0.56, lambda t: 0.09 * blob(t, 0.55) + 0.025, lambda t: 0.09 * blob(t, 0.5) + 0.025, lambda t: 0.07 * blob(t, 0.55) + 0.02)
+    caudal(p, side, B, 'round', fin, 0.5)
+    dorsal(p, side, B, 0.15, 0.68, 0.05, fin, 'low')
+    dorsal(p, side, B, 0.15, 0.45, 0.045, fin, 'low', where='bot')
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            d.polygon(p.Q([M(i / 20.0, 0.25) for i in range(21)] + [M(1 - i / 20.0, 1) for i in range(21)]), fill=pale)
+            d.polygon(p.Q([M(i / 20.0, -0.3 - 0.25 * (1 - i / 20.0)) for i in range(21)] + [M(1 - i / 20.0, 0.1 + 0.25 * (i / 20.0)) for i in range(21)]), fill=black)
+        else:
+            p.line([M(0.05, 0.0), M(0.95, 0.0)], black, 5, d)
+    p.part(B.side_pts() if side else B.top_pts(), blue, deco)
+    fisheye(p, side, B, 0.88, -0.45, 0.028, C('3a8ae8'))
+make('Fish_Pit_KeeperWrasse', keeper_wrasse)
+
+def foghorn_cod(p, side):
+    # a foghorn cod: a fat grey cod with a great deep chest like a barrel, dark-spotted, a pale lateral line, a chin
+    # barbel, three fins along its back, and its mouth rounded open as if lowing
+    skin, spot, line, fin, belly = C('7a8088'), C('3a3e44'), C('d8dce0'), C('5a6068'), C('c8ccd0')
+    B = Body(-0.6, 0.6, lambda t: 0.22 * blob(t, 0.68, 0.5) + 0.04, lambda t: 0.3 * blob(t, 0.68, 0.4) + 0.04, lambda t: 0.2 * blob(t, 0.68) + 0.03)
+    caudal(p, side, B, 'trunc', fin, 0.65)
+    for (a, b) in ((0.15, 0.3), (0.35, 0.5), (0.55, 0.72)): dorsal(p, side, B, a, b, 0.09, fin, 'low')
+    for (a, b) in ((0.15, 0.3), (0.35, 0.52)): dorsal(p, side, B, a, b, 0.08, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.66, 0.14, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            d.polygon(p.Q(spindle(B.x0, B.x1, lambda t: 0.06, lambda t: B.bot(t) - 0.02)), fill=belly)
+            p.line([M(0.05, -0.2), M(0.5, -0.4), M(0.9, -0.3)], line, 3, d)
+        _rnd_dots(p, d, M, 24, 137, 0.012, 0.022, spot, v=0.6 if side else 0.85)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part(ell(0.58, 0.06, 0.04, 0.05), C('3a2a2e'), rim=0.03)
+        p.line([(0.52, 0.2), (0.5, 0.3)], C('a8acb0'), 3)
+    fisheye(p, side, B, 0.84, -0.4, 0.035)
+make('Fish_Pit_FoghornCod', foghorn_cod)
+
+def wrecker_angler(p, side):
+    # a wrecker angler: a long black angler, low and lean (not round), a wide flat head and a jaw full of needle teeth, and
+    # off its head a long thin line ending in a warm yellow light like a lit window, held out far in front
+    skin, fin, tooth, lamp, frame = C('1a1a1c'), C('2a2a2e'), C('f4f2ea'), C('f8c850'), C('5a4a2a')
+    B = Body(-0.68, 0.5, lambda t: 0.12 * blob(t, 0.75, 0.4) + 0.03, lambda t: 0.12 * blob(t, 0.7, 0.4) + 0.03, lambda t: 0.16 * blob(t, 0.78, 0.4) + 0.02)
+    caudal(p, side, B, 'round', fin, 0.55)
+    dorsal(p, side, B, 0.1, 0.3, 0.07, fin, 'low')
+    dorsal(p, side, B, 0.1, 0.28, 0.06, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.62, 0.12, fin)
+    p.part(B.side_pts() if side else B.top_pts(), skin)
+    if side:
+        for i in range(7):
+            x = 0.32 + i * 0.03
+            p.line([(x, 0.02), (x + 0.005, 0.08)], tooth, 3)
+        rod = path(lambda u: (0.34 + 0.5 * u, -0.12 - 0.3 * math.sin(u * 1.8)), 20)
+        p.line(rod, C('5a5a5e'), 3)
+        x, y = rod[-1]
+        p.part([(x - 0.04, y + 0.02), (x + 0.04, y + 0.02), (x + 0.04, y + 0.1), (x - 0.04, y + 0.1)], lamp, lambda d, p: (p.line([(x, y + 0.02), (x, y + 0.1)], frame, 2, d), p.line([(x - 0.04, y + 0.06), (x + 0.04, y + 0.06)], frame, 2, d)), rim=0.03)
+        p.shine(x, y + 0.06, 0.05, lamp)
+        p.dot(0.34, -0.06, 0.016, C('c8c860'), ol=OL)
+    else:
+        for i in range(7): p.line([(-0.12 + i * 0.04, 0.48), (-0.12 + i * 0.04, 0.54)], tooth, 3)
+        p.line([(0, 0.3), (0.0, 0.84)], C('5a5a5e'), 3)
+        p.part([(-0.04, 0.84), (0.04, 0.84), (0.04, 0.92), (-0.04, 0.92)], lamp, rim=0.03); p.shine(0, 0.88, 0.05, lamp)
+        for s in (-1, 1): p.dot(s * 0.1, 0.36, 0.016, C('c8c860'), ol=OL)
+make('Fish_Pit_WreckerAngler', wrecker_angler)
+
+def lightkeeper(p, side):
+    # the lightkeeper: an enormous old grouper, yellow-brown like an oilskin coat, heavy thick lips, dark spots all over,
+    # small patient eyes, a broad tail, and a pale scar or two; it carries its age
+    skin, spot, fin, lip, scar = C('c8a040'), C('5a4420'), C('a8842e'), C('a07a30'), C('e8d8a8')
+    B = Body(-0.6, 0.74, lambda t: 0.26 * blob(t, 0.55, 0.5) + 0.05, lambda t: 0.28 * blob(t, 0.5, 0.45) + 0.05, lambda t: 0.24 * blob(t, 0.6, 0.45) + 0.04)
+    caudal(p, side, B, 'fan', fin, 0.85)
+    dorsal(p, side, B, 0.15, 0.32, 0.12, fin, 'sail')
+    dorsal(p, side, B, 0.32, 0.6, 0.08, fin, 'spiny', spines=dim(fin, 0.3))
+    dorsal(p, side, B, 0.12, 0.3, 0.11, fin, 'sail', where='bot')
+    side_fin(p, side, B, 0.58, 0.2, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side: d.polygon(p.Q(spindle(B.x0, B.x1, lambda t: 0.1, lambda t: B.bot(t) - 0.02)), fill=lit(skin, 0.15))
+        _rnd_dots(p, d, M, 40, 149, 0.016, 0.03, spot)
+        p.line([M(0.35, -0.5), M(0.45, -0.2)], scar, 4, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco)
+    if side:
+        p.part([(0.62, 0.0), (0.78, 0.02), (0.78, 0.08), (0.62, 0.1)], lip, rim=0.05)
+        p.part([(0.6, 0.1), (0.76, 0.08), (0.74, 0.16), (0.6, 0.18)], lip, rim=0.05)
+    else:
+        p.part(ell(0, B.x1 - 0.02, 0.1, 0.05), lip, rim=0.05)
+    fisheye(p, side, B, 0.86, -0.4, 0.028, C('3a2a10'))
+make('Fish_Pit_Lightkeeper', lightkeeper, 0.5)
