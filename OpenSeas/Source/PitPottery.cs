@@ -44,6 +44,11 @@
 //    has FiringJoy recreation, FiringWarm rest and OS_PitThought_NightFiring (+4), and every kiln shark on the layer
 //    comes and lies along the warm bricks like a cat by a stove and stops hunting (RecoverFromState). One diver is
 //    enough. ErrorOnce 81224306.
+//  - The bottle-kiln whale (round 1048). The first time in a dive a standing diver comes within WhaleReach of it, it
+//    glows from inside like a kiln at full fire as it passes, and every pot on the shelves glows with it (whaleKilnSeen).
+//    Every diver on the layer takes one down and finds it fired: a fresh pot for the log where one is left, recreation,
+//    OS_PitThought_Fired, and they count as having fired one (firedBy). Every kiln shark on the layer cools and stops
+//    hunting (RecoverFromState). One message. ErrorOnce 81224307.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -54,7 +59,7 @@ namespace OpenSeas
     public static class PitPottery
     {
         public const string Key = "Pottery", KilnDef = "OS_PitFeature_BottleKiln", Floor = "OS_PitPotteryBrick", WhaleDef = "Fish_Pit_BottleKilnWhale";
-        public const float Reach = 2.5f, FireJoy = 0.15f;
+        public const float Reach = 2.5f, FireJoy = 0.15f, WhaleReach = 6f;
         public const int FireLooks = 2;
         public const string GlazeDef = "Fish_Pit_GlazeSnail", GlazedDef = "OS_PitGlazed";
         public const float GlazeReach = 1.5f;
@@ -106,6 +111,7 @@ namespace OpenSeas
             Centre(map, mem);
             Sagger(map, mem);
             Heat(map, mem);
+            if (!mem.whaleKilnSeen) KilnWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -123,6 +129,41 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the bottle-kiln whale (round 1048)
+        static void KilnWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.whaleKilnSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.potsFired.Contains(Whose(i));
+                    if (isNew) log.potsFired.Add(Whose(i));
+                    if (!mem.firedBy.Contains(p.thingIDNumber)) mem.firedBy.Add(p.thingIDNumber);
+                    done.Add(p.LabelShort + " found " + Whose(i) + "'s fired" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FireJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Fired");
+                }
+                int cooled = 0;
+                foreach (Pawn s in PitLido.Alive(map, KilnSharkDef))
+                {
+                    try { if (s.MentalState != null) { s.MentalState.RecoverFromState(); cooled++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.KilnWhale: " + e, 81224307); } catch { } }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*cools*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a kiln at full fire*", 6f);
+                Messages.Message("The bottle-kiln whale came over the drowned pottery, vast and brick-red, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (cooled > 0 ? " And the kiln shark cooled, black as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
