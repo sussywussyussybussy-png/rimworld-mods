@@ -52,6 +52,16 @@
 //    PitLog.jarsOpened, a new one if any are left; jarOpenedBy, so the skeps' own jar is theirs already this dive),
 //    OpenJoy recreation, OS_PitThought_JarOpened, and any stings are soothed (OS_PitStungAllOver gone). The queen
 //    sharks go back to the hive and stop hunting. ErrorOnce 81224356.
+//  - THE LAST JAR (round 1099, the finale). Once the colony has opened every one of Jars (PitLog.jarsOpened), the next
+//    time divers are on the layer the jar that was still on the extractor on the night the water came, half full, its
+//    label not yet written, has been filled to the brim in the night by nobody and capped with a clean cloth and tied
+//    with string, and its label written at last in the beekeeper's round hand: the colony's name. Beside it on the
+//    bench, a little straw skep, as if the bees had sent it. Every hunter on the layer recovers, every diver there has
+//    their recreation filled and is remembered (PitLog.apiaryCrew), every colonist has OS_PitThought_LastJar (+6 there,
+//    +3 at home), and a letter tells it. The skep is given to one of them, minified, as OS_PitHomeLittleSkep
+//    (Building_PitHomeLittleSkep: every morning at TellHour, ten o'clock, it hums, and whoever is awake in its room
+//    tells it the news and has OS_PitThought_LittleSkep, +3 for the apiary's crew and +2 for the rest). Then the
+//    apiary is closed (PitLog.apiaryClosed; Closed, a hush in PitHunt). ErrorOnce 81224357.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -79,6 +89,7 @@ namespace OpenSeas
         public const float StingReach = 2.5f;
         public const int StingCool = 3000;
         public const int TellHour = 10;
+        public const string HomeDef = "OS_PitHomeLittleSkep";
         public const float TellReach = 6f, TellJoy = 0.2f;
         static readonly string[] News = { "that the harvest is in", "that there is a new face at the table", "that we came through the winter", "who has been walking out with whom", "that the roof is mended at last", "that nobody has been lost this season", "that the dog had puppies", "that we have been down here before, and will come again" };
 
@@ -111,6 +122,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.apiaryClosed && fin.jarsOpened.Count >= Jars.Length) { LastJar(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Comb(map, mem); }
@@ -417,6 +430,51 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the last jar (round 1099, the finale)
+        static void LastJar(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.apiaryClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.LastJar: " + e, 81224357); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+                if (!log.apiaryCrew.Contains(p.LabelShort)) log.apiaryCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastJar", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*hmmmmm*", 6f);
+            Find.LetterStack.ReceiveLetter("The last jar", col + " has opened every jar of honey on the bench in the drowned apiary now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Jars.Length - 2) + "'s, and had a spoonful from every one for whoever it was put by for, fetched at last, late as it was.\n\nAll but one, it seemed: the jar that was still on the extractor on the night the water came, half full, with its label not yet written. When " + names.ToCommaList(true) + " came down, it had been filled to the brim in the night by nobody, clear and golden right through, and capped with a clean cloth tied on with string, and its label had been written at last in the beekeeper's round hand: " + col + ". Beside it on the bench sat a little straw skep, no bigger than a loaf, as if the bees had sent it.\n\nThe queen shark went back to the hive and did not hunt anyone. Every skep in the walled garden hummed once more, low and warm, and then was still. And the apiary went quiet for good, and " + by.LabelShort + " took the little skep and brought it up.\n\nAt home, every morning at ten, the hour the bees were told the news, it hums, and whoever is about tells it how things are.\n\nThe apiary is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.apiaryClosed;
+        }
+
         static int Pick()
         {
             PitLog log = PitLog.Get;
@@ -442,6 +500,51 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // the apiary's little skep, given at the last jar (round 1099); not built, only given
+    public class Building_PitHomeLittleSkep : Building
+    {
+        int lastDay = -1, mornings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeLittleSkepDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeLittleSkepMornings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PitApiary.TellHour) return;
+                lastDay = day;
+                mornings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*hmmm: any news?*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.apiaryCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_LittleSkep", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the apiary's little skep: " + e, 81224357); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Mornings it has hummed: " + mornings + (log != null ? "\nThe apiary's crew: " + log.apiaryCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

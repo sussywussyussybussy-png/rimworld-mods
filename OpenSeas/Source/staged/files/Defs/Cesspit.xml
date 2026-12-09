@@ -23245,6 +23245,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Apiary</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 1099: the apiary's little skep, given at the last jar (PitApiary, Building_PitHomeLittleSkep); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeLittleSkep</defName>
+    <label>little straw skep</label>
+    <description>A little straw skep no bigger than a loaf, coiled tight and bound with split bramble, with a tiny arched door at the bottom and a sprig of dried lime flowers tucked into its top coil: found on the bench of the drowned apiary beside the last jar, filled in the night with the colony's name on its label, on the day the apiary went quiet for good. There are no bees in it. It hums all the same.\n\nEvery morning at ten, the hour the bees were told the news, it hums, and whoever is about in its room tells it how things are, and is glad to, and the apiary's own crew most of all.</description>
+    <thingClass>OpenSeas.Building_PitHomeLittleSkep</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeLittleSkep</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>5</Beauty>
+      <Mass>1.5</Mass>
+      <MarketValue>600</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastJar</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last jar</label>
+        <description>They say the last jar in the drowned apiary, the one half full when the water came, was filled in the night with our name on its label, and a little skep left beside it. The skep is here now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last jar</label>
+        <description>The jar that was half full when the water came had been filled to the brim in the night, with our name on its label and a little skep beside it. Every skep in the garden hummed once more. Every jar opened.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LittleSkep</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the little skep</label>
+        <description>At ten the little skep from the drowned apiary hummed, and I told it how things are.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>told the little skep</label>
+        <description>At ten the little skep from the drowned apiary hummed, and I told it our news, the old way. I was there when it was found beside the last jar.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1089: the ropewalk's gate bell, given at the last coil (PitRopewalk, Building_PitHomeGateBell); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeGateBell</defName>

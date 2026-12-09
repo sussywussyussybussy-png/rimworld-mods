@@ -80,6 +80,8 @@ namespace OpenSeas
         public List<string> figuresNamed = new List<string>();                        // wax figures named at the drowned waxworks, ever (round 940)
         public List<string> headlinesPrinted = new List<string>();                    // headlines printed at the drowned printing works, ever (round 930)
         public List<string> callsPut = new List<string>();                            // calls put through at the drowned telephone exchange, ever (round 920)
+        public bool apiaryClosed;                                                     // every jar opened: the last jar (round 1099)
+        public List<string> apiaryCrew = new List<string>();                          // who was there for the last jar (round 1099)
         public bool ropewalkClosed;                                                   // every coil laid out: the last coil (round 1089)
         public List<string> ropewalkCrew = new List<string>();                        // who was there for the last coil (round 1089)
         public bool dairyClosed;                                                      // every cheese unwrapped: the last cheese (round 1079)
@@ -276,6 +278,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref pawnshopClosed, "osPitLogPawnshopClosed", false);
             Scribe_Values.Look(ref lanesClosed, "osPitLogLanesClosed", false);
             Scribe_Values.Look(ref hospitalClosed, "osPitLogHospitalClosed", false);
+            Scribe_Values.Look(ref apiaryClosed, "osPitLogApiaryClosed", false);
+            Scribe_Collections.Look(ref apiaryCrew, "osPitLogApiaryCrew", LookMode.Value);
+            if (apiaryCrew == null) apiaryCrew = new List<string>();
             Scribe_Values.Look(ref ropewalkClosed, "osPitLogRopewalkClosed", false);
             Scribe_Collections.Look(ref ropewalkCrew, "osPitLogRopewalkCrew", LookMode.Value);
             if (ropewalkCrew == null) ropewalkCrew = new List<string>();
