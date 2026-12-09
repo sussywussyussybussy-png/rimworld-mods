@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 359 of 627.
+Done: 360 of 627.
 
 ### bonyfish (75)
 
@@ -443,7 +443,7 @@ Done: 359 of 627.
 ### squid (29)
 
 - [ ] Fish_Pit_ColossalSquid
-- [ ] Fish_Pit_GlassSquid
+- [x] Fish_Pit_GlassSquid
 - [ ] Fish_Pit_InkSquid
 - [ ] Fish_Pit_VampireSquid
 - [ ] Fish_Pit_FireflySquid

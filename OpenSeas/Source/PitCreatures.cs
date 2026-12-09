@@ -291,7 +291,7 @@ namespace OpenSeas
                 case "Fish_Pit_SeaOtter": return i == 0 ? "teeth" : "paws";
                 case "Fish_Pit_Oarfish": return i == 0 ? "mouth" : "ribbon";
                 case "Fish_Pit_Parrotfish": return i == 0 ? "beak" : "tail";
-                case "Fish_Pit_GlassSquid": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_GlassSquid": return i == 0 ? "teeth" : "hind feet";
                 case "Fish_Pit_FeatherStar": return i == 0 ? "arms" : "arms";
                 case "Fish_Pit_Xiphactinus": return i == 0 ? "fangs" : "tail";
                 case "Fish_Pit_SeaAngel": return i == 0 ? "hooks" : "wings";

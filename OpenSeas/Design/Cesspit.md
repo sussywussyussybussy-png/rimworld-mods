@@ -4852,3 +4852,12 @@ whose knife of an orange-red bill cuts the giant clams open by day, and now and 
 party goes up piping at anything strange (Alarm). It is out of the sea otter's diet; the otter cracks money cowries
 instead. The otter floats over to see what you have (Curious), the pearlfish backs into its clam (Shy), the nautilus
 draws in behind its hood (ShellUp), the oarfish lets go the end of its ribbon (Shed), the cowrie was on its eggs (Brood).
+
+### Redesign 65 (9 Dec), the prism caves
+
+The glass squid, a copy of the firefly squid, is now the glass springhare: a rodent built like a little kangaroo with
+fur so pale it looks spun from glass, glowing pink in the caves' split light as it bounds over the crystal at night;
+caught in a lamp it freezes, then is gone (Shy). It is out of the sperm whale's diet; the whale takes humboldt squid
+instead. The mantis shrimp's punch stuns (Shock), the parrotfish wraps itself in its slime cocoon (ShellUp), the
+mandarinfish pecks round your feet (Curious), the comb jelly flashes every colour at once (Dazzle), the crystal jelly's
+threads sting what drifts close (Zap).

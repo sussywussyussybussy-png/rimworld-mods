@@ -9401,3 +9401,33 @@ def pearl_oystercatcher(p, side):
             p.dot(s2 * 0.045, 0.17, 0.016, bill)
             p.dot(s2 * 0.045, 0.17, 0.009, C('c01818'))
 make('Fish_Pit_PearlStar', pearl_oystercatcher, 0.7)
+
+# ------------------------------------------------------------------ redesign 65 (9 Dec): the prism caves
+def glass_springhare(p, side):
+    # a springhare: a rodent built like a little kangaroo, big haunches and hind stubs, tiny fore stubs, long ears,
+    # huge dark eyes, a long bushy tail tipped black; this one's fur is so pale it looks spun from glass, and glows pink
+    fur, glow, inner, tip, dark = C('ece4ec'), C('f4b8d8'), C('f0c0d0'), C('2a2228'), C('8a7a88')
+    if side:
+        stubs(p, [(-0.1, 0.14), (0.12, 0.08)], [(-0.04, 0.14)], dark, (0.06, 0.03))
+        p.part(tube([(-0.18, 0.02), (-0.36, 0.0), (-0.5, -0.04)], [0.06, 0.065, 0.06]), fur, rim=0.01)
+        p.part(ell(-0.36, 0.0, 0.1, 0.03), glow, rim=0.0)
+        p.part(ell(-0.53, -0.05, 0.07, 0.055), tip, rim=0.008)
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.16 - e, 0.12 - e, -0.2, 60), lambda e: ell(-0.1, 0.06, 0.1 - e, 0.09 - e),
+                   lambda e: ell(0.13, -0.08, 0.08 - e, 0.07 - e)], fur,
+               None)
+        p.part(ell(-0.08, 0.03, 0.12, 0.05, -0.25), glow, rim=0.0)
+        p.part([(0.07, -0.12), (-0.02, -0.3), (0.08, -0.32), (0.15, -0.13)], fur, rim=0.008)
+        p.dot(0.21, -0.07, 0.012, C('c08898'))
+        p.eye(0.15, -0.09, 0.022, C('140c10'))
+    else:
+        stubs(p, [(-0.1, -0.08), (0.1, -0.08)], [], dark, (0.035, 0.06))
+        p.part(tube([(0, -0.14), (0.02, -0.34), (0.0, -0.5)], [0.06, 0.065, 0.06]), fur, rim=0.01)
+        p.part(ell(0.01, -0.33, 0.03, 0.1), glow, rim=0.0)
+        p.part(ell(0, -0.53, 0.055, 0.07), tip, rim=0.008)
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.16 - e, 0, 60), lambda e: ell(0, 0.17, 0.075 - e, 0.08 - e)], fur,
+               None)
+        p.part(ell(0, -0.03, 0.06, 0.11), glow, rim=0.0)
+        for s in (-1, 1):
+            p.part([(s * 0.02, 0.18), (s * 0.08, 0.36), (s * 0.16, 0.33), (s * 0.08, 0.15)], fur, rim=0.008)
+            p.eye(s * 0.05, 0.2, 0.02, C('140c10'))
+make('Fish_Pit_GlassSquid', glass_springhare, 0.6)

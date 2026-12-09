@@ -585,6 +585,14 @@ namespace OpenSeas
             { "Fish_Pit_Nautilus", ShellUp },                // it draws in behind its hood
             { "Fish_Pit_Oarfish", Shed },                    // it lets go the end of its ribbon
             { "Fish_Pit_Cowrie", Brood },                    // it was sitting on its eggs
+            // redesign 65 (9 Dec): the prism caves (the glass squid, a copy of the firefly squid, is now a glass springhare;
+            // the rest kept)
+            { "Fish_Pit_MantisShrimp", Shock },              // the punch stuns
+            { "Fish_Pit_Parrotfish", ShellUp },              // it wraps itself in its cocoon of slime
+            { "Fish_Pit_Mandarinfish", Curious },            // it pecks round your feet
+            { "Fish_Pit_CombJelly", Dazzle },                // its combs flash every colour at once
+            { "Fish_Pit_GlassSquid", Shy },                  // it freezes in the lamp, then is gone
+            { "Fish_Pit_CrystalJelly", Zap },                // its threads sting what drifts close
         };
 
         public static int Of(Thing t)

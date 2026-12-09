@@ -6741,8 +6741,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlassSquid</defName>
-    <label>glass squid</label>
-    <description>A squid as clear as the crystal it hides among, with a row of pink lights down its body that it turns off when it is looked at. The prism caves are full of them at night.\n\nFound nowhere but the cesspit.</description>
+    <label>glass springhare</label>
+    <description>A rodent built like a little kangaroo: big haunches and long hind feet, little forepaws held to its chest, long ears, huge dark eyes and a long bushy tail tipped black. Its fur is so pale and fine it looks spun from glass, and in the prism caves' split light it glows pink, so at night the caves are full of pink sparks bounding over the crystal in long hops, grazing the pale weed that grows in the cracks. Catch one in a lamp and it freezes, eyes shining back, and is gone the moment the lamp moves.\n\nFound nowhere but the cesspit. Little meat, sweet and pale; the pelt glows pink for a few nights after.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSquid</texPath>
     </graphicData>
