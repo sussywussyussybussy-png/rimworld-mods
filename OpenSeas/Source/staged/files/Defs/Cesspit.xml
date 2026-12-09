@@ -20896,6 +20896,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </HediffDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WoundClock</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wound the town clock</label>
+        <description>I climbed the tower of the drowned town hall and wound the clock that stopped on the night the water came. It started at once. Tick, tock. It was only waiting for somebody.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Minutes</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>

@@ -27,6 +27,11 @@
 //    back the minutes of the dive: one message listing everything, then MinutesJoy for each item (up to MinutesJoyMax)
 //    for every diver on the layer, and OS_PitThought_Minutes (stage 0, +2; stage 1, +4, when there were three items
 //    or more: a good meeting).
+//  - The town clock (round 1005). A diver who has read out a notice (postedBy) and stays by a noticeboard for
+//    WindLooks checks (windNear) goes up the stairs and winds the stopped town clock, once a dive (clockWound):
+//    OS_PitThought_WoundClock (+3). From then on, at the turn of every hour (clockHour), the clock strikes the hour,
+//    and every hunter on the layer stops to count the strokes: stunned StrokeStun ticks a stroke (twelve at noon and
+//    midnight).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -50,6 +55,7 @@ namespace OpenSeas
         public const int RibbonHush = 1500;
         public const string MinutesDef = "Fish_Pit_MinuteCuttle";
         public const float MinutesReach = 2f, MinutesJoy = 0.05f, MinutesJoyMax = 0.25f;
+        public const int WindLooks = 3, StrokeStun = 60;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -89,6 +95,8 @@ namespace OpenSeas
             Stamps(map, mem);
             if (!mem.ribbonCut) Ribbon(map, mem);
             if (!mem.minutesRead) Minutes(map, mem);
+            if (!mem.clockWound) WindClock(map, mem, boards);
+            else Strike(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.postedBy.Contains(p.thingIDNumber)) continue;
@@ -102,6 +110,48 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the town clock (round 1005)
+        static void WindClock(Map map, PitMapMemory mem, List<Thing> boards)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !mem.postedBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(boards, p.Position, Reach);
+                if (t == null) { mem.windNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.windNear.TryGetValue(p.thingIDNumber, out n);
+                mem.windNear[p.thingIDNumber] = ++n;
+                if (n < WindLooks) { if (n == 1) MoteMaker.ThrowText(t.DrawPos, map, "*tick... tock... tick... stops*", 3f); continue; }
+                mem.windNear.Clear();
+                mem.clockWound = true;
+                mem.clockHour = GenLocalDate.HourOfDay(map);
+                PitThoughts.Give(p, "OS_PitThought_WoundClock");
+                MoteMaker.ThrowText(p.DrawPos, map, "*crrk, crrk, crrk*", 4f);
+                Messages.Message(p.LabelShort + " went up the narrow stairs behind the noticeboards of the drowned town hall to the tower, found the big brass key still hanging on its nail, and wound the town clock that stopped on the night the water came. Crrk, crrk, crrk. It started at once, tick, tock, as if it had only been waiting. From now on, this dive, it will strike the hours, and everything that hunts in the town will stop to count the strokes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        static void Strike(Map map, PitMapMemory mem)
+        {
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour == mem.clockHour) return;
+            mem.clockHour = hour;
+            int strokes = hour % 12;
+            if (strokes == 0) strokes = 12;
+            List<Pawn> hunters = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+            for (int i = 0; i < hunters.Count; i++)
+            {
+                Pawn h = hunters[i];
+                try { if (h.stances != null && h.stances.stunner != null) h.stances.stunner.StunFor(strokes * StrokeStun, null, false, false); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.Strike: " + e, 81224274); } catch { } }
+                MoteMaker.ThrowText(h.DrawPos, map, "*counts: " + strokes + "*", 3f);
+            }
+            if (hunters.Count > 0)
+                Messages.Message("The town clock in the tower of the drowned town hall struck " + strokes + ". BONG. Everything that hunts in the town stopped where it was and counted the strokes, all " + strokes + " of them, before it remembered what it was doing.", new LookTargets(hunters[0]), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- the minutes (round 1004)
