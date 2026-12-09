@@ -176,8 +176,11 @@ What it means for the build:
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), the drowned toyshop (820, built, `PitToyshop.cs`;
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
-    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830, being built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven; still to come:
-    ovens still warm under the water, loaves that rise and rise and never stop, a baker's dozen that is always thirteen).
+    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
+    finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), and next **the drowned photographer's studio**
+    (840: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
+    a darkroom under a red lamp by night; tripod crabs, flashbulb jellies and sepia snails by day, negative squid, darkroom
+    cuttles and a shutter shark that strikes in the flash by night; the sepia whale, rare, that is a photograph of a whale).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -923,6 +926,8 @@ What it means for the build:
 - - The bakery finale at 839: all sixteen loaves tasted, the baker's sourdough starter crock for home.
 - - The bakery finale at 839: all sixteen loaves tasted, the baker comes up from the cellar; the sourdough starter crock for home (fresh bread every morning); nothing hunts in the bakery again.
 - - A new stratum at 840.
+- - A new stratum at 840: the drowned photographer's studio. A portrait camera under a black cloth photographs a diver with someone who is not there. A darkroom under a red lamp by night.
+- - Creatures: tripod crab, flashbulb jelly, sepia snail by day; negative squid, darkroom cuttle, shutter shark (hunter) by night; the sepia whale, rare.
 
 ## Done
 
@@ -2517,3 +2522,6 @@ Rising dough: by day a dough jelly is a rescue. When a hunting creature comes wi
 
 ### Round 838, crumbs
 Crumbs: by day a diver carrying bread (a sticky bun, a bread roll or a drowned loaf, in that order) who comes within 2 cells of a crusty crab, once a dive each, crumbles one up for them. The crabs follow the crumbs, then lead the diver round the back of the counter to an oven nobody had found. It opens like any other oven: a loaf, one not yet tasted if any, counted towards the baker's dozen (OS_PitThought_Crumbs, +2; mem.crumbsGiven). A diver with no bread only gets "*hopeful clicking*".
+
+### Round 839, the last loaf
+The last loaf, the bakery finished: when the colony has tasted all sixteen loaves, the baker comes up from the cellar, a great grey octopus in a white apron, floured to the elbows of all eight arms. It shuts every oven, and the fires go out. Every hunt ends; a letter; OS_PitThought_TheBaker +6 there, +3 elsewhere. A diver is given the baker's sourdough starter (OS_PitSourdoughCrock, Building_PitSourdoughCrock, new art): every morning at six a fresh drowned loaf is beside it unless three are there already, and the sushi bar's bread bonus can use it. Nothing hunts in the bakery again (PitBakery.Shut in PitHunt; PitLog.bakeryShut; ErrorOnce 81224178).

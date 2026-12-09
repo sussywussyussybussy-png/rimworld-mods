@@ -17194,4 +17194,51 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 839: the baker's sourdough starter, given when the last loaf is tasted (PitBakery, Building_PitSourdoughCrock); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSourdoughCrock</defName>
+    <label>the baker's sourdough starter</label>
+    <description>A heavy stoneware crock, cream above and brown below, with a cloth tied over its mouth with string, and under the cloth a starter that has been fed every night for longer than anyone knows: pale and bubbling and alive, and it smells of the sea, a little. The baker of the drowned bakery gave it to a diver when the colony had tasted every loaf, and shut the ovens, and went back down into the cellar.\n\nEvery morning there is a fresh drowned loaf beside it, still warm, unless there are three there already. Nobody has ever seen it bake.</description>
+    <thingClass>OpenSeas.Building_PitSourdoughCrock</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSourdoughCrock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_TheBaker</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last loaf</label>
+        <description>They say the baker came up out of the drowned bakery's cellar, an old octopus in an apron, and shut every oven, and gave us its starter. There's fresh bread by the crock every morning now. Nobody bakes it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last loaf</label>
+        <description>I watched the baker of the drowned bakery shut every oven door, one by one, eight floury arms, and the fires that never went out went out. Then it gave us its starter, older than all of us, and went back down into the dark. It smelled of bread. The whole sea smelled of bread.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

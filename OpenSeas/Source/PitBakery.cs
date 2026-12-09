@@ -43,6 +43,13 @@
 //    crumbs: the crusty crabs follow the crumbs, and then lead the diver along the counter to an oven hidden behind it
 //    that nobody had found, and they open it (OpenOven: a loaf, one not yet tasted if any; it counts towards the
 //    baker's dozen). OS_PitThought_Crumbs (+2). A diver with no bread is only looked at hopefully.
+//  - THE LAST LOAF (round 839, the bakery finished). When the colony has tasted all sixteen loaves (PitLog.loavesTasted),
+//    the next time a diver is on the layer the baker comes up from the cellar: a great grey octopus in a white apron,
+//    floured to the elbows of all eight arms. It goes along the ovens and shuts every door, and the fires go down at
+//    last. Every hunt on the layer ends; every colonist has OS_PitThought_TheBaker (+6 there, +3 elsewhere); a letter;
+//    and a diver is given the baker's sourdough starter, OS_PitSourdoughCrock (Building_PitSourdoughCrock, new art): every
+//    morning at CrockHour a fresh drowned loaf is beside it, unless CrockKeep are there already. From then on nothing
+//    hunts in the drowned bakery (PitBakery.Shut, in PitHunt). PitLog.bakeryShut. ErrorOnce 81224178.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -75,6 +82,7 @@ namespace OpenSeas
         public const int DoughTicks = 2500;
         public const string CrabDef = "Fish_Pit_CrustyCrab";
         public const float CrumbReach = 2f;
+        public const string CrockDef = "OS_PitSourdoughCrock";
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -105,6 +113,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.bakeryShut && fin.loavesTasted.Count >= Loaves.Length) { LastLoaf(map, fin); return; }
             if (!mem.cakeCut) Cake(map, mem);
             Flour(map, mem);
             Yeast(map, mem);
@@ -372,6 +382,42 @@ namespace OpenSeas
             return mem != null && mem.doughLifted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
+        // ---------------------------------------------------------------- the last loaf (round 839)
+        static void LastLoaf(Map map, PitLog log)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            log.bakeryShut = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_TheBaker", c.Map == map ? 1 : 0);
+            ThingDef od = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
+            if (od != null) foreach (Thing o in map.listerThings.ThingsOfDef(od)) MoteMaker.ThrowText(o.DrawPos, map, "*clunk*", 6f);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(CrockDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The last loaf", "Every loaf in the drowned bakery's ovens, " + col + " has tasted now, all sixteen of them, the tide loaf and the fog loaf and the thirteenth loaf that nobody ordered.\n\nAnd then the trapdoor behind the counter lifted, and up out of the cellar came the baker. A great grey octopus, old and slow, in a white apron tied twice round, floured to the elbows of all eight arms. It went along the ovens one by one, and looked in each, and shut each iron door, clunk, and behind every door the fire that had burned under the water for longer than anyone knew went down at last to embers, and out.\n\nAt the last oven it stopped by " + by.LabelShort + ", and took down from a shelf a stoneware crock with a cloth over it, and lifted the cloth to show what was inside, pale and bubbling and alive, older than the colony, older than the pit: its starter, that it had fed every night of all those years. It put the crock in " + by.LabelShort + "'s arms, and dusted off its eight hands, and went back down into the cellar, and pulled the trapdoor shut.\n\nAt home, every morning, there will be a fresh loaf beside the crock, still warm, and nobody will have baked it.\n\nThe ovens are out. Nothing in the drowned bakery will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Shut(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.bakeryShut;
+        }
+
         // ---------------------------------------------------------------- crumbs (round 838)
         static void Crumbs(Map map, PitMapMemory mem)
         {
@@ -419,6 +465,51 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The baker's sourdough starter at home (round 839): every morning at CrockHour a fresh drowned loaf beside it.
+    public class Building_PitSourdoughCrock : Building
+    {
+        public const int CrockHour = 6, CrockKeep = 3;
+        public const float CrockReach = 2f;
+        int lastDay = -1, baked;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osCrockDay", -1);
+            Scribe_Values.Look(ref baked, "osCrockBaked", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != CrockHour) return;
+                lastDay = day;
+                ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(PitBakery.LoafDef);
+                if (ld == null) return;
+                int there = 0;
+                foreach (Thing l in Map.listerThings.ThingsOfDef(ld)) if (l.Position.InHorDistOf(Position, CrockReach)) there += l.stackCount;
+                if (there >= CrockKeep) return;
+                Thing t = ThingMaker.MakeThing(ld);
+                if (!GenPlace.TryPlaceThing(t, Position, Map, ThingPlaceMode.Near)) return;
+                baked++;
+                MoteMaker.ThrowText(DrawPos, Map, "*fresh bread*", 4f);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the baker's sourdough starter: " + e, 81224178); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Loaves tasted in the drowned bakery: " + (log != null ? log.loavesTasted.Count : 0) + " of " + PitBakery.Loaves.Length + "\nLoaves found beside the crock of a morning: " + baked;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

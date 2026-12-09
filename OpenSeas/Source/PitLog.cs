@@ -53,6 +53,7 @@ namespace OpenSeas
         public int stairSteps;
         public List<string> socksOdd = new List<string>();                          // odd socks from the drowned launderette, waiting for their pair (round 780)
         public List<string> socksPaired = new List<string>();                       // socks paired at last
+        public bool bakeryShut;                                                      // every loaf tasted: the baker shut the ovens (round 839)
         public int ovensOpened;                                                       // ovens opened in the drowned bakery, ever (round 831)
         public List<string> loavesTasted = new List<string>();                        // loaves from the drowned ovens, ever (round 830)
         public bool toyshopClosed;                                                   // every toy wound: closing time (round 829)
@@ -177,6 +178,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref toyshopClosed, "osPitLogToyshopClosed", false);
             Scribe_Collections.Look(ref loavesTasted, "osPitLogLoavesTasted", LookMode.Value);
             Scribe_Values.Look(ref ovensOpened, "osPitLogOvensOpened", 0);
+            Scribe_Values.Look(ref bakeryShut, "osPitLogBakeryShut", false);
             if (loavesTasted == null) loavesTasted = new List<string>();
             if (toysWound == null) toysWound = new List<string>();
             if (filmsSeen == null) filmsSeen = new List<string>();
