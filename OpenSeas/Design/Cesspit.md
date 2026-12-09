@@ -167,7 +167,7 @@ What it means for the build:
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
     **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; still to come, fish that sit the
+    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; still to come, fish that sit the
     lessons in rows), and after it **the drowned greenhouse** (800:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it).
@@ -797,6 +797,8 @@ What it means for the build:
 - For the school: a hunter kept in detention three dives running becomes a pupil, and sits in the front row and does not hunt again
 - A diver absent from the register (dead on this dive) answered for at once by a pencil fish.
 - Truant squid skipping the register: one missing name, found hiding later for a bonus.
+- Killing the lollipop whale: every hunter on the layer turns at once, and a mood penalty for the whole dive.
+- A lollipop sign keepsake from the whale, set up at home as a crossing that slows raiders.
 
 ## Done
 
@@ -2215,5 +2217,11 @@ Detention: at the start of a dive the school bell (`OS_PitFeature_SchoolBell`, n
 ### Round 792, the register
 At nine o'clock, once a dive (PitMapMemory.registerCalled), a voice calls the register through the drowned school. Every diver on the layer answers "*present*". Then it calls the names of up to three of the colony's dead (dead world pawns of the player's faction, shuffled), and for each, if any pencil fish are alive on the layer, one of them answers "*present*" in their place. Every diver has "answered the register" (+1), or "they answered for them" (+3) if the dead were answered for. The pencil fish's description now says it answers for whoever is not there.
 
+### Round 793, the crossing
+The lollipop whale, the school's rare, is its crossing patrol. While it lives on the layer, a hunter that sees a diver within six cells of the whale does not start after them (PitSchool.SeenAcross, a per-pair skip in PitHunt after the masquerade mask): the whale swings up its round fin like a lollipop sign ("*STOP*") and the hunter waits, as it was taught. The first time each diver is seen across (PitMapMemory.crossed), a message, and "seen across" (+2). The whale's description says so.
+
 ### Round 792, the register
 The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).
+
+### Round 793, the crossing
+The crossing: while the lollipop whale lives, hunters do not start after a diver within six cells of it (PitSchool.SeenAcross, a PitHunt per-pair skip); the first time each diver is seen across, a message and "seen across" (+2).

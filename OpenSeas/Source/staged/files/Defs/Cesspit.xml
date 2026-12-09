@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SeenAcross</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>seen across</label>
+        <description>Something came at me out of the dark in the drowned school, and a great kind whale held up its fin like a lollipop sign, and it stopped. It stopped and waited for me to cross. I haven't been seen across a road since I was small.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Register</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
@@ -10219,7 +10231,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LollipopWhale</defName>
     <label>lollipop whale</label>
-    <description>A vast white whale spotted all over in bright yellow, like the coat of the one who sees children across the road, that very rarely comes and waits at the drowned school's gate, quite still, as if for the bell, to see everyone safely across.\n\nFound nowhere but the cesspit. Rich and kind; tastes of the walk home. Found nowhere but the drowned school, very rarely, below the unbottom.</description>
+    <description>A vast white whale spotted all over in bright yellow, like the coat of the one who sees children across the road, that very rarely comes and waits at the drowned school's gate, quite still, as if for the bell, to see everyone safely across. While it lives, nothing hunts a diver it is seeing across.\n\nFound nowhere but the cesspit. Rich and kind; tastes of the walk home. Found nowhere but the drowned school, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LollipopWhale</texPath>
     </graphicData>

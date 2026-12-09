@@ -19,6 +19,10 @@
 //    drowned school. Every diver on the layer answers "present". Then it calls the names of up to RegisterDead of the
 //    colony's dead, and for each one, somewhere in the school, a pencil fish answers "present" in their place (if any
 //    pencil fish are about). Every diver has "the register" (OS_PitThought_Register): +1, or +3 if the dead answered.
+//  - THE CROSSING (round 793). The lollipop whale, the rare, is the school's crossing patrol. While it lives on the
+//    layer, a hunter that sees a diver within Crossing cells of the whale does not start after them (PitSchool.SeenAcross,
+//    a per-pair skip in PitHunt): the whale holds up its fin like a lollipop sign ("*STOP*"). The first time each diver
+//    is seen across (crossed), they have "seen across" (OS_PitThought_SeenAcross, +2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -36,6 +40,7 @@ namespace OpenSeas
         public const int BellLooks = 2, DetentionTicks = 2500;
         public const int RegisterHour = 9, RegisterDead = 3;
         public const string PencilDef = "Fish_Pit_PencilFish";
+        public const float Crossing = 6f;
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -87,6 +92,31 @@ namespace OpenSeas
                 mem.answered.Add(p.thingIDNumber);
                 Answer(p, b, map, mem.question);
             }
+        }
+
+        // ---------------------------------------------------------------- the crossing (round 793)
+        public static bool SeenAcross(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            if (f.Fish != null && f.Fish.defName == WhaleDef) return false;
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            Pawn whale = null;
+            for (int i = 0; i < whales.Count; i++)
+                if (!whales[i].Downed && whales[i].Position.InHorDistOf(d.Position, Crossing)) { whale = whales[i]; break; }
+            if (whale == null) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return true;
+            if (!mem.crossed.Contains(d.thingIDNumber))
+            {
+                mem.crossed.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(whale.DrawPos, map, "*STOP*", 4f);
+                PitThoughts.Give(d, "OS_PitThought_SeenAcross");
+                Messages.Message("The " + f.LabelNoCount + " saw " + d.LabelShort + " and started forward, and the lollipop whale swung up its great round fin like a sign and held it there, and the " + f.LabelNoCount + " stopped, and waited, as it was taught, until " + d.LabelShort + " was safely across.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else if (Rand.Chance(0.1f)) MoteMaker.ThrowText(whale.DrawPos, map, "*STOP*", 2f);
+            return true;
         }
 
         // ---------------------------------------------------------------- the register (round 792)
