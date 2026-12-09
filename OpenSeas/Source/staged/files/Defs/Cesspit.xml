@@ -19169,4 +19169,51 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 899: one of the drowned chemist's carboys, given at the last prescription (PitChemist, Building_PitCarboy); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCarboy</defName>
+    <label>the chemist's carboy</label>
+    <description>A great round-bellied glass carboy of green water with a tall pointed glass stopper, on a little brass stand. It stood in the window of the drowned chemist's shop; when the colony had been given every remedy in the drawers and the last prescription had been collected at last, somebody, nobody, lifted it down and gave it to a diver.\n\nEvery evening it catches the last of the light and throws it across the room in long bars of colour, red and green and blue, and everyone in the room stands still in one.</description>
+    <thingClass>OpenSeas.Building_PitCarboy</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCarboy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>6</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastPrescription</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last prescription</label>
+        <description>They say the drowned chemist's shop handed over its last prescription at last, the one nobody ever came to collect, and then the carboys went out. We have one of them now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last prescription</label>
+        <description>The bell rang by itself and the drawers slid shut all the way up the wall but one, and out of it came the last prescription, yellow with age, which had been waiting since the shop went under for one of us. I was there when it was collected.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

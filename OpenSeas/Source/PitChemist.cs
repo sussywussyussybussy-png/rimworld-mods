@@ -39,6 +39,15 @@
 //    the carboys in the window and lies across the whole floor in long bars of colour, every diver on the layer stands
 //    in one: red (CarboyNeed recreation), green (CarboyNeed rest) or blue (a calm), and OS_PitThought_CarboyLight,
 //    one stage for each colour (+2).
+//  - THE LAST PRESCRIPTION (round 899, the shop finished). When the colony has been given all sixteen remedies
+//    (PitLog.remediesGiven), the next time a diver is on the layer the bell rings by itself, and the last
+//    prescription, written out for somebody who never came to collect it, is handed across the counter at last, to
+//    them, because it was always for them. Every hunt on the layer ends; every colonist has
+//    OS_PitThought_LastPrescription (+6 there, +3 elsewhere); a letter; and a diver is given one of the carboys from
+//    the window, OS_PitCarboy (Building_PitCarboy, new art): every evening at Building_PitCarboy.GlowHour it throws
+//    its coloured light across its room, and everyone awake there stands in a colour, as at dusk in the shop
+//    (OS_PitThought_CarboyLight; red recreation, green rest, blue a calm). From then on nothing hunts in the shop
+//    (PitChemist.Closed, in PitHunt). PitLog.chemistClosed. ErrorOnce 81224202.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -69,6 +78,7 @@ namespace OpenSeas
         public const float DraughtTired = 0.35f, DraughtRest = 0.5f;
         public const int DuskHour = 18;
         public const float CarboyNeed = 0.3f;
+        public const string HomeCarboyDef = "OS_PitCarboy";
 
         // "fortune|what comes true": 0 rest, 1 recreation, 2 a remedy.
         public static readonly string[] Fortunes =
@@ -112,6 +122,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.chemistClosed && fin.remediesGiven.Count >= Remedies.Length) { LastPrescription(map, fin); return; }
             Leech(map, mem);
             GroundDown(map, mem);
             ClearHead(map, mem);
@@ -137,6 +149,46 @@ namespace OpenSeas
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last prescription (round 899)
+        static void LastPrescription(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.chemistClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitChemist.LastPrescription: " + e, 81224202); } catch { } }
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastPrescription", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeCarboyDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last prescription*", 6f);
+            Find.LetterStack.ReceiveLetter("The last prescription", col + " has been given every remedy the drowned chemist's shop had in its drawers now, all sixteen of them, from Dr Halloran's Drops to the Cure for Hiccups, for complaints nobody has ever had.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the bell on the counter rang by itself, once, and the drawers slid shut one after another all the way up the wall, until there was only one open, at the very top, and out of it came an envelope, yellow with age, which had been waiting there for somebody since the shop went under, with a name on the front that nobody could read.\n\nIt was the last prescription. It was for " + by.LabelShort + ". It had always been for them. What it said is between them and the shop; but they read it twice, and folded it up small, and put it away somewhere safe, and they have looked better ever since.\n\nThe pill crabs came out from under the counter to see it collected at last, and the carboy jellies hung still in the window, and the poison shark lay along the floor in the green light with its fins folded.\n\nThen the carboys in the window went out, one by one, all but one, and somebody, nobody, lifted it down and put it in " + by.LabelShort + "'s arms.\n\nAt home, every evening, it throws its coloured light across the room it is in.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.chemistClosed;
         }
 
         // ---------------------------------------------------------------- the carboys at dusk (round 898)
@@ -413,6 +465,57 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // One of the chemist's carboys, at home (round 899): every evening at GlowHour it throws its colours across its room.
+    public class Building_PitCarboy : Building
+    {
+        public const int GlowHour = 18;
+        int lastDay = -1, evenings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osCarboyDay", -1);
+            Scribe_Values.Look(ref evenings, "osCarboyEvenings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != GlowHour) return;
+                lastDay = day;
+                evenings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*red, green, blue*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                string[] colour = { "red", "green", "blue" };
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    int c = Rand.Range(0, 3);
+                    if (c == 0 && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += PitChemist.CarboyNeed;
+                    else if (c == 1 && p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += PitChemist.CarboyNeed;
+                    PitThoughts.Give(p, "OS_PitThought_CarboyLight", c);
+                    there.Add(p.LabelShort + " in the " + colour[c]);
+                }
+                if (there.Count > 0) Messages.Message("The carboy from the drowned chemist's shop caught the last of the light, as it does every evening, and threw it across the room in long bars of colour: " + string.Join(", ", there.ToArray()) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the chemist's carboy: " + e, 81224202); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Remedies from the drowned chemist's shop: " + (log != null ? log.remediesGiven.Count : 0) + " of " + PitChemist.Remedies.Length + "\nEvenings it has glowed: " + evenings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

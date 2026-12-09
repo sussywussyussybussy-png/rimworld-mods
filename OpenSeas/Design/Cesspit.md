@@ -187,15 +187,17 @@ What it means for the build:
     the drowned ice-cream parlour (870, built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach;
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home),
     the drowned barber's shop (880, built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; 887 a pole jelly takes a hunter up the pole for ever; 888 "Next!", a second cut from the back;
-    finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home), and next **the drowned chemist's shop**
-    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
-    water in the window, green and red and blue, that still throw coloured light across the floor, a brass weighing machine you stand on, and a
-    dispensing counter with a bell, and behind it the pestle and mortar, and rows of jars of things nobody can name;
-    by day pill crabs, a carboy jelly glowing green, and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark, which
-    hunts by the coloured light; very rarely the apothecary whale. Ideas: a remedy a dive from the counter, sixteen remedies for things nobody has,
-    the weighing machine that tells a diver's weight and their fortune, the carboys' coloured light, the leech squid letting out a fever, the pestle
-    cuttle grinding a hunter's teeth down, a prescription to take home, finished at 899 when every remedy has been dispensed, with a carboy of
-    coloured water for home).
+    finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home),
+    the drowned chemist's shop (890, built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk;
+    finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home), and next **the drowned tailor's shop**
+    (900, a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
+    a long cutting table with chalk and shears, tape measures hanging from every hook, a pattern book open at a page, and at the back a fitting room
+    with a curtain and a three-way mirror; by day pin crabs with pincushions on their backs, a tape-measure jelly trailing yards of tape, and a
+    thimble snail; by night a shears squid, a chalk cuttle and the needle shark, which hunts along the seams of the floor; very rarely the bolt whale,
+    which unrolls as it swims. Ideas: a fitting a dive at the cutting table, sixteen suits made to measure for customers who never came back to
+    collect them, a diver's worst garment mended and made better, the pin crabs pinning a hunter to the floor, the tape-measure jelly taking a
+    diver's measurements, a chalk line no hunter will cross, the dummies the hunters mistake for divers, the three-way mirror in the fitting room,
+    the shears squid cutting a diver free, finished at 909 when every suit has been collected, with a tailor's dummy for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1029,6 +1031,9 @@ What it means for the build:
 - The night counter, where a sleepy diver is given a sleeping draught. The last prescription, collected at last. A finale at 899 when every remedy has been given, with a carboy of coloured water for home that throws coloured light into a room.
 - The last prescription, collected at last. A finale at 899 when every remedy has been given, with a carboy of coloured water for home that throws coloured light into a room every evening.
 - The finale at 899, when all 16 remedies have been given: the last prescription collected at last, and a carboy of coloured water for home that throws colour into its room every evening. Then a new stratum at 900.
+- Next stratum (900): the drowned tailor's shop. It has bolts of cloth, tailor's dummies, a cutting table, tape measures and a fitting room with a three-way mirror.
+- Its creatures are pin crabs, a tape-measure jelly, a thimble snail, a shears squid, a chalk cuttle, the needle shark and, rarely, the bolt whale.
+- It has sixteen suits made to measure, and it finishes at 909 with a tailor's dummy to take home.
 
 ## Done
 
@@ -2805,3 +2810,8 @@ At night, a tired diver who comes to a dispensing counter leans on the night bel
 
 ### Round 898, The carboys at dusk
 Once a dive, at six in the evening, the last of the light goes through the carboys in the window and lies across the whole floor in long bars of colour. Every diver on the layer stands in one: red brings recreation, green brings rest, and blue brings calm. Each gets a mood thought for their colour (+2, or +3 for blue).
+
+### Round 899, The last prescription
+The last prescription: once every one of the sixteen remedies has been given, the next time a diver is on the layer the bell rings by itself. The last prescription, which nobody ever came to collect, is handed to that diver. All hunts end, everyone gets a two-stage mood boost, and a letter arrives.
+The chemist's carboy (OS_PitCarboy, new art): the diver takes it home. Every evening at hour 18 it throws its coloured light across its room, and each colonist awake there stands in red (recreation), green (rest) or blue (a calm).
+After that nothing in the chemist's shop hunts again (PitChemist.Closed in PitHunt). The drowned chemist's shop is finished.
