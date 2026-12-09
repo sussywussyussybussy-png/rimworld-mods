@@ -38,6 +38,10 @@
 //    ChartReach of a diver who has read out a forecast this dive (readOutBy), it coils itself flat on the boards into
 //    the lines of a chart, and on it, like the lows on a weather map, is everything hunting on the layer: each gets an
 //    "*on the chart*" mote, and the message points at all of them, so the divers know where every one is.
+//  - THE ANEMOMETER (round 998). Every day at GustHour the current through the station runs strong, and the
+//    anemometer cups on every instrument screen spin till they blur. Every diver within GustReach of an instrument
+//    screen just then goes with the current: OS_PitWithTheCurrent for a while (MoveSpeed +0.5). Once a day of the dive
+//    (gustHeard, by day).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -64,6 +68,9 @@ namespace OpenSeas
         public const float ShipJoy = 0.08f;
         public const string IsobarDef = "Fish_Pit_IsobarEel";
         public const float ChartReach = 2.5f;
+        public const string CurrentDef = "OS_PitWithTheCurrent";
+        public const int GustHour = 11;
+        public const float GustReach = 6f;
         public static readonly string[] SeaAreas =
         {
             "Unbottom", "Bellfield", "Saltmarsh Deep", "Lanterns", "Gaslight", "Ledger Bank",
@@ -114,6 +121,7 @@ namespace OpenSeas
             List<Thing> screens = map.listerThings.ThingsOfDef(def);
             if (screens.Count == 0) return;
             Windsock(map, mem);
+            if (GenLocalDate.HourOfDay(map) == GustHour) Gust(map, mem, screens);
             Cloud(map, mem);
             if (!mem.chartDrawn && mem.readOutBy.Count > 0) Chart(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -152,6 +160,32 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the anemometer (round 998)
+        static void Gust(Map map, PitMapMemory mem, List<Thing> screens)
+        {
+            int day = GenDate.DaysPassed;
+            if (mem.gustHeard.Contains(day)) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CurrentDef);
+            if (hd == null) return;
+            var went = new List<string>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || Near(screens, p.Position, GustReach) == null) continue;
+                try
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                    if (h != null) p.health.RemoveHediff(h);
+                    p.health.AddHediff(hd);
+                    went.Add(p.LabelShort);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.Gust: " + e, 81224268); } catch { } }
+            }
+            if (went.Count == 0) return;
+            mem.gustHeard.Add(day);
+            MoteMaker.ThrowText(screens[0].DrawPos, map, "*whirr*", 5f);
+            Messages.Message("At " + GustHour + " o'clock the current through the drowned weather station ran strong, as it does every day at that hour, and the anemometer cups on every instrument screen spun till they blurred, and " + went.ToCommaList(true) + " went with it, quick and light, for a while.", new LookTargets(screens[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the chart (round 997)

@@ -20710,6 +20710,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(2.0,2.0)</drawSize>
     </graphicData>
   </ThingDef>
+  <HediffDef>
+    <defName>OS_PitWithTheCurrent</defName>
+    <label>going with the current</label>
+    <description>The current through the drowned weather station ran strong at the hour the anemometers spin, and this one is going with it, quick and light. It will slacken in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.5</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_ShippingForecast</defName>
     <durationDays>1</durationDays>
