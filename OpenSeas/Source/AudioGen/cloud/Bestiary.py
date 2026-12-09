@@ -10271,3 +10271,78 @@ def keel_ogre_faced_spider(p, side):
                lambda d, p: ([p.line([(x, 0.22), (x, 0.36)], C('b8b8b0'), 1, d) for x in (-0.05, 0.0, 0.05)],
                              [p.line([(-0.1, y), (0.1, y)], C('b8b8b0'), 1, d) for y in (0.255, 0.29, 0.325)]), rim=0.004)
 make('Fish_Pit_KeelShark', keel_ogre_faced_spider, 1.05)
+
+# ------------------------------------------------------------------ redesign 78 (9 Dec): the drowned kitchen
+def pot_vinegaroon(p, side):
+    # a vinegaroon (a whip scorpion): a flat, dark, glossy body, a pair of short thick pincer-arms held in front, two
+    # long thin feelers (its first legs), and a long thin whip of a tail; it sprays vinegar from the tail's base; stubs
+    body, arm, whip, dark, sheen = C('2a2420'), C('5a3424'), C('8a7a68'), C('140e0a'), C('6a5a50')
+    if side:
+        stubs(p, [(-0.08, 0.05), (0.02, 0.05), (0.1, 0.05)], [(-0.04, 0.045), (0.06, 0.045), (0.14, 0.045)], dark, (0.02, 0.025))
+        p.line([(-0.24, 0.0), (-0.36, -0.06), (-0.48, -0.08)], whip, 3)
+        p.part(ell(-0.08, 0.0, 0.17, 0.055), body, lambda d, p: [p.line([(x, -0.05), (x, 0.05)], sheen, 2, d) for x in (-0.2, -0.14, -0.08, -0.02)], rim=0.01)
+        p.part(ell(0.13, -0.005, 0.07, 0.045), body, rim=0.01)
+        p.part(tube([(0.15, 0.01), (0.25, -0.02), (0.3, 0.02)], [0.04, 0.035, 0.03]), arm, rim=0.008)
+        p.line([(0.18, -0.02), (0.32, -0.1), (0.44, -0.08)], whip, 2)
+        p.dot(0.17, -0.035, 0.008, C('8a8070'))
+    else:
+        stubs(p, [(-0.12, -0.06), (0.12, -0.06), (-0.12, 0.0), (0.12, 0.0), (-0.11, 0.06), (0.11, 0.06)], [], dark, (0.04, 0.015))
+        p.line([(0, -0.26), (0.02, -0.4), (-0.02, -0.52)], whip, 3)
+        p.part(ell(0, -0.08, 0.1, 0.18), body, lambda d, p: [p.line([(-0.09, y), (0.09, y)], sheen, 2, d) for y in (-0.18, -0.12, -0.06, 0.0)], rim=0.01)
+        p.part(ell(0, 0.14, 0.08, 0.07), body, rim=0.01)
+        for sd in (-1, 1):
+            p.part(tube([(sd * 0.05, 0.18), (sd * 0.14, 0.24), (sd * 0.08, 0.32)], [0.045, 0.04, 0.035]), arm, rim=0.008)
+            p.line([(sd * 0.07, 0.14), (sd * 0.2, 0.3), (sd * 0.24, 0.46)], whip, 2)
+        p.dot(0, 0.17, 0.01, C('8a8070'))
+make('Fish_Pit_PotHermit', pot_vinegaroon, 0.85)
+
+def ladle_shoveler(p, side):
+    # a shoveler (a duck), the drake: a glossy green head, a white breast, chestnut flanks, a pale blue shoulder patch,
+    # and a huge long flat black bill widening at the tip like a ladle, that it sieves the water with; golden eye
+    green, white, chest, blue, billc, back = C('1e5a3a'), C('f0eee8'), C('a0502a'), C('8ab0d8'), C('1e1e22'), C('3a3a36')
+    if side:
+        stubs(p, [(0.0, 0.11)], [(0.04, 0.105)], C('d88a3a'), (0.018, 0.025))
+        p.part([(-0.16, -0.02), (-0.3, -0.04), (-0.28, 0.04), (-0.16, 0.04)], back, rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.18 - e, 0.09 - e), lambda e: ell(0.15, -0.06, 0.065 - e, 0.06 - e)], white, None)
+        p.part(ell(-0.04, 0.04, 0.1, 0.05), chest, rim=0.0)
+        p.part([(-0.16, -0.04), (0.06, -0.07), (0.02, -0.02), (-0.16, 0.0)], back, rim=0.0)
+        p.part([(-0.04, -0.06), (0.02, -0.065), (0.0, -0.035), (-0.05, -0.035)], blue, rim=0.0)
+        p.part(ell(0.15, -0.07, 0.065, 0.06), green, rim=0.008)
+        p.part([(0.2, -0.08), (0.34, -0.07), (0.38, -0.04), (0.34, -0.02), (0.2, -0.05)], billc, rim=0.0)
+        p.dot(0.16, -0.085, 0.011, C('e8c030'))
+        p.dot(0.162, -0.085, 0.005, C('101010'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], C('d88a3a'), (0.02, 0.02))
+        p.part([(-0.05, -0.16), (-0.06, -0.28), (0.06, -0.28), (0.05, -0.16)], back, rim=0.008)
+        p.part(ell(0, -0.02, 0.12, 0.18), white, rim=0.012)
+        for sd in (-1, 1): p.part(ell(sd * 0.08, -0.02, 0.04, 0.12), chest, rim=0.0)
+        p.part(ell(0, -0.04, 0.05, 0.14), back, rim=0.0)
+        p.part(ell(0, 0.17, 0.06, 0.065), green, rim=0.008)
+        p.part([(-0.03, 0.21), (-0.055, 0.34), (0.055, 0.34), (0.03, 0.21)], billc, rim=0.0)
+        for sd in (-1, 1): p.dot(sd * 0.045, 0.18, 0.01, C('e8c030'))
+make('Fish_Pit_LadleEel', ladle_shoveler, 0.75)
+
+def steam_luna_moth(p, side):
+    # a luna moth: broad pale green-white wings, each with a round eyespot, the hind wings drawn out into two long
+    # curling tails, a thick white furry body, feathery feelers, a purple-brown edge to the fore wings
+    wing, edge, spot, body, feel = C('cfe8c0'), C('8a5a6a'), C('d8b048'), C('f4f2ec'), C('a8a060')
+    if side:
+        p.part([(0.0, 0.0), (-0.12, -0.3), (0.06, -0.34), (0.08, -0.04)], wing,
+               lambda d, p: p.line([(-0.12, -0.3), (0.06, -0.34)], edge, 4, d), rim=0.008)
+        p.part([(-0.04, 0.0), (-0.2, -0.16), (-0.3, -0.04), (-0.44, 0.06), (-0.3, 0.02), (-0.12, 0.04)], wing, rim=0.008)
+        p.dot(-0.01, -0.2, 0.025, spot)
+        p.part(ell(-0.02, 0.02, 0.13, 0.04), body, rim=0.008)
+        p.part(ell(0.12, 0.01, 0.035, 0.03), body, rim=0.006)
+        p.line([(0.14, -0.01), (0.22, -0.08)], feel, 4)
+        p.dot(0.135, 0.0, 0.008, C('101010'))
+    else:
+        for sd in (-1, 1):
+            p.part([(sd * 0.03, 0.1), (sd * 0.3, 0.22), (sd * 0.36, 0.08), (sd * 0.2, -0.02), (sd * 0.03, 0.0)], wing,
+                   lambda d, p, sd=sd: p.line([(sd * 0.03, 0.1), (sd * 0.3, 0.22)], edge, 4, d), rim=0.008)
+            p.part([(sd * 0.03, -0.02), (sd * 0.24, -0.06), (sd * 0.22, -0.2), (sd * 0.14, -0.42), (sd * 0.1, -0.24), (sd * 0.03, -0.16)], wing, rim=0.008)
+            p.dot(sd * 0.2, 0.09, 0.03, spot)
+            p.dot(sd * 0.15, -0.1, 0.025, spot)
+            p.line([(sd * 0.02, 0.18), (sd * 0.1, 0.3)], feel, 4)
+        p.part(ell(0, 0.0, 0.04, 0.16), body, rim=0.008)
+        p.part(ell(0, 0.17, 0.035, 0.035), body, rim=0.006)
+make('Fish_Pit_SteamJelly', steam_luna_moth, 0.75)

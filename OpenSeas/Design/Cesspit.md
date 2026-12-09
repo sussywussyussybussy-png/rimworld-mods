@@ -4993,3 +4993,13 @@ the spiders). The rest are real and distinct, and are kept with ways: the upside
 (the stings it steals from the blue buttons; it still stings, PitStings), the blue button Zap, the upside-down jelly Ink (a
 cloud of stinging slime), the moon-gazer Curious (it comes to hang beside divers, which helps them see the moon below,
 PitUnderside); the evening ray, the rare visitor, has none.
+
+### Redesign 78 (9 Dec), the drowned kitchen
+
+Three of the drowned kitchen's seven were copies of kinds found elsewhere, and are now new animals with new ways. The pot
+hermit is a pot vinegaroon, a flat dark whip scorpion that lives one to a copper pan and sprays a stinging mist of vinegar when
+bothered (Ink). The ladle eel is a ladle shoveler, a green-headed duck with a bill like a ladle that swims round and round in
+the great pots, stirring them, and comes paddling over to divers for scraps (Curious). The steam jelly is a steam luna moth: the
+pale green moths come down to the stoves at night and rise off them in clouds like steam, and flash their eyespots when touched
+(Dazzle). Ways for the others: the sugarfish Alarm, the scullion Shy, the stockpot turtle Scald (the pot on its back simmers;
+it is still smelled, and still full of meals when butchered); the cleaver prawn hunts, and has none.

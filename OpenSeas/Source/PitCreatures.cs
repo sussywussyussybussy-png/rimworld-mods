@@ -458,12 +458,12 @@ namespace OpenSeas
                 case "Fish_Pit_CataractJelly": return i == 0 ? "arms" : "bell";
                 case "Fish_Pit_LidCrab": return i == 0 ? "pincers" : "lids";
                 case "Fish_Pit_Sandmonger": return i == 0 ? "pouch" : "fins";
-                case "Fish_Pit_PotHermit": return i == 0 ? "claws" : "shell";
+                case "Fish_Pit_PotHermit": return i == 0 ? "pincers" : "whip";
                 case "Fish_Pit_Sugarfish": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_LadleEel": return i == 0 ? "jaws" : "coils";
+                case "Fish_Pit_LadleEel": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_Scullion": return i == 0 ? "mouth" : "whiskers";
                 case "Fish_Pit_CleaverPrawn": return i == 0 ? "forelegs" : "tail";
-                case "Fish_Pit_SteamJelly": return i == 0 ? "arms" : "bell";
+                case "Fish_Pit_SteamJelly": return i == 0 ? "wings" : "tails";
                 case "Fish_Pit_StockpotTurtle": return i == 0 ? "beak" : "shell";
                 case "Fish_Pit_Saltfin": return i == 0 ? "mouth" : "crust";
                 case "Fish_Pit_HaliteCrab": return i == 0 ? "tail spike" : "shell";

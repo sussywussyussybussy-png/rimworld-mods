@@ -178,6 +178,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",
                 A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer")),
             // ---- round 606
+            // Fish_Pit_PotHermit is a pot vinegaroon, Fish_Pit_LadleEel a ladle shoveler and Fish_Pit_SteamJelly a steam luna moth since redesign 78 (9 Dec).
             new PitBiome(9, -1, "Kitchen", "the drowned kitchen", "A kitchen bigger than a town: cream tiles going on into the dark, shelves of jars, copper pots as big as houses, and black iron stoves in rows with their fires still lit. It smells of something cooking, always, and nobody is cooking it.",
                 A("Fish_Pit_PotHermit", "Fish_Pit_Sugarfish", "Fish_Pit_LadleEel"), A("Fish_Pit_Scullion", "Fish_Pit_CleaverPrawn", "Fish_Pit_SteamJelly")),
             // ---- round 610

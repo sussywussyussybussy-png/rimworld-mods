@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 394 of 627.
+Done: 397 of 627.
 
 ### bonyfish (75)
 
@@ -117,7 +117,7 @@ Done: 394 of 627.
 - [ ] Fish_Pit_BlueButton
 - [ ] Fish_Pit_CassiopeaJelly
 - [ ] Fish_Pit_CataractJelly
-- [ ] Fish_Pit_SteamJelly
+- [x] Fish_Pit_SteamJelly
 - [x] Fish_Pit_CenserJelly (redesigned)
 - [ ] Fish_Pit_WishJelly
 - [ ] Fish_Pit_TankJelly
@@ -262,7 +262,7 @@ Done: 394 of 627.
 - [ ] Fish_Pit_Bookworm
 - [x] Fish_Pit_BroodEel
 - [ ] Fish_Pit_Floater
-- [ ] Fish_Pit_LadleEel
+- [x] Fish_Pit_LadleEel
 - [x] Fish_Pit_PillarEel (redesigned)
 - [ ] Fish_Pit_RopeEel
 - [x] Fish_Pit_SockEel (redesigned)
@@ -297,7 +297,7 @@ Done: 394 of 627.
 ### coralback (50)
 
 - [ ] Fish_Pit_LidCrab
-- [ ] Fish_Pit_PotHermit
+- [x] Fish_Pit_PotHermit
 - [ ] Fish_Pit_BucketCrab
 - [x] Fish_Pit_ClerkCrab (redesigned)
 - [x] Fish_Pit_LoofahCrab (redesigned)

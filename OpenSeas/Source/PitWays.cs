@@ -697,6 +697,16 @@ namespace OpenSeas
             { "Fish_Pit_BlueButton", Zap },                  // its fringe stings whoever drifts beside it
             { "Fish_Pit_CassiopeaJelly", Ink },              // it lets go a cloud of stinging slime
             { "Fish_Pit_MoonGazer", Curious },               // it hangs beside divers, and shows them the moon below
+            // redesign 78 (9 Dec): the drowned kitchen (the pot hermit, the ladle eel and the steam jelly, copies of the crabs,
+            // the coiling eels and the jellies, are now a pot vinegaroon, a ladle shoveler and a steam luna moth; the
+            // sugarfish, the scullion, the cleaver prawn (the hunter; no way) and the stockpot turtle (the rare visitor; it is
+            // still smelled, and still gives its meals, PitKitchen and PitKeepsakes) kept)
+            { "Fish_Pit_PotHermit", Ink },                   // a mist of vinegar, stinging the eyes
+            { "Fish_Pit_Sugarfish", Alarm },                 // the shoal scatters off the shelves
+            { "Fish_Pit_LadleEel", Curious },                // it comes paddling over for scraps
+            { "Fish_Pit_Scullion", Shy },                    // the dozens of them slip away under the stoves
+            { "Fish_Pit_SteamJelly", Dazzle },               // it flashes its eyespots and is gone
+            { "Fish_Pit_StockpotTurtle", Scald },            // the stockpot on its back is simmering
         };
 
         public static int Of(Thing t)
