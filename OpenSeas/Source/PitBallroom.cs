@@ -23,6 +23,10 @@
 //    (PitKeepsakes). A diver carrying one, on any layer of the cesspit, is not known at first: each hunter that sees
 //    them is fooled for MaskTicks, once a dive ("who is that?"; maskFooled keeps when each hunter was fooled), and
 //    after that knows them (Masked, checked in PitHunt).
+//  - MIDNIGHT (round 774). At midnight, once a dive (chandelierFell), one of the chandeliers creaks on its chain
+//    (fallingId, falling at fallAt, FallWarn ticks on): a diver under it has that long to get out. Then it comes down:
+//    everything within Crush cells, diver or fish, takes CrushDamage, the chandelier is gone, and DropsMin to DropsMax
+//    cut-glass drops (OS_PitChandelierDrops) lie scattered on the parquet where it fell.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +46,9 @@ namespace OpenSeas
         public const string MaskDef = "OS_PitMasqueradeMask";
         public const float MaskOdds = 0.5f;
         public const int MaskTicks = 2500;
+        public const string DropsDef = "OS_PitChandelierDrops";
+        public const int FallHour = 0, FallWarn = 600, DropsMin = 4, DropsMax = 9;
+        public const float Crush = 1.5f, CrushDamage = 14f;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -89,6 +96,8 @@ namespace OpenSeas
             List<Thing> chandeliers = map.listerThings.ThingsOfDef(def);
             if (chandeliers.Count == 0) return;
             Band(map, mem, chandeliers);
+            Midnight(map, mem, chandeliers);
+            if (chandeliers.Count == 0) return;
             var ready = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -201,6 +210,50 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
+        }
+
+        // ---------------------------------------------------------------- midnight (round 774)
+        static void Midnight(Map map, PitMapMemory mem, List<Thing> chandeliers)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (mem.fallingId != 0)
+            {
+                Thing ch = null;
+                for (int i = 0; i < chandeliers.Count; i++) if (chandeliers[i].thingIDNumber == mem.fallingId) ch = chandeliers[i];
+                if (ch == null) { mem.fallingId = 0; return; }
+                if (now < mem.fallAt) { MoteMaker.ThrowText(ch.DrawPos, map, "*creak*", 2f); return; }
+                mem.fallingId = 0;
+                Fall(ch, map);
+                return;
+            }
+            if (mem.chandelierFell || GenLocalDate.HourOfDay(map) != FallHour || chandeliers.Count == 0) return;
+            mem.chandelierFell = true;
+            Thing falling = chandeliers.RandomElement();
+            mem.fallingId = falling.thingIDNumber;
+            mem.fallAt = now + FallWarn;
+            MoteMaker.ThrowText(falling.DrawPos, map, "*CREAK*", 4f);
+            Messages.Message("Midnight in the drowned ballroom, and one of the chandeliers is creaking on its chain, swinging wider and wider. Anyone under it had better move.", new LookTargets(falling), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        static void Fall(Thing ch, Map map)
+        {
+            IntVec3 at = ch.Position;
+            var hit = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                if (!p.Dead && p.Position.InHorDistOf(at, Crush)) hit.Add(p);
+            ch.Destroy(DestroyMode.Vanish);
+            foreach (Pawn p in hit) p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, CrushDamage, 0f, -1f, null));
+            ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DropsDef);
+            if (dd != null)
+            {
+                Thing drops = ThingMaker.MakeThing(dd);
+                drops.stackCount = Rand.RangeInclusive(DropsMin, DropsMax);
+                GenPlace.TryPlaceThing(drops, at, map, ThingPlaceMode.Near);
+            }
+            MoteMaker.ThrowText(at.ToVector3Shifted(), map, "*CRASH*", 5f);
+            string who = "";
+            for (int i = 0; i < hit.Count; i++) who += (i == 0 ? "" : i == hit.Count - 1 ? " and " : ", ") + hit[i].LabelShort;
+            Messages.Message("The chandelier has come down in the drowned ballroom with a crash like every glass in the world breaking at once" + (hit.Count > 0 ? ", on " + who : ", and on nobody") + ". Cut-glass drops lie scattered all over the parquet.", new LookTargets(at, map), hit.Count > 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- the masquerade (round 773)

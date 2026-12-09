@@ -133,6 +133,8 @@ namespace OpenSeas
         public Dictionary<int, int> danceNear = new Dictionary<int, int>();   // round 770: diver -> looks under a chandelier
         public List<int> danced = new List<int>();                              // divers who have had their dance, this dive
         public Dictionary<int, int> maskFooled = new Dictionary<int, int>();  // round 773: hunter -> tick a masked diver fooled it
+        public bool chandelierFell;                                             // round 774: tonight's chandelier has come down
+        public int fallingId, fallAt;                                           // the chandelier creaking, and when it falls
         public int bandHour = -1;                                               // round 772: the hour of the band's last number
         public List<int> sharkDanced = new List<int>();                         // round 771: divers a cutting-in shark has danced with
         public bool liftMusic;                                                  // round 758: the tannoy's tune at eleven, this dive
@@ -367,6 +369,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref sharkDanced, "osSharkDanced", LookMode.Value);
             if (sharkDanced == null) sharkDanced = new List<int>();
             Scribe_Values.Look(ref bandHour, "osBandHour", -1);
+            Scribe_Values.Look(ref chandelierFell, "osChandelierFell", false);
+            Scribe_Values.Look(ref fallingId, "osFallingId", 0);
+            Scribe_Values.Look(ref fallAt, "osFallAt", 0);
             Scribe_Collections.Look(ref maskFooled, "osMaskFooled", LookMode.Value, LookMode.Value);
             if (maskFooled == null) maskFooled = new Dictionary<int, int>();
             Scribe_Collections.Look(ref wished, "osWished", LookMode.Value);

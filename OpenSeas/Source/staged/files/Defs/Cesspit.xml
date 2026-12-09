@@ -12345,6 +12345,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
   </ThingDef>
+  <!-- round 774: cut-glass drops from a fallen chandelier (PitBallroom) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitChandelierDrops</defName>
+    <label>cut-glass drops</label>
+    <description>Drops of cut glass, each the size of a thumb, faceted all over, from a chandelier that came down at midnight in the drowned ballroom. Hold one up to a lamp and the whole room is full of little rainbows, turning.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitChandelierDrops</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Mass>0.03</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
   <!-- round 773: a masquerade mask from a masquerade cuttle (PitKeepsakes, PitBallroom) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitMasqueradeMask</defName>
@@ -13809,7 +13833,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Chandelier</defName>
     <label>chandelier</label>
-    <description>A great chandelier come down from the drowned ballroom's ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.\n\nA diver who stands under it a moment has a dance.</description>
+    <description>A great chandelier come down from the drowned ballroom's ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.\n\nA diver who stands under it a moment has a dance. At midnight, one of them comes down.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Chandelier</texPath>
       <graphicClass>Graphic_Random</graphicClass>
