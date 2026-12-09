@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> shoeAt = new Dictionary<int, int>();        // round 1056: farrier shark -> tick it last shod a diver
+        public bool shoeShown;                                                  // round 1056: the first shoeing of a dive has had its message
         public List<int> quenchedBy = new List<int>();                          // round 1055: divers quenched by a quench cuttle, this dive
         public Dictionary<int, int> tongsAt = new Dictionary<int, int>();       // round 1054: farrier shark -> tick a tongs eel last took hold of it
         public bool tongsShown;                                                 // round 1054: the first hold of a dive has had its message
@@ -902,6 +904,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref shoeAt, "osShoeAt", LookMode.Value, LookMode.Value);
+            if (shoeAt == null) shoeAt = new Dictionary<int, int>();
+            Scribe_Values.Look(ref shoeShown, "osShoeShown", false);
             Scribe_Collections.Look(ref quenchedBy, "osQuenchedBy", LookMode.Value);
             if (quenchedBy == null) quenchedBy = new List<int>();
             Scribe_Collections.Look(ref tongsAt, "osTongsAt", LookMode.Value, LookMode.Value);

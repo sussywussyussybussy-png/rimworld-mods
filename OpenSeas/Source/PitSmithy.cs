@@ -33,6 +33,12 @@
 //    touch for a while (OS_PitQuenched). A farrier shark hunts by the heat of a thing, the way a farrier feels for the
 //    hot shoe, so while they are quenched it sees them at QuenchSight (Quenched, a seen multiplier in PitHunt, after
 //    the slip jelly's). ErrorOnce 81224314.
+//  - Shod (round 1056, the farrier shark's danger). A hunting farrier shark that gets within ShoeReach of a diver, each
+//    shark every ShoeCool ticks (shoeAt), brings its bite down like a farrier's hammer on a nail and shoes them: a
+//    red-hot iron shoe nailed on, OS_PitHotShod (Moving -0.25), and while it is on they clank, and every farrier shark on
+//    the layer hears it and sees them at ShodSight (Shod, a seen multiplier in PitHunt after Quenched). A quenched
+//    diver is spared: cold iron will not take a shoe. The first shoeing of a dive has a message (shoeShown).
+//    ErrorOnce 81224315.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -56,6 +62,9 @@ namespace OpenSeas
         public const int TongsHold = 360, TongsCool = 3000;
         public const string QuenchDef = "Fish_Pit_QuenchCuttle", QuenchedDef = "OS_PitQuenched";
         public const float QuenchReach = 1.9f, QuenchSight = 0.4f;
+        public const string ShodDef = "OS_PitHotShod";
+        public const float ShoeReach = 1.5f, ShodSight = 1.6f;
+        public const int ShoeCool = 2500;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -91,6 +100,8 @@ namespace OpenSeas
             {
                 try { Quench(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Quench: " + e, 81224314); } catch { } }
+                try { Shoe(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Shoe: " + e, 81224315); } catch { } }
                 try { Tongs(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81224313); } catch { } }
             }
@@ -257,6 +268,51 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(QuenchedDef);
             return hd != null && d.health.hediffSet.HasHediff(hd) ? QuenchSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- shod (round 1056, the farrier shark's danger)
+        static void Shoe(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+            if (hd == null) return;
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef qd = DefDatabase<HediffDef>.GetNamedSilentFail(QuenchedDef);
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.shoeAt.TryGetValue(s.thingIDNumber, out at) && now - at < ShoeCool) continue;
+                Pawn p = null;
+                foreach (Pawn c in map.mapPawns.FreeColonistsSpawned)
+                    if (!c.Dead && c.health != null && c.Position.InHorDistOf(s.Position, ShoeReach) && !c.health.hediffSet.HasHediff(hd)) { p = c; break; }
+                if (p == null) continue;
+                mem.shoeAt[s.thingIDNumber] = now;
+                if (qd != null && p.health.hediffSet.HasHediff(qd))
+                {
+                    MoteMaker.ThrowText(p.DrawPos, map, "*cold iron*", 3f);
+                    continue;
+                }
+                p.health.AddHediff(hd);
+                MoteMaker.ThrowText(s.DrawPos, map, "*CLANG*", 5f);
+                if (!mem.shoeShown)
+                {
+                    mem.shoeShown = true;
+                    Messages.Message("A farrier shark caught up with " + p.LabelShort + " in the drowned smithy and brought its bite down like a farrier's hammer on a nail, and when it let go there was a shoe on them, red-hot iron nailed on the way the smith shod a horse. It will clank with every step until it works loose, and every farrier shark on the layer can hear it. (A diver quenched cold by a quench cuttle will not take a shoe.)", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+                }
+            }
+        }
+
+        public static float Shod(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.health == null || f.def.defName != SharkDef) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+            return hd != null && d.health.hediffSet.HasHediff(hd) ? ShodSight : 1f;
         }
 
         // ---------------------------------------------------------------- the tongs (round 1054)
