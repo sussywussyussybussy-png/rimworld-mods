@@ -10762,7 +10762,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CrustyCrab</defName>
     <label>crusty crab</label>
-    <description>A small crab with a shell baked golden-brown and blistered like the top of a cob loaf, flecked paler like a dusting of flour, that scuttles along the drowned bakery's counters by day after the crumbs.\n\nFound nowhere but the cesspit. Crisp outside, soft in the middle. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <description>A small crab with a shell baked golden-brown and blistered like the top of a cob loaf, flecked paler like a dusting of flour, that scuttles along the drowned bakery's counters by day after the crumbs. Scatter some for them and they will show you an oven nobody had found.\n\nFound nowhere but the cesspit. Crisp outside, soft in the middle. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrustyCrab</texPath>
     </graphicData>
@@ -17179,6 +17179,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>lifted by the dough</label>
         <description>Something was coming for me in the drowned bakery, and the dough jelly beside me rose up underneath me, soft and warm, and lifted me right out of its reach. It went away. I was held up by bread. I'm alive because of bread.</description>
         <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Crumbs</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>followed the crumbs</label>
+        <description>I scattered crumbs for the crusty crabs in the drowned bakery, and they showed me an oven nobody had found, round the back of the counter. It was still warm. Little crabs, keeping a secret all this time, for whoever was kind first.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

@@ -38,6 +38,11 @@
 //    up under them and lifts them high out of reach. The hunter loses them and gives up the hunt (its state ends), and
 //    for DoughTicks no hunter starts after that diver (doughLifted, diver -> until; PitBakery.Lifted in PitHunt). Each
 //    jelly rises once a dive (doughRisen). OS_PitThought_LiftedByDough (+3).
+//  - CRUMBS (round 838). By day a diver carrying bread (a sticky bun, a bread roll or a drowned loaf, in that order)
+//    who comes within CrumbReach of a crusty crab, once a dive each (crumbsGiven), breaks one up and scatters the
+//    crumbs: the crusty crabs follow the crumbs, and then lead the diver along the counter to an oven hidden behind it
+//    that nobody had found, and they open it (OpenOven: a loaf, one not yet tasted if any; it counts towards the
+//    baker's dozen). OS_PitThought_Crumbs (+2). A diver with no bread is only looked at hopefully.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -68,6 +73,8 @@ namespace OpenSeas
         public const string DoughDef = "Fish_Pit_DoughJelly";
         public const float DoughReach = 2f, DoughThreat = 4f;
         public const int DoughTicks = 2500;
+        public const string CrabDef = "Fish_Pit_CrustyCrab";
+        public const float CrumbReach = 2f;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -103,6 +110,7 @@ namespace OpenSeas
             Yeast(map, mem);
             Buns(map, mem);
             Dough(map, mem);
+            Crumbs(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
@@ -362,6 +370,34 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             int until;
             return mem != null && mem.doughLifted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
+        // ---------------------------------------------------------------- crumbs (round 838)
+        static void Crumbs(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            string[] order = { BunDef, RollDef, LoafDef };
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || mem.crumbsGiven.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, CrumbReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                Thing bread = null;
+                for (int o = 0; o < order.Length && bread == null; o++)
+                    foreach (Thing t in p.inventory.innerContainer)
+                        if (t.def.defName == order[o]) { bread = t; break; }
+                if (bread == null) { if (Rand.Chance(0.25f)) MoteMaker.ThrowText(c.DrawPos, map, "*hopeful clicking*", 2f); continue; }
+                mem.crumbsGiven.Add(p.thingIDNumber);
+                string what = bread.def.label;
+                if (bread.stackCount > 1) bread.SplitOff(1).Destroy(); else bread.Destroy();
+                PitThoughts.Give(p, "OS_PitThought_Crumbs");
+                MoteMaker.ThrowText(c.DrawPos, map, "*crumbs*", 3f);
+                Messages.Message(p.LabelShort + " broke up a " + what + " and scattered the crumbs for the crusty crabs of the drowned bakery, and they came clicking out from under the counters after them, and when the crumbs were gone they did not go away. They went along the counter, and stopped, and waited, and went on, until " + p.LabelShort + " followed them, round the back, to an oven that nobody had found.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                OpenOven(p, c, map);
+            }
         }
 
         // ---------------------------------------------------------------- a baker's dozen (round 831)

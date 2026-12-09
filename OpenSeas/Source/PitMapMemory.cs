@@ -147,6 +147,7 @@ namespace OpenSeas
         public List<int> bunPicked = new List<int>();                           // round 836: divers a bun snail gave sticky buns, this dive
         public List<int> doughRisen = new List<int>();                          // round 837: dough jellies that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
+        public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty crabs, this dive
         public bool cakeCut;                                                    // round 833: the wedding cake whale has been cut, this dive
         public Dictionary<int, int> ovenNear = new Dictionary<int, int>();    // round 830: diver -> looks at a bread oven
         public List<int> ovenOpened = new List<int>();                          // divers who have opened an oven, this dive
@@ -499,6 +500,8 @@ namespace OpenSeas
             if (ovenNear == null) ovenNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref ovenOpened, "osOvenOpened", LookMode.Value);
             Scribe_Values.Look(ref cakeCut, "osCakeCut", false);
+            Scribe_Collections.Look(ref crumbsGiven, "osCrumbsGiven", LookMode.Value);
+            if (crumbsGiven == null) crumbsGiven = new List<int>();
             Scribe_Collections.Look(ref doughRisen, "osDoughRisen", LookMode.Value);
             if (doughRisen == null) doughRisen = new List<int>();
             Scribe_Collections.Look(ref doughLifted, "osDoughLifted", LookMode.Value, LookMode.Value);
