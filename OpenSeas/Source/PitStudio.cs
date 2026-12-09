@@ -28,6 +28,13 @@
 //    exposure (each stunned GroupHold ticks): a group photograph. Every diver gets a photograph (OS_PitPhotograph,
 //    which a darkroom cuttle will frame), OS_PitThought_GroupPhoto (+3), and thinks the better of every other diver in
 //    it (OS_PitThought_InThePhotoWithMe, an opinion memory, +5 for 10 days). PitLog.groupPhotos.
+//  - IN THE FLASH (round 845). The shutter shark is the one thing the flash does not blind: when a flashbulb jelly goes
+//    off, a shutter shark within FlashBlind shuts its lens-eye with a click (it is not stunned and does not give up a
+//    hunt), and for ShutterTicks after any flash on the layer (shutterUntil) every shutter shark sees ShutterSight times
+//    as far, in the white afterglow when nothing else can see (PitStudio.InTheFlash, in PitHunt's sight check). The
+//    flash's message says so when one heard it. Since the jellies are day life and the sharks night life and they only
+//    meet in the changeover hours, a camera's flash counts too: a diver who sits for a portrait at night sets off the
+//    afterglow (shutterUntil), and the shutter sharks come looking.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -51,6 +58,9 @@ namespace OpenSeas
         public const string TripodDef = "Fish_Pit_TripodCrab";
         public const float GroupReach = 5f;
         public const int GroupHold = 120;
+        public const string SharkDef = "Fish_Pit_ShutterShark";
+        public const int ShutterTicks = 1500;
+        public const float ShutterSight = 2f;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -115,6 +125,9 @@ namespace OpenSeas
 
         static void Sit(Pawn p, Thing camera, Map map)
         {
+            bool night = PitBiomes.NightNow();
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (night && mem != null) mem.shutterUntil = Find.TickManager.TicksGame + ShutterTicks;     // a flash in the dark (round 845)
             int i = Pick();
             PitLog log = PitLog.Get;
             bool isNew = log != null && !log.portraitsTaken.Contains(Name(i));
@@ -127,7 +140,7 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_SatForAPortrait");
             MoteMaker.ThrowText(camera.DrawPos, map, "*FLASH*", 4f);
-            Messages.Message(p.LabelShort + " stood in front of a portrait camera in the drowned studio, and the black cloth over its back lifted by itself as if someone were under it, and somebody who was not there said, very softly, hold still. A flash. And out of a slot in the back of the camera slid a photograph, already developed, brown and cream: " + Name(i) + ". It is " + Shows(i, p) + "." + (isNew ? " (" + log.portraitsTaken.Count + " of " + Portraits.Length + " portraits.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            Messages.Message(p.LabelShort + " stood in front of a portrait camera in the drowned studio, and the black cloth over its back lifted by itself as if someone were under it, and somebody who was not there said, very softly, hold still. A flash. And out of a slot in the back of the camera slid a photograph, already developed, brown and cream: " + Name(i) + ". It is " + Shows(i, p) + "." + (night ? " The flash lit up the whole dark studio, and somewhere out in it, something went click." : "") + (isNew ? " (" + log.portraitsTaken.Count + " of " + Portraits.Length + " portraits.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- the flash (round 841)
@@ -146,17 +159,20 @@ namespace OpenSeas
                 mem.flashGone.Add(jelly.thingIDNumber);
                 try { if (diver.stances != null && diver.stances.stunner != null) diver.stances.stunner.StunFor(FlashStunDiver, jelly, false, false); } catch { }
                 int dazzled = 0;
+                bool clicked = false;
+                mem.shutterUntil = Find.TickManager.TicksGame + ShutterTicks;
                 IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
                 for (int i = 0; i < all.Count; i++)
                 {
                     FishPawn f = all[i] as FishPawn;
                     if (f == null || f == jelly || f.Dead || f.Faction != null || !f.Position.InHorDistOf(jelly.Position, FlashBlind)) continue;
+                    if (f.Fish != null && f.Fish.defName == SharkDef) { clicked = true; continue; }     // the shutter shark shuts its eye (round 845)
                     try { if (f.stances != null && f.stances.stunner != null) f.stances.stunner.StunFor(FlashStunHunter, jelly, false, false); } catch { }
                     if (f.InMentalState && f.MentalState != null) { f.MentalState.RecoverFromState(); dazzled++; }
                 }
                 PitThoughts.Give(diver, "OS_PitThought_Flashbulb", dazzled > 0 ? 1 : 0);
                 MoteMaker.ThrowText(jelly.DrawPos, map, "*FLASH* *pop*", 5f);
-                Messages.Message("A flashbulb jelly went off in " + diver.LabelShort + "'s face in the drowned studio, a white flash that filled the whole room and then a pop, and for a moment they could see nothing at all but the shape of it." + (dazzled > 0 ? " Neither could anything else. When the spots cleared, whatever had been coming after them had lost the trail and given up." : ""), new LookTargets(diver), dazzled > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A flashbulb jelly went off in " + diver.LabelShort + "'s face in the drowned studio, a white flash that filled the whole room and then a pop, and for a moment they could see nothing at all but the shape of it." + (dazzled > 0 ? " Neither could anything else. When the spots cleared, whatever had been coming after them had lost the trail and given up." : "") + (clicked ? " But somewhere close, in the middle of the flash, something went click, like a shutter, and when the white went out of the room it was looking straight at them." : ""), new LookTargets(diver), dazzled > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -258,6 +274,18 @@ namespace OpenSeas
                 Messages.Message("A tripod crab in the drowned studio braced its long legs and went very still, and somehow " + string.Join(", ", names.ToArray()) + " were all standing round it, and somehow they knew to go still too, and they held it, a long time, the way people used to have to, nobody breathing, until something far off said, there. Each of them found a photograph in their pack afterwards, all of them together, standing very straight, not smiling, in a studio none of them would ever have chosen. They look like a family.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- in the flash (round 845)
+        public static bool InTheFlash(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && Find.TickManager.TicksGame < mem.shutterUntil;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

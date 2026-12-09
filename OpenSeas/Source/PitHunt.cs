@@ -207,6 +207,7 @@ namespace OpenSeas
                 float sight = PitCreatures.Sight(f.Fish.defName, night);
                 if (sight > 0f && PitLighthouse.Fogged(map)) sight *= PitLighthouse.FogSight;      // fog on the drowned lighthouse (round 735)
                 if (sight > 0f && PitGreenhouse.Pink(map)) sight *= PitGreenhouse.PinkSight;      // the orchid whale's pink light (round 803)
+                if (sight > 0f && PitStudio.InTheFlash(f, map)) sight *= PitStudio.ShutterSight;  // the shutter shark in the afterglow of a flash (round 845)
                 if (sight <= 0f) continue;
                 for (int j = 0; j < ours.Count; j++)
                 {

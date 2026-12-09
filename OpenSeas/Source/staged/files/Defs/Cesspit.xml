@@ -10906,7 +10906,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShutterShark</defName>
     <label>shutter shark</label>
-    <description>A black shark, sleek as a camera body, with a round dark eye like a lens that opens and shuts with a click, that hunts the drowned photographer's studio at night and strikes in the flash, when nobody can see.\n\nFound nowhere but the cesspit. Dense and dark; it keeps well. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <description>A black shark, sleek as a camera body, with a round dark eye like a lens that opens and shuts with a click, that hunts the drowned photographer's studio at night and strikes in the flash, when nobody can see. A flash blinds everything but it: it shuts its eye, and after a flash, a jelly's or a camera's, it sees twice as far.\n\nFound nowhere but the cesspit. Dense and dark; it keeps well. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShutterShark</texPath>
     </graphicData>

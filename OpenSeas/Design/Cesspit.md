@@ -178,7 +178,7 @@ What it means for the build:
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
     finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), and next **the drowned photographer's studio**
-    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
+    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
     a darkroom under a red lamp by night; tripod crabs, flashbulb jellies and sepia snails by day, negative squid, darkroom
     cuttles and a shutter shark that strikes in the flash by night; the sepia whale, rare, that is a photograph of a whale).
     Strike as built and add more.
@@ -947,6 +947,9 @@ What it means for the build:
 - - The shutter shark hunts harder just after a flash (sees twice as far for a few seconds).
 - - Sepia snails fade worn clothes to vintage.
 - - The finale at 849: all sixteen portraits, the photographer comes out from under the cloth.
+- - The negative squid shows a diver their opposite.
+- - Sepia snails fade worn clothes to vintage.
+- - The finale at 849: all sixteen portraits, the photographer comes out from under the cloth, and a camera for home.
 
 ## Done
 
@@ -2559,3 +2562,6 @@ An old photograph: a diver within 6 cells of the sepia whale and in its line of 
 
 ### Round 844, the group photograph
 The group photograph: by day, once a dive, when every diver on the layer (at least two) is within 5 cells of the same tripod crab, it braces its legs and holds still, and so do they: a long exposure, each stunned for 120 ticks. Every diver gets a photograph (which a darkroom cuttle will frame) and OS_PitThought_GroupPhoto (+3). Each thinks the better of every other diver in it (OS_PitThought_InThePhotoWithMe, +5 opinion for 10 days). PitLog.groupPhotos counts them (mem.groupTaken).
+
+### Round 845, in the flash
+In the flash: the shutter shark is the one thing a flash does not blind. A flashbulb jelly's flash skips it (it shuts its lens-eye with a click and keeps hunting). After any flash on the layer, every shutter shark sees twice as far for 1500 ticks (PitStudio.InTheFlash, in PitHunt's sight check; mem.shutterUntil). Day and night life only meet in the changeover hours, so a portrait sat for at night counts as a flash too: the message says something out in the dark went click.
