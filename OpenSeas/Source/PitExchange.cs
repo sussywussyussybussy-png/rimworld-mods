@@ -40,6 +40,10 @@
 //    the nearest jack, click: and the diver is put through, as a call is, to somewhere better. They are moved, at once,
 //    to a cell they can reach within JackHop of where they stood and at least JackClear from every hunter on the layer.
 //    If there is nowhere better, the crab unplugs and nothing happens. ErrorOnce 81224220.
+//  - THE ENGAGED TONE (round 927). A diver who has just put a call through stays on the line for EngagedTicks
+//    (engagedUntil), and while they are on it, and still within EngagedStay of a switchboard, nothing can start a hunt
+//    on them: whatever tries to get through to them gets the engaged tone, brr-brr, brr-brr, and has to try again later
+//    (PitExchange.Engaged, per diver, in PitHunt). Once a dive each diver, as the call is.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -68,6 +72,8 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_JackCrab";
         public const float JackReach = 1.5f, JackDanger = 12f, JackClear = 20f;
         public const int JackHop = 30;
+        public const int EngagedTicks = 2500;
+        public const float EngagedStay = 3f;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -138,10 +144,12 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             bool isNew = log != null && !log.callsPut.Contains(Caller(i));
             if (isNew) log.callsPut.Add(Caller(i));
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null) mem.engagedUntil[p.thingIDNumber] = Find.TickManager.TicksGame + EngagedTicks;
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CallJoy;
             PitThoughts.Give(p, "OS_PitThought_PutThrough");
             MoteMaker.ThrowText(board.DrawPos, map, "*putting you through*", 4f);
-            Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " For a while, as long as " + p.LabelShort + " stays at the switchboards, the line is engaged: nothing can get through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- crossed lines (round 921)
@@ -347,6 +355,24 @@ namespace OpenSeas
                 Messages.Message("Somewhere along the switchboards of the drowned telephone exchange there was a soft click, the sound of somebody picking up an extension to listen in. The party-line shark is hunting, and it hunts by ear: it hears everything that is said down here, from a long way off. A diver who keeps quiet (drafted, about their business, saying nothing) is much harder for it to hear.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- the engaged tone (round 927)
+        // True while a diver is still on the line after putting a call through, and still at the switchboards.
+        public static bool Engaged(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            if (mem == null || !mem.engagedUntil.TryGetValue(d.thingIDNumber, out until)) return false;
+            if (Find.TickManager.TicksGame >= until) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
+            if (def == null) return false;
+            if (Near(map.listerThings.ThingsOfDef(def), d.Position, EngagedStay) == null) return false;
+            if (Rand.Chance(0.1f)) MoteMaker.ThrowText(d.DrawPos, map, "*brr-brr*", 2f);
+            return true;
         }
 
         // How much further (or less far) the party-line shark finds a diver than it would see them; 1 for anything else.

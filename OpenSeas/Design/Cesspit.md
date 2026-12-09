@@ -194,7 +194,7 @@ What it means for the build:
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home),
     the drowned bandstand (910, built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead;
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home), and next
-    **the drowned telephone exchange** (920, being built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; still to come: a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
+    **the drowned telephone exchange** (920, being built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; still to come: a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
     stools in front of them with headsets hanging off the backs, little lamps over every jack that light when a call comes in, a supervisor's
     desk, a wall of directories, and somewhere the night bell; by day jack crabs with claws like brass plugs, a cord jelly trailing patch cords,
     and a bakelite snail, black and glossy; by night a dial squid, a lamp cuttle lit with little switchboard lamps, and the party-line shark,
@@ -1102,6 +1102,9 @@ What it means for the build:
 - A wrong number: if a jack crab puts a diver through while a cord jelly is nearby, the diver lands next to the jelly instead, and the jelly is cross about it.
 - The exchange's speaking clock: a diver who listens to it at night learns exactly when dawn is, and the hunters' night feels shorter (a mood buff).
 - Reversed charges: a diver who calls home on the bakelite snail with a debt on the colony books gets told off.
+- The night operator: a ghostly voice on a headset that, once a dive, tells a lost diver which way the stairs are.
+- Call waiting: a diver on the line hears a second call come in and can put it through too, counting towards the 16, if they stay put.
+- A cut wire: a hunter that bites through a cord drops every engaged line on the layer at once.
 
 ## Done
 
@@ -2995,3 +2998,7 @@ The first time a party-line shark hunts on the layer in a dive, there is a soft 
 ### Round 926, Somewhere better
 Jack crabs in the drowned telephone exchange now put a diver through to somewhere better. A diver who comes within 1.5 cells of a jack crab while something is hunting within 12 cells of them is moved at once to a cell they can reach, up to 30 cells away and at least 20 cells from every hunter.
 Each crab does this once a dive. If there is nowhere safer, the crab shows "*no line*" and nothing happens.
+
+### Round 927, The engaged tone
+The engaged tone: a diver who has just put a call through at a switchboard in the drowned telephone exchange stays on the line for 2500 ticks (about an hour in game).
+While they are on it and within 3 cells of a switchboard, nothing can start a hunt on them: anything trying gets the engaged tone (an occasional "*brr-brr*" over the diver). The put-through message now says so.
