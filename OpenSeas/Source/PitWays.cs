@@ -368,6 +368,13 @@ namespace OpenSeas
             { "Fish_Pit_HawserEel", Mend },                  // muskoxen tend each other
             { "Fish_Pit_KnotCuttle", Curious },              // a raven comes to look
             { "Fish_Pit_RopemakerShark", Grip },             // a python's coils hold
+            // the drowned apiary (redesign 46)
+            { "Fish_Pit_CombCrab", Curious },                // a hamerkop comes to look
+            { "Fish_Pit_SmokeJelly", Ink },                  // a cloud of swifts bursts like smoke
+            { "Fish_Pit_PropolisSnail", Shy },               // a honey possum keeps away
+            { "Fish_Pit_DroneEel", Dazzle },                 // a hummingbird flashes its gorget
+            { "Fish_Pit_SwarmCuttle", Alarm },               // a budgerigar shrieks and the flock goes up
+            { "Fish_Pit_QueenShark", Venom },                // the hive comes after a honey buzzard, stinging
         };
 
         public static int Of(Thing t)

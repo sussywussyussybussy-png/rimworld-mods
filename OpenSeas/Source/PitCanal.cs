@@ -15,7 +15,7 @@
 //    each (windlassBy), watches it turn and turn, slow and steady, never snatching at it, the way the lock-keepers
 //    wound the paddles and the navvies who dug the cut hauled up the spoil, and goes away with the swing of it:
 //    OS_PitBackIntoIt for a good while (MiningSpeed +0.25, in the hediff), long enough to bring home and dig with
-//    there. (The apiary's comb crab makes building quicker; this is the digging.) ErrorOnce 81224359.
+//    there. (The apiary's comb hamerkop makes building quicker; this is the digging.) ErrorOnce 81224359.
 //  - Bracing (round 1102). By day a diver who comes within SluiceReach of a sluice jelly, once a dive each (bracedBy),
 //    is caught in the cold green rush that streams off it, like standing under an opened paddle, and comes out of it
 //    gasping and wide awake: SluiceRest rest at once, and OS_PitThought_Braced (+2, half a day). ErrorOnce 81224360.

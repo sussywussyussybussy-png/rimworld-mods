@@ -2,56 +2,57 @@
 // trees, a row of straw skeps and white wooden hives on their benches, the smoker and the veil on a nail by the door, the
 // honey extractor in the shed, a floor of old brick paths between the beds (OS_PitApiaryPaths), and on the bench by the
 // skeps (OS_PitFeature_Skep) sixteen jars of honey put by for somebody and never fetched, each with a name on its label
-// and a cloth cap tied on with string. By day comb crabs, smoke jellies and propolis snails; at night drone eels, swarm
-// cuttles, and the queen shark, which hunts. Very rarely the hive whale.
+// and a cloth cap tied on with string. By day comb hamerkops, smoke chimney swifts and propolis honey possums; at night drone
+// hummingbirds, swarm budgerigars, and the queen honey buzzard, which hunts. Very rarely the hive mammoth.
+// Redesign 46 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A JAR OPENED (round 1090). A diver who stands at the skeps (within Reach) OpenLooks looks, once a dive each
 //    (jarOpenedBy), reads the label on one of Jars, one the colony has not opened yet if any (PitLog.jarsOpened), and
 //    takes it down and opens it at last, for whoever it was put by for, and it is clear and golden and smells of the
 //    lime trees in flower. OpenJoy recreation and OS_PitThought_JarOpened (+3). The first jar the colony ever opens,
 //    every skep in the garden hums at once, as if the bees were home. ErrorOnce 81224348 (the tick hook in PitHunt).
-//  - Busy as a bee (round 1091). By day a diver who comes within CombReach of a comb crab, once a dive each
-//    (combBuiltBy), watches it build, cell by cell, each one perfect and each one fitted to the last without a gap,
+//  - Busy as a bee (round 1091). By day a diver who comes within CombReach of a comb hamerkop, once a dive each
+//    (combBuiltBy), watches it build, stick by stick, each one fitted to the last without a gap,
 //    the way the bees build comb, and goes away with the knack of it: OS_PitBusyAsABee for a good while
 //    (ConstructionSpeed +0.3, in the hediff), long enough to bring home and build with there. (The bathhouse teaches
 //    Construction by stoking; this makes the building go quicker.) ErrorOnce 81224349.
-//  - Smoked (round 1092). By day a diver who comes within SmokeReach of a smoke jelly, once a dive each (smokedBy),
-//    is wreathed in its cool grey smoke, the beekeeper's smoke that calms a hive before it is opened: OS_PitSmoked for
-//    a while, and while it lasts the queen shark finds them hard to tell from the smoke (seen x SmokeSight in PitHunt,
-//    PitApiary.Smoked, the queen shark only). Any queen shark already hunting within SmokeCalm of them when the smoke
+//  - Smoked (round 1092). By day a diver who comes within SmokeReach of a smoke chimney swift, once a dive each (smokedBy),
+//    is wreathed in the flock's cool grey cloud, like the beekeeper's smoke that calms a hive before it is opened: OS_PitSmoked for
+//    a while, and while it lasts the queen honey buzzard finds them hard to tell from the smoke (seen x SmokeSight in PitHunt,
+//    PitApiary.Smoked, the queen honey buzzard only). Any queen honey buzzard already hunting within SmokeCalm of them when the smoke
 //    goes up is calmed at once and leaves off. ErrorOnce 81224350.
-//  - Polished (round 1093). By day a diver who comes within PolishReach of a propolis snail, once a dive each
-//    (polishedBy), has it creep over them the way it creeps over the hive boxes, and where it has been they shine, the
+//  - Polished (round 1093). By day a diver who comes within PolishReach of a propolis honey possum, once a dive each
+//    (polishedBy), has it lick them over the way it licks over the hive boxes, and where it has been they shine, the
 //    deep glossy shine of old wood rubbed with propolis and beeswax: OS_PitPolished for a good while (PawnBeauty +1, in
 //    the hediff), so people look at them twice. (The launderette mends clothes and the barber hones blades; this
 //    polishes the diver.) ErrorOnce 81224351.
-//  - The hum (round 1094). At night a diver who comes within HumReach of a drone eel, once a dive each (hummedBy),
-//    hears its deep low hum, the sound of a hive at work over a field in flower, and goes away humming it, and whatever
+//  - The hum (round 1094). At night a diver who comes within HumReach of a drone hummingbird, once a dive each (hummedBy),
+//    hears the deep low hum of its wings, the sound of a hive at work over a field in flower, and goes away humming it, and whatever
 //    they grow comes on the better for it, as if the bees had been at it: OS_PitPollinated for a good while
 //    (PlantHarvestYield +0.15, in the hediff), and HumJoy recreation. Long enough to bring home to the fields. (The
 //    greenhouse teaches Plants; this is a better harvest.) ErrorOnce 81224352.
-//  - Gathered in (round 1095). At night a diver who comes within GatherReach of a swarm cuttle, once a dive each
+//  - Gathered in (round 1095). At night a diver who comes within GatherReach of a swarm budgerigar, once a dive each
 //    (gatheredBy), has it gather in everything lying loose round about the way a swarm gathers in at dusk: up to
-//    GatherMax loose things (items, not bodies) within GatherRange of the cuttle and not already at the diver's feet are
-//    brought in and set down round them, ready to carry. OS_PitThought_GatheredIn (+1). Nothing lying about, nothing
+//    GatherMax loose things (items, not bodies) within GatherRange of the flock and not already at the diver's feet are
+//    brought in and set down round them, ready to carry, the way the flock comes in. OS_PitThought_GatheredIn (+1). Nothing lying about, nothing
 //    gathered, and the diver can come back. (The hall's sexton crabs carry the carcasses off to a heap; this brings the
 //    loose things to the diver.) ErrorOnce 81224353.
-//  - Stung all over (round 1096), the apiary's danger. The queen shark, when it is hunting and not stunned, comes up
-//    alongside the nearest diver within StingReach and the whole hive comes with it, and they are stung all over:
+//  - Stung all over (round 1096), the apiary's danger. The queen honey buzzard, when it is hunting and not stunned, comes
+//    down on the nearest diver within StingReach and the whole hive comes roaring after it, and they are stung all over:
 //    OS_PitStungAllOver for a while (sore and swollen: pain, and sight a little down), and it does not come back to
-//    them for StingCool ticks (stungAt, per shark). A diver smoked by a smoke jelly (OS_PitSmoked, round 1092) is spared:
+//    them for StingCool ticks (stungAt, per bird). A diver smoked by a smoke chimney swift (OS_PitSmoked, round 1092) is spared:
 //    smoked bees do not sting. ErrorOnce 81224354.
 //  - Telling the bees (round 1097). At TellHour (ten in the morning), once a dive (toldBees), if any awake diver is
 //    within TellReach of the skeps: they tell the bees the colony's news, the old custom, knocking on each skep and
 //    saying it quietly into the little door, so the bees will stay, and the skeps answer with a hum. Every diver there:
 //    TellJoy recreation, any stings soothed (OS_PitStungAllOver gone), OS_PitThought_ToldTheBees (+3); one more jar is
-//    opened for the log (PitLog.jarsOpened), for the news; and every queen shark on the layer goes back to the hive and
+//    opened for the log (PitLog.jarsOpened), for the news; and every queen honey buzzard on the layer goes back to the hive and
 //    stops hunting. ErrorOnce 81224355.
-//  - The hive whale (round 1098). The first time in a dive a standing diver comes within WhaleReach of it (hiveSeen),
-//    it turns slowly over the walled garden, straw-gold and humming like a whole hive at once, and the skeps all answer
+//  - The hive mammoth (round 1098). The first time in a dive a standing diver comes within WhaleReach of it (hiveSeen),
+//    it comes over the wall of the garden, straw-gold and humming like a whole hive at once, and the skeps all answer
 //    it; every colonist on the layer takes a jar down off the bench and opens it at last (one for the log each,
 //    PitLog.jarsOpened, a new one if any are left; jarOpenedBy, so the skeps' own jar is theirs already this dive),
 //    OpenJoy recreation, OS_PitThought_JarOpened, and any stings are soothed (OS_PitStungAllOver gone). The queen
-//    sharks go back to the hive and stop hunting. ErrorOnce 81224356.
+//    honey buzzards go back to the hive and stop hunting. ErrorOnce 81224356.
 //  - THE LAST JAR (round 1099, the finale). Once the colony has opened every one of Jars (PitLog.jarsOpened), the next
 //    time divers are on the layer the jar that was still on the extractor on the night the water came, half full, its
 //    label not yet written, has been filled to the brim in the night by nobody and capped with a clean cloth and tied
@@ -186,8 +187,8 @@ namespace OpenSeas
                 if (c == null) continue;
                 mem.combBuiltBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
-                MoteMaker.ThrowText(c.DrawPos, map, "*cell by cell*", 4f);
-                Messages.Message(p.LabelShort + " crouched by a comb crab among the skeps of the drowned apiary and watched it build, cell by cell, each one perfect and each one fitted to the last without a gap, the way the bees build comb, never stopping and never hurrying. " + p.LabelShort + " has the knack of it now, and for a good while anything they build will go up quicker: busy as a bee.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(c.DrawPos, map, "*stick by stick*", 4f);
+                Messages.Message(p.LabelShort + " crouched by a comb hamerkop among the skeps of the drowned apiary and watched it build its great domed nest, stick by stick, each one fitted to the last without a gap, the way the bees build comb, never stopping and never hurrying. " + p.LabelShort + " has the knack of it now, and for a good while anything they build will go up quicker: busy as a bee.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -216,7 +217,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*calmed*", 3f);
                 }
                 MoteMaker.ThrowText(j.DrawPos, map, "*a puff of smoke*", 4f);
-                Messages.Message("A smoke jelly drifted round " + p.LabelShort + " between the hives of the drowned apiary and wreathed them in its cool grey smoke, the beekeeper's smoke that calms a hive before it is opened. For a while the queen shark will hardly tell " + p.LabelShort + " from the smoke." + (calmed > 0 ? " And the queen shark, which had been hunting close by, breathed it in and went quiet, and left off." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cloud of smoke chimney swifts wheeled round " + p.LabelShort + " between the hives of the drowned apiary, twittering, and wreathed them in a cool grey cloud like the beekeeper's smoke that calms a hive before it is opened. For a while the queen honey buzzard will hardly tell " + p.LabelShort + " from the smoke." + (calmed > 0 ? " And the queen honey buzzard, which had been hunting close by, lost them in it and went quiet, and left off." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -236,7 +237,7 @@ namespace OpenSeas
                 mem.polishedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*a deep shine*", 4f);
-                Messages.Message("A propolis snail crept up over " + p.LabelShort + " in the drowned apiary the way it creeps over the hive boxes, slow and thorough, and where it had been " + p.LabelShort + " shone, the deep glossy shine of old wood rubbed with propolis and beeswax. For a good while, people will look at them twice.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A propolis honey possum climbed up over " + p.LabelShort + " in the drowned apiary and licked them over with its brush tongue the way it licks over the hive boxes, slow and thorough, and where it had been " + p.LabelShort + " shone, the deep glossy shine of old wood rubbed with propolis and beeswax. For a good while, people will look at them twice.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -257,7 +258,7 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += HumJoy;
                 MoteMaker.ThrowText(e.DrawPos, map, "*mmmmmmm*", 4f);
-                Messages.Message("A drone eel slid past " + p.LabelShort + " through the walled garden of the drowned apiary, humming, deep and low, the sound of a hive at work over a field in flower on a hot afternoon, and " + p.LabelShort + " went away humming it too. For a good while, whatever they grow will come on the better for it, as if the bees had been at it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A drone hummingbird hung in the air by " + p.LabelShort + " in the walled garden of the drowned apiary, its wings humming, deep and low, the sound of a hive at work over a field in flower on a hot afternoon, and " + p.LabelShort + " went away humming it too. For a good while, whatever they grow will come on the better for it, as if the bees had been at it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -297,7 +298,7 @@ namespace OpenSeas
                 if (moved == 0) continue;
                 PitThoughts.Give(p, "OS_PitThought_GatheredIn");
                 MoteMaker.ThrowText(c.DrawPos, map, "*gathered in*", 4f);
-                Messages.Message("A swarm cuttle hanging in the lime trees of the drowned apiary stirred as " + p.LabelShort + " came under it, and everything lying loose round about came in to it the way a swarm gathers in at dusk, and settled round " + p.LabelShort + "'s feet, ready to carry (" + moved + (moved == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A flock of swarm budgerigars roosting in the lime trees of the drowned apiary stirred as " + p.LabelShort + " came under them, and everything lying loose round about came in to them the way a swarm gathers in at dusk, and settled round " + p.LabelShort + "'s feet, ready to carry (" + moved + (moved == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -335,10 +336,10 @@ namespace OpenSeas
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             Thing at = Near(skeps, tellers[0].Position, TellReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*telling the bees*", 5f);
-            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen shark went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // ---------------------------------------------------------------- stung all over (round 1096, the queen shark's danger)
+        // ---------------------------------------------------------------- stung all over (round 1096, the queen honey buzzard's danger)
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
 
         static void Sting(Map map, PitMapMemory mem)
@@ -368,18 +369,18 @@ namespace OpenSeas
                 if (smoked != null && d.health.hediffSet.HasHediff(smoked))
                 {
                     MoteMaker.ThrowText(d.DrawPos, map, "*smoked bees do not sting*", 4f);
-                    Messages.Message("The queen shark came up alongside " + d.LabelShort + " in the drowned apiary with the whole hive humming behind it, and the hive smelled the smoke on them and went quiet, and not one of them stung: " + d.LabelShort + " was smoked by a smoke jelly, and smoked bees do not sting. The queen shark turned away.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The queen honey buzzard came down on " + d.LabelShort + " in the drowned apiary with the whole hive humming after it, and the hive smelled the smoke on them and went quiet, and not one of them stung: " + d.LabelShort + " was smoked by the chimney swifts, and smoked bees do not sting. The queen honey buzzard turned away.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 Hediff old = d.health.hediffSet.GetFirstHediffOfDef(stung);
                 if (old != null) d.health.RemoveHediff(old);
                 d.health.AddHediff(stung);
                 MoteMaker.ThrowText(d.DrawPos, map, "*stung all over*", 4f);
-                Messages.Message("The queen shark came up alongside " + d.LabelShort + " in the drowned apiary, and the whole hive came with it, roaring, and " + d.LabelShort + " was stung all over before they could get away, hands and face and neck. They are sore and swollen, and their eyes half shut. (A diver smoked by a smoke jelly would not have been stung.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("The queen honey buzzard came down on " + d.LabelShort + " in the drowned apiary, tearing at the hives, and the whole hive came roaring out after it, and " + d.LabelShort + " was stung all over before they could get away, hands and face and neck. They are sore and swollen, and their eyes half shut. (A diver smoked by the chimney swifts would not have been stung.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 
-        // the queen shark finds a smoked diver hard to tell from the smoke (PitHunt's seen multiplier)
+        // the queen honey buzzard finds a smoked diver hard to tell from the smoke (PitHunt's seen multiplier)
         public static float Smoked(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null || d.health == null || f.def.defName != SharkDef) return 1f;
@@ -389,7 +390,7 @@ namespace OpenSeas
             return hd != null && d.health.hediffSet.HasHediff(hd) ? SmokeSight : 1f;
         }
 
-        // ---------------------------------------------------------------- the hive whale (round 1098)
+        // ---------------------------------------------------------------- the hive mammoth (round 1098)
         static void HiveWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -425,7 +426,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*back to the hive*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the whole hive, humming*", 6f);
-                Messages.Message("The hive whale came over the wall of the drowned apiary, vast and straw-gold and banded like a skep, and as it turned slowly above the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen shark turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The hive mammoth came over the wall of the drowned apiary, vast and woolly and straw-gold and banded like a skep, and as it stood under the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -463,7 +464,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*hmmmmm*", 6f);
-            Find.LetterStack.ReceiveLetter("The last jar", col + " has opened every jar of honey on the bench in the drowned apiary now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Jars.Length - 2) + "'s, and had a spoonful from every one for whoever it was put by for, fetched at last, late as it was.\n\nAll but one, it seemed: the jar that was still on the extractor on the night the water came, half full, with its label not yet written. When " + names.ToCommaList(true) + " came down, it had been filled to the brim in the night by nobody, clear and golden right through, and capped with a clean cloth tied on with string, and its label had been written at last in the beekeeper's round hand: " + col + ". Beside it on the bench sat a little straw skep, no bigger than a loaf, as if the bees had sent it.\n\nThe queen shark went back to the hive and did not hunt anyone. Every skep in the walled garden hummed once more, low and warm, and then was still. And the apiary went quiet for good, and " + by.LabelShort + " took the little skep and brought it up.\n\nAt home, every morning at ten, the hour the bees were told the news, it hums, and whoever is about tells it how things are.\n\nThe apiary is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last jar", col + " has opened every jar of honey on the bench in the drowned apiary now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Jars.Length - 2) + "'s, and had a spoonful from every one for whoever it was put by for, fetched at last, late as it was.\n\nAll but one, it seemed: the jar that was still on the extractor on the night the water came, half full, with its label not yet written. When " + names.ToCommaList(true) + " came down, it had been filled to the brim in the night by nobody, clear and golden right through, and capped with a clean cloth tied on with string, and its label had been written at last in the beekeeper's round hand: " + col + ". Beside it on the bench sat a little straw skep, no bigger than a loaf, as if the bees had sent it.\n\nThe queen honey buzzard went back to the hive and did not hunt anyone. Every skep in the walled garden hummed once more, low and warm, and then was still. And the apiary went quiet for good, and " + by.LabelShort + " took the little skep and brought it up.\n\nAt home, every morning at ten, the hour the bees were told the news, it hums, and whoever is about tells it how things are.\n\nThe apiary is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)

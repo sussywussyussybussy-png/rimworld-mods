@@ -12945,8 +12945,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CombCrab</defName>
-    <label>comb crab</label>
-    <description>A squat crab whose shell is the deep gold of old honeycomb, pitted all over with darker cells like a comb half filled, that sits among the skeps of the drowned apiary by day and builds, slowly and patiently, the way the bees did.\n\nFound nowhere but the cesspit. Sweet and rich. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <label>comb hamerkop</label>
+    <description>A hamerkop, a stocky dull-brown wading bird with a heavy flat beak and a thick crest sticking out backwards so that its head is the shape of a hammer, that builds the biggest nest of any bird its size, a great dome of thousands of sticks with a little door and rooms inside, each stick fitted to the last without a gap, and never stops building; in the drowned apiary it builds by day among the skeps, and a diver who crouches to watch it goes away with the knack of it, busy as a bee. It comes to look at anything new, and they say it is bad luck to disturb one.\n\nFound nowhere but the cesspit. Tough and fishy. Found nowhere but the drowned apiary, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CombCrab</texPath>
     </graphicData>
@@ -12957,8 +12957,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SmokeJelly</defName>
-    <label>smoke jelly</label>
-    <description>A soft grey jelly, pale as the smoke from a beekeeper's smoker, with a faint warm glow at its heart like the smouldering sacking inside it, that drifts slowly between the hives of the drowned apiary by day.\n\nFound nowhere but the cesspit. Light and faintly smoky. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <label>smoke chimney swift</label>
+    <description>A chimney swift, a little sooty-grey bird like a cigar with long sickle wings, that never perches but clings upright inside chimneys and flies all day, twittering; they wheel in great loose clouds round the hives of the drowned apiary like the smoke from the beekeeper's smoker, cool and grey, and a cloud of them that wheels round a diver wreathes them so thickly that the queen honey buzzard can hardly tell them from the smoke. Startle a cloud and it bursts round you like a puff of smoke, and you cannot see.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned apiary, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SmokeJelly</texPath>
     </graphicData>
@@ -12969,8 +12969,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PropolisSnail</defName>
-    <label>propolis snail</label>
-    <description>A snail with a glossy shell the dark red-brown of propolis, the bee glue, ringed with bands of pale beeswax yellow, that creeps over the hive boxes of the drowned apiary by day, and where it has been everything shines.\n\nFound nowhere but the cesspit. Tender and resinous. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <label>propolis honey possum</label>
+    <description>A honey possum, a tiny pouched animal no bigger than a mouse, red-brown with three dark stripes down its back, a long pointed snout and a long tongue tipped with a brush like a beekeeper's, that lives on nectar and pollen and nothing else; in the drowned apiary it goes over the hive boxes by day, slow and thorough, licking them over with its brush tongue, and where it has been they shine with propolis and beeswax, and one that goes over a diver leaves them shining the same. It keeps away from anything that comes near.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned apiary, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PropolisSnail</texPath>
     </graphicData>
@@ -12981,8 +12981,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DroneEel</defName>
-    <label>drone eel</label>
-    <description>A long eel banded black and amber like a bee, with a deep low hum that carries the length of the walled garden of the drowned apiary at night.\n\nFound nowhere but the cesspit. Firm and sweet. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <label>drone hummingbird</label>
+    <description>A hummingbird, a tiny bird with a long needle bill, its back bronze-green and its throat a gorget of black and amber that flashes like a jewel when it turns, its wings beating so fast that they hum, deep and low for something so small, like a hive at work over a field in flower; it works the lime trees of the drowned apiary at night, and a diver who hears it hum goes away humming it, and whatever they grow comes on the better. Hurt one and it flashes its gorget at you, a blinding burst of amber.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned apiary, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DroneEel</texPath>
     </graphicData>
@@ -12993,8 +12993,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SwarmCuttle</defName>
-    <label>swarm cuttle</label>
-    <description>A cuttlefish the soft amber of new honey, banded darker, that hangs among the lime trees of the drowned apiary at night, quite still, like a swarm hanging from a branch.\n\nFound nowhere but the cesspit. Mild and honeyed. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <label>swarm budgerigar</label>
+    <description>A budgerigar, a small grass parrot, bright green below and yellow above barred with black like a bee, with a little blue cheek patch, that flies in great wheeling flocks that turn all together like a swarm and settle at dusk in the lime trees of the drowned apiary, crowding in; when a diver comes under one, everything lying loose round about comes in to them the way the flock comes in, and settles round their feet. Startle one and it shrieks, and the whole flock goes up shrieking.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned apiary, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SwarmCuttle</texPath>
     </graphicData>
@@ -13005,8 +13005,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_QueenShark</defName>
-    <label>queen shark</label>
-    <description>A long shark the bright gold of a queen bee, with a pale belly and black-tipped fins, that hunts the drowned apiary at night, and whoever it catches is stung all over.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <label>queen honey buzzard</label>
+    <description>A honey buzzard, a broad-winged hawk barred gold and brown with a small grey pigeon-like head, a pale yellow eye, and its face covered in close, hard little feathers like scales that no sting can get through; it lives on the grubs of bees and wasps, tearing open the hives with its feet, and it hunts the drowned apiary at night, coming down on a diver with the whole hive roaring out after it, so that they are stung all over and it does not mind. Smoked bees do not sting, and it cannot find a diver in the smoke.\n\nFound nowhere but the cesspit. Lean and dark. Found nowhere but the drowned apiary, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QueenShark</texPath>
     </graphicData>
@@ -13017,8 +13017,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HiveWhale</defName>
-    <label>hive whale</label>
-    <description>A vast whale the warm gold of a straw skep, paler underneath and flecked darker all over like the weave of the straw, very rarely in the drowned apiary, and the whole garden hums when it passes, as if every hive were full again.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned apiary, very rarely, below the unbottom.</description>
+    <label>hive mammoth</label>
+    <description>A mammoth, the great woolly beast of the old world long gone, high-domed and humped, with long curling tusks and a coat of long coarse hair that hangs to its feet, this one straw-gold and banded paler and darker all the way down like the coils of a straw skep; it talks the way its kind did, in a hum too low to hear that you feel in your chest, like every hive in the world at once. Very rarely it comes over the wall of the drowned apiary, and every skep on the bench hums back.\n\nFound nowhere but the cesspit. Rich and fatty. Found nowhere but the drowned apiary, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HiveWhale</texPath>
     </graphicData>
@@ -23247,7 +23247,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitStungAllOver</defName>
     <label>stung all over</label>
-    <description>The queen shark in the drowned apiary came alongside this one with the whole hive behind it, and they were stung all over, hands and face and neck. Sore and swollen, eyes half shut. It will go down.</description>
+    <description>The queen honey buzzard in the drowned apiary came down on this one with the whole hive roaring after it, and they were stung all over, hands and face and neck. Sore and swollen, eyes half shut. It will go down.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.45, 0.35)</defaultLabelColor>
     <isBad>true</isBad>
@@ -23277,7 +23277,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>gathered in</label>
-        <description>A swarm cuttle in the drowned apiary gathered in everything lying loose and settled it round my feet, like a swarm coming in at dusk.</description>
+        <description>A flock of swarm budgerigars in the drowned apiary gathered in everything lying loose and settled it round my feet, like a swarm coming in at dusk.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -23285,7 +23285,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitPollinated</defName>
     <label>humming like a hive</label>
-    <description>This one heard a drone eel hum in the drowned apiary, the sound of a hive at work over a field in flower, and goes about humming it. Whatever they grow comes on the better for it, as if the bees had been at it. It will fade in a while.</description>
+    <description>This one heard a drone hummingbird's wings hum in the drowned apiary, the sound of a hive at work over a field in flower, and goes about humming it. Whatever they grow comes on the better for it, as if the bees had been at it. It will fade in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.63, 0.19)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23307,7 +23307,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitPolished</defName>
     <label>polished</label>
-    <description>A propolis snail in the drowned apiary crept over this one, and where it had been they shine, the deep glossy shine of old wood rubbed with propolis and beeswax. People look at them twice. It will dull in a while.</description>
+    <description>A propolis honey possum in the drowned apiary licked this one over with its brush tongue, and where it had been they shine, the deep glossy shine of old wood rubbed with propolis and beeswax. People look at them twice. It will dull in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.62, 0.3, 0.18)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23329,7 +23329,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitSmoked</defName>
     <label>smoked</label>
-    <description>A smoke jelly in the drowned apiary wreathed this one in its cool grey smoke, the beekeeper's smoke that calms a hive. The queen shark can hardly tell them from the smoke. It will clear in a while.</description>
+    <description>A cloud of smoke chimney swifts in the drowned apiary wreathed this one in cool grey, like the beekeeper's smoke that calms a hive. The queen honey buzzard can hardly tell them from the smoke. It will clear in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.78, 0.78, 0.76)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23344,7 +23344,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitBusyAsABee</defName>
     <label>busy as a bee</label>
-    <description>This one watched a comb crab in the drowned apiary build, cell by cell, each fitted to the last without a gap, and has the knack of it: anything they build goes up quicker. It will wear off in a while.</description>
+    <description>This one watched a comb hamerkop in the drowned apiary build its nest, stick by stick, each fitted to the last without a gap, and has the knack of it: anything they build goes up quicker. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.68, 0.22)</defaultLabelColor>
     <isBad>false</isBad>

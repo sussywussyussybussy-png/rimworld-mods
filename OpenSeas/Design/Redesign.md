@@ -372,6 +372,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - raven: knot raven (ropewalk)
 - python (reticulated; the cobra, rattlesnake and sea snake are the other snakes): ropemaker python (ropewalk)
 - triceratops (a horned dinosaur; the engine stegosaurus is the plated one): bell triceratops (ropewalk)
+- hamerkop (a hammer-headed wading bird): comb hamerkop (apiary)
+- chimney swift (the swifts; the house martin is a swallow, a different bird): smoke chimney swift (apiary)
+- honey possum (a tiny nectar marsupial, not an opossum): propolis honey possum (apiary)
+- hummingbird: drone hummingbird (apiary)
+- budgerigar (a grass parrot; the kea and cockatoo are the other parrots, different bodies): swarm budgerigar (apiary)
+- honey buzzard (a hive-raiding hawk): queen honey buzzard (apiary)
+- mammoth (the woolly one; the lollipop elephant and deinotherium are the other proboscideans, different bodies): hive mammoth (apiary)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -442,7 +449,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned brewery** (redesign 43): cask bowerbird (Dazzle), froth cockatoo (Alarm), malt aphid (Brood), bung nuthatch (Curious), copper snub-nosed monkey (Scald), drayman lammergeier (Grip), vat glyptodon (rare)
 - [x] **the drowned dairy** (redesign 44): churn bustard (Dazzle), cream skylark (Alarm), curd porcupine (Spines), whey tadpole (Shy), butter squirrel (Mend), milkmaid assassin bug (Leech), herd aurochs (rare)
 - [x] **the drowned ropewalk** (redesign 45): hemp prairie dog (Alarm), twine opossum (Shy), oakum ovenbird (ShellUp), hawser muskox (Mend), knot raven (Curious), ropemaker python (Grip), bell triceratops (rare)
-- [ ] **the drowned apiary** (Apiary): CombCrab (comb crab), SmokeJelly (smoke jelly), PropolisSnail (propolis snail), DroneEel (drone eel), SwarmCuttle (swarm cuttle), QueenShark (queen shark), HiveWhale (hive whale)
+- [x] **the drowned apiary** (redesign 46): comb hamerkop (Curious), smoke chimney swift (Ink), propolis honey possum (Shy), drone hummingbird (Dazzle), swarm budgerigar (Alarm), queen honey buzzard (Venom: the hive's stings), hive mammoth (rare)
 - [ ] **the drowned canal lock** (Canal): WindlassCrab (windlass crab), SluiceJelly (sluice jelly), PuddleSnail (puddle snail), LeggerEel (legger eel), TillerCuttle (tiller cuttle), PaddleShark (paddle shark), PaintedWhale (painted whale)
 - [ ] **the drowned pigeon loft** (Loft): GritCrab (grit crab), DownJelly (down jelly), RingSnail (ring snail), CooingEel (cooing eel), BasketCuttle (basket cuttle), PeregrineShark (peregrine shark), HomingWhale (homing whale)
 
