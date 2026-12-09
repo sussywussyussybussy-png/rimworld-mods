@@ -25,6 +25,12 @@
 //    galls: OS_PitClayPoultice for a good while (InjuryHealingFactor +0.3, in the hediff), and their wounds knit
 //    quicker. (Bleeding less was the hospital's; a temperature coat was the pottery's; this is the healing.)
 //    ErrorOnce 81224361.
+//  - Legged through (round 1104). At night a diver who comes within LeggerReach of a legger eel, once a dive each
+//    (leggedBy), lies back beside it the way the leggers lay on a plank across the bow, and walks with it along the
+//    brick wall of the chamber in the dark, step after step, the way the boats were legged through the tunnels; and
+//    the wall under their boots goes smooth, as the tunnel walls did under a hundred years of leggers: they come away
+//    with the feel of it, OS_PitLeggedThrough for a good while (SmoothingSpeed +0.4, in the hediff), and any stone they
+//    smooth at home goes quicker. ErrorOnce 81224362.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -43,6 +49,8 @@ namespace OpenSeas
         public const float SluiceReach = 1.9f, SluiceRest = 0.25f;
         public const string PuddleDef = "Fish_Pit_PuddleSnail", ClayDef = "OS_PitClayPoultice";
         public const float PuddleReach = 1.9f;
+        public const string LeggerDef = "Fish_Pit_LeggerEel", LeggedDef = "OS_PitLeggedThrough";
+        public const float LeggerReach = 2.5f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -81,6 +89,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Sluice: " + e, 81224360); } catch { } }
                 try { Puddle(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Puddle: " + e, 81224361); } catch { } }
+            }
+            else
+            {
+                try { Legging(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Legging: " + e, 81224362); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
             if (def == null) return;
@@ -157,6 +170,26 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*squelch*", 4f);
                 Messages.Message("A puddle snail crept up over " + p.LabelShort + " on the bed of the drowned canal lock, slow and thorough, and wherever there was a bruise or a graze it stopped and laid on a cool poultice of blue-grey puddling clay, the clay a canal is lined with to keep the water in, the old cure the boat people put on a horse's galls. For a good while " + p.LabelShort + "'s hurts will knit quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- legged through (round 1104)
+        static void Legging(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(LeggedDef);
+            if (hd == null) return;
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.leggedBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, LeggerDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, LeggerReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.leggedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(e.DrawPos, map, "*step, step, step*", 4f);
+                Messages.Message(p.LabelShort + " lay back beside a legger eel in the dark of the drowned canal lock, the way the leggers lay on a plank across the bow, and walked with it along the brick wall of the chamber, step after step on their back, the way the boats were legged through the tunnels before there were engines. Under their boots the bricks went smooth, as the tunnel walls did under a hundred years of leggers, and " + p.LabelShort + " has the feel of it now: any stone they smooth will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
