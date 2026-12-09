@@ -312,8 +312,8 @@ namespace OpenSeas
                 case "Fish_Pit_InkSquid": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_PetalAngel": return i == 0 ? "hooks" : "wings";
                 case "Fish_Pit_ShardMantis": return i == 0 ? "glass club" : "feelers";
-                case "Fish_Pit_BrassCrab": return i == 0 ? "claw" : "small claw";
-                case "Fish_Pit_HelmetEel": return i == 0 ? "jaws" : "coils";
+                case "Fish_Pit_BrassCrab": return i == 0 ? "kick" : "beak";
+                case "Fish_Pit_HelmetEel": return i == 0 ? "beak" : "forelegs";
                 case "Fish_Pit_Featherfin": return i == 0 ? "nip" : "wing fins";
                 case "Fish_Pit_RainJelly": return i == 0 ? "bill" : "feathers";
                 case "Fish_Pit_PulseCrab": return i == 0 ? "mouthparts" : "hind legs";
@@ -324,7 +324,7 @@ namespace OpenSeas
                 case "Fish_Pit_ShelfMoray": return i == 0 ? "pincers" : "jaws";
                 case "Fish_Pit_GlassSnail": return i == 0 ? "beak" : "claws";
                 case "Fish_Pit_Lighteater": return i == 0 ? "teeth" : "long finger";
-                case "Fish_Pit_RustStar": return i == 0 ? "arms" : "mouth";
+                case "Fish_Pit_RustStar": return i == 0 ? "hooves" : "tongue";
                 case "Fish_Pit_BellRinger": return i == 0 ? "head" : "fins";
                 case "Fish_Pit_Hatchetfish": return i == 0 ? "nip" : "fins";
                 case "Fish_Pit_SixgillShark": return i == 0 ? "jaws" : "tail";
@@ -398,8 +398,8 @@ namespace OpenSeas
                 case "Fish_Pit_CandleJelly": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_Jewelfish": return i == 0 ? "beak" : "helmet";
                 case "Fish_Pit_GlassEel": return i == 0 ? "mouth" : "tail";
-                case "Fish_Pit_Clapper": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_PortholeOctopus": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_Clapper": return i == 0 ? "bill" : "wings";
+                case "Fish_Pit_PortholeOctopus": return i == 0 ? "fangs" : "palps";
                 case "Fish_Pit_BloombackDugong": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_GoldenManta": return i == 0 ? "mouth" : "wings";
                 case "Fish_Pit_SnowballSunfish": return i == 0 ? "mouth" : "fins";

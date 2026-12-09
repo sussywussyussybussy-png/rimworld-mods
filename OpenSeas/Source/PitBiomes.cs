@@ -166,6 +166,7 @@ namespace OpenSeas
             // Fish_Pit_GlassSnail is a glass kakapo, Fish_Pit_Jewelfish a jewel treehopper and Fish_Pit_Lighteater a light-eater aye-aye since redesign 74 (9 Dec).
             new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
                 A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),
+            // Fish_Pit_BrassCrab is a brass ostrich, Fish_Pit_RustStar a rust okapi, Fish_Pit_Clapper a clapper oropendola, Fish_Pit_HelmetEel a helmet giant water bug and Fish_Pit_PortholeOctopus a porthole jumping spider since redesign 75 (9 Dec).
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
                 A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus")),
             // ---- round 595

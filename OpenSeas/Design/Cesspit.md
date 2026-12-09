@@ -4956,3 +4956,15 @@ green-gold (PitGlow). The light-eater (a sea slug) is a light-eater aye-aye: a s
 glowing flowers with its long finger at night and drinks the light out of them, and slips off into the dark from a lamp (Shy);
 its dish still drinks the light and still blackens the eater's eyes (PitGlow, the light-eater's eyes). Ways for the others: the
 petal angel Mend, the glass eel Alarm; the shard mantis hunts, and has none.
+
+### Redesign 75 (9 Dec), the field of bells
+
+Five of the field of bells' six were copies of kinds found elsewhere, and are now new animals with new ways. The brass crab is
+a brass ostrich that swallows the brass off the bells to grind its food, clanks as it walks, and flashes its white plumes when
+cornered (Dazzle); butchered, it still leaves steel (PitKeepsakes), the brass it swallowed. The rust star is a rust okapi that
+licks the rust off the bells with its long blue tongue and is gone before divers come (Shy). The clapper fish is a clapper
+oropendola: its colony hangs their long woven nests inside the bells where the clappers would be, so the bells ring as they
+come and go, and they all burst out at once when one is hurt (Alarm). The helmet eel is a helmet giant water bug, a toe-biter
+that hangs by a porthole in the sunken diving bells and comes out at night to hunt divers (still the night hunter; Venom). The
+porthole octopus is a porthole jumping spider that looks out of old helmets with its two great front eyes and jumps closer to
+divers to look at them (Curious). The bell ringer, a grouper, keeps its body and now numbs with its knock (Numb).

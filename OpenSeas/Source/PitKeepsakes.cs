@@ -7,7 +7,7 @@
 //  - the wishing star: no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
 //    (an inspiration, if one is to be had).
 // Round 586, three that are not rare: the meteor chiton's iron plates (steel), the money cowrie's shell (a little
-// silver) and the brass crab's helmet scrap (steel).
+// silver) and the brass ostrich's swallowed brass (steel; it was the brass crab's helmet scrap before redesign 75).
 // Round 602, roe: the asphalt sturgeon gives six jars of pitch caviar, and the egg mother ten of mother's roe: luxury
 // food eaten raw (a treat, and worth a great deal to traders).
 // Round 606: the stockpot turtle gives what was simmering in its shell: four fine meals and two lavish ones.
@@ -92,7 +92,7 @@ namespace OpenSeas
                 // round 586: not rare, but they leave something too
                 case "Fish_Pit_MeteorSnail": Add(made, ThingDefOf.Steel, 4); break;       // its plates are iron from the sky
                 case "Fish_Pit_Cowrie": Add(made, ThingDefOf.Silver, 3); break;           // the money cowrie's shell, traded as coin
-                case "Fish_Pit_BrassCrab": Add(made, ThingDefOf.Steel, 3); break;         // old helmet scrap it wears
+                case "Fish_Pit_BrassCrab": Add(made, ThingDefOf.Steel, 3); break;         // the brass it has swallowed (a brass ostrich since redesign 75)
                 // round 602: roe
                 case "Fish_Pit_AsphaltSturgeon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCaviar"), 6); break;
                 case "Fish_Pit_EggMother": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitGoldRoe"), 10); break;

@@ -10030,3 +10030,130 @@ def light_eater_aye_aye(p, side):
             p.dot(s * 0.04, 0.22, 0.03, C('d8d0b8'))
             p.dot(s * 0.04, 0.22, 0.024, eye)
 make('Fish_Pit_Lighteater', light_eater_aye_aye, 0.75)
+
+# ------------------------------------------------------------------ redesign 75 (9 Dec): the field of bells
+def brass_ostrich(p, side):
+    # an ostrich: a great round black body with loose white plumes at the wings and tail, a long bare pinkish-grey neck,
+    # a small flat head with big eyes and a broad flat bill; it swallows brass (a lump shows in its neck); stubs
+    black, plume, neck, billc, brass, dark = C('2a2624'), C('f2eee6'), C('c8a8a0'), C('d8b890'), C('c89a40'), C('8a7068')
+    if side:
+        stubs(p, [(-0.08, 0.16), (0.06, 0.16)], [(-0.03, 0.155), (0.1, 0.155)], dark, (0.04, 0.05))
+        p.part(ell(-0.04, 0.06, 0.24, 0.13), black, rim=0.012)
+        for k, (x, y) in enumerate(((-0.28, 0.02), (-0.24, 0.1), (-0.14, 0.12))):
+            p.part(ell(x, y, 0.07, 0.04, 0.3 * k), plume, rim=0.006)
+        p.part(tube([(0.14, 0.0), (0.2, -0.14), (0.22, -0.3), (0.26, -0.42)], [0.05, 0.03, 0.025, 0.025]), neck, rim=0.008)
+        p.part(ell(0.205, -0.17, 0.035, 0.03), brass, rim=0.0)
+        p.part(ell(0.28, -0.44, 0.05, 0.035), neck, rim=0.008)
+        p.part([(0.31, -0.45), (0.39, -0.43), (0.31, -0.41)], billc, rim=0.0)
+        p.eye(0.285, -0.455, 0.012, C('101010'))
+    else:
+        stubs(p, [(-0.08, 0.0), (0.08, 0.0)], [], dark, (0.04, 0.04))
+        p.part(ell(0, -0.04, 0.16, 0.24), black, rim=0.012)
+        for s in (-1, 1): p.part(ell(s * 0.15, -0.06, 0.06, 0.13), plume, rim=0.006)
+        p.part(ell(0, -0.28, 0.1, 0.06), plume, rim=0.006)
+        p.part(tube([(0, 0.18), (0, 0.32), (0, 0.42)], [0.04, 0.025, 0.025]), neck, rim=0.008)
+        p.part(ell(0, 0.27, 0.035, 0.03), brass, rim=0.0)
+        p.part(ell(0, 0.44, 0.045, 0.05), neck, rim=0.008)
+        p.part([(-0.025, 0.47), (0, 0.53), (0.025, 0.47)], billc, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.03, 0.44, 0.01, C('101010'))
+make('Fish_Pit_BrassCrab', brass_ostrich, 0.9)
+
+def rust_okapi(p, side):
+    # an okapi: a deep red-brown body like rust, the hind quarters and the tops of the legs striped white like a zebra's,
+    # a pale face, big ears, two short furred horns, and a long blue-grey tongue it licks the rust off with; stubs
+    rust, stripe, face, ear, tongue, dark = C('6a2e1c'), C('f0e8dc'), C('d8c8b0'), C('5a2a1a'), C('6a7a9a'), C('3a1e14')
+    if side:
+        stubs(p, [(-0.2, 0.14), (0.14, 0.14)], [(-0.15, 0.135), (0.19, 0.135)], dark, (0.035, 0.05))
+        p.line([(-0.28, 0.0), (-0.34, 0.06)], dark, 3)
+        merged(p, [lambda e: ell(-0.04, 0.03, 0.25 - e, 0.12 - e), lambda e: tube([(0.16, 0.0), (0.24, -0.14), (0.3, -0.2)], [0.07 - e, 0.05 - e, 0.045 - e])], rust, None)
+        for x in (-0.26, -0.21, -0.16):
+            p.part([(x - 0.015, -0.04), (x + 0.015, -0.05), (x + 0.02, 0.13), (x - 0.01, 0.13)], stripe, rim=0.0)
+        p.part(ell(0.35, -0.2, 0.08, 0.045, 0.3), face, rim=0.008)
+        p.part(ell(0.27, -0.3, 0.025, 0.05, -0.3), ear, rim=0.006)
+        p.line([(0.32, -0.25), (0.33, -0.31)], dark, 3)
+        p.line([(0.42, -0.17), (0.47, -0.12), (0.46, -0.07)], tongue, 4)
+        p.eye(0.34, -0.23, 0.01, C('101010'))
+    else:
+        stubs(p, [(-0.11, -0.18), (0.11, -0.18), (-0.11, 0.12), (0.11, 0.12)], [], dark, (0.04, 0.035))
+        merged(p, [lambda e: ell(0, -0.04, 0.12 - e, 0.26 - e), lambda e: tube([(0, 0.18), (0, 0.32)], [0.06 - e, 0.05 - e])], rust, None)
+        for y in (-0.26, -0.2, -0.14):
+            p.part([(-0.12, y - 0.015), (0.12, y - 0.015), (0.12, y + 0.015), (-0.12, y + 0.015)], stripe, rim=0.0)
+        p.part(ell(0, 0.38, 0.06, 0.09), face, rim=0.008)
+        for s in (-1, 1):
+            p.part(ell(s * 0.08, 0.32, 0.05, 0.025, s * 0.3), ear, rim=0.006)
+            p.eye(s * 0.04, 0.38, 0.01, C('101010'))
+        p.line([(0, 0.46), (0.02, 0.52)], tongue, 4)
+make('Fish_Pit_RustStar', rust_okapi, 0.9)
+
+def clapper_oropendola(p, side):
+    # an oropendola: a crow-sized bird, black at the front and deep chestnut behind, a long tail bright yellow at the
+    # sides, a long pale pointed bill swelling into a shield on the forehead, a blue cheek patch
+    black, chest, yellow, billc, cheek, dark = C('1e1a18'), C('6a2a18'), C('f0c830'), C('e8dcc0'), C('7ab0d8'), C('3a3028')
+    if side:
+        stubs(p, [(0.0, 0.11)], [(0.04, 0.105)], dark, (0.016, 0.025))
+        p.part([(-0.12, -0.01), (-0.4, 0.0), (-0.4, 0.06), (-0.12, 0.05)], yellow, lambda d, p: p.line([(-0.16, 0.03), (-0.38, 0.03)], chest, 4, d), rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.16 - e, 0.09 - e, -0.05, 60), lambda e: ell(0.13, -0.05, 0.06 - e, 0.055 - e)], chest, None)
+        p.part([(0.0, -0.07), (0.16, -0.1), (0.19, -0.01), (0.06, 0.06), (0.0, 0.02)], black, rim=0.0)
+        p.part(ell(0.15, -0.03, 0.02, 0.018), cheek, rim=0.0)
+        p.part([(0.16, -0.1), (0.36, -0.05), (0.17, -0.02)], billc, rim=0.0)
+        p.eye(0.14, -0.07, 0.009, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], dark, (0.02, 0.02))
+        p.part([(-0.06, -0.14), (-0.07, -0.4), (0.07, -0.4), (0.06, -0.14)], yellow, lambda d, p: p.line([(0, -0.16), (0, -0.38)], chest, 5, d), rim=0.008)
+        p.part(ell(0, -0.04, 0.1, 0.15), chest, rim=0.012)
+        p.part(ell(0, 0.06, 0.09, 0.08), black, rim=0.0)
+        p.part(ell(0, 0.13, 0.06, 0.06), black, rim=0.01)
+        for s in (-1, 1): p.part(ell(s * 0.045, 0.14, 0.018, 0.016), cheek, rim=0.0)
+        p.part([(-0.02, 0.17), (0, 0.32), (0.02, 0.17)], billc, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.03, 0.15, 0.008, C('101010'))
+make('Fish_Pit_Clapper', clapper_oropendola, 0.75)
+
+def helmet_giant_water_bug(p, side):
+    # a giant water bug (a toe-biter): a broad flat oval brown bug, the wing-cases crossed in an X behind, a small head
+    # with a short stabbing beak, two thick hooked forelegs held folded in front to grab, a short breathing strap behind;
+    # brass-brown, banded darker at the edges; stubs
+    brown, edge, xline, arm, dark = C('7a5a30'), C('4a3418'), C('5a4020'), C('6a4a24'), C('2a1e10')
+    if side:
+        stubs(p, [(-0.06, 0.06), (0.08, 0.06)], [(-0.02, 0.055), (0.12, 0.055)], dark, (0.02, 0.03))
+        p.part([(-0.32, 0.02), (-0.24, -0.06), (0.06, -0.08), (0.2, -0.04), (0.22, 0.04), (-0.28, 0.06)], brown,
+               lambda d, p: p.line([(-0.3, 0.03), (0.2, 0.03)], edge, 4, d), rim=0.01)
+        p.part(ell(0.25, 0.0, 0.05, 0.035), brown, rim=0.008)
+        p.line([(0.29, 0.02), (0.34, 0.05)], dark, 3)
+        p.part(tube([(0.18, 0.04), (0.28, 0.1), (0.36, 0.06)], [0.04, 0.035, 0.02]), arm, rim=0.008)
+        p.dot(0.26, -0.015, 0.012, C('1a1008'))
+    else:
+        stubs(p, [(-0.15, -0.04), (0.15, -0.04), (-0.15, -0.14), (0.15, -0.14)], [], dark, (0.05, 0.018))
+        p.part(ell(0, -0.06, 0.16, 0.26), brown,
+               lambda d, p: (p.line([(-0.12, -0.04), (0.1, -0.28)], xline, 3, d), p.line([(0.12, -0.04), (-0.1, -0.28)], xline, 3, d)), rim=0.012)
+        p.part([(-0.15, 0.06), (0.15, 0.06), (0.15, 0.1), (-0.15, 0.1)], edge, rim=0.0)
+        p.part(ell(0, 0.22, 0.07, 0.05), brown, rim=0.01)
+        p.line([(0, 0.26), (0, 0.32)], dark, 3)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.12, 0.14), (s * 0.22, 0.24), (s * 0.12, 0.36)], [0.045, 0.04, 0.025]), arm, rim=0.008)
+            p.dot(s * 0.05, 0.24, 0.014, C('1a1008'))
+        p.line([(0, -0.32), (0, -0.4)], dark, 3)
+make('Fish_Pit_HelmetEel', helmet_giant_water_bug, 0.85)
+
+def porthole_jumping_spider(p, side):
+    # a jumping spider: a compact furry body, a big square head with two huge round front eyes like portholes, smaller
+    # eyes beside them, a round hind body striped in brass and black, two short furry palps in front; stubs
+    black, brass, eye, rim_c, palp, dark = C('1e1a16'), C('c8963a'), C('0a0a0a'), C('8a7a5a'), C('e8d8b0'), C('3a3028')
+    if side:
+        stubs(p, [(-0.04, 0.09), (0.06, 0.09), (0.14, 0.09)], [(0.0, 0.085), (0.1, 0.085), (0.18, 0.085)], dark, (0.02, 0.03))
+        p.part(ell(-0.16, 0.0, 0.15, 0.11), black, lambda d, p: [p.line([(x, -0.1), (x - 0.02, 0.1)], brass, 5, d) for x in (-0.24, -0.16, -0.08)], rim=0.012)
+        p.part(ell(0.1, -0.02, 0.13, 0.1), black, rim=0.012)
+        p.dot(0.2, -0.03, 0.05, rim_c)
+        p.dot(0.205, -0.03, 0.04, eye)
+        p.dot(0.19, -0.05, 0.012, C('f0f0e8'))
+        p.part(ell(0.24, 0.07, 0.03, 0.025), palp, rim=0.0)
+    else:
+        stubs(p, [(-0.13, 0.0), (0.13, 0.0), (-0.13, 0.08), (0.13, 0.08), (-0.12, -0.08), (0.12, -0.08)], [], dark, (0.04, 0.016))
+        p.part(ell(0, -0.2, 0.12, 0.15), black, lambda d, p: [p.line([(-0.11, y), (0.11, y)], brass, 5, d) for y in (-0.28, -0.2, -0.12)], rim=0.012)
+        p.part(ell(0, 0.08, 0.14, 0.13), black, rim=0.012)
+        for s in (-1, 1):
+            p.dot(s * 0.05, 0.19, 0.045, rim_c)
+            p.dot(s * 0.05, 0.19, 0.036, eye)
+            p.dot(s * 0.04, 0.2, 0.01, C('f0f0e8'))
+            p.dot(s * 0.115, 0.15, 0.018, eye)
+            p.part(ell(s * 0.06, 0.26, 0.025, 0.03), palp, rim=0.0)
+make('Fish_Pit_PortholeOctopus', porthole_jumping_spider, 0.7)

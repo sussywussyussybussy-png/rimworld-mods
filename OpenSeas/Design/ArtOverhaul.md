@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 385 of 627.
+Done: 390 of 627.
 
 ### bonyfish (75)
 
@@ -209,7 +209,7 @@ Done: 385 of 627.
 - [ ] Fish_Pit_DustBear
 - [x] Fish_Pit_MarbleCrab
 - [x] Fish_Pit_PageLouse
-- [ ] Fish_Pit_BrassCrab
+- [x] Fish_Pit_BrassCrab
 - [x] Fish_Pit_PulseCrab
 - [x] Fish_Pit_PlinthOctopus
 - [ ] Fish_Pit_YetiCrab
@@ -224,7 +224,7 @@ Done: 385 of 627.
 - [x] Fish_Pit_ToothHermit
 - [x] Fish_Pit_Sexton
 - [x] Fish_Pit_Archivist
-- [ ] Fish_Pit_PortholeOctopus
+- [x] Fish_Pit_PortholeOctopus
 - [ ] Fish_Pit_CrownedCrab
 - [ ] Fish_Pit_GlassStag
 - [ ] Fish_Pit_WhiteWaterBear
@@ -247,7 +247,7 @@ Done: 385 of 627.
 - [x] Fish_Pit_NebulaEel (redesigned)
 - [x] Fish_Pit_StormEel
 - [ ] Fish_Pit_Bloodworm
-- [ ] Fish_Pit_HelmetEel
+- [x] Fish_Pit_HelmetEel
 - [x] Fish_Pit_VeinEel
 - [x] Fish_Pit_ShelfMoray
 - [ ] Fish_Pit_PompeiiWorm
@@ -557,7 +557,7 @@ Done: 385 of 627.
 ### mola (5)
 
 - [x] Fish_Pit_Corpuscle
-- [ ] Fish_Pit_Clapper
+- [x] Fish_Pit_Clapper
 - [ ] Fish_Pit_SnowballSunfish
 - [ ] Fish_Pit_EggMother
 - [x] Fish_Pit_SaltSunfish (redesigned)
@@ -576,7 +576,7 @@ Done: 385 of 627.
 
 ### star (2)
 
-- [ ] Fish_Pit_RustStar
+- [x] Fish_Pit_RustStar
 - [ ] Fish_Pit_WishingStar
 
 ### ammonite (1)

@@ -437,9 +437,14 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - giant anteater (the sack aardvark and room-service pangolin are the other ant-eaters, different bodies): archivist giant anteater (drowned library)
 - pseudoscorpion (a book scorpion: no tail, no sting, long pincered arms): shelf book scorpion (drowned library)
 - honeyguide (a small bird that eats wax): candle honeyguide (drowned library)
-- kakapo (a fat flightless ground parrot; the newsreel parrot and spanner kea are the other parrots, different bodies): glass kakapo (glass garden)
+- kakapo (a fat flightless ground parrot; the newsreel parrot, spanner kea, swarm budgerigar and the cockatoo are the other parrots, different bodies): glass kakapo (glass garden)
 - treehopper (a small sap-sucking insect under a great helmet): jewel treehopper (glass garden)
 - aye-aye (a lemur with a long thin tapping finger; the other primates have different bodies): light-eater aye-aye (glass garden)
+- ostrich (the do-not-disturb cassowary is the other big flightless bird, a different body): brass ostrich (field of bells)
+- okapi (a forest giraffe, zebra-striped behind; the tripod giraffe is the tall one): rust okapi (field of bells)
+- oropendola (a hanging-nest weaver of the blackbird family): clapper oropendola (field of bells)
+- giant water bug (a toe-biter): helmet giant water bug (field of bells)
+- jumping spider (the lift-operator spider and isobar orb-weaver are the other spiders, different bodies): porthole jumping spider (field of bells)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -522,12 +527,12 @@ a real animal of a different species is kept but given ways and attacks of its o
 (PitWays.cs) so that no two on a floor share them. The copies to remake, by the kind they copy:
 
 - shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp (done, redesign 60) are remade.
-- starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish (done, redesign 64), rust star are remade.
+- starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish (done, redesign 64), rust star (done, redesign 75) are remade.
 - sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider (done, redesign 68: a silver moonrat) are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid (done, redesign 65: a glass springhare) are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice (done, redesign 61),
-  crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab, pot hermit, bucket, prompt, tooth hermit (done, redesign 69), pruner, coin grubber and
+  crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab (done, redesign 75), pot hermit, bucket, prompt, tooth hermit (done, redesign 69), pruner, coin grubber and
   turnkey crab are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle (done, redesign 73) are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
@@ -535,16 +540,16 @@ a real animal of a different species is kept but given ways and attacks of its o
 - rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
   keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
-- eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray (done, redesign 73), ladle, rope, brood,
+- eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet (done, redesign 75), shelf moray (done, redesign 73), ladle, rope, brood,
   vein (done, redesign 71), storm (done, redesign 70), stair, marrow, vent, starless eel are remade where they copy one of those.
-- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole, wick octopus and the
+- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole (done, redesign 75), wick octopus and the
   escapologist are remade; the krakenling stays (the kraken's young).
 - whales: cloud whale (a mourning whale in white) is remade (done, redesign 70).
 - sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade (done, redesign 72).
 - the rest, one each: bone sea scorpion (copies the ironclaw; done, redesign 67), page louse (the ember isopod; done, redesign 73), maw newt (done, redesign 69; the lava
-  newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71), glass snail (done, redesign 74) and footlight snail (the conches), light-eater
+  newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71, the clapper fish redesign 75), glass snail (done, redesign 74) and footlight snail (the conches), light-eater
   (the sea slugs; done, redesign 74), mosaic fish (done, redesign 72) and jewelfish (the shoaling fish; done, redesign 74).
 
 
@@ -584,7 +589,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the drowned hall (redesign 72, 9 Dec): marble fairy tern (Shy; was the marble crab), mosaic quail (Alarm; was the mosaic fish, a shoaling fish; still cleans the mosaics, PitTricks and PitHistory), red-lipped batfish (Curious), hall entelodont (Grip; was the hall warden, a sea reptile; still hunts divers), plinth baboon (none: the ambush; was the plinth octopus; still the statue that moves, PitAmbush), sexton naked mole-rat (Mend; was the sexton crab; still tidies the hall, PitTidy)
 - [x] the drowned library (redesign 73, 9 Dec): page cockroach (Alarm; was the page louse, a copy of the ember isopod), quillfish (Shy), archivist giant anteater (Grip: the hug; was the archivist turtle), ink squid (Ink), shelf book scorpion (none: the ambush; was the shelf moray, a copy of the night moray; still comes out of the books, PitAmbush, and still hunts the page creatures, PitHunt), candle honeyguide (Curious; was the candle jelly)
 - [x] the glass garden (redesign 74, 9 Dec): petal angel (Mend), glass kakapo (Curious: it walks up to divers; was the glass snail, a copy of the conches), jewel treehopper (Dazzle: the helmets flash as they jump; still glows, now green-gold; was the jewelfish, a copy of the shoaling fish), shard mantis (none; the hunter), light-eater aye-aye (Shy; still drinks the light, and its dish does; was the light-eater, a copy of the sea slugs), glass eel (Alarm)
-- [ ] the field of bells: brass crab, rust star, clapper fish, helmet eel, bell ringer, porthole octopus
+- [x] the field of bells (redesign 75, 9 Dec): brass ostrich (Dazzle: the white plumes; still leaves steel, the brass it swallowed; was the brass crab, a copy of the crabs), rust okapi (Shy; was the rust star, a copy of the starfish), clapper oropendola (Alarm: the colony bursts out of the bells; was the clapper fish, a copy of the ocean sunfish), helmet giant water bug (Venom; still the night hunter; was the helmet eel, a copy of the coiling eels), bell ringer (Numb), porthole jumping spider (Curious; was the porthole octopus, a copy of the octopuses)
 - [ ] the egg orchard: egg thief, nursemaid shrimp, pruner crab, hatchling, brood eel, egg warden, egg mother
 - [ ] the upside-down sea: upside-down catfish, blue dragon, blue button, upside-down jelly, keel shark, moon-gazer, evening ray
 - [ ] the drowned kitchen: pot hermit, sugarfish, ladle eel, scullion, cleaver prawn, steam jelly, stockpot turtle

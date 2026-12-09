@@ -668,6 +668,16 @@ namespace OpenSeas
             { "Fish_Pit_Jewelfish", Dazzle },                // they jump all at once, and the helmets flash
             { "Fish_Pit_Lighteater", Shy },                  // it goes off into the dark if a lamp comes near
             { "Fish_Pit_GlassEel", Alarm },                  // the whole glass run scatters
+            // redesign 75 (9 Dec): the field of bells (the brass crab, the rust star, the clapper fish, the helmet eel and the
+            // porthole octopus, copies of the crabs, the starfish, the ocean sunfish, the coiling eels and the octopuses, are
+            // now a brass ostrich (still leaves steel, PitKeepsakes: the brass it swallowed), a rust okapi, a clapper
+            // oropendola, a helmet giant water bug (still the night hunter) and a porthole jumping spider; the bell ringer kept)
+            { "Fish_Pit_BrassCrab", Dazzle },                // it spreads its wings and flashes the white plumes
+            { "Fish_Pit_RustStar", Shy },                    // it hears divers coming and is gone among the bells
+            { "Fish_Pit_Clapper", Alarm },                   // the colony bursts out of the bells, all of them ringing
+            { "Fish_Pit_HelmetEel", Venom },                 // what it injects turns flesh to soup
+            { "Fish_Pit_BellRinger", Numb },                 // a knock from that head rings like a bell, and numbs
+            { "Fish_Pit_PortholeOctopus", Curious },         // it turns its whole head to follow a diver, and jumps closer
         };
 
         public static int Of(Thing t)

@@ -6993,8 +6993,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrassCrab</defName>
-    <label>brass crab</label>
-    <description>A crab that has grown its shell inside an old brass diving helmet and kept growing, so that it wears the helmet now. The field of bells is full of them by day.\n\nFound nowhere but the cesspit, below the unbottom. Butchered, the helmet comes off as scrap brass and steel.</description>
+    <label>brass ostrich</label>
+    <description>A huge bird that cannot fly, taller than a man, its round body black with loose white plumes at the wings and tail, its long bare neck pinkish-grey, a small flat head with great lashed eyes and a broad flat bill. It walks the field of bells by day pecking at them, and swallows what comes off: rivets, bolts, the brass fittings off old diving helmets, which it keeps in its gizzard to grind its food, so that it clanks as it walks and a lump goes down its neck at every swallow. Corner it and it spreads its wings, flashing the white plumes, and kicks forward and down, hard enough to open a suit.\n\nFound nowhere but the cesspit. Lean red meat, like beef. There is a good deal of brass in it; butchers keep that.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrassCrab</texPath>
     </graphicData>
@@ -7005,8 +7005,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HelmetEel</defName>
-    <label>helmet eel</label>
-    <description>A green eel banded with brass that lives in the field of bells' sunken bells by day and comes out of their portholes at night. It knows the shape of a diver very well, and it hunts them.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>helmet giant water bug</label>
+    <description>A bug as long as a leg, broad, flat and oval, brass-brown with its wing-cases crossed in an X on its back, a small head with a short stabbing beak, and two thick hooked forelegs held folded in front like a mantis's. It lives inside the field of bells' sunken diving bells, hanging still by a porthole, and comes out at night to hunt: it grabs with those forelegs and stabs with its beak, and what it injects turns flesh to soup so that it can drink it. Divers call it the toe-biter, and it bites through boots.\n\nFound nowhere but the cesspit. Eaten roasted in some places; it tastes of green apples, oddly.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HelmetEel</texPath>
     </graphicData>
@@ -7137,8 +7137,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RustStar</defName>
-    <label>rust star</label>
-    <description>A starfish the colour of rust that eats rust: the field of bells is covered in them by day, and the bells they have been over shine like new.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>rust okapi</label>
+    <description>A big, shy animal like a short-necked giraffe, its coat the deep red-brown of rust, its hind quarters and the tops of its legs striped white like a zebra's, with a pale face, big ears, two short furred horns and a blue-grey tongue so long it can lick its own eyes. It goes about the field of bells by day, alone, licking the rust off them for the iron in it, so that wherever it has been the bells shine and wherever it has not they are red. It is very rarely seen: it hears divers coming long before they come, and is gone among the bells.\n\nFound nowhere but the cesspit. Dark, iron-tasting meat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RustStar</texPath>
     </graphicData>
@@ -8025,8 +8025,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Clapper</defName>
-    <label>clapper fish</label>
-    <description>A heavy, round, bronze-coloured fish that lives inside one of the field of bells' bells, hanging in the middle where the clapper would be. By day, when something disturbs its bell, it swings, and the bell rings once.\n\nFound nowhere but the cesspit. Firm, sweet and plenty of it; the skin tastes faintly of metal.</description>
+    <label>clapper oropendola</label>
+    <description>A bird the size of a crow, black at the front and deep chestnut behind, with a long tail bright yellow at the sides, a blue patch on the cheek and a long pale pointed bill that swells into a shield on its forehead. Its kind weave long hanging nests like stockings, and these hang them inside the bells of the field of bells, from the top, where the clapper would be, a few to a bell; each time one goes in or comes out the nest swings and the bell rings. They call to each other in liquid gurgles and bubbles, and when one is hurt the whole colony bursts out of the bells at once, all of them ringing.\n\nFound nowhere but the cesspit. Small and dark; best in a pie.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Clapper</texPath>
     </graphicData>
@@ -8037,8 +8037,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PortholeOctopus</defName>
-    <label>porthole octopus</label>
-    <description>An octopus that lives in the old diving helmets lying about the field of bells, and looks out through their portholes at night, two eyes in a brass face. Divers who see one say for a moment they thought it was someone still inside.\n\nFound nowhere but the cesspit. Tender and sweet; the helmet it was in is kept.</description>
+    <label>porthole jumping spider</label>
+    <description>A spider the size of a cat, compact and furry, black striped with brass on its round hind body, with a big square head and, in front of it, two huge round black eyes like portholes of their own, with smaller eyes beside them and two short pale furry palps it waves. It lives in the old diving helmets in the field of bells, and at night it sits in a porthole and looks out. It is curious about everything, divers most of all: it turns its whole head to follow one, and then it jumps, much further than seems possible, and lands nearby to look closer.\n\nFound nowhere but the cesspit. Hardly any meat; the legs are eaten like crab.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PortholeOctopus</texPath>
     </graphicData>
