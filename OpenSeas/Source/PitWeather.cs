@@ -19,6 +19,11 @@
 //    A diver within SockReach of one with something hunting within SockDanger of them, once a dive each (pointedBy), is
 //    shown the way: they set off at once the way the windsock points, which is straight away from what is hunting
 //    them, SockRun cells (a Goto), with the current at their back.
+//  - THE CLOUD (round 994). A cloud cuttle leaves a fine mist wherever it drifts, low and white, like a sea-fret coming
+//    in. A diver within MistReach of a cloud cuttle is in its mist, and anything hunting sees them only MistSight as well
+//    (InTheMist, a seen multiplier in PitHunt). Unlike the lighthouse fog (735), which blinds the whole layer for a while,
+//    the cloud is small and goes with the cuttle: keep close to it. The first time each dive for each diver (mistedBy),
+//    "*sea-fret*" and a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,6 +44,8 @@ namespace OpenSeas
         public const string SockDef = "Fish_Pit_WindsockJelly";
         public const float SockReach = 3f, SockDanger = 10f;
         public const int SockRun = 12;
+        public const string CloudDef = "Fish_Pit_CloudCuttle";
+        public const float MistReach = 3f, MistSight = 0.5f;
         // the weather each forecast makes at home, in the order of Forecasts
         public static readonly string[] Weathers =
         {
@@ -82,6 +89,7 @@ namespace OpenSeas
             List<Thing> screens = map.listerThings.ThingsOfDef(def);
             if (screens.Count == 0) return;
             Windsock(map, mem);
+            Cloud(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.readOutBy.Contains(p.thingIDNumber)) continue;
@@ -118,6 +126,37 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the cloud (round 994)
+        static Pawn CloudNear(Map map, IntVec3 at)
+        {
+            foreach (Pawn c in PitLido.Alive(map, CloudDef)) if (c.Position.InHorDistOf(at, MistReach)) return c;
+            return null;
+        }
+
+        static void Cloud(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, CloudDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.mistedBy.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, MistReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.mistedBy.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(c.DrawPos, map, "*sea-fret*", 4f);
+                Messages.Message("A cloud cuttle drifted past " + p.LabelShort + " in the drowned weather station, puffing up and thinning away, and left a fine low mist all round them like a sea-fret coming in off the water. While " + p.LabelShort + " keeps close to it, nothing hunting can see much of them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static float InTheMist(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || map == null) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            return CloudNear(map, d.Position) != null ? MistSight : 1f;
         }
 
         // ---------------------------------------------------------------- the windsock (round 993)
