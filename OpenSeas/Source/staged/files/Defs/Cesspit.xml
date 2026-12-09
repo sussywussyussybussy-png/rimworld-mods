@@ -20880,6 +20880,33 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(2.0,2.0)</drawSize>
     </graphicData>
   </ThingDef>
+  <HediffDef>
+    <defName>OS_PitApproved</defName>
+    <label>stamped APPROVED</label>
+    <description>A stamp crab in the drowned town hall brought its flat claw down on the back of this one's hand and left APPROVED there in red ink. The mayor shark respects the town's own stamp and will not start on them. It will wash off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.25, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>6000~6000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Approved</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>approved</label>
+        <description>A crab in the drowned town hall stamped APPROVED on the back of my hand in red ink. I don't know what I was approved for, but it's nice to be.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_NoticeRead</defName>
     <durationDays>3</durationDays>

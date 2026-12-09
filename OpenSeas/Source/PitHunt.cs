@@ -315,6 +315,7 @@ namespace OpenSeas
                     if (PitFireStation.UpTheLadder(d, map)) continue;       // up an engine's ladder, out of reach (round 955)
                     if (PitHospital.LooksIn(d, map)) continue;              // a patient in a bed, and the night sister about (round 982)
                     if (PitHospital.OffDuty(f, map)) continue;              // the night sister is off duty, and the divers know the hour (round 984)
+                    if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor shark respects the town's own stamp (round 1002)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

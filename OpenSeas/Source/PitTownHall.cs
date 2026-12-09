@@ -13,6 +13,10 @@
 //    ballot snail within VoteCount of the one who called it (each snail is a ballot); the noes are everything hunting.
 //    If the ayes have it, every hunter on the layer is adjourned (RecoverFromState) and the vote is done for the dive
 //    (voteCast). If the noes have it, the motion falls, and it cannot be called again for VoteCool ticks (voteAt).
+//  - APPROVED (round 1002). A stamp crab within StampReach of a diver, once a dive each diver (stampedBy), brings its
+//    claw down on the back of their hand, thump, and leaves APPROVED there in red: OS_PitApproved for a while, and
+//    OS_PitThought_Approved (+2). The mayor shark respects the town's own stamp: it will not start on a diver who is
+//    approved (Approved, a per-pair skip in PitHunt). Other hunters do not care about stamps.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -29,6 +33,8 @@ namespace OpenSeas
         public const string BallotDef = "Fish_Pit_BallotSnail";
         public const float VoteReach = 2f, VoteCount = 10f;
         public const int VoteCool = 2500;
+        public const string StampDef = "Fish_Pit_StampCrab", ApprovedDef = "OS_PitApproved", MayorDef = "Fish_Pit_MayorShark";
+        public const float StampReach = 1.9f;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -65,6 +71,7 @@ namespace OpenSeas
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
             if (!mem.voteCast) CouncilVotes(map, mem);
+            Stamps(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.postedBy.Contains(p.thingIDNumber)) continue;
@@ -78,6 +85,38 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- approved (round 1002)
+        static void Stamps(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ApprovedDef);
+            if (hd == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.stampedBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, StampDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, StampReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.stampedBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.Stamps: " + e, 81224272); } catch { } }
+                PitThoughts.Give(p, "OS_PitThought_Approved");
+                MoteMaker.ThrowText(c.DrawPos, map, "*THUMP: APPROVED*", 4f);
+                Messages.Message("A stamp crab on the counter of the register office in the drowned town hall reached out and brought its flat claw down on the back of " + p.LabelShort + "'s hand, thump, and left APPROVED there in red ink, square and official. The mayor shark respects the town's own stamp: while it lasts, it will not start on " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Approved(Pawn d, Pawn f, Map map)
+        {
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != MayorDef || d == null || d.health == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ApprovedDef);
+            return hd != null && d.health.hediffSet.HasHediff(hd);
         }
 
         // ---------------------------------------------------------------- the council votes (round 1001)
