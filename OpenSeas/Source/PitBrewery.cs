@@ -17,6 +17,9 @@
 //    watches it rise through the water the way the head rises on a pint drawn properly, and their spirits rise with it:
 //    OS_PitGoodCheer for a long while (MentalBreakThreshold -0.06, so it takes more to break them), and a mote and a
 //    message. ErrorOnce 81224321.
+//  - Malt (round 1063). By day a diver who comes within MaltReach of a malt snail, once a dive each (maltedBy), breaks
+//    off a little of the sweet crust it leaves on the malting floor and eats it like toffee, the way the brewery
+//    children used to: MaltFood food, MaltJoy recreation and OS_PitThought_Malt (+2). No new ErrorOnce.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -34,6 +37,8 @@ namespace OpenSeas
         public const int RollBeer = 3;
         public const string FrothDef = "Fish_Pit_FrothJelly", CheerDef = "OS_PitGoodCheer";
         public const float FrothReach = 1.9f;
+        public const string MaltDef = "Fish_Pit_MaltSnail";
+        public const float MaltReach = 1.9f, MaltFood = 0.2f, MaltJoy = 0.1f;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -68,6 +73,7 @@ namespace OpenSeas
             {
                 try { Roll(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81224320); } catch { } }
+                Malt(map, mem);
                 try { Froth(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Froth: " + e, 81224321); } catch { } }
             }
@@ -109,6 +115,26 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- malt (round 1063)
+        static void Malt(Map map, PitMapMemory mem)
+        {
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.needs == null || mem.maltedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, MaltDef); if (snails.Count == 0) return; }
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, MaltReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.maltedBy.Add(p.thingIDNumber);
+                if (p.needs.food != null) p.needs.food.CurLevel += MaltFood;
+                if (p.needs.joy != null) p.needs.joy.CurLevel += MaltJoy;
+                PitThoughts.Give(p, "OS_PitThought_Malt");
+                MoteMaker.ThrowText(s.DrawPos, map, "*sweet as toffee*", 4f);
+                Messages.Message(p.LabelShort + " found the trail a malt snail had left over the malting floor of the drowned brewery, a thin brown crust, sweet-smelling, and broke a little off and ate it, the way the brewery children used to when nobody was looking. Sweet as toffee, and warm in the belly.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
