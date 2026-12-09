@@ -32,7 +32,7 @@ namespace OpenSeas
 
         public static readonly string[] Notes =
         {
-            "To whoever finds this: the brood eels do not mind you looking at the eggs. They mind you taking them.",
+            "To whoever finds this: the brood oviraptors do not mind you looking at the eggs. They mind you taking them.",
             "Ninth day below. In the sea that is upside down the bubbles fall. I have stopped trying to understand it and started breathing them.",
             "If the bells all ring at once, stand still. Something comes to see what they rang for.",
             "The choir sings for the angler with the bone baton, and while they sing nothing will touch you. I slept right through one. Best sleep of my life.",

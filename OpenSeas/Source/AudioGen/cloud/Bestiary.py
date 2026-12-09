@@ -9880,36 +9880,7 @@ def page_cockroach(p, side):
         for s in (-1, 1): p.line([(s * 0.03, 0.2), (s * 0.12, 0.36), (s * 0.16, 0.46)], feel, 2)
 make('Fish_Pit_PageLouse', page_cockroach, 0.7)
 
-def archivist_giant_anteater(p, side):
-    # a giant anteater: a long tube of a snout, a shaggy grey body with a black stripe edged white running back from the
-    # chest over the shoulder, a huge bushy flag of a tail, big curled fore-claws it walks on its knuckles over; on its
-    # back, a few fallen books it carries as it would carry its young; stubs
-    grey, stripe, edge, tailc, dark = C('9a948a'), C('1e1c1a'), C('ece8e0'), C('6a645a'), C('3a3630')
-    books = (C('8a2a2a'), C('2a4a6a'), C('6a5a2a'))
-    if side:
-        stubs(p, [(-0.18, 0.14), (0.12, 0.14)], [(-0.12, 0.135), (0.17, 0.135)], dark, (0.035, 0.05))
-        p.part([(-0.24, -0.02), (-0.5, -0.16), (-0.62, -0.02), (-0.5, 0.1), (-0.26, 0.06)], tailc,
-               lambda d, p: [p.line([(-0.3, y), (-0.56, y * 1.6)], C('8a8478'), 2, d) for y in (-0.04, 0.0, 0.04)], rim=0.01)
-        merged(p, [lambda e: ell(-0.06, 0.02, 0.22 - e, 0.12 - e), lambda e: tube([(0.12, -0.02), (0.32, 0.02), (0.5, 0.05)], [0.07 - e, 0.035 - e, 0.016])], grey,
-               None)
-        p.part([(0.17, 0.06), (0.04, -0.03), (-0.14, -0.1), (-0.1, -0.05), (0.05, 0.03), (0.14, 0.1)], edge, rim=0.0)
-        p.part([(0.16, 0.06), (0.04, -0.01), (-0.12, -0.07), (-0.1, -0.05), (0.05, 0.02), (0.14, 0.08)], stripe, rim=0.0)
-        for k, (x, h) in enumerate(((-0.16, 0.08), (-0.08, 0.1), (0.0, 0.07))):
-            p.part([(x - 0.035, -0.1), (x + 0.035, -0.1), (x + 0.035, -0.1 - h), (x - 0.035, -0.1 - h)], books[k], rim=0.006)
-        p.part(ell(0.17, -0.06, 0.02, 0.025), grey, rim=0.006)
-        p.eye(0.22, -0.01, 0.008, C('101010'))
-    else:
-        stubs(p, [(-0.13, -0.14), (0.13, -0.14), (-0.13, 0.1), (0.13, 0.1)], [], dark, (0.05, 0.035))
-        p.part([(-0.02, -0.2), (-0.16, -0.36), (0.0, -0.58), (0.16, -0.36), (0.02, -0.2)], tailc, rim=0.01)
-        merged(p, [lambda e: ell(0, -0.04, 0.12 - e, 0.22 - e), lambda e: tube([(0, 0.14), (0, 0.32), (0, 0.5)], [0.07 - e, 0.035 - e, 0.016])], grey,
-               None)
-        for s in (-1, 1):
-            p.part([(s * 0.06, 0.12), (s * 0.11, 0.1), (s * 0.09, -0.08), (s * 0.05, -0.06)], edge, rim=0.0)
-            p.part([(s * 0.065, 0.11), (s * 0.1, 0.1), (s * 0.085, -0.07), (s * 0.06, -0.05)], stripe, rim=0.0)
-        for k, (y, w) in enumerate(((-0.12, 0.06), (-0.04, 0.07), (0.04, 0.05))):
-            p.part([(-w, y - 0.03), (w, y - 0.03), (w, y + 0.03), (-w, y + 0.03)], books[k], rim=0.006)
-        for s in (-1, 1): p.eye(s * 0.035, 0.2, 0.008, C('101010'))
-make('Fish_Pit_Archivist', archivist_giant_anteater, 0.85)
+# (the archivist was a giant anteater in redesign 73, a repeat of the apothecary anteater; an orangutan since redesign 76)
 
 def shelf_book_scorpion(p, side):
     # a book scorpion (a pseudoscorpion): no tail and no sting; a pear-shaped, banded hind body, a small head-shield, and
@@ -10157,3 +10128,113 @@ def porthole_jumping_spider(p, side):
             p.dot(s * 0.115, 0.15, 0.018, eye)
             p.part(ell(s * 0.06, 0.26, 0.025, 0.03), palp, rim=0.0)
 make('Fish_Pit_PortholeOctopus', porthole_jumping_spider, 0.7)
+
+# ------------------------------------------------------------------ redesign 76 (9 Dec): the egg orchard
+def pruner_crossbill(p, side):
+    # a crossbill: a stocky finch, the male brick-red with dark brown wings and two white wing-bars, a short forked tail,
+    # and a heavy bill whose tips cross over each other like a pair of shears
+    red, wing, bar, billc, dark = C('c04a30'), C('4a3028'), C('f0ece4'), C('5a4a40'), C('3a2a22')
+    if side:
+        stubs(p, [(0.0, 0.11)], [(0.04, 0.105)], dark, (0.016, 0.025))
+        p.part([(-0.12, 0.0), (-0.3, -0.02), (-0.26, 0.02), (-0.3, 0.05), (-0.12, 0.05)], wing, rim=0.008)
+        merged(p, [lambda e: ell(-0.01, 0.02, 0.15 - e, 0.1 - e, -0.05, 60), lambda e: ell(0.13, -0.05, 0.07 - e, 0.065 - e)], red, None)
+        p.part([(0.04, -0.05), (-0.2, 0.0), (-0.02, 0.06), (0.08, 0.02)], wing, rim=0.008)
+        for k in (0, 1): p.part([(-0.02 - k * 0.07, -0.03 + k * 0.01), (0.0 - k * 0.07, -0.02 + k * 0.01), (-0.03 - k * 0.07, 0.04), (-0.05 - k * 0.07, 0.035)], bar, rim=0.0)
+        p.part([(0.18, -0.08), (0.27, -0.03), (0.24, 0.0), (0.2, -0.04)], billc, rim=0.0)
+        p.part([(0.18, -0.02), (0.26, -0.07), (0.25, -0.03), (0.19, 0.0)], billc, rim=0.0)
+        p.eye(0.15, -0.07, 0.01, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], dark, (0.02, 0.02))
+        p.part([(-0.05, -0.14), (-0.07, -0.3), (0.0, -0.26), (0.07, -0.3), (0.05, -0.14)], wing, rim=0.008)
+        p.part(ell(0, -0.02, 0.11, 0.16), red, rim=0.012)
+        for sd in (-1, 1):
+            p.part([(sd * 0.04, 0.06), (sd * 0.12, 0.02), (sd * 0.1, -0.18), (sd * 0.05, -0.16)], wing, rim=0.0)
+            p.part([(sd * 0.06, -0.02), (sd * 0.115, -0.03), (sd * 0.11, -0.06), (sd * 0.06, -0.05)], bar, rim=0.0)
+        p.part(ell(0, 0.13, 0.07, 0.07), red, rim=0.01)
+        p.part([(-0.03, 0.18), (0.02, 0.27), (0.01, 0.19)], billc, rim=0.0)
+        p.part([(0.03, 0.18), (-0.02, 0.26), (-0.01, 0.19)], billc, rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.035, 0.15, 0.009, C('101010'))
+make('Fish_Pit_PrunerCrab', pruner_crossbill, 0.7)
+
+def brood_oviraptor(p, side):
+    # an oviraptor, as big as a man lying down: a feathered dinosaur with a short deep head, a toothless parrot-like
+    # beak and a tall rounded crest, a long neck, feathered arms it spreads over its nest like wings, a fan of tail
+    # feathers; pale cream barred with rust red, the crest blue-grey; stubs
+    cream, barc, crest, beak, dark = C('e0d0b0'), C('a8482c'), C('6a7a90'), C('3a3028'), C('6a5a48')
+    if side:
+        stubs(p, [(-0.04, 0.14), (0.08, 0.14)], [(0.0, 0.135), (0.12, 0.135)], dark, (0.035, 0.045))
+        p.part([(-0.16, 0.0), (-0.44, -0.08), (-0.46, 0.02), (-0.4, 0.08), (-0.16, 0.06)], cream,
+               lambda d, p: [p.line([(-0.24 - k * 0.07, -0.03 - k * 0.015), (-0.24 - k * 0.07, 0.07)], barc, 3, d) for k in range(3)], rim=0.01)
+        p.part(ell(0.0, 0.04, 0.2, 0.12), cream, lambda d, p: [p.line([(x, -0.07), (x - 0.03, 0.13)], barc, 3, d) for x in (-0.12, -0.05, 0.02, 0.09)], rim=0.012)
+        p.part([(0.08, -0.02), (-0.06, 0.0), (-0.2, 0.06), (-0.02, 0.1), (0.12, 0.06)], C('c8b490'),
+               lambda d, p: [p.line([(-0.16 + k * 0.06, 0.06), (-0.14 + k * 0.06, 0.1)], barc, 3, d) for k in range(4)], rim=0.008)
+        p.part(tube([(0.14, -0.04), (0.22, -0.16), (0.26, -0.26)], [0.055, 0.04, 0.035]), cream, rim=0.008)
+        p.part(ell(0.3, -0.3, 0.06, 0.05), cream, rim=0.008)
+        p.part([(0.24, -0.33), (0.28, -0.44), (0.34, -0.42), (0.35, -0.33)], crest, rim=0.006)
+        p.part([(0.34, -0.31), (0.4, -0.28), (0.35, -0.24)], beak, rim=0.0)
+        p.eye(0.31, -0.31, 0.011, C('101010'))
+    else:
+        stubs(p, [(-0.09, -0.02), (0.09, -0.02)], [], dark, (0.035, 0.04))
+        p.part([(-0.06, -0.18), (-0.12, -0.42), (0.0, -0.48), (0.12, -0.42), (0.06, -0.18)], cream,
+               lambda d, p: [p.line([(-0.1, y), (0.1, y)], barc, 3, d) for y in (-0.26, -0.34, -0.42)], rim=0.01)
+        for sd in (-1, 1):
+            p.part([(sd * 0.06, 0.1), (sd * 0.3, 0.04), (sd * 0.32, -0.08), (sd * 0.1, -0.12)], C('c8b490'),
+                   lambda d, p, sd=sd: [p.line([(sd * (0.14 + k * 0.05), 0.08), (sd * (0.15 + k * 0.05), -0.1)], barc, 3, d) for k in range(3)], rim=0.008)
+        p.part(ell(0, -0.02, 0.12, 0.18), cream, lambda d, p: [p.line([(-0.11, y), (0.11, y)], barc, 3, d) for y in (-0.12, -0.04, 0.04)], rim=0.012)
+        p.part(tube([(0, 0.14), (0, 0.28)], [0.05, 0.035]), cream, rim=0.008)
+        p.part(ell(0, 0.33, 0.05, 0.06), cream, rim=0.008)
+        p.part(ell(0, 0.31, 0.02, 0.05), crest, rim=0.0)
+        p.part([(-0.025, 0.38), (0, 0.43), (0.025, 0.38)], beak, rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.035, 0.35, 0.009, C('101010'))
+make('Fish_Pit_BroodEel', brood_oviraptor, 0.9)
+
+def egg_warden_bush_dog(p, side):
+    # a bush dog: a low, stocky, short-legged wild dog, dark red-brown shading to near black below and behind, a short
+    # blunt muzzle, small round ears, a short bushy tail; they hunt in packs, whistling; stubs
+    red, darkc, face, ear, dark = C('8a4a24'), C('3a2418'), C('a86a3a'), C('6a3a1c'), C('241810')
+    if side:
+        stubs(p, [(-0.16, 0.1), (0.14, 0.1)], [(-0.11, 0.095), (0.19, 0.095)], dark, (0.035, 0.035))
+        p.part([(-0.26, -0.02), (-0.38, 0.02), (-0.34, 0.06), (-0.24, 0.04)], darkc, rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.0, 0.26 - e, 0.1 - e), lambda e: ell(0.28, -0.04, 0.08 - e, 0.07 - e)], red, None)
+        p.part([(-0.27, 0.0), (0.1, 0.05), (0.22, 0.06), (0.2, 0.09), (-0.22, 0.09)], darkc, rim=0.0)
+        p.part(ell(0.36, -0.02, 0.04, 0.035), face, rim=0.006)
+        p.part(ell(0.24, -0.11, 0.03, 0.03), ear, rim=0.006)
+        p.dot(0.4, -0.03, 0.012, C('101010'))
+        p.eye(0.31, -0.06, 0.01, C('101010'))
+    else:
+        stubs(p, [(-0.11, -0.16), (0.11, -0.16), (-0.11, 0.14), (0.11, 0.14)], [], dark, (0.04, 0.035))
+        p.part([(-0.04, -0.24), (-0.05, -0.38), (0.05, -0.38), (0.04, -0.24)], darkc, rim=0.008)
+        p.part(ell(0, -0.02, 0.12, 0.26), red, lambda d, p: p.line([(0, 0.12), (0, -0.22)], C('6a3a1c'), 6, d), rim=0.012)
+        p.part(ell(0, 0.28, 0.08, 0.08), red, rim=0.01)
+        for sd in (-1, 1): p.part(ell(sd * 0.07, 0.28, 0.03, 0.03), ear, rim=0.006)
+        p.part(ell(0, 0.36, 0.04, 0.04), face, rim=0.006)
+        p.dot(0, 0.39, 0.012, C('101010'))
+        for sd in (-1, 1): p.eye(sd * 0.035, 0.31, 0.01, C('101010'))
+make('Fish_Pit_EggWarden', egg_warden_bush_dog, 0.85)
+
+def archivist_orangutan(p, side):
+    # an orangutan, an old male: long shaggy orange-red hair, great flat cheek pads round a dark bare face, a throat
+    # sac, very long arms (held folded, a book in them), short stubs below; it carries fallen books about the library
+    hair, face, pad, arm, book, dark = C('b4521e'), C('4a3428'), C('6a4a38'), C('9a4418'), C('2a4a6a'), C('5a2a10')
+    if side:
+        stubs(p, [(-0.08, 0.16)], [(-0.02, 0.155)], dark, (0.04, 0.04))
+        p.part(ell(-0.06, 0.04, 0.18, 0.15), hair,
+               lambda d, p: [p.line([(x, 0.0), (x - 0.03, 0.18)], C('8a3a14'), 3, d) for x in (-0.18, -0.1, -0.02, 0.06)], rim=0.012)
+        p.part(ell(0.12, -0.14, 0.1, 0.1), hair, rim=0.01)
+        p.part(ell(0.18, -0.13, 0.05, 0.1), pad, rim=0.008)
+        p.part(ell(0.2, -0.12, 0.035, 0.05), face, rim=0.0)
+        p.part(ell(0.15, -0.04, 0.05, 0.04), pad, rim=0.006)
+        p.part([(0.1, 0.06), (0.24, 0.04), (0.24, 0.12), (0.1, 0.14)], book, rim=0.006)
+        p.part(tube([(0.0, -0.02), (0.14, 0.02), (0.26, 0.08)], [0.05, 0.045, 0.04]), arm, rim=0.008)
+        p.eye(0.21, -0.14, 0.009, C('101010'))
+    else:
+        stubs(p, [(-0.1, -0.16), (0.1, -0.16)], [], dark, (0.045, 0.04))
+        p.part(ell(0, -0.04, 0.17, 0.2), hair,
+               lambda d, p: [p.line([(x, -0.2), (x * 1.1, 0.12)], C('8a3a14'), 3, d) for x in (-0.12, -0.04, 0.04, 0.12)], rim=0.012)
+        p.part([(-0.12, 0.12), (0.12, 0.12), (0.12, 0.2), (-0.12, 0.2)], book, rim=0.006)
+        for sd in (-1, 1): p.part(tube([(sd * 0.16, 0.0), (sd * 0.2, 0.12), (sd * 0.1, 0.2)], [0.05, 0.045, 0.04]), arm, rim=0.008)
+        p.part(ell(0, 0.26, 0.09, 0.08), hair, rim=0.01)
+        p.part(ell(0, 0.29, 0.14, 0.06), pad, rim=0.008)
+        p.part(ell(0, 0.3, 0.05, 0.05), face, rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.025, 0.31, 0.008, C('101010'))
+make('Fish_Pit_Archivist', archivist_orangutan, 0.85)

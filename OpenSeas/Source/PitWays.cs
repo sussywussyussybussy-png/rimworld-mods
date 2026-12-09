@@ -656,7 +656,7 @@ namespace OpenSeas
             // way; still hunts the page creatures, PitHunt) and a candle honeyguide; the quillfish and ink squid kept)
             { "Fish_Pit_PageLouse", Alarm },                 // they all go at once, every way
             { "Fish_Pit_Quillfish", Shy },                   // it slips between the pages
-            { "Fish_Pit_Archivist", Grip },                  // it rears up and hugs with those claws
+            { "Fish_Pit_Archivist", Grip },                  // it takes hold, and does not let go (an orangutan since redesign 76)
             { "Fish_Pit_InkSquid", Ink },                    // a cloud of ink, like a spilt well
             { "Fish_Pit_CandleJelly", Curious },             // it follows divers about, calling
             // redesign 74 (9 Dec): the glass garden (the glass snail, the jewelfish and the light-eater, copies of the conches,
@@ -678,6 +678,16 @@ namespace OpenSeas
             { "Fish_Pit_HelmetEel", Venom },                 // what it injects turns flesh to soup
             { "Fish_Pit_BellRinger", Numb },                 // a knock from that head rings like a bell, and numbs
             { "Fish_Pit_PortholeOctopus", Curious },         // it turns its whole head to follow a diver, and jumps closer
+            // redesign 76 (9 Dec): the egg orchard (the pruner crab, the brood eel and the egg warden, copies of the crabs,
+            // the coiling eels and the hunting sharks, are now a pruner crossbill, a brood oviraptor (still goes for whoever
+            // takes the eggs at night, PitOrchard) and an egg warden bush dog (still the night hunter; no way); the egg thief,
+            // the nursemaid shrimp, the hatchlings and the egg mother kept; the hatchlings still grow into anything; the egg
+            // mother lays hatchlings, PitOrchard, and that is her way: Brood would make more egg mothers)
+            { "Fish_Pit_EggThief", Alarm },                  // the gang scatters
+            { "Fish_Pit_NursemaidShrimp", Mend },            // they lick each other clean as they lick the eggs
+            { "Fish_Pit_PrunerCrab", Curious },              // it comes to sit on a held-out hand
+            { "Fish_Pit_Hatchling", Shy },                   // the cloud of them melts away
+            { "Fish_Pit_BroodEel", Dazzle },                 // it spreads its barred arms wide
         };
 
         public static int Of(Thing t)

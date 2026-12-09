@@ -6,8 +6,8 @@
 //  - THE EGG MOTHER LAYS. While the orchard's rare visitor is on the layer, every hour or so a few new hatchlings come
 //    out beside her, while there are not too many already.
 //  - RIPE EGGS FALL (round 598). A diver standing under an egg tree (beside it) now and then has a clutch of ripe
-//    eggs fall to them: two to five pit eggs, once a tree a dive. By night a brood eel within eight cells sees it
-//    happen and goes for the thief.
+//    eggs fall to them: two to five pit eggs, once a tree a dive. By night a brood eel (a brood oviraptor since redesign
+//    76) within eight cells sees it happen and goes for the thief.
 //  - EGGS LEFT LYING HATCH (round 598). Pit eggs left on the orchard's floor at night hatch now and then, one at a
 //    time, into hatchlings (which may grow up into anything, as above). Carry them off or cook them.
 // Not tested in the game. C# 5.
@@ -73,7 +73,7 @@ namespace OpenSeas
                 GenPlace.TryPlaceThing(clutch, d.Position, map, ThingPlaceMode.Near);
                 Pawn eel = PitBiomes.NightNow() ? Nearest(map, Eel, d.Position, EelSees) : null;
                 if (eel != null && eel.mindState != null && eel.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true))
-                    Messages.Message("A clutch of ripe eggs fell from an egg tree to " + d.LabelShort + ", and a brood eel saw it happen. It is coming for them.", new LookTargets(eel), MessageTypeDefOf.ThreatSmall, false);
+                    Messages.Message("A clutch of ripe eggs fell from an egg tree to " + d.LabelShort + ", and a brood oviraptor saw it happen. It is coming for them.", new LookTargets(eel), MessageTypeDefOf.ThreatSmall, false);
                 else if (!mem.toldEggs)
                     Messages.Message("A clutch of ripe eggs has fallen from an egg tree to " + d.LabelShort + ". Each tree drops its ripe ones once, to whoever stands under it.", new LookTargets(clutch), MessageTypeDefOf.PositiveEvent, false);
                 mem.toldEggs = true;

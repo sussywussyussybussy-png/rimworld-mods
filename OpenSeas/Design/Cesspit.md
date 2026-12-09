@@ -4968,3 +4968,18 @@ come and go, and they all burst out at once when one is hurt (Alarm). The helmet
 that hangs by a porthole in the sunken diving bells and comes out at night to hunt divers (still the night hunter; Venom). The
 porthole octopus is a porthole jumping spider that looks out of old helmets with its two great front eyes and jumps closer to
 divers to look at them (Curious). The bell ringer, a grouper, keeps its body and now numbs with its knock (Numb).
+
+### Redesign 76 (9 Dec), the egg orchard
+
+Three of the egg orchard's seven were copies of kinds found elsewhere, and are now new animals with new ways. The pruner crab is
+a pruner crossbill, a brick-red finch whose crossed bill snips the dead eggs off the trees, tame enough to sit on a diver's hand
+(Curious). The brood eel is a brood oviraptor, the feathered dinosaur named "egg thief" by people who found one lying over a nest
+it was really keeping warm: it lies over the fallen eggs by night, and still goes for whoever takes them (PitOrchard; the
+message and the bottle letter now say so), spreading its barred arms wide when hurt (Dazzle). The egg warden is an egg warden
+bush dog, a low red-brown wild dog that patrols the orchard by night with its pack, still the night hunter. Ways for the
+others: the egg thief Alarm, the nursemaid shrimp Mend, the hatchlings Shy (they still grow into anything); the egg mother has
+none, her laying being her way.
+
+Also this round: the drowned library's archivist, made a giant anteater in redesign 73, turned out to repeat the chemist's
+apothecary anteater. It is now an archivist orangutan, an old cheek-padded ape that carries fallen books about in its long
+arms all day, and takes hold and does not let go when cornered (Grip, as before).

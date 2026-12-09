@@ -7977,8 +7977,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Archivist</defName>
-    <label>archivist giant anteater</label>
-    <description>A big shaggy grey animal with a long tube of a snout, a black stripe edged in white running back over its shoulder, a huge bushy flag of a tail, and great curled fore-claws that it walks on its knuckles to keep sharp. It walks the drowned library's aisles by day, slowly, and where a book has fallen it noses it up onto its back, where its kind carry their young, and carries it a long way, and puts it down somewhere else; nobody has worked out where it thinks they go. It is gentle, but cornered it rears up on its hind legs and hugs with those claws, and that kills.\n\nFound nowhere but the cesspit. Dark meat with a sour, ant-eaten taste.</description>
+    <label>archivist orangutan</label>
+    <description>An old male ape, very big, with long shaggy orange-red hair, great flat cheek pads framing a dark bare face, a sagging throat sac and arms so long its hands reach its ankles. It walks the drowned library's aisles by day, slowly, and where a book has fallen it picks it up and turns it over and carries it, sometimes all day, and puts it down somewhere else; nobody has worked out where it thinks they go. It is gentle and patient, but it is stronger than five men, and if it is cornered it takes hold, and does not let go.\n\nFound nowhere but the cesspit. Dark meat; few will eat it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Archivist</texPath>
     </graphicData>
@@ -8529,8 +8529,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PrunerCrab</defName>
-    <label>pruner crab</label>
-    <description>A pale long-legged crab with claws like garden shears, that climbs the egg trees by day and snips off the eggs that have gone grey, one by one, and drops them to the silt. It is very careful with the others.\n\nFound nowhere but the cesspit. The leg meat comes out in long white ropes. Found nowhere but the egg orchard, below the unbottom.</description>
+    <label>pruner crossbill</label>
+    <description>A stocky finch, the male brick-red, the female olive, with dark wings barred twice in white, a short forked tail and a heavy bill whose tips cross over each other like a pair of shears. Its kind use that bill to prise seeds out of cones; these go over the egg orchard's trees by day in little parties, calling to each other, and wherever an egg has gone grey and dead on its stalk they snip it off and drop it, so that the trees are kept clean. They are not afraid of people at all, and will come to see what a diver is doing, and sit on a held-out hand.\n\nFound nowhere but the cesspit. Tiny; eaten whole, roasted.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrunerCrab</texPath>
     </graphicData>
@@ -8553,8 +8553,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BroodEel</defName>
-    <label>brood eel</label>
-    <description>A pale eel with soft red bands, that coils itself around a branch of eggs at night and keeps them warm, and will not be moved. It bites anyone who touches the eggs, and then it coils back round them as if nothing had happened.\n\nFound nowhere but the cesspit. Fatty and mild, good smoked. Found nowhere but the egg orchard, below the unbottom.</description>
+    <label>brood oviraptor</label>
+    <description>A dinosaur the size of a man lying down, all feathers: cream barred with rust-red, a fan of tail feathers, feathered arms it can spread like wings, a long neck and a short deep head with a tall rounded blue-grey crest and a toothless beak like a parrot's. Its name means egg thief, which it is not: it was named by people who found it lying over a nest and thought it was stealing the eggs, when it was keeping them warm. These lie over the egg orchard's fallen eggs by night with their arms spread over them, and if a diver takes one they rise up, spread the arms wide to show the barred feathers, and go for the thief with that beak.\n\nFound nowhere but the cesspit. Tastes like a large and stringy chicken.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BroodEel</texPath>
     </graphicData>
@@ -8565,8 +8565,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggWarden</defName>
-    <label>egg warden</label>
-    <description>A big grey shark with a pale whorl on each cheek like a thumbprint, that patrols the rows of the egg orchard at night and kills whatever is near the eggs. In the morning it is gone, and the eggs it was guarding are bigger.\n\nFound nowhere but the cesspit. Dense meat that needs a long soak; worth it. Found nowhere but the egg orchard, below the unbottom.</description>
+    <label>egg warden bush dog</label>
+    <description>A wild dog built low and heavy, like a badger on a dog's frame: short legs, a long body, dark red-brown shading to near black below and behind, a short blunt muzzle, small round ears and a short bushy tail. Its kind hunt in packs, keeping in touch in the undergrowth with high whistles; these patrol the egg orchard by night, two or three together, and whatever comes near the eggs they hunt, divers too, one from in front and the others from the sides.\n\nFound nowhere but the cesspit. Dark meat; tough.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggWarden</texPath>
     </graphicData>
