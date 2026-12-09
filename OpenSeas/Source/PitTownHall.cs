@@ -36,6 +36,11 @@
 //    bunting goes up across the square and the drowned town holds its fete: every awake diver on the layer joins in,
 //    PartyJoy recreation and PartyFood off the trestle tables, and OS_PitThought_Fete (stage 0, +3; stage 1, +5, "a
 //    proper do", when PartyCrowd or more divers are there to share it).
+//  - The chain-of-office whale (round 1007). The first time in a dive a standing diver comes within WhaleReach of it
+//    (chainSeen), the whale goes over the town hall with its great gold chain of office swinging, and every notice in
+//    the porch comes loose: every diver on the layer catches one and reads it out (Pick, the log, NoticeJoy,
+//    OS_PitThought_NoticeRead, and they count as having read one, postedBy, so they can wind the clock). And the mayor
+//    shark, seeing the chain, takes off its hat: every mayor shark on the layer stops hunting (RecoverFromState).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -103,6 +108,7 @@ namespace OpenSeas
             if (!mem.ribbonCut) Ribbon(map, mem);
             if (!mem.minutesRead) Minutes(map, mem);
             if (!mem.buntingParty && GenLocalDate.HourOfDay(map) == PartyHour) Fete(map, mem);
+            if (!mem.chainSeen) ChainWhale(map, mem);
             if (!mem.clockWound) WindClock(map, mem, boards);
             else Strike(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -117,6 +123,41 @@ namespace OpenSeas
                 mem.noticeNear.Remove(p.thingIDNumber);
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the chain-of-office whale (round 1007)
+        static void ChainWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.chainSeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.noticesRead.Contains(What(i));
+                    if (isNew) log.noticesRead.Add(What(i));
+                    if (!mem.postedBy.Contains(p.thingIDNumber)) mem.postedBy.Add(p.thingIDNumber);
+                    read.Add(p.LabelShort + " read out " + What(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += NoticeJoy;
+                    PitThoughts.Give(p, "OS_PitThought_NoticeRead");
+                }
+                int hats = 0;
+                foreach (Pawn m in PitLido.Alive(map, MayorDef))
+                {
+                    try { if (m.MentalState != null) { m.MentalState.RecoverFromState(); hats++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.ChainWhale: " + e, 81224275); } catch { } }
+                    MoteMaker.ThrowText(m.DrawPos, map, "*doffs its hat*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*clink... clink...*", 6f);
+                Messages.Message("The chain-of-office whale went over the drowned town hall, slow and grand, with its great gold chain of office swinging under it, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : "") + (hats > 0 ? " And the mayor shark, seeing the chain go over, took off its hat and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
