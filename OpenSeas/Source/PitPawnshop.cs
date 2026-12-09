@@ -9,6 +9,10 @@
 //    not redeemed yet if any (PitLog.pledgesRedeemed), and redeems it, with nothing, since nobody is there to pay, and
 //    takes it down and holds it a moment, and puts it back for whoever pawned it. RedeemJoy recreation and
 //    OS_PitThought_Redeemed (+3).
+//  - THE GRILLE (round 961). A diver at the counter (within GrilleReach) is behind the brass grille, and anything hunting
+//    that comes within GrilleBite of them puts its teeth into the grille instead: CLANG, and it hangs off the brass,
+//    stunned for GrilleStun ticks. Each hunter only once every GrilleCool ticks (grilleBit), so a diver can stand there a
+//    while but not for ever.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +27,8 @@ namespace OpenSeas
         public const string Key = "Pawnshop", CounterDef = "OS_PitFeature_PawnCounter", Floor = "OS_PitPawnshopBoards", WhaleDef = "Fish_Pit_PledgeWhale";
         public const float Reach = 2f, RedeemJoy = 0.15f;
         public const int CounterLooks = 2;
+        public const float GrilleReach = 1.5f, GrilleBite = 2.5f;
+        public const int GrilleStun = 240, GrilleCool = 1500;
 
         // "what was pawned|by whom, and why": sixteen pledges on the shelves that nobody ever came back for.
         public static readonly string[] Pledges =
@@ -58,6 +64,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
             if (counters.Count == 0) return;
+            Grille(map, mem, counters);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.redeemedBy.Contains(p.thingIDNumber)) continue;
@@ -92,6 +99,35 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Redeemed");
             MoteMaker.ThrowText(counter.DrawPos, map, "*redeemed*", 5f);
             Messages.Message(p.LabelShort + " stood at the counter of the drowned pawnshop and found a pledge in the broker's ledger that was never redeemed: " + What(i) + ", " + Why(i) + ". " + p.LabelShort + " took it down from the shelf and held it a while, and wrote REDEEMED across the ticket, and put it back for whoever pawned it, in case they come." + (isNew ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the grille (round 961)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void Grille(Map map, PitMapMemory mem, List<Thing> counters)
+        {
+            List<Pawn> behind = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && Near(counters, p.Position, GrilleReach) != null) { if (behind == null) behind = new List<Pawn>(); behind.Add(p); }
+            if (behind == null) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(a)) continue;
+                int last;
+                if (mem.grilleBit.TryGetValue(a.thingIDNumber, out last) && now - last < GrilleCool) continue;
+                Pawn d = null;
+                for (int i = 0; i < behind.Count; i++) if (behind[i].Position.InHorDistOf(a.Position, GrilleBite)) { d = behind[i]; break; }
+                if (d == null) continue;
+                mem.grilleBit[a.thingIDNumber] = now;
+                try { if (a.stances != null) a.stances.stunner.StunFor(GrilleStun, d, false, false); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.Grille: " + e, 81224243); } catch { } }
+                MoteMaker.ThrowText(a.DrawPos, map, "*CLANG*", 4f);
+                Messages.Message("Something hunting came for " + d.LabelShort + " at the counter of the drowned pawnshop, and got the brass grille in its teeth instead, as a good many people must once have wanted to, and hung there off it, stunned.", new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

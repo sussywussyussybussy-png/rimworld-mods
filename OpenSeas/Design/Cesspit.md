@@ -202,10 +202,10 @@ What it means for the build:
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
     the drowned fire station (950, built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; 953 the hose: a hose squid near a diver with something hunting close washes the hunter back the length of an engine, stunned; 954 the ember: a diver who stays by an ember cuttle warms their hands at it; 955 up the ladder: a diver at an engine when something hunts them climbs out of reach; 956 the hydrant: a diver turns a hydrant crab on and the floor round it floods, and what hunts wades slow through it; 957 the helmet and the buckets: a helmet jelly settles on a diver's head (brave as the watch), and divers round a bucket snail pass it down the line; 958 the engine whale goes out through the station as an engine to a call, and every diver thanks a rescue from a page in its wake;
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
-    **the drowned pawnshop** (960, being built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; still to come: three brass balls over the door gone green, a counter with a brass grille,
+    **the drowned pawnshop** (960, being built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille: a diver at the counter is behind the brass grille, and what hunts them bites the brass instead and hangs off it, stunned, though not more than once in a while; still to come: three brass balls over the door gone green, a counter with a brass grille,
     shelves to the ceiling of things pledged and never redeemed, each with a pledge ticket tied on with string, and the broker's ledger
     open on the counter; by day ticket crabs, a ledger snail, and a three-ball jelly like the sign over the door; by night a grille eel,
-    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: the grille, which nothing reaches through; the broker shark, which values whatever it hunts and leaves a diver
+    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: the broker shark, which values whatever it hunts and leaves a diver
     who is worth too little to bother with; the ledger snail, which shows what became of the one who pawned a thing; the back room; the
     three-ball jelly, which juggles; the pledge whale; finished at 969 when all sixteen are redeemed, and something redeemed for home).
     Strike as built and add more.
@@ -1203,6 +1203,8 @@ What it means for the build:
 - Redeemed for home: whatever the last pledge was, a thing that belonged to somebody and is going home at last.
 - The unredeemed: a diver who redeems a pledge sometimes hears, very faintly, the shop bell over the door, as if someone has come back for it.
 - The broker's scales: weighing a diver's catch on the counter scales gives its true worth, and the broker shark leaves anyone who knows it.
+- The night bell: a bell-pull by the side door for after-hours pledges; a diver who pulls it at night calls the broker shark away from whoever it is hunting.
+- The pledge book: a page torn from the ledger, carried home, that lists what the colony itself might one day pawn.
 
 ## Done
 
@@ -3261,4 +3263,9 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Rare: pledge whale.
   - Descriptions were fixed to match the art.
 - A pledge redeemed: a diver at the counter for CounterLooks (2) looks, once a dive each (mem.pawnNear and redeemedBy), redeems one of 16 Pledges, preferring ones the colony has not redeemed yet (PitLog.pledgesRedeemed). They get RedeemJoy and OS_PitThought_Redeemed (+3), and the count of 16 shows.
+- Not tested in the game.
+
+### Round 961, the drowned pawnshop, the grille
+- `PitPawnshop.Grille`: a diver within GrilleReach (1.5) of a counter is behind the brass grille. Any hunter that comes within GrilleBite (2.5) of them bites the grille instead and is stunned for GrilleStun (240) ticks. "*CLANG*" and a message.
+- Each hunter is stopped only once every GrilleCool (1500) ticks (mem.grilleBit, saved as osGrilleBit), so standing at the counter buys time but is not a fortress. ErrorOnce 81224243.
 - Not tested in the game.
