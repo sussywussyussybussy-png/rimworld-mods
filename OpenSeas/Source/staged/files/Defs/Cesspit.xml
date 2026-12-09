@@ -22796,6 +22796,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <!-- round 1080: the drowned ropewalk (PitRopewalk) -->
+  <HediffDef>
+    <defName>OS_PitBundled</defName>
+    <label>bundled</label>
+    <description>A twine jelly in the drowned ropewalk bound up everything this one carries in neat tight bundles, so it all sits snug and they can carry a great deal more. The twine will work loose in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.82, 0.7, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>40</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_SpunAYarn</defName>
     <durationDays>1</durationDays>

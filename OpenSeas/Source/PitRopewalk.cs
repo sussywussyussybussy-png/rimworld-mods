@@ -16,6 +16,10 @@
 //    OS_PitThought_SpunAYarn (+2), and every other awake colonist within YarnHear of them hears it, YarnJoy recreation
 //    and OS_PitThought_HeardAYarn (+2). (The stage teaches Social by performing; this is the shared tale.)
 //    ErrorOnce 81224339.
+//  - Bundled (round 1082). By day a diver who comes within BindReach of a twine jelly, once a dive each (boundBy), has
+//    its trailing twine wind round everything they carry and bind it into neat tight bundles, the way a carrier ties
+//    up parcels, so it all sits snug and they can carry far more: OS_PitBundled for a good while (CarryingCapacity
+//    +BindCarry, in the hediff). Long enough to bring a full load home. ErrorOnce 81224340.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -30,6 +34,8 @@ namespace OpenSeas
         public const int LayLooks = 2;
         public const string YarnDef = "Fish_Pit_HempCrab";
         public const float YarnReach = 1.9f, YarnHear = 8f, YarnXp = 1000f, YarnJoy = 0.08f;
+        public const string BindDef = "Fish_Pit_TwineJelly", BundledDef = "OS_PitBundled";
+        public const float BindReach = 1.9f;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -64,6 +70,8 @@ namespace OpenSeas
             {
                 try { Yarn(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Yarn: " + e, 81224339); } catch { } }
+                try { Bind(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Bind: " + e, 81224340); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
             if (def == null) return;
@@ -108,6 +116,26 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(c.DrawPos, map, "*and then, you'll never guess*", 4f);
                 Messages.Message(p.LabelShort + " fell in beside a hemp crab at the top of the drowned ropewalk, feeding out yarn and walking slowly backwards down the walk in time with it, the way the spinners went, and the way the spinners did, started spinning a yarn as they went, a long one, that went on as long as the walk." + (heard.Count > 0 ? " " + heard.ToCommaList(true) + (heard.Count == 1 ? " was" : " were") + " near enough to hear every word of it." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- bundled (round 1082)
+        static void Bind(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(BundledDef);
+            if (hd == null) return;
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.boundBy.Contains(p.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, BindDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, BindReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.boundBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(j.DrawPos, map, "*tied up neat*", 4f);
+                Messages.Message("A twine jelly drifted past " + p.LabelShort + " in the drowned ropewalk, and its long brown threads wound round everything " + p.LabelShort + " was carrying and bound it all up in neat tight bundles, the way the carrier ties up parcels at the ropewalk gate, so it all sits snug. " + p.LabelShort + " can carry a great deal more, for a good while: long enough to bring a full load home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
