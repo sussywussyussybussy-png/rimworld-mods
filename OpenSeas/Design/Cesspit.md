@@ -4876,3 +4876,12 @@ with a massive hooked bill, that walks the road by day tearing at what the levia
 carcass, divers too (still a hunter of divers); cornered, it spits a jet of reeking stomach oil (Ink). The pilotfish
 school scatters (Alarm), the remora comes to see if you are big enough to ride (Curious), the giant spider crab leaves a
 long leg behind (Shed), the black swallower does not let go (Grip); the leviathan's way is the hunt.
+
+### Redesign 68 (9 Dec), the hollow moon
+
+The moon sea spider, a copy of the giant sea spider, is now the silver moonrat: a rat-shaped gymnure, white-faced and
+silver-grey with a long naked tail, whose footprints and tail-drag cross the dust like stitches; it smells of onions,
+and frightened, enough to make eyes water (Ink). The crater crab is now the crater lugworm: a fat red-gilled worm in a
+U-burrow under the dust, a crater at its head end and a coil of cast at its tail; pull it by the tail and you get the
+tail (Shed). The dust bear dries into a barrel and waits it out (ShellUp), the moon jelly's sting numbs (Numb), the
+moonfish rises to see what you are (Curious), the earthshine fish glows bright as the earth (Dazzle).

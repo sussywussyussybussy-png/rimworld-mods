@@ -9456,3 +9456,52 @@ def bone_giant_petrel(p, side):
         p.part([(-0.015, 0.27), (-0.012, 0.36), (0.012, 0.36), (0.015, 0.27)], tube_c, rim=0.0)
         for s in (-1, 1): p.eye(s * 0.05, 0.22, 0.012, C('201c18'))
 make('Fish_Pit_BoneScorpion', bone_giant_petrel, 0.75)
+
+# ------------------------------------------------------------------ redesign 68 (9 Dec): the hollow moon
+def silver_moonrat(p, side):
+    # a moonrat (a gymnure, a hedgehog without spines): rat-shaped, a long pointed white face and forequarters, a silver-
+    # grey body, small round bare ears, little dark eyes, a long naked scaly tail; stubs
+    grey, white, tail, ear, dark = C('9a9aa0'), C('eeeeec'), C('c8b4b0'), C('d8c4c4'), C('5a5a60')
+    if side:
+        stubs(p, [(-0.12, 0.1), (0.1, 0.1)], [(-0.06, 0.095), (0.15, 0.095)], dark, (0.03, 0.03))
+        p.part(tube([(-0.22, 0.04), (-0.42, 0.06), (-0.62, 0.02)], [0.035, 0.022, 0.008]), tail,
+               lambda d, p: [p.line([(x, 0.03), (x, 0.07)], C('a08c88'), 2, d) for x in (-0.28, -0.36, -0.44, -0.52)], rim=0.008)
+        merged(p, [lambda e: ell(-0.04, 0.0, 0.2 - e, 0.1 - e), lambda e: ell(0.17, -0.02, 0.09 - e, 0.07 - e),
+                   lambda e: tube([(0.2, -0.01), (0.34, 0.01)], [0.05 - e, 0.02 - e])], grey, None)
+        p.part([(0.02, -0.09), (0.14, -0.09), (0.25, -0.04), (0.35, 0.01), (0.22, 0.05), (0.04, 0.09), (0.08, 0.0)], white, rim=0.0)
+        p.part(ell(0.13, -0.1, 0.03, 0.03), ear, rim=0.006)
+        p.dot(0.35, 0.01, 0.012, C('3a3030'))
+        p.eye(0.2, -0.04, 0.011, C('101010'))
+    else:
+        stubs(p, [(-0.09, -0.1), (0.09, -0.1), (-0.09, 0.08), (0.09, 0.08)], [], dark, (0.035, 0.03))
+        p.part(tube([(0, -0.18), (0.03, -0.4), (0.0, -0.62)], [0.035, 0.022, 0.008]), tail, rim=0.008)
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.19 - e), lambda e: ell(0, 0.17, 0.07 - e, 0.09 - e),
+                   lambda e: tube([(0, 0.2), (0, 0.34)], [0.045 - e, 0.015 - e])], grey, None)
+        p.part([(-0.08, 0.06), (-0.06, 0.2), (-0.015, 0.34), (0.015, 0.34), (0.06, 0.2), (0.08, 0.06)], white, rim=0.0)
+        for s in (-1, 1):
+            p.part(ell(s * 0.07, 0.16, 0.03, 0.03), ear, rim=0.006)
+            p.eye(s * 0.035, 0.22, 0.01, C('101010'))
+        p.dot(0, 0.34, 0.012, C('3a3030'))
+make('Fish_Pit_MoonSpider', silver_moonrat, 0.65)
+
+def crater_lugworm(p, side):
+    # a lugworm: a fat soft worm, thick and sandy-pink at the head end, a middle ringed and tufted each side with red
+    # feathery gills, a thin sand-filled tail; dusted moon-grey
+    head, mid, tailc, gill, ring = C('b8a098'), C('a88c88'), C('a8a098'), C('c83a3a'), C('8a7470')
+    if side:
+        p.part(tube([(-0.08, 0.02), (-0.28, 0.04), (-0.46, 0.02)], [0.06, 0.045, 0.035]), tailc,
+               lambda d, p: [p.line([(x, 0.0), (x, 0.07)], ring, 2, d) for x in (-0.2, -0.28, -0.36, -0.42)], rim=0.01)
+        p.part(tube([(0.3, 0.0), (0.1, -0.02), (-0.1, 0.02)], [0.085, 0.09, 0.07]), head,
+               lambda d, p: [p.line([(x, -0.07), (x, 0.08)], ring, 2, d) for x in (0.2, 0.12, 0.04, -0.04)], rim=0.012)
+        for x in (0.14, 0.08, 0.02, -0.04, -0.1):
+            p.dot(x, -0.08, 0.022, gill)
+        p.part(ell(0.33, 0.0, 0.035, 0.04), C('c8aaa0'), rim=0.008)
+    else:
+        p.part(tube([(0.0, -0.08), (0.02, -0.28), (0.0, -0.46)], [0.06, 0.045, 0.035]), tailc,
+               lambda d, p: [p.line([(-0.05, y), (0.05, y)], ring, 2, d) for y in (-0.2, -0.28, -0.36, -0.42)], rim=0.01)
+        for y in (0.14, 0.08, 0.02, -0.04, -0.1):
+            for s in (-1, 1): p.dot(s * 0.1, y, 0.022, gill)
+        p.part(tube([(0, 0.3), (0, 0.1), (0, -0.1)], [0.085, 0.09, 0.07]), head,
+               lambda d, p: [p.line([(-0.08, y), (0.08, y)], ring, 2, d) for y in (0.2, 0.12, 0.04, -0.04)], rim=0.012)
+        p.part(ell(0, 0.33, 0.04, 0.035), C('c8aaa0'), rim=0.008)
+make('Fish_Pit_CraterCrab', crater_lugworm, 0.55)

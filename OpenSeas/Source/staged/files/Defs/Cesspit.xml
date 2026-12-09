@@ -6237,8 +6237,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MoonSpider</defName>
-    <label>moon sea spider</label>
-    <description>A silver sea spider with a thread of a body and eight long legs. By day it stalks over the grey dust of the hollow moon, leaving a line of tracks like stitches.\n\nFound nowhere but the cesspit. Little meat, and it tastes faintly of metal.</description>
+    <label>silver moonrat</label>
+    <description>A rat-shaped animal, though it is kin to the hedgehog, not the rat: a long pointed white face and forequarters, a silver-grey body, small round bare ears, little dark eyes and a long naked scaly tail. By day it noses over the hollow moon's dust after the small things buried in it, and where it goes it leaves a line of little footprints with the drag of its tail running through them, like stitches across the grey. It smells strongly of onions all the time, and when it is frightened, much more strongly: enough to make eyes water across a room.\n\nFound nowhere but the cesspit. Pale, sweet meat under the smell; soaked overnight, the smell goes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonSpider</texPath>
     </graphicData>
@@ -7857,8 +7857,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CraterCrab</defName>
-    <label>crater crab</label>
-    <description>A grey crab the colour of moon dust, with a shell pitted like the hollow moon's floor, that digs a little crater of its own by day and sits in the middle of it, waiting for something to roll in.\n\nFound nowhere but the cesspit. Sweet, a little dusty; rinse it twice.</description>
+    <label>crater lugworm</label>
+    <description>A fat soft worm as long as a hand, thick and sandy-pink at the head end, its middle ringed and tufted on each side with red feathery gills, its thin tail packed with dust. It lives in a burrow bent in a U under the hollow moon's dust and eats its way along it: the dust above its head slumps down into a neat little crater, and at the other end it backs up and leaves a coil of cast. A whole stretch of the hollow moon is pitted with craters and coils, two to a worm. Pull one out by the tail and you get the tail.\n\nFound nowhere but the cesspit. Fishermen dig them for bait; cooked, gritty however well they are cleaned.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CraterCrab</texPath>
     </graphicData>

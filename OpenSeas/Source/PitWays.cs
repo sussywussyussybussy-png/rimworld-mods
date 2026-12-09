@@ -606,6 +606,14 @@ namespace OpenSeas
             { "Fish_Pit_Remora", Curious },                  // it comes to see if you are big enough to ride
             { "Fish_Pit_SpiderCrab", Shed },                 // it leaves a long leg behind
             { "Fish_Pit_BlackSwallower", Grip },             // it swallows, and does not let go
+            // redesign 68 (9 Dec): the hollow moon (the moon sea spider and the crater crab, copies of the giant sea spider and
+            // the coral-backed crab, are now a silver moonrat and a crater lugworm; the rest kept)
+            { "Fish_Pit_MoonSpider", Ink },                  // a reek of onions that makes eyes water
+            { "Fish_Pit_DustBear", ShellUp },                // it dries up into a barrel and waits it out
+            { "Fish_Pit_CraterCrab", Shed },                 // pull it by the tail and you get the tail
+            { "Fish_Pit_MoonJelly", Numb },                  // its sting numbs
+            { "Fish_Pit_Moonfish", Curious },                // it rises to see what you are
+            { "Fish_Pit_Earthshine", Dazzle },               // it glows blue and white, bright as the earth
         };
 
         public static int Of(Thing t)

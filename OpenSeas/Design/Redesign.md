@@ -416,6 +416,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - oystercatcher (a shorebird that cuts clams open): pearl oystercatcher (pearl beds)
 - springhare (a hopping rodent built like a little kangaroo): glass springhare (prism caves)
 - giant petrel (a scavenging seabird; the drayman lammergeier is the vulture, a different body): bone giant petrel (leviathan's road)
+- moonrat (a gymnure: a hedgehog without spines, rat-shaped; the bun hedgehog and pin tenrec are spiny): silver moonrat (hollow moon)
+- lugworm (a burrowing bristle worm): crater lugworm (hollow moon)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -499,11 +501,11 @@ a real animal of a different species is kept but given ways and attacks of its o
 
 - shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp (done, redesign 60) are remade.
 - starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish (done, redesign 64), rust star are remade.
-- sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider are remade.
+- sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider (done, redesign 68: a silver moonrat) are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid (done, redesign 65: a glass springhare) are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice (done, redesign 61),
-  crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
+  crater (done, redesign 68), pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
   turnkey crab are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
@@ -553,7 +555,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the prism caves (redesign 65, 9 Dec): prism mantis shrimp (Shock: the punch), prism parrotfish (ShellUp: its slime cocoon), mandarinfish (Curious), comb jelly (Dazzle), glass springhare (Shy; was the glass squid, a copy of the firefly squid; out of the sperm whale's diet, the humboldt squid in its place), crystal jelly (Zap)
 - [x] the fossil bed (redesign 66, 9 Dec; all kept, the first of their kinds): trilobite (ShellUp: rolls up), feather star (Shed: an arm), cladoselache (Curious), mosasaur (Grip), xiphactinus (none: the hunt), leedsichthys (Shy)
 - [x] the leviathan's road (redesign 67, 9 Dec): bone giant petrel (Ink: spits stomach oil; was the bone sea scorpion, a copy of the ironclaw; still takes divers), pilotfish (Alarm), remora (Curious), leviathan (none: the hunt), giant spider crab (Shed: a leg), black swallower (Grip)
-- [ ] the hollow moon: moon sea spider, dust bear, crater crab, moon jelly, moonfish, earthshine fish
+- [x] the hollow moon (redesign 68, 9 Dec): silver moonrat (Ink: a reek of onions; was the moon sea spider, a copy of the giant sea spider), dust bear (ShellUp: dries into a barrel), crater lugworm (Shed: the tail; was the crater crab), moon jelly (Numb), moonfish (Curious), earthshine fish (Dazzle; still glows and sparkles)
 - [ ] the black maw: maw newt, tooth cleaner, tongue-biter, black gulper, viperfish, tooth hermit
 - [ ] the drowned sky: sky ray, featherfin, cloud whale, storm eel, rain jelly, owlfish
 - [ ] the beating heart: bloodworm, pulse crab, corpuscle, heart jelly, vein eel, white cell
