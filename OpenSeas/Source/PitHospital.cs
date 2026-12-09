@@ -28,6 +28,12 @@
 //    not start to hunt anyone (OffDuty, a per-pair skip in PitHunt); and the first time that hour comes in the dive
 //    (offDutyDone), every night sister that is hunting gives it up and goes off down the ward. Nobody who did not read
 //    the chart knows the hour, so she keeps it only once it is known.
+//  - VISITING HOURS (round 985). Every afternoon at VisitHour the hospital is full of visitors for an hour, the drowned
+//    ones, in their Sunday coats, with flowers and paper bags, and nothing on the layer starts to hunt anyone while they
+//    are there (Visiting, a hush in PitHunt). A bell goes at the start of it, once a dive (visitBell). A diver who sits by
+//    a ward bed in visiting hours, once a dive each (visitedBy), has somebody come and sit with them, one of Visitors, as
+//    though they were the patient: VisitJoy recreation, OS_PitThought_Visited (+3), and the paper bag of fruit left on
+//    the locker, VisitFruit berries.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -50,6 +56,19 @@ namespace OpenSeas
         public const string ThermoDef = "Fish_Pit_ThermometerSnail";
         public const float ThermoReach = 2f;
         public const int OffFrom = 1, OffTo = 4, OffUntil = 6;
+        public const int VisitHour = 15, VisitFruit = 6;
+        public const float VisitJoy = 0.15f;
+        public static readonly string[] Visitors =
+        {
+            "an old man in a bowler hat, who talked about the weather and held their hand",
+            "a woman with a bunch of daffodils, who said they were looking better already",
+            "two little boys who were told not to sit on the bed and sat on the bed",
+            "a vicar, who read them the cricket scores",
+            "a girl with a plait who had brought her homework to show them",
+            "a large woman with a larger handbag, who straightened everything on the locker",
+            "a young man who did not know what to say and brought a jigsaw",
+            "somebody's grandmother, who knitted the whole hour and left them the scarf"
+        };
 
         // "who was in the bed|what they were in for": sixteen patients the water kept.
         public static readonly string[] Patients =
@@ -88,6 +107,7 @@ namespace OpenSeas
             Screens(map, mem, beds);
             LooksInOnThem(map, mem, beds);
             BindUp(map, mem);
+            if (GenLocalDate.HourOfDay(map) == VisitHour) VisitingHours(map, mem, beds);
             if (mem.offDutyAt < 0) ReadTheChart(map, mem, beds);
             else if (!mem.offDutyDone) GoesOff(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -154,6 +174,47 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- visiting hours (round 985)
+        public static bool Visiting(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            return GenLocalDate.HourOfDay(map) == VisitHour;
+        }
+
+        static void VisitingHours(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            if (!mem.visitBell)
+            {
+                mem.visitBell = true;
+                Messages.Message("A handbell went in the drowned cottage hospital: visiting hours. And the wards filled, softly, with visitors, the drowned ones, in Sunday coats, with flowers and paper bags, and sat down by the beds, and nothing down there will start on anybody until the hour is over.", MessageTypeDefOf.PositiveEvent, false);
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.visitedBy.Contains(p.thingIDNumber)) continue;
+                Thing bed = Near(beds, p.Position, Reach);
+                if (bed == null) continue;
+                mem.visitedBy.Add(p.thingIDNumber);
+                string who = Visitors[Rand.Range(0, Visitors.Length)];
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += VisitJoy;
+                PitThoughts.Give(p, "OS_PitThought_Visited");
+                try
+                {
+                    ThingDef fruit = DefDatabase<ThingDef>.GetNamedSilentFail("RawBerries");
+                    if (fruit != null)
+                    {
+                        Thing bag = ThingMaker.MakeThing(fruit);
+                        bag.stackCount = VisitFruit;
+                        GenPlace.TryPlaceThing(bag, bed.Position, map, ThingPlaceMode.Near);
+                    }
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.VisitingHours: " + e, 81224260); } catch { } }
+                MoteMaker.ThrowText(p.DrawPos, map, "*a visitor*", 4f);
+                Messages.Message(p.LabelShort + " sat down by a bed in the drowned cottage hospital in visiting hours, and somebody came and sat with them as if they were the patient: " + who + ". When the bell went for the end of the hour they left a paper bag of fruit on the locker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- off duty (round 984)
