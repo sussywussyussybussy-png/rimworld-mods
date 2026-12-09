@@ -253,6 +253,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - cicada: cymbal cicada (park)
 - lion: tuba lion (park; the blackout jaguar is the other big cat)
 - parasaurolophus (a hadrosaur): euphonium parasaurolophus (park)
+- woodpecker (a clinging bird, bill first): jack woodpecker (exchange)
+- velvet worm (onychophoran, many stub legs, slime cords): cord velvet worm (exchange)
+- jerboa (a hopping rodent, huge ears, long tufted tail): bakelite jerboa (exchange)
+- kinkajou (a gripping-tailed tree mammal): dial kinkajou (exchange)
+- nightjar (a flat mottled night bird): lamp nightjar (exchange)
+- serval (a tall spotted cat, huge ears): party-line serval (exchange)
+- macrauchenia (a long-necked, trunk-nosed litoptern): trunk-call macrauchenia (exchange)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -306,7 +313,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned chemist's shop** (redesign 26, 9 Dec): PillCrab is a pill hamster (your weight and your fortune; Brood), CarboyJelly a carboy lacewing (in a pool of colour; Dazzle), CoughDropSnail a cough-drop dormouse (a clear head; Shy), LeechSquid a leech mongoose (the leech; Curious), PestleCuttle a pestle kiwi (ground down; Alarm), PoisonShark a poison komodo (the hunter; Venom), ApothecaryWhale an apothecary anteater (the right drawer; none)
 - [x] **the drowned tailor's shop** (redesign 27, 9 Dec): PinCrab is a pin tenrec (pinned by its shadow; Spines), TapeJelly a tape-measure bird-of-paradise (taking their measurements; Dazzle), ThimbleSnail a thimble chinchilla (a thimble; Shed), ShearsSquid a shears tailorbird (a seam; Mend), ChalkCuttle a chalk platypus (a chalk line; Venom), NeedleShark a needle hornet (the hunter; Numb), BoltWhale a bolt merino (unrolling; none)
 - [x] **the drowned bandstand** (redesign 28, 9 Dec): CornetCrab is a cornet goose (a fanfare; Alarm), SheetMusicJelly a sheet-music butterfly (sheet music; Shy), BenchSnail a park-bench wombat (a plaque; ShellUp), BatonSquid a baton mantis (a praying mantis; in time; Curious), CymbalCuttle a cymbal cicada (the crash; Shed), TubaShark a tuba lion (the hunter, oom-pah; Grip), EuphoniumWhale a euphonium parasaurolophus (the song; none)
-- [ ] **the drowned telephone exchange** (Exchange): JackCrab (jack crab), CordJelly (cord jelly), BakeliteSnail (bakelite snail), DialSquid (dial squid), LampCuttle (lamp cuttle), PartyLineShark (party-line shark), TrunkCallWhale (trunk-call whale)
+- [x] **the drowned telephone exchange** (redesign 29, 9 Dec): jack woodpecker (Alarm), cord velvet worm (Grip), bakelite jerboa (Shy), dial kinkajou (Curious), lamp nightjar (Dazzle), party-line serval (hunter, Leech), trunk-call macrauchenia (rare).
 - [ ] **the drowned printing works** (Printworks): TypeCrab (type crab), InkJelly (ink jelly), GalleySnail (galley snail), PressSquid (press squid), ProofCuttle (proof cuttle), GuillotineShark (guillotine shark), BroadsheetWhale (broadsheet whale)
 - [ ] **the drowned waxworks** (Waxworks): WickCrab (wick crab), DripJelly (drip jelly), SealSnail (seal snail), MouldSquid (mould squid), LikenessCuttle (likeness cuttle), CurtainShark (curtain shark), EffigyWhale (effigy whale)
 - [ ] **the drowned fire station** (FireStation): HydrantCrab (hydrant crab), HelmetJelly (helmet jelly), BucketSnail (bucket snail), HoseSquid (hose squid), EmberCuttle (ember cuttle), AlarmShark (alarm shark), EngineWhale (engine whale)

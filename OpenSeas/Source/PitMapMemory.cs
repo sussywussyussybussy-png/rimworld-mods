@@ -211,15 +211,15 @@ namespace OpenSeas
         public List<int> draught = new List<int>();                             // round 897: divers served a sleeping draught at the night bell, this dive
         public bool carboyDusk;                                                 // round 898: the carboys' light has lain across the floor at dusk, this dive
         public Dictionary<int, int> callNear = new Dictionary<int, int>();      // round 920: diver -> looks at a switchboard
-        public bool trunkCalled;                                                // round 928: the trunk-call whale has called, this dive
+        public bool trunkCalled;                                                // round 928: the trunk-call macrauchenia has called, this dive
         public Dictionary<int, int> engagedUntil = new Dictionary<int, int>();  // round 927: diver -> on the line (engaged) until (tick)
-        public List<int> jackUsed = new List<int>();                            // round 926: jack crabs that have put a diver through to somewhere better, this dive
-        public bool listenWarned;                                               // round 925: the divers have heard the party-line shark pick up, this dive
-        public List<int> calledHome = new List<int>();                          // round 924: divers who have rung home on a bakelite snail, this dive
-        public List<int> lampUsed = new List<int>();                            // round 923: lamp cuttles that have lit the exchange's lamps, this dive
-        public List<int> holdUsed = new List<int>();                            // round 922: dial squid that have put a hunter on hold, this dive
+        public List<int> jackUsed = new List<int>();                            // round 926: jack woodpeckers that have put a diver through to somewhere better, this dive
+        public bool listenWarned;                                               // round 925: the divers have heard the party-line serval pick up, this dive
+        public List<int> calledHome = new List<int>();                          // round 924: divers who have rung home on a bakelite jerboa, this dive
+        public List<int> lampUsed = new List<int>();                            // round 923: lamp nightjars that have lit the exchange's lamps, this dive
+        public List<int> holdUsed = new List<int>();                            // round 922: dial kinkajous that have put a hunter on hold, this dive
         public Dictionary<int, int> holdUntil = new Dictionary<int, int>();     // round 922: hunter -> on hold until (tick)
-        public List<int> crossedUsed = new List<int>();                         // round 921: cord jellies that have crossed a hunter's line, this dive
+        public List<int> crossedUsed = new List<int>();                         // round 921: cord velvet worms that have crossed a hunter's line, this dive
         public bool effigySeen;                                                 // round 948: the effigy whale has gone by, this dive
         public List<int> sealUsed = new List<int>();                            // round 947: seal snails pressed to a figure's card, this dive
         public List<int> mouldUsed = new List<int>();                           // round 945: mould squid that have set a hunter in plaster, this dive

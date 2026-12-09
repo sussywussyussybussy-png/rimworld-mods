@@ -2,49 +2,50 @@
 // linoleum worn through where the operators' stools stood (OS_PitExchangeLino), a long room of switchboards gone green
 // with brass jacks in rows and the cords still plugged in (OS_PitFeature_Switchboard), headsets on the backs of high
 // stools, a little lamp over every jack, a supervisor's desk on a dais and a wall of swollen directories. By day jack
-// crabs poke their plug claws into the jacks, cord jellies trail their cords along the boards and bakelite snails creep
-// along the desks; at night dial squid turn slowly where they hang, lamp cuttles light up row by row, and the
-// party-line shark hunts the exchange, listening. Very rarely the trunk-call whale calls along the switchboards from
-// very far away.
+// woodpeckers poke their bills into the jacks, cord velvet worms trail their cords along the boards and bakelite
+// jerboas hop along the desks; at night dial kinkajous turn slowly where they hang by their tails, lamp nightjars light
+// up row by row, and the party-line serval hunts the exchange, listening. Very rarely the trunk-call macrauchenia
+// calls along the switchboards from very far away.
+// Redesign 29 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A CALL PUT THROUGH (round 920). A diver who sits at a switchboard (within Reach) CallLooks looks, once a dive each
 //    (calledFor), finds a lamp lighting over a jack, and a call coming in from somebody who rang long ago and never got
 //    through: one of Calls, one the colony has not put through yet if any (PitLog.callsPut). They put it through, at
 //    last, and hear what was said. CallJoy recreation and OS_PitThought_PutThrough (+3).
-//  - CROSSED LINES (round 921). A hunter that comes within CordReach of a cord jelly while a diver is within
-//    CordWatch has the jelly plug one of its cords into it, and gets a crossed line: it is put through to somewhere
+//  - CROSSED LINES (round 921). A hunter that comes within CordReach of a cord velvet worm while a diver is within
+//    CordWatch has the worm shoot one of its sticky cords into it, and gets a crossed line: it is put through to somewhere
 //    else entirely. Its hunt ends (RecoverFromState) and it goes off across the exchange to a place at least
-//    WrongWay from the diver, as if somebody there had asked for it. Each jelly crosses one line a dive (crossedUsed).
+//    WrongWay from the diver, as if somebody there had asked for it. Each worm crosses one line a dive (crossedUsed).
 //    ErrorOnce 81224217.
-//  - HOLD THE LINE (round 922). At night a hunter that comes within HoldReach of a dial squid while a diver is within
-//    HoldWatch has the squid turn slowly round in front of it like a dial going back, and say, in an operator's voice,
+//  - HOLD THE LINE (round 922). At night a hunter that comes within HoldReach of a dial kinkajou while a diver is within
+//    HoldWatch has the kinkajou turn slowly round on its tail in front of it like a dial going back, and say, in an operator's voice,
 //    hold the line, please: and it holds. Its hunt ends (RecoverFromState) and for HoldTicks it will not start another
 //    on anyone (holdUntil; PitExchange.OnHold, per hunter, in PitHunt), waiting to be put through, listening to a
-//    little tune. Each squid holds one hunter a dive (holdUsed). ErrorOnce 81224218.
-//  - THE LAMPS (round 923). At night a diver who comes within LampReach of a lamp cuttle, once a dive each cuttle
+//    little tune. Each kinkajou holds one hunter a dive (holdUsed). ErrorOnce 81224218.
+//  - THE LAMPS (round 923). At night a diver who comes within LampReach of a lamp nightjar, once a dive each nightjar
 //    (lampUsed), sees it light up row by row, and then every lamp on every switchboard in the exchange lights at once,
 //    as if all the calls in the world were coming in, and in their amber light the diver can see everything lying in
 //    wait within LampShow of them: anything hidden there is revealed (PitAmbush.Reveal), and everything hunting or
 //    hiding there is pointed out to them, in a warning that names it. ErrorOnce 81224219.
-//  - A CALL HOME (round 924). By day a diver who comes within SnailReach of a bakelite snail, once a dive each
-//    (calledHome), picks it up, as you would a receiver, and holds it to their ear, and hears it ringing at home, and
+//  - A CALL HOME (round 924). By day a diver who comes within SnailReach of a bakelite jerboa, once a dive each
+//    (calledHome), picks it up, as you would a receiver, and holds its ear to their ear, and hears it ringing at home, and
 //    somebody picks up: the colonist on another map who thinks best of them (OpinionOf), or anyone up there. They talk
 //    for a minute about nothing much. OS_PitThought_CallHome: +3 for the diver (stage 0), +3 for whoever answered
-//    (stage 1). If nobody is up there, it rings and rings, and the diver puts the snail down gently.
-//  - LISTENING IN (round 925). The party-line shark hunts by ear: it hears everything that is said in the exchange.
+//    (stage 1). If nobody is up there, it rings and rings, and the diver puts the jerboa down gently.
+//  - LISTENING IN (round 925). The party-line serval hunts by ear: it hears everything that is said in the exchange.
 //    A diver going about their business, chatting, humming, muttering to themselves, is heard from ListenLoud times
 //    as far as they would be seen; a diver who keeps quiet (drafted: on business, saying nothing) is heard only
-//    ListenQuiet as far (PitExchange.Listening, per pair, in PitHunt's seen; only the party-line shark). The first time
+//    ListenQuiet as far (PitExchange.Listening, per pair, in PitHunt's seen; only the party-line serval). The first time
 //    one is hunting on the layer in a dive (listenWarned), the divers are told: it is listening; keep quiet.
-//  - PUT THROUGH TO SOMEWHERE BETTER (round 926). A diver who comes within JackReach of a jack crab while something is
-//    hunting within JackDanger of them, once a dive each crab (jackUsed), has the crab reach up and plug its claw into
+//  - PUT THROUGH TO SOMEWHERE BETTER (round 926). A diver who comes within JackReach of a jack woodpecker while something is
+//    hunting within JackDanger of them, once a dive each woodpecker (jackUsed), has the woodpecker plug its bill into
 //    the nearest jack, click: and the diver is put through, as a call is, to somewhere better. They are moved, at once,
 //    to a cell they can reach within JackHop of where they stood and at least JackClear from every hunter on the layer.
-//    If there is nowhere better, the crab unplugs and nothing happens. ErrorOnce 81224220.
+//    If there is nowhere better, the woodpecker unplugs and nothing happens. ErrorOnce 81224220.
 //  - THE ENGAGED TONE (round 927). A diver who has just put a call through stays on the line for EngagedTicks
 //    (engagedUntil), and while they are on it, and still within EngagedStay of a switchboard, nothing can start a hunt
 //    on them: whatever tries to get through to them gets the engaged tone, brr-brr, brr-brr, and has to try again later
 //    (PitExchange.Engaged, per diver, in PitHunt). Once a dive each diver, as the call is.
-//  - THE TRUNK CALL (round 928). The first time a diver comes within WhaleReach of the trunk-call whale in a dive
+//  - THE TRUNK CALL (round 928). The first time a diver comes within WhaleReach of the trunk-call macrauchenia in a dive
 //    (trunkCalled), it calls, from very far away, along every switchboard in the exchange at once, and every lamp lights:
 //    a trunk call, with a call on it for every diver on the layer. Each of them hears one (one the colony has not put
 //    through yet, if any: the quickest way through the sixteen), gets CallJoy and OS_PitThought_PutThrough, and their
@@ -178,7 +179,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last call*", 6f);
-            Find.LetterStack.ReceiveLetter("The last call", col + " has put through every call that was waiting on the boards of the drowned telephone exchange now, all sixteen of them, from the woman in the call box by the sea to the sailor home from the docks, every one of them said at last to somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every lamp on every switchboard in the exchange lit at once, hundreds of them, amber in the dark water, and then went out, one by one, down the long room, until there was only one left. It was the last call: the one that was put in on the night the water came, and was still waiting on the board.\n\nIt was for " + col + ". " + by.LabelShort + " sat down and put on the headset and put it through, and on the line there was nobody, only the sound of a great many people, very far off, all saying at once, thank you, thank you, it's all right now, you can hang up.\n\nThe cord jellies coiled their cords. The dial squid stopped turning. The party-line shark put down its extension, click, and did not hunt anyone. And on the supervisor's desk there was a telephone, an old candlestick one in black and brass, with its cord neatly wound, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every day, it rings.\n\nThe exchange is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last call", col + " has put through every call that was waiting on the boards of the drowned telephone exchange now, all sixteen of them, from the woman in the call box by the sea to the sailor home from the docks, every one of them said at last to somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every lamp on every switchboard in the exchange lit at once, hundreds of them, amber in the dark water, and then went out, one by one, down the long room, until there was only one left. It was the last call: the one that was put in on the night the water came, and was still waiting on the board.\n\nIt was for " + col + ". " + by.LabelShort + " sat down and put on the headset and put it through, and on the line there was nobody, only the sound of a great many people, very far off, all saying at once, thank you, thank you, it's all right now, you can hang up.\n\nThe cord velvet worms coiled their cords. The dial kinkajous stopped turning. The party-line serval laid down its great ears, click, and did not hunt anyone. And on the supervisor's desk there was a telephone, an old candlestick one in black and brass, with its cord neatly wound, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every day, it rings.\n\nThe exchange is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -251,7 +252,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.CrossedLines: " + e, 81224217); } catch { } }
                 MoteMaker.ThrowText(f.DrawPos, map, "*wrong number*", 4f);
-                Messages.Message("A cord jelly in the drowned telephone exchange plugged one of its cords into " + f.LabelShort + " as it came for " + d.LabelShort + ", click, and it got a crossed line: it was put through to somewhere else entirely, and went off across the exchange to see who had asked for it. Nobody had. It is a wrong number, and it will be a while working that out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cord velvet worm in the drowned telephone exchange shot one of its sticky cords into " + f.LabelShort + " as it came for " + d.LabelShort + ", click, and it got a crossed line: it was put through to somewhere else entirely, and went off across the exchange to see who had asked for it. Nobody had. It is a wrong number, and it will be a while working that out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -283,7 +284,7 @@ namespace OpenSeas
                 try { f.MentalState.RecoverFromState(); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.HoldTheLine: " + e, 81224218); } catch { } }
                 MoteMaker.ThrowText(s.DrawPos, map, "*hold the line, please*", 4f);
-                Messages.Message("A dial squid turned slowly round in front of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned telephone exchange, the way a dial goes back after a number, and said, in an operator's voice, very politely: hold the line, please. And it held. It is waiting to be put through, listening to a little tune, and it will not be hunting anyone for some hours yet.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A dial kinkajou hanging by its tail turned slowly round in front of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned telephone exchange, the way a dial goes back after a number, and said, in an operator's voice, very politely: hold the line, please. And it held. It is waiting to be put through, listening to a little tune, and it will not be hunting anyone for some hours yet.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -315,11 +316,11 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*every lamp at once*", 5f);
                 if (shown.Count == 0)
                 {
-                    Messages.Message("A lamp cuttle lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light there was nothing anywhere near them lying in wait. They could see that for themselves.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("A lamp nightjar lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light there was nothing anywhere near them lying in wait. They could see that for themselves.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
                     continue;
                 }
                 shown.Insert(0, d);
-                Messages.Message("A lamp cuttle lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light " + d.LabelShort + " could see everything that was out there: " + string.Join(", ", names.ToArray()) + ".", new LookTargets(shown), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("A lamp nightjar lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light " + d.LabelShort + " could see everything that was out there: " + string.Join(", ", names.ToArray()) + ".", new LookTargets(shown), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
@@ -346,13 +347,13 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*brrring, brrring*", 4f);
                 if (home == null)
                 {
-                    Messages.Message(p.LabelShort + " picked up a bakelite snail in the drowned telephone exchange, as you would a receiver, and held it to their ear, and heard it ringing at home, brrring, brrring, a long way up; but there was nobody up there to answer, and after a while they put the snail down again, gently.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " picked up a bakelite jerboa in the drowned telephone exchange, as you would a receiver, and held its ear to their ear, and heard it ringing at home, brrring, brrring, a long way up; but there was nobody up there to answer, and after a while they put the jerboa down again, gently.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 PitThoughts.Give(p, "OS_PitThought_CallHome", 0);
                 PitThoughts.Give(home, "OS_PitThought_CallHome", 1);
                 MoteMaker.ThrowText(home.DrawPos, home.Map, "*hello? hello?*", 4f);
-                Messages.Message(p.LabelShort + " picked up a bakelite snail in the drowned telephone exchange, as you would a receiver, and held it to their ear, and heard it ringing at home, a long way up; and " + home.LabelShort + " picked up. They talked for a minute about nothing much, the weather up there and the weather down here, and then the line went, and " + p.LabelShort + " put the snail down again, gently.", new LookTargets(p, home), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " picked up a bakelite jerboa in the drowned telephone exchange, as you would a receiver, and held its ear to their ear, and heard it ringing at home, a long way up; and " + home.LabelShort + " picked up. They talked for a minute about nothing much, the weather up there and the weather down here, and then the line went, and " + p.LabelShort + " put the jerboa down again, gently.", new LookTargets(p, home), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -401,7 +402,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.JackCrabs: " + e, 81224220); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, to.IsValid ? "*click*" : "*no line*", 4f);
                 if (to.IsValid)
-                    Messages.Message("A jack crab under the switchboards of the drowned telephone exchange saw what was coming for " + diver.LabelShort + ", and reached up and plugged its claw into the nearest jack, click: and " + diver.LabelShort + " was put through, as a call is, to somewhere better, a long way down the exchange from anything hunting.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("A jack woodpecker on the switchboards of the drowned telephone exchange saw what was coming for " + diver.LabelShort + ", and plugged its bill into the nearest jack, click: and " + diver.LabelShort + " was put through, as a call is, to somewhere better, a long way down the exchange from anything hunting.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -413,7 +414,7 @@ namespace OpenSeas
                 if (!Hunting(s)) continue;
                 mem.listenWarned = true;
                 MoteMaker.ThrowText(s.DrawPos, map, "*click*", 4f);
-                Messages.Message("Somewhere along the switchboards of the drowned telephone exchange there was a soft click, the sound of somebody picking up an extension to listen in. The party-line shark is hunting, and it hunts by ear: it hears everything that is said down here, from a long way off. A diver who keeps quiet (drafted, about their business, saying nothing) is much harder for it to hear.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("Somewhere along the switchboards of the drowned telephone exchange there was a soft click, the sound of somebody picking up an extension to listen in. The party-line serval is hunting, and it hunts by ear, with those great ears: it hears everything that is said down here, from a long way off. A diver who keeps quiet (drafted, about their business, saying nothing) is much harder for it to hear.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
         }
@@ -442,7 +443,7 @@ namespace OpenSeas
                     mem.engagedUntil[p.thingIDNumber] = now + EngagedTicks;
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*trunk call*", 6f);
-                Messages.Message("The trunk-call whale came along the switchboards of the drowned telephone exchange and called, from so far away that the call had been on its way for years, and every lamp on every board lit at once: a trunk call, with somebody on it for every diver down here. " + string.Join("; ", heard.ToArray()) + "." + (log != null ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " While they stay at the switchboards, their lines are engaged.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The trunk-call macrauchenia came along the switchboards of the drowned telephone exchange and called down its trunk, from so far away that the call had been on its way for years, and every lamp on every board lit at once: a trunk call, with somebody on it for every diver down here. " + string.Join("; ", heard.ToArray()) + "." + (log != null ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " While they stay at the switchboards, their lines are engaged.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -465,7 +466,7 @@ namespace OpenSeas
             return true;
         }
 
-        // How much further (or less far) the party-line shark finds a diver than it would see them; 1 for anything else.
+        // How much further (or less far) the party-line serval finds a diver than it would see them; 1 for anything else.
         public static float Listening(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;

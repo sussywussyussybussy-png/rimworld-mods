@@ -4552,3 +4552,12 @@ The shop's crab, jelly, snail, squid, cuttle, shark and whale are now seven new 
 ### Redesign 28 (9 Dec), the drowned bandstand made over
 
 The park's crab, jelly, snail, squid, cuttle, shark and whale are now seven new kinds. The cornet geese, with brass bills flared like a cornet's bell, honk the fanfare (Alarm). The sheet-music butterfly's paper wings are ruled like a stave and spotted like notes, and it leaves a page behind (Shy). The park-bench wombat, its fur lying in slats, carries the brass plaque on its hard rump (ShellUp). The baton mantis, a praying mantis with two white forelegs held up like batons, beats time (Curious). The cymbal cicada crashes the shining plates on its sides (Shed). The tuba lion, its dark mane whorled like a tuba's tubing, is the hunter that cannot stop grunting oom-pah (Grip). The euphonium parasaurolophus, singing through its brass-coloured crest, is the rare one. Every feature works as before; only the words and the art changed. The defNames stay.
+
+### Redesign 29 (9 Dec), the drowned telephone exchange made over
+
+The exchange's crab, jelly, snail, squid, cuttle, shark and whale are now a jack woodpecker that plugs its bill into the jacks
+(and puts a hunted diver through), a cord velvet worm whose sticky slime cords cross a hunter's line, a bakelite jerboa
+whose receiver ears ring home when held to an ear, a dial kinkajou that hangs by its tail and turns like a dial to hold a
+hunter on the line, a lamp nightjar whose amber eyes light the exchange's lamps, a party-line serval that hunts by ear,
+and, very rarely, a trunk-call macrauchenia calling down its trunk from very far away. Every feature works as before;
+the defNames stay. Ways: Alarm, Grip, Shy, Curious, Dazzle, Leech.

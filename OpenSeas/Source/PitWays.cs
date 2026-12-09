@@ -249,6 +249,13 @@ namespace OpenSeas
             { "Fish_Pit_BatonSquid", Curious },              // a mantis turns to watch
             { "Fish_Pit_CymbalCuttle", Shed },               // a cicada leaves its skin
             { "Fish_Pit_TubaShark", Grip },                  // a lion holds what it gets
+            // the drowned telephone exchange (redesign 29)
+            { "Fish_Pit_JackCrab", Alarm },                  // a woodpecker drums on the board
+            { "Fish_Pit_CordJelly", Grip },                  // a velvet worm's cords hold
+            { "Fish_Pit_BakeliteSnail", Shy },               // a jerboa is gone in three hops
+            { "Fish_Pit_DialSquid", Curious },               // a kinkajou comes down to look
+            { "Fish_Pit_LampCuttle", Dazzle },               // a nightjar's eyes flare
+            { "Fish_Pit_PartyLineShark", Leech },            // a serval's claws open you up
         };
 
         public static int Of(Thing t)
