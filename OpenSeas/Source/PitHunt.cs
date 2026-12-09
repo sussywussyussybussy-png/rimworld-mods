@@ -328,6 +328,7 @@ namespace OpenSeas
                     if (PitHospital.OffDuty(f, map)) continue;              // the night sister is off duty, and the divers know the hour (round 984)
                     if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor shark respects the town's own stamp (round 1002)
                     if (PitBoatyard.SealedBehind(d, f, map)) continue;      // a caulking crab has caulked the way behind them, against hunters further off (round 1027)
+                    if (PitMill.InTheChaff(f, map)) continue;               // a chaff jelly burst round it and it lost them (round 1031)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

@@ -9,6 +9,11 @@
 //    into the hopper and grinds it at last, for whoever brought it in. GrindJoy recreation and OS_PitThought_Ground (+3).
 //    The first sack the colony ever grinds, the dry wheel outside turns over once with a sound like water.
 //    ErrorOnce 81224293 (the tick hook in PitHunt).
+//  - In the chaff (round 1031). Anything hunting that comes within ChaffReach of a chaff jelly, once a dive each hunter,
+//    bursts it: the jelly comes apart like chaff thrown up off a winnowing floor, gold and everywhere, and the hunter
+//    loses whoever it was after (RecoverFromState) and cannot start on anyone again for ChaffHold ticks (chaffUntil;
+//    InTheChaff, a per-hunter skip in PitHunt). The jelly comes back together after. The first of a dive gets a message
+//    (chaffShown). ErrorOnce 81224294.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +26,9 @@ namespace OpenSeas
         public const string Key = "Mill", StonesDef = "OS_PitFeature_Millstones", Floor = "OS_PitMillFlagstones", WhaleDef = "Fish_Pit_WaterwheelWhale";
         public const float Reach = 2.5f, GrindJoy = 0.15f;
         public const int GrindLooks = 2;
+        public const string ChaffDef = "Fish_Pit_ChaffJelly";
+        public const float ChaffReach = 2f;
+        public const int ChaffHold = 1500;
 
         // "whose grain|what it was for"
         public static readonly string[] Sacks = {
@@ -51,6 +59,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            Chaff(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StonesDef);
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
@@ -68,6 +77,43 @@ namespace OpenSeas
                 mem.groundBy.Add(p.thingIDNumber);
                 Grind(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- in the chaff (round 1031)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void Chaff(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = null;
+            List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            for (int k = 0; k < all.Count; k++)
+            {
+                Pawn h = all[k];
+                if (!Hunting(h) || h.Downed || h.MentalState == null || mem.chaffUntil.ContainsKey(h.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, ChaffDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i] != h && jellies[i].Position.InHorDistOf(h.Position, ChaffReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.chaffUntil[h.thingIDNumber] = Find.TickManager.TicksGame + ChaffHold;
+                try { h.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Chaff: " + e, 81224294); } catch { } }
+                MoteMaker.ThrowText(j.DrawPos, map, "*chaff everywhere*", 4f);
+                if (!mem.chaffShown)
+                {
+                    mem.chaffShown = true;
+                    Messages.Message("The " + h.LabelShort + " went through a chaff jelly in the drowned watermill, and the jelly came apart all round it like chaff thrown up off a winnowing floor, gold and everywhere, and when it settled the " + h.LabelShort + " had lost whoever it was after, and was turning round and round in it. It will be a while before it starts on anyone again.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+        }
+
+        public static bool InTheChaff(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.chaffUntil.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         static int Pick()

@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> chaffUntil = new Dictionary<int, int>();    // round 1031: hunter -> tick it is lost in a chaff jelly's chaff until, this dive
+        public bool chaffShown;                                                 // round 1031: the first chaff of a dive has had its message
         public Dictionary<int, int> stonesNear = new Dictionary<int, int>();    // round 1030: diver -> looks at the millstones
         public List<int> groundBy = new List<int>();                            // round 1030: divers who have ground a sack, this dive
         public List<int> keeledBy = new List<int>();                            // round 1028: divers a keel eel has righted out of a break, this dive
@@ -876,6 +878,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref chaffUntil, "osChaffUntil", LookMode.Value, LookMode.Value);
+            if (chaffUntil == null) chaffUntil = new Dictionary<int, int>();
+            Scribe_Values.Look(ref chaffShown, "osChaffShown", false);
             Scribe_Collections.Look(ref stonesNear, "osStonesNear", LookMode.Value, LookMode.Value);
             if (stonesNear == null) stonesNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref groundBy, "osGroundBy", LookMode.Value);
