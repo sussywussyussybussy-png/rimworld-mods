@@ -524,7 +524,7 @@ namespace OpenSeas
         public List<int> parentsMet = new List<int>();                          // round 796: divers who sat across from the headmaster
         public List<int> pupils = new List<int>();                              // round 795: hunters that learned their lesson in detention
         public bool detentionOver;                                              // round 795: detention has ended, this dive
-        public List<int> crossed = new List<int>();                             // round 793: divers the lollipop whale has seen across
+        public List<int> crossed = new List<int>();                             // round 793: divers the lollipop elephant has seen across
         public List<int> sharkDanced = new List<int>();                         // round 771: divers a cutting-in frigatebird has danced with
         public bool liftMusic;                                                  // round 758: the tannoy's tune at eleven, this dive
         public bool bargained;                                                  // round 754: the bargain bin found, this dive

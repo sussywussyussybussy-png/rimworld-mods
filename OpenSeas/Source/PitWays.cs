@@ -158,6 +158,13 @@ namespace OpenSeas
             { "Fish_Pit_TangoSquid", Spines },               // a lionfish's venomous spines
             { "Fish_Pit_MaskCuttle", Shy },                  // an angelfish keeps to the edges
             { "Fish_Pit_CutInShark", Grip },                 // a frigatebird holds what it takes
+            // the drowned school (redesign 16)
+            { "Fish_Pit_ChalkCrab", Shed },                  // a foram leaves a chamber behind
+            { "Fish_Pit_PencilFish", Alarm },                // the pencil fish scatter out of line
+            { "Fish_Pit_HopscotchSnail", Shy },              // a frog hops off
+            { "Fish_Pit_TruantSquid", Curious },             // the class clown comes to see if you're any fun
+            { "Fish_Pit_PrefectCuttle", ShellUp },           // a caddis larva pulls into its case
+            { "Fish_Pit_HeadmasterShark", Numb },            // a rap of the bill, like the knuckles
         };
 
         public static int Of(Thing t)

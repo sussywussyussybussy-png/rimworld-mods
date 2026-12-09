@@ -163,6 +163,12 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - angelfish: masquerade angelfish (ballroom)
 - frigatebird: cutting-in frigatebird (ballroom)
 - tapir: wallflower tapir (ballroom)
+- foraminiferan: chalk foram (school)
+- frog: hopscotch frog (school; the bogey frogfish is a fish)
+- clownfish: truant clownfish (school)
+- caddisfly larva: prefect caddisfly (school)
+- marabou stork: headmaster marabou (school)
+- elephant: lollipop elephant (school)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -171,7 +177,7 @@ hagfish, sturgeon,
 batfish, guitarfish,
 stingray (one), porpoise, 
 sea krait, axolotl, giant isopod, sea spider (sparingly),
-velvet worm, water beetle, caddis larva.
+velvet worm, water beetle, caddis larva (used).
 
 Already in the game outside the redesign, so not fresh after all (check the labels in Cesspit.xml before using a kind):
 anemone (snow anemone), crocodile (tar crocodile), argonaut (paper argonaut), comb jelly, flounder (sawdust
@@ -203,7 +209,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned department store** (redesign 13, 9 Dec): mannequin egret (poses), hatbox lamp shell (a brachiopod; the hatbox), price-tag butterflyfish (the specials), lift-operator spider (a diving bell spider, its bell the lift), fur-coat sloth (hangs among the coats), floorwalker crocodile (the hunter; the badge), grotto reindeer (the rare one; the presents)
 - [x] **the drowned planetarium** (redesign 14, 9 Dec): usher pineconefish (a torch on its jaw; the seats), dome larvacean (its house hung over the bar), orrery whirligig (beetles that orbit; the sun), projector stargazer (eyes up; the lens), meteor arrow worm (the wishes), blackout jaguar (the hunter; no use with the moon up), crater puffer (the rare one; the moon)
 - [x] **the drowned ballroom** (redesign 15, 9 Dec): waltz grebe (dances in pairs; comes back for a hurt partner), chandelier gnat (a cave glowworm, its beaded threads among the drops), sequin sardine (the shoal), tango lionfish (venomous spines), masquerade angelfish (the mask), cutting-in frigatebird (the hunter; takes partners as frigatebirds take food), wallflower tapir (the rare one; the dance card)
-- [ ] **the drowned school** (School): ChalkCrab (chalk crab), PencilFish (pencil fish), HopscotchSnail (hopscotch snail), TruantSquid (truant squid), PrefectCuttle (prefect cuttle), HeadmasterShark (headmaster shark), LollipopWhale (lollipop whale)
+- [x] **the drowned school** (redesign 16, 9 Dec): chalk foram (a giant foraminiferan in a chalk shell), pencil fish (kept: a pencilfish already; redrawn, and its shoal scatters), hopscotch frog (sports day), truant clownfish (the class clown; the school play), prefect caddisfly (a larva in a blazer case), headmaster marabou (the hunter; parents' evening), lollipop elephant (the rare one; the crossing)
 - [ ] **the drowned greenhouse** (Greenhouse): PottingCrab (potting crab), GreenflyJelly (greenfly jelly), LadybirdSnail (ladybird snail), HawkmothSquid (hawkmoth squid), NightshadeCuttle (nightshade cuttle), ThornShark (thorn shark), OrchidWhale (orchid whale)
 - [ ] **the drowned cinema** (Cinema): PopcornCrab (popcorn crab), IcesJelly (ices jelly), ReelSnail (reel snail), NewsreelSquid (newsreel squid), UsheretteCuttle (usherette cuttle), LateShowShark (late show shark), SilverScreenWhale (silver screen whale)
 - [ ] **the drowned toyshop** (Toyshop): TinSoldierCrab (tin soldier crab), MarbleJelly (marble jelly), SpinningTopSnail (spinning top snail), JackInTheBoxSquid (jack-in-the-box squid), PuppetCuttle (puppet cuttle), NutcrackerShark (nutcracker shark), TeddySeal (teddy seal)

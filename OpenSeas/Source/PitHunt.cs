@@ -329,7 +329,7 @@ namespace OpenSeas
                     if (PitPlanetarium.Moonlit(f, map)) continue;           // the crater puffer is the moon (round 764)
                     if (PitBallroom.Partnered(d, f, map)) continue;         // the cutting-in frigatebird has danced with them (round 771)
                     if (PitBallroom.Masked(d, f, map)) continue;            // a masquerade mask: not known the first time (round 773)
-                    if (PitSchool.SeenAcross(d, f, map)) continue;          // the lollipop whale sees them across (round 793)
+                    if (PitSchool.SeenAcross(d, f, map)) continue;          // the lollipop elephant sees them across (round 793)
                     if (PitSchool.Pupil(f, map)) continue;                  // a hunter that learned its lesson in detention (round 795)
                     if (PitSchool.Interviewing(f, map)) continue;           // the headmaster at parents' evening (round 796)
                     if (PitGreenhouse.ByTheShed(d, map)) continue;          // the lamp in the gardener's shed (round 801)

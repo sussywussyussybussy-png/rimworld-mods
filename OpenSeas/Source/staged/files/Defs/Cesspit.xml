@@ -1842,7 +1842,7 @@
       </li>
       <li>
         <label>a standing ovation</label>
-        <description>The school play in the drowned school, and at the end every creature in the hall rose up off the floor at once. A standing ovation, from sharks. I will never, ever top that.</description>
+        <description>The school play in the drowned school, and at the end every creature in the hall rose up off the floor at once. A standing ovation, from a marabou and a frog and a hundred fish. I will never, ever top that.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
@@ -1859,7 +1859,7 @@
       </li>
       <li>
         <label>won on sports day</label>
-        <description>Sports day in the drowned school, and I won! A rosette pinned itself to my chest. Nobody was watching but the snail, and I don't care.</description>
+        <description>Sports day in the drowned school, and I won! A rosette pinned itself to my chest. Nobody was watching but the frog, and I don't care.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -1871,12 +1871,12 @@
     <stages>
       <li>
         <label>a word with the headmaster</label>
-        <description>Parents' evening in the drowned school. I sat on a chair made for a child across from a shark in a gown, and it read our report out, and looked at me down its long nose for a very long time. I felt about seven, and in trouble.</description>
+        <description>Parents' evening in the drowned school. I sat on a chair made for a child across from a marabou in a gown, and it read our report out, and looked at me down its long bill for a very long time. I felt about seven, and in trouble.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
       <li>
         <label>a glowing report</label>
-        <description>Parents' evening in the drowned school. A shark in a gown read our report to me, all those gold stars, and then it smiled. I think it smiled. I've never been so proud of anything in my life.</description>
+        <description>Parents' evening in the drowned school. A marabou in a gown read our report to me, all those gold stars, and then it clattered its bill. I think it laughed. I've never been so proud of anything in my life.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -1910,7 +1910,7 @@
     <stages>
       <li>
         <label>seen across</label>
-        <description>Something came at me out of the dark in the drowned school, and a great kind whale held up its fin like a lollipop sign, and it stopped. It stopped and waited for me to cross. I haven't been seen across a road since I was small.</description>
+        <description>Something came at me out of the dark in the drowned school, and a great kind elephant held up its trunk like a lollipop sign, and it stopped. It stopped and waited for me to cross. I haven't been seen across a road since I was small.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -10425,8 +10425,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChalkCrab</defName>
-    <label>chalk crab</label>
-    <description>A small pale crab, grey-white and dusted all over with white like a board rubber, that scuttles along the drowned school's chalk ledges by day and leaves little white footprints across every desk.\n\nFound nowhere but the cesspit. Mild and dry; a little chalky. Found nowhere but the drowned school, below the unbottom.</description>
+    <label>chalk foram</label>
+    <description>A foram as big as a fist: one single cell in a coiled, chambered shell of white chalk, the same stuff the chalk is made of, that creeps along the drowned school's chalk ledges by day on a haze of fine sticky threads, leaving white smears across every desk as if someone had been at the board. Hurt one and it leaves a chamber of itself behind and creeps off.\n\nFound nowhere but the cesspit. Chalk, mostly. A little jelly in the middle. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChalkCrab</texPath>
     </graphicData>
@@ -10449,8 +10449,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HopscotchSnail</defName>
-    <label>hopscotch snail</label>
-    <description>A snail with a pale round shell scratched with faint lines, like a hopscotch grid chalked on a playground and half rubbed out, that goes very slowly round the drowned school's playground by day, one square at a time.\n\nFound nowhere but the cesspit. Soft and rich; one, two, three. Found nowhere but the drowned school, below the unbottom.</description>
+    <label>hopscotch frog</label>
+    <description>A frog, pale grey-green, marked across its back with faint lines like a hopscotch grid chalked on a playground and half rubbed out, that goes round the drowned school's playground by day, one hop, one square, never treading on a line, and hops away from anyone who comes too close. On sports day, now and then, nobody sees how, it wins.\n\nFound nowhere but the cesspit. Sweet legs, and not much else. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HopscotchSnail</texPath>
     </graphicData>
@@ -10461,8 +10461,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TruantSquid</defName>
-    <label>truant squid</label>
-    <description>A dark green squid that comes into the drowned school only at night, when there are no lessons, and sits at the back of the empty classrooms with its arms on the desk, looking out of the window.\n\nFound nowhere but the cesspit. Firm and green; skipped lessons. Found nowhere but the drowned school, below the unbottom.</description>
+    <label>truant clownfish</label>
+    <description>A clownfish, bright orange barred with white edged black, the class clown, that comes into the drowned school only at night, when there are no lessons, and sits at the back of the empty classrooms looking out of the window, and comes up to anyone who comes in to see if they are any fun. In the school play it always gets the lead.\n\nFound nowhere but the cesspit. Small and sweet; it never did its homework. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TruantSquid</texPath>
     </graphicData>
@@ -10473,8 +10473,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PrefectCuttle</defName>
-    <label>prefect cuttle</label>
-    <description>A cuttlefish banded navy and gold like a school tie, that patrols the drowned school's corridors at night, very upright, and looks hard at anyone out of bed.\n\nFound nowhere but the cesspit. Sweet, and very correct. Found nowhere but the drowned school, below the unbottom.</description>
+    <label>prefect caddisfly</label>
+    <description>A caddisfly larva as long as a forearm, that has built itself a case like a blazer out of navy and gold pebbles, chips of slate and a badge or two, very neat, and patrols the drowned school's corridors at night in it, its head and front legs out, looking hard at anyone out of bed. Hurt one and it pulls itself in.\n\nFound nowhere but the cesspit. Crunchy outside, soft inside; very correct. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrefectCuttle</texPath>
     </graphicData>
@@ -10485,8 +10485,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HeadmasterShark</defName>
-    <label>headmaster shark</label>
-    <description>A great black shark, grey beneath like the lining of a gown, that comes down the drowned school's corridors at night with a sound like a gown swishing, and anyone it catches out of their classroom is not seen at lessons again.\n\nFound nowhere but the cesspit. Strong and dark; see me afterwards. Found nowhere but the drowned school, below the unbottom.</description>
+    <label>headmaster marabou</label>
+    <description>A marabou stork as tall as a man, its back and wings black like a gown and its front white like a collar, bald-headed, with a great long bill to look down at people along, that comes down the drowned school's corridors at night with a sound like a gown swishing and hunts divers out of their classrooms. A rap from its bill numbs, like the knuckles.\n\nFound nowhere but the cesspit. Tough and dark; you would be marked down. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HeadmasterShark</texPath>
     </graphicData>
@@ -10497,8 +10497,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LollipopWhale</defName>
-    <label>lollipop whale</label>
-    <description>A vast white whale spotted all over in bright yellow, like the coat of the one who sees children across the road, that very rarely comes and waits at the drowned school's gate, quite still, as if for the bell, to see everyone safely across. While it lives, nothing hunts a diver it is seeing across.\n\nFound nowhere but the cesspit. Rich and kind; tastes of the walk home. Found nowhere but the drowned school, very rarely, below the unbottom.</description>
+    <label>lollipop elephant</label>
+    <description>An elephant, vast and white, its hide spotted all over in bright yellow like the coat of the one who sees children across the road, that very rarely comes and waits at the drowned school's gate, quite still, as if for the bell. Elephants swim, and remember everyone. While it lives, nothing hunts a diver near it: it raises its trunk like a lollipop sign, and whatever was coming stops, and waits, until they are safely across.\n\nFound nowhere but the cesspit. You would have to be a monster. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LollipopWhale</texPath>
     </graphicData>

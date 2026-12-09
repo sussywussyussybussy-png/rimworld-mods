@@ -3167,3 +3167,172 @@ def wallflower_tapir(p, side):
             p.part(ell(s * 0.15, 0.32, 0.06, 0.06), skin, lambda d, p, s=s: p.line(ell(s * 0.15, 0.32, 0.06, 0.06, 0, 20, 0, 2 * math.pi), rimc, 4, d), rim=0.03)
             p.eye(s * 0.08, 0.46, 0.016, OL, False)
 make('Fish_Pit_WallflowerWhale', wallflower_tapir, 0.55)
+
+# ------------------------------------------------------------------ redesign 16 (9 Dec): the drowned school
+def chalk_foram(p, side):
+    # a giant foraminiferan: a coiled shell of white chalk in chambers, pocked with tiny pores, a haze of fine sticky
+    # threads streaming out all round it
+    chalk, line, pore, thread = C('f2f0ea'), C('c8c4b8'), C('b0aca0'), C('f4f0e0', 140)
+    for k in range(28):
+        a = k * 2 * math.pi / 28 + 0.1 * math.sin(k)
+        r1 = 0.62 + 0.25 * abs(math.sin(k * 1.3))
+        pts = path(lambda u: ((0.4 + (r1 - 0.4) * u) * math.cos(a + 0.15 * u), (0.4 + (r1 - 0.4) * u) * math.sin(a + 0.15 * u) * (0.6 if side else 1.0)), 6)
+        p.line(pts, thread, 2)
+        p.dot(pts[-1][0], pts[-1][1], 0.012, thread)
+    sy = 0.6 if side else 1.0
+    def deco(d, p):
+        for k in range(9):
+            a0 = k * 0.75
+            r = 0.08 + 0.042 * k
+            p.line([(r * math.cos(a0), r * math.sin(a0) * sy), ((r + 0.12) * math.cos(a0), (r + 0.12) * math.sin(a0) * sy)], line, 12, d)
+        p.line(path(lambda u: ((0.06 + 0.36 * u) * math.cos(u * 6.5), (0.06 + 0.36 * u) * math.sin(u * 6.5) * sy), 60), line, 14, d)
+        rnd = __import__('random').Random(1601)
+        for i in range(40):
+            a, r = rnd.uniform(0, 6.3), rnd.uniform(0.05, 0.4)
+            p.dot(r * math.cos(a), r * math.sin(a) * sy, 0.014, pore, d)
+    p.part(ell(0, 0, 0.44, 0.44 * sy, 0, 96, bump=lambda a: 1 + 0.03 * math.sin(a * 9)), chalk, deco, rim=0.04)
+make('Fish_Pit_ChalkCrab', chalk_foram, 0.7)
+
+def pencil_fish(p, side):
+    # a pencilfish: long and thin as a pencil, lead-grey along the back and yellow below like a pencil's painted side,
+    # a dark line nose to tail, a sharp snout, and a pink tail like the rubber on the end
+    lead, yellow, stripe, pink = C('5a5e66'), C('f0c830'), C('2a2c30'), C('f0a0a8')
+    B = Body(-0.68, 0.72, lambda t: 0.03 + 0.06 * blob(t, 0.5, 0.4), lambda t: 0.03 + 0.06 * blob(t, 0.5, 0.4), lambda t: 0.03 + 0.05 * blob(t, 0.5))
+    caudal(p, side, B, 'round', pink, 0.45)
+    dorsal(p, side, B, 0.5, 0.62, 0.06, yellow, 'tri')
+    def deco(d, p):
+        if side:
+            p.line([B.M(True)(t / 20.0, 0.6) for t in range(21)], yellow, 18, d)
+            p.line([B.M(True)(t / 20.0, 0.0) for t in range(21)], stripe, 6, d)
+        else:
+            p.line([(0, B.x(0.0)), (0, B.x(1.0))], stripe, 8, d)
+    p.part(B.side_pts() if side else B.top_pts(), lead, deco, rim=0.03)
+    if side: p.eye(0.6, -0.01, 0.022)
+    else:
+        for s in (-1, 1): p.eye(s * 0.04, 0.6, 0.02)
+make('Fish_Pit_PencilFish', pencil_fish, 0.5)
+
+def hopscotch_frog(p, side):
+    # a frog: a squat pear of a body widest at the back, no neck, a wide flat head with bulging eyes on top, big folded
+    # hind legs as stubs, pale grey-green with darker blotches, and chalked down its back a little hopscotch ladder of
+    # squares half rubbed out
+    skin, belly, blot, grid, eye = C('9ab090'), C('e0e4d0'), C('7a9470'), C('f4f4ec', 200), C('e0c040')
+    if side:
+        stubs(p, [(-0.36, 0.14), (0.22, 0.2)], [(-0.28, 0.12), (0.3, 0.18)], skin, (0.17, 0.08), [0.3, 0.6, 0.3, 0.6])
+        merged(p, [lambda e: ell(-0.1, 0.0, 0.4 - e, 0.2 - e, -0.25, 80), lambda e: ell(0.28, 0.02, 0.2 - e, 0.13 - e, 0.1)], skin,
+               lambda d, p: [p.line([(-0.45, 0.16), (0.45, 0.14)], belly, 40, d)] + [p.dot(x, y, 0.04, blot, d) for x, y in ((-0.3, 0.0), (0.0, -0.08), (-0.15, 0.06))]
+                            + [p.line([(-0.3 + k * 0.16, -0.2 + k * 0.04), (-0.3 + k * 0.16, -0.1 + k * 0.04)], grid, 12, d) for k in range(4)]
+                            + [p.line([(-0.3, -0.2), (0.18, -0.08)], grid, 12, d), p.line([(-0.3, -0.1), (0.18, 0.02)], grid, 12, d)])
+        p.part(ell(0.3, -0.1, 0.07, 0.065), skin, rim=0.03)
+        p.eye(0.31, -0.11, 0.04, eye)
+        p.line([(0.32, 0.07), (0.47, 0.03)], OL, 3)
+    else:
+        stubs(p, [(-0.3, -0.36), (0.3, -0.36), (-0.24, 0.18), (0.24, 0.18)], [], skin, (0.17, 0.08), [-0.7, 0.7, 0.5, -0.5])
+        merged(p, [lambda e: ell(0, -0.08, 0.32 - e, 0.36 - e, 0.0, 80), lambda e: ell(0, 0.24, 0.27 - e, 0.2 - e)], skin,
+               lambda d, p: [p.dot(x, y, 0.045, blot, d) for x, y in ((-0.2, -0.2), (0.18, -0.05), (-0.15, 0.12), (0.2, -0.3))]
+                            + [p.line([(x, -0.36), (x, 0.08)], grid, 12, d) for x in (-0.07, 0.07)]
+                            + [p.line([(-0.07, y), (0.07, y)], grid, 12, d) for y in (-0.36, -0.22, -0.08, 0.08)])
+        for s2 in (-1, 1):
+            p.part(ell(s2 * 0.15, 0.3, 0.07, 0.07), skin, rim=0.03)
+            p.eye(s2 * 0.15, 0.31, 0.045, eye)
+        p.line([(-0.18, 0.4), (0, 0.43), (0.18, 0.4)], OL, 3)
+make('Fish_Pit_HopscotchSnail', hopscotch_frog, 0.6)
+
+def truant_clownfish(p, side):
+    # a clownfish: bright orange, three white bars edged with black (behind the eye, mid-body, at the tail), rounded
+    # fins edged black
+    orange, white, black, fin = C('f07a20'), C('fafaf6'), C('1a1a1a'), C('f08a30')
+    B = Body(-0.5, 0.52, lambda t: 0.04 + 0.24 * blob(t, 0.55, 0.6), lambda t: 0.04 + 0.22 * blob(t, 0.55, 0.6), lambda t: 0.03 + 0.12 * blob(t, 0.55))
+    caudal(p, side, B, 'round', fin, 0.55)
+    dorsal(p, side, B, 0.2, 0.75, 0.12, fin, 'low')
+    dorsal(p, side, B, 0.2, 0.5, 0.1, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.68, 0.13, fin)
+    def deco(d, p):
+        for t, w in ((0.08, 40), (0.45, 60), (0.78, 60)):
+            a, b = B.M(side)(t, -1.3), B.M(side)(t, 1.3)
+            if side:
+                p.line([a, b], black, w + 24, d); p.line([a, b], white, w, d)
+            else:
+                p.line([(-0.2, a[1]), (0.2, a[1])], black, w + 24, d); p.line([(-0.2, a[1]), (0.2, a[1])], white, w, d)
+    p.part(B.side_pts() if side else B.top_pts(), orange, deco, rim=0.04)
+    if side: p.eye(0.36, -0.05, 0.04)
+    else:
+        for s in (-1, 1): p.eye(s * 0.07, 0.36, 0.035)
+make('Fish_Pit_TruantSquid', truant_clownfish, 0.55)
+
+def prefect_caddisfly(p, side):
+    # a caddisfly larva in its case: a long tapering tube built of navy and gold pebbles and chips of slate, very neat,
+    # the larva's dark hard head and stub legs out of the front, a pale soft hook at the back
+    navy, gold, slate, head, soft = C('22305a'), C('d8b040'), C('4a5060'), C('3a2a1a'), C('e8dcc0')
+    if side: sp = path(lambda u: (-0.65 + 1.15 * u, 0.0), 20)
+    else: sp = path(lambda u: (0.0, -0.65 + 1.15 * u), 20)
+    rr = [0.12 + 0.06 * (i / 19.0) for i in range(20)]
+    hx, hy = sp[-1]
+    if side:
+        stubs(p, [(hx + 0.04 + k * 0.05, hy + 0.12) for k in range(3)], [], head, (0.025, 0.07), 0.4)
+        p.part(ell(hx + 0.12, hy - 0.02, 0.11, 0.09), head, lambda d, p: p.line([(hx + 0.06, hy - 0.08), (hx + 0.18, hy - 0.06)], C('6a5030'), 4, d), rim=0.03)
+        p.part(ell(sp[0][0] - 0.04, sp[0][1], 0.06, 0.05), soft, rim=0.03)
+    else:
+        stubs(p, [(s * 0.14, hy + 0.04 + k * 0.05) for k in range(3) for s in (-1, 1)], [], head, (0.07, 0.025))
+        p.part(ell(hx, hy + 0.12, 0.09, 0.11), head, rim=0.03)
+        p.part(ell(sp[0][0], sp[0][1] - 0.04, 0.05, 0.06), soft, rim=0.03)
+    rnd = __import__('random').Random(1605)
+    stones = [(rnd.uniform(0.02, 0.98), rnd.uniform(-0.85, 0.85), rnd.choice([navy, navy, gold, slate])) for i in range(60)]
+    def deco(d, p):
+        for u, v, c in stones:
+            i = int(u * 19)
+            x, y = sp[i]
+            px, py = (x, y + v * rr[i]) if side else (x + v * rr[i], y)
+            p.dot(px, py, 0.05, OL, d); p.dot(px, py, 0.042, c, d)
+    p.part(tube(sp, rr), navy, deco, rim=0.04)
+make('Fish_Pit_PrefectCuttle', prefect_caddisfly, 0.65)
+
+def headmaster_marabou(p, side):
+    # a marabou stork: a heavy body, back and wings black-grey like a gown, front white like a collar, a bald pink
+    # head on a hunched neck, a huge long pale bill, a bare pink throat sac hanging; stub legs
+    gown, white, skin, sac, bill = C('3a3e44'), C('eceae4'), C('e8b0a0'), C('e89090'), C('d8ccb0')
+    if side:
+        stubs(p, [(-0.1, 0.3)], [(-0.02, 0.28)], C('9a9488'), (0.05, 0.1))
+        merged(p, [lambda e: ell(-0.15, 0.02, 0.44 - e, 0.26 - e, 0.1, 80), lambda e: ell(0.28, -0.12, 0.12 - e, 0.12 - e)], white,
+               lambda d, p: p.line(path(lambda u: (-0.6 + 0.8 * u, -0.06 - 0.1 * math.sin(u * math.pi)), 12), gown, 120, d))
+        p.part([(-0.5, -0.1), (-0.85, 0.08), (-0.55, 0.1)], gown, rim=0.04)
+        p.part(ell(0.26, 0.12, 0.07, 0.12), sac, rim=0.03)
+        p.part(ell(0.34, -0.22, 0.1, 0.09), skin, rim=0.03)
+        p.part([(0.38, -0.28), (0.86, -0.08), (0.84, -0.04), (0.38, -0.16)], bill, lambda d, p: p.line([(0.4, -0.22), (0.84, -0.06)], dim(bill, 0.25), 3, d), rim=0.03)
+        p.eye(0.36, -0.25, 0.016, C('2a2a2a'))
+    else:
+        stubs(p, [(-0.08, -0.05), (0.08, -0.05)], [], C('9a9488'), (0.05, 0.06))
+        for s in (-1, 1): p.part([(s * 0.05, 0.25), (s * 0.34, 0.05), (s * 0.3, -0.5), (s * 0.12, -0.75), (s * 0.05, -0.4)], gown, rim=0.04)
+        merged(p, [lambda e: ell(0, -0.1, 0.24 - e, 0.42 - e, 0.0, 80), lambda e: ell(0, 0.35, 0.1 - e, 0.1 - e)], gown, lambda d, p: p.line([(-0.12, 0.27), (0.12, 0.27)], white, 50, d))
+        p.part(ell(0, 0.4, 0.09, 0.08), skin, rim=0.03)
+        p.part([(-0.05, 0.44), (0, 0.92), (0.05, 0.44)], bill, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.06, 0.4, 0.016, C('2a2a2a'))
+make('Fish_Pit_HeadmasterShark', headmaster_marabou, 0.6)
+
+def lollipop_elephant(p, side):
+    # an elephant: a vast white body spotted all over bright yellow like a crossing patrol's coat, great flap ears,
+    # tusks, and the trunk raised up and curled like a lollipop sign; stub legs
+    white, spot, ear, tusk = C('f2f0ea'), C('f0d020'), C('e4e0d6'), C('fff8e8')
+    rnd = __import__('random').Random(1607)
+    if side:
+        stubs(p, [(-0.48, 0.3), (0.16, 0.3)], [(-0.4, 0.27), (0.24, 0.27)], white, (0.1, 0.12))
+        tr = path(lambda u: (0.58 + 0.12 * math.sin(u * 2.2), 0.0 - 0.6 * u), 14)
+        sp = [(rnd.uniform(-0.6, 0.4), rnd.uniform(-0.2, 0.2)) for i in range(22)]
+        merged(p, [lambda e: ell(-0.14, 0.04, 0.54 - e, 0.3 - e, 0.0, 96), lambda e: ell(0.42, -0.08, 0.2 - e, 0.2 - e),
+                   lambda e: tube(tr, taper(14, 0.08 - e, 0.04 - e))], white,
+               lambda d, p: [p.dot(x, y, 0.045, spot, d) for x, y in sp])
+        p.part(ell(tr[-1][0] - 0.03, tr[-1][1], 0.06, 0.06), white, rim=0.03)
+        p.part(ell(0.32, -0.04, 0.15, 0.2, 0.2), ear, lambda d, p: [p.dot(0.3 + rnd.uniform(-0.08, 0.08), -0.04 + rnd.uniform(-0.12, 0.12), 0.03, spot, d) for i in range(4)], rim=0.04)
+        p.part(tube([(0.52, 0.06), (0.66, 0.16), (0.76, 0.12)], [0.03, 0.025, 0.012]), tusk, rim=0.03)
+        p.eye(0.5, -0.12, 0.02, OL, False)
+    else:
+        stubs(p, [(-0.32, -0.46), (0.32, -0.46), (-0.3, 0.16), (0.3, 0.16)], [], white, (0.11, 0.1))
+        for s in (-1, 1): p.part(ell(s * 0.3, 0.38, 0.2, 0.15, s * 0.3), ear, rim=0.04)
+        sp = [(rnd.uniform(-0.25, 0.25), rnd.uniform(-0.6, 0.3)) for i in range(22)]
+        merged(p, [lambda e: ell(0, -0.14, 0.32 - e, 0.56 - e, 0.0, 96), lambda e: ell(0, 0.42, 0.2 - e, 0.18 - e),
+                   lambda e: tube([(0, 0.55), (0.04, 0.75), (0, 0.9)], [0.07 - e, 0.05 - e, 0.04 - e])], white,
+               lambda d, p: [p.dot(x, y, 0.045, spot, d) for x, y in sp])
+        for s in (-1, 1):
+            p.part(tube([(s * 0.1, 0.52), (s * 0.14, 0.7)], [0.03, 0.015]), tusk, rim=0.03)
+            p.eye(s * 0.13, 0.46, 0.018, OL, False)
+make('Fish_Pit_LollipopWhale', lollipop_elephant, 0.55)

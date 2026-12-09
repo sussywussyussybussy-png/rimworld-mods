@@ -1,10 +1,12 @@
 // THE DROWNED SCHOOL (round 790), a stratum below the unbottom. Classrooms of little wooden desks in rows on scuffed
 // pine floorboards (OS_PitSchoolBoards), coats still on the pegs, and at the front of every room a blackboard
 // (OS_PitFeature_Blackboard) with a question chalked on it that nobody has wiped off. A bell in the corridor rings for
-// lessons nobody comes to, except the fish. By day chalk crabs scuttle along the chalk ledges, pencil fish swim in
-// straight lines and hopscotch snails go round the playground; at night truant squid sit at the back of the empty
-// rooms, prefect cuttles patrol the corridors, and the headmaster shark, black as a gown, hunts. Very rarely the
-// lollipop whale waits at the gate, to see everyone safely across.
+// lessons nobody comes to, except the fish. By day chalk forams creep along the chalk ledges, pencil fish swim in
+// straight lines and hopscotch frogs go round the playground; at night truant clownfish sit at the back of the empty
+// rooms, prefect caddisflies (larvae in blazer cases) patrol the corridors, and the headmaster marabou, black as a
+// gown, hunts. Very rarely the lollipop elephant waits at the gate, to see everyone safely across.
+// Redesign 16 (9 Dec): these were a crab, a snail, a squid, a cuttle, a shark and a whale; the pencil fish was already
+// its own animal and stays one. The defNames stay.
 //  - THE BLACKBOARD (round 790). Each dive the blackboards all ask one of Questions (question, chosen when the first
 //    diver comes to one, a question the colony has not yet got right if there is one; PitLog.lessonsLearned keeps
 //    those). A diver who stands at a blackboard (within Reach) BoardLooks looks has a go, once a dive each
@@ -19,9 +21,9 @@
 //    drowned school. Every diver on the layer answers "present". Then it calls the names of up to RegisterDead of the
 //    colony's dead, and for each one, somewhere in the school, a pencil fish answers "present" in their place (if any
 //    pencil fish are about). Every diver has "the register" (OS_PitThought_Register): +1, or +3 if the dead answered.
-//  - THE CROSSING (round 793). The lollipop whale, the rare, is the school's crossing patrol. While it lives on the
-//    layer, a hunter that sees a diver within Crossing cells of the whale does not start after them (PitSchool.SeenAcross,
-//    a per-pair skip in PitHunt): the whale holds up its fin like a lollipop sign ("*STOP*"). The first time each diver
+//  - THE CROSSING (round 793). The lollipop elephant, the rare, is the school's crossing patrol. While it lives on the
+//    layer, a hunter that sees a diver within Crossing cells of the elephant does not start after them (PitSchool.SeenAcross,
+//    a per-pair skip in PitHunt): the elephant holds up its trunk like a lollipop sign ("*STOP*"). The first time each diver
 //    is seen across (crossed), they have "seen across" (OS_PitThought_SeenAcross, +2).
 //  - THE SCHOOL REPORT (round 794). The colony's ReportStars-th gold star brings a school report home (PitLog.
 //    schoolReport; OS_PitSchoolReport, Building_PitSchoolReport, given minified to the diver, with a letter). Its
@@ -32,18 +34,18 @@
 //    stays a pupil for the rest of the dive (mem.pupils): it never starts a hunt again (PitSchool.Pupil, a per-pair
 //    skip in PitHunt). A diver who has a go at a blackboard with a pupil within PupilReach cells is whispered the answer:
 //    PupilHelp more chance, and a word in the message.
-//  - PARENTS' EVENING (round 796). At ParentsHour, once a dive (parentsEvening), if the headmaster shark is on the
+//  - PARENTS' EVENING (round 796). At ParentsHour, once a dive (parentsEvening), if the headmaster marabou is on the
 //    layer it stops whatever it is doing and sits at a little desk until ParentsTicks have passed (parentsUntil); it
 //    hunts no one meanwhile (PitSchool.Interviewing, a per-pair skip in PitHunt). A diver who comes within ParentsReach
 //    of it has the colony's report read back to them, once (parentsMet): OS_PitThought_ParentsEvening, "a word with
 //    the headmaster" (-1, under ReportCredit gold stars) or "a glowing report" (+3).
 //  - SPORTS DAY (round 797). At SportsHour, once a dive (sportsDay), the divers on the layer run a race across the
-//    flooded playing field, each by MoveSpeed and luck; a lone diver races the hopscotch snail, if there is one, and
+//    flooded playing field, each by MoveSpeed and luck; a lone diver races the hopscotch frog, if there is one, and
 //    loses SnailWins of the time. The winner (if a diver) gets a rosette (OS_PitRosette; PitLog.rosettes, read on the
 //    school report) and "won on sports day" (+4); everyone else who ran, "ran on sports day" (+1).
 //  - THE SCHOOL PLAY (round 798). At PlayHour, once a dive (schoolPlay), every diver on the layer is handed a part
 //    from Parts, and for PlayTicks (playUntil) every creature on the layer is the audience and nothing starts a hunt
-//    (PitSchool.Play, a map-wide hush in PitHunt). If the truant squid is about, it plays the lead in a cardboard crown.
+//    (PitSchool.Play, a map-wide hush in PitHunt). If the truant clownfish is about, it plays the lead in a cardboard crown.
 //    The applause goes by the divers' best Artistic: OS_PitThought_SchoolPlay, "fluffed my lines" (+1), "the school
 //    play" (+3, from PlayGood) or "a standing ovation" (+6, from PlayGreat); every diver learns PlayXp Artistic.
 //  - THE LAST DAY OF TERM (round 799), the end of the school. When the colony has learned all sixteen lessons
@@ -249,7 +251,7 @@ namespace OpenSeas
                 mem.crossed.Add(d.thingIDNumber);
                 MoteMaker.ThrowText(whale.DrawPos, map, "*STOP*", 4f);
                 PitThoughts.Give(d, "OS_PitThought_SeenAcross");
-                Messages.Message("The " + f.LabelNoCount + " saw " + d.LabelShort + " and started forward, and the lollipop whale swung up its great round fin like a sign and held it there, and the " + f.LabelNoCount + " stopped, and waited, as it was taught, until " + d.LabelShort + " was safely across.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The " + f.LabelNoCount + " saw " + d.LabelShort + " and started forward, and the lollipop elephant swung up its trunk like a sign and held it there, and the " + f.LabelNoCount + " stopped, and waited, as it was taught, until " + d.LabelShort + " was safely across.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
             }
             else if (Rand.Chance(0.1f)) MoteMaker.ThrowText(whale.DrawPos, map, "*STOP*", 2f);
             return true;
@@ -355,7 +357,7 @@ namespace OpenSeas
                 if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
-            Find.LetterStack.ReceiveLetter("The last day of term", "Every question on the drowned school's blackboards has been answered right now, all sixteen, and when " + by.LabelShort + " put the chalk down the board rubbed itself clean and wrote, in big round letters: END OF TERM.\n\nThen the bell rang by itself, and went on ringing, and every creature in the school stopped what it was doing. The chalk crabs. The pencil fish. The prefect cuttle, looking for once as if it might smile. The headmaster shark took off its gown. And they all went out together through the gate and up into the dark water, the whole school at once, the way children go out on the last day, running, shouting without a sound, and none of them looked back.\n\nOn the teacher's desk there was an autograph book that had not been there before, every page signed: fin prints, claw prints, chalk stars, round careful names. ALL THE BEST, " + col.ToUpper() + ". DON'T FORGET US. " + by.LabelShort + " has it.\n\nThe school is on holiday now. Nothing down there will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last day of term", "Every question on the drowned school's blackboards has been answered right now, all sixteen, and when " + by.LabelShort + " put the chalk down the board rubbed itself clean and wrote, in big round letters: END OF TERM.\n\nThen the bell rang by itself, and went on ringing, and every creature in the school stopped what it was doing. The chalk forams. The pencil fish. The prefect caddisfly, looking for once as if it might smile. The headmaster marabou took off its gown. And they all went out together through the gate and up into the dark water, the whole school at once, the way children go out on the last day, running, shouting without a sound, and none of them looked back.\n\nOn the teacher's desk there was an autograph book that had not been there before, every page signed: fin prints, claw prints, chalk stars, round careful names. ALL THE BEST, " + col.ToUpper() + ". DON'T FORGET US. " + by.LabelShort + " has it.\n\nThe school is on holiday now. Nothing down there will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Holiday(Map map)
@@ -398,7 +400,7 @@ namespace OpenSeas
             int stage = best >= PlayGreat ? 2 : best >= PlayGood ? 1 : 0;
             foreach (Pawn p in cast) PitThoughts.Give(p, "OS_PitThought_SchoolPlay", stage);
             string ending = stage == 2 ? "At the end every creature in the hall rose up off the floor at once, which in water is a standing ovation." : stage == 1 ? "At the end the hall clapped, fins on desks, for a long time." : "Somebody forgot their line and the whole hall whispered it to them at once, and at the end there was a kind, patient sort of clapping.";
-            Messages.Message("Six o'clock in the drowned school: the school play, \"The Sea Comes In\". The parts came out of a cardboard box: " + roles + "." + (squids.Count > 0 ? " The truant squid, who never comes to lessons, played the King of the Deep in a cardboard crown, and knew every word." : "") + " Every creature on the layer came and sat in rows to watch, and for an hour nothing hunted anybody. " + ending, new LookTargets(cast[0]), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Six o'clock in the drowned school: the school play, \"The Sea Comes In\". The parts came out of a cardboard box: " + roles + "." + (squids.Count > 0 ? " The truant clownfish, who never comes to lessons, played the King of the Deep in a cardboard crown, and knew every word." : "") + " Every creature on the layer came and sat in rows to watch, and for an hour nothing hunted anybody. " + ending, new LookTargets(cast[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static bool Play(Map map)
@@ -431,7 +433,7 @@ namespace OpenSeas
             string text;
             bool snailWon = runners.Count == 1 && snails.Count > 0 && Rand.Chance(SnailWins);
             if (runners.Count == 1 && snails.Count > 0)
-                text = "Eleven o'clock: sports day in the drowned school, on the playing field under the water, with chalk lines on the mud. " + names + " was the only one running, so they raced the hopscotch snail, one square at a time" + (snailWon ? ", and somehow, nobody saw how, the snail won. It does not seem surprised." : ", and won, though the snail did very well.");
+                text = "Eleven o'clock: sports day in the drowned school, on the playing field under the water, with chalk lines on the mud. " + names + " was the only one running, so they raced the hopscotch frog, one square at a time" + (snailWon ? ", and somehow, nobody saw how, the frog won. It does not seem surprised." : ", and won, though the frog did very well.");
             else if (runners.Count == 1)
                 text = "Eleven o'clock: sports day in the drowned school, on the playing field under the water, with chalk lines on the mud. " + names + " was the only one running, and won by the whole length of the field.";
             else
@@ -474,7 +476,7 @@ namespace OpenSeas
                     if (h.InMentalState && h.MentalState != null) h.MentalState.RecoverFromState();
                     MoteMaker.ThrowText(h.DrawPos, map, "*sits down at a little desk*", 4f);
                 }
-                Messages.Message("Eight o'clock in the drowned school: parents' evening. The headmaster shark has stopped prowling the corridors and folded itself, gown and all, behind a little desk far too small for it, with a sheaf of papers, and is waiting. Anyone who goes and sits across from it will hear how the colony is getting on.", new LookTargets(heads[0]), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("Eight o'clock in the drowned school: parents' evening. The headmaster marabou has stopped prowling the corridors and folded itself, gown and all, behind a little desk far too small for it, with a sheaf of papers, and is waiting. Anyone who goes and sits across from it will hear how the colony is getting on.", new LookTargets(heads[0]), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             if (now >= mem.parentsUntil) return;
@@ -492,7 +494,7 @@ namespace OpenSeas
                 bool good = stars >= Building_PitSchoolReport.ReportCredit;
                 PitThoughts.Give(p, "OS_PitThought_ParentsEvening", good ? 1 : 0);
                 MoteMaker.ThrowText(h.DrawPos, map, good ? "*nods*" : "*taps the papers*", 3f);
-                Messages.Message(p.LabelShort + " sat down across the little desk from the headmaster shark, knees up by their chin, and it shuffled its papers with a fin and read the colony's report aloud in a voice like a drain: " + stars + " gold star" + (stars == 1 ? "" : "s") + ", " + lessons + " lesson" + (lessons == 1 ? "" : "s") + " of " + Questions.Length + " learned. \"" + Remark(stars, lessons) + "\"" + (good ? " Then it showed every one of its teeth, which " + p.LabelShort + " has decided was a smile." : " Then it looked at " + p.LabelShort + " down its long nose for a long time."), new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " sat down across the little desk from the headmaster marabou, knees up by their chin, and it shuffled its papers with its bill and read the colony's report aloud in a voice like a drain: " + stars + " gold star" + (stars == 1 ? "" : "s") + ", " + lessons + " lesson" + (lessons == 1 ? "" : "s") + " of " + Questions.Length + " learned. \"" + Remark(stars, lessons) + "\"" + (good ? " Then it clattered its bill, which " + p.LabelShort + " has decided was a laugh." : " Then it looked at " + p.LabelShort + " down its long bill for a long time."), new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -616,7 +618,7 @@ namespace OpenSeas
             if (lessons >= Questions.Length) return "Top of the class. There is nothing more we can teach you down here. Go home.";
             if (stars >= 12) return "A pleasure to teach. Must stop answering questions that have not been asked yet.";
             if (stars >= 8) return "A credit to the colony. Works hard, swims well, rarely late for the register.";
-            if (stars >= 5) return "Shows promise. Must stop looking out of the window at the whale.";
+            if (stars >= 5) return "Shows promise. Must stop looking out of the window at the elephant.";
             return "Could do better. Is easily distracted by things trying to eat them.";
         }
 
