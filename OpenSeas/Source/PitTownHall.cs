@@ -22,6 +22,11 @@
 //    lies stunned for RibbonHush ticks, and the whole drowned town applauds. Every diver on the layer gets RibbonJoy and
 //    OS_PitThought_Ribbon (stage 1, +4, for the one who cut it; stage 0, +2, for the rest), and while the applause lasts
 //    (applauseUntil) no hunt starts (Applause, a hush in PitHunt).
+//  - The minutes (round 1004). Once a dive (minutesRead), when a standing diver comes within MinutesReach of a minute
+//    cuttle and there is any business on the record (notices read, the vote, stamps, the ribbon), the cuttle reads
+//    back the minutes of the dive: one message listing everything, then MinutesJoy for each item (up to MinutesJoyMax)
+//    for every diver on the layer, and OS_PitThought_Minutes (stage 0, +2; stage 1, +4, when there were three items
+//    or more: a good meeting).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -43,6 +48,8 @@ namespace OpenSeas
         public const string RibbonDef = "Fish_Pit_RibbonEel";
         public const float RibbonReach = 1.9f, RibbonJoy = 0.1f;
         public const int RibbonHush = 1500;
+        public const string MinutesDef = "Fish_Pit_MinuteCuttle";
+        public const float MinutesReach = 2f, MinutesJoy = 0.05f, MinutesJoyMax = 0.25f;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -81,6 +88,7 @@ namespace OpenSeas
             if (!mem.voteCast) CouncilVotes(map, mem);
             Stamps(map, mem);
             if (!mem.ribbonCut) Ribbon(map, mem);
+            if (!mem.minutesRead) Minutes(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.postedBy.Contains(p.thingIDNumber)) continue;
@@ -94,6 +102,43 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the minutes (round 1004)
+        static void Minutes(Map map, PitMapMemory mem)
+        {
+            List<Pawn> clerks = PitLido.Alive(map, MinutesDef);
+            if (clerks.Count == 0) return;
+            List<string> items = new List<string>();
+            if (mem.postedBy.Count == 1) items.Add("one notice in the porch was read out at last");
+            else if (mem.postedBy.Count > 1) items.Add(mem.postedBy.Count + " notices in the porch were read out at last");
+            if (mem.voteCast) items.Add("the motion to adjourn the hunt was carried");
+            else if (mem.voteAt > 0) items.Add("a motion to adjourn the hunt was put, and fell");
+            if (mem.stampedBy.Count == 1) items.Add("one visitor was stamped APPROVED");
+            else if (mem.stampedBy.Count > 1) items.Add(mem.stampedBy.Count + " visitors were stamped APPROVED");
+            if (mem.ribbonCut) items.Add("a ribbon was cut, to applause");
+            if (items.Count == 0) return;
+            Pawn by = null, clerk = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                for (int i = 0; i < clerks.Count; i++) if (clerks[i].Position.InHorDistOf(p.Position, MinutesReach)) { clerk = clerks[i]; break; }
+                if (clerk != null) { by = p; break; }
+            }
+            if (by == null) return;
+            mem.minutesRead = true;
+            float joy = MinutesJoy * items.Count;
+            if (joy > MinutesJoyMax) joy = MinutesJoyMax;
+            int stage = items.Count >= 3 ? 1 : 0;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += joy;
+                PitThoughts.Give(p, "OS_PitThought_Minutes", stage);
+            }
+            MoteMaker.ThrowText(clerk.DrawPos, map, "*the minutes of the last meeting*", 5f);
+            string list = "";
+            for (int i = 0; i < items.Count; i++) list += "\n - " + items[i] + ";";
+            Messages.Message("A minute cuttle in the council chamber of the drowned town hall turned to " + by.LabelShort + " and read back, in fine dark lines across its own skin, the minutes of the meeting so far:" + list + "\nand there being no other business, the record was signed. " + (stage == 1 ? "A good meeting." : "A short meeting."), new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the ribbon (round 1003)

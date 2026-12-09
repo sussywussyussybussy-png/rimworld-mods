@@ -20896,6 +20896,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </HediffDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Minutes</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the minutes</label>
+        <description>A cuttle in the drowned town hall read back the minutes of what we did there, in writing across its own skin. It was a short meeting, but it's on the record now.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a good meeting</label>
+        <description>A cuttle in the drowned town hall read back the minutes of what we did there, item after item, all of it on the record. A good meeting. The town will remember it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Ribbon</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>

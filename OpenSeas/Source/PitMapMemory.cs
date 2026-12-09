@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public bool minutesRead;                                                // round 1004: a minute cuttle has read back the minutes this dive
         public bool ribbonCut;                                                  // round 1003: the ribbon eel has been cut this dive
         public int applauseUntil = -1;                                          // round 1003: no hunt starts until this tick
         public List<int> stampedBy = new List<int>();                           // round 1002: divers a stamp crab has stamped APPROVED, this dive
@@ -846,6 +847,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Values.Look(ref minutesRead, "osMinutesRead", false);
             Scribe_Values.Look(ref ribbonCut, "osRibbonCut", false);
             Scribe_Values.Look(ref applauseUntil, "osApplauseUntil", -1);
             Scribe_Collections.Look(ref stampedBy, "osStampedBy", LookMode.Value);
