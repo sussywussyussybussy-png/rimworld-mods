@@ -16553,6 +16553,53 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 829: the drowned toyshop's music box, given at closing time (PitToyshop, Building_PitToyshopMusicBox); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitToyshopMusicBox</defName>
+    <label>the toyshop's music box</label>
+    <description>A little walnut music box with brass studs, the lid up and a mirror in it, and on a red velvet turntable a tiny ballerina on one toe. The toymaker of the drowned toyshop wound it and gave it to a diver at closing time, and turned the sign on the door to CLOSED.\n\nOf an evening it plays in its room, a tune that is nearly one you know, a little recreation for everyone there. Nobody ever has to wind it.</description>
+    <thingClass>OpenSeas.Building_PitToyshopMusicBox</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitToyshopMusicBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0.1</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>800</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ClosingTime</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>closing time</label>
+        <description>They say the drowned toyshop closed. Every toy in it wound down and stopped, and the toymaker turned the sign round. We've got its music box now. It's playing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>closing time</label>
+        <description>I watched every toy in the drowned toyshop wind down and stop, one after another, as an old crab in a dolls' house went along the shelves touching them. Then it turned the sign to CLOSED. I've never seen anything so gentle.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 828: a lucky marble from among the marble jellies (PitToyshop) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLuckyMarble</defName>

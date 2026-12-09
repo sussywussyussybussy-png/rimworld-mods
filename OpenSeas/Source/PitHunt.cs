@@ -187,6 +187,7 @@ namespace OpenSeas
             if (PitBath.Order(map)) return;          // the bath matron keeps order (round 641)
             if (PitBallroom.Slow(map)) return;       // a slow number in the drowned ballroom (round 772)
             if (PitSchool.Detention(map)) return;    // detention in the drowned school (round 791)
+            if (PitToyshop.Closed(map)) return;     // the drowned toyshop after closing time (round 829)
             if (PitCinema.TheEnd(map)) return;      // the drowned cinema after the end: the pictures are over (round 819)
             if (PitCinema.Interval(map)) return;     // the interval in the drowned cinema (round 812)
             if (PitGreenhouse.InBloom(map)) return;  // the greenhouse in bloom: the pruning is done (round 809)

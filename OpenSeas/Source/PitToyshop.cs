@@ -42,6 +42,12 @@
 //    steps among them: SlipChance of the time they slip and go down for SlipStun ticks (OS_PitThought_Marbles stage 1,
 //    -1); otherwise they come up with a lucky marble (OS_PitLuckyMarble, new art; stage 0, +2). A diver carrying a lucky
 //    marble is not startled by a jack-in-the-box squid: no freeze, no fright, and nothing hears it (PitToyshop.Lucky).
+//  - CLOSING TIME (round 829, the finale). Once every one of the Toys has been wound (PitLog.toysWound), the next tick
+//    a diver is on the layer (PitLog.toyshopClosed, once ever) the toymaker comes down the stairs at the back: every
+//    toy in the shop winds down and stops, and the lights in the dolls' house go out, and it is closing time. Every
+//    colonist has OS_PitThought_ClosingTime (+6 there, +3 elsewhere); a diver is given the shop's music box,
+//    OS_PitToyshopMusicBox (Building_PitToyshopMusicBox): of an evening it plays in its room, MusicBoxJoy recreation, and it never
+//    needs winding. From then on nothing hunts in the drowned toyshop (PitToyshop.Closed, in PitHunt). ErrorOnce 81224175.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -57,6 +63,7 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string MusicBoxDef = "OS_PitToyshopMusicBox";
         public const string MarbleDef = "Fish_Pit_MarbleJelly", LuckyMarbleDef = "OS_PitLuckyMarble";
         public const float MarbleReach = 1.5f, SlipChance = 0.5f;
         public const int SlipStun = 120;
@@ -145,6 +152,8 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShelfDef);
             if (def == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.toyshopClosed && fin.toysWound.Count >= Toys.Length) { Closing(map, fin); return; }
             Horse(map, mem);
             DollsHouse(map, mem);
             Picked(map, mem);
@@ -245,6 +254,42 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- closing time (round 829)
+        static void Closing(Map map, PitLog log)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            log.toyshopClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_ClosingTime", c.Map == map ? 1 : 0);
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(ShelfDef);
+            if (sd != null) foreach (Thing s in map.listerThings.ThingsOfDef(sd)) MoteMaker.ThrowText(s.DrawPos, map, "*tick... tick...... tick*", 6f);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(MusicBoxDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("Closing time", "Every toy on every shelf of the drowned toyshop, " + col + " has taken down and wound now, all sixteen of them, and watched each one do the thing no toy does.\n\nAnd then, from the back of the shop, a bell rang, the little bell over a shop door, though no door had opened, and down the stairs at the back came the toymaker. A hermit crab, very old, as big as a diver, and the shell it wore was a dolls' house, an old one, with a little chimney, and all its windows dark. It came down slowly, and went along the shelves, and touched every toy once with one claw, and every toy wound down, and slowed, and stopped. The robot. The drummer. The tops. The rocking horse in the window rocked once more, and was still.\n\nIt stopped by " + by.LabelShort + ", and took from a shelf a little walnut music box, and wound it, and gave it to them, and turned the sign on the door round. CLOSED.\n\nAt home, of an evening, the music box plays in its room, a tune that is nearly one you know, and nobody ever has to wind it.\n\nIt is closing time. Nothing in the drowned toyshop will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.toyshopClosed;
         }
 
         // ---------------------------------------------------------------- marbles (round 828)
@@ -605,6 +650,42 @@ namespace OpenSeas
                     if (!p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_SleptWithTeddy");
             }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the teddy from the drowned toyshop: " + e, 81224174); } catch { } }
+        }
+    }
+
+    // The toyshop's music box at home (round 829): of an evening it plays in its room, and it never needs winding.
+    public class Building_PitToyshopMusicBox : Building
+    {
+        public const float MusicBoxJoy = 0.025f;
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < Building_PitHomeChandelier.EveningFrom || hour > Building_PitHomeChandelier.EveningTo) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                bool anyone = false;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room || p.needs == null || p.needs.joy == null) continue;
+                    p.needs.joy.GainJoy(MusicBoxJoy, JoyKindDefOf.Meditative);
+                    anyone = true;
+                }
+                if (anyone && Rand.Chance(0.2f)) MoteMaker.ThrowText(DrawPos, Map, "*ting, ting-a-ling*", 4f);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the toyshop's music box: " + e, 81224175); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Toys wound in the drowned toyshop: " + (log != null ? log.toysWound.Count : 0) + " of " + PitToyshop.Toys.Length;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

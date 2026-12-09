@@ -3091,6 +3091,31 @@ def gramophone():
     im.save(OUT + 'PitGramophone.png')
 
 
+def toyshopmusicbox():
+    # round 829: a little walnut music box with the lid up, a mirror in the lid, a tiny ballerina on one toe on a velvet
+    # turntable, a brass winding key at the side
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    walnut, dark, brass = (130, 80, 44, 255), (96, 58, 32, 255), (214, 170, 70, 255)
+    d.polygon([(26, 26), (102, 26), (98, 66), (30, 66)], fill=walnut, outline=OUTLINE)                       # the lid, up
+    d.rectangle([36, 32, 92, 60], fill=(200, 220, 230, 255), outline=OUTLINE, width=2)                       # its mirror
+    d.line([(44, 36), (54, 52)], fill=(255, 255, 255, 200), width=3)
+    d.rectangle([22, 66, 106, 112], fill=walnut, outline=OUTLINE, width=4)                                   # the box
+    d.rectangle([22, 66, 106, 76], fill=dark, outline=OUTLINE, width=3)
+    for x in (40, 64, 88): d.ellipse([x - 4, 90, x + 4, 98], fill=brass)                                      # brass studs
+    d.ellipse([48, 62, 80, 72], fill=(170, 40, 60, 255), outline=OUTLINE, width=2)                           # velvet turntable
+    pink = (250, 200, 210, 255)
+    d.line([(64, 66), (64, 54)], fill=pink, width=3)                                                         # the ballerina
+    d.line([(64, 58), (72, 50)], fill=pink, width=2)
+    d.polygon([(56, 50), (72, 50), (64, 44)], fill=(255, 236, 240, 255), outline=OUTLINE)                    # tutu
+    d.line([(64, 44), (64, 38)], fill=pink, width=3)
+    d.line([(64, 40), (56, 32)], fill=pink, width=2); d.line([(64, 40), (72, 32)], fill=pink, width=2)
+    d.ellipse([61, 32, 67, 38], fill=pink, outline=OUTLINE, width=1)
+    d.line([(106, 88), (116, 88)], fill=brass, width=4)                                                      # the key
+    d.ellipse([112, 78, 124, 98], outline=brass, width=4)
+    im.save(OUT + 'PitToyshopMusicBox.png')
+
+
 def luckymarble():
     # round 828: a big glass marble, pale clear blue, with a twist of red and yellow through the middle and a bright shine
     S = 128
@@ -3406,5 +3431,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

@@ -174,8 +174,10 @@ What it means for the build:
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
-    finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky; still to come: the penny arcade, a dolls' house with lights on inside).
+    finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), the drowned toyshop (820, built, `PitToyshop.cs`;
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
+    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830:
+    ovens still warm under the water, loaves that rise and rise and never stop, a baker's dozen that is always thirteen).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -892,6 +894,9 @@ What it means for the build:
 - The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
 - A claw machine beside the fortune teller: a coin for a go; usually nothing, sometimes a toy from an earlier stratum.
 - Puppet cuttles: at night a puppet cuttle with its strings leading up into the dark copies whatever a diver does, a step behind, until the diver turns round.
+- The drowned bakery at 830: ovens still warm under the water, loaves that rise and rise, a baker's dozen that is always thirteen; a diver who opens an oven finds a loaf the colony has never tasted.
+- Bakery creatures: a crusty crab, a dough jelly, a bun snail by day; a yeast squid, a flour cuttle, a rolling-pin shark (hunter) by night; the wedding-cake whale, rare.
+- The bakery's sushi bar link: bread from the drowned ovens as a side at the bar, the review better for every loaf the colony has tasted.
 
 ## Done
 
@@ -2451,3 +2456,8 @@ The clockwork mouse toy (round 820) now really does bring back a coin: one silve
 Marbles (PitToyshop.Marbles): by day, a diver who comes within 1.5 cells of a marble jelly, once a dive each, steps among them. Half the time they slip and go down (stunned 120 ticks; "slipped on the marbles", -1). Otherwise they come up with a lucky marble (OS_PitLuckyMarble: a small sellable item, new icon of a blue glass marble with a red, yellow and blue twist; "found a lucky marble", +2).
 A diver carrying a lucky marble is not startled by a jack-in-the-box squid (round 824): no freeze, no fright, and no hunter hears it (PitToyshop.Lucky); the squid folds itself back into its crack.
 Memory: mem.marbled. The marble jelly's description now mentions slipping and the lucky marble. Also fixed in round 827: the arcade's thought is OS_PitThought_ArcadeFortune, since the post office already had OS_PitThought_Fortune.
+
+### Round 829, closing time
+Closing time, the drowned toyshop's finale (PitToyshop.Closing): once all sixteen toys have been wound, the next tick a diver is on the layer, once ever (PitLog.toyshopClosed), the toymaker comes down the stairs: an old hermit crab as big as a diver wearing a dolls' house for a shell. It touches every toy, and every toy winds down and stops; it turns the sign to CLOSED. A letter.
+Every colonist gets "closing time" (OS_PitThought_ClosingTime, +6 on the layer, +3 elsewhere, eight days). A diver is given the toyshop's music box (OS_PitToyshopMusicBox, Building_PitToyshopMusicBox, new art: walnut box, mirror lid, a ballerina on a velvet turntable, a brass key): of an evening it gives recreation to everyone awake in its room and never needs winding; its inspect string counts the toys wound. ErrorOnce 81224175.
+From then on nothing hunts in the drowned toyshop (PitToyshop.Closed, a map-wide hush in PitHunt). The drowned clockworks already owned the music box names, so everything here is prefixed Toyshop; a slip that briefly re-rendered and re-pointed the clockworks' music box was caught and undone before committing. The toyshop is finished.
