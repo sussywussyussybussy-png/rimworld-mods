@@ -35,6 +35,10 @@
 //  - THE NIGHT BELL (round 897). At night a tired diver (rest below DraughtTired) who comes within Reach of a dispensing
 //    counter, once a dive (draught), is served at the night bell: a sleeping draught in a little glass, which does the
 //    work of a night's sleep in a moment, DraughtRest rest. OS_PitThought_SleepingDraught (+2).
+//  - THE CARBOYS AT DUSK (round 898). Once a dive (carboyDusk), at DuskHour, when the last of the light goes through
+//    the carboys in the window and lies across the whole floor in long bars of colour, every diver on the layer stands
+//    in one: red (CarboyNeed recreation), green (CarboyNeed rest) or blue (a calm), and OS_PitThought_CarboyLight,
+//    one stage for each colour (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -63,6 +67,8 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_PillCrab";
         public const float CardReach = 1.5f, FortuneRest = 0.3f, FortuneJoy = 0.3f;
         public const float DraughtTired = 0.35f, DraughtRest = 0.5f;
+        public const int DuskHour = 18;
+        public const float CarboyNeed = 0.3f;
 
         // "fortune|what comes true": 0 rest, 1 recreation, 2 a remedy.
         public static readonly string[] Fortunes =
@@ -111,6 +117,7 @@ namespace OpenSeas
             ClearHead(map, mem);
             Tint(map, mem);
             if (!mem.rightDrawer) RightDrawer(map, mem);
+            if (!mem.carboyDusk) Dusk(map, mem);
             Fortune(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
@@ -130,6 +137,27 @@ namespace OpenSeas
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the carboys at dusk (round 898)
+        static void Dusk(Map map, PitMapMemory mem)
+        {
+            if (GenLocalDate.HourOfDay(map) != DuskHour) return;
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Dead) there.Add(p);
+            if (there.Count == 0) return;
+            mem.carboyDusk = true;
+            string[] colour = { "red", "green", "blue" };
+            var told = new List<string>();
+            foreach (Pawn p in there)
+            {
+                int c = Rand.Range(0, 3);
+                if (c == 0 && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CarboyNeed;
+                else if (c == 1 && p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += CarboyNeed;
+                PitThoughts.Give(p, "OS_PitThought_CarboyLight", c);
+                told.Add(p.LabelShort + " in the " + colour[c]);
+            }
+            Messages.Message("The last of the light went through the carboys in the window of the drowned chemist's shop, as it does at this hour, and lay across the whole floor in long bars of colour, red and green and blue, and everyone stood still in whichever one they were in: " + string.Join(", ", told.ToArray()) + ". The red makes you laugh; the green makes you rest; the blue makes you quiet. Then it was dark.", new LookTargets(there[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the night bell (round 897)

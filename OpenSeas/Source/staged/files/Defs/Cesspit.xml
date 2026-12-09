@@ -19147,4 +19147,26 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CarboyLight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood in the red light</label>
+        <description>At dusk the carboys in the drowned chemist's window laid bars of coloured light across the floor, and I stood in the red, and laughed without knowing why.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>stood in the green light</label>
+        <description>At dusk the carboys in the drowned chemist's window laid bars of coloured light across the floor, and I stood in the green, and felt as rested as after a long sleep.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>stood in the blue light</label>
+        <description>At dusk the carboys in the drowned chemist's window laid bars of coloured light across the floor, and I stood in the blue, and everything went quiet inside.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

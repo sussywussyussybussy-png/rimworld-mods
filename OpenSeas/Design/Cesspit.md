@@ -188,7 +188,7 @@ What it means for the build:
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home),
     the drowned barber's shop (880, built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; 887 a pole jelly takes a hunter up the pole for ever; 888 "Next!", a second cut from the back;
     finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home), and next **the drowned chemist's shop**
-    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
+    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
     water in the window, green and red and blue, that still throw coloured light across the floor, a brass weighing machine you stand on, and a
     dispensing counter with a bell, and behind it the pestle and mortar, and rows of jars of things nobody can name;
     by day pill crabs, a carboy jelly glowing green, and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark, which
@@ -1028,6 +1028,7 @@ What it means for the build:
 - The weighing machine that tells a diver's weight and their fortune. The pill crab, which brings a diver the right pill. A finale at 899 when every remedy has been given: the last prescription collected at last, and a carboy of coloured water for home.
 - The night counter, where a sleepy diver is given a sleeping draught. The last prescription, collected at last. A finale at 899 when every remedy has been given, with a carboy of coloured water for home that throws coloured light into a room.
 - The last prescription, collected at last. A finale at 899 when every remedy has been given, with a carboy of coloured water for home that throws coloured light into a room every evening.
+- The finale at 899, when all 16 remedies have been given: the last prescription collected at last, and a carboy of coloured water for home that throws colour into its room every evening. Then a new stratum at 900.
 
 ## Done
 
@@ -2801,3 +2802,6 @@ By day, a diver who comes within one and a half cells of a pill crab is brought 
 
 ### Round 897, The night bell
 At night, a tired diver who comes to a dispensing counter leans on the night bell without meaning to and is served a sleeping draught, once a dive. They sleep a whole night standing up in a moment and wake rested (+0.5 rest), with a +2 mood thought.
+
+### Round 898, The carboys at dusk
+Once a dive, at six in the evening, the last of the light goes through the carboys in the window and lies across the whole floor in long bars of colour. Every diver on the layer stands in one: red brings recreation, green brings rest, and blue brings calm. Each gets a mood thought for their colour (+2, or +3 for blue).
