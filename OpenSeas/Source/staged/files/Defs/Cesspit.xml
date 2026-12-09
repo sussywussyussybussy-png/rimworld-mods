@@ -10930,7 +10930,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BellhopCrab</defName>
     <label>bellhop crab</label>
-    <description>A small bright red crab with a neat round shell like a pillbox cap and big gold spots on its back like brass buttons, that scurries about the drowned grand hotel's lobby by day carrying things nobody asked it to carry.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <description>A small bright red crab with a neat round shell like a pillbox cap and big gold spots on its back like brass buttons, that scurries about the drowned grand hotel's lobby by day carrying things nobody asked it to carry. Ring the bell twice by day and one will come running with a basket of fruit and an apology.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellhopCrab</texPath>
     </graphicData>
@@ -10990,7 +10990,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoNotDisturbShark</defName>
     <label>do-not-disturb shark</label>
-    <description>A long grey shark with red tips to its fins, red as a sign hung on a door handle, that hunts the drowned grand hotel's corridors at night and goes for anyone who knocks on the wrong door.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <description>A long grey shark with red tips to its fins, red as a sign hung on a door handle, that hunts the drowned grand hotel's corridors at night and goes for anyone who knocks on the wrong door: ring the front desk bell twice at night and it comes. It respects a do-not-disturb sign.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoNotDisturbShark</texPath>
     </graphicData>
@@ -17803,6 +17803,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>sleepwalked</label>
         <description>A squid in the drowned hotel walked me in my sleep, down a corridor, into a room that was only there for a moment. I woke up with a key in my hand and the best sleep I have had in weeks.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Complimentary</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>with the compliments of the management</label>
+        <description>I complained at the front desk of the drowned hotel and a crab brought me a basket of fruit and a card of apology. It is the best service I have ever had, and it was underwater.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

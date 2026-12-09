@@ -25,6 +25,12 @@
 //    or the walk is broken off), they wake up rested (rest +WakeRest) in a room of the hotel that is there, just this
 //    once: one of Rooms, a fresh one if any, and the key to it in their hand (a second way to the keys, PitLog.roomKeys).
 //    OS_PitThought_Sleepwalked (+2).
+//  - RINGING TWICE (round 854). A diver who has rung for service, gone away from the desks (deskLeft) and come back
+//    and rung again, once a dive each (rangTwice), has made a complaint. By day the nearest bellhop crab within
+//    CrabReach scurries up with a complimentary basket of fruit (BasketBerries RawBerries) and a card of apology:
+//    OS_PitThought_Complimentary (+2). By night it is the wrong door: the nearest do-not-disturb shark within
+//    SharkReach comes for them, a hunt (ManhunterPermanent), unless they wear a do-not-disturb sign (NotDisturbed),
+//    which the shark respects even then. Nobody near: nobody comes.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -49,6 +55,9 @@ namespace OpenSeas
         public const string WalkerDef = "Fish_Pit_SleepwalkerSquid";
         public const float WalkReach = 2f, WakeRest = 0.3f;
         public const int WalkMin = 12, WalkMax = 25;
+        public const string CrabDef = "Fish_Pit_BellhopCrab";
+        public const float CrabReach = 30f, SharkReach = 40f;
+        public const int BasketBerries = 12;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -88,14 +97,22 @@ namespace OpenSeas
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
-                if (p.Downed || mem.bellRungFor.Contains(p.thingIDNumber)) continue;
+                if (p.Downed || mem.rangTwice.Contains(p.thingIDNumber)) continue;
+                bool rung = mem.bellRungFor.Contains(p.thingIDNumber);
                 Thing d = Near(desks, p.Position, Reach);
-                if (d == null) { mem.deskNear.Remove(p.thingIDNumber); continue; }
+                if (d == null)
+                {
+                    mem.deskNear.Remove(p.thingIDNumber);
+                    if (rung && !mem.deskLeft.Contains(p.thingIDNumber)) mem.deskLeft.Add(p.thingIDNumber);
+                    continue;
+                }
+                if (rung && !mem.deskLeft.Contains(p.thingIDNumber)) continue;
                 int n;
                 mem.deskNear.TryGetValue(p.thingIDNumber, out n);
                 mem.deskNear[p.thingIDNumber] = ++n;
                 if (n < DeskLooks) { MoteMaker.ThrowText(d.DrawPos, map, "*ding?*", 3f); continue; }
                 mem.deskNear.Remove(p.thingIDNumber);
+                if (rung) { mem.rangTwice.Add(p.thingIDNumber); Complain(p, d, map); continue; }
                 mem.bellRungFor.Add(p.thingIDNumber);
                 Ring(p, d, map);
             }
@@ -125,6 +142,52 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RangForService");
             MoteMaker.ThrowText(desk.DrawPos, map, "*ding*", 4f);
             Messages.Message(p.LabelShort + " rang the brass bell on the front desk of the drowned grand hotel. Ding. Nobody came, for a long time, and then a key was lying on the desk that had not been there: " + Room(i) + ", on a heavy brass fob. There is no " + Room(i) + " on the layer. But when they put their eye to the keyhole on the fob, which is not how keys work, they saw " + Inside(i) + "." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- ringing twice (round 854)
+        static Pawn Nearest(Map map, string def, IntVec3 at, float r)
+        {
+            Pawn best = null;
+            float bd = r * r;
+            foreach (Pawn f in PitLido.Alive(map, def))
+            {
+                float dd = f.Position.DistanceToSquared(at);
+                if (dd <= bd) { bd = dd; best = f; }
+            }
+            return best;
+        }
+
+        static void Complain(Pawn p, Thing desk, Map map)
+        {
+            MoteMaker.ThrowText(desk.DrawPos, map, "*ding ding*", 4f);
+            if (!PitBiomes.NightNow())
+            {
+                Pawn crab = Nearest(map, CrabDef, p.Position, CrabReach);
+                if (crab == null) { Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply. Nobody came.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+                ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail("RawBerries");
+                if (bd != null)
+                {
+                    Thing t = ThingMaker.MakeThing(bd);
+                    t.stackCount = BasketBerries;
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                PitThoughts.Give(p, "OS_PitThought_Complimentary");
+                MoteMaker.ThrowText(crab.DrawPos, map, "*so sorry*", 4f);
+                Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, and a bellhop crab came scurrying across the lobby with a basket of fruit held over its head and a card in its claw: With the compliments of the management, and our sincere apologies for any inconvenience.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            Pawn shark = Nearest(map, SharkDef, p.Position, SharkReach);
+            if (shark == null || shark.Downed) { Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, in the middle of the night. Somewhere a long way off a door opened, and closed. Nobody came.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+            if (NotDisturbed(p, shark, map))
+            {
+                MoteMaker.ThrowText(shark.DrawPos, map, "*reads the sign*", 4f);
+                Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, in the middle of the night, and the do-not-disturb shark came round the corner at once, and stopped, and read the sign hung on them, and turned away.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            bool hunting = false;
+            try { hunting = shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Complain: " + e, 81224184); }
+            if (hunting) Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, in the middle of the night, and woke the whole hotel. The do-not-disturb shark came round the corner with its red fins up. It is coming for whoever knocked.", new LookTargets(shark), MessageTypeDefOf.ThreatBig, false);
         }
 
         // ---------------------------------------------------------------- room service (round 851)
