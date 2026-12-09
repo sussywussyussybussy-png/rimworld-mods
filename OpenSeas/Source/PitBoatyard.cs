@@ -35,6 +35,10 @@
 //    name board in the shed comes loose: every diver on the layer catches one and launches her (Pick, the log,
 //    LaunchJoy, OS_PitThought_Launched, and they count as having launched one, launchedBy). And the adze shark lays
 //    down its edge: every adze shark on the layer stops hunting (RecoverFromState). ErrorOnce 81224289.
+//  - Caulked behind (round 1027). A caulking crab within CaulkReach of a standing diver, once a dive each diver
+//    (caulkedBy), follows them a little way and caulks every gap they came through, oakum and tar, as tight as a hull:
+//    OS_PitCaulked for a while. While it lasts, nothing hunting further off than CaulkGap can start on them (the way
+//    behind them is sealed: SealedBehind, a per-pair skip in PitHunt); anything closer still can. ErrorOnce 81224290.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -58,6 +62,8 @@ namespace OpenSeas
         public const string PlumbDef = "Fish_Pit_PlumbLineCuttle", TrueDef = "OS_PitTrue";
         public const float PlumbReach = 2f;
         public const int PartyHour = 11, PartyCrowd = 2;
+        public const string CaulkDef = "Fish_Pit_CaulkingCrab", CaulkedDef = "OS_PitCaulked";
+        public const float CaulkReach = 1.9f, CaulkGap = 6f;
         public const float PartyReach = 6f, PartyJoy = 0.2f;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
@@ -92,6 +98,7 @@ namespace OpenSeas
             if (mem == null) return;
             UnderSail(map, mem);
             if (!mem.figureheadSeen) Figurehead(map, mem);
+            Caulk(map, mem);
             Pitch(map, mem);
             Shaving(map, mem);
             ShowTrue(map, mem);
@@ -113,6 +120,37 @@ namespace OpenSeas
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- caulked behind (round 1027)
+        static void Caulk(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CaulkedDef);
+            if (hd == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.caulkedBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, CaulkDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, CaulkReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.caulkedBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Caulk: " + e, 81224290); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*tap, tap, tap*", 4f);
+                Messages.Message("A caulking crab in the drowned boatyard fell in behind " + p.LabelShort + " and followed them a little way, and wherever they had come through, a gap in a fence, a door off its hinges, it worked in oakum and tar with its claws, tap, tap, tap, as tight as a hull. For a while, nothing hunting from further off can come after them that way.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool SealedBehind(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.health == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            if (f.Position.InHorDistOf(d.Position, CaulkGap)) return false;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CaulkedDef);
+            return hd != null && d.health.hediffSet.HasHediff(hd);
         }
 
         // ---------------------------------------------------------------- the figurehead whale (round 1026)

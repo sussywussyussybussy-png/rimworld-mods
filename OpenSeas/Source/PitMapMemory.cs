@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public List<int> caulkedBy = new List<int>();                           // round 1027: divers a caulking crab has caulked the way behind, this dive
         public bool figureheadSeen;                                             // round 1026: the figurehead whale has gone down the slip, this dive
         public bool launchParty;                                                // round 1025: a launching party has been held at the slip, this dive
         public List<int> trueBy = new List<int>();                              // round 1024: divers a plumb-line cuttle has shown true, this dive
@@ -872,6 +873,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref caulkedBy, "osCaulkedBy", LookMode.Value);
+            if (caulkedBy == null) caulkedBy = new List<int>();
             Scribe_Values.Look(ref figureheadSeen, "osFigureheadSeen", false);
             Scribe_Values.Look(ref launchParty, "osLaunchParty", false);
             Scribe_Collections.Look(ref trueBy, "osTrueBy", LookMode.Value);

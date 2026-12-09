@@ -21039,6 +21039,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1020: the drowned boatyard (PitBoatyard) -->
   <HediffDef>
+    <defName>OS_PitCaulked</defName>
+    <label>caulked behind</label>
+    <description>A caulking crab in the drowned boatyard followed this one a little way and caulked every gap they came through with oakum and tar, as tight as a hull. Nothing hunting from further off can come after them that way. Something close still can. It will work loose in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.4, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitTrue</defName>
     <label>showing true</label>
     <description>This one lined their eye up with a plumb-line cuttle in the drowned boatyard, hanging dead straight down like a plumb bob, and has kept the line. Their aim is steadier. It will drift in a while.</description>
