@@ -34,6 +34,11 @@
 //    the stop-press column there is a line about them: their name, and HOME SAFE. Having read it in print they believe
 //    it, and it is very nearly so: OS_PitProofed, a hediff that halves the harm that comes to them (IncomingDamageFactor
 //    0.5) for a while and then wears off.
+//  - STRAIGHT LINES (round 936). The guillotine shark cuts straight, like the blade it is named for, and hunts only
+//    along straight lines: it can start a hunt only on a diver who is square with it (along a row, a column or a
+//    diagonal of the floor, within LineSlack cells), and along those lines it sees StraightSight as far
+//    (PitPrinter.OnTheLine, per pair, in PitHunt). A diver who keeps off its lines cannot be hunted by it. The first
+//    time one is hunting on the layer in a dive (lineWarned), the divers are told: keep off its lines.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -59,6 +64,9 @@ namespace OpenSeas
         public const int GalleySkill = 4;
         public const string CuttleDef = "Fish_Pit_ProofCuttle", ProofedDef = "OS_PitProofed";
         public const float ProofReach = 3f;
+        public const string SharkDef = "Fish_Pit_GuillotineShark";
+        public const float StraightSight = 1.4f;
+        public const int LineSlack = 1;
 
         // What a diver makes of a headline read back to front, when they make the wrong thing of it.
         static readonly string[] Misreads =
@@ -98,6 +106,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             LookOut(map, mem);
+            if (!mem.lineWarned) LineWarn(map, mem);
             Ink(map, mem);
             if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
             if (!PitBiomes.NightNow()) Galley(map, mem);
@@ -285,6 +294,30 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + line + "*", 5f);
                 Messages.Message("A proof cuttle hung in front of " + d.LabelShort + " in the drowned printing works, and the page on its skin was a proof of tomorrow's paper, in mirror writing, and in the stop-press column at the bottom there was one line: " + line + ". " + d.LabelShort + " has read it in print, and believes it, and it is very nearly so: for a while, whatever comes for them will do them only half the harm.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- straight lines (round 936)
+        static void LineWarn(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (!Hunting(s)) continue;
+                mem.lineWarned = true;
+                Messages.Message("The guillotine shark is hunting in the drowned printing works, and it cuts straight, like the blade it is named for: it only goes after what is square with it, along a row or a column or a diagonal of the floor, and along those it sees a long way. Keep off its lines.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+        }
+
+        // For the guillotine shark on the printing works layer: 0 if the diver is off its lines (it cannot hunt them),
+        // StraightSight if they are on one; 1 for anything else.
+        public static float OnTheLine(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            int dx = Math.Abs(d.Position.x - f.Position.x), dz = Math.Abs(d.Position.z - f.Position.z);
+            bool square = dx <= LineSlack || dz <= LineSlack || Math.Abs(dx - dz) <= LineSlack;
+            return square ? StraightSight : 0f;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

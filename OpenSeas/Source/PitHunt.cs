@@ -248,6 +248,8 @@ namespace OpenSeas
                     seen *= PitExchange.Listening(d, f, map);                                             // the party-line shark hunts by ear (round 925)
                     if (PitPrinter.Inked(d, map)) seen *= PitPrinter.InkSight;                            // black with printer's ink in black water (round 932)
                     if (PitPrinter.Clanked(d, map)) seen *= PitPrinter.ClankSight;                        // lost in the clanking of the press squid (round 933)
+                    seen *= PitPrinter.OnTheLine(d, f, map);                                              // the guillotine shark hunts only in straight lines (round 936)
+                    if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)

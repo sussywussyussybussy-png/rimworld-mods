@@ -196,7 +196,7 @@ What it means for the build:
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home),
     the drowned telephone exchange (920, built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once;
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home), and next
-    **the drowned printing works** (930, being built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; still to come: a print shop sunk whole, with a long room of iron presses gone to rust,
+    **the drowned printing works** (930, being built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; still to come: a print shop sunk whole, with a long room of iron presses gone to rust,
     type cases of tiny lead letters in drawers, rollers and ink slabs, a guillotine, bales of soaked paper and the day's last edition half
     printed; by day type crabs carrying single letters about, an ink jelly trailing black, and a galley snail with a page of set type on its
     back; by night a press squid that clanks, a proof cuttle that shows a page in reverse, and the guillotine shark, which hunts; very rarely
@@ -1132,6 +1132,8 @@ What it means for the build:
 - Pied type: a galley snail that gets knocked over spills its page, and the type crabs spend the rest of the dive putting it back together.
 - The obituary column: a proof cuttle that has been hurt shows a different page, and a diver who reads it gets the shivers (a bad thought) but is careful for the rest of the dive.
 - The weather forecast on the proof: tells the colony what weather is coming at home tomorrow, and it is right.
+- The guillotine's blade: a guillotine shark that misses its charge buries its snout in a bale of paper and is stuck there for a while.
+- Cutting room: paper offcuts drifting where the shark has been, which a diver can bring home as notepaper (a small art-skill item).
 
 ## Done
 
@@ -3063,3 +3065,7 @@ With Intellectual 4 or better they read a headline (a new one first), which coun
 ### Round 935, In tomorrow's paper
 In tomorrow's paper: at night a diver who comes within 3 cells of a proof cuttle, once a dive each cuttle, reads a proof of tomorrow's paper on its skin in mirror writing, and the stop-press says their name and HOME SAFE.
 They believe it: a new hediff, "home safe, it says", halves all damage they take (IncomingDamageFactor 0.5) for 2500 ticks (about an hour), then wears off.
+
+### Round 936, Straight lines
+Straight lines: the guillotine shark can only start a hunt on a diver who is square with it, along a row, a column or a diagonal of the floor (within 1 cell). Along those lines it sees 1.4 times as far.
+A diver who keeps off its lines cannot be hunted by it. The first time one hunts in a dive, the divers get a warning: keep off its lines.
