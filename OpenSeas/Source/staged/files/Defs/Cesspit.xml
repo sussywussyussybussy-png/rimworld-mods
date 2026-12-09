@@ -23064,6 +23064,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ToldTheBees</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the bees</label>
+        <description>I knocked on every skep in the drowned apiary and told the bees our news, the old way, so they will stay. They hummed back.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitStungAllOver</defName>
     <label>stung all over</label>

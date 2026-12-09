@@ -40,6 +40,12 @@
 //    OS_PitStungAllOver for a while (sore and swollen: pain, and sight a little down), and it does not come back to
 //    them for StingCool ticks (stungAt, per shark). A diver smoked by a smoke jelly (OS_PitSmoked, round 1092) is spared:
 //    smoked bees do not sting. ErrorOnce 81224354.
+//  - Telling the bees (round 1097). At TellHour (ten in the morning), once a dive (toldBees), if any awake diver is
+//    within TellReach of the skeps: they tell the bees the colony's news, the old custom, knocking on each skep and
+//    saying it quietly into the little door, so the bees will stay, and the skeps answer with a hum. Every diver there:
+//    TellJoy recreation, any stings soothed (OS_PitStungAllOver gone), OS_PitThought_ToldTheBees (+3); one more jar is
+//    opened for the log (PitLog.jarsOpened), for the news; and every queen shark on the layer goes back to the hive and
+//    stops hunting. ErrorOnce 81224355.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -66,6 +72,9 @@ namespace OpenSeas
         public const string StungDef = "OS_PitStungAllOver";
         public const float StingReach = 2.5f;
         public const int StingCool = 3000;
+        public const int TellHour = 10;
+        public const float TellReach = 6f, TellJoy = 0.2f;
+        static readonly string[] News = { "that the harvest is in", "that there is a new face at the table", "that we came through the winter", "who has been walking out with whom", "that the roof is mended at last", "that nobody has been lost this season", "that the dog had puppies", "that we have been down here before, and will come again" };
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -118,6 +127,11 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> skeps = map.listerThings.ThingsOfDef(def);
             if (skeps.Count == 0) return;
+            if (!mem.toldBees && GenLocalDate.HourOfDay(map) == TellHour)
+            {
+                try { TellTheBees(map, mem, skeps); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.TellTheBees: " + e, 81224355); } catch { } }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.jarOpenedBy.Contains(p.thingIDNumber)) continue;
@@ -261,6 +275,43 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*gathered in*", 4f);
                 Messages.Message("A swarm cuttle hanging in the lime trees of the drowned apiary stirred as " + p.LabelShort + " came under it, and everything lying loose round about came in to it the way a swarm gathers in at dusk, and settled round " + p.LabelShort + "'s feet, ready to carry (" + moved + (moved == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- telling the bees (round 1097)
+        static void TellTheBees(Map map, PitMapMemory mem, List<Thing> skeps)
+        {
+            var tellers = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(skeps, p.Position, TellReach) != null) tellers.Add(p);
+            if (tellers.Count == 0) return;
+            mem.toldBees = true;
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.jarsOpened.Contains(Whose(i));
+            if (isNew) log.jarsOpened.Add(Whose(i));
+            HediffDef stung = DefDatabase<HediffDef>.GetNamedSilentFail(StungDef);
+            var names = new List<string>();
+            foreach (Pawn p in tellers)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += TellJoy;
+                if (stung != null && p.health != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(stung);
+                    if (h != null) p.health.RemoveHediff(h);
+                }
+                PitThoughts.Give(p, "OS_PitThought_ToldTheBees");
+            }
+            int off = 0;
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                MoteMaker.ThrowText(s.DrawPos, map, "*back to the hive*", 3f);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Thing at = Near(skeps, tellers[0].Position, TellReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*telling the bees*", 5f);
+            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen shark went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- stung all over (round 1096, the queen shark's danger)
