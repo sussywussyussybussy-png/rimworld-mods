@@ -23065,6 +23065,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
   <HediffDef>
+    <defName>OS_PitPollinated</defName>
+    <label>humming like a hive</label>
+    <description>This one heard a drone eel hum in the drowned apiary, the sound of a hive at work over a field in flower, and goes about humming it. Whatever they grow comes on the better for it, as if the bees had been at it. It will fade in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.63, 0.19)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PlantHarvestYield>0.15</PlantHarvestYield>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitPolished</defName>
     <label>polished</label>
     <description>A propolis snail in the drowned apiary crept over this one, and where it had been they shine, the deep glossy shine of old wood rubbed with propolis and beeswax. People look at them twice. It will dull in a while.</description>

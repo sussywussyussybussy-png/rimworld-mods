@@ -24,6 +24,11 @@
 //    deep glossy shine of old wood rubbed with propolis and beeswax: OS_PitPolished for a good while (PawnBeauty +1, in
 //    the hediff), so people look at them twice. (The launderette mends clothes and the barber hones blades; this
 //    polishes the diver.) ErrorOnce 81224351.
+//  - The hum (round 1094). At night a diver who comes within HumReach of a drone eel, once a dive each (hummedBy),
+//    hears its deep low hum, the sound of a hive at work over a field in flower, and goes away humming it, and whatever
+//    they grow comes on the better for it, as if the bees had been at it: OS_PitPollinated for a good while
+//    (PlantHarvestYield +0.15, in the hediff), and HumJoy recreation. Long enough to bring home to the fields. (The
+//    greenhouse teaches Plants; this is a better harvest.) ErrorOnce 81224352.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -42,6 +47,8 @@ namespace OpenSeas
         public const float SmokeReach = 1.9f, SmokeSight = 0.4f, SmokeCalm = 10f;
         public const string PolishDef = "Fish_Pit_PropolisSnail", PolishedDef = "OS_PitPolished";
         public const float PolishReach = 1.9f;
+        public const string HumDef = "Fish_Pit_DroneEel", PollinatedDef = "OS_PitPollinated";
+        public const float HumReach = 2.5f, HumJoy = 0.05f;
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -80,6 +87,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Smoke: " + e, 81224350); } catch { } }
                 try { Polish(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Polish: " + e, 81224351); } catch { } }
+            }
+            else
+            {
+                try { Hum(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Hum: " + e, 81224352); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SkepDef);
             if (def == null) return;
@@ -166,6 +178,27 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*a deep shine*", 4f);
                 Messages.Message("A propolis snail crept up over " + p.LabelShort + " in the drowned apiary the way it creeps over the hive boxes, slow and thorough, and where it had been " + p.LabelShort + " shone, the deep glossy shine of old wood rubbed with propolis and beeswax. For a good while, people will look at them twice.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the hum (round 1094)
+        static void Hum(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PollinatedDef);
+            if (hd == null) return;
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.hummedBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, HumDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, HumReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.hummedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += HumJoy;
+                MoteMaker.ThrowText(e.DrawPos, map, "*mmmmmmm*", 4f);
+                Messages.Message("A drone eel slid past " + p.LabelShort + " through the walled garden of the drowned apiary, humming, deep and low, the sound of a hive at work over a field in flower on a hot afternoon, and " + p.LabelShort + " went away humming it too. For a good while, whatever they grow will come on the better for it, as if the bees had been at it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
