@@ -449,7 +449,7 @@ namespace OpenSeas
                 case "Fish_Pit_BlueDragon": return i == 0 ? "mouth" : "stings";
                 case "Fish_Pit_BlueButton": return i == 0 ? "mouth" : "fringe";
                 case "Fish_Pit_CassiopeaJelly": return i == 0 ? "arms" : "bell";
-                case "Fish_Pit_KeelShark": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_KeelShark": return i == 0 ? "fangs" : "net";
                 case "Fish_Pit_MoonGazer": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_EveningRay": return i == 0 ? "mouth" : "wings";
                 case "Fish_Pit_LashMite": return i == 0 ? "mouthparts" : "legs";

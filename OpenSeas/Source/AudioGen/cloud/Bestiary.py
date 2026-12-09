@@ -10238,3 +10238,36 @@ def archivist_orangutan(p, side):
         p.part(ell(0, 0.3, 0.05, 0.05), face, rim=0.0)
         for sd in (-1, 1): p.eye(sd * 0.025, 0.31, 0.008, C('101010'))
 make('Fish_Pit_Archivist', archivist_orangutan, 0.85)
+
+# ------------------------------------------------------------------ redesign 77 (9 Dec): the upside-down sea
+def keel_ogre_faced_spider(p, side):
+    # an ogre-faced (net-casting) spider: a long thin stick of a body, grey-brown like a twig, a long narrow hind body
+    # with two small humps, a small head-part with two enormous round black eyes staring forward, and held out in front
+    # a square of white woolly silk, the net it throws over its prey; stubs
+    twig, hump, eye, rimc, net, dark = C('8a7a62'), C('6a5a46'), C('050505'), C('5a4a3a'), C('eeeee8'), C('4a3e30')
+    if side:
+        stubs(p, [(-0.04, 0.05), (0.06, 0.05)], [(0.0, 0.045), (0.1, 0.045)], dark, (0.016, 0.03))
+        p.part(ell(-0.2, 0.0, 0.2, 0.045), twig, lambda d, p: p.line([(-0.38, 0.0), (-0.04, -0.005)], hump, 3, d), rim=0.01)
+        for x in (-0.26, -0.16): p.part(ell(x, -0.045, 0.025, 0.02), hump, rim=0.006)
+        p.part(ell(0.08, -0.005, 0.09, 0.045), twig, rim=0.01)
+        p.dot(0.16, -0.02, 0.04, rimc)
+        p.dot(0.165, -0.02, 0.033, eye)
+        p.dot(0.155, -0.035, 0.009, C('f0f0e8'))
+        p.line([(0.14, 0.02), (0.24, 0.06)], twig, 5)
+        p.part([(0.22, 0.0), (0.36, 0.0), (0.36, 0.14), (0.22, 0.14)], net,
+               lambda d, p: ([p.line([(x, 0.0), (x, 0.14)], C('b8b8b0'), 1, d) for x in (0.255, 0.29, 0.325)],
+                             [p.line([(0.22, y), (0.36, y)], C('b8b8b0'), 1, d) for y in (0.035, 0.07, 0.105)]), rim=0.004)
+    else:
+        stubs(p, [(-0.07, 0.06), (0.07, 0.06), (-0.07, 0.0), (0.07, 0.0)], [], dark, (0.035, 0.014))
+        p.part(ell(0, -0.24, 0.05, 0.22), twig, lambda d, p: p.line([(0, -0.44), (0, -0.04)], hump, 3, d), rim=0.01)
+        for sd in (-1, 1): p.part(ell(sd * 0.04, -0.2, 0.02, 0.025), hump, rim=0.006)
+        p.part(ell(0, 0.06, 0.06, 0.1), twig, rim=0.01)
+        for sd in (-1, 1):
+            p.dot(sd * 0.03, 0.15, 0.035, rimc)
+            p.dot(sd * 0.03, 0.15, 0.028, eye)
+            p.dot(sd * 0.025, 0.16, 0.008, C('f0f0e8'))
+            p.line([(sd * 0.04, 0.12), (sd * 0.09, 0.24)], twig, 5)
+        p.part([(-0.1, 0.22), (0.1, 0.22), (0.1, 0.36), (-0.1, 0.36)], net,
+               lambda d, p: ([p.line([(x, 0.22), (x, 0.36)], C('b8b8b0'), 1, d) for x in (-0.05, 0.0, 0.05)],
+                             [p.line([(-0.1, y), (0.1, y)], C('b8b8b0'), 1, d) for y in (0.255, 0.29, 0.325)]), rim=0.004)
+make('Fish_Pit_KeelShark', keel_ogre_faced_spider, 1.05)

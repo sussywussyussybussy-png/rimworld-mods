@@ -4983,3 +4983,13 @@ none, her laying being her way.
 Also this round: the drowned library's archivist, made a giant anteater in redesign 73, turned out to repeat the chemist's
 apothecary anteater. It is now an archivist orangutan, an old cheek-padded ape that carries fallen books about in its long
 arms all day, and takes hold and does not let go when cornered (Grip, as before).
+
+### Redesign 77 (9 Dec), the upside-down sea
+
+One of the upside-down sea's seven was a copy: the keel shark, one of the hunting sharks, is now a keel ogre-faced spider, a
+man-long twig of a spider with two enormous staring eyes that hangs head-down at night holding a square of woolly silk and
+drops it over divers passing beneath (still the night hunter; the bottle letter that warned of the keel sharks now warns of
+the spiders). The rest are real and distinct, and are kept with ways: the upside-down catfish Alarm, the blue dragon Spines
+(the stings it steals from the blue buttons; it still stings, PitStings), the blue button Zap, the upside-down jelly Ink (a
+cloud of stinging slime), the moon-gazer Curious (it comes to hang beside divers, which helps them see the moon below,
+PitUnderside); the evening ray, the rare visitor, has none.

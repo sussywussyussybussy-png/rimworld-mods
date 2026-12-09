@@ -174,6 +174,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Orchard", "the egg orchard", "Pale trees with no leaves stand in rows on pink silt, and from every branch hangs an egg in a skin of jelly, some as small as peas and some as big as a diver. Some of them are moving. It is warm, like a nest.",
                 A("Fish_Pit_EggThief", "Fish_Pit_NursemaidShrimp", "Fish_Pit_PrunerCrab"), A("Fish_Pit_Hatchling", "Fish_Pit_BroodEel", "Fish_Pit_EggWarden")),
             // ---- round 597
+            // Fish_Pit_KeelShark is a keel ogre-faced spider since redesign 77 (9 Dec).
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",
                 A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer")),
             // ---- round 606

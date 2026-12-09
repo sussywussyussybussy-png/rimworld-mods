@@ -8637,8 +8637,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KeelShark</defName>
-    <label>keel shark</label>
-    <description>A shark that swims on its back, its white belly up and its dark back down towards the dark, so that from where the divers walk it is the colour of the sea. It hunts them at night, coming up out of the black below.\n\nFound nowhere but the cesspit. Firm and pale; it eats much like any shark, which is a relief. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <label>keel ogre-faced spider</label>
+    <description>A spider as long as a man, thin as a stick and grey-brown like a twig, its long hind body bearing two small humps, and on its small head two enormous round black eyes that stare forward, so big that the whole creature seems to be looking at you. It hangs head-down from the upside-down sea at night, quite still, holding out in front of it a square of white woolly silk stretched between its front legs. When a diver passes beneath it spreads the square wide and drops on them, wraps them in it, and bites. By day it hangs among the bubbles looking like a dead stick.\n\nFound nowhere but the cesspit. Too thin to eat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KeelShark</texPath>
     </graphicData>

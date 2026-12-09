@@ -46,7 +46,7 @@ namespace OpenSeas
             "Keep the gold roe cold. That is all. Keep it cold.",
             "There is a moon below the upside-down sea. You have to look for a long time. I looked for a long time.",
             "Whatever is breathing in the beating heart is asleep. Be quiet down there.",
-            "The keel sharks swim on their backs. Look down, not up.",
+            "The big-eyed spiders hang over you with their nets. Look up as well as down.",
             "We let the bells down on chains, and we pulled up chains. Tomorrow I am going down in the last bell myself. If you are reading this, the chain held.",
             "The eye is open. It has been open the whole time. I think it is lonely.",
             "I traded my lamp to a shrimp for directions. The directions were good.",

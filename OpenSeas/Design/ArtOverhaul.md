@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 393 of 627.
+Done: 394 of 627.
 
 ### bonyfish (75)
 
@@ -624,7 +624,7 @@ Done: 393 of 627.
 - [ ] Fish_Pit_LanternWhaleShark
 - [ ] Fish_Pit_BarnacleShark
 - [x] Fish_Pit_EggWarden
-- [ ] Fish_Pit_KeelShark
+- [x] Fish_Pit_KeelShark
 - [x] Fish_Pit_BrineShark (redesigned)
 - [ ] Fish_Pit_PennyShark
 - [x] Fish_Pit_NightPorter (redesigned)
