@@ -169,10 +169,12 @@ What it means for the build:
     ~~**The drowned school**~~ (790, built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
     dive and a gold star for the right answer, the bell and detention, the register answered for the dead, the lollipop
     whale seeing divers across, a school report at home, a hunter turned pupil, parents' evening, sports day, the school
-    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; 802 the seed tray at home; 803 the orchid whale turns the house pink; 804 the sunflowers turn to face the hunters; 805 sunflower seeds, and never cutting one that is looking; 806 a garnish from the seed tray at the bar; 807 the potting crab's packet; 808 ladybirds and greenfly; still to come:
-    panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
-    shed with something living in it), and after it **the drowned cinema** (810: rows of
-    velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices).
+    play; finished in 799 with the last day of term and the leavers' book). Next, ~~**the drowned greenhouse**~~ (800, built, `PitGreenhouse.cs`: seed packets
+    on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
+    light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
+    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, to build: rows of
+    velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices), and after it **the drowned toyshop** (820:
+    shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -832,6 +834,8 @@ What it means for the build:
 - The gardener revealed (809): all sixteen pieces of advice heard, and the shed door opens all the way.
 - The greenhouse finale (809): the gardener revealed when all sixteen pieces of advice are heard, or every packet come up at home: the greenhouse flowers all at once.
 - The drowned cinema (810): velvet seats, a film nobody made, an usherette with a torch, ices at the interval.
+- The drowned cinema (810): velvet seats, a projector running a film nobody made, an usherette with a torch, ices at the interval.
+- The drowned toyshop (820): tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house lit inside.
 
 ## Done
 
@@ -2297,3 +2301,6 @@ The potting crab's packet: butchering a potting crab, half the time there is a s
 
 ### Round 808, ladybirds and greenfly
 Ladybirds and greenfly: a ladybird snail that a diver comes within reach of climbs onto their hand, once a dive: "a ladybird landed on me" (+2), and they are lucky for the dive: the seed packet they take from a bench is two packets (the ladybird sits on a second one). But where the greenfly jellies outnumber the ladybird snails on the layer, the benches are crawling with greenfly, and an unlucky diver's packet is eaten through and empty half the time.
+
+### Round 809, the gardener
+The gardener, the end of the drowned greenhouse: when the colony has heard all sixteen pieces of the shed's advice, the next knock opens the door all the way, and the gardener comes out (an old turtle, mossy-shelled, in a darned cardigan and wellingtons), walks down the aisle with every sunflower turned to watch, nods, and goes up into the dark; the whole house blooms behind it (a letter; "the gardener came out", +6 there, +3 elsewhere). The knocker gets the gardener's watering can (`OS_PitWateringCan`, `Building_PitWateringCan`, new art): every morning at six every growing plant within six cells grows 5%. From then on the greenhouse is in bloom and nothing on its layer hunts again (PitGreenhouse.InBloom, a map-wide hush in PitHunt). ErrorOnce 81224169.

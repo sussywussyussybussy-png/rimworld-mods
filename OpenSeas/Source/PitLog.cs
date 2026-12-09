@@ -53,6 +53,7 @@ namespace OpenSeas
         public int stairSteps;
         public List<string> socksOdd = new List<string>();                          // odd socks from the drowned launderette, waiting for their pair (round 780)
         public List<string> socksPaired = new List<string>();                       // socks paired at last
+        public bool gardenerMet;                                                     // the gardener came out of the shed (round 809)
         public bool seedTray;                                                        // the seed tray has come home (round 802)
         public List<string> seedsSprouted = new List<string>();                      // packets that have come up in it
         public List<int> shedAdvice = new List<int>();                               // advice heard through the gardener's shed door (round 801)
@@ -161,6 +162,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref shedAdvice, "osPitLogShedAdvice", LookMode.Value);
             if (shedAdvice == null) shedAdvice = new List<int>();
             Scribe_Values.Look(ref seedTray, "osPitLogSeedTray", false);
+            Scribe_Values.Look(ref gardenerMet, "osPitLogGardenerMet", false);
             Scribe_Collections.Look(ref seedsSprouted, "osPitLogSeedsSprouted", LookMode.Value);
             if (seedsSprouted == null) seedsSprouted = new List<string>();
             Scribe_Collections.Look(ref lessonsLearned, "osPitLogLessonsLearned", LookMode.Value);

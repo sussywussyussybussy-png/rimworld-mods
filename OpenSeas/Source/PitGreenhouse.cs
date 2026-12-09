@@ -45,6 +45,12 @@
 //    for the dive: the packet they take from a bench is two packets. But where greenfly jellies outnumber the ladybird
 //    snails on the layer (Blighted), the benches are crawling with greenfly, and a packet taken is eaten through
 //    BlightOdds of the time: no packet, and a message.
+//  - THE GARDENER (round 809), the end of the greenhouse. When the colony has heard every piece of Advice, the next
+//    knock opens the shed door all the way (PitLog.gardenerMet, once ever): the gardener comes out, every colonist has
+//    "the gardener came out" (OS_PitThought_GardenerCameOut; +6 there, +3 elsewhere), the knocker is given the
+//    gardener's watering can (OS_PitWateringCan, Building_PitWateringCan: every morning at CanHour every plant within
+//    CanRadius grows CanGrowth; ErrorOnce 81224169), and from then on the greenhouse is in bloom: the pruning is done,
+//    nothing on its layer hunts again (PitGreenhouse.InBloom, a map-wide hush in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +59,43 @@ using Verse;
 
 namespace OpenSeas
 {
+    // The gardener's watering can at home (round 809): every morning everything growing near it grows.
+    public class Building_PitWateringCan : Building
+    {
+        public const int CanHour = 6;
+        public const float CanRadius = 6f, CanGrowth = 0.05f;
+        int lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osCanDay", -1);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != CanHour) return;
+                lastDay = day;
+                int n = 0;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, CanRadius, true))
+                {
+                    if (!c.InBounds(Map)) continue;
+                    Plant pl = c.GetPlant(Map);
+                    if (pl == null || pl.LifeStage == PlantLifeStage.Mature || pl.Growth >= 1f) continue;
+                    pl.Growth = Math.Min(1f, pl.Growth + CanGrowth);
+                    n++;
+                }
+                if (n > 0) MoteMaker.ThrowText(DrawPos, Map, "*watered*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the gardener's watering can: " + e, 81224169); }
+        }
+    }
+
     // The seed tray at home (round 802): the colony's seed packets come up in it, one every few days.
     public class Building_PitSeedTray : Building
     {
@@ -135,6 +178,7 @@ namespace OpenSeas
         public const string SeedsDef = "OS_PitSunflowerSeeds";
         public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14;
         public const float CrabPacketOdds = 0.5f;
+        public const string CanDef = "OS_PitWateringCan";
         public const string LadybirdDef = "Fish_Pit_LadybirdSnail", GreenflyDef = "Fish_Pit_GreenflyJelly";
         public const float LadybirdReach = 1.5f, BlightOdds = 0.5f;
         public const float GarnishStars = 0.04f, GarnishPerSprout = 0.004f, GarnishMax = 0.1f;
@@ -514,6 +558,7 @@ namespace OpenSeas
                 mem.shedKnocked = true;
                 mem.shedNear.Clear();
                 PitLog log = PitLog.Get;
+                if (log != null && !log.gardenerMet && log.shedAdvice.Count >= Advice.Length) { Gardener(p, s, map, log); return; }
                 var fresh = new List<int>();
                 for (int i = 0; i < Advice.Length; i++) if (log == null || !log.shedAdvice.Contains(i)) fresh.Add(i);
                 int a = fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Advice.Length);
@@ -524,6 +569,40 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " knocked at the gardener's shed at the end of the drowned greenhouse. Nobody came. Then the door opened a crack, an inch, no more, and in the dark behind it, smelling of creosote and string, a voice said: \"" + Advice[a] + "\" And the door shut." + (log != null ? " (" + log.shedAdvice.Count + " of " + Advice.Length + " pieces of advice heard.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- the gardener (round 809)
+        static void Gardener(Pawn by, Thing shed, Map map, PitLog log)
+        {
+            log.gardenerMet = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SunflowerDef);
+            if (sd != null) foreach (Thing fl in map.listerThings.ThingsOfDef(sd)) MoteMaker.ThrowText(fl.DrawPos, map, "*turns to the shed*", 4f);
+            MoteMaker.ThrowText(shed.DrawPos, map, "*the door opens*", 6f);
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_GardenerCameOut", c.Map == map ? 1 : 0);
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(CanDef);
+            if (cd != null)
+            {
+                Thing c = ThingMaker.MakeThing(cd);
+                Thing mini = cd.Minifiable ? MinifyUtility.MakeMinified(c) : c;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The gardener", "Every piece of advice the voice in the gardener's shed had to give, " + col + " has heard now, all sixteen, an inch of open door at a time. And when " + by.LabelShort + " knocked again, the door did not open an inch. It opened all the way.\n\nThe gardener came out. A turtle, old past counting, the shell gone green with moss and a cardigan over it, darned at both elbows, and wellingtons on its back feet, and it walked out slowly down the aisle between the beds with every sunflower in the house turned to watch it go. It stopped by " + by.LabelShort + " and looked up, for a long time, and nodded, once. Then it went on, to the far door, and out, and up, into the dark, and did not come back, and the beds bloomed behind it: everything, all at once, every flower in the drowned greenhouse open together, up through the broken glass.\n\nIt left its watering can on the step of the shed. " + by.LabelShort + " has it. At home, every morning, it waters everything growing near it, and everything grows.\n\nThe greenhouse is in bloom now. The pruning is done. Nothing down there will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool InBloom(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.gardenerMet;
         }
 
         public static bool ByTheShed(Pawn d, Map map)

@@ -2962,6 +2962,25 @@ def gramophone():
     im.save(OUT + 'PitGramophone.png')
 
 
+def wateringcan():
+    # round 809: an old green watering can a little from the side, dented, a long spout with a brass rose, a high
+    # handle, a drip at the rose, a few flecks of rust
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    green, dark = (86, 130, 96, 255), (60, 96, 70, 255)
+    d.polygon([(26, 58), (74, 58), (78, 112), (22, 112)], fill=green, outline=OUTLINE)                     # the body
+    d.ellipse([22, 104, 78, 118], fill=dark, outline=OUTLINE, width=2)
+    d.ellipse([26, 52, 74, 64], fill=dark, outline=OUTLINE, width=2)                                       # the top
+    d.line([(74, 96), (112, 54)], fill=OUTLINE, width=9); d.line([(74, 96), (112, 54)], fill=green, width=5)   # spout
+    d.ellipse([104, 42, 122, 60], fill=(200, 160, 70, 255), outline=OUTLINE, width=2)                     # the rose
+    for (x, y) in ((110, 48), (115, 50), (112, 53), (116, 46)): d.point((x, y), fill=OUTLINE)
+    d.ellipse([110, 64, 116, 72], fill=(160, 200, 240, 220))                                               # a drip
+    d.arc([22, 22, 78, 94], 190, 350, fill=OUTLINE, width=9); d.arc([22, 22, 78, 94], 190, 350, fill=green, width=5)   # handle
+    d.line([(40, 76), (46, 84)], fill=dark, width=2)                                                       # a dent
+    for (x, y) in ((32, 90), (60, 72), (66, 100)): d.ellipse([x, y, x + 4, y + 3], fill=(150, 90, 50, 255))  # rust
+    im.save(OUT + 'PitWateringCan.png')
+
+
 def sunflowerseeds():
     # round 805: a little heap of sunflower seeds, each a striped black and grey teardrop, on a twist of brown paper
     S = 128
@@ -3134,5 +3153,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

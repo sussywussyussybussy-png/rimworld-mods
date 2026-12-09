@@ -5107,6 +5107,38 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- round 809: the gardener's watering can, left on the shed step (PitGreenhouse, Building_PitWateringCan); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitWateringCan</defName>
+    <label>the gardener's watering can</label>
+    <description>An old green watering can, dented, rusted in flecks, with a long spout and a brass rose on the end, and a drip that hangs from the rose and never falls. The gardener of the drowned greenhouse left it on the step of the shed when it went out, and up, and did not come back.\n\nEvery morning it waters everything growing near it, though nobody fills it, and everything near it grows.</description>
+    <thingClass>OpenSeas.Building_PitWateringCan</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWateringCan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- round 802: the seed tray, given with the colony's first seed packet (PitGreenhouse, Building_PitSeedTray); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitSeedTray</defName>
@@ -15927,6 +15959,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GardenerCameOut</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the gardener came out</label>
+        <description>They say the gardener of the drowned greenhouse came out of its shed at last, and went up into the dark, and everything down there bloomed at once behind it. I'd like to have seen that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the gardener came out</label>
+        <description>I was there when the gardener came out of the shed in the drowned greenhouse. An old turtle in a darned cardigan, in wellingtons. It looked at us and nodded, and went out, and up, and the whole house bloomed behind it, every flower open at once, up through the glass. I've never seen anything so beautiful.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_Ladybird</defName>
     <durationDays>2</durationDays>
