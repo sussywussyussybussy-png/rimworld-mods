@@ -24,6 +24,11 @@
 //    nose round their diving gear the way it noses into a cask's bung hole and stop up every little leak, so their air
 //    goes further: OS_PitBunged for a while, which carries PitGear air (CesspitBody.Gear reads hediffs), so the diver's
 //    air lasts longer while it is on. When it works loose the extra goes. ErrorOnce 81224322.
+//  - On the boil (round 1065). By night a diver who comes within CopperReach of a copper cuttle, once a dive each
+//    (copperedBy), is wrapped in its warmth, warm as a copper on the boil: any of the pit's own chill (OS_PitChill)
+//    goes, and they carry the warmth for a while (OS_PitOnTheBoil, PitGear warm +CopperWarm, read by CesspitBody, so
+//    colder layers do not bite until it fades). Unlike the hot springs and the fire station, which take away cold the
+//    diver has already caught, this keeps it off ahead. ErrorOnce 81224323.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -45,6 +50,8 @@ namespace OpenSeas
         public const float MaltReach = 1.9f, MaltFood = 0.2f, MaltJoy = 0.1f;
         public const string BungDef = "Fish_Pit_BungEel", BungedDef = "OS_PitBunged";
         public const float BungReach = 1.9f;
+        public const string CopperDef = "Fish_Pit_CopperCuttle", BoilDef = "OS_PitOnTheBoil";
+        public const float CopperReach = 1.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -79,6 +86,8 @@ namespace OpenSeas
             {
                 try { Bung(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Bung: " + e, 81224322); } catch { } }
+                try { Boil(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81224323); } catch { } }
             }
             if (!PitBiomes.NightNow())
             {
@@ -126,6 +135,30 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- on the boil (round 1065)
+        static void Boil(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(BoilDef);
+            if (hd == null) return;
+            HediffDef chill = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitChill");
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.copperedBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, CopperDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, CopperReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.copperedBy.Add(p.thingIDNumber);
+                bool thawed = false;
+                Hediff h = chill == null ? null : p.health.hediffSet.GetFirstHediffOfDef(chill);
+                if (h != null) { p.health.RemoveHediff(h); thawed = true; }
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(c.DrawPos, map, "*on the boil*", 4f);
+                Messages.Message("A copper cuttle came down off the cold copper of the drowned brewery and wrapped itself round " + p.LabelShort + ", warm as the copper on brewing day with the wort at a rolling boil" + (thawed ? ", and the chill the water had put into them went out all at once" : "") + ". " + p.LabelShort + " will carry the warmth with them for a while, and the cold of the deeper water will not bite until it fades.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
