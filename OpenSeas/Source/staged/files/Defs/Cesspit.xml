@@ -12439,6 +12439,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MillstoneCrab</defName>
+    <label>millstone crab</label>
+    <description>A broad crab the grey of a millstone, its shell flecked paler like freshly dressed stone, that sits on the stone floor of the drowned watermill by day and grinds whatever it finds between its claws, slowly, round and round.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillstoneCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SackSnail</defName>
+    <label>sack snail</label>
+    <description>A snail with a round, coarse brown shell like a full hessian sack, that creeps along the stacked sacks of the drowned watermill by day and is very hard to tell from one.\n\nFound nowhere but the cesspit. Tender and nutty. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SackSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChaffJelly</defName>
+    <label>chaff jelly</label>
+    <description>A pale gold jelly as light as chaff, with a golden heart like a grain left in the husk, that drifts over the floor of the drowned watermill by day and comes apart and together again at the least breath of current.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChaffJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MillraceEel</defName>
+    <label>millrace eel</label>
+    <description>A long, quick eel the dark green of deep running water, banded with paler ripples, that runs the length of the dry millrace of the drowned watermill at night as if the water were still in it.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillraceEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HopperCuttle</defName>
+    <label>hopper cuttle</label>
+    <description>A cuttlefish the brown of an old wooden hopper, banded darker, that hangs over the millstones of the drowned watermill at night and lets whatever it holds trickle out of it a little at a time.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HopperCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SluiceShark</defName>
+    <label>sluice shark</label>
+    <description>A green-grey shark with a pale belly and fins tipped rust-red like the iron of an old sluice gate, that hunts the drowned watermill at night, and when it opens its mouth, everything near it is pulled in like water through a sluice.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SluiceShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WaterwheelWhale</defName>
+    <label>waterwheel whale</label>
+    <description>A vast whale the dark brown of wet oak, mottled pale like moss on a wheel's paddles, very rarely in the drowned watermill, which rolls slowly over and over as it swims, like a waterwheel turning on a river that is not there.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned watermill, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaterwheelWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -21035,6 +21119,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Weather</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1030: the drowned watermill (PitMill) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Millstones</defName>
+    <label>drowned millstones</label>
+    <description>A pair of millstones on the stone floor of a drowned watermill, the runner stone on the bed stone, with a wooden hopper over them and a trough below, white with old meal. Against the wall beside them, a stack of sacks, each with a name on its tag, brought in to be ground and never collected.\n\nA diver who stands at them a while can grind one of the sacks at last, for whoever brought it in. A different sack for every diver; the colony remembers every one it has ground.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Millstones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Ground</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ground a sack</label>
+        <description>I read the tag on a sack in the drowned watermill, brought in and never collected, and tipped it into the hopper, and the stones turned for me, and the meal came down warm. Ground at last, for whoever brought it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Mill</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitMillFlagstones</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Millstones</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Mill</defName>
+    <label>the drowned watermill</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Mill</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1020: the drowned boatyard (PitBoatyard) -->
