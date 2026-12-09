@@ -30,6 +30,11 @@
 //    somebody picks up: the colonist on another map who thinks best of them (OpinionOf), or anyone up there. They talk
 //    for a minute about nothing much. OS_PitThought_CallHome: +3 for the diver (stage 0), +3 for whoever answered
 //    (stage 1). If nobody is up there, it rings and rings, and the diver puts the snail down gently.
+//  - LISTENING IN (round 925). The party-line shark hunts by ear: it hears everything that is said in the exchange.
+//    A diver going about their business, chatting, humming, muttering to themselves, is heard from ListenLoud times
+//    as far as they would be seen; a diver who keeps quiet (drafted: on business, saying nothing) is heard only
+//    ListenQuiet as far (PitExchange.Listening, per pair, in PitHunt's seen; only the party-line shark). The first time
+//    one is hunting on the layer in a dive (listenWarned), the divers are told: it is listening; keep quiet.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +58,8 @@ namespace OpenSeas
         public const float LampReach = 3f, LampShow = 25f;
         public const string SnailDef = "Fish_Pit_BakeliteSnail";
         public const float SnailReach = 1.5f;
+        public const string SharkDef = "Fish_Pit_PartyLineShark";
+        public const float ListenLoud = 1.5f, ListenQuiet = 0.5f;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -87,6 +94,7 @@ namespace OpenSeas
             HoldTheLine(map, mem);
             Lamps(map, mem);
             CallHome(map, mem);
+            if (!mem.listenWarned) ListenWarn(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -268,6 +276,28 @@ namespace OpenSeas
                 MoteMaker.ThrowText(home.DrawPos, home.Map, "*hello? hello?*", 4f);
                 Messages.Message(p.LabelShort + " picked up a bakelite snail in the drowned telephone exchange, as you would a receiver, and held it to their ear, and heard it ringing at home, a long way up; and " + home.LabelShort + " picked up. They talked for a minute about nothing much, the weather up there and the weather down here, and then the line went, and " + p.LabelShort + " put the snail down again, gently.", new LookTargets(p, home), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- listening in (round 925)
+        static void ListenWarn(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (!Hunting(s)) continue;
+                mem.listenWarned = true;
+                MoteMaker.ThrowText(s.DrawPos, map, "*click*", 4f);
+                Messages.Message("Somewhere along the switchboards of the drowned telephone exchange there was a soft click, the sound of somebody picking up an extension to listen in. The party-line shark is hunting, and it hunts by ear: it hears everything that is said down here, from a long way off. A diver who keeps quiet (drafted, about their business, saying nothing) is much harder for it to hear.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+        }
+
+        // How much further (or less far) the party-line shark finds a diver than it would see them; 1 for anything else.
+        public static float Listening(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            return d.Drafted ? ListenQuiet : ListenLoud;
         }
 
         public static bool OnHold(Pawn f, Map map)

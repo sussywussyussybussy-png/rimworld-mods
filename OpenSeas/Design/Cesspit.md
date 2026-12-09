@@ -194,7 +194,7 @@ What it means for the build:
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home),
     the drowned bandstand (910, built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead;
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home), and next
-    **the drowned telephone exchange** (920, being built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; still to come: a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
+    **the drowned telephone exchange** (920, being built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; still to come: a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
     stools in front of them with headsets hanging off the backs, little lamps over every jack that light when a call comes in, a supervisor's
     desk, a wall of directories, and somewhere the night bell; by day jack crabs with claws like brass plugs, a cord jelly trailing patch cords,
     and a bakelite snail, black and glossy; by night a dial squid, a lamp cuttle lit with little switchboard lamps, and the party-line shark,
@@ -1095,6 +1095,10 @@ What it means for the build:
 - A call home to the colony (the bakelite snail). The trunk-call whale. The finale at 929: The Last Call, and a candlestick telephone.
 - The engaged tone. The party-line shark listens in (divers who keep quiet aren't heard). The jack crabs plug a diver into somewhere better.
 - The trunk-call whale, calling from far away. The finale at 929: The Last Call, and a candlestick telephone for home.
+- The engaged tone: a diver at a switchboard on an engaged line hears the burr, and fish near that board lose interest for a while.
+- Jack crabs plug a diver into somewhere better, a short hop along the exchange floor to a cell nearer the stairs.
+- Directory enquiries: a lost diver is pointed towards the nearest switchboard with a call still waiting.
+- The operator's headset, worn home: a pawn wearing it overhears gossip, a small social boost.
 
 ## Done
 
@@ -2980,3 +2984,7 @@ In that light, anything hidden within 25 cells of the diver is revealed for good
 ### Round 924, A call home
 A call home: by day a diver who comes near a bakelite snail picks it up like a receiver and hears it ringing at home, a long way up. Once a dive per diver.
 The colonist on another map who thinks best of the diver picks up, and they talk about the weather. Both get mood +3. If nobody is up there, it rings and rings.
+
+### Round 925, Listening in
+The party-line shark now hunts by ear in the drowned telephone exchange. It finds a diver who is going about their business 1.5 times as far off as it would see them. A diver who keeps quiet (drafted) is only found at half the distance.
+The first time a party-line shark hunts on the layer in a dive, there is a soft *click* over the shark and a warning: it is listening, so keep quiet.
