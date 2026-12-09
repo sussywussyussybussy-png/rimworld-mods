@@ -10894,7 +10894,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DarkroomCuttle</defName>
     <label>darkroom cuttle</label>
-    <description>A cuttlefish the deep red of a darkroom safelight, glowing faintly, that comes out at night in the drowned photographer's studio and drifts over the developing trays, and where it goes the pictures come up.\n\nFound nowhere but the cesspit. Sharp, a little chemical; better than it sounds. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <description>A cuttlefish the deep red of a darkroom safelight, glowing faintly, that comes out at night in the drowned photographer's studio and drifts over the developing trays, and where it goes the pictures come up. Bring it a photograph from the studio and it will fix it, and frame it.\n\nFound nowhere but the cesspit. Sharp, a little chemical; better than it sounds. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DarkroomCuttle</texPath>
     </graphicData>
@@ -17413,6 +17413,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>saved by the flash</label>
         <description>Something was coming for me in the drowned studio, and a jelly went off like a flashbulb, and it was blinded, and so was I, and when I could see again it had gone. Saved by a photograph nobody took.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 842: a portrait fixed and framed by a darkroom cuttle (PitStudio); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFramedPortrait</defName>
+    <label>framed portrait</label>
+    <description>A photograph from the drowned studio, fixed in the red light of a darkroom cuttle: deeper and sharper than it was, brown and cream and gold, in a heavy dark wooden frame with a gilt slip that was not there before. It is of a colonist, as they never were, and it looks out at the room as if it knows something about the colonist that the colonist does not.\n\nVery beautiful. Stand it in a room.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFramedPortrait</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>18</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>250</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RedLight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fixed in the red light</label>
+        <description>A cuttle the colour of a darkroom lamp hung over me in the drowned studio, and my photograph came out fixed, and framed. It's going on a wall at home. Me, as I never was, looking down at me, as I am.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

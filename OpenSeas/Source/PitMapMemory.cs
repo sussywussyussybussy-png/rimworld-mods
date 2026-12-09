@@ -148,6 +148,7 @@ namespace OpenSeas
         public List<int> doughRisen = new List<int>();                          // round 837: dough jellies that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty crabs, this dive
+        public List<int> photoFixed = new List<int>();                          // round 842: divers whose photograph a darkroom cuttle fixed, this dive
         public List<int> flashGone = new List<int>();                           // round 841: flashbulb jellies that have gone off, this dive
         public Dictionary<int, int> cameraNear = new Dictionary<int, int>();  // round 840: diver -> looks at a portrait camera
         public List<int> satForPortrait = new List<int>();                      // divers who have sat for a portrait, this dive
@@ -507,6 +508,8 @@ namespace OpenSeas
             if (cameraNear == null) cameraNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref satForPortrait, "osSatForPortrait", LookMode.Value);
             Scribe_Collections.Look(ref flashGone, "osFlashGone", LookMode.Value);
+            Scribe_Collections.Look(ref photoFixed, "osPhotoFixed", LookMode.Value);
+            if (photoFixed == null) photoFixed = new List<int>();
             if (flashGone == null) flashGone = new List<int>();
             if (satForPortrait == null) satForPortrait = new List<int>();
             Scribe_Collections.Look(ref crumbsGiven, "osCrumbsGiven", LookMode.Value);

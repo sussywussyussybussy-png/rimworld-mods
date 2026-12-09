@@ -15,6 +15,10 @@
 //    creature within FlashBlind cells, for FlashStunHunter ticks, and any of them that was hunting loses the trail and
 //    gives up the hunt. OS_PitThought_Flashbulb stage 1 (+2, saved by the flash) if a hunter was dazzled, else stage 0
 //    (-1, seeing spots).
+//  - THE DARKROOM (round 842). At night a darkroom cuttle that comes within FixReach of a diver carrying a photograph from
+//    the studio, once a dive each (photoFixed), drifts over it glowing red, like a safelight over a tray, and fixes it:
+//    the photograph is gone, and in its place a framed portrait, OS_PitFramedPortrait (new art), a minified piece of
+//    furniture for home, beautiful (Beauty). PitLog.portraitsFramed. OS_PitThought_RedLight (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -32,6 +36,8 @@ namespace OpenSeas
         public const string FlashDef = "Fish_Pit_FlashbulbJelly";
         public const float FlashReach = 3f, FlashBlind = 8f;
         public const int FlashStunDiver = 60, FlashStunHunter = 300;
+        public const string CuttleDef = "Fish_Pit_DarkroomCuttle", FrameDef = "OS_PitFramedPortrait";
+        public const float FixReach = 2f;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -65,6 +71,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CameraDef);
             if (def == null) return;
             Flash(map, mem);
+            Darkroom(map, mem);
             List<Thing> cameras = map.listerThings.ThingsOfDef(def);
             if (cameras.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -135,6 +142,36 @@ namespace OpenSeas
                 PitThoughts.Give(diver, "OS_PitThought_Flashbulb", dazzled > 0 ? 1 : 0);
                 MoteMaker.ThrowText(jelly.DrawPos, map, "*FLASH* *pop*", 5f);
                 Messages.Message("A flashbulb jelly went off in " + diver.LabelShort + "'s face in the drowned studio, a white flash that filled the whole room and then a pop, and for a moment they could see nothing at all but the shape of it." + (dazzled > 0 ? " Neither could anything else. When the spots cleared, whatever had been coming after them had lost the trail and given up." : ""), new LookTargets(diver), dazzled > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the darkroom (round 842)
+        static void Darkroom(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FrameDef);
+            if (fd == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || mem.photoFixed.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, FixReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                Thing photo = null;
+                foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == PhotoDef) { photo = t; break; }
+                if (photo == null) continue;
+                mem.photoFixed.Add(p.thingIDNumber);
+                if (photo.stackCount > 1) photo.SplitOff(1).Destroy(); else photo.Destroy();
+                Thing frame = ThingMaker.MakeThing(fd);
+                Thing mini = fd.Minifiable ? MinifyUtility.MakeMinified(frame) : frame;
+                if (!p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+                PitLog log = PitLog.Get;
+                if (log != null) log.portraitsFramed++;
+                PitThoughts.Give(p, "OS_PitThought_RedLight");
+                MoteMaker.ThrowText(c.DrawPos, map, "*a red glow*", 4f);
+                Messages.Message("A darkroom cuttle drifted down out of the dark of the drowned studio and hung over " + p.LabelShort + ", glowing deep red, like the safelight over a developing tray, and the photograph in their pack grew warm, and when they took it out it was fixed: deeper, sharper, done, and in a heavy dark frame that had not been there before. A portrait for a wall at home." + (log != null ? " (" + log.portraitsFramed + " framed.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
