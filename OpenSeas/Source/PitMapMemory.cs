@@ -148,6 +148,7 @@ namespace OpenSeas
         public List<int> doughRisen = new List<int>();                          // round 837: dough jellies that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty crabs, this dive
+        public bool groupTaken;                                                 // round 844: the group photograph has been taken, this dive
         public List<int> sepiaSeen = new List<int>();                           // round 843: divers the sepia whale has put in an old photograph, this dive
         public List<int> photoFixed = new List<int>();                          // round 842: divers whose photograph a darkroom cuttle fixed, this dive
         public List<int> flashGone = new List<int>();                           // round 841: flashbulb jellies that have gone off, this dive
@@ -511,6 +512,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref flashGone, "osFlashGone", LookMode.Value);
             Scribe_Collections.Look(ref photoFixed, "osPhotoFixed", LookMode.Value);
             Scribe_Collections.Look(ref sepiaSeen, "osSepiaSeen", LookMode.Value);
+            Scribe_Values.Look(ref groupTaken, "osGroupTaken", false);
             if (sepiaSeen == null) sepiaSeen = new List<int>();
             if (photoFixed == null) photoFixed = new List<int>();
             if (flashGone == null) flashGone = new List<int>();

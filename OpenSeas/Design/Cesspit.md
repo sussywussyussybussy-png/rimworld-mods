@@ -178,7 +178,7 @@ What it means for the build:
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
     finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), and next **the drowned photographer's studio**
-    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
+    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
     a darkroom under a red lamp by night; tripod crabs, flashbulb jellies and sepia snails by day, negative squid, darkroom
     cuttles and a shutter shark that strikes in the flash by night; the sepia whale, rare, that is a photograph of a whale).
     Strike as built and add more.
@@ -943,6 +943,10 @@ What it means for the build:
 - - The shutter shark hunts harder just after a flash.
 - - Tripod crabs hold a diver still for a long exposure (a group photograph of every diver on the layer).
 - - Sepia snails fade worn clothes to vintage.
+- - The negative squid shows a diver their opposite.
+- - The shutter shark hunts harder just after a flash (sees twice as far for a few seconds).
+- - Sepia snails fade worn clothes to vintage.
+- - The finale at 849: all sixteen portraits, the photographer comes out from under the cloth.
 
 ## Done
 
@@ -2552,3 +2556,6 @@ The darkroom: at night a darkroom cuttle that comes within 2 cells of a diver ca
 
 ### Round 843, an old photograph
 An old photograph: a diver within 6 cells of the sepia whale and in its line of sight, once a dive each, goes brown and cream at the edges and is for a moment inside an old photograph. If there is a colonist to mourn (PitStage.Mourned), they are in it, alive (OS_PitThought_OldPhotograph stage 1, +4). Otherwise the diver sees themselves as a child, named by their childhood backstory (stage 0, +3) (mem.sepiaSeen).
+
+### Round 844, the group photograph
+The group photograph: by day, once a dive, when every diver on the layer (at least two) is within 5 cells of the same tripod crab, it braces its legs and holds still, and so do they: a long exposure, each stunned for 120 ticks. Every diver gets a photograph (which a darkroom cuttle will frame) and OS_PitThought_GroupPhoto (+3). Each thinks the better of every other diver in it (OS_PitThought_InThePhotoWithMe, +5 opinion for 10 days). PitLog.groupPhotos counts them (mem.groupTaken).

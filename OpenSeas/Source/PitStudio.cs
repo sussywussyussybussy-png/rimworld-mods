@@ -23,6 +23,11 @@
 //    (sepiaSeen), goes brown and cream at the edges, like everything near it, and for a moment is inside an old
 //    photograph: of a colonist who died (PitStage.Mourned), as they were, OS_PitThought_OldPhotograph stage 1 (+4); or,
 //    if there is nobody to mourn, of the diver themselves as a child, by their childhood backstory, stage 0 (+3).
+//  - THE GROUP PHOTOGRAPH (round 844). By day, once a dive (groupTaken), when every diver on the layer, at least two,
+//    stands within GroupReach of the same tripod crab, it braces its legs and holds very still, and so do they, a long
+//    exposure (each stunned GroupHold ticks): a group photograph. Every diver gets a photograph (OS_PitPhotograph,
+//    which a darkroom cuttle will frame), OS_PitThought_GroupPhoto (+3), and thinks the better of every other diver in
+//    it (OS_PitThought_InThePhotoWithMe, an opinion memory, +5 for 10 days). PitLog.groupPhotos.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -43,6 +48,9 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_DarkroomCuttle", FrameDef = "OS_PitFramedPortrait";
         public const float FixReach = 2f;
         public const float SepiaReach = 6f;
+        public const string TripodDef = "Fish_Pit_TripodCrab";
+        public const float GroupReach = 5f;
+        public const int GroupHold = 120;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -78,6 +86,7 @@ namespace OpenSeas
             Flash(map, mem);
             Darkroom(map, mem);
             Sepia(map, mem);
+            if (!mem.groupTaken) Group(map, mem);
             List<Thing> cameras = map.listerThings.ThingsOfDef(def);
             if (cameras.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -209,6 +218,45 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a long time ago*", 5f);
                 Messages.Message(text, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the group photograph (round 844)
+        static void Group(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            var divers = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) divers.Add(p);
+            if (divers.Count < 2) return;
+            List<Pawn> crabs = PitLido.Alive(map, TripodDef);
+            for (int c = 0; c < crabs.Count; c++)
+            {
+                bool all = true;
+                for (int i = 0; i < divers.Count && all; i++) if (!divers[i].Position.InHorDistOf(crabs[c].Position, GroupReach)) all = false;
+                if (!all) continue;
+                mem.groupTaken = true;
+                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PhotoDef);
+                ThoughtDef od = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_InThePhotoWithMe");
+                var names = new List<string>();
+                for (int i = 0; i < divers.Count; i++)
+                {
+                    Pawn p = divers[i];
+                    names.Add(p.LabelShort);
+                    try { if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(GroupHold, crabs[c], false, false); } catch { }
+                    if (pd != null)
+                    {
+                        Thing t = ThingMaker.MakeThing(pd);
+                        if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    }
+                    PitThoughts.Give(p, "OS_PitThought_GroupPhoto");
+                    if (od != null && p.needs != null && p.needs.mood != null)
+                        for (int j = 0; j < divers.Count; j++) if (j != i) p.needs.mood.thoughts.memories.TryGainMemory(od, divers[j]);
+                }
+                PitLog log = PitLog.Get;
+                if (log != null) log.groupPhotos++;
+                MoteMaker.ThrowText(crabs[c].DrawPos, map, "*nobody move*", 5f);
+                Messages.Message("A tripod crab in the drowned studio braced its long legs and went very still, and somehow " + string.Join(", ", names.ToArray()) + " were all standing round it, and somehow they knew to go still too, and they held it, a long time, the way people used to have to, nobody breathing, until something far off said, there. Each of them found a photograph in their pack afterwards, all of them together, standing very straight, not smiling, in a studio none of them would ever have chosen. They look like a family.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

@@ -10846,7 +10846,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TripodCrab</defName>
     <label>tripod crab</label>
-    <description>A long-legged grey crab, mottled like a lens cap, that stands very still with its legs braced out like a camera tripod, in the drowned photographer's studio by day, and waits for somebody to say smile.\n\nFound nowhere but the cesspit. Thin and sweet; mostly leg. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <description>A long-legged grey crab, mottled like a lens cap, that stands very still with its legs braced out like a camera tripod, in the drowned photographer's studio by day, and waits for somebody to say smile. Gather every diver round one and it will take a group photograph.\n\nFound nowhere but the cesspit. Thin and sweet; mostly leg. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TripodCrab</texPath>
     </graphicData>
@@ -17472,6 +17472,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>an old photograph</label>
         <description>The sepia whale went past me in the drowned studio and for a moment I was in an old photograph, and someone we lost was in it with me, alive, about to say something. I didn't hear what. I'd give anything to hear what.</description>
         <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GroupPhoto</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a group photograph</label>
+        <description>We had our photograph taken together in the drowned studio, all of us, standing very still for a very long time round a crab. We look so serious in it. We look like we belong together.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_InThePhotoWithMe</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>in the photograph with me</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>
