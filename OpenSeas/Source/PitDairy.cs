@@ -17,6 +17,10 @@
 //    (creamedBy), watches it rise slowly to the top of the water the way cream rises to the top of the pan, and comes
 //    up the same: OS_PitCreamOfTheCrop for a long while (SocialImpact +0.2), so people listen to them and are won over,
 //    the cream of the crop. It lasts long enough to bring home and use there. ErrorOnce 81224330.
+//  - Set firm (round 1073). By day a diver who comes within CurdReach of a curd snail, once a dive each (curdedBy),
+//    watches the milk set behind it the way rennet sets it in the vat, soft and then firm, and comes up the same:
+//    OS_PitSetFirm for a good while (PainShockThreshold +0.2), so it takes far more pain to put them down, set firm
+//    like a good curd. ErrorOnce 81224331.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -33,6 +37,8 @@ namespace OpenSeas
         public const float ChurnReach = 1.9f, ChurnXp = 1500f;
         public const string CreamDef = "Fish_Pit_CreamJelly", CropDef = "OS_PitCreamOfTheCrop";
         public const float CreamReach = 1.9f;
+        public const string CurdDef = "Fish_Pit_CurdSnail", FirmDef = "OS_PitSetFirm";
+        public const float CurdReach = 1.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -69,6 +75,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Churn: " + e, 81224329); } catch { } }
                 try { Cream(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Cream: " + e, 81224330); } catch { } }
+                try { Curd(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Curd: " + e, 81224331); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
@@ -125,6 +133,26 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(j.DrawPos, map, "*rises to the top*", 4f);
                 Messages.Message("A cream jelly rose slowly up past " + p.LabelShort + " in the drowned dairy, thick and ivory with a buttercup heart, the way the cream rises to the top of a pan of milk left to stand overnight, and " + p.LabelShort + " has come up the same: the cream of the crop. People will listen to them, for a while, and be won over.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- set firm (round 1073)
+        static void Curd(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(FirmDef);
+            if (hd == null) return;
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.curdedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, CurdDef); if (snails.Count == 0) return; }
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, CurdReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.curdedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(s.DrawPos, map, "*it sets*", 4f);
+                Messages.Message(p.LabelShort + " followed a curd snail along the slate shelves of the drowned dairy and watched the milk in the pans set behind it, the way the rennet sets it in the vat, soft at first and then firm enough to cut. " + p.LabelShort + " has come up the same: set firm. It will take a great deal more pain to put them down, for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

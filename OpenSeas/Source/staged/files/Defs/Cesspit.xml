@@ -22477,6 +22477,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1070: the drowned dairy (PitDairy) -->
   <HediffDef>
+    <defName>OS_PitSetFirm</defName>
+    <label>set firm</label>
+    <description>A curd snail in the drowned dairy set the milk behind it, soft and then firm enough to cut, and this one came up the same. It takes far more pain to put them down. It will soften in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.94, 0.78)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PainShockThreshold>0.2</PainShockThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitCreamOfTheCrop</defName>
     <label>the cream of the crop</label>
     <description>A cream jelly in the drowned dairy rose to the top of the water beside this one, the way cream rises in the pan, and they came up the same. People listen to them and are won over. It will settle in a while.</description>
