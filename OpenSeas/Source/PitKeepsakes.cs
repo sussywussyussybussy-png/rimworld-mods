@@ -55,7 +55,7 @@ namespace OpenSeas
                 case "Fish_Pit_NightlightSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.NightlightDef), 1); break;
                 // round 686: the rattle boxfish's box, a rattle
                 case "Fish_Pit_RattleCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.RattleDef), 1); break;
-                // round 693: the postmaster's shell, which makes a post box
+                // round 693: the postmaster's pouch, which makes a post box
                 // round 704: the calliope whale's blowhole, which still plays one note
                 // round 713: old jumbo's whiskers, bound into a broom
                 case "Fish_Pit_DeckchairCrab": if (Rand.Chance(PitLido.ChairOdds)) { ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.ChairDef); if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc))); } break;
@@ -78,9 +78,9 @@ namespace OpenSeas
                 case "Fish_Pit_SeaElephant": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.BroomDef), 1); break;
                 case "Fish_Pit_CalliopeWhale": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.PipeDef), 1); Add(made, ThingDefOf.Gold, 3); break;
                 case "Fish_Pit_Postmaster": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.ShellDef), 1); break;
-                // round 694: the letters in the dead-letter shark's stomach
+                // round 694: the letters in the dead-letter ray's stomach
                 case "Fish_Pit_DeadLetterShark": PitPost.Stomach(made); break;
-                // round 698: a stampfish peels off as a stamp, still sticky
+                // round 698: a stamp mudskipper peels off as a stamp, still sticky
                 case "Fish_Pit_Stampfish": PitPost.Peel(made); break;
                 case "Fish_Pit_MoonSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.MoonShellDef), 1); break;
                 case "Fish_Pit_Astronomer": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.EyeDef), 1); break;

@@ -1855,3 +1855,191 @@ def nursemaid_manatee(p, side):
             for k in range(3): p.line([(s * 0.06, 0.66 + k * 0.02), (s * 0.18, 0.66 + k * 0.05)], whisk, 2)
         p.part(ell(0, 0.64, 0.1, 0.07), lit(skin, 0.1), rim=0.04)
 make('Fish_Pit_Nursemaid', nursemaid_manatee, 0.5)
+
+# ------------------------------------------------------------------ redesign 9 (9 Dec): the sea's post office
+def stamp_mudskipper(p, side):
+    # a mudskipper: a long blunt-headed body, red above and cream below like an old stamp, two bulging eyes up on top
+    # of the head, a tall spotted sail of a first back fin and a long second one, fleshy pectoral fins, a round tail
+    red, cream, fin, spot = C('d83a3a'), C('f4e8d0'), C('f0b0a0', 230), C('a02828')
+    B = Body(-0.68, 0.72, lambda t: 0.04 + 0.13 * blob(t, 0.72, 0.35, 0.9), lambda t: 0.04 + 0.11 * blob(t, 0.7, 0.35, 0.9), lambda t: 0.04 + 0.12 * blob(t, 0.75, 0.35, 0.9))
+    caudal(p, side, B, 'round', fin, 0.65)
+    if side:
+        M = B.M(True)
+        x0, y0 = M(0.52, -1); x1, y1 = M(0.66, -1)
+        p.part([(x0, y0 + 0.02)] + ell((x0 + x1) / 2, y0 - 0.12, (x1 - x0) * 0.6, 0.12, 0, 24, math.pi, 2 * math.pi) + [(x1, y1 + 0.02)], fin, lambda d, p: [p.dot(x0 + 0.05 + k * 0.03, y0 - 0.06 - (k % 2) * 0.08, 0.016, spot, d) for k in range(4)], rim=0.04)
+    dorsal(p, side, B, 0.1, 0.45, 0.09, fin, 'low')
+    dorsal(p, side, B, 0.12, 0.4, 0.06, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.7, 0.16, fin)
+    def deco(d, p):
+        M = B.M(side)
+        if side: p.line([M(t / 20.0 * 0.95 + 0.02, 0.55) for t in range(21)], cream, 16, d)
+        for k in range(8):
+            t = 0.12 + k * 0.1
+            if side: p.dot(*M(t, -0.4 + 0.2 * (k % 2)), r=0.016, col=spot, d=d)
+            else: p.dot(*M(t, 0.3 * (1 if k % 2 else -1)), r=0.016, col=spot, d=d)
+    p.part(B.side_pts() if side else B.top_pts(), red, deco, rim=0.04)
+    if side:
+        for dx in (0.0, 0.05):
+            p.part(ell(0.56 + dx, -0.16, 0.05, 0.05), red, rim=0.03)
+            p.eye(0.565 + dx, -0.175, 0.03)
+        p.line([(0.6, 0.04), (0.7, 0.05)], OL, 3)
+    else:
+        for s in (-1, 1):
+            p.part(ell(s * 0.05, 0.56, 0.05, 0.05), red, rim=0.03)
+            p.eye(s * 0.05, 0.56, 0.032)
+make('Fish_Pit_Stampfish', stamp_mudskipper)
+
+def franking_paddlefish(p, side):
+    # a paddlefish: a shark-shaped body, deep ink blue mottled paler, a long flat paddle of a snout with a round end
+    # (dark at the tip, like a franking mark), a tail with the upper lobe longer
+    ink, mot, fin, mark = C('1e2a50'), C('3a4a78'), C('2a3864'), C('0c1020')
+    rnd = __import__('random').Random(231)
+    B = Body(-0.72, 0.32, lambda t: 0.03 + 0.12 * blob(t, 0.55, 0.55), lambda t: 0.03 + 0.1 * blob(t, 0.55, 0.55), lambda t: 0.03 + 0.11 * blob(t, 0.55, 0.55))
+    if side:
+        bx = B.x(0)
+        p.part([(bx + 0.06, -0.03), (bx - 0.28, -0.3), (bx - 0.18, -0.04), (bx - 0.14, 0.12), (bx + 0.06, 0.04)], fin, rim=0.04)
+        p.part(tube([(0.28, 0.0), (0.6, -0.02), (0.86, -0.03)], [0.03, 0.022, 0.022]), ink, lambda d, p: p.dot(0.84, -0.03, 0.018, mark, d), rim=0.03)
+    else:
+        by = B.x(0)
+        p.part([(-0.03, by + 0.05), (-0.14, by - 0.3), (0, by - 0.18), (0.1, by - 0.22), (0.03, by + 0.05)], fin, rim=0.04)
+        p.part(tube(path(lambda u: (0.0, 0.26 + 0.62 * u), 14), [0.05 + 0.07 * min(1.0, u * 1.6) for u in [i / 13.0 for i in range(14)]]), ink,
+               lambda d, p: [p.dot(0, 0.86, 0.05, mark, d), p.line([(0, 0.3), (0, 0.8)], mot, 3, d)], rim=0.03)
+    dorsal(p, side, B, 0.3, 0.42, 0.12, fin, 'tri')
+    dorsal(p, side, B, 0.3, 0.4, 0.07, fin, 'tri', where='bot')
+    side_fin(p, side, B, 0.7, 0.14, fin)
+    mots = [(rnd.uniform(0.1, 0.9), rnd.uniform(-0.7, 0.7)) for i in range(18)]
+    p.part(B.side_pts() if side else B.top_pts(), ink, lambda d, p: [p.dot(*B.M(side)(t, v), r=0.02, col=mot, d=d) for t, v in mots], rim=0.04)
+    if side: p.eye(0.24, -0.03, 0.016, C('8aa0d0'))
+    else:
+        for s in (-1, 1): p.eye(s * 0.07, 0.24, 0.014, C('8aa0d0'))
+make('Fish_Pit_FrankingCrab', franking_paddlefish)
+
+def envelope_mussel(p, side):
+    # a great mussel: a long rounded wedge of two cream shells, faint spots, growth lines; from above the two valves meet
+    # down the middle and their edges fold like the flap of an envelope; a pale foot peeping out
+    shell, line, spot, foot = C('ece0c4'), C('c8b894'), C('d8c8a4'), C('e8b8a0')
+    rnd = __import__('random').Random(241)
+    if side:
+        out = path(lambda u: (-0.7 + 1.4 * u, -0.05 - 0.2 * math.sin(u * math.pi) ** 0.8 * (1 + 0.3 * u) + 0.06 * u), 30)
+        out += path(lambda u: (0.7 - 1.4 * u, 0.12 + 0.03 * math.sin(u * math.pi) - 0.06 * (1 - u)), 30)
+        p.part(ell(0.1, 0.14, 0.14, 0.04), foot, rim=0.03)
+        spots = [(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.15, 0.08)) for i in range(14)]
+        def deco(d, p):
+            for k in range(1, 4): p.line(path(lambda u, k=k: (-0.68 + 1.36 * u * (1 - 0.1 * k), 0.1 - k * 0.07 * math.sin(u * math.pi) ** 0.8 * (1 + 0.3 * u)), 20), line, 3, d)
+            for x, y in spots: p.dot(x, y, 0.014, spot, d)
+        p.part(out, shell, deco, rim=0.04)
+    else:
+        spots = [(rnd.uniform(-0.25, 0.25), rnd.uniform(-0.5, 0.5)) for i in range(18)]
+        def deco(d, p):
+            p.line([(0, -0.62), (0, 0.66)], line, 4, d)
+            p.line([(-0.28, -0.3), (0, 0.15), (0.28, -0.3)], line, 4, d)
+            p.line([(-0.25, 0.25), (0, 0.15), (0.25, 0.25)], line, 3, d)
+            for x, y in spots: p.dot(x, y, 0.014, spot, d)
+        p.part(ell(0, 0.02, 0.3, 0.66, 0, 80, bump=lambda a: 1 - 0.25 * max(0.0, math.sin(a)) ** 3), shell, deco, rim=0.04)
+make('Fish_Pit_EnvelopeRay', envelope_mussel, 0.6)
+
+def sealing_wax_fireworm(p, side):
+    # a fireworm: a long flat worm of many segments, shining wax red banded darker, fringed down both sides with tufts
+    # of fine white bristles that burn; a small head with a little fleshy crest
+    red, band, bristle, crest = C('c41e2a'), C('8a1420'), C('f8f4f0', 230), C('f07a5a')
+    if side: sp = path(lambda u: (-0.82 + 1.56 * u, 0.1 * math.sin(u * math.pi * 1.6)), 36)
+    else: sp = path(lambda u: (0.14 * math.sin(u * math.pi * 1.6), -0.82 + 1.56 * u), 36)
+    rr = [0.03 + 0.05 * min(1.0, u * 4) * min(1.0, (1 - u) * 5) for u in [i / 35.0 for i in range(36)]]
+    for i in range(2, 34, 2):
+        (x0, y0), (x1, y1) = sp[i - 1], sp[i + 1]
+        dx, dy = x1 - x0, y1 - y0; m = math.hypot(dx, dy) or 1
+        nx, ny = -dy / m, dx / m
+        x, y = sp[i]
+        for s in ((1,) if side else (-1, 1)):
+            if side: s = 1
+            for k in (-1, 0, 1):
+                L = rr[i] + 0.09
+                p.line([(x + s * nx * rr[i] * 0.8, y + s * ny * rr[i] * 0.8), (x + s * nx * L + k * dx * 0.5, y + s * ny * L + k * dy * 0.5)], bristle, 2)
+                if side: p.line([(x - nx * rr[i] * 0.8, y - ny * rr[i] * 0.8), (x - nx * L + k * dx * 0.5, y - ny * L + k * dy * 0.5)], bristle, 2)
+    p.part(tube(sp, rr), red, lambda d, p: [p.line([(sp[i][0] - (rr[i] if not side else 0), sp[i][1] - (rr[i] if side else 0)), (sp[i][0] + (rr[i] if not side else 0), sp[i][1] + (rr[i] if side else 0))], band, 4, d) for i in range(1, 34, 2)], rim=0.035)
+    hx, hy = sp[-1]
+    if side:
+        p.part(ell(hx - 0.04, hy - 0.07, 0.05, 0.025, -0.2, bump=lambda a: 1 + 0.2 * math.sin(a * 7)), crest, rim=0.03)
+        p.dot(hx - 0.01, hy - 0.02, 0.012, OL)
+    else:
+        p.part(ell(hx, hy - 0.05, 0.025, 0.06, 0, bump=lambda a: 1 + 0.2 * math.sin(a * 7)), crest, rim=0.03)
+        for s in (-1, 1): p.dot(hx + s * 0.03, hy + 0.01, 0.012, OL)
+make('Fish_Pit_SealingWaxEel', sealing_wax_fireworm)
+
+def dead_letter_ray(p, side):
+    # an electric ray: a round grey-blue disc, two pale kidney-shaped marks where the shock is made, a short thick tail
+    # with two small back fins and a little tail fin; pale beneath
+    skin, organ, fin, belly = C('5a6e88'), C('7e92ac'), C('4a5c74'), C('c8d0dc')
+    if side:
+        p.part([(-0.5, 0.0), (-0.85, -0.08), (-0.9, 0.06), (-0.5, 0.05)], fin, rim=0.04)
+        for x in (-0.6, -0.42): p.part([(x - 0.06, -0.03), (x, -0.13), (x + 0.06, -0.03)], fin, rim=0.04)
+        p.part(tube([(-0.85, 0.0), (-0.2, 0.0)], [0.05, 0.08]), skin, rim=0.04)
+        p.part(ell(0.18, 0.04, 0.5, 0.1, 0, 80, math.pi, 2 * math.pi) + [(0.68, 0.06), (-0.32, 0.06)], skin, rim=0.04)
+        p.part([(-0.3, 0.06), (0.66, 0.06), (0.6, 0.1), (-0.24, 0.1)], belly, rim=0.03)
+        p.eye(0.42, -0.08, 0.018)
+    else:
+        p.part(tube([(0, -0.25), (0, -0.82)], [0.1, 0.05]), skin, rim=0.04)
+        for y in (-0.5, -0.66): p.part(ell(0, y, 0.05, 0.06), fin, rim=0.04)
+        p.part([(-0.04, -0.8), (-0.14, -0.96), (0.14, -0.96), (0.04, -0.8)], fin, rim=0.04)
+        def deco(d, p):
+            for s in (-1, 1): p.part(ell(s * 0.22, 0.12, 0.1, 0.18, s * 0.3), organ, ol=False)
+            for s in (-1, 1):
+                for k in range(3): p.line([(s * (0.16 + k * 0.05), 0.02), (s * (0.18 + k * 0.05), 0.22)], lit(organ, 0.2), 2, d)
+        p.part(ell(0, 0.1, 0.5, 0.46), skin, deco, rim=0.04)
+        for s in (-1, 1): p.eye(s * 0.08, 0.28, 0.022)
+make('Fish_Pit_DeadLetterShark', dead_letter_ray, 0.58)
+
+def inkwell_fanworm(p, side):
+    # a fanworm in a squat round tube of glossy black like an inkwell, a feathered crown fanning out of the top like a
+    # quill pen; a wet trail behind
+    pot, shine, crown, pin, trail = C('16141c'), C('5a5868'), C('7a5aaa'), C('d0b8f0'), C('2a2a40', 140)
+    if side:
+        p.line(path(lambda u: (-0.75 + 0.5 * u, 0.26 + 0.05 * math.sin(u * 12)), 20), trail, 6)
+        for k in range(7):
+            a = -1.9 + k * 0.17
+            sp = path(lambda u: (0.02 + 0.6 * u * math.cos(a) + 0.12 * u * u, -0.2 + 0.6 * u * math.sin(a)), 10)
+            p.part(tube(sp, taper(10, 0.05, 0.025)), crown, lambda d, p, sp=sp: [p.line([sp[i], (sp[i][0] + 0.04, sp[i][1] + 0.03)], pin, 3, d) for i in range(2, 10)], rim=0.02)
+        p.part(ell(0, 0.08, 0.3, 0.22, 0, 60, bump=lambda a: 1 - 0.18 * max(0.0, -math.sin(a)) ** 2), pot, lambda d, p: p.line(ell(-0.08, 0.04, 0.16, 0.12, 0, 20, 3.4, 4.6), shine, 6, d), rim=0.04)
+        p.part(ell(0, -0.13, 0.11, 0.04), C('2a2834'), rim=0.03)
+    else:
+        p.line(path(lambda u: (0.04 * math.sin(u * 12), -0.75 + 0.5 * u), 20), trail, 6)
+        for k in range(14):
+            a = k * 2 * math.pi / 14
+            sp = path(lambda u: ((0.08 + 0.45 * u) * math.cos(a + 0.4 * u), (0.08 + 0.45 * u) * math.sin(a + 0.4 * u)), 10)
+            p.part(tube(sp, taper(10, 0.05, 0.022)), crown, lambda d, p, sp=sp: [p.dot(x, y, 0.016, pin, d) for x, y in sp[3::2]], rim=0.02)
+        p.part(ell(0, 0, 0.12, 0.12), pot, rim=0.03)
+        p.dot(0, 0, 0.05, C('2a2834'))
+make('Fish_Pit_InkwellSnail', inkwell_fanworm)
+
+def postmaster_pelican(p, side):
+    # a vast old pelican: a big grey body with the wings folded, ragged at the tips, a long neck in an S, a long hooked
+    # bill and a great pouch under it stuffed with letters; no legs
+    grey, wing, bill, pouch, letter, hook = C('a8a8a4'), C('7e7e7a'), C('d8b070'), C('c89868', 230), C('f4eee0'), C('a06a3a')
+    if side:
+        merged(p, [
+            lambda e: ell(-0.22, 0.12, 0.46 - e, 0.26 - e, -0.1, 96),
+            lambda e: tube(path(lambda u: (0.12 + 0.22 * u, 0.0 - 0.38 * u + 0.12 * math.sin(u * math.pi)), 10), taper(10, 0.12 - e, 0.07 - e)),
+            lambda e: ell(0.36, -0.42, 0.1 - e, 0.08 - e),
+        ], grey)
+        p.part([(-0.1, -0.05), (-0.75, 0.0), (-0.9, 0.1), (-0.8, 0.12), (-0.86, 0.2), (-0.7, 0.2), (-0.1, 0.22)], wing,
+               lambda d, p: [p.line([(-0.2, 0.0 + k * 0.05), (-0.75, 0.08 + k * 0.03)], dim(wing, 0.25), 3, d) for k in range(4)], rim=0.04)
+        p.part([(0.42, -0.36), (0.9, -0.28), (0.9, -0.24), (0.62, -0.06), (0.44, -0.3)], pouch, rim=0.04)
+        for x, y in ((0.56, -0.2), (0.68, -0.18), (0.62, -0.14)):
+            p.part([(x - 0.05, y - 0.03), (x + 0.05, y - 0.04), (x + 0.05, y + 0.03), (x - 0.05, y + 0.04)], letter, rim=0.02)
+        p.part([(0.42, -0.46), (0.92, -0.33), (0.94, -0.29), (0.42, -0.38)], bill, rim=0.04)
+        p.part([(0.9, -0.33), (0.97, -0.3), (0.93, -0.26)], hook, rim=0.03)
+        p.eye(0.38, -0.45, 0.02, C('d8c070'))
+    else:
+        merged(p, [
+            lambda e: ell(0, -0.2, 0.28 - e, 0.48 - e, 0.0, 96),
+            lambda e: tube(path(lambda u: (0.04 * math.sin(u * math.pi), 0.2 + 0.24 * u), 8), taper(8, 0.12 - e, 0.07 - e)),
+            lambda e: ell(0, 0.46, 0.09 - e, 0.09 - e),
+        ], grey)
+        for s in (-1, 1):
+            p.part([(s * 0.1, 0.12), (s * 0.4, -0.1), (s * 0.44, -0.6), (s * 0.34, -0.7), (s * 0.3, -0.62), (s * 0.22, -0.74), (s * 0.12, -0.5)], wing,
+                   lambda d, p, s=s: [p.line([(s * 0.18, -0.0 - k * 0.1), (s * 0.38, -0.2 - k * 0.12)], dim(wing, 0.25), 3, d) for k in range(4)], rim=0.04)
+        p.part([(-0.08, 0.5), (0.08, 0.5), (0.1, 0.84), (0, 0.92), (-0.1, 0.84)], pouch, lambda d, p: [p.part([(-0.05, y), (0.05, y), (0.05, y + 0.06), (-0.05, y + 0.06)], letter, ol=False) for y in (0.6, 0.72)], rim=0.04)
+        p.part([(-0.05, 0.5), (0.05, 0.5), (0.04, 0.94), (-0.04, 0.94)], bill, rim=0.04)
+        p.dot(0, 0.95, 0.03, hook)
+        for s in (-1, 1): p.eye(s * 0.07, 0.48, 0.018, C('d8c070'))
+make('Fish_Pit_Postmaster', postmaster_pelican, 0.5)

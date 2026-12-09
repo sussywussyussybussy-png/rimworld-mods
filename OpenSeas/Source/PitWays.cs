@@ -108,6 +108,14 @@ namespace OpenSeas
             { "Fish_Pit_BogeyShark", Grip },                 // a frogfish's mouth does not let go
             { "Fish_Pit_NightlightSnail", ShellUp },         // an oyster shuts tight
             { "Fish_Pit_Nursemaid", Curious },               // a manatee minds a diver
+            // the sea's post office (redesign 9)
+            { "Fish_Pit_Stampfish", Shy },                   // a mudskipper skips away
+            { "Fish_Pit_FrankingCrab", Alarm },              // the paddlefish scatter
+            { "Fish_Pit_EnvelopeRay", Grip },                // a mussel shuts on a hand
+            { "Fish_Pit_SealingWaxEel", Venom },             // a fireworm's burning bristles
+            { "Fish_Pit_DeadLetterShark", Shock },           // an electric ray's shock
+            { "Fish_Pit_InkwellSnail", ShellUp },            // a fanworm into its tube
+            { "Fish_Pit_Postmaster", Curious },              // a pelican with something for a diver
         };
 
         public static int Of(Thing t)

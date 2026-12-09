@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 58 of 627.
+Done: 65 of 627.
 
 ### bonyfish (75)
 
@@ -81,7 +81,7 @@ Done: 58 of 627.
 - [x] Fish_Pit_Cogfish (redesigned)
 - [x] Fish_Pit_Lensfish (redesigned)
 - [x] Fish_Pit_CradleFry (redesigned)
-- [ ] Fish_Pit_Stampfish
+- [x] Fish_Pit_Stampfish (redesigned)
 - [ ] Fish_Pit_MirrorCarp
 - [ ] Fish_Pit_KeeperWrasse
 - [ ] Fish_Pit_WhistleFish
@@ -270,7 +270,7 @@ Done: 58 of 627.
 - [x] Fish_Pit_CuckooEel (redesigned)
 - [x] Fish_Pit_CometEel (redesigned)
 - [x] Fish_Pit_LullabyEel (redesigned)
-- [ ] Fish_Pit_SealingWaxEel
+- [x] Fish_Pit_SealingWaxEel (redesigned)
 - [ ] Fish_Pit_GhostTrainEel
 - [ ] Fish_Pit_BarsEel
 - [ ] Fish_Pit_CoalEel
@@ -305,7 +305,7 @@ Done: 58 of 627.
 - [x] Fish_Pit_TickCrab (redesigned)
 - [x] Fish_Pit_OrreryCrab (redesigned)
 - [x] Fish_Pit_RattleCrab (redesigned)
-- [ ] Fish_Pit_FrankingCrab
+- [x] Fish_Pit_FrankingCrab (redesigned)
 - [ ] Fish_Pit_HooplaCrab
 - [ ] Fish_Pit_PeanutCrab
 - [ ] Fish_Pit_PorterCrab
@@ -362,7 +362,7 @@ Done: 58 of 627.
 - [x] Fish_Pit_HourglassSnail (redesigned)
 - [x] Fish_Pit_MoonSnail (redesigned)
 - [x] Fish_Pit_NightlightSnail (redesigned)
-- [ ] Fish_Pit_InkwellSnail
+- [x] Fish_Pit_InkwellSnail (redesigned)
 - [ ] Fish_Pit_TailLampSnail
 - [ ] Fish_Pit_HatboxSnail
 - [ ] Fish_Pit_HopscotchSnail
@@ -492,7 +492,7 @@ Done: 58 of 627.
 - [x] Fish_Pit_TowelRay (redesigned)
 - [x] Fish_Pit_PendulumRay (redesigned)
 - [x] Fish_Pit_ChartRay (redesigned)
-- [ ] Fish_Pit_EnvelopeRay
+- [x] Fish_Pit_EnvelopeRay (redesigned)
 - [ ] Fish_Pit_DodgemRay
 - [ ] Fish_Pit_SawdustFlounder
 - [ ] Fish_Pit_SignalRay
@@ -552,7 +552,7 @@ Done: 58 of 627.
 - [ ] Fish_Pit_StockpotTurtle
 - [ ] Fish_Pit_PennyTurtle
 - [x] Fish_Pit_Grandfather
-- [ ] Fish_Pit_Postmaster
+- [x] Fish_Pit_Postmaster (redesigned)
 
 ### mola (5)
 
@@ -633,7 +633,7 @@ Done: 58 of 627.
 - [x] Fish_Pit_RatchetShark (redesigned)
 - [x] Fish_Pit_EclipseShark (redesigned)
 - [x] Fish_Pit_BogeyShark (redesigned)
-- [ ] Fish_Pit_DeadLetterShark
+- [x] Fish_Pit_DeadLetterShark (redesigned)
 - [ ] Fish_Pit_BarkerShark
 - [ ] Fish_Pit_TigerShark
 - [ ] Fish_Pit_GuardShark

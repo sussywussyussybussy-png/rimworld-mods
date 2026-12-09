@@ -59,7 +59,7 @@ namespace OpenSeas
         public List<int> sortedHoles = new List<int>();                     // pigeonhole racks a letter has been taken from this dive
         public bool toldPost, postedHere;
         public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
-        public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell snail
+        public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell fanworm
         public List<int> fortuned = new List<int>();
         public Dictionary<int, int> riding = new Dictionary<int, int>();    // the drowned fairground (round 700): diver -> looks on a carousel horse
         public List<int> ridden = new List<int>();                          // carousel horses ridden this dive

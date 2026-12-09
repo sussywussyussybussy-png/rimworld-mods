@@ -1,9 +1,9 @@
 // THE SEA'S POST OFFICE (round 690), a stratum below the unbottom. A long dim hall with a counter and brass grilles,
 // scales for parcels, and racks of pigeonholes to the ceiling (OS_PitFeature_Pigeonholes), stuffed with every letter
-// anyone ever wrote to someone the sea had taken. By day stampfish stick themselves to letters, franking crabs thump
-// their claws on everything they pass, and envelope rays lie folded on the linoleum; at night sealing-wax eels seal
-// the open letters, inkwell snails write on the desks, and the dead-letter shark guards what could not be delivered and
-// hunts divers (the night roster). The rare visitor is the postmaster, a vast old turtle who sorts the post.
+// anyone ever wrote to someone the sea had taken. By day stamp mudskippers stick themselves to letters, franking
+// paddlefish thump their paddles on everything they pass, and envelope mussels lie shut on the linoleum; at night
+// sealing-wax fireworms seal the open letters, inkwell fanworms write on the desks, and the dead-letter ray guards what could not be delivered and
+// hunts divers (the night roster). The rare visitor is the postmaster, a vast old pelican who sorts the post.
 // Every 250 ticks on a cesspit layer, from PitHunt:
 //  - SORTING THE POST. By day, a diver who stays by a rack of pigeonholes (within a step and a half) two looks running
 //    (PitMapMemory.sorting) finds a letter that can still be read (OS_PitDrownedLetter: one of Letters, kept on it by
@@ -17,21 +17,21 @@
 //  - THE POSTMASTER, ALIVE (round 692, Hands). While he is on the layer, up, a rack takes one look to sort, and every
 //    diver who comes within three cells of him is handed a letter from home, from the colonist at home who thinks best
 //    of them: "a letter from home" (+4 for a day). Once a dive for each diver (postmasterGave).
-//  - THE POSTMASTER, DEAD (round 693). Butchered, he leaves his shell (OS_PitPostmasterShell, PitKeepsakes); with
+//  - THE POSTMASTER, DEAD (round 693). Butchered, he leaves his pouch (OS_PitPostmasterShell, PitKeepsakes); with
 //    steel it makes a post box at home (OS_PitPostBox, Building_PitPostBox, behind the bar unlock): every five days at
 //    midday a parcel comes in it, from nobody knows where: silver, medicine, a sea pearl, fine meals, or a letter.
-//  - THE DEAD-LETTER SHARK'S STOMACH (round 694, Stomach). Butchered, it gives up one or two letters to the drowned,
+//  - THE DEAD-LETTER RAY'S STOMACH (round 694, Stomach). Butchered, it gives up one or two letters to the drowned,
 //    and one time in three a dead letter addressed to a colonist by name, from somebody they left behind: read by
 //    them, "a letter for me, from the deep" (+5, two days).
 //  - LETTERS ON THE COUNTER (round 695, Counter, from SushiBar's review). Letters to the drowned set out within the
 //    bar's reach, three or more different (+0.1) or six or more (+0.2): diners read them while they wait, and the
 //    review quotes one.
-//  - BY NIGHT (round 696). A sealing-wax eel within four cells of a diver posting the colony's letter at night seals
-//    it and takes it express: the answer comes back at once. An inkwell snail followed three looks writes the diver's
+//  - BY NIGHT (round 696). A sealing-wax fireworm within four cells of a diver posting the colony's letter at night seals
+//    it and takes it express: the answer comes back at once. An inkwell fanworm followed three looks writes the diver's
 //    fortune (Inkwells; once a dive each): good seven times in ten (+3), else ominous (-1).
 //  - THE MAILBAG (round 697). Every twentieth letter sorted, ever (PitLog.sortedLetters), turns up instead a sodden
 //    mailbag from a back room behind the racks: opened, it spills four letters, the postage in silver and one parcel.
-//  - THE STAMP ALBUM (round 698). A stampfish butchered peels off as a drowned stamp, one of twelve designs (the Last
+//  - THE STAMP ALBUM (round 698). A stamp mudskipper butchered peels off as a drowned stamp, one of twelve designs (the Last
 //    Letter rare); stuck into the colony's album (PitLog.stamps, each once) for "a new stamp for the album" (+2).
 //  - THE FULL ALBUM (round 699). The twelfth stamp in: "the stamp album is full" (+5) for everyone on the map, a
 //    letter, and the album framed (OS_PitStampFrame, minified), which near the sushi bar adds +0.15 to its review.
@@ -134,7 +134,7 @@ namespace OpenSeas
 
     public class CompProperties_PitOwnLetter : CompProperties { public CompProperties_PitOwnLetter() { compClass = typeof(CompPitOwnLetter); } }
 
-    // the post box (round 693): the postmaster's shell on an iron post, at home; every Every days, at midday, a parcel
+    // the post box (round 693): the postmaster's pouch on an iron post, at home; every Every days, at midday, a parcel
     // comes in it from nobody knows where, and is set down beside it (Parcel)
     public class Building_PitPostBox : Building
     {
@@ -202,9 +202,9 @@ namespace OpenSeas
     {
         public const string ShellDef = "OS_PitPostmasterShell", BoxDef = "OS_PitPostBox";
 
-        // BY NIGHT (round 696). A sealing-wax eel within EelReach of a diver posting the colony's letter at the
+        // BY NIGHT (round 696). A sealing-wax fireworm within EelReach of a diver posting the colony's letter at the
         // pigeonholes seals it and takes it away into the dark, express, and the answer comes back within the hour, on
-        // the same dive. And an inkwell snail, followed (within InkReach) three looks running, writes the diver's
+        // the same dive. And an inkwell fanworm, followed (within InkReach) three looks running, writes the diver's
         // fortune on the desk in its looping hand: once a dive each (fortuned); seven times in ten a good one
         // ("the inkwell wrote my fortune", +3), else an ominous one (-1).
         public const string WaxEelDef = "Fish_Pit_SealingWaxEel", InkDef = "Fish_Pit_InkwellSnail";
@@ -240,7 +240,7 @@ namespace OpenSeas
                 string text = good ? Good[Rand.Range(0, Good.Length)] : Ill[Rand.Range(0, Ill.Length)];
                 PitThoughts.Give(p, "OS_PitThought_Fortune", good ? 0 : 1);
                 MoteMaker.ThrowText(ink.DrawPos, map, "*" + text + "*", 4f);
-                Messages.Message(p.LabelShort + " has followed an inkwell snail across a desk in the sea's post office, and watched its trail, which writes, in a looping hand. Tonight it wrote " + p.LabelShort + "'s name, and under it: \"" + text + ".\"", new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " has followed an inkwell fanworm across a desk in the sea's post office, dragging its black tube, and watched its feathered crown, which writes as it goes, in a looping hand. Tonight it wrote " + p.LabelShort + "'s name, and under it: \"" + text + ".\"", new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -291,7 +291,7 @@ namespace OpenSeas
             return 0.1f;
         }
 
-        // THE DEAD-LETTER SHARK'S STOMACH (round 694, from PitKeepsakes): butchered, it gives up the letters it
+        // THE DEAD-LETTER RAY'S STOMACH (round 694, from PitKeepsakes): butchered, it gives up the letters it
         // swallowed, one or two letters to the drowned; and one time in three, a dead letter addressed to one of the
         // colonists by name, from somebody they left behind long ago (Old). Read by the one it is for: "a letter for
         // me, from the deep" (+5, two days).
@@ -324,7 +324,7 @@ namespace OpenSeas
             CompPitLetter mc = mine.TryGetComp<CompPitLetter>();
             if (mc != null) { mc.custom = Old[Rand.Range(0, Old.Length)].Replace("{C}", to.LabelShort); mc.addressee = to.thingIDNumber; }
             made.Add(mine);
-            Messages.Message("There was a letter in the dead-letter shark's stomach addressed to " + to.LabelShort + ", by name, in a hand " + to.LabelShort + " might remember.", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("There was a letter in the dead-letter ray's stomach addressed to " + to.LabelShort + ", by name, in a hand " + to.LabelShort + " might remember.", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
         }
         // WRITING BACK (round 691). A colonist who reads a letter to the drowned, when the colony has dead of its own
         // they have not written to yet, writes one: OS_PitOwnLetter, "letter to <the dead>" (the one longest gone first).
@@ -417,7 +417,7 @@ namespace OpenSeas
                 string text = FromHome[Rand.Range(0, FromHome.Length)].Replace("{D}", p.LabelShort).Replace("{H}", sender);
                 PitThoughts.Give(p, "OS_PitThought_FromHome");
                 MoteMaker.ThrowText(master.DrawPos, map, "*post!*", 3f);
-                Messages.Message("The postmaster, the vast old turtle of the sea's post office, has looked " + p.LabelShort + " up and down, and reached into the pigeonholes without looking, and handed them a letter addressed to them: \"" + text + "\"", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The postmaster, the vast old pelican of the sea's post office, has looked " + p.LabelShort + " up and down, and reached into his pouch without looking, and handed them a letter addressed to them: \"" + text + "\"", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -530,7 +530,7 @@ namespace OpenSeas
             if (night)
             {
                 try { Inkwells(map, mem); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] an inkwell snail's fortune: " + e, 81224085); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] an inkwell fanworm's fortune: " + e, 81224085); }
             }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -601,7 +601,7 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has reached to the back of a rack of pigeonholes in the sea's post office, and the back of the rack wasn't there. Behind it is a little back room, and in it, slumped against the wall, a canvas mailbag still buckled shut, that never went out. That's " + count + " letters sorted, all told.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // THE STAMP ALBUM (round 698). A stampfish butchered peels off flat as a drowned stamp (OS_PitStamp), one of the
+        // THE STAMP ALBUM (round 698). A stamp mudskipper butchered peels off flat as a drowned stamp (OS_PitStamp), one of the
         // twelve Stamps, a design each (CompPitStamp.design). Stuck into the colony's album (CompUseEffect_PitStamp;
         // PitLog.stamps, each design once; a duplicate won't go in and is only worth selling), a new one gives the
         // sticker "a new stamp for the album" (+2) and says how many of the twelve the album has.

@@ -1396,7 +1396,7 @@
     <stages>
       <li>
         <label>a letter from home</label>
-        <description>A turtle at the bottom of the sea handed me a letter from home. I don't know how it got there before me. I don't care. Somebody up there is thinking about me.</description>
+        <description>A pelican at the bottom of the sea handed me a letter from home. I don't know how it got there before me. I don't care. Somebody up there is thinking about me.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -4730,7 +4730,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitPostBox</defName>
     <label>post box</label>
-    <description>The postmaster's shell, turned on its side and bolted to an iron post, with a slot cut in the top and a little door. Nobody sends anything to it. Every few days, at midday, there is post in it all the same: a parcel, damp and well wrapped, with stamps from nowhere anybody has heard of.</description>
+    <description>The postmaster's great pouch, stretched over an iron frame on an iron post, his long bill for a lid that lifts, and a little door cut in the front. Nobody sends anything to it. Every few days, at midday, there is post in it all the same: a parcel, damp and well wrapped, with stamps from nowhere anybody has heard of.</description>
     <thingClass>OpenSeas.Building_PitPostBox</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitPostBox</texPath>
@@ -9585,8 +9585,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Stampfish</defName>
-    <label>stampfish</label>
-    <description>A small bright red fish with a pale cream belly and pale fins, the colours of an old stamp, that hangs about the sea's post office by day in the pigeonholes, and sticks itself flat to letters as if it meant to be posted.\n\nFound nowhere but the cesspit. Thin and sweet; lick it first, say the clerks. Found nowhere but the sea's post office, below the unbottom.</description>
+    <label>stamp mudskipper</label>
+    <description>A small mudskipper, bright red above and pale cream beneath, the colours of an old stamp, with two bulging eyes on top of its head and a sucker under its chin, that skips about the sea's post office by day in the pigeonholes, and clings itself flat to letters as if it meant to be posted. It skips away from anyone who reaches for it.\n\nFound nowhere but the cesspit. Thin and sweet; lick it first, say the clerks. Found nowhere but the sea's post office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Stampfish</texPath>
     </graphicData>
@@ -9597,8 +9597,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FrankingCrab</defName>
-    <label>franking crab</label>
-    <description>A crab the deep blue-black of ink, mottled paler, that walks the sea's post office floor by day and brings its claws down, thump, thump, on every letter it passes, leaving a round dark mark.\n\nFound nowhere but the cesspit. Rich and sweet; the claws are stained, but the meat is white. Found nowhere but the sea's post office, below the unbottom.</description>
+    <label>franking paddlefish</label>
+    <description>A small paddlefish the deep blue-black of ink, mottled paler, its snout a long flat paddle with a round end, that noses along the sea's post office floor by day and brings its paddle down, thump, thump, on every letter it passes, leaving a round dark mark. They go about in twos and threes; hurt one and they all scatter.\n\nFound nowhere but the cesspit. Rich and sweet; the paddle is stained, but the meat is white. Found nowhere but the sea's post office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrankingCrab</texPath>
     </graphicData>
@@ -9609,8 +9609,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EnvelopeRay</defName>
-    <label>envelope ray</label>
-    <description>A broad flat ray the cream colour of old paper, spotted faintly, that lies folded over on the sea's post office floor by day like an envelope nobody has opened.\n\nFound nowhere but the cesspit. Pale and tender; it tastes of good news. Found nowhere but the sea's post office, below the unbottom.</description>
+    <label>envelope mussel</label>
+    <description>A great mussel, as long as an arm, its two shells the cream colour of old paper, spotted faintly, that lies shut on the sea's post office floor by day like an envelope nobody has opened, and only now and then lifts its flap an inch. Put a hand in and it shuts on it.\n\nFound nowhere but the cesspit. Pale and tender; it tastes of good news. Found nowhere but the sea's post office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EnvelopeRay</texPath>
     </graphicData>
@@ -9621,8 +9621,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SealingWaxEel</defName>
-    <label>sealing-wax eel</label>
-    <description>A long eel the deep shining red of sealing wax, with darker bands, that winds through the sea's post office at night and presses itself shut over every letter left open.\n\nFound nowhere but the cesspit. Firm and rich; it melts a little in the pan. Found nowhere but the sea's post office, below the unbottom.</description>
+    <label>sealing-wax fireworm</label>
+    <description>A long flat bristleworm the deep shining red of sealing wax, with darker bands, fringed down both sides with tufts of fine white bristles, that creeps through the sea's post office at night and presses itself shut over every letter left open. The bristles break off in the skin and burn.\n\nFound nowhere but the cesspit. Firm and rich, once the bristles are singed off; it melts a little in the pan. Found nowhere but the sea's post office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SealingWaxEel</texPath>
     </graphicData>
@@ -9633,8 +9633,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DeadLetterShark</defName>
-    <label>dead-letter shark</label>
-    <description>A grey-blue shark, pale beneath, that patrols the sea's post office at night where the letters that could not be delivered are kept. It hunts divers, as if they were something to be returned.\n\nFound nowhere but the cesspit. Grey, firm and strong; return to sender. Found nowhere but the sea's post office, below the unbottom.</description>
+    <label>dead-letter ray</label>
+    <description>A great round electric ray, grey-blue and pale beneath, that patrols the sea's post office at night where the letters that could not be delivered are kept, and swallows any it finds. It hunts divers, as if they were something to be returned. Strike it and the shock comes back up the arm.\n\nFound nowhere but the cesspit. Grey, firm and strong; return to sender. Found nowhere but the sea's post office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DeadLetterShark</texPath>
     </graphicData>
@@ -9645,8 +9645,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_InkwellSnail</defName>
-    <label>inkwell snail</label>
-    <description>A snail with a squat round black shell, glossy as an inkwell, that crawls the sea's post office desks at night leaving a trail that writes, in a looping hand, words nobody can read.\n\nFound nowhere but the cesspit. Dark and rich; it stains the tongue. Found nowhere but the sea's post office, below the unbottom.</description>
+    <label>inkwell fanworm</label>
+    <description>A fanworm in a squat round tube of glossy black, like an inkwell, with a feathered crown that fans out of the top like a quill pen, that drags its tube across the sea's post office desks at night, its crown leaving a trail that writes, in a looping hand, words nobody can read. Touch it and the crown is gone into the tube in a blink.\n\nFound nowhere but the cesspit. Dark and rich; it stains the tongue. Found nowhere but the sea's post office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InkwellSnail</texPath>
     </graphicData>
@@ -9658,7 +9658,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Postmaster</defName>
     <label>postmaster</label>
-    <description>A vast old green-brown turtle, its shell patterned with pale seams like the folds of a map, who very rarely comes to the sea's post office and goes along the pigeonholes, slowly, putting every letter in its right place.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the sea's post office, very rarely, below the unbottom.</description>
+    <description>A vast old grey pelican, ragged at the wing tips, with a long hooked bill and a great pouch under it stuffed with letters, who very rarely comes to the sea's post office and goes along the pigeonholes, slowly, putting every letter in its right place. He comes to any diver he finds, and looks them up and down, as if he had something for them.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of him. Found nowhere but the sea's post office, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Postmaster</texPath>
     </graphicData>
@@ -15226,11 +15226,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
-  <!-- round 693: the postmaster's shell (PitKeepsakes, PitPost) -->
+  <!-- round 693: the postmaster's pouch (PitKeepsakes, PitPost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitPostmasterShell</defName>
-    <label>postmaster's shell</label>
-    <description>The great green-brown shell of the postmaster, the old turtle of the sea's post office, its pale seams like the folds of a map. Inside, on the underside, there are tiny pigeonholes worn into the bone.\n\nOn an iron post, it makes a post box: and post comes.</description>
+    <label>postmaster's pouch</label>
+    <description>The great pouch and bill of the postmaster, the old pelican of the sea's post office, dried stiff as leather. Inside the pouch, in the creases, there are still scraps of stamps and the corners of envelopes.\n\nOn an iron post, it makes a post box: and post comes.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitPostmasterShell</texPath>
@@ -15251,11 +15251,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
-  <!-- round 698: a stampfish, peeled off flat as a stamp, for the album (PitPost) -->
+  <!-- round 698: a stamp mudskipper, peeled off flat as a stamp, for the album (PitPost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitStamp</defName>
     <label>drowned stamp</label>
-    <description>A stamp from the bottom of the sea: what a stampfish becomes when it is butchered, peeling off flat and paper-thin, red and cream, still faintly sticky on the back. Each is printed with one of twelve designs, from the Drowned Queen to the Shark's Shadow, and one, the Last Letter, that was never issued.\n\nLicked and stuck into the colony's album, if the album hasn't got that one, it gives a small lift. A collector will buy duplicates.</description>
+    <description>A stamp from the bottom of the sea: what a stamp mudskipper becomes when it is butchered, peeling off flat and paper-thin, red and cream, still faintly sticky on the back. Each is printed with one of twelve designs, from the Drowned Queen to the Shark's Shadow, and one, the Last Letter, that was never issued.\n\nLicked and stuck into the colony's album, if the album hasn't got that one, it gives a small lift. A collector will buy duplicates.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitStamp</texPath>
