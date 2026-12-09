@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> testNear = new Dictionary<int, int>();      // round 1016: diver -> looks at a pump after doing a job, for the test
+        public List<int> testedBy = new List<int>();                            // round 1016: divers who have taken the annual test, this dive
         public bool gogglesShone;                                               // round 1015: a goggle cuttle has flashed its eyes at a hunter, this dive
         public Dictionary<int, int> towedAt = new Dictionary<int, int>();       // round 1014: tow-truck shark -> the tick it last towed (or tried to tow) a diver
         public bool floatedUp;                                                  // round 1013: an inner-tube jelly has floated a downed diver up, this dive
@@ -860,6 +862,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref testNear, "osTestNear", LookMode.Value, LookMode.Value);
+            if (testNear == null) testNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref testedBy, "osTestedBy", LookMode.Value);
+            if (testedBy == null) testedBy = new List<int>();
             Scribe_Values.Look(ref gogglesShone, "osGogglesShone", false);
             Scribe_Collections.Look(ref towedAt, "osTowedAt", LookMode.Value, LookMode.Value);
             if (towedAt == null) towedAt = new Dictionary<int, int>();

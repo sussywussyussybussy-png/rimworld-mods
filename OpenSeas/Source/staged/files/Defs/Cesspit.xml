@@ -21018,6 +21018,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Test</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>failed the annual test</label>
+        <description>I gave the car on the ramp in the drowned motor garage its annual test, and it failed. I should have checked that before I signed anything.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>passed the annual test</label>
+        <description>I gave the car on the ramp in the drowned motor garage its annual test, lights, brakes, tyres, steering, horn, wipers, and every one passed. Signed the certificate. The horn sounded once, all by itself.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_JobDone</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

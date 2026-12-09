@@ -30,6 +30,12 @@
 //    in the dark. At night, a diver within GoggleReach of a goggle cuttle is seen by hunters only GoggleSight as far
 //    (Goggles, a seen multiplier in PitHunt): the cuttle flashes its eyes in theirs, and they see no better than by day.
 //    The first time in a dive the cuttle does it with something hunting near (gogglesShone), a message.
+//  - The annual test (round 1016). A diver who has done a job at a pump this dive (servicedBy) and stays at a pump
+//    TestLooks more looks (testNear) takes the garage's annual test, once a dive each (testedBy), on whatever car is
+//    up on the ramp: TestItems, each passed on a roll that gets better with the diver's Construction and Crafting
+//    (TestBase + TestPerLevel a level, of the two levels' average). All passed: a test certificate, OS_PitThought_Test
+//    stage 1 (+4), and the diver's name goes in the log once ever (PitLog.testsPassed). Any failed: stage 0 (-1),
+//    "failed on the" first item that failed, and they can take it again next dive.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -54,6 +60,9 @@ namespace OpenSeas
         public const int TowMin = 6, TowMax = 12, TowStun = 120, TowCool = 3000;
         public const string GoggleDef = "Fish_Pit_GoggleCuttle";
         public const float GoggleReach = 4f, GoggleSight = 0.45f, GoggleNotice = 14f;
+        public const int TestLooks = 2;
+        public const float TestBase = 0.55f, TestPerLevel = 0.04f;
+        public static readonly string[] TestItems = { "lights", "brakes", "tyres", "steering", "horn", "wipers" };
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
         public static readonly string[] Jobs =
@@ -96,7 +105,8 @@ namespace OpenSeas
             if (pumps.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
-                if (p.Downed || mem.servicedBy.Contains(p.thingIDNumber)) continue;
+                if (p.Downed) continue;
+                if (mem.servicedBy.Contains(p.thingIDNumber)) { if (!mem.testedBy.Contains(p.thingIDNumber)) Test(p, pumps, map, mem); continue; }
                 Thing t = Near(pumps, p.Position, Reach);
                 if (t == null) { mem.pumpNear.Remove(p.thingIDNumber); continue; }
                 int n;
@@ -106,6 +116,43 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the annual test (round 1016)
+        static void Test(Pawn p, List<Thing> pumps, Map map, PitMapMemory mem)
+        {
+            Thing t = Near(pumps, p.Position, Reach);
+            if (t == null) { mem.testNear.Remove(p.thingIDNumber); return; }
+            int n;
+            mem.testNear.TryGetValue(p.thingIDNumber, out n);
+            mem.testNear[p.thingIDNumber] = ++n;
+            if (n < TestLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a blank test card*", 3f); return; }
+            mem.testNear.Remove(p.thingIDNumber);
+            mem.testedBy.Add(p.thingIDNumber);
+            float lv = 0f;
+            if (p.skills != null)
+            {
+                SkillRecord a = p.skills.GetSkill(SkillDefOf.Construction), b = p.skills.GetSkill(SkillDefOf.Crafting);
+                lv = ((a != null ? a.Level : 0) + (b != null ? b.Level : 0)) / 2f;
+            }
+            float chance = Math.Min(0.98f, TestBase + TestPerLevel * lv);
+            string failed = null;
+            for (int i = 0; i < TestItems.Length; i++) if (!Rand.Chance(chance)) { failed = TestItems[i]; break; }
+            PitLog log = PitLog.Get;
+            if (failed == null)
+            {
+                bool isNew = log != null && !log.testsPassed.Contains(p.LabelShort);
+                if (isNew) log.testsPassed.Add(p.LabelShort);
+                PitThoughts.Give(p, "OS_PitThought_Test", 1);
+                MoteMaker.ThrowText(t.DrawPos, map, "*PASS*", 5f);
+                Messages.Message(p.LabelShort + " took a blank test card from the holder on a petrol pump in the drowned motor garage and gave the car up on the ramp its annual test, the way the garage did every year: lights, brakes, tyres, steering, horn, wipers. Every one passed. " + p.LabelShort + " filled in the certificate and signed it, and the horn sounded, once, all by itself." + (log != null ? " (" + log.testsPassed.Count + " passed the test.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else
+            {
+                PitThoughts.Give(p, "OS_PitThought_Test", 0);
+                MoteMaker.ThrowText(t.DrawPos, map, "*FAIL: " + failed + "*", 5f);
+                Messages.Message(p.LabelShort + " took a blank test card from the holder on a petrol pump in the drowned motor garage and gave the car up on the ramp its annual test, and it failed on the " + failed + ". " + p.LabelShort + " can try again next dive.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
