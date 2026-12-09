@@ -223,6 +223,7 @@ namespace OpenSeas
                 {
                     Pawn d = ours[j];
                     float seen = PitBakery.Floured(d, f, map) ? sight * PitBakery.FlourSight : sight;   // white footprints for the rolling pin shark (round 834)
+                    if (PitParlour.Sprinkled(d, f, map)) seen *= PitParlour.SprinkleSight;                // speckled with sprinkles on the chequered tiles (round 872)
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)

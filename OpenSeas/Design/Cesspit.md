@@ -184,7 +184,7 @@ What it means for the build:
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
     the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home), and next **the drowned ice-cream parlour**
-    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
+    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
     sundae crabs, wafer jellies and sprinkle snails by day; by night brain-freeze squid, scoop cuttles and the knickerbocker shark; the neapolitan whale,
     rare; ideas: a scoop a dive from the counter, sixteen flavours nobody has tasted, brain freeze, the float, the hundreds and thousands, the sundae
     for a table of four, finished at 879 with the last flavour and the soda fountain for home).
@@ -994,6 +994,7 @@ What it means for the build:
 - - Next stratum, 870: the drowned ice-cream parlour: a scoop a dive from sixteen flavours nobody has tasted, brain freeze, the float, the sundae for four, the knickerbocker shark, the neapolitan whale.
 - - Brain freeze (the brain-freeze squid stuns a diver a moment, and a hunter too); the float at the soda fountain; hundreds and thousands from sprinkle snails; the sundae for four at one table; the knickerbocker shark; the neapolitan whale; the finale at 879 with the last flavour and the soda fountain for home.
 - - The float at the soda fountain; hundreds and thousands from sprinkle snails; the sundae for four; the scoop cuttle smooths a diver's wounds over; the knickerbocker shark; the neapolitan whale; the finale at 879 with the last flavour.
+- - The float at the soda fountain (a fizzy drink that lifts a diver for a while); the sundae for four at one table; the scoop cuttle smooths a diver's wounds over; the knickerbocker shark; the neapolitan whale; the finale at 879 with the last flavour and the soda fountain for home.
 
 ## Done
 
@@ -2687,3 +2688,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 871, brain freeze
 - 871: brain freeze: at night a brain-freeze squid gives a diver brain freeze (a moment's stun) and the cold goes out in a ring and freezes every hunter near them for longer (-1 alone, +2 if it caught a hunter).
+
+### Round 872, hundreds and thousands
+- 872: hundreds and thousands: by day a sprinkle snail's trail speckles a diver all over for half a day, and against the chequered tiles the knickerbocker shark sees them half as far (+1).

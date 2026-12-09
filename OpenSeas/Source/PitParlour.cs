@@ -13,6 +13,11 @@
 //    each (frozen), gives them brain freeze: stunned DiverFreeze ticks, both hands to their head. The cold goes out of
 //    them in a ring: every hunter within ColdReach of the diver is stunned HunterFreeze ticks, longer. Nothing near:
 //    OS_PitThought_BrainFreeze stage 0 (-1); something hunting caught in it too: stage 1 (+2).
+//  - HUNDREDS AND THOUSANDS (round 872). By day a diver who comes within SprinkleReach of a sprinkle snail, once a dive
+//    each (sprinkledBy), walks through its trail and comes away covered in coloured sprinkles, for SprinkleTicks
+//    (sprinkledUntil, diver -> until), into the night. Speckled all over against the chequered tiles, they are hard to
+//    make out: the knickerbocker shark sees them SprinkleSight as far (PitParlour.Sprinkled, in PitHunt's seen).
+//    OS_PitThought_Sprinkled (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +35,9 @@ namespace OpenSeas
         public const string SquidDef = "Fish_Pit_BrainFreezeSquid";
         public const float FreezeReach = 3f, ColdReach = 6f;
         public const int DiverFreeze = 90, HunterFreeze = 400;
+        public const string SnailDef = "Fish_Pit_SprinkleSnail", SharkDef = "Fish_Pit_KnickerbockerShark";
+        public const float SprinkleReach = 1.5f, SprinkleSight = 0.5f;
+        public const int SprinkleTicks = 30000;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -61,6 +69,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             BrainFreeze(map, mem);
+            Sprinkles(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -104,6 +113,38 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_NewFlavour");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Flavour(i) + "*", 4f);
             Messages.Message(p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for. The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- hundreds and thousands (round 872)
+        static void Sprinkles(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sprinkledBy.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, SprinkleReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.sprinkledBy.Add(p.thingIDNumber);
+                mem.sprinkledUntil[p.thingIDNumber] = Find.TickManager.TicksGame + SprinkleTicks;
+                PitThoughts.Give(p, "OS_PitThought_Sprinkled");
+                MoteMaker.ThrowText(p.DrawPos, map, "*sprinkles*", 4f);
+                Messages.Message(p.LabelShort + " walked through the trail of a sprinkle snail on the drowned ice-cream parlour's counter and came away covered in hundreds and thousands, every colour, from their boots to their hair. Speckled all over like that against the chequered tiles, they are very hard to make out; the knickerbocker shark will have trouble seeing them tonight.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Sprinkled(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.sprinkledUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- brain freeze (round 871)

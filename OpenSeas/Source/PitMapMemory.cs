@@ -176,6 +176,8 @@ namespace OpenSeas
         public Dictionary<int, int> tubNear = new Dictionary<int, int>();     // round 870: diver -> looks at an ice-cream counter
         public List<int> scoopFor = new List<int>();                            // divers who have been given a scoop, this dive
         public List<int> frozen = new List<int>();                              // round 871: divers a brain-freeze squid has frozen, this dive
+        public List<int> sprinkledBy = new List<int>();                         // round 872: divers a sprinkle snail has covered, this dive
+        public Dictionary<int, int> sprinkledUntil = new Dictionary<int, int>(); // diver -> speckled until (tick)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -606,6 +608,10 @@ namespace OpenSeas
             if (scoopFor == null) scoopFor = new List<int>();
             Scribe_Collections.Look(ref frozen, "osFrozen", LookMode.Value);
             if (frozen == null) frozen = new List<int>();
+            Scribe_Collections.Look(ref sprinkledBy, "osSprinkledBy", LookMode.Value);
+            if (sprinkledBy == null) sprinkledBy = new List<int>();
+            Scribe_Collections.Look(ref sprinkledUntil, "osSprinkledUntil", LookMode.Value, LookMode.Value);
+            if (sprinkledUntil == null) sprinkledUntil = new Dictionary<int, int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

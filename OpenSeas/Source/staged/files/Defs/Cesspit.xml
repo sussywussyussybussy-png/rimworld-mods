@@ -11122,7 +11122,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SprinkleSnail</defName>
     <label>sprinkle snail</label>
-    <description>A little snail with a shell as white as a scoop of vanilla and a pink ribbon of raspberry ripple wound through it, that creeps along the drowned ice-cream parlour's marble counter by day and leaves a trail of coloured sprinkles behind it.\n\nFound nowhere but the cesspit. Sweet and crunchy. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <description>A little snail with a shell as white as a scoop of vanilla and a pink ribbon of raspberry ripple wound through it, that creeps along the drowned ice-cream parlour's marble counter by day and leaves a trail of coloured sprinkles behind it. A diver who walks through it is speckled all over for half a day, and very hard for the knickerbocker shark to see against the chequered tiles.\n\nFound nowhere but the cesspit. Sweet and crunchy. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SprinkleSnail</texPath>
     </graphicData>
@@ -18492,6 +18492,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>brain freeze, worth it</label>
         <description>A squid in the drowned ice-cream parlour gave me brain freeze, and the cold went out of me and froze the thing that was hunting me solid. Worth it.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Sprinkled</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>covered in sprinkles</label>
+        <description>I walked through a snail's trail in the drowned ice-cream parlour and now I am covered in hundreds and thousands, every colour. They will not brush off. I look like a cake. I feel like a cake.</description>
+        <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

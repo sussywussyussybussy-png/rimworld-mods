@@ -611,7 +611,7 @@ namespace OpenSeas
                 case "Fish_Pit_MirrorballWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast silver whale spotted with light, very rarely turning over the drowned rink.");
                 case "Fish_Pit_SundaeCrab": return T(0.2f, 0.5f, 1.0f, 2, 5, false, 0.1f, 2f, FishGrade.Blade, "A pale pink crab heaped with cherry-red knobs, under the drowned parlour's chairs by day.");
                 case "Fish_Pit_WaferJelly": return T(0.05f, 0.3f, 0.6f, 4, 10, false, 0f, 1f, FishGrade.Blade, "A round, wafer-gold jelly over the drowned parlour's counter by day.");
-                case "Fish_Pit_SprinkleSnail": return T(0.2f, 0.5f, 0.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A vanilla-white, ripple-banded snail that leaves sprinkles on the drowned parlour's counter by day.");
+                case "Fish_Pit_SprinkleSnail": return T(0.2f, 0.5f, 0.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A vanilla-white, ripple-banded snail that leaves sprinkles on the drowned parlour's counter by day, and on divers.");
                 case "Fish_Pit_BrainFreezeSquid": return T(0.3f, 0.9f, 1.6f, 1, 3, false, 0.1f, 3f, FishGrade.Harpoon, "An icy-blue squid, cold behind the eyes, in the drowned parlour at night.");
                 case "Fish_Pit_ScoopCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A silver-grey, scoop-backed cuttle along the drowned parlour's tubs at night.");
                 case "Fish_Pit_KnickerbockerShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A strawberry-pink, chocolate-tipped shark that hunts the drowned parlour at night.");
