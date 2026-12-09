@@ -22,6 +22,9 @@
 //    once a dive (sundaeShared), it brings a sundae for the table, the size of a bucket, with a spoon each: every one
 //    of them gets SundaeCones cones (OS_PitIceCream) and OS_PitThought_Sundae (+4), and OS_PitThought_SundaeWithMe
 //    for each of the others (+6 opinion).
+//  - SMOOTHED OVER (round 874). At night a hurt diver within SmoothReach of a scoop cuttle, once a dive (smoothed),
+//    has every open wound smoothed over the way the cuttle smooths the tubs: each heals by SmoothHeal, and
+//    OS_PitThought_SmoothedOver (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -45,6 +48,8 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_SundaeCrab";
         public const float SundaeReach = 4f;
         public const int SundaeDivers = 3, SundaeCones = 2;
+        public const string CuttleDef = "Fish_Pit_ScoopCuttle";
+        public const float SmoothReach = 2f, SmoothHeal = 6f;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -78,6 +83,7 @@ namespace OpenSeas
             BrainFreeze(map, mem);
             Sprinkles(map, mem);
             if (!mem.sundaeShared) Sundae(map, mem);
+            SmoothOver(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -121,6 +127,31 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_NewFlavour");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Flavour(i) + "*", 4f);
             Messages.Message(p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for. The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- smoothed over (round 874)
+        static void SmoothOver(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.smoothed.Contains(p.thingIDNumber) || p.health == null || p.health.hediffSet == null) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, SmoothReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                var hurt = new List<Hediff_Injury>();
+                p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
+                var open = new List<Hediff_Injury>();
+                for (int i = 0; i < hurt.Count; i++) if (!hurt[i].IsPermanent() && hurt[i].Severity > 0f) open.Add(hurt[i]);
+                if (open.Count == 0) continue;
+                mem.smoothed.Add(p.thingIDNumber);
+                for (int i = 0; i < open.Count; i++) open[i].Heal(SmoothHeal);
+                PitThoughts.Give(p, "OS_PitThought_SmoothedOver");
+                MoteMaker.ThrowText(c.DrawPos, map, "*smoothed over*", 4f);
+                Messages.Message("A scoop cuttle came along the tubs in the dark of the drowned ice-cream parlour, smoothing each one flat, and came to " + p.LabelShort + " and smoothed " + (open.Count == 1 ? "a wound" : open.Count + " wounds") + " over in the same way, with the curve of its back, so that they closed a little and stopped stinging.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the sundae (round 873)

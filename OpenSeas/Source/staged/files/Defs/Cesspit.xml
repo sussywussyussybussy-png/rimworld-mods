@@ -11146,7 +11146,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ScoopCuttle</defName>
     <label>scoop cuttle</label>
-    <description>A round silver-grey cuttlefish with a curved back like the bowl of an ice-cream scoop, that comes out at night in the drowned ice-cream parlour and goes along the tubs, smoothing them over.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <description>A round silver-grey cuttlefish with a curved back like the bowl of an ice-cream scoop, that comes out at night in the drowned ice-cream parlour and goes along the tubs, smoothing them over. It will smooth a hurt diver's wounds over too, the same way.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScoopCuttle</texPath>
     </graphicData>
@@ -18529,6 +18529,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>shared a sundae with me</label>
         <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SmoothedOver</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smoothed over</label>
+        <description>A cuttlefish shaped like an ice-cream scoop smoothed my wounds over in the dark, the way it smooths the tubs, and they stopped stinging.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
