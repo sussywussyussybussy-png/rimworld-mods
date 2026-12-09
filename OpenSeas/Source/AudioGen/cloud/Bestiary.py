@@ -8916,3 +8916,35 @@ def gargoyle_flying_dragon(p, side):
             p.part([(s * 0.02, 0.24), (s * 0.05, 0.27), (s * 0.04, 0.22)], dark, rim=0.006)
             p.eye(s * 0.035, 0.22, 0.01, C('d89030'))
 make('Fish_Pit_GargoyleRay', gargoyle_flying_dragon, 0.5)
+
+# ------------------------------------------------------------------ redesign 53 (9 Dec): the aurora shelf
+def glimmer_mayfly(p, side):
+    # a mayfly: a slender curved body, pale gold-green, the end of it turned up, three long tail threads, big eyes, and
+    # two tall clear forewings held up together over the back, veined and shining green to blue to violet; stubs
+    body, wingc, green, blue, violet, dark = C('c8c890'), C('d8e8f0', 200), C('60e0a0'), C('4878f0'), C('a060e8'), C('8a8a60')
+    def veins(lines):
+        cols = (green, blue, violet)
+        return lambda d, p: [p.line(l, cols[k % 3], 3, d) for k, l in enumerate(lines)]
+    if side:
+        stubs(p, [(0.08, 0.06), (0.16, 0.06)], [(0.12, 0.055), (0.2, 0.055)], C('a0a070'), (0.012, 0.03))
+        for k, dy in enumerate((-0.04, 0.0, 0.04)):
+            p.line([(-0.3, -0.06), (-0.44, -0.12 + dy), (-0.6, -0.22 + dy * 2)], C('c8c8a8'), 3)
+        p.part([(0.02, -0.04), (-0.14, -0.42), (0.02, -0.5), (0.26, -0.06)], wingc,
+               veins([[(0.04, -0.06), (-0.1, -0.4)], [(0.09, -0.06), (-0.02, -0.46)], [(0.15, -0.07), (0.06, -0.4)], [(0.2, -0.07), (0.12, -0.26)]]), rim=0.012)
+        p.part(tube([(0.26, 0.0), (0.1, 0.02), (-0.08, 0.02), (-0.22, -0.01), (-0.3, -0.06)], [0.08, 0.08, 0.065, 0.045, 0.028]), body,
+               lambda d, p: [p.line([(x, -0.01), (x, 0.04)], dark, 2, d) for x in (-0.18, -0.1, -0.02, 0.06)], rim=0.012)
+        p.part(ell(0.3, -0.01, 0.07, 0.065), body, rim=0.012)
+        p.eye(0.32, -0.02, 0.03, C('3a3a50'))
+    else:
+        stubs(p, [(-0.06, 0.1), (0.06, 0.1), (-0.06, 0.02), (0.06, 0.02)], [], C('a0a070'), (0.03, 0.012))
+        for dx in (-0.06, 0.0, 0.06):
+            p.line([(0, -0.3), (dx * 1.5, -0.46), (dx * 3, -0.62)], C('c8c8a8'), 3)
+        for s in (-1, 1):
+            p.part([(s * 0.03, 0.16), (s * 0.36, 0.3), (s * 0.44, 0.14), (s * 0.04, -0.02)], wingc,
+                   veins([[(s * 0.04, 0.12), (s * 0.34, 0.26)], [(s * 0.04, 0.08), (s * 0.4, 0.2)], [(s * 0.04, 0.03), (s * 0.4, 0.14)]]), rim=0.012)
+            p.part([(s * 0.03, 0.0), (s * 0.2, -0.02), (s * 0.18, -0.08), (s * 0.03, -0.06)], wingc, rim=0.01)
+        p.part(tube([(0, 0.2), (0, 0.05), (0, -0.15), (0, -0.3)], [0.075, 0.075, 0.055, 0.028]), body,
+               lambda d, p: [p.line([(-0.03, y), (0.03, y)], dark, 2, d) for y in (-0.2, -0.12, -0.04)], rim=0.012)
+        p.part(ell(0, 0.25, 0.07, 0.06), body, rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.045, 0.27, 0.026, C('3a3a50'))
+make('Fish_Pit_GlimmerSquid', glimmer_mayfly, 0.45)

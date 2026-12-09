@@ -7557,8 +7557,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlimmerSquid</defName>
-    <label>glimmer squid</label>
-    <description>A squid as clear as water with lights all through it that change colour, green to blue to violet, in the same moving curtains as the floor of the aurora shelf. At night a shoal of them is a little aurora of its own.\n\nFound nowhere but the cesspit. Sweet and tender; the lights fade on the plate from green to violet.</description>
+    <label>glimmer mayfly</label>
+    <description>A mayfly as long as a hand, slender and pale gold-green, with three long tail threads and two tall clear wings held up together over its back, veined in green and blue and violet that shift as it turns. The young live a long while in the aurora shelf's floor; the grown ones live only a night or two and never eat. At night they rise in swarms off the shelf, all the wings catching the light from below at once, and the swarm is a little aurora of its own; caught in a diver's lamp it flashes like a handful of glass, and a diver who hurt one sees nothing else for a moment.\n\nFound nowhere but the cesspit. Hardly a mouthful; fried crisp by the hundred, and the wings shine on the plate.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlimmerSquid</texPath>
     </graphicData>

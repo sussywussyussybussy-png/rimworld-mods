@@ -88,6 +88,7 @@ namespace OpenSeas
                 A("Fish_Pit_LanternJelly", "Fish_Pit_Mola", "Fish_Pit_ManOWar"), A("Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_Leatherback")),
             new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",
                 A("Fish_Pit_AmberAmmonite", "Fish_Pit_Anomalocaris", "Fish_Pit_Orthocone"), A("Fish_Pit_IronclawScorpion", "Fish_Pit_Ichthyosaur", "Fish_Pit_Liopleurodon")),
+            // Fish_Pit_GlimmerSquid is a glimmer mayfly since redesign 53 (9 Dec): it was a lit squid shoal like the firefly squid.
             new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.",
                 A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga", "Fish_Pit_Bowhead"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca", "Fish_Pit_GlimmerSquid")),
             // ---- layer 4

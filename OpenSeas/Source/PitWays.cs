@@ -455,6 +455,28 @@ namespace OpenSeas
             { "Fish_Pit_Hatchetfish", Shy },                 // it hides behind its own belly lights
             { "Fish_Pit_LampJaw", Grip },                    // the needle teeth point inward
             { "Fish_Pit_Lumenfish", Dazzle },                // it flashes all its lights at once
+            // redesign 53 (9 Dec): the jellyfish bloom and the amber trench (all kept, with ways) and the aurora shelf (the
+            // glimmer squid, a copy of the firefly squid, is now a glimmer mayfly; the rest kept). The liopleurodon and the
+            // aurora orca have none: the hunt is their way.
+            // the jellyfish bloom
+            { "Fish_Pit_LanternJelly", Zap },                // the threads sting a diver who comes too close
+            { "Fish_Pit_Mola", Curious },                    // an ocean sunfish comes to look at divers
+            { "Fish_Pit_ManOWar", Spines },                  // touch it and its threads sting the hand that did
+            { "Fish_Pit_LionsMane", Numb },                  // a lion's mane sting numbs
+            { "Fish_Pit_BoxJelly", Venom },                  // a sting that stops hearts
+            { "Fish_Pit_Leatherback", Grip },                // spines down its throat hold what it bites
+            // the amber trench
+            { "Fish_Pit_AmberAmmonite", ShellUp },           // into its coiled shell
+            { "Fish_Pit_Anomalocaris", Grip },               // the spiked arms close
+            { "Fish_Pit_Orthocone", Ink },                   // ink, and the long shell is gone
+            { "Fish_Pit_IronclawScorpion", Venom },          // the tail spike
+            { "Fish_Pit_Ichthyosaur", Alarm },               // the pod goes
+            // the aurora shelf
+            { "Fish_Pit_AuroraStar", Shed },                 // a starfish leaves an arm behind
+            { "Fish_Pit_Beluga", Curious },                  // belugas come to look
+            { "Fish_Pit_Bowhead", Shy },                     // it sinks away under the shelf
+            { "Fish_Pit_AuroraLongneck", Grip },             // a long neck, and teeth that hold
+            { "Fish_Pit_GlimmerSquid", Dazzle },             // a mayfly swarm in a lamp, like thrown glass
         };
 
         public static int Of(Thing t)
