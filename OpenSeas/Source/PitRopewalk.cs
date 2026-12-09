@@ -26,6 +26,11 @@
 //    fresh again: every rottable thing they carry has its rot set back to nothing. OS_PitThought_SealedTight (+1). A
 //    diver with nothing to seal is passed by and can come back. (The salt cathedral keeps whatever lies on its floor;
 //    this freshens what a diver carries, once.) ErrorOnce 81224341.
+//  - Hauled in (round 1084). At night a hawser eel within HawserReach of a downed colonist, once a dive for each
+//    diver (hauledInBy), takes hold of them the way a hawser takes a ship and hauls them in, hand over hand, the
+//    length of the shed to the nearest colonist still on their feet, and leaves them at their side. The garage's
+//    inner-tube jelly gets a downed diver up; this one brings them to a friend. OS_PitThought_HauledIn (+2) for the one
+//    hauled, once they come round. No one standing, no haul. ErrorOnce 81224342.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -44,6 +49,8 @@ namespace OpenSeas
         public const float BindReach = 1.9f;
         public const string SealDef = "Fish_Pit_OakumSnail";
         public const float SealReach = 1.9f;
+        public const string HawserDef = "Fish_Pit_HawserEel";
+        public const float HawserReach = 2.5f;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -82,6 +89,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Bind: " + e, 81224340); } catch { } }
                 try { Seal(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Seal: " + e, 81224341); } catch { } }
+            }
+            else
+            {
+                try { HaulIn(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.HaulIn: " + e, 81224342); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
             if (def == null) return;
@@ -178,6 +190,35 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_SealedTight");
                 MoteMaker.ThrowText(s.DrawPos, map, "*stopped up tight*", 4f);
                 Messages.Message("An oakum snail crawled up over " + p.LabelShort + "'s pack in the drowned ropewalk and stopped up every gap in it with dark tarry oakum, the way the ropewalk packed a coil for a long voyage, and whatever " + p.LabelShort + " was carrying that had begun to go off is sealed tight and fresh again, as if it had only just been packed (" + going.Count + (going.Count == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- hauled in (round 1084)
+        static void HaulIn(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = null;
+            foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!d.Downed || d.Dead || mem.hauledInBy.Contains(d.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, HawserDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(d.Position, HawserReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                Pawn friend = null; float best = 999999f;
+                foreach (Pawn o in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (o == d || o.Dead || o.Downed) continue;
+                    float dd = o.Position.DistanceToSquared(d.Position);
+                    if (dd < best) { best = dd; friend = o; }
+                }
+                if (friend == null) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomCellNear(friend.Position, map, 1, x => x != friend.Position && x.Standable(map) && x.GetFirstPawn(map) == null, out to)) continue;
+                mem.hauledInBy.Add(d.thingIDNumber);
+                d.Position = to; d.Notify_Teleported(true, true);
+                PitThoughts.Give(d, "OS_PitThought_HauledIn");
+                MoteMaker.ThrowText(d.DrawPos, map, "*hand over hand*", 4f);
+                Messages.Message("A hawser eel found " + d.LabelShort + " down on the boards of the drowned ropewalk, and took hold of them the way a hawser takes a ship, and hauled them in, hand over hand, the length of the shed, and laid them down at " + friend.LabelShort + "'s side.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

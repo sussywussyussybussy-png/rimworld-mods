@@ -22797,6 +22797,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThoughtDef>
   <!-- round 1080: the drowned ropewalk (PitRopewalk) -->
   <ThoughtDef>
+    <defName>OS_PitThought_HauledIn</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>hauled in</label>
+        <description>I was down on the boards of the drowned ropewalk, and something took hold of me like a hawser and hauled me in, hand over hand, to where my friends were.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SealedTight</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
