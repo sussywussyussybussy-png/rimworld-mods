@@ -9,6 +9,10 @@
 //    across it, once a dive each (scoopFor): one of Flavours, one the colony has not tasted yet if any
 //    (PitLog.flavoursTasted), a colour nobody has a name for (OS_PitIceCream, a sweet, new art). They taste it there and
 //    then. OS_PitThought_NewFlavour (+3). ErrorOnce 81224190 (PitHunt).
+//  - BRAIN FREEZE (round 871). At night a brain-freeze squid that comes within FreezeReach of a diver, once a dive
+//    each (frozen), gives them brain freeze: stunned DiverFreeze ticks, both hands to their head. The cold goes out of
+//    them in a ring: every hunter within ColdReach of the diver is stunned HunterFreeze ticks, longer. Nothing near:
+//    OS_PitThought_BrainFreeze stage 0 (-1); something hunting caught in it too: stage 1 (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +27,9 @@ namespace OpenSeas
         public const string ConeDef = "OS_PitIceCream";
         public const float Reach = 1.5f;
         public const int CounterLooks = 2;
+        public const string SquidDef = "Fish_Pit_BrainFreezeSquid";
+        public const float FreezeReach = 3f, ColdReach = 6f;
+        public const int DiverFreeze = 90, HunterFreeze = 400;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -53,6 +60,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            BrainFreeze(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -96,6 +104,43 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_NewFlavour");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Flavour(i) + "*", 4f);
             Messages.Message(p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for. The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- brain freeze (round 871)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && !f.Downed && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void BrainFreeze(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            if (squids.Count == 0) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.frozen.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < squids.Count; i++) if (squids[i].Position.InHorDistOf(p.Position, FreezeReach)) { s = squids[i]; break; }
+                if (s == null) continue;
+                mem.frozen.Add(p.thingIDNumber);
+                int caught = 0;
+                try
+                {
+                    if (p.stances != null) p.stances.stunner.StunFor(DiverFreeze, s, false, false);
+                    for (int i = 0; i < all.Count; i++)
+                    {
+                        if (!Hunting(all[i]) || !all[i].Position.InHorDistOf(p.Position, ColdReach) || all[i].stances == null) continue;
+                        all[i].stances.stunner.StunFor(HunterFreeze, s, false, false);
+                        caught++;
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitParlour.BrainFreeze: " + e, 81224191); }
+                PitThoughts.Give(p, "OS_PitThought_BrainFreeze", caught > 0 ? 1 : 0);
+                MoteMaker.ThrowText(p.DrawPos, map, "*BRAIN FREEZE*", 4f);
+                Messages.Message("A brain-freeze squid drifted past " + p.LabelShort + " in the drowned ice-cream parlour at night, close, icy blue, and " + p.LabelShort + " got brain freeze, the worst there has ever been: both hands to their head, eyes screwed shut." + (caught > 0 ? " The cold went out of them in a ring across the tiles, and " + (caught == 1 ? "the thing that was hunting them" : caught + " things that were hunting them") + " stopped dead in it, frozen, for longer." : ""), new LookTargets(p), caught > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

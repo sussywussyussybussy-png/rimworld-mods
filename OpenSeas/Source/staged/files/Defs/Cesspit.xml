@@ -11134,7 +11134,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrainFreezeSquid</defName>
     <label>brain-freeze squid</label>
-    <description>A pale icy-blue squid that comes out at night in the drowned ice-cream parlour, cold to the touch, so cold that anyone who gets too close feels it behind the eyes.\n\nFound nowhere but the cesspit. Very cold and clean; eat it slowly. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <description>A pale icy-blue squid that comes out at night in the drowned ice-cream parlour, cold to the touch, so cold that anyone who gets too close feels it behind the eyes: brain freeze, for a moment, and the cold goes out from them in a ring and freezes anything hunting them for longer.\n\nFound nowhere but the cesspit. Very cold and clean; eat it slowly. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrainFreezeSquid</texPath>
     </graphicData>
@@ -18478,4 +18478,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Parlour</li>
     </genSteps>
   </MapGeneratorDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_BrainFreeze</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brain freeze</label>
+        <description>A squid in the drowned ice-cream parlour gave me brain freeze. I didn't even eat anything.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>brain freeze, worth it</label>
+        <description>A squid in the drowned ice-cream parlour gave me brain freeze, and the cold went out of me and froze the thing that was hunting me solid. Worth it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
