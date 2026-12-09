@@ -47,6 +47,13 @@
 //    recreation, anyone dragged under shakes it off (OS_PitSluiceDragged gone), OS_PitThought_KeepersHorn (+3); one
 //    more boat goes through for the log (PitLog.boatsThrough); and the paddles are wound shut for the day, so every
 //    paddle shark on the layer has no rush to drag anyone into and stops hunting. ErrorOnce 81224365.
+//  - The painted whale (round 1108). The first time in a dive a standing diver comes within WhaleReach of it
+//    (paintedSeen), it comes up the flight, deep green and cream and dotted with painted roses, and as it passes every
+//    gate on the flight swings open at once and the water in every pound rises; every colonist on the layer works a
+//    boat through on the rising water (one for the log each, PitLog.boatsThrough, a new one if any are left;
+//    boatThroughBy, so the gates' own boat is theirs already this dive), WorkJoy recreation, OS_PitThought_LetThrough,
+//    and anyone dragged under is lifted clear (OS_PitSluiceDragged gone). The paddle sharks are carried off up the cut
+//    on the rising water and stop hunting. ErrorOnce 81224366.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -57,7 +64,7 @@ namespace OpenSeas
     public static class PitCanal
     {
         public const string Key = "Canal", GateDef = "OS_PitFeature_LockGate", Floor = "OS_PitTowpath", WhaleDef = "Fish_Pit_PaintedWhale";
-        public const float Reach = 2.5f, WorkJoy = 0.15f;
+        public const float Reach = 2.5f, WorkJoy = 0.15f, WhaleReach = 6f;
         public const int WorkLooks = 2;
         public const string WindlassDef = "Fish_Pit_WindlassCrab", BackDef = "OS_PitBackIntoIt";
         public const float WindlassReach = 1.9f;
@@ -119,6 +126,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Legging: " + e, 81224362); } catch { } }
                 try { Tiller(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Tiller: " + e, 81224363); } catch { } }
+            }
+            if (!mem.paintedSeen)
+            {
+                try { PaintedWhale(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.PaintedWhale: " + e, 81224366); } catch { } }
             }
             try { Drag(map, mem); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Drag: " + e, 81224364); } catch { } }
@@ -242,6 +254,47 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*steady as she goes*", 4f);
                 Messages.Message(p.LabelShort + " found a tiller cuttle at the stern of a drowned narrowboat in the canal lock, one arm on the tiller and the rest busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the painted whale (round 1108)
+        static void PaintedWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.paintedSeen = true;
+                PitLog log = PitLog.Get;
+                HediffDef dragged = DefDatabase<HediffDef>.GetNamedSilentFail(DraggedDef);
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.boatsThrough.Contains(Whose(i));
+                    if (isNew) log.boatsThrough.Add(Whose(i));
+                    if (!mem.boatThroughBy.Contains(p.thingIDNumber)) mem.boatThroughBy.Add(p.thingIDNumber);
+                    mem.gateNear.Remove(p.thingIDNumber);
+                    done.Add(p.LabelShort + " worked " + Whose(i) + " through" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += WorkJoy;
+                    if (dragged != null && p.health != null)
+                    {
+                        Hediff h = p.health.hediffSet.GetFirstHediffOfDef(dragged);
+                        if (h != null) p.health.RemoveHediff(h);
+                    }
+                    PitThoughts.Give(p, "OS_PitThought_LetThrough");
+                }
+                int off = 0;
+                foreach (Pawn s in PitLido.Alive(map, SharkDef))
+                {
+                    if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*carried off up the cut*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*every gate on the flight swings open*", 6f);
+                Messages.Message("The painted whale came up the flight of the drowned canal lock, vast and deep green and cream, dotted all over with painted roses like the cabin doors of the boats, and as it passed every gate on the flight swung open at once and the water in every pound rose, slow and green and full of light. Everyone down there worked a boat through on the rising water: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + (off > 0 ? " And the paddle shark was carried off up the cut on the rising water, and has stopped hunting." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
