@@ -54,6 +54,17 @@
 //    boatThroughBy, so the gates' own boat is theirs already this dive), WorkJoy recreation, OS_PitThought_LetThrough,
 //    and anyone dragged under is lifted clear (OS_PitSluiceDragged gone). The paddle sharks are carried off up the cut
 //    on the rising water and stop hunting. ErrorOnce 81224366.
+//  - THE LAST BOAT (round 1109, the finale). Once the colony has let every one of Boats through (PitLog.boatsThrough),
+//    the next time divers are on the layer the boat that was in the chamber on the night the water came, with the gates
+//    shut behind it and the paddles half wound, has been worked through in the night by nobody, the chamber filled and
+//    the top gate opened and the boat gone on up the cut, and in the lock-keeper's ledger, signed out at last in the
+//    keeper's careful hand, the colony's name. Hung on the balance beam, the keeper's brass horn. Every hunter on the
+//    layer recovers, every diver there has their recreation filled and is remembered (PitLog.canalCrew), every
+//    colonist has OS_PitThought_LastBoat (+6 there, +3 at home), and a letter tells it. The horn is given to one of
+//    them, minified, as OS_PitHomeLockHorn (Building_PitHomeLockHorn: every morning at OpenHour, nine o'clock, it
+//    sounds by itself for the lock opening, and whoever is awake in its room has OS_PitThought_LockHorn, +3 for the
+//    lock's crew and +2 for the rest). Then the lock is closed (PitLog.canalClosed; Closed, a hush in PitHunt).
+//    ErrorOnce 81224367.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -80,6 +91,7 @@ namespace OpenSeas
         public const float DragReach = 2.5f;
         public const int DragCool = 3000;
         public const int OpenHour = 9;
+        public const string HomeDef = "OS_PitHomeLockHorn";
         public const float OpenReach = 6f, OpenJoy = 0.2f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
@@ -111,6 +123,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.canalClosed && fin.boatsThrough.Count >= Boats.Length) { LastBoat(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Windlass(map, mem); }
@@ -257,6 +271,51 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the last boat (round 1109, the finale)
+        static void LastBoat(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.canalClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.LastBoat: " + e, 81224367); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+                if (!log.canalCrew.Contains(p.LabelShort)) log.canalCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastBoat", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*a horn, up the flight*", 6f);
+            Find.LetterStack.ReceiveLetter("The last boat", col + " has let every boat in the lock-keeper's ledger through the drowned canal lock now, from " + Whose(0) + ", with " + ForWhat(0) + ", to " + Whose(Boats.Length - 2) + ", with " + ForWhat(Boats.Length - 2) + ", and signed every one of them out, through at last, late as it was.\n\nAll but one, it seemed: the boat that was in the chamber on the night the water came, with the gates shut behind it and the paddles half wound, waiting for the water to rise. When " + names.ToCommaList(true) + " came down, it had been worked through in the night by nobody: the paddles wound up, the chamber filled, the top gate open, and the boat gone on up the cut, and in the ledger on the sill, signed out at last in the keeper's careful hand, was " + col + ". Hung on the end of the balance beam was the lock-keeper's brass horn.\n\nThe paddle shark lay still on the bottom of the empty chamber and did not hunt anyone. Every gate on the flight swung shut, slow and heavy, one after another, all the way up. And the canal went quiet for good, and " + by.LabelShort + " took the horn down off the beam and brought it up.\n\nAt home, every morning at nine, the hour the lock opened, it sounds by itself for the start of the working day.\n\nThe lock is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.canalClosed;
+        }
+
         // ---------------------------------------------------------------- the painted whale (round 1108)
         static void PaintedWhale(Map map, PitMapMemory mem)
         {
@@ -399,6 +458,51 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // the lock-keeper's horn, given at the last boat (round 1109); not built, only given
+    public class Building_PitHomeLockHorn : Building
+    {
+        int lastDay = -1, mornings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeLockHornDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeLockHornMornings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PitCanal.OpenHour) return;
+                lastDay = day;
+                mornings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*paaarp: the lock is open*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.canalCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_LockHorn", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the lock-keeper's horn: " + e, 81224367); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Mornings it has sounded: " + mornings + (log != null ? "\nThe lock's crew: " + log.canalCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
