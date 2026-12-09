@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 373 of 627.
+Done: 378 of 627.
 
 ### bonyfish (75)
 
@@ -29,7 +29,7 @@ Done: 373 of 627.
 - [ ] Fish_Pit_Moonfish
 - [ ] Fish_Pit_Viperfish
 - [ ] Fish_Pit_Featherfin
-- [ ] Fish_Pit_MosaicFish
+- [x] Fish_Pit_MosaicFish
 - [ ] Fish_Pit_Quillfish
 - [ ] Fish_Pit_BellRinger
 - [ ] Fish_Pit_Hatchetfish
@@ -207,11 +207,11 @@ Done: 373 of 627.
 - [ ] Fish_Pit_SeaPig
 - [ ] Fish_Pit_SeaAngel
 - [ ] Fish_Pit_DustBear
-- [ ] Fish_Pit_MarbleCrab
+- [x] Fish_Pit_MarbleCrab
 - [ ] Fish_Pit_PageLouse
 - [ ] Fish_Pit_BrassCrab
 - [x] Fish_Pit_PulseCrab
-- [ ] Fish_Pit_PlinthOctopus
+- [x] Fish_Pit_PlinthOctopus
 - [ ] Fish_Pit_YetiCrab
 - [ ] Fish_Pit_Leatherback
 - [ ] Fish_Pit_SnowCrab
@@ -222,7 +222,7 @@ Done: 373 of 627.
 - [x] Fish_Pit_CraterCrab
 - [ ] Fish_Pit_TongueBiter
 - [x] Fish_Pit_ToothHermit
-- [ ] Fish_Pit_Sexton
+- [x] Fish_Pit_Sexton
 - [ ] Fish_Pit_Archivist
 - [ ] Fish_Pit_PortholeOctopus
 - [ ] Fish_Pit_CrownedCrab
@@ -565,7 +565,7 @@ Done: 373 of 627.
 ### croc (3)
 
 - [ ] Fish_Pit_Mosasaur
-- [ ] Fish_Pit_HallWarden
+- [x] Fish_Pit_HallWarden
 - [ ] Fish_Pit_Liopleurodon
 
 ### lamplighter (3)

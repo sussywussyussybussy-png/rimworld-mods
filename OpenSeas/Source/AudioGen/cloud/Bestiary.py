@@ -9738,3 +9738,125 @@ def vein_gila_monster(p, side):
             p.part([(-hw, y - w * 0.6), (-hw * 0.2, y - w), (hw * 0.7, y - w * 0.7), (hw, y + w * 0.4), (hw * 0.1, y + w), (-hw * 0.8, y + w * 0.6)], red, rim=0.0)
         for s in (-1, 1): p.eye(s * 0.045, 0.3, 0.011, C('0a0a0a'))
 make('Fish_Pit_VeinEel', vein_gila_monster, 0.75)
+
+# ------------------------------------------------------------------ redesign 72 (9 Dec): the drowned hall
+def marble_fairy_tern(p, side):
+    # a fairy tern: a small, pure white tern with long pointed wings, a forked tail, a big black eye in a black ring and a
+    # black bill blue at the base; pale stubs
+    white, shade, black, blue = C('f8f8f6'), C('d8dce0'), C('16161a'), C('3a5a9a')
+    if side:
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.095)], C('a8a8a0'), (0.016, 0.025))
+        p.part([(-0.12, -0.01), (-0.42, -0.04), (-0.34, 0.0), (-0.44, 0.03), (-0.12, 0.04)], shade, rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.01, 0.16 - e, 0.08 - e, -0.05, 60), lambda e: ell(0.14, -0.04, 0.065 - e, 0.06 - e)], white, None)
+        p.part([(0.04, -0.04), (-0.08, -0.06), (-0.36, -0.05), (-0.1, 0.0), (0.06, 0.0)], shade, rim=0.008)
+        p.part([(0.19, -0.055), (0.34, -0.04), (0.19, -0.03)], black, rim=0.0)
+        p.part([(0.19, -0.055), (0.24, -0.05), (0.24, -0.035), (0.19, -0.03)], blue, rim=0.0)
+        p.dot(0.15, -0.05, 0.02, black)
+        p.dot(0.153, -0.054, 0.006, C('ffffff'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], C('a8a8a0'), (0.02, 0.02))
+        p.part([(0, -0.14), (-0.08, -0.4), (0, -0.32), (0.08, -0.4)], shade, rim=0.008)
+        for s in (-1, 1): p.part([(s * 0.04, 0.06), (s * 0.3, 0.0), (s * 0.48, -0.08), (s * 0.28, -0.06), (s * 0.04, -0.06)], white, rim=0.01)
+        p.part(ell(0, -0.02, 0.07, 0.15), white, rim=0.012)
+        p.part(ell(0, 0.13, 0.055, 0.06), white, rim=0.01)
+        p.part([(-0.015, 0.18), (0, 0.3), (0.015, 0.18)], black, rim=0.0)
+        for s in (-1, 1): p.dot(s * 0.035, 0.14, 0.016, black)
+make('Fish_Pit_MarbleCrab', marble_fairy_tern, 0.65)
+
+def mosaic_quail(p, side):
+    # a quail: a small round ground bird with a little plume on its head; this one's feathers are patterned in small
+    # squares of rust, cream, slate and ochre like the tesserae of a mosaic; short stubs
+    tiles = (C('b05a30'), C('ece0c4'), C('5a6a7a'), C('c8a040'))
+    base, dark, plume = C('8a6a4a'), C('3a2a1a'), C('2a2018')
+    def tess(xs, ys, d, p, r):
+        k = 0
+        for x in xs:
+            for y in ys:
+                p.dot(x, y, r, tiles[k % 4], d)
+                k += 1
+    if side:
+        stubs(p, [(0.0, 0.11)], [(0.04, 0.105)], C('c89070'), (0.018, 0.025))
+        merged(p, [lambda e: ell(-0.02, 0.01, 0.17 - e, 0.11 - e, 0, 60), lambda e: ell(0.14, -0.06, 0.07 - e, 0.065 - e)], base,
+               lambda d, p: tess((-0.14, -0.08, -0.02, 0.04, 0.1), (-0.06, 0.0, 0.06), d, p, 0.024))
+        p.line([(0.13, -0.12), (0.17, -0.18), (0.2, -0.17)], plume, 4)
+        p.part([(0.2, -0.06), (0.25, -0.05), (0.2, -0.04)], dark, rim=0.0)
+        p.eye(0.16, -0.07, 0.01, C('101010'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], C('c89070'), (0.022, 0.022))
+        p.part(ell(0, -0.02, 0.13, 0.17), base, lambda d, p: tess((-0.08, -0.02, 0.04, 0.1), (-0.12, -0.06, 0.0, 0.06), d, p, 0.024), rim=0.012)
+        p.part(ell(0, 0.15, 0.065, 0.065), base, lambda d, p: p.dot(0, 0.15, 0.025, tiles[1], d), rim=0.01)
+        p.line([(0, 0.17), (0.0, 0.24)], plume, 4)
+        p.part([(-0.015, 0.2), (0, 0.24), (0.015, 0.2)], dark, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.035, 0.16, 0.009, C('101010'))
+make('Fish_Pit_MosaicFish', mosaic_quail, 0.65)
+
+def hall_entelodont(p, side):
+    # an entelodont: a huge pig-like beast of the old world, a hump over the shoulders, slim legs, a short tail, and an
+    # enormous long head with bony knobs on the cheeks and under the jaw and a mouth full of heavy teeth; stone-grey,
+    # streaked like weathered statue stone; stubs
+    stone, light, dark, tooth = C('8a8a84'), C('aaaaa2'), C('4a4a46'), C('e8e0c8')
+    if side:
+        stubs(p, [(-0.24, 0.14), (0.1, 0.14)], [(-0.18, 0.135), (0.16, 0.135)], dark, (0.035, 0.06))
+        p.line([(-0.34, -0.02), (-0.44, 0.06)], dark, 4)
+        merged(p, [lambda e: ell(-0.1, 0.0, 0.26 - e, 0.13 - e), lambda e: ell(0.06, -0.06, 0.14 - e, 0.12 - e),
+                   lambda e: tube([(0.16, -0.02), (0.34, 0.02), (0.48, 0.05)], [0.1 - e, 0.08 - e, 0.06 - e])], stone,
+               lambda d, p: [p.line([(x, -0.12), (x + 0.04, 0.08)], light, 3, d) for x in (-0.26, -0.14, -0.02, 0.1)])
+        p.part(ell(0.28, 0.08, 0.04, 0.035), light, rim=0.008)
+        p.part(ell(0.42, 0.11, 0.035, 0.03), light, rim=0.008)
+        for x in (0.36, 0.42, 0.47): p.line([(x, 0.06), (x, 0.09)], tooth, 3)
+        p.eye(0.24, -0.04, 0.012, C('101010'))
+    else:
+        stubs(p, [(-0.14, -0.22), (0.14, -0.22), (-0.14, 0.06), (0.14, 0.06)], [], dark, (0.04, 0.04))
+        p.line([(0, -0.36), (0.02, -0.46)], dark, 4)
+        merged(p, [lambda e: ell(0, -0.12, 0.14 - e, 0.26 - e), lambda e: ell(0, 0.06, 0.15 - e, 0.14 - e),
+                   lambda e: tube([(0, 0.16), (0, 0.34), (0, 0.48)], [0.1 - e, 0.08 - e, 0.06 - e])], stone,
+               lambda d, p: [p.line([(-0.12, y), (0.12, y + 0.03)], light, 3, d) for y in (-0.28, -0.16, -0.04, 0.08)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.28, 0.035, 0.04), light, rim=0.008)
+            p.eye(s * 0.07, 0.22, 0.011, C('101010'))
+make('Fish_Pit_HallWarden', hall_entelodont, 0.9)
+
+def plinth_baboon(p, side):
+    # a hamadryas baboon: a big silver-grey monkey with a heavy cape of mane over the shoulders, a long bare pink-grey dog-
+    # like muzzle, close-set eyes under a heavy brow, a pink rump and a tail that arches up and droops; stubs
+    fur, mane, face, rump, dark = C('a8a8a4'), C('c8c8c0'), C('d0a0a0'), C('e08888'), C('5a5a56')
+    if side:
+        stubs(p, [(-0.14, 0.13), (0.1, 0.13)], [(-0.08, 0.125), (0.15, 0.125)], dark, (0.035, 0.06))
+        p.part(tube([(-0.2, -0.02), (-0.32, -0.12), (-0.4, -0.06), (-0.42, 0.04)], [0.045, 0.04, 0.035, 0.03]), fur, rim=0.008)
+        merged(p, [lambda e: ell(-0.08, 0.02, 0.2 - e, 0.1 - e)], fur, None)
+        p.part(ell(-0.2, 0.04, 0.04, 0.05), rump, rim=0.008)
+        p.part(ell(0.05, -0.03, 0.13, 0.11, 0.2), mane, rim=0.012)
+        p.part(ell(0.17, -0.06, 0.06, 0.06), mane, rim=0.01)
+        p.part(tube([(0.18, -0.05), (0.32, -0.03)], [0.045, 0.035]), face, rim=0.01)
+        p.dot(0.33, -0.03, 0.012, C('7a5050'))
+        p.eye(0.2, -0.08, 0.011, C('3a2a10'))
+    else:
+        stubs(p, [(-0.1, -0.12), (0.1, -0.12), (-0.11, 0.08), (0.11, 0.08)], [], dark, (0.045, 0.035))
+        p.part(tube([(0, -0.2), (0.06, -0.34), (0.03, -0.46)], [0.045, 0.04, 0.032]), fur, rim=0.008)
+        p.part(ell(0, -0.06, 0.1, 0.17), fur, rim=0.012)
+        p.part(ell(0, -0.2, 0.05, 0.035), rump, rim=0.008)
+        p.part(ell(0, 0.08, 0.15, 0.12), mane, rim=0.012)
+        p.part(ell(0, 0.17, 0.06, 0.06), mane, rim=0.01)
+        p.part(tube([(0, 0.2), (0, 0.33)], [0.045, 0.035]), face, rim=0.01)
+        for s in (-1, 1): p.eye(s * 0.025, 0.21, 0.01, C('3a2a10'))
+make('Fish_Pit_PlinthOctopus', plinth_baboon, 0.8)
+
+def sexton_naked_mole_rat(p, side):
+    # a naked mole-rat, dog-sized: a hairless, wrinkled, pale pink sausage of a body, loose skin in folds, tiny eyes all
+    # but useless, no ears to speak of, and four great yellow front teeth outside its lips; a thin tail; short stubs
+    skin, fold, tooth, dark = C('e8bcb0'), C('c89888'), C('e8c860'), C('a87868')
+    if side:
+        stubs(p, [(-0.16, 0.08), (0.12, 0.08)], [(-0.1, 0.075), (0.17, 0.075)], dark, (0.03, 0.03))
+        p.line([(-0.28, 0.02), (-0.4, 0.04)], skin, 4)
+        merged(p, [lambda e: ell(-0.04, 0.0, 0.26 - e, 0.08 - e), lambda e: ell(0.24, 0.0, 0.07 - e, 0.06 - e)], skin,
+               lambda d, p: [p.line([(x, -0.07), (x + 0.015, 0.07)], fold, 2, d) for x in (-0.22, -0.14, -0.06, 0.02, 0.1)])
+        p.part([(0.29, 0.0), (0.34, 0.02), (0.33, 0.05), (0.29, 0.04)], tooth, rim=0.0)
+        p.dot(0.25, -0.03, 0.006, C('3a2020'))
+    else:
+        stubs(p, [(-0.08, -0.14), (0.08, -0.14), (-0.08, 0.1), (0.08, 0.1)], [], dark, (0.03, 0.03))
+        p.line([(0, -0.28), (0.01, -0.4)], skin, 4)
+        merged(p, [lambda e: ell(0, -0.02, 0.08 - e, 0.26 - e), lambda e: ell(0, 0.24, 0.06 - e, 0.07 - e)], skin,
+               lambda d, p: [p.line([(-0.07, y), (0.07, y + 0.015)], fold, 2, d) for y in (-0.2, -0.12, -0.04, 0.04, 0.12)])
+        p.part([(-0.025, 0.29), (0.025, 0.29), (0.02, 0.34), (-0.02, 0.34)], tooth, rim=0.0)
+        for s in (-1, 1): p.dot(s * 0.03, 0.26, 0.006, C('3a2020'))
+make('Fish_Pit_Sexton', sexton_naked_mole_rat, 0.75)

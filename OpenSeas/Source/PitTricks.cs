@@ -5,7 +5,8 @@
 //  - THE CLOCKWORK SNAIL'S COUNTDOWN. A clockwork snail ticks; half a day after one is first on a layer it stops, and
 //    every bell on the field of bells rings at once, and something comes to see what the bells were for: the rare
 //    visitor of another stratum, out of sight somewhere on the layer.
-//  - THE MOSAIC FLOOR (round 593). By day on the drowned hall, a diver who keeps near the mosaic fish (within 6 cells)
+//  - THE MOSAIC FLOOR (round 593). By day on the drowned hall, a diver who keeps near the mosaic fish (mosaic quail since
+//    redesign 72; within 6 cells)
 //    long enough (about an hour and a half, all told) sees the old pictures they have cleaned, and is inspired: once a
 //    dive each, if an inspiration is to be had. And they make out the next piece of the cesspit's history (PitHistory).
 // Not tested in the game. C# 5.
@@ -64,7 +65,7 @@ namespace OpenSeas
                 PitHistory.Learn(d, "made out, in the mosaics,");          // round 600
                 if (d.mindState == null || d.mindState.inspirationHandler == null) continue;
                 InspirationDef insp = d.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
-                if (insp != null) d.mindState.inspirationHandler.TryStartInspiration(insp, d.LabelShort + " has been looking at the old pictures in the drowned hall's floor, where the mosaic fish have cleaned it.");
+                if (insp != null) d.mindState.inspirationHandler.TryStartInspiration(insp, d.LabelShort + " has been looking at the old pictures in the drowned hall's floor, where the mosaic quail have cleaned it.");
             }
         }
 

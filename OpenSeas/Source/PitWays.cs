@@ -640,6 +640,16 @@ namespace OpenSeas
             { "Fish_Pit_Corpuscle", ShellUp },               // it clamps itself down flat
             { "Fish_Pit_HeartJelly", Mend },                 // its mate stays with it and preens it
             { "Fish_Pit_VeinEel", Venom },                   // it holds, and chews the venom in
+            // redesign 72 (9 Dec): the drowned hall (the marble crab, the mosaic fish, the hall warden, the plinth octopus and the
+            // sexton crab, copies of the coral-backed crab, the shoaling fish, the sea reptiles and the octopuses, are now a
+            // marble fairy tern, a mosaic quail (it still cleans the mosaics, PitTricks), a hall entelodont, a plinth baboon
+            // (still the statue that moves, PitAmbush; the ambush is its way) and a sexton naked mole-rat (still tidies the
+            // hall, PitTidy); the red-lipped batfish kept)
+            { "Fish_Pit_MarbleCrab", Shy },                  // up and gone, and the egg stays where it is
+            { "Fish_Pit_MosaicFish", Alarm },                // the whole covey bursts up at once
+            { "Fish_Pit_Batfish", Curious },                 // it walks over on its fins to look
+            { "Fish_Pit_HallWarden", Grip },                 // the bone-cracking jaws hold
+            { "Fish_Pit_Sexton", Mend },                     // the colony tends its own
         };
 
         public static int Of(Thing t)

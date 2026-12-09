@@ -4918,3 +4918,17 @@ wound, walking the floor at night in pairs and cooing on the beat; its mate stay
 is now the vein Gila monster: a heavy beaded lizard, blue-black banded red, that comes up out of the floor at night and
 goes for divers (still a hunter of divers); it holds on and chews its venom in (Venom). The bloodworm bleeds a red cloud
 (Ink); the white cell's way is the hunt, with the pack.
+
+### Redesign 72 (9 Dec), the drowned hall
+
+Five copies remade; the hall's three tricks kept. The marble crab is now the marble fairy tern: pure white but for its
+black eye, sitting on the statues by day so still it is taken for marble, and laying its one egg on a statue's open
+hand; come close and it is gone (Shy). The mosaic fish is now the mosaic quail: coveys of little round quail tiled
+rust, cream, slate and ochre, pecking the floor clean picture by picture (they still clean the mosaics a diver can
+learn from, PitTricks and PitHistory); the covey bursts up at once (Alarm). The hall warden is now the hall entelodont:
+a huge stone-grey pig-like beast with an enormous bone-knobbed head that lies among the statues by day and hunts divers
+at night (Grip). The plinth octopus is now the plinth baboon: a caped silver-grey baboon that sits on the empty plinths
+at night in the pose of the old stone baboons, and has whoever passes (still the statue that moves, PitAmbush). The
+sexton crab is now the sexton naked mole-rat: dog-sized, hairless, almost blind, its colony sweeping the hall at night
+and dragging the dead off to the heap (still PitTidy); the colony tends its own (Mend). The batfish walks over on its
+fins to look (Curious).

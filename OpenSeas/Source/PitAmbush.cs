@@ -4,7 +4,7 @@
 //
 //  - HIDDEN. While one of them is calm (wild, not hunting, not hurt), it carries OS_PitAmbush, a hediff with the game's
 //    own invisibility comp (visibleToPlayer false): it is not drawn, it cannot be targeted, and the Pit Log does not
-//    count it as seen. The reflection and the plinth octopus also keep still.
+//    count it as seen. The reflection and the plinth octopus (a plinth baboon since redesign 72) also keep still.
 //  - THE STRIKE. When it sees a diver (PitHunt.Watch, its short Sight) it comes out of hiding. The reflection, the
 //    plinth octopus and the shelf moray are on the diver before the diver knows it: a moment's stun, "Ambush!".
 //  - A FEELING (round 561). The first time a diver comes within 10 cells of a hidden one, in sight of it, they get a
@@ -159,7 +159,7 @@ namespace OpenSeas
             switch (name)
             {
                 case "Fish_Pit_Reflection": return "The floor under " + who + " rises: it was not the floor, it was a reflection, and the reflection is all mouth: a reflection horned frog." + knew;
-                case "Fish_Pit_PlinthOctopus": return "The statue beside " + who + " moves: it was a plinth octopus." + knew;
+                case "Fish_Pit_PlinthOctopus": return "The statue beside " + who + " moves: it was a plinth baboon." + knew;
                 case "Fish_Pit_BobbitWorm": return "The sand at " + who + "'s feet opens: a bobbit worm, its jaws as wide as a door." + knew;
                 case "Fish_Pit_TarCroc": return "A log in the tar beside " + who + " opens its jaws: it was a tar croc." + knew;
                 case "Fish_Pit_ShelfMoray": return "A shelf moray comes out of the books beside " + who + "." + knew;

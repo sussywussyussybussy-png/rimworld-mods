@@ -157,6 +157,7 @@ namespace OpenSeas
             // Fish_Pit_PulseCrab is a pulse flea, Fish_Pit_Corpuscle a corpuscle water penny, Fish_Pit_HeartJelly a bleeding-heart dove and Fish_Pit_VeinEel a vein Gila monster since redesign 71 (9 Dec).
             new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
                 A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell")),
+            // Fish_Pit_MarbleCrab is a marble fairy tern, Fish_Pit_MosaicFish a mosaic quail, Fish_Pit_HallWarden a hall entelodont, Fish_Pit_PlinthOctopus a plinth baboon and Fish_Pit_Sexton a sexton naked mole-rat since redesign 72 (9 Dec).
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
                 A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton")),
             new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",

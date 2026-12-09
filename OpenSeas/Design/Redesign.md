@@ -428,6 +428,11 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - water penny (a riffle beetle's flat round larva): corpuscle water penny (beating heart)
 - dove (bleeding-heart dove, a ground dove): bleeding-heart dove (beating heart)
 - Gila monster (a heavy, beaded, venomous lizard): vein Gila monster (beating heart)
+- fairy tern (a small white tern that lays its egg on a bare perch): marble fairy tern (drowned hall)
+- quail (a small round ground bird in coveys): mosaic quail (drowned hall)
+- entelodont (a huge pig-like beast of the old world): hall entelodont (drowned hall)
+- baboon (hamadryas, a caped monkey): plinth baboon (drowned hall; the silver screen gorilla is the ape, the nightshade loris and sleepwalker sifaka the small primates)
+- naked mole-rat (a hairless colony rodent): sexton naked mole-rat (drowned hall)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -515,7 +520,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid (done, redesign 65: a glass springhare) are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice (done, redesign 61),
-  crater (done, redesign 68), pulse (done, redesign 71), marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit (done, redesign 69), pruner, coin grubber and
+  crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab, pot hermit, bucket, prompt, tooth hermit (done, redesign 69), pruner, coin grubber and
   turnkey crab are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
@@ -525,15 +530,15 @@ a real animal of a different species is kept but given ways and attacks of its o
   keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle, rain (done, redesign 70), steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
   vein (done, redesign 71), storm (done, redesign 70), stair, marrow, vent, starless eel are remade where they copy one of those.
-- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
+- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole, wick octopus and the
   escapologist are remade; the krakenling stays (the kraken's young).
 - whales: cloud whale (a mourning whale in white) is remade (done, redesign 70).
 - sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
   remade.
-- sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade.
+- sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade (done, redesign 72).
 - the rest, one each: bone sea scorpion (copies the ironclaw; done, redesign 67), page louse (the ember isopod), maw newt (done, redesign 69; the lava
   newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71), glass snail and footlight snail (the conches), light-eater
-  (the sea slugs), mosaic fish and jewelfish (the shoaling fish).
+  (the sea slugs), mosaic fish (done, redesign 72) and jewelfish (the shoaling fish).
 
 
 - [x] the drowned garden (redesign 49, 9 Dec; all kept, the first of their kinds): coral-eye snapper (Alarm), weed sprite (Shy), velvet ray (Ink: a silt cloud), sleepy grouper (Grip), moon cuttlefish (Dazzle), firefly squid (Curious)
@@ -569,7 +574,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the black maw (redesign 69, 9 Dec): maw solifuge (Grip: the jaws saw; was the maw newt, a copy of the lava newt), tooth cleaner (Curious), tongue-biter (Leech), black gulper (none: the hunt), viperfish (Dazzle), tooth fangblenny (Venom; was the tooth hermit, a crab; still one in ten a viperfish hiding in the tooth)
 - [x] the drowned sky (redesign 70, 9 Dec): sky flying snake (Shy; was the sky ray), featherfin (Alarm), cloud ankylosaurus (Spines: the tail club; was the cloud whale, a mourning whale in white), storm deinonychus (Grip: the sickle claw; was the storm eel; still hunts divers), rain pitohui (Numb; was the rain jelly; its poison feathers still sting, PitStings, and still shine, PitGlow), owlfish (none: the hunt)
 - [x] the beating heart (redesign 71, 9 Dec): bloodworm (Ink: a red cloud), pulse flea (Alarm; was the pulse crab), corpuscle water penny (ShellUp: clamps flat; was the corpuscle, a copy of the ocean sunfish), bleeding-heart dove (Mend: its mate; was the heart jelly), vein Gila monster (Venom: holds and chews; was the vein eel; still goes for divers), white cell (none: the hunt, with the pack)
-- [ ] the drowned hall: marble crab, mosaic fish, red-lipped batfish, hall warden, plinth octopus, sexton crab
+- [x] the drowned hall (redesign 72, 9 Dec): marble fairy tern (Shy; was the marble crab), mosaic quail (Alarm; was the mosaic fish, a shoaling fish; still cleans the mosaics, PitTricks and PitHistory), red-lipped batfish (Curious), hall entelodont (Grip; was the hall warden, a sea reptile; still hunts divers), plinth baboon (none: the ambush; was the plinth octopus; still the statue that moves, PitAmbush), sexton naked mole-rat (Mend; was the sexton crab; still tidies the hall, PitTidy)
 - [ ] the drowned library: page louse, quillfish, archivist turtle, ink squid, shelf moray, candle jelly
 - [ ] the glass garden: petal angel, glass snail, jewelfish, shard mantis, light-eater, glass eel
 - [ ] the field of bells: brass crab, rust star, clapper fish, helmet eel, bell ringer, porthole octopus

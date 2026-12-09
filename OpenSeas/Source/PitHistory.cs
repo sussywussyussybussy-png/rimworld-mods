@@ -31,7 +31,7 @@ namespace OpenSeas
             "One year the water in the cesspit rose to the brim and stood there, a hand above the stone, without spilling, for a whole day. The town left that night.",
             "What was left of the town fell into the cesspit, a stone at a time, over a hundred years. Its paving is the sunken city's.",
             "Somebody planted the egg orchard, in rows, and tended it. The picture does not show who. It shows their hands, and they are not hands.",
-            "There is a picture of something below the strata that the mosaic fish have not finished cleaning. It is very large, and its eye is open.",
+            "There is a picture of something below the strata that the mosaic quail have not finished cleaning. It is very large, and its eye is open.",
             "The last picture is of a diver going down into the cesspit, alone, from a beach of white sand. They look like one of the colony's own.",
         };
 

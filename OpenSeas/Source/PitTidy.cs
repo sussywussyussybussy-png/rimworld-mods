@@ -1,4 +1,5 @@
-// THE SEXTONS TIDY THE HALL (round 589). At night on the drowned hall, the sexton crabs carry off the carcasses lying
+// THE SEXTONS TIDY THE HALL (round 589). At night on the drowned hall, the sextons (crabs until redesign 72, now naked
+// mole-rats) carry off the carcasses lying
 // near them (not people's bodies), while nobody is looking, to one heap somewhere on the layer: the hall is always clean
 // in the morning, and a diver who goes looking finds where it all went. Every 2000 ticks or so on a cesspit layer, from
 // PitHunt. Not tested in the game. C# 5.

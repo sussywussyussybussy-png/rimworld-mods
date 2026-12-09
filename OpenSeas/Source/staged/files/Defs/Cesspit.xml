@@ -6921,8 +6921,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MarbleCrab</defName>
-    <label>marble crab</label>
-    <description>A white crab veined grey like marble that sits on the drowned hall's statues by day, and is very hard to tell from them.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>marble fairy tern</label>
+    <description>A small tern, pure white all over but for a big black eye in a black ring and a black bill blue at the base, with long pointed wings and a forked tail. By day they sit on the drowned hall's statues, on heads and shoulders and outstretched arms, so still and so white that they are hard to tell from the marble. They make no nest: each lays its one egg balanced on a statue's open hand or the crook of an elbow, and sits on it there. Come close and they are up and gone, and the egg stays where it is.\n\nFound nowhere but the cesspit. Small and lean; the eggs are better.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarbleCrab</texPath>
     </graphicData>
@@ -6933,8 +6933,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HallWarden</defName>
-    <label>hall warden</label>
-    <description>A long stone-grey reptile, scaled like weathered carving, that lies among the drowned hall's statues and is taken for one. At night it walks the hall, and it does not let divers leave.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>hall entelodont</label>
+    <description>A beast as big as a bull, built like a pig gone wrong: a high hump over the shoulders, slim legs, a short tail and an enormous long head, nearly a third of the whole animal, with bony knobs standing out from the cheeks and under the jaw and a mouth of heavy teeth that crack bone. It is stone-grey, streaked like weathered statue stone, and by day it lies down among the drowned hall's statues and is taken for one of them. At night it gets up and walks the hall, and it eats anything, divers too.\n\nFound nowhere but the cesspit. Dark and heavy, like wild boar; the head is kept.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HallWarden</texPath>
     </graphicData>
@@ -7065,8 +7065,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MosaicFish</defName>
-    <label>mosaic fish</label>
-    <description>A little fish tiled in old blue, rust and gold like a mosaic floor, that nibbles the drowned hall's floor by day. Where they have been, the floor is clean, and the old pictures in it show.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>mosaic quail</label>
+    <description>A small round ground bird with a little plume nodding over its head, its feathers patterned in small squares of rust, cream, slate and ochre so that it looks made of tesserae, like the floor it walks on. Coveys of them go over the drowned hall's floor by day, pecking at the silt and the growth between the tiles, and behind them the old floor comes up clean, picture by picture. At anything strange the whole covey bursts up at once in a whirr of wings and comes down again further off.\n\nFound nowhere but the cesspit. Tender and sweet, like any quail; roasted whole, a few to a plate.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MosaicFish</texPath>
     </graphicData>
@@ -7077,8 +7077,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PlinthOctopus</defName>
-    <label>plinth octopus</label>
-    <description>A grey octopus that climbs onto the drowned hall's empty plinths at night and stands there, still, as a statue. When a diver walks past it, it is not a statue any more.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>plinth baboon</label>
+    <description>A big baboon, silver-grey, with a heavy cape of mane over its shoulders, a long bare pink-grey muzzle like a dog's, close-set eyes under a heavy brow, a pink rump and a tail that arches up and droops. People once carved its kind in stone and set them on plinths, and some of the drowned hall's plinths still have them; others are empty. At night the empty ones are not empty: it sits up on them in just the pose of the stone ones, hands on its knees, and does not move until a diver walks by, and then it has them, with teeth like a dog's.\n\nFound nowhere but the cesspit. Not eaten; some will not even skin one.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlinthOctopus</texPath>
     </graphicData>
@@ -7965,8 +7965,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Sexton</defName>
-    <label>sexton crab</label>
-    <description>A big pale blind crab that sweeps the drowned hall at night with its claws, clearing the floor between the statues of silt and of whatever has died there, and carrying it off somewhere. The hall is always clean in the morning.\n\nFound nowhere but the cesspit. Sweet white meat; nobody asks what it has been eating.</description>
+    <label>sexton naked mole-rat</label>
+    <description>A dog-sized rodent with no fur at all: a pale pink, wrinkled sausage of a body in loose folds of skin, tiny eyes that are all but useless, no ears to speak of, a thin tail, and four great yellow front teeth that grow outside its lips so that it can dig with them with its mouth shut. Its kind live in colonies like bees, and these keep the drowned hall: at night they go over it in a slow line, kicking the silt back along the line to be got rid of and dragging off whatever has died, so that in the morning the hall is clean again. Where it all goes, someone has to go and look.\n\nFound nowhere but the cesspit. Pale, soft meat; the colony does not let you take many.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sexton</texPath>
     </graphicData>
