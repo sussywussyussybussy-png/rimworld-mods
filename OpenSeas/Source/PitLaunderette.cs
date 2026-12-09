@@ -23,6 +23,10 @@
 //    (OS_PitSockDrawer, Building_PitSockDrawer; PitLog.sockDrawer): its inspection lists every pair and how many odd
 //    socks are waiting. On a cold morning (outdoors below freezing, ColdFrom to ColdTo) everyone awake in its room puts
 //    on a pair and has "warm socks" (+2, +1 more for every PairsPerStep pairs, up to +5).
+//  - A WARM TOWEL (round 786). A diver who stays warm by the sleeping dryer seal (within WarmReach, not WakeReach)
+//    TowelLooks looks reaches in and slides a towel out from under it, once a dive (towelTaken): StirOdds of the time
+//    it stirs, and wakes, as above; otherwise they have a warm towel (OS_PitWarmTowel), still warm, that stays warm.
+//    Used at home (CompUseEffect_PitWarmTowel) it takes away hypothermia and is "wrapped in a warm towel" (+4).
 //  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
 //    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
 //    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
@@ -40,7 +44,9 @@ namespace OpenSeas
         public const float Reach = 1.5f;
         public const int OpenLooks = 2;
         public const float WarmReach = 6f, WakeReach = 2.5f;
-        public const int WakeLooks = 2;
+        public const int WakeLooks = 2, TowelLooks = 3;
+        public const float StirOdds = 0.3f;
+        public const string TowelDef = "OS_PitWarmTowel";
         public const string RayDef = "Fish_Pit_IroningRay";
         public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
         public const int SpinEvery = 3, SpinStun = 180;
@@ -210,7 +216,23 @@ namespace OpenSeas
                     continue;
                 }
                 mem.dryerNear.Remove(p.thingIDNumber);
-                if (p.Position.InHorDistOf(seal.Position, WarmReach)) PitThoughts.Give(p, "OS_PitThought_WarmDryer");
+                if (!p.Position.InHorDistOf(seal.Position, WarmReach)) { mem.towelNear.Remove(p.thingIDNumber); continue; }
+                PitThoughts.Give(p, "OS_PitThought_WarmDryer");
+                if (mem.towelTaken || waker != null) continue;
+                int t;
+                mem.towelNear.TryGetValue(p.thingIDNumber, out t);
+                mem.towelNear[p.thingIDNumber] = ++t;
+                if (t < TowelLooks) continue;
+                mem.towelTaken = true;
+                if (Rand.Chance(StirOdds)) { waker = p; continue; }
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(TowelDef);
+                if (td != null)
+                {
+                    Thing towel = ThingMaker.MakeThing(td);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(towel)) GenPlace.TryPlaceThing(towel, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                MoteMaker.ThrowText(p.DrawPos, map, "*a warm towel*", 3f);
+                Messages.Message(p.LabelShort + " has tiptoed up to the dryer in the drowned launderette and, very slowly, slid a towel out from under the sleeping dryer seal. It didn't stir. The towel is still warm, and it stays warm.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             if (waker == null) return;
             mem.sealWoken = true;
@@ -295,6 +317,26 @@ namespace OpenSeas
             string mine = "Pairs: " + (log != null ? log.socksPaired.Count : 0) + "; odd socks waiting: " + (log != null ? log.socksOdd.Count : 0);
             if (log != null && log.socksPaired.Count > 0) mine += "\n" + string.Join("; ", log.socksPaired.ToArray());
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A warm towel from under the dryer seal (round 786): used, it takes away hypothermia and is a comfort.
+    public class CompUseEffect_PitWarmTowel : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                if (usedBy.health != null)
+                {
+                    Hediff cold = usedBy.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) usedBy.health.RemoveHediff(cold);
+                }
+                PitThoughts.Give(usedBy, "OS_PitThought_WarmTowel");
+                if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*ahh*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a warm towel: " + e, 81224159); }
         }
     }
 }

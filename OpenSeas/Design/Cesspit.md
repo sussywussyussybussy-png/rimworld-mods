@@ -164,7 +164,7 @@ What it means for the build:
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
     **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift). After it **the drowned school** (790: rows of little desks, a blackboard that
+    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift; 786 a warm towel from under the seal). After it **the drowned school** (790: rows of little desks, a blackboard that
     writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
@@ -781,6 +781,7 @@ What it means for the build:
 - For the launderette: a coin in a machine stops its spin cycle, or sets one off early
 - For the launderette: give a pair of socks to a colonist as a gift (a good opinion of the giver)
 - For the launderette: a sock given to a colonist who is sad lifts them out of a minor break
+- For the launderette: a towel rail at home that keeps every warm towel warm and dries a wet colonist who walks past
 
 ## Done
 
@@ -2171,3 +2172,7 @@ On a cold morning (six to nine, outdoors below freezing) everyone awake in its r
 
 ### Round 785, a pair for you
 A pair for you: every four days, between seven and ten in the morning, someone awake in the sock drawer's room takes out a pair and gives it to another colonist. The one given them thinks the better of the giver ("gave me socks", a social memory, +10 opinion for fifteen days, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2). A message names the pair. The drawer remembers the day of its last gift (saved). Its description says so.
+
+### Round 786, a warm towel
+A warm towel: a diver who stays warm beside the sleeping dryer seal (within 6 cells but not 2.5) for three checks reaches in and slides a towel out from under it, once a dive. Three times in ten the seal stirs and wakes, as if they had gone too close; otherwise they have a warm towel (`OS_PitWarmTowel`, new icon, steaming; stacks to 5), put in their inventory.
+Used at home (CompUseEffect_PitWarmTowel, "Wrap up in the warm towel") it takes away hypothermia and the colonist is "wrapped in a warm towel" (+4). PitMapMemory.towelTaken, towelNear. The seal's description hints at it. ErrorOnce 81224159.
