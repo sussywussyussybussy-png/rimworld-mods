@@ -15,6 +15,10 @@
 //    on an open cell by a wall; bellHung). A diver who stands at it BellLooks looks rings it, once a dive (bellRung):
 //    every hunter on the layer is in detention for DetentionTicks (detentionUntil): any that were hunting stop, and
 //    none starts a hunt (Detention, checked in PitHunt with the other hushes). The ringer has "rang the school bell" (+2).
+//  - THE REGISTER (round 792). At RegisterHour, once a dive (registerCalled), a voice calls the register through the
+//    drowned school. Every diver on the layer answers "present". Then it calls the names of up to RegisterDead of the
+//    colony's dead, and for each one, somewhere in the school, a pencil fish answers "present" in their place (if any
+//    pencil fish are about). Every diver has "the register" (OS_PitThought_Register): +1, or +3 if the dead answered.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +34,8 @@ namespace OpenSeas
         public const int BoardLooks = 2;
         public const string BellDef = "OS_PitFeature_SchoolBell";
         public const int BellLooks = 2, DetentionTicks = 2500;
+        public const int RegisterHour = 9, RegisterDead = 3;
+        public const string PencilDef = "Fish_Pit_PencilFish";
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -64,6 +70,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             Bell(map, mem);
+            Register(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -80,6 +87,35 @@ namespace OpenSeas
                 mem.answered.Add(p.thingIDNumber);
                 Answer(p, b, map, mem.question);
             }
+        }
+
+        // ---------------------------------------------------------------- the register (round 792)
+        static void Register(Map map, PitMapMemory mem)
+        {
+            if (mem.registerCalled || GenLocalDate.HourOfDay(map) != RegisterHour) return;
+            List<Pawn> divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (divers.Count == 0) return;
+            mem.registerCalled = true;
+            foreach (Pawn p in divers) MoteMaker.ThrowText(p.DrawPos, map, "*present*", 3f);
+            var dead = new List<Pawn>();
+            foreach (Pawn w in Find.WorldPawns.AllPawnsDead)
+                if (w.RaceProps.Humanlike && w.Faction == Faction.OfPlayer) dead.Add(w);
+            dead.Shuffle();
+            if (dead.Count > RegisterDead) dead.RemoveRange(RegisterDead, dead.Count - RegisterDead);
+            List<Pawn> fish = PitLido.Alive(map, PencilDef);
+            var answered = new List<string>();
+            for (int i = 0; i < dead.Count && fish.Count > 0; i++)
+            {
+                Pawn f = fish[i % fish.Count];
+                MoteMaker.ThrowText(f.DrawPos, map, "*present*", 4f);
+                answered.Add(dead[i].LabelShort);
+            }
+            foreach (Pawn p in divers) PitThoughts.Give(p, "OS_PitThought_Register", answered.Count > 0 ? 1 : 0);
+            string names = "";
+            for (int i = 0; i < divers.Count; i++) names += (i == 0 ? "" : i == divers.Count - 1 ? " and " : ", ") + divers[i].LabelShort;
+            string them = "";
+            for (int i = 0; i < answered.Count; i++) them += (i == 0 ? "" : i == answered.Count - 1 ? " and " : ", ") + answered[i];
+            Messages.Message("Nine o'clock, and a voice through the drowned school is calling the register, name by name, and " + names + " answered \"present\"." + (answered.Count > 0 ? " Then it called " + them + ", who are dead; and each time, from somewhere in the school, a pencil fish answered \"present\" for them." : ""), new LookTargets(divers[0]), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- detention (round 791)

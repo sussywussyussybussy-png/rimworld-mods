@@ -167,7 +167,7 @@ What it means for the build:
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
     **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; still to come, fish that sit the
+    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; still to come, fish that sit the
     lessons in rows), and after it **the drowned greenhouse** (800:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it).
@@ -795,6 +795,8 @@ What it means for the build:
 - For the school: a school report at home, written by the blackboards, that lists each colonist's gold stars and a line about them
 - For the school: the lollipop whale sees a diver safely across the corridor: the hunters stop while it holds up its fin
 - For the school: a hunter kept in detention three dives running becomes a pupil, and sits in the front row and does not hunt again
+- A diver absent from the register (dead on this dive) answered for at once by a pencil fish.
+- Truant squid skipping the register: one missing name, found hiding later for a bonus.
 
 ## Done
 
@@ -2209,3 +2211,9 @@ Seven creatures: chalk crab, pencil fish, hopscotch snail by day; truant squid, 
 
 ### Round 791, detention
 Detention: at the start of a dive the school bell (`OS_PitFeature_SchoolBell`, new art: a brass bell on an iron wall bracket, with a rope) is hung on an open cell beside a wall. A diver who stands at it a moment rings it, once a dive ("*CLANG CLANG CLANG*"): every creature on the layer that was hunting stops (its mental state ends), and for an hour no hunter starts a hunt (PitSchool.Detention, a map-wide hush in PitHunt beside the slow numbers). The ringer has "rang the school bell" (+2). PitMapMemory: bellHung, bellRung, detentionUntil, bellNear.
+
+### Round 792, the register
+At nine o'clock, once a dive (PitMapMemory.registerCalled), a voice calls the register through the drowned school. Every diver on the layer answers "*present*". Then it calls the names of up to three of the colony's dead (dead world pawns of the player's faction, shuffled), and for each, if any pencil fish are alive on the layer, one of them answers "*present*" in their place. Every diver has "answered the register" (+1), or "they answered for them" (+3) if the dead were answered for. The pencil fish's description now says it answers for whoever is not there.
+
+### Round 792, the register
+The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).

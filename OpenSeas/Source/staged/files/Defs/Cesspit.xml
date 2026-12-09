@@ -1797,6 +1797,23 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Register</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>answered the register</label>
+        <description>A voice called the register in the drowned school and called my name, and I said "present" without thinking, like I was seven. It felt like being counted.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>they answered for them</label>
+        <description>A voice called the register in the drowned school, and called the names of our dead too, and every time a little fish somewhere answered "present" for them. As if they were only off sick. As if they'd be back.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_RangTheBell</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -10142,7 +10159,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PencilFish</defName>
     <label>pencil fish</label>
-    <description>A long thin fish, dark as pencil lead along its back and yellow below like the painted sides of a pencil, with a sharp snout, that swims in straight lines across the drowned school by day, as if it were underlining something.\n\nFound nowhere but the cesspit. Lean and clean; tastes faintly of shavings. Found nowhere but the drowned school, below the unbottom.</description>
+    <description>A long thin fish, dark as pencil lead along its back and yellow below like the painted sides of a pencil, with a sharp snout, that swims in straight lines across the drowned school by day, as if it were underlining something. When the register is called, it answers for whoever is not there.\n\nFound nowhere but the cesspit. Lean and clean; tastes faintly of shavings. Found nowhere but the drowned school, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PencilFish</texPath>
     </graphicData>
