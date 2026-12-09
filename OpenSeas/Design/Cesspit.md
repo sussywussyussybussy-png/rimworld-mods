@@ -4828,3 +4828,12 @@ shell that glues broken pieces of glass sponge round its rim as it grows, so tha
 heap of sponge rubble, and sets its lattice down over itself when poked (ShellUp). The sea pigs' herd shuffles off when
 one startles (Alarm), the basket shrimp pair tend each other (Mend), the glass octopus goes clear and back into the
 sponges (Shy), the rockfish puts up its venomous spines (Spines); the deep angler's way is the hunt.
+
+### Redesign 62 (9 Dec), the ship graveyard
+
+The barnacle turtle, a copy of the turtles, is now the barnacle desmostylus: a heavy, hippo-like grazer with forward
+tusks, so slow that the graveyard grows on it, barnacles and weed on its back like the hulls it scrapes clean by day;
+strike it and the barnacles cut (Spines). The wreck wraith, a ray, is now the wreck potoo: an ash-grey night bird that
+sits upright on the broken masts by day looking like a snapped spar, and sails out at night with eyes that shine cold
+blue, wailing; come close and it is gone (Shy). The goliath grouper comes to boom at visitors (Curious), the shipworm's
+young bore on out of a dead one's tunnel (Brood), the wreck conger grips (Grip); the ghost net's tangle is its way.

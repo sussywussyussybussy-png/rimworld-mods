@@ -6069,8 +6069,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BarnacleTurtle</defName>
-    <label>barnacle turtle</label>
-    <description>An old brown sea turtle, its shell crusted with white barnacles. By day it grazes the weed off the wrecks of the ship graveyard, slowly, one boat at a time.\n\nFound nowhere but the cesspit. Rich, dark meat; the barnacles come off with a knife.</description>
+    <label>barnacle desmostylus</label>
+    <description>A heavy grey-brown beast like a long-snouted hippo, all barrel and head, with little eyes and ears set high and short tusks pointing forward and down from both jaws. It is so slow that the graveyard has started to grow on it: its back is crusted with barnacles and trailing weed, like the hulls it grazes. By day it wades from wreck to wreck scraping the weed off the planking with its tusks and grinding it with teeth like bundles of pillars. Strike it and you strike the barnacles, and they cut.\n\nFound nowhere but the cesspit. Dark, heavy meat like beef; the barnacles are picked off and boiled on their own.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarnacleTurtle</texPath>
     </graphicData>
@@ -6669,8 +6669,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WreckWraith</defName>
-    <label>wreck wraith</label>
-    <description>A ray so pale it is nearly see-through, edged with cold blue lights, that lifts off the wrecks at night and sails between their masts. The sailors who saw them said they were the ghosts of sails.\n\nFound nowhere but the cesspit.</description>
+    <label>wreck potoo</label>
+    <description>A night bird the grey of old wet timber, with a big flat head, a tiny bill over an enormous gape, long broad wings and a long tail. By day it sits bolt upright on the end of a broken mast with its eyes shut and its bill pointed at the surface, and it looks exactly like the splintered end of the spar. At night it opens its eyes, which are huge and shine cold blue in any light, and sails out over the wrecks snapping up what swims past, and calls: a long falling wail that divers have taken for the drowned. Come close and it goes still as wood; come closer and it is gone.\n\nFound nowhere but the cesspit. Little meat, dark and gamey; a wreck-diver's supper.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckWraith</texPath>
     </graphicData>

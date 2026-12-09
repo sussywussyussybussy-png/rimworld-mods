@@ -9315,3 +9315,64 @@ def lattice_carrier_shell(p, side):
                lambda d, p: ([p.line(ell(0, 0, r, r, 0, 30), dark, 2, d) for r in (0.08, 0.15)],
                              [p.part([(x - 0.04, y - 0.025), (x + 0.04, y - 0.025), (x + 0.04, y + 0.025), (x - 0.04, y + 0.025)], latt, rim=0.006) for x, y in ((0.05, 0.1), (-0.1, -0.04), (0.08, -0.12))]), rim=0.014)
 make('Fish_Pit_LatticeCrab', lattice_carrier_shell, 0.62)
+
+# ------------------------------------------------------------------ redesign 62 (9 Dec): the ship graveyard
+def barnacle_desmostylus(p, side):
+    # a desmostylus: a heavy, hippo-like grazer of the shallows, all barrel and head, with a long low snout, short tusks
+    # pointing forward and down from both jaws, little eyes and ears high up; dull grey-brown, crusted with pale barnacles
+    # and weed on the back; stubs
+    hide, belly, tusk, barn, weed, dark = C('6e665c'), C('8a8278'), C('ece4cc'), C('d8d4c4'), C('5a7040'), C('3a342e')
+    if side:
+        stubs(p, [(-0.2, 0.15), (0.12, 0.15)], [(-0.14, 0.14), (0.18, 0.14)], dark, (0.045, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.0, 0.3 - e, 0.16 - e, 0, 60), lambda e: ell(0.28, 0.02, 0.13 - e, 0.09 - e, 0.15),
+                   lambda e: ell(0.4, 0.06, 0.07 - e, 0.06 - e)], hide,
+               lambda d, p: (p.line([(-0.28, 0.1), (0.2, 0.1)], belly, 10, d), p.line([(-0.25, -0.12), (-0.05, -0.15), (0.1, -0.12)], weed, 5, d)))
+        for x, y, r in ((-0.2, -0.1, 0.028), (-0.1, -0.13, 0.024), (0.02, -0.12, 0.03), (0.12, -0.08, 0.022), (-0.28, -0.03, 0.02), (0.26, -0.04, 0.018)):
+            p.dot(x, y, r * 1.2, barn)
+            p.dot(x, y - r * 0.2, r * 0.4, C('8a8270'))
+        p.line([(0.4, 0.07), (0.49, 0.13)], tusk, 7)
+        p.line([(0.42, 0.1), (0.5, 0.17)], tusk, 7)
+        p.part(ell(0.23, -0.07, 0.02, 0.028), hide, rim=0.006)
+        p.eye(0.3, -0.03, 0.013, C('1a1410'))
+    else:
+        stubs(p, [(-0.15, -0.14), (0.15, -0.14), (-0.15, 0.1), (0.15, 0.1)], [], dark, (0.05, 0.04))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.28 - e, 0, 60), lambda e: ell(0, 0.27, 0.1 - e, 0.12 - e),
+                   lambda e: ell(0, 0.38, 0.07 - e, 0.06 - e)], hide,
+               lambda d, p: p.line([(-0.06, -0.2), (0.0, 0.0), (0.06, 0.12)], weed, 6, d))
+        for x, y, r in ((-0.08, -0.16, 0.03), (0.07, -0.08, 0.028), (-0.05, 0.04, 0.026), (0.09, 0.1, 0.022), (0.02, -0.24, 0.022), (-0.1, -0.02, 0.02)):
+            p.dot(x, y, r * 1.2, barn)
+            p.dot(x, y, r * 0.4, C('8a8270'))
+        for s in (-1, 1):
+            p.line([(s * 0.035, 0.4), (s * 0.06, 0.49)], tusk, 7)
+            p.part(ell(s * 0.08, 0.22, 0.025, 0.02), hide, rim=0.006)
+            p.eye(s * 0.06, 0.3, 0.012, C('1a1410'))
+make('Fish_Pit_BarnacleTurtle', barnacle_desmostylus, 0.85)
+
+def wreck_potoo(p, side):
+    # a potoo: a night bird, ash-grey mottled like old wood, with a big flat head, a tiny bill over an enormous gape,
+    # huge round eyes that shine cold blue, long broad wings and a long tail; drawn sailing, wings out
+    wood, light, dark, eyec = C('8a8478'), C('b4ae9e'), C('4a463e'), C('a8d8f0')
+    if side:
+        p.part([(-0.12, -0.02), (-0.42, -0.04), (-0.46, 0.06), (-0.12, 0.06)], wood, lambda d, p: p.line([(-0.18, 0.02), (-0.4, 0.01)], dark, 3, d), rim=0.01)
+        merged(p, [lambda e: ell(-0.02, 0.0, 0.16 - e, 0.08 - e, -0.05), lambda e: ell(0.15, -0.03, 0.08 - e, 0.075 - e)], wood,
+               lambda d, p: [p.line([(x, -0.04), (x + 0.03, 0.04)], dark, 3, d) for x in (-0.12, -0.06, 0.0, 0.06)])
+        p.part([(0.04, -0.03), (-0.06, -0.3), (-0.18, -0.36), (-0.14, -0.2), (-0.1, -0.02)], light,
+               lambda d, p: [p.line([(0.0, -0.04), (-0.12 + k * 0.04, -0.32 + k * 0.02)], dark, 2, d) for k in range(3)], rim=0.01)
+        p.part([(0.2, -0.01), (0.24, 0.0), (0.21, 0.02)], dark, rim=0.004)
+        p.line([(0.12, 0.02), (0.22, 0.01)], dark, 3)
+        p.part(ell(0.16, -0.05, 0.035, 0.035), eyec, rim=0.008)
+        p.dot(0.165, -0.05, 0.015, C('101820'))
+        p.dot(0.155, -0.06, 0.007, C('ffffff'))
+    else:
+        p.part([(-0.05, -0.12), (-0.07, -0.42), (0.07, -0.42), (0.05, -0.12)], wood,
+               lambda d, p: [p.line([(-0.05, y), (0.05, y)], dark, 3, d) for y in (-0.2, -0.28, -0.36)], rim=0.01)
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.06), (s * 0.3, 0.1), (s * 0.48, 0.02), (s * 0.44, -0.04), (s * 0.24, -0.04), (s * 0.06, -0.08)], light,
+                   lambda d, p, s=s: [p.line([(s * 0.1, 0.02), (s * (0.24 + k * 0.08), 0.06 - k * 0.04)], dark, 2, d) for k in range(3)], rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.08 - e, 0.15 - e), lambda e: ell(0, 0.15, 0.085 - e, 0.07 - e)], wood,
+               lambda d, p: p.line([(0, 0.08), (0, -0.14)], dark, 3, d))
+        for s in (-1, 1):
+            p.part(ell(s * 0.05, 0.17, 0.032, 0.032), eyec, rim=0.008)
+            p.dot(s * 0.05, 0.17, 0.014, C('101820'))
+        p.part([(-0.012, 0.21), (0, 0.24), (0.012, 0.21)], dark, rim=0.004)
+make('Fish_Pit_WreckWraith', wreck_potoo, 0.7)

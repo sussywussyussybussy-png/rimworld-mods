@@ -563,6 +563,13 @@ namespace OpenSeas
             { "Fish_Pit_BasketShrimp", Mend },               // the pair tend each other inside the sponge
             { "Fish_Pit_GlassOctopus", Shy },                // it goes clear, and back into the sponges
             { "Fish_Pit_Rockfish", Spines },                 // the venomous spines go up
+            // redesign 62 (9 Dec): the ship graveyard (the barnacle turtle and the wreck wraith, copies of the turtles and
+            // the rays, are now a barnacle desmostylus and a wreck potoo; the rest kept; the ghost net's tangle (PitStings) is its way)
+            { "Fish_Pit_BarnacleTurtle", Spines },           // strike it and you strike the barnacles, and they cut
+            { "Fish_Pit_GoliathGrouper", Curious },          // it comes to boom at visitors
+            { "Fish_Pit_Shipworm", Brood },                  // the young bore on out of the dead one's tunnel
+            { "Fish_Pit_WreckConger", Grip },                // it takes hold of who looks inside, and pulls
+            { "Fish_Pit_WreckWraith", Shy },                 // still as wood, then gone
         };
 
         public static int Of(Thing t)

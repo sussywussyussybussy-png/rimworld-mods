@@ -411,6 +411,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - sanderling (a shorebird): brine sanderling (brine lake)
 - basilisk (a lizard that runs on water): brine basilisk (brine lake)
 - carrier shell (a sea snail that glues things onto its shell): lattice carrier shell (sponge cathedral)
+- desmostylus (a hippo-like grazer of the shallows): barnacle desmostylus (ship graveyard; the bath matron is the hippo, a different body)
+- potoo (a night bird that passes for a broken branch): wreck potoo (ship graveyard)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -500,10 +502,10 @@ a real animal of a different species is kept but given ways and attacks of its o
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice (done, redesign 61),
   crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
   turnkey crab are remade.
-- turtles: frostshell, leatherback and archelon keep; barnacle turtle, archivist turtle are remade.
+- turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
   shark are remade.
-- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith, sky ray, brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
+- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray, brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
   keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
@@ -542,7 +544,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the glowing curtain (redesign 59, 9 Dec): veil gossamer worm (Dazzle; was the veil jelly), chain siphon (Zap), lanternfish (Alarm), cloak spectral bat (Grip; was the cloak squid, a cuttle; out of the sperm whale's squid diet), barreleye (Shy), stoplight loosejaw (none: the hunt)
 - [x] the brine lake (redesign 60, 9 Dec): brine fire ant (Venom; was the brine shrimp, a copy of the frost krill), coelacanth (ShellUp), brine sanderling (Shy; was the brine crab), brine leech (Leech), goblin shark (Grip), brine basilisk (Ink: a slap of brine; was the brine skater, a ray)
 - [x] the sponge cathedral (redesign 61, 9 Dec): lattice carrier shell (ShellUp; was the lattice crab, a copy of the coral-backed crab; a sea snail that glues glass sponge onto its shell), sea pig (Alarm), basket shrimp (Mend: the pair), glass octopus (Shy), deep angler (none: the hunt), glass rockfish (Spines)
-- [ ] the ship graveyard: barnacle turtle, goliath grouper, shipworm, wreck conger, wreck wraith, ghost net
+- [x] the ship graveyard (redesign 62, 9 Dec): barnacle desmostylus (Spines: the barnacles cut; was the barnacle turtle, a copy of the turtles), goliath grouper (Curious), shipworm (Brood), wreck conger (Grip), wreck potoo (Shy; was the wreck wraith, a ray), ghost net (none: its tangle, PitStings, is its way)
 - [ ] the kraken's garden: krakenling, sperm whale, flamboyant cuttlefish, kraken, colossal squid, humboldt squid
 - [ ] the pearl beds: pearl starfish, sea otter, pearlfish, pearl nautilus, oarfish, money cowrie
 - [ ] the prism caves: prism mantis shrimp, prism parrotfish, mandarinfish, comb jelly, glass squid, crystal jelly
