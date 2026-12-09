@@ -36,6 +36,11 @@
 //    threshold lower by a tenth, for a while. And when BucketDivers or more divers are within BucketReach of a bucket
 //    snail together, once a dive each snail (bucketPassed), they pass it hand to hand down the line as the watch passed
 //    the buckets, and each of them gets OS_PitThought_BucketChain (+3), part of something.
+//  - THE ENGINE WHALE (round 958). The first time a diver comes within WhaleReach of the engine whale in a dive
+//    (engineWhaleSeen), it goes out through the station as an engine goes out to a call, red and brass, its bell going,
+//    and the pages of the day book come loose and ride its wake, and every diver on the layer catches one and reads a
+//    rescue, one each, one the colony has not thanked yet if any (the quickest way through the sixteen), and thanks it.
+//    ThankJoy and OS_PitThought_Thanked for each, and each of them is one of the watch now (thankedBy: down the pole).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,7 +53,7 @@ namespace OpenSeas
     public static class PitFireStation
     {
         public const string Key = "FireStation", EngineDef = "OS_PitFeature_FireEngine", Floor = "OS_PitFireStationTiles", WhaleDef = "Fish_Pit_EngineWhale";
-        public const float Reach = 2f, ThankJoy = 0.15f;
+        public const float Reach = 2f, ThankJoy = 0.15f, WhaleReach = 6f;
         public const int EngineLooks = 2;
         public const float PoleDanger = 8f, PoleClear = 15f;
         public const string AlarmDef = "Fish_Pit_AlarmShark", HoseDef = "Fish_Pit_HoseSquid";
@@ -96,6 +101,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.engineWhaleSeen) EngineWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(EngineDef);
             if (def == null) return;
             List<Thing> engines = map.listerThings.ThingsOfDef(def);
@@ -335,6 +341,34 @@ namespace OpenSeas
                     a.health.AddHediff(hd);
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Hydrants: " + e, 81224239); } catch { } }
+            }
+        }
+
+        // ---------------------------------------------------------------- the engine whale (round 958)
+        static void EngineWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.engineWhaleSeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.rescuesThanked.Contains(Who(i));
+                    if (isNew) log.rescuesThanked.Add(Who(i));
+                    read.Add(p.LabelShort + " thanked them for " + Who(i) + (isNew ? " (new)" : ""));
+                    if (!mem.thankedBy.Contains(p.thingIDNumber)) mem.thankedBy.Add(p.thingIDNumber);
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ThankJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Thanked");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the engine whale*", 6f);
+                Messages.Message("The engine whale went out through the drowned fire station as an engine goes out to a call, red and brass, the bell on its back going, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

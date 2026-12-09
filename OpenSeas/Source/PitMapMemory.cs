@@ -241,6 +241,7 @@ namespace OpenSeas
         public List<int> floodUntil = new List<int>();                          // and until when
         public List<int> helmeted = new List<int>();                            // round 957: divers a helmet jelly has settled on, this dive
         public List<int> bucketPassed = new List<int>();                        // bucket snails passed down a line of divers, this dive
+        public bool engineWhaleSeen;                                            // round 958: the engine whale has gone out through the station, this dive
         public bool alarmRung;                                                  // round 952: the alarm shark has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
@@ -786,6 +787,7 @@ namespace OpenSeas
             if (helmeted == null) helmeted = new List<int>();
             Scribe_Collections.Look(ref bucketPassed, "osBucketPassed", LookMode.Value);
             if (bucketPassed == null) bucketPassed = new List<int>();
+            Scribe_Values.Look(ref engineWhaleSeen, "osEngineWhaleSeen", false);
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);
