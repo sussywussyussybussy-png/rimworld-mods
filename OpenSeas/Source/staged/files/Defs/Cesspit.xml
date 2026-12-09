@@ -13367,6 +13367,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
   </ThingDef>
+  <!-- round 818: a reel of a film nobody made (PitCinema) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFilmReel</defName>
+    <label>reel of film</label>
+    <description>A dull silver film reel with five round holes round the hub, wound thick with dark film. Held up to the light, the frames are of a film nobody made, from the projection room of the drowned cinema, or from inside a reel snail's shell, which is much the same thing.\n\nNothing at home can play it. Yet.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFilmReel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
   <!-- round 797: a sports day rosette (PitSchool) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitRosette</defName>

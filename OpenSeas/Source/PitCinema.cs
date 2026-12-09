@@ -36,6 +36,9 @@
 //  - THE NEWSREEL (round 817). At night, once a dive (newsreel), a newsreel squid within NewsReach of a diver plays the
 //    news, and the news is the colony's: NewsItems headlines made from home (the colony's best hands, its days, its
 //    numbers, its dead, what the divers have seen down here). Every diver on the layer has OS_PitThought_Newsreel (+3).
+//  - A REEL TO TAKE HOME (round 818). The diver who changes the reel keeps the old one, OS_PitFilmReel (a reel of a
+//    film nobody made, a little beautiful); and half the time a butchered reel snail gives one (PitCinema.SnailReel, from
+//    PitKeepsakes). PitLog.reelsTaken counts them, for the projector at home.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -62,6 +65,8 @@ namespace OpenSeas
         public const string PopcornCrabDef = "Fish_Pit_PopcornCrab", PopcornDef = "OS_PitPopcorn";
         public const float PopcornReach = 2f, PinchChance = 0.3f;
         public const int PopcornHandful = 3;
+        public const string FilmReelDef = "OS_PitFilmReel";
+        public const float SnailReelOdds = 0.5f;
         public const string NewsreelDef = "Fish_Pit_NewsreelSquid";
         public const float NewsReach = 5f;
         public const int NewsItems = 3;
@@ -346,11 +351,35 @@ namespace OpenSeas
                 mem.watched.Clear();
                 mem.seatNear.Clear();
                 PitThoughts.Give(p, "OS_PitThought_ChangedTheReel");
+                bool kept = GiveReel(p, map);
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Crafting, ReelXp, false);
                 MoteMaker.ThrowText(s.DrawPos, map, "*click, whirr*", 4f);
-                Messages.Message(p.LabelShort + " followed the reel snail's thin silver trail up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The snail had unspooled itself. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and threaded on the snail's, and the beam flickered, and a new film began down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " followed the reel snail's thin silver trail up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The snail had unspooled itself. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and threaded on the snail's, and the beam flickered, and a new film began down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again." + (kept ? " " + p.LabelShort + " kept the old reel." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- a reel to take home (round 818)
+        static bool GiveReel(Pawn p, Map map)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(FilmReelDef);
+            if (td == null) return false;
+            Thing t = ThingMaker.MakeThing(td);
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            PitLog log = PitLog.Get;
+            if (log != null) log.reelsTaken++;
+            return true;
+        }
+
+        public static void SnailReel(Pawn snail, List<Thing> made)
+        {
+            if (made == null || !Rand.Chance(SnailReelOdds)) return;
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(FilmReelDef);
+            if (td == null) return;
+            made.Add(ThingMaker.MakeThing(td));
+            PitLog log = PitLog.Get;
+            if (log != null) log.reelsTaken++;
+            Messages.Message("Wound tight inside the reel snail's shell, where the snail should have been, was a reel of film. Held up to the light, the frames are of a film nobody made.", MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the interval (round 812)
