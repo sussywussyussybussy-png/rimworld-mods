@@ -11347,6 +11347,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PinCrab</defName>
+    <label>pin crab</label>
+    <description>A small round crab with a shell as red and plump as a pincushion, stuck all over with pin heads, white and pink and blue and gold, that potters about under the cutting tables of the drowned tailor's shop by day and picks up whatever has been dropped.\n\nFound nowhere but the cesspit. Sweet, with a little give, like a pincushion. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PinCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TapeJelly</defName>
+    <label>tape-measure jelly</label>
+    <description>A round mustard-yellow jelly trailing long fine pale tentacles marked off along their length like a tailor's tape, that drifts about the drowned tailor's shop by day and lays them gently across whoever passes.\n\nFound nowhere but the cesspit. Light, and it comes in neat lengths. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TapeJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThimbleSnail</defName>
+    <label>thimble snail</label>
+    <description>A little snail with a silver-grey shell as hard and as dimpled as a thimble, that creeps along the edges of the cutting tables of the drowned tailor's shop by day, and rings faintly when it bumps into the shears.\n\nFound nowhere but the cesspit. Tender, once you get it out of its thimble. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThimbleSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShearsSquid</defName>
+    <label>shears squid</label>
+    <description>A steel-grey squid whose two long arms close on each other with a soft snip like a pair of tailor's shears, that comes out at night in the drowned tailor's shop and cuts along lines that nobody else can see.\n\nFound nowhere but the cesspit. Firm; cut it on the bias. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShearsSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChalkCuttle</defName>
+    <label>chalk cuttle</label>
+    <description>A pale cuttlefish, white with bands of tailor's-chalk blue, that comes out at night in the drowned tailor's shop and drags its fins across the floor and the cloth, leaving long clean chalk lines behind it.\n\nFound nowhere but the cesspit. Clean and firm, and a little dusty. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChalkCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NeedleShark</defName>
+    <label>needle shark</label>
+    <description>A long silver shark with a pale belly and a snout drawn out as fine as a needle, its fins tipped thread-red, that hunts the drowned tailor's shop at night along the seams of the floor.\n\nFound nowhere but the cesspit. Firm and fine-grained; it keeps well. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeedleShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoltWhale</defName>
+    <label>bolt whale</label>
+    <description>A vast whale the colour of brown tweed, mottled in a faint herringbone all over, very rarely in the drowned tailor's shop, which swims slowly between the shelves as if it were unrolling, yard after yard of it.\n\nFound nowhere but the cesspit. Tender, and there is a great deal of it. Found nowhere but the drowned tailor's shop, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoltWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -19216,4 +19300,56 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 900: the drowned tailor's shop (PitTailor) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CuttingTable</defName>
+    <label>cutting table</label>
+    <description>A tailor's long wooden cutting table, with a length of cloth half unrolled off its bolt across it and chalk lines ruled on the cloth, a pair of heavy shears, a cake of tailor's chalk and a yellow tape measure left curling where somebody put it down.\n\nA diver who stands at it and waits is measured, by nobody, and from the rail at the back comes a suit made to measure for somebody else, who never came back to collect it; it is let out and taken in until it fits them, and while they stand there their own worst garment is mended along every seam.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CuttingTable</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Fitted</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>made to measure</label>
+        <description>A drowned tailor's shop measured me, every inch, and let a suit out for me that was made for somebody else, and mended my clothes while I stood there. Nothing has ever fitted me so well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Tailor</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitTailorBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_CuttingTable</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Tailor</defName>
+    <label>the drowned tailor's shop</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Tailor</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

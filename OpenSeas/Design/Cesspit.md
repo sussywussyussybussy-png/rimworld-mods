@@ -190,7 +190,7 @@ What it means for the build:
     finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home),
     the drowned chemist's shop (890, built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk;
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home), and next **the drowned tailor's shop**
-    (900, a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
+    (900, being built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; still to come: a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
     a long cutting table with chalk and shears, tape measures hanging from every hook, a pattern book open at a page, and at the back a fitting room
     with a curtain and a three-way mirror; by day pin crabs with pincushions on their backs, a tape-measure jelly trailing yards of tape, and a
     thimble snail; by night a shears squid, a chalk cuttle and the needle shark, which hunts along the seams of the floor; very rarely the bolt whale,
@@ -1034,6 +1034,9 @@ What it means for the build:
 - Next stratum (900): the drowned tailor's shop. It has bolts of cloth, tailor's dummies, a cutting table, tape measures and a fitting room with a three-way mirror.
 - Its creatures are pin crabs, a tape-measure jelly, a thimble snail, a shears squid, a chalk cuttle, the needle shark and, rarely, the bolt whale.
 - It has sixteen suits made to measure, and it finishes at 909 with a tailor's dummy to take home.
+- The pin crabs pin a hunter to the floor by its shadow. A chalk cuttle draws a line that no hunter will cross. The hunters mistake the dummies for divers.
+- The tape-measure jelly takes a diver's measurements. The fitting room's three-way mirror. The shears squid cuts a diver free. The bolt whale unrolls as it swims.
+- The finale at 909, when all sixteen suits are measured: The Last Suit, and a tailor's dummy to take home.
 
 ## Done
 
@@ -2815,3 +2818,8 @@ Once a dive, at six in the evening, the last of the light goes through the carbo
 The last prescription: once every one of the sixteen remedies has been given, the next time a diver is on the layer the bell rings by itself. The last prescription, which nobody ever came to collect, is handed to that diver. All hunts end, everyone gets a two-stage mood boost, and a letter arrives.
 The chemist's carboy (OS_PitCarboy, new art): the diver takes it home. Every evening at hour 18 it throws its coloured light across its room, and each colonist awake there stands in red (recreation), green (rest) or blue (a calm).
 After that nothing in the chemist's shop hunts again (PitChemist.Closed in PitHunt). The drowned chemist's shop is finished.
+
+### Round 900, The drowned tailor's shop
+A new stratum, the drowned tailor's shop (PitTailor.cs). It has chalk-dusted honey-coloured boards, bolts of cloth, dummies and cutting tables (new feature art).
+Its creatures (new art): pin crabs, a tape-measure jelly and a thimble snail by day; a shears squid, a chalk cuttle and the needle shark by night; very rarely the bolt whale.
+A fitting: a diver who waits at a cutting table is measured by nobody. One of sixteen suits, made to measure for customers who never came back, is let out to fit them. Meanwhile their most worn piece of clothing is mended to full and made one quality better, up to masterwork. Mood +3.
