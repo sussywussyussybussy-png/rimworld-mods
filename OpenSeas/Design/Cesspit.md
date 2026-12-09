@@ -4763,3 +4763,14 @@ the magma wyrm (a hunting sea serpent like the rime serpent) is now the magma gi
 banded black and glowing red, still the floor's hunter, with a bite that burns (Scald). Both keep their glow
 (PitGlow.cs). The ember isopod rolls up, the pumice puffer swells spiny, the lava newt grips, the obsidian ray cracks
 in sparks when struck (Shock).
+
+### Redesign 55 (9 Dec), the tar pits and the sulphur springs
+
+The tar pits are kept, with ways: the tar diving beetle clouds and rows off, the pitch conch slides off, the spike
+salmon pair scatters, the tar crocodile holds, the pitch lamprey fastens and feeds. In the sulphur springs the brimstone
+shrimp (a shrimp swarm like the frost krill) is now the brimstone alkali fly, a little olive fly dusted yellow that
+walks down into the springs inside a bubble of air to graze the crusts, in swarms that go up all at once when one is
+hurt (Alarm); the sulphur bell (one more jelly) is now the sulphur fire beetle, a click beetle with two lamps on its
+shoulders shining sulphur yellow-green (it keeps its glow, PitGlow.cs), that rises off the springs in drifts at night
+and flares its lamps in the face of whoever catches it (Dazzle). The sulphur slug stings, the octopus (which has no
+ink) leaves an arm, the scaly-foot shuts up in iron (its attacks are now iron scales and shell), the eelpout slides off.

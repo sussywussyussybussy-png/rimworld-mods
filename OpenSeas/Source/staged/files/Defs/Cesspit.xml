@@ -5806,8 +5806,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrimstoneShrimp</defName>
-    <label>brimstone shrimp</label>
-    <description>A pale yellow shrimp that swarms over the crusts of the sulphur springs by day, eating whatever grows there. It smells of the springs.\n\nFound nowhere but the cesspit. Once it is rinsed, sweet; the smell goes in the pan.</description>
+    <label>brimstone alkali fly</label>
+    <description>A small stout fly, olive dusted with sulphur yellow, with big red-brown eyes. Where nothing else can stand the water it walks straight down into it, wrapped in a silver bubble of air that its hairs hold round it, and grazes on the yellow crusts of the sulphur springs; by day the crusts are grey with them, thousands to a stone. Hurt one and the whole swarm lets go at once and goes up in a cloud of bubbles.\n\nFound nowhere but the cesspit. Once rinsed, a sweet little crunch; the smell of the springs goes in the pan.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrimstoneShrimp</texPath>
     </graphicData>
@@ -5818,8 +5818,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SulphurBell</defName>
-    <label>sulphur bell</label>
-    <description>A yellow-green jellyfish with a light inside it. At night they rise off the sulphur springs in drifts, and their threads sting hard enough to numb a hand through a glove.\n\nFound nowhere but the cesspit. Crisp and sour; cooks pickle it.</description>
+    <label>sulphur fire beetle</label>
+    <description>A long, narrow, dull brown beetle as big as a hand, with two round lamps on its shoulders and another under its belly that shine a sulphur yellow-green. By day it hides in the cracks of the springs' crusts; at night they come out in drifts and climb up off the springs, each one a pair of yellow-green eyes in the dark, and the floor seems to be watched from everywhere. Catch one and it flares both lamps in your face and goes off with a click like a snapped twig.\n\nFound nowhere but the cesspit. Crisp and sour; the lamps go on glowing in the pan.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SulphurBell</texPath>
     </graphicData>

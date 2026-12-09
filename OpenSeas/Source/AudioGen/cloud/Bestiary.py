@@ -9005,3 +9005,50 @@ def magma_centipede(p, side):
             p.part(tube([(s * 0.04, 0.52), (s * 0.06, 0.58), (s * 0.02, 0.6)], [0.014, 0.01, 0.006]), C('2a1a16'), rim=0.006)
             p.line([(s * 0.03, 0.53), (s * 0.12, 0.64), (s * 0.16, 0.7)], C('d88050'), 3)
 make('Fish_Pit_MagmaWyrm', magma_centipede, 0.7)
+
+# ------------------------------------------------------------------ redesign 55 (9 Dec): the sulphur springs
+def brimstone_alkali_fly(p, side):
+    # an alkali fly: a small stout fly, olive dusted sulphur-yellow, big red-brown eyes, clear wings folded flat over its
+    # back, stubs; crawling under the water inside a silver bubble of air
+    bubble, body, dust, eye, wingc = C('d8e8f0', 90), C('7a7a3a'), C('e8d040'), C('a04030'), C('e8f0f0', 170)
+    if side:
+        p.part(ell(0.0, -0.01, 0.32, 0.15), bubble, rim=0.0)
+        stubs(p, [(-0.06, 0.09), (0.04, 0.09), (0.13, 0.085)], [(-0.02, 0.085), (0.08, 0.085), (0.17, 0.08)], C('5a5a2a'), (0.016, 0.03))
+        p.part(ell(-0.1, 0.0, 0.14, 0.08), body, lambda d, p: [p.line([(x, -0.06), (x, 0.06)], dust, 4, d) for x in (-0.18, -0.12, -0.06)], rim=0.014)
+        p.part(ell(0.08, -0.01, 0.08, 0.075), body, lambda d, p: p.dot(0.08, -0.04, 0.025, dust, d), rim=0.014)
+        p.part([(0.04, -0.07), (-0.26, -0.09), (-0.28, -0.05), (0.04, -0.04)], wingc, rim=0.01)
+        p.part(ell(0.19, 0.0, 0.055, 0.055), body, rim=0.012)
+        p.part(ell(0.21, -0.01, 0.04, 0.045), eye, rim=0.01)
+    else:
+        p.part(ell(0.0, -0.02, 0.19, 0.32), bubble, rim=0.0)
+        stubs(p, [(-0.1, 0.08), (0.1, 0.08), (-0.11, 0.0), (0.11, 0.0), (-0.1, -0.08), (0.1, -0.08)], [], C('5a5a2a'), (0.03, 0.014))
+        p.part(ell(0, -0.1, 0.1, 0.15), body, lambda d, p: [p.line([(-0.06, y), (0.06, y)], dust, 4, d) for y in (-0.18, -0.12, -0.06)], rim=0.014)
+        for s in (-1, 1): p.part([(s * 0.02, 0.06), (s * 0.1, -0.24), (s * 0.04, -0.26), (0, 0.04)], wingc, rim=0.01)
+        p.part(ell(0, 0.06, 0.08, 0.08), body, lambda d, p: p.dot(0, 0.06, 0.03, dust, d), rim=0.014)
+        p.part(ell(0, 0.17, 0.07, 0.05), body, rim=0.012)
+        for s in (-1, 1): p.part(ell(s * 0.05, 0.18, 0.035, 0.04), eye, rim=0.01)
+make('Fish_Pit_BrimstoneShrimp', brimstone_alkali_fly, 0.5)
+
+def sulphur_fire_beetle(p, side):
+    # a fire beetle (a click beetle that glows): long and narrow, dull brown, a neck shield with pointed back corners and
+    # two round lamps on it shining sulphur yellow-green, another glow under its belly, short feelers, stubs
+    brown, dark, lamp, halo = C('6a4a30'), C('4a3220'), C('e8f060'), C('e8f060', 90)
+    if side:
+        stubs(p, [(-0.06, 0.08), (0.06, 0.08), (0.16, 0.075)], [(-0.02, 0.075), (0.1, 0.075), (0.2, 0.07)], C('4a3422'), (0.016, 0.03))
+        p.part(ell(-0.12, 0.08, 0.16, 0.04), halo, rim=0.0)
+        p.part(ell(-0.1, 0.0, 0.24, 0.075), brown, lambda d, p: p.line([(-0.32, -0.02), (0.12, -0.03)], dark, 2, d), rim=0.014)
+        p.part([(0.12, -0.06), (0.28, -0.07), (0.32, 0.0), (0.28, 0.06), (0.12, 0.06), (0.1, 0.0)], brown,
+               lambda d, p: (p.dot(0.22, -0.04, 0.045, halo, d), p.dot(0.22, -0.04, 0.026, lamp, d)), rim=0.014)
+        p.part(ell(0.36, 0.0, 0.05, 0.045), dark, rim=0.012)
+        p.line([(0.39, -0.03), (0.46, -0.08), (0.52, -0.09)], C('9a7a5a'), 3)
+        p.eye(0.38, -0.01, 0.01, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.1, 0.1), (0.1, 0.1), (-0.1, -0.02), (0.1, -0.02), (-0.1, -0.14), (0.1, -0.14)], [], C('4a3422'), (0.035, 0.014))
+        p.part(ell(0, -0.12, 0.09, 0.26), brown, lambda d, p: p.line([(0, 0.12), (0, -0.36)], dark, 2, d), rim=0.014)
+        p.part([(-0.1, 0.12), (-0.11, 0.2), (-0.07, 0.28), (0.07, 0.28), (0.11, 0.2), (0.1, 0.12)], brown,
+               lambda d, p: [q for s in (-1, 1) for q in (p.dot(s * 0.06, 0.2, 0.05, halo, d), p.dot(s * 0.06, 0.2, 0.03, lamp, d))], rim=0.014)
+        p.part(ell(0, 0.32, 0.05, 0.045), dark, rim=0.012)
+        for s in (-1, 1):
+            p.line([(s * 0.03, 0.35), (s * 0.08, 0.44), (s * 0.1, 0.5)], C('9a7a5a'), 3)
+            p.eye(s * 0.035, 0.33, 0.01, C('1a1a1a'))
+make('Fish_Pit_SulphurBell', sulphur_fire_beetle, 0.55)

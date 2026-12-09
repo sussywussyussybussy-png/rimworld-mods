@@ -37,7 +37,7 @@ namespace OpenSeas
             { "Fish_Pit_AuroraStar", new ColorInt(120, 255, 190, 0) },
             { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder bombardier beetle (redesign 54)
             { "Fish_Pit_LavaNewt", new ColorInt(255, 110, 40, 0) },
-            { "Fish_Pit_SulphurBell", new ColorInt(240, 230, 110, 0) },
+            { "Fish_Pit_SulphurBell", new ColorInt(240, 230, 110, 0) },     // a sulphur fire beetle (redesign 55)
             { "Fish_Pit_VeilJelly", new ColorInt(190, 150, 255, 0) },
             { "Fish_Pit_CloakSquid", new ColorInt(150, 120, 255, 0) },
             { "Fish_Pit_CometCrab", new ColorInt(200, 230, 255, 0) },

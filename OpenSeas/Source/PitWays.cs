@@ -493,6 +493,22 @@ namespace OpenSeas
             { "Fish_Pit_LavaNewt", Grip },                   // its jaws hold
             { "Fish_Pit_MagmaWyrm", Scald },                 // a giant centipede's bite burns
             { "Fish_Pit_ObsidianRay", Shock },               // strike the black glass and it cracks in orange sparks
+            // redesign 55 (9 Dec): the tar pits (all kept) and the sulphur springs (the brimstone shrimp and the sulphur bell,
+            // copies of the frost krill and the jellies, are now a brimstone alkali fly and a sulphur fire beetle). The
+            // basilosaurus has none: the hunt is its way.
+            // the tar pits
+            { "Fish_Pit_TarBeetle", Ink },                   // a diving beetle's milky cloud, and it rows off
+            { "Fish_Pit_PitchConch", Shy },                  // it slides off over the tar
+            { "Fish_Pit_SpikeSalmon", Alarm },               // the pair goes
+            { "Fish_Pit_TarCroc", Grip },                    // a crocodile holds, and rolls
+            { "Fish_Pit_PitchLamprey", Leech },              // it fastens on, and feeds
+            // the sulphur springs
+            { "Fish_Pit_BrimstoneShrimp", Alarm },           // the swarm lets go of the crusts and goes up in bubbles
+            { "Fish_Pit_SulphurSlug", Spines },              // the stings in its orange fingers
+            { "Fish_Pit_VentOctopus", Shed },                // no ink: it leaves an arm instead
+            { "Fish_Pit_SulphurBell", Dazzle },              // a fire beetle flares both lamps in your face
+            { "Fish_Pit_ScalyFoot", ShellUp },               // iron scales and an iron shell
+            { "Fish_Pit_Eelpout", Shy },                     // it slides off into the cold water
         };
 
         public static int Of(Thing t)

@@ -399,6 +399,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - mayfly: glimmer mayfly (aurora shelf)
 - bombardier beetle (the fifth beetle): cinder bombardier beetle (lava gardens)
 - giant centipede: magma giant centipede (lava gardens)
+- alkali fly (a brine fly that dives in a bubble): brimstone alkali fly (sulphur springs)
+- fire beetle (a click beetle that glows; the sixth beetle): sulphur fire beetle (sulphur springs)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -480,7 +482,7 @@ keeps it; a later floor's copy of it (same body, attacks and behaviour) is remad
 a real animal of a different species is kept but given ways and attacks of its own. Kept creatures get ways
 (PitWays.cs) so that no two on a floor share them. The copies to remake, by the kind they copy:
 
-- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp, brine shrimp are remade.
+- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp are remade.
 - starfish: aurora starfish keeps; mirror starfish, pearl starfish, rust star are remade.
 - sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
@@ -493,7 +495,7 @@ a real animal of a different species is kept but given ways and attacks of its o
   shark are remade.
 - rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith, sky ray, brine skater, reflection are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
-  keep; veil, sulphur bell, heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
+  keep; veil, sulphur bell (done, redesign 55), heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
   vein, storm, stair, marrow, vent, starless eel are remade where they copy one of those.
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
@@ -521,8 +523,8 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the aurora shelf (redesign 53): aurora starfish (Shed), beluga (Curious), bowhead whale (Shy), aurora longneck (Grip), aurora orca (none: the pack hunt), glimmer mayfly (Dazzle; was the glimmer squid, a copy of the firefly squid; still gives the sea-sparkle thought)
 - [x] the brine vents (redesign 54, 9 Dec; all kept): ash tetra (Alarm), boiling bream (Shy), pompeii worm (ShellUp), vent eel (Grip), ember goby (Scald), yeti crab (Mend)
 - [x] the lava gardens (redesign 54): cinder bombardier beetle (Ink: its boiling spray; was the cinder crab), ember isopod (ShellUp), pumice puffer (Spines), lava newt (Grip), magma giant centipede (Scald; the hunter; was the magma wyrm, a copy of the rime serpent), obsidian ray (Shock)
-- [ ] the tar pits: tar diving beetle, pitch conch, spike-toothed salmon, tar crocodile, basilosaurus, pitch lamprey
-- [ ] the sulphur springs: brimstone shrimp, sulphur slug, sulphur octopus, sulphur bell, scaly-foot snail, eelpout
+- [x] the tar pits (redesign 55, 9 Dec; all kept): tar diving beetle (Ink), pitch conch (Shy), spike-toothed salmon (Alarm), tar crocodile (Grip), basilosaurus (none: the hunt), pitch lamprey (Leech)
+- [x] the sulphur springs (redesign 55): brimstone alkali fly (Alarm; was the brimstone shrimp, a copy of the frost krill), sulphur slug (Spines), sulphur octopus (Shed), sulphur fire beetle (Dazzle; was the sulphur bell, a jelly), scaly-foot snail (ShellUp; attacks now iron scales and shell, unlike the pitch conch), eelpout (Shy)
 - [ ] the pressing dark: inkwing, hush ray, fangtooth, needle angler, blind maw, dragonfish
 - [ ] the bone choir: chorister, bone carp, bone-eating worm, marrow eel, choir sea spider, chimaera
 - [ ] the mirror floor: twinfish, pale sole, lookdown, glassjaw, mirror starfish, reflection
