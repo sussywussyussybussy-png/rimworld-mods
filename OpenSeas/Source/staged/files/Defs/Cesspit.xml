@@ -11170,7 +11170,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NeapolitanWhale</defName>
     <label>neapolitan whale</label>
-    <description>A vast strawberry-pink whale with a cream belly, flecked all over with chocolate chips, three flavours like a block of neapolitan, very rarely in the drowned ice-cream parlour, drifting over the counter as slowly as something melting.\n\nFound nowhere but the cesspit. Sweet and very tender; three flavours in every slice. Found nowhere but the drowned ice-cream parlour, very rarely, below the unbottom.</description>
+    <description>A vast strawberry-pink whale with a cream belly, flecked all over with chocolate chips, three flavours like a block of neapolitan, very rarely in the drowned ice-cream parlour, drifting over the counter as slowly as something melting. It gives divers who come near a block of itself, and deals its three stripes out to whatever is hunting them.\n\nFound nowhere but the cesspit. Sweet and very tender; three flavours in every slice. Found nowhere but the drowned ice-cream parlour, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeapolitanWhale</texPath>
     </graphicData>
@@ -18541,6 +18541,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>smoothed over</label>
         <description>A cuttlefish shaped like an ice-cream scoop smoothed my wounds over in the dark, the way it smooths the tubs, and they stopped stinging.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Neapolitan</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>three flavours in every slice</label>
+        <description>The neapolitan whale came down over us as slowly as something melting and gave us a block of itself each, strawberry and vanilla and chocolate, and dealt out its stripes to the things hunting us.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

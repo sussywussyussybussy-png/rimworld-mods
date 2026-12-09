@@ -31,6 +31,11 @@
 //  - THE WAFER'S CHOICE (round 876). By day a diver who has had their scoop from the counter this dive and comes
 //    within WaferReach of a wafer jelly, once a dive (wafered), is shown a second: the jelly stands itself up in a
 //    tub, a flavour nobody has tasted if there is one, and the scoop follows it (Scoop with byWafer).
+//  - THREE WAYS (round 877). When a diver comes within WhaleReach of the neapolitan whale, once a dive
+//    (neapolitanDone), every hunter on the map is dealt one of its three stripes in turn: strawberry, the hunt is
+//    over (RecoverFromState); vanilla, it sleeps where it is (stunned VanillaTicks); chocolate, nothing, chocolate
+//    never changes. Every diver within WhaleReach gets NeapolitanCones cones and OS_PitThought_Neapolitan (+3).
+//    ErrorOnce 81224192.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -59,6 +64,8 @@ namespace OpenSeas
         public const int ConeTicks = 15000;
         public const string JellyDef = "Fish_Pit_WaferJelly";
         public const float WaferReach = 2f;
+        public const float WhaleReach = 6f;
+        public const int VanillaTicks = 1500, NeapolitanCones = 3;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -94,6 +101,7 @@ namespace OpenSeas
             if (!mem.sundaeShared) Sundae(map, mem);
             SmoothOver(map, mem);
             Wafer(map, mem);
+            if (!mem.neapolitanDone) ThreeWays(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -110,6 +118,50 @@ namespace OpenSeas
                 mem.tubNear.Remove(p.thingIDNumber);
                 mem.scoopFor.Add(p.thingIDNumber);
                 Scoop(p, c, map, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- three ways (round 877)
+        static void ThreeWays(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.neapolitanDone = true;
+                int straw = 0, van = 0, choc = 0, k = 0;
+                var hunters = new List<Pawn>();
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                foreach (Pawn f in hunters)
+                {
+                    try
+                    {
+                        int stripe = k++ % 3;
+                        if (stripe == 0) { f.MentalState.RecoverFromState(); straw++; }
+                        else if (stripe == 1) { if (f.stances != null) f.stances.stunner.StunFor(VanillaTicks, w, false, false); van++; }
+                        else choc++;
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] PitParlour.ThreeWays: " + e, 81224192); }
+                }
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(ConeDef);
+                var names = new List<string>();
+                foreach (Pawn p in near)
+                {
+                    names.Add(p.LabelShort);
+                    if (td != null)
+                    {
+                        Thing t = ThingMaker.MakeThing(td);
+                        t.stackCount = NeapolitanCones;
+                        if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    }
+                    PitThoughts.Give(p, "OS_PitThought_Neapolitan");
+                }
+                string hunt = hunters.Count == 0 ? " Nothing was hunting, so there was nobody to share the stripes with but them."
+                    : " Then it dealt its stripes out to everything hunting in the dark, one each, in turn: strawberry to " + straw + ", and the hunt went out of them; vanilla to " + van + ", and they slept where they were; chocolate to " + choc + ", and nothing happened at all, because nothing ever happens to chocolate.";
+                MoteMaker.ThrowText(w.DrawPos, map, "*strawberry, vanilla, chocolate*", 6f);
+                Messages.Message("The neapolitan whale came down over the counter of the drowned ice-cream parlour as slowly as something melting, and stopped over " + string.Join(", ", names.ToArray()) + ", and gave them a block of itself each, three flavours in every one." + hunt, new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

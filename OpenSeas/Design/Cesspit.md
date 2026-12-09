@@ -184,7 +184,7 @@ What it means for the build:
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
     the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home), and next **the drowned ice-cream parlour**
-    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
+    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
     sundae crabs, wafer jellies and sprinkle snails by day; by night brain-freeze squid, scoop cuttles and the knickerbocker shark; the neapolitan whale,
     rare; ideas: a scoop a dive from the counter, sixteen flavours nobody has tasted, brain freeze, the float, the hundreds and thousands, the sundae
     for a table of four, finished at 879 with the last flavour and the soda fountain for home).
@@ -999,6 +999,7 @@ What it means for the build:
 - The float at the soda fountain, which lifts a diver for a while. The knickerbocker shark, which only hunts a diver whose cone is empty. The neapolitan whale, which splits the hunters three ways. The wafer jelly. The finale at 879, when all 16 flavours have been tasted.
 - The float at the soda fountain, which lifts a diver for a while. The wafer jelly. The neapolitan whale, which splits the hunters three ways. The finale at 879, when all 16 flavours have been tasted.
 - The float at the soda fountain, which lifts a diver for a while. The neapolitan whale, which splits the hunters three ways. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good.
+- The float at the soda fountain, which lifts a diver for a while. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good. Then a new stratum at 880.
 
 ## Done
 
@@ -2707,3 +2708,6 @@ When the knickerbocker shark would turn on a diver who is carrying an ice-cream 
 
 ### Round 876, The wafer's choice
 By day, a diver who has already had their scoop from the counter and comes within two cells of a wafer jelly is shown a second, once a dive. The jelly stands itself up in a tub, picking a flavour nobody has tasted if there is one, and the scoop follows it. This brings the finale, all 16 flavours tasted, closer. The jelly's description now says so.
+
+### Round 877, Three ways
+When a diver comes within six cells of the neapolitan whale, once a dive, it gives every diver nearby three cones and a +3 mood thought. Then it deals its stripes out to everything hunting on the map, one each in turn. Strawberry ends that creature's hunt. Vanilla puts it to sleep where it is for a while. Chocolate does nothing at all, because nothing ever happens to chocolate. The whale's description now mentions it.
