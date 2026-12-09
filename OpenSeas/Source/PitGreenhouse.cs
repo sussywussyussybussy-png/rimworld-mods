@@ -24,6 +24,11 @@
 //    the whole house goes pink with the light through it: every hunter sees PinkSight as far (PitGreenhouse.Pink, in
 //    PitHunt beside the lighthouse fog). The first time in a dive (pinkSeen) every diver on the layer has "in the pink"
 //    (OS_PitThought_InThePink, +3), and a message.
+//  - THE SUNFLOWERS (round 804). At the start of a dive Sunflowers tall sunflowers (OS_PitFeature_Sunflower) stand
+//    about the greenhouse on open cells (sunflowersUp). Whenever anything on the layer starts hunting, the first time
+//    for each hunter in a dive (sunflowerTurned), every sunflower turns at once to face it ("*turns*"), with a warning
+//    that names it and shows where it is. A diver within SunflowerReach of a sunflower when it turns has "the
+//    sunflowers turned" (OS_PitThought_SunflowersTurned, -1: it is not a nice thing to see), and learns where it is.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -108,6 +113,9 @@ namespace OpenSeas
         public const float AdviceXp = 300f, ShedLight = 3f;
         public const string TrayDef = "OS_PitSeedTray";
         public const float PinkSight = 0.5f;
+        public const string SunflowerDef = "OS_PitFeature_Sunflower";
+        public const int Sunflowers = 6;
+        public const float SunflowerReach = 4f;
 
         // What each packet does when it comes up in the seed tray at home (the same order as Seeds).
         public static readonly string[] Sprouts =
@@ -185,6 +193,7 @@ namespace OpenSeas
             if (def == null) return;
             Shed(map, mem);
             PinkHouse(map, mem);
+            Sunflowers_(map, mem);
             List<Thing> benches = map.listerThings.ThingsOfDef(def);
             if (benches.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -216,6 +225,42 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_SeedPacket");
             MoteMaker.ThrowText(bench.DrawPos, map, "*" + Name(s) + "*", 4f);
             Messages.Message(p.LabelShort + " took a seed packet off a potting bench in the drowned greenhouse, paper gone soft as cloth but dry inside, somehow, the seeds rattling: " + Name(s).ToUpper() + ". On the back, in small print: " + Back(s) + "." + (isNew ? " (A new packet for the colony: " + log.seedPackets.Count + " of " + Seeds.Length + ".)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the sunflowers (round 804)
+        static void Sunflowers_(Map map, PitMapMemory mem)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SunflowerDef);
+            if (sd == null) return;
+            if (!mem.sunflowersUp)
+            {
+                mem.sunflowersUp = true;
+                int placed = 0;
+                for (int tries = 0; tries < 600 && placed < Sunflowers; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null) continue;
+                    GenSpawn.Spawn(sd, c, map);
+                    placed++;
+                }
+                return;
+            }
+            List<Thing> flowers = map.listerThings.ThingsOfDef(sd);
+            if (flowers.Count == 0) return;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || mem.sunflowerTurned.Contains(f.thingIDNumber)) continue;
+                mem.sunflowerTurned.Add(f.thingIDNumber);
+                foreach (Thing fl in flowers) MoteMaker.ThrowText(fl.DrawPos, map, "*turns*", 3f);
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed) continue;
+                    for (int i = 0; i < flowers.Count; i++)
+                        if (flowers[i].Position.InHorDistOf(p.Position, SunflowerReach)) { PitThoughts.Give(p, "OS_PitThought_SunflowersTurned"); break; }
+                }
+                Messages.Message("Every sunflower in the drowned greenhouse has turned at once, with a dry rustle, the great heads swinging round together on their stalks, to face the same way: towards the " + f.LabelNoCount + ", which has started hunting.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+            }
         }
 
         // ---------------------------------------------------------------- in the pink (round 803)

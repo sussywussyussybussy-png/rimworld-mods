@@ -141,6 +141,8 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public bool sunflowersUp;                                               // round 804: the sunflowers stood up, this dive
+        public List<int> sunflowerTurned = new List<int>();                     // hunters the sunflowers have turned to face, this dive
         public bool pinkSeen;                                                   // round 803: the orchid whale's pink light seen, this dive
         public bool shedPlaced, shedKnocked;                                    // round 801: the gardener's shed, placed and knocked at, this dive
         public Dictionary<int, int> shedNear = new Dictionary<int, int>();    // diver -> looks at the shed door
@@ -428,6 +430,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref benchNear, "osBenchNear", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref shedPlaced, "osShedPlaced", false);
             Scribe_Values.Look(ref pinkSeen, "osPinkSeen", false);
+            Scribe_Values.Look(ref sunflowersUp, "osSunflowersUp", false);
+            Scribe_Collections.Look(ref sunflowerTurned, "osSunflowerTurned", LookMode.Value);
+            if (sunflowerTurned == null) sunflowerTurned = new List<int>();
             Scribe_Values.Look(ref shedKnocked, "osShedKnocked", false);
             Scribe_Collections.Look(ref shedNear, "osShedNear", LookMode.Value, LookMode.Value);
             if (shedNear == null) shedNear = new Dictionary<int, int>();

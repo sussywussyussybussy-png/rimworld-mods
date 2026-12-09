@@ -1253,6 +1253,32 @@ def _feature(kind, rnd):
         d.polygon([(cx + 24, 160), (cx + 52, 160), (cx + 50, 186), (cx + 26, 186)], fill=wc + (255,), outline=OUTLINE)   # watering can
         d.line([(cx + 50, 168), (cx + 70, 150)], fill=OUTLINE, width=6); d.line([(cx + 50, 168), (cx + 70, 150)], fill=wc + (255,), width=3)
         d.arc([cx + 26, 146, cx + 50, 170], 180, 360, fill=OUTLINE, width=4)
+    elif kind == 'Sunflower':
+        # round 804: a tall drowned sunflower, front-on: a thick stalk with big leaves swaying, a great seed head a
+        # little bowed, golden petals, one or two petals gone
+        from math import cos as _cos, sin as _sin
+        cx = 100 + rnd.randint(-6, 6)
+        stalk = (70, 120, 50)
+        sway = rnd.randint(-10, 10)
+        d.line([(cx, 196), (cx + sway // 2, 120), (cx + sway, 70)], fill=OUTLINE, width=11)
+        d.line([(cx, 196), (cx + sway // 2, 120), (cx + sway, 70)], fill=stalk + (255,), width=7)
+        for (y, side) in ((160, -1), (130, 1), (104, -1)):                                                  # leaves
+            x = cx + sway * (196 - y) // 126
+            pts = [(x, y), (x + side * 26, y - 16), (x + side * 46, y - 4), (x + side * 22, y + 10)]
+            d.polygon(pts, fill=(90, 150, 60, 255), outline=OUTLINE)
+            d.line([(x, y), (x + side * 40, y - 5)], fill=(60, 110, 40, 255), width=2)
+        hx, hy = cx + sway, 56
+        petal = rnd.choice([(240, 190, 40), (230, 170, 30), (250, 200, 60)])
+        missing = rnd.sample(range(18), 2)
+        for i in range(18):                                                                                   # petals
+            if i in missing: continue
+            a = i * 6.2832 / 18
+            px, py = hx + 40 * _cos(a), hy + 34 * _sin(a)
+            d.polygon([(hx + 20 * _cos(a - 0.34), hy + 18 * _sin(a - 0.34)), (hx + 34 * _cos(a - 0.12), hy + 29 * _sin(a - 0.12)), (px, py), (hx + 34 * _cos(a + 0.12), hy + 29 * _sin(a + 0.12)), (hx + 20 * _cos(a + 0.34), hy + 18 * _sin(a + 0.34))], fill=petal + (255,), outline=OUTLINE)
+        d.ellipse([hx - 24, hy - 21, hx + 24, hy + 21], fill=(90, 60, 30, 255), outline=OUTLINE, width=3)    # the seed head
+        for k in range(40):
+            a = k * 2.39996; r = 2.9 * (k ** 0.5)
+            d.point((hx + r * _cos(a), hy + r * 0.88 * _sin(a)), fill=(150, 110, 50, 255))
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -3079,7 +3105,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower']
 
 def features():
     import os

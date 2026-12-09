@@ -15887,6 +15887,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 804: the drowned greenhouse's sunflowers (PitGreenhouse) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Sunflower</defName>
+    <label>drowned sunflower</label>
+    <description>A sunflower taller than a diver, grown up out of a bed in the drowned greenhouse towards a sun it has not seen for a very long time, its stalk thick as a wrist, its leaves swaying in the current, its great head heavy with seed and a little bowed.\n\nWhen anything down here starts hunting, every sunflower turns at once to face it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Sunflower</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SunflowersTurned</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the sunflowers turned</label>
+        <description>All the sunflowers in the drowned greenhouse turned their heads at once, with a sound like dry paper, to look at something in the dark. I don't want to know what they were looking at. I know exactly what they were looking at.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_InThePink</defName>
     <durationDays>2</durationDays>
