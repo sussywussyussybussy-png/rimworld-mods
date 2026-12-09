@@ -577,6 +577,14 @@ namespace OpenSeas
             { "Fish_Pit_FlamboyantCuttle", Venom },          // its flesh is poison, and so is its bite
             { "Fish_Pit_Kraken", Grip },                     // the arms close, and hold
             { "Fish_Pit_HumboldtSquid", Dazzle },            // the pack flashes red and white
+            // redesign 64 (9 Dec): the pearl beds (the pearl starfish, a copy of the aurora starfish, is now a pearl
+            // oystercatcher; the rest kept)
+            { "Fish_Pit_PearlStar", Alarm },                 // the whole party goes up piping
+            { "Fish_Pit_SeaOtter", Curious },                // it floats over to see what you have
+            { "Fish_Pit_Pearlfish", Shy },                   // back inside its clam, tail first
+            { "Fish_Pit_Nautilus", ShellUp },                // it draws in behind its hood
+            { "Fish_Pit_Oarfish", Shed },                    // it lets go the end of its ribbon
+            { "Fish_Pit_Cowrie", Brood },                    // it was sitting on its eggs
         };
 
         public static int Of(Thing t)

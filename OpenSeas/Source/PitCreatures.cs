@@ -851,7 +851,7 @@ namespace OpenSeas
                 case "Fish_Pit_WreckConger": return i == 0 ? "teeth" : "coils";
                 case "Fish_Pit_Krakenling": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_Kraken": return i == 0 ? "beak" : "arms";
-                case "Fish_Pit_PearlStar": return i == 0 ? "arms" : "arms";
+                case "Fish_Pit_PearlStar": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_Nautilus": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_CinderCrab": return i == 0 ? "mandibles" : "legs";
                 case "Fish_Pit_LavaNewt": return i == 0 ? "jaws" : "tail";

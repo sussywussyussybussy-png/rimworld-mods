@@ -9376,3 +9376,28 @@ def wreck_potoo(p, side):
             p.dot(s * 0.05, 0.17, 0.014, C('101820'))
         p.part([(-0.012, 0.21), (0, 0.24), (0.012, 0.21)], dark, rim=0.004)
 make('Fish_Pit_WreckWraith', wreck_potoo, 0.7)
+
+# ------------------------------------------------------------------ redesign 64 (9 Dec): the pearl beds
+def pearl_oystercatcher(p, side):
+    # an oystercatcher: a stocky black-and-white shorebird with a long straight blade of an orange-red bill for prising
+    # clams open, a red eye ringed orange, a white wing bar, pink stubs; this one's white is pearly
+    black, white, bill, legs, bar = C('1e1e22'), C('f2eee8'), C('e8582a'), C('e0a0a0'), C('e8e4dc')
+    if side:
+        stubs(p, [(-0.02, 0.12)], [(0.04, 0.115)], legs, (0.022, 0.045))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.19 - e, 0.1 - e, -0.05, 60), lambda e: ell(0.16, -0.06, 0.075 - e, 0.07 - e)], white,
+               lambda d, p: None)
+        p.part([(0.22, -0.1), (0.1, -0.13), (-0.1, -0.08), (-0.34, -0.03), (-0.22, 0.03), (0.0, 0.0), (0.1, 0.0), (0.22, -0.02)], black, rim=0.01)
+        p.line([(-0.2, -0.02), (0.0, -0.04)], bar, 5)
+        p.part([(0.2, -0.095), (0.46, -0.055), (0.46, -0.03), (0.2, -0.035)], bill, rim=0.0)
+        p.part(ell(0.17, -0.08, 0.02, 0.02), bill, rim=0.004)
+        p.dot(0.17, -0.08, 0.011, C('c01818'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], legs, (0.025, 0.025))
+        p.part([(-0.05, -0.16), (0, -0.3), (0.05, -0.16)], black, rim=0.01)
+        p.part(ell(0, -0.02, 0.11, 0.17), black, lambda d, p: [p.line([(s * 0.07, -0.1), (s * 0.08, 0.06)], bar, 5, d) for s in (-1, 1)], rim=0.014)
+        p.part(ell(0, 0.16, 0.07, 0.07), black, rim=0.012)
+        p.part([(-0.03, 0.2), (-0.012, 0.46), (0.012, 0.46), (0.03, 0.2)], bill, rim=0.0)
+        for s2 in (-1, 1):
+            p.dot(s2 * 0.045, 0.17, 0.016, bill)
+            p.dot(s2 * 0.045, 0.17, 0.009, C('c01818'))
+make('Fish_Pit_PearlStar', pearl_oystercatcher, 0.7)

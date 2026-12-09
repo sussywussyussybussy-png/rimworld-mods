@@ -4844,3 +4844,11 @@ All six kept, each the first of its kind; only ways. The krakenling inks and is 
 sperm whales ring a hurt one, heads out, and nurse it (Mend); the flamboyant cuttlefish's flesh is poison, and so is
 its bite (Venom); the kraken's arms close and hold (Grip); the humboldt squid pack flashes red and white (Dazzle); the
 colossal squid's way is the hunt.
+
+### Redesign 64 (9 Dec), the pearl beds
+
+The pearl starfish, a copy of the aurora starfish, is now the pearl oystercatcher: a stocky black-and-pearl shorebird
+whose knife of an orange-red bill cuts the giant clams open by day, and now and then swallows the pearl; the whole
+party goes up piping at anything strange (Alarm). It is out of the sea otter's diet; the otter cracks money cowries
+instead. The otter floats over to see what you have (Curious), the pearlfish backs into its clam (Shy), the nautilus
+draws in behind its hood (ShellUp), the oarfish lets go the end of its ribbon (Shed), the cowrie was on its eggs (Brood).

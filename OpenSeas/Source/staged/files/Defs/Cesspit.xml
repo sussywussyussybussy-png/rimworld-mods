@@ -6117,8 +6117,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PearlStar</defName>
-    <label>pearl starfish</label>
-    <description>A pale pink starfish that crawls over the pearl beds by day and opens the clams to eat them. Now and then one is found with a pearl inside it.\n\nFound nowhere but the cesspit. Its roe is pink and sweet.</description>
+    <label>pearl oystercatcher</label>
+    <description>A stocky shorebird, black above and pearly white below, with a red eye ringed orange and a long, straight orange-red bill flattened like a knife. By day little parties of them walk the rows of giant clams on the pearl beds, and when one finds a clam breathing open it stabs its bill in between the lips, cuts the muscle that shuts it, and eats; sometimes it swallows the pearl as well. They are never quiet: at anything strange the whole party goes up piping, loud enough to empty the beds.\n\nFound nowhere but the cesspit. Dark, rich meat; now and then a pearl in the crop.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PearlStar</texPath>
     </graphicData>

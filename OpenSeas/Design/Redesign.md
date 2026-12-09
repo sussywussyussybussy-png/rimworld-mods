@@ -413,6 +413,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - carrier shell (a sea snail that glues things onto its shell): lattice carrier shell (sponge cathedral)
 - desmostylus (a hippo-like grazer of the shallows): barnacle desmostylus (ship graveyard; the bath matron is the hippo, a different body)
 - potoo (a night bird that passes for a broken branch): wreck potoo (ship graveyard)
+- oystercatcher (a shorebird that cuts clams open): pearl oystercatcher (pearl beds)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -495,7 +496,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 (PitWays.cs) so that no two on a floor share them. The copies to remake, by the kind they copy:
 
 - shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp (done, redesign 60) are remade.
-- starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish, rust star are remade.
+- starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish (done, redesign 64), rust star are remade.
 - sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
@@ -546,7 +547,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the sponge cathedral (redesign 61, 9 Dec): lattice carrier shell (ShellUp; was the lattice crab, a copy of the coral-backed crab; a sea snail that glues glass sponge onto its shell), sea pig (Alarm), basket shrimp (Mend: the pair), glass octopus (Shy), deep angler (none: the hunt), glass rockfish (Spines)
 - [x] the ship graveyard (redesign 62, 9 Dec): barnacle desmostylus (Spines: the barnacles cut; was the barnacle turtle, a copy of the turtles), goliath grouper (Curious), shipworm (Brood), wreck conger (Grip), wreck potoo (Shy; was the wreck wraith, a ray), ghost net (none: its tangle, PitStings, is its way)
 - [x] the kraken's garden (redesign 63, 9 Dec; all kept, the first of their kinds): krakenling (Ink), sperm whale (Mend: the ring round a hurt one), flamboyant cuttlefish (Venom: poison flesh), kraken (Grip), colossal squid (none: the hunt), humboldt squid (Dazzle: the pack flashes)
-- [ ] the pearl beds: pearl starfish, sea otter, pearlfish, pearl nautilus, oarfish, money cowrie
+- [x] the pearl beds (redesign 64, 9 Dec): pearl oystercatcher (Alarm; was the pearl starfish, a copy of the aurora starfish; out of the sea otter's diet, the cowrie in its place), sea otter (Curious), pearlfish (Shy), pearl nautilus (ShellUp), oarfish (Shed: the end of its ribbon), money cowrie (Brood)
 - [ ] the prism caves: prism mantis shrimp, prism parrotfish, mandarinfish, comb jelly, glass squid, crystal jelly
 - [ ] the fossil bed: trilobite, feather star, cladoselache, mosasaur, xiphactinus, leedsichthys
 - [ ] the leviathan's road: bone sea scorpion, pilotfish, remora, leviathan, giant spider crab, black swallower
