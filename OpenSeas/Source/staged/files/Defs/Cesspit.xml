@@ -11011,6 +11011,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RollerCrab</defName>
+    <label>roller crab</label>
+    <description>A small round crab, cherry red and spotted all over in white like a skating dress, that goes about the drowned roller rink by day on its leg-tips so fast and so smoothly that it looks as if it is on wheels.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RollerCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DiscoBallJelly</defName>
+    <label>disco-ball jelly</label>
+    <description>A round silver jelly, silver as a mirrorball, with a bright light at its heart, that drifts high over the drowned roller rink by day, turning, slowly, throwing spots of light across the floor.\n\nFound nowhere but the cesspit. Light and fizzy; it tastes of a Saturday night. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DiscoBallJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OrganistSnail</defName>
+    <label>organist snail</label>
+    <description>A broad cream snail with a round polished shell the colour of bronze organ pipes, that sits by the drowned roller rink's organ by day and, very slowly, plays it.\n\nFound nowhere but the cesspit. Rich and steady; a little sweet. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrganistSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CouplesSkateSquid</defName>
+    <label>couples-skate squid</label>
+    <description>A pale lilac squid that comes out at night in the drowned roller rink, always in pairs, arm in arm, gliding round the floor the same way as everyone else, forever.\n\nFound nowhere but the cesspit. Soft and mild; best shared. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CouplesSkateSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SkateKeyCuttle</defName>
+    <label>skate-key cuttle</label>
+    <description>A small steel-grey cuttlefish banded in silver, the colour of an old skate key, that comes out at night in the drowned roller rink and tightens what is loose.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SkateKeyCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpeedSkateShark</defName>
+    <label>speed-skate shark</label>
+    <description>A long low shark, black, with bright yellow tips to its fins like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpeedSkateShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MirrorballWhale</defName>
+    <label>mirrorball whale</label>
+    <description>A vast silver whale spotted all over with little points of white light, as if it were covered in mirrors, very rarely in the drowned roller rink, turning slowly as it goes, so that the whole floor is full of moving spots of light, and everything on it is dancing whether it means to or not.\n\nFound nowhere but the cesspit. Bright and very tender; it tastes of the last dance. Found nowhere but the drowned roller rink, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorballWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -17954,4 +18038,79 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 860: the drowned roller rink (PitRink) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkateHire</defName>
+    <label>skate-hire counter</label>
+    <description>A low wooden counter with a hatch in it and a painted sign, SKATE HIRE, and behind it rows of pigeonholes, each with a pair of old roller skates in it, laces knotted together, and a size chalked under it. Some of the pigeonholes are empty.\n\nA diver who waits at it a moment is handed a pair across the counter. A different pair for every diver; the colony keeps the ones it has been handed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkateHire</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitRinkSkates</defName>
+    <label>pair of rink skates</label>
+    <description>A pair of old leather roller skates from the drowned roller rink, laced together, the wheels still turning sweetly, wet through and somehow not rusted. Somebody's name is inked inside the tongue. They fit, more or less, whoever tries them.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRinkSkates</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Mass>1.2</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LacedUp</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>laced up</label>
+        <description>A skate-hire counter in a drowned roller rink handed me a pair of skates with somebody else's name inside, and they fit. I went once round the rink. The organ was playing. I had forgotten I could do that.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Rink</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitRinkMaple</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_SkateHire</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Rink</defName>
+    <label>the drowned roller rink</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Rink</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

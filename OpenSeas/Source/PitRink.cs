@@ -1,0 +1,107 @@
+// THE DROWNED ROLLER RINK (round 860), a stratum below the unbottom. A roller rink sunk whole: an oval of pale maple
+// boards gone soft and silvery (OS_PitRinkMaple), a rail worn smooth by hands, a mirrorball hanging dark from the
+// roof, a rink organ with its pipes full of sea, and here and there a skate-hire counter with pairs of old skates in
+// pigeonholes behind it (OS_PitFeature_SkateHire). By day roller crabs go about on their leg-tips as if on wheels,
+// disco-ball jellies turn overhead and organist snails play the organ, very slowly; at night couples-skate squid go
+// round arm in arm, skate-key cuttles tighten what is loose, and the speed-skate shark hunts the floor in circles.
+// Very rarely the mirrorball whale turns over the rink, and everything on the floor is dancing.
+//  - SKATE HIRE (round 860). A diver who waits at a skate-hire counter (within Reach) CounterLooks looks is handed
+//    a pair of skates across it, once a dive each (skatesFor): one of Pairs, one the colony has not been handed yet if
+//    any (PitLog.skatesHired), with the name of whoever wore them last inked inside the tongue (OS_PitRinkSkates, new
+//    art). They lace up and go once round the rink. OS_PitThought_LacedUp (+2). ErrorOnce 81224187 (PitHunt).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitRink
+    {
+        public const string Key = "Rink", CounterDef = "OS_PitFeature_SkateHire", Floor = "OS_PitRinkMaple", WhaleDef = "Fish_Pit_MirrorballWhale";
+        public const string SkatesDef = "OS_PitRinkSkates";
+        public const float Reach = 1.5f;
+        public const int CounterLooks = 2;
+
+        // The pairs: "size and name inside|what they are like".
+        public static readonly string[] Pairs =
+        {
+            "size 2, Little Bea|tiny white boots with pink pompoms on the laces, the toes scuffed grey from a great many falls",
+            "size 4, Dotty|white boots with red wheels, a darned place on one heel, and a sweet wrapper still in the toe",
+            "size 5, Mags & Tom|one pair between two names, the leather worn through where two people took turns",
+            "size 6, Sister Agnes|plain black boots, very well kept, the wheels oiled, laced in a double knot",
+            "size 7, the Flash|red racing boots with a lightning bolt painted down each side, the paint almost gone",
+            "size 7, Ivy|cream boots with a little bell sewn on each lace that still rings, under the water",
+            "size 8, Mr. Pettigrew|brown brogues somebody bolted to a skate plate, very carefully, with a spanner",
+            "size 8, Ruth|white boots with the laces swapped for ribbons, blue on the left and green on the right",
+            "size 9, Big Lenny|enormous black boots, the plates bent from carrying a great deal of weight very gracefully",
+            "size 9, Coach|grey boots with a whistle on a string tied to one of them, and the whistle still works",
+            "size 10, Fergus|boots with a hole worn in one toe from braking the wrong way for years",
+            "size 3, nobody's|a pair with no name inside at all, very new, as if waiting for somebody who has not been born",
+            "size 6, Rosa|gold-painted boots for the couples' skate, a little paper heart pinned inside one",
+            "size 11, the Organist|boots that have hardly been skated in at all, from a person who was always at the organ",
+            "size 5, June|white boots with a birthday badge pinned to the laces, the number worn off",
+            "size 0, the Mirrorball|boots made entirely of little square mirrors, which nobody could ever have worn",
+        };
+        public static string Pair(int i) { string s = Pairs[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Like(int i) { string s = Pairs[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
+            if (def == null) return;
+            List<Thing> counters = map.listerThings.ThingsOfDef(def);
+            if (counters.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.skatesFor.Contains(p.thingIDNumber)) continue;
+                Thing c = Near(counters, p.Position, Reach);
+                if (c == null) { mem.counterNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.counterNear.TryGetValue(p.thingIDNumber, out n);
+                mem.counterNear[p.thingIDNumber] = ++n;
+                if (n < CounterLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*what size?*", 3f); continue; }
+                mem.counterNear.Remove(p.thingIDNumber);
+                mem.skatesFor.Add(p.thingIDNumber);
+                Hire(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- skate hire (round 860)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Pairs.Length; i++) if (log == null || !log.skatesHired.Contains(Pair(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Pairs.Length);
+        }
+
+        static void Hire(Pawn p, Thing counter, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.skatesHired.Contains(Pair(i));
+            if (isNew) log.skatesHired.Add(Pair(i));
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(SkatesDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            PitThoughts.Give(p, "OS_PitThought_LacedUp");
+            MoteMaker.ThrowText(counter.DrawPos, map, "*" + Pair(i) + "*", 4f);
+            Messages.Message(p.LabelShort + " waited at the skate-hire counter of the drowned roller rink, and after a while a pair of skates was pushed across it through the hatch, though nobody was behind it: " + Pair(i) + ", " + Like(i) + ". They fitted. " + p.LabelShort + " laced them up and went once round the rink, slowly, holding the rail, and somewhere the organ started up." + (isNew ? " (" + log.skatesHired.Count + " of " + Pairs.Length + " pairs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

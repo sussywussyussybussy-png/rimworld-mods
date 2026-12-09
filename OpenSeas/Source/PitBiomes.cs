@@ -213,6 +213,8 @@ namespace OpenSeas
                 A("Fish_Pit_TripodCrab", "Fish_Pit_FlashbulbJelly", "Fish_Pit_SepiaSnail"), A("Fish_Pit_NegativeSquid", "Fish_Pit_DarkroomCuttle", "Fish_Pit_ShutterShark")),
             new PitBiome(9, -1, "Hotel", "the drowned grand hotel", "A grand hotel, sunk whole: red and gold lobby carpet worn to the threads, marble pillars, potted palms gone soft and swaying, a revolving door that still turns by itself, and mahogany front desks, each with a brass bell and a board of room keys on hooks behind it. Corridors go off into the dark, lined with numbered doors, and every one of them is locked, and behind some of them, somebody is moving about.",
                 A("Fish_Pit_BellhopCrab", "Fish_Pit_RoomServiceJelly", "Fish_Pit_DoormanSnail"), A("Fish_Pit_SleepwalkerSquid", "Fish_Pit_ChambermaidCuttle", "Fish_Pit_DoNotDisturbShark")),
+            new PitBiome(9, -1, "Rink", "the drowned roller rink", "A roller rink, sunk whole: an oval of pale maple boards gone soft and silvery, a low rail all the way round worn smooth by hands, a mirrorball hanging dark from the roof, a rink organ against one wall with its pipes full of sea, and skate-hire counters with pairs of old skates in pigeonholes behind them, laces trailing. Now and then, somewhere, a wheel turns, and you hear it go all the way round.",
+                A("Fish_Pit_RollerCrab", "Fish_Pit_DiscoBallJelly", "Fish_Pit_OrganistSnail"), A("Fish_Pit_CouplesSkateSquid", "Fish_Pit_SkateKeyCuttle", "Fish_Pit_SpeedSkateShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -395,6 +397,7 @@ namespace OpenSeas
             { "Bakery", "Fish_Pit_WeddingCakeWhale" },
             { "Studio", "Fish_Pit_SepiaWhale" },
             { "Hotel", "Fish_Pit_HoneymoonWhale" },
+            { "Rink", "Fish_Pit_MirrorballWhale" },
         };
 
         // The rare visitor of this place, or null.

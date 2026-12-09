@@ -182,7 +182,7 @@ What it means for the build:
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), the drowned grand hotel
     (850, built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab;
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
-    and next **the drowned roller rink** (860: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
+    and next **the drowned roller rink** (860, being built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; still to come: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
     roller crabs on little wheels, disco-ball jellies and the organist snail by day; by night skate-key eels, couples-skate seahorses and the speed-skate
     shark, which hunts in circles; the mirrorball whale, rare; ideas: hire a pair of skates (divers move faster), the couples' skate, the hokey-cokey,
     the organ plays a diver's song, a rink-side snack bar, finished at 869 with the last skate, lights down).
@@ -980,6 +980,7 @@ What it means for the build:
 - - Lost luggage: a bellhop crab drags a trunk of a dead colonist's things; the finale at 859 when all 16 keys are held: check-out at the desk, the bill (paid in keys), and a gift for home (a bell for the colony's own table that summons a meal once a day).
 - - The finale at 859: all 16 keys held, check-out at the front desk: the hotel's bill, the shark and every hunter stand down, and a gift for home: a brass service bell for the colony that rings up a meal once a day.
 - - Next stratum, 860: the drowned roller rink: hire a pair of skates, the couples' skate, the hokey-cokey, the speed-skate shark hunting in circles, the mirrorball whale.
+- - The couples' skate (two divers arm in arm round the rink); the hokey-cokey (every diver on the floor turns round); the organ plays a diver's song; the skate-key cuttle tightens a diver's gear; the speed-skate shark hunts in circles; the mirrorball whale makes everyone dance; the finale at 869 with the last skate, lights down.
 
 ## Done
 
@@ -2637,3 +2638,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 859, check-out
 - 859: check-out, the hotel finished: with all 16 room keys held, the night manager (a silver grouper in a tailcoat) presents the bill, paid in keys; every hunt ends and the hotel hunts no more; +6/+3; the bell from the desk for home (new art), which rings every evening and dinner is served.
+
+### Round 860, the drowned roller rink
+- 860: a new stratum, the drowned roller rink: a maple floor, skate-hire counters (new art), seven creatures with art (roller crab, disco-ball jelly, organist snail; couples-skate squid, skate-key cuttle, the speed-skate shark; the mirrorball whale); a diver who waits at a counter is handed a pair of skates (16 pairs, each with a name inside; new art), +2.

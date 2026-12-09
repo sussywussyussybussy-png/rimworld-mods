@@ -1853,6 +1853,16 @@ DO_NOT_DISTURB_SHARK = dict(skin=C('6a7078'), belly=C('c8ccd2'), tips=C('b82020'
 HONEYMOON_WHALE = dict(skin=C('f0c0c8'), belly=C('fff0f2'), mottle=C('e8a0b0'))
 SCALE['Fish_Pit_HoneymoonWhale'] = 0.6
 
+# ---- the drowned roller rink (round 860)
+ROLLER_CRAB = dict(shell=C('c41e3a'), leg=C('7a1020'), knobbed=False, mottle=C('f4f4f4'))
+DISCO_BALL_JELLY = dict(bell=C('d0d4dc', 210), thread=C('b8c0cc', 150), arm=C('eef2f8', 170), canal=C('9aa4b4'), gonad=C('f8f8ff'), core=C('ffffff'))
+ORGANIST_SNAIL = dict(shell=C('a8743c'), foot=C('e8dcc0'), band=C('f0e4c8'))
+COUPLES_SKATE_SQUID = dict(mantle=C('c8b0dc'), arm=C('b098c8'), eye=C('5a4a6a'))
+SKATE_KEY_CUTTLE = dict(body=C('5a6068'), band=C('c8ccd4'), fin=C('e0e4ea', 220))
+SPEED_SKATE_SHARK = dict(skin=C('1e1e24'), belly=C('3a3a44'), tips=C('f0c828'))
+MIRRORBALL_WHALE = dict(skin=C('b8c0cc'), belly=C('eef2f8'), mottle=C('ffffff'))
+SCALE['Fish_Pit_MirrorballWhale'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2300,6 +2310,13 @@ ALL = {
     'Fish_Pit_ChambermaidCuttle': (lambda p: cuttle_top(p, **CHAMBERMAID_CUTTLE), lambda p: cuttle_side(p, **CHAMBERMAID_CUTTLE)),
     'Fish_Pit_DoNotDisturbShark': (lambda p: shark_top(p, **DO_NOT_DISTURB_SHARK), lambda p: shark_side(p, **DO_NOT_DISTURB_SHARK)),
     'Fish_Pit_HoneymoonWhale': (lambda p: mourningwhale_top(p, **HONEYMOON_WHALE), lambda p: mourningwhale_side(p, **HONEYMOON_WHALE)),
+    'Fish_Pit_RollerCrab': (lambda p: coralback_top(p, **ROLLER_CRAB), None),
+    'Fish_Pit_DiscoBallJelly': (lambda p: lanternjelly_top(p, **DISCO_BALL_JELLY), lambda p: lanternjelly_side(p, **DISCO_BALL_JELLY)),
+    'Fish_Pit_OrganistSnail': (lambda p: snail_top(p, **ORGANIST_SNAIL), lambda p: snail_side(p, **ORGANIST_SNAIL)),
+    'Fish_Pit_CouplesSkateSquid': (lambda p: squid_top(p, **COUPLES_SKATE_SQUID), lambda p: squid_side(p, **COUPLES_SKATE_SQUID)),
+    'Fish_Pit_SkateKeyCuttle': (lambda p: cuttle_top(p, **SKATE_KEY_CUTTLE), lambda p: cuttle_side(p, **SKATE_KEY_CUTTLE)),
+    'Fish_Pit_SpeedSkateShark': (lambda p: shark_top(p, **SPEED_SKATE_SHARK), lambda p: shark_side(p, **SPEED_SKATE_SHARK)),
+    'Fish_Pit_MirrorballWhale': (lambda p: mourningwhale_top(p, **MIRRORBALL_WHALE), lambda p: mourningwhale_side(p, **MIRRORBALL_WHALE)),
 }
 
 def render(name):
