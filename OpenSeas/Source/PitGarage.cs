@@ -42,6 +42,10 @@
 //    OS_PitThought_JobDone, and they count as having done one, servicedBy, so they can take the annual test). And the
 //    tow-truck shark is left behind at the garage: every tow-truck shark on the layer stops hunting (RecoverFromState).
 //    ErrorOnce 81224282.
+//  - Checking the level (round 1018). A dipstick eel within DipReach of a standing diver, once a dive each diver
+//    (dipstickedBy), slides in beside them and checks their levels like an engine's oil: food, rest and recreation. If
+//    the lowest is under DipMin it tops that one up by DipTopUp and says so; if not, it reads them out as between MIN and
+//    MAX, which is reassuring. A mote either way.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -68,6 +72,8 @@ namespace OpenSeas
         public const float GoggleReach = 4f, GoggleSight = 0.45f, GoggleNotice = 14f;
         public const int TestLooks = 2;
         public const float TestBase = 0.55f, TestPerLevel = 0.04f;
+        public const string DipDef = "Fish_Pit_DipstickEel";
+        public const float DipReach = 1.9f, DipMin = 0.3f, DipTopUp = 0.25f;
         public static readonly string[] TestItems = { "lights", "brakes", "tyres", "steering", "horn", "wipers" };
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
@@ -105,6 +111,7 @@ namespace OpenSeas
             if (!mem.floatedUp) FloatUp(map, mem);
             TowAway(map, mem);
             if (!mem.charabancSeen) Outing(map, mem);
+            Dipstick(map, mem);
             if (!mem.gogglesShone && PitBiomes.NightNow()) GogglesShine(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
@@ -123,6 +130,36 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- checking the level (round 1018)
+        static void Dipstick(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.needs == null || mem.dipstickedBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, DipDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, DipReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.dipstickedBy.Add(p.thingIDNumber);
+                Need low = null; string what = null;
+                if (p.needs.food != null) { low = p.needs.food; what = "food"; }
+                if (p.needs.rest != null && (low == null || p.needs.rest.CurLevel < low.CurLevel)) { low = p.needs.rest; what = "rest"; }
+                if (p.needs.joy != null && (low == null || p.needs.joy.CurLevel < low.CurLevel)) { low = p.needs.joy; what = "recreation"; }
+                if (low == null) continue;
+                if (low.CurLevel < DipMin)
+                {
+                    low.CurLevel += DipTopUp;
+                    MoteMaker.ThrowText(e.DrawPos, map, "*below MIN: topped up*", 4f);
+                    Messages.Message("A dipstick eel slid in beside " + p.LabelShort + " in the drowned motor garage and checked their levels the way a mechanic checks the oil, out, wipe, in, out again, and held itself up to the light: " + what + " below MIN. It went away and came back and topped them up, a little, and checked again. Better.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else
+                {
+                    MoteMaker.ThrowText(e.DrawPos, map, "*between MIN and MAX*", 4f);
+                }
             }
         }
 
