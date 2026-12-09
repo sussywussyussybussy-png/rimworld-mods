@@ -469,9 +469,41 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 
 Floors already mixed (fewer than 5 of the old classes), checked last for single look-alikes:
 
-- [ ] the drowned garden: coral-eye snapper, weed sprite, velvet ray, sleepy grouper, moon cuttlefish, firefly squid
-- [ ] the blazing reef: coral-backed crab, mimic octopus, clown triggerfish, night moray, reef prowler, bobbit worm
-- [ ] the kelp cathedral: kelp seal, helicoprion, garibaldi, kelp dragon, wolf eel, horn shark
+The plan for these (redesign 49, 9 Dec, from the look-alike audit re-run that day). The first floor a kind appears on
+keeps it; a later floor's copy of it (same body, attacks and behaviour) is remade like a themed floor's creature, and
+a real animal of a different species is kept but given ways and attacks of its own. Kept creatures get ways
+(PitWays.cs) so that no two on a floor share them. The copies to remake, by the kind they copy:
+
+- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp, brimstone shrimp, brine shrimp are remade.
+- starfish: aurora starfish keeps; mirror starfish, pearl starfish, rust star are remade.
+- sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
+- small lit squid in shoals: firefly squid keeps; glimmer squid, glass squid are remade.
+- cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid, prism cuttlefish are remade.
+- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble, cinder, brine, lattice,
+  crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
+  turnkey crab are remade.
+- turtles: frostshell, leatherback and archelon keep; barnacle turtle, archivist turtle are remade.
+- hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
+  shark are remade.
+- rays (12): velvet, frost, obsidian keep; gargoyle ray, wreck wraith, sky ray, brine skater, reflection are remade.
+- jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
+  keep; veil, sulphur bell, heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
+- eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
+  vein, storm, stair, marrow, vent, starless eel are remade where they copy one of those.
+- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
+  escapologist are remade; the krakenling stays (the kraken's young).
+- whales: cloud whale (a mourning whale in white) is remade.
+- sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm, unbottom wyrm are
+  remade.
+- sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade.
+- the rest, one each: bone sea scorpion (copies the ironclaw), page louse (the ember isopod), maw newt (the lava
+  newt), clapper fish and corpuscle (the ocean sunfish), glass snail and footlight snail (the conches), light-eater
+  (the sea slugs), mosaic fish and jewelfish (the shoaling fish).
+
+
+- [x] the drowned garden (redesign 49, 9 Dec; all kept, the first of their kinds): coral-eye snapper (Alarm), weed sprite (Shy), velvet ray (Ink: a silt cloud), sleepy grouper (Grip), moon cuttlefish (Dazzle), firefly squid (Curious)
+- [x] the blazing reef (redesign 49; all kept): coral-backed crab (ShellUp), mimic octopus (Ink), clown triggerfish (Spines), night moray (Grip), reef prowler (none: the hunt is its way), bobbit worm (Venom)
+- [x] the kelp cathedral (redesign 49; all kept): kelp seal (Curious), helicoprion (Grip), garibaldi (Alarm), kelp dragon (Shy), wolf eel (Mend: pairs for life), horn shark (Spines)
 - [ ] the ice grotto: frostshell turtle, tusk whale, harp seal, frost krill, dunkleosteus, snow crab
 - [ ] the glass forest: mirror gar, bellfish, hollow cod, shard pike, ghost shrimp, flashlightfish
 - [ ] the sunken city: cobble crab, archelon, sergeant major, lamplighter octopus, gargoyle ray, spanish dancer

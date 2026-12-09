@@ -389,6 +389,29 @@ namespace OpenSeas
             { "Fish_Pit_CooingEel", Alarm },                 // a loon wails and the loons wail back
             { "Fish_Pit_BasketCuttle", Shy },                // a pika keeps away
             { "Fish_Pit_PeregrineShark", Grip },             // a marten's teeth hold
+            // redesign 49 (9 Dec): the first three mixed floors hold only the first of each kind (the snapper, the
+            // grouper, the moon cuttlefish, the reef prowler, the kelp seal...), so none is remade; each gets ways of
+            // its own instead. The reef prowler has none: hunting on sight is its way.
+            // the drowned garden
+            { "Fish_Pit_CoralEyeSnapper", Alarm },           // it sees you first, and the shoal goes
+            { "Fish_Pit_WeedSprite", Shy },                  // the flock keeps to the weed
+            { "Fish_Pit_VelvetRay", Ink },                   // a cloud of silt, and the cushion is gone
+            { "Fish_Pit_SleepyGrouper", Grip },              // it wakes to swallow, and holds
+            { "Fish_Pit_MoonCuttle", Dazzle },               // the bands ripple and the eye is lost in them
+            { "Fish_Pit_FireflySquid", Curious },            // the blue lights come round the diver's lamp
+            // the blazing reef
+            { "Fish_Pit_CoralbackCrab", ShellUp },           // down under its own reef
+            { "Fish_Pit_MimicOctopus", Ink },                // ink, and it is a flatfish somewhere else
+            { "Fish_Pit_ClownTrigger", Spines },             // the trigger spine, locked up
+            { "Fish_Pit_NightMoray", Grip },                 // a moray does not let go
+            { "Fish_Pit_BobbitWorm", Venom },                // the jaws carry a venom that stills a fish
+            // the kelp cathedral
+            { "Fish_Pit_KelpSeal", Curious },                // comes to look at a diver, nose to mask
+            { "Fish_Pit_Helicoprion", Grip },                // the whorl rolls a thing in
+            { "Fish_Pit_Garibaldi", Alarm },                 // thumps at a diver on its patch, and the others go
+            { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
+            { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
+            { "Fish_Pit_HornShark", Spines },                // the horns on its fins
         };
 
         public static int Of(Thing t)

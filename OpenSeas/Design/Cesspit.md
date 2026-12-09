@@ -4704,3 +4704,12 @@ The drowned canal lock's crab, jelly, snail, eel, cuttle, shark and whale were t
 ### Redesign 48 (9 Dec), the drowned pigeon loft made over
 
 The drowned pigeon loft's crab, jelly, snail, eel, cuttle, shark and whale were the same seven bodies as every other floor, so they are now seven new kinds, and none of them a pigeon. The grit hawfinch sorts the grit pan a grain at a time with its great beak, and a diver who watches is quick at the corn; it comes to look. The down eider brushes a diver all over with its down, and they sleep the way the birds do; eiders tend each other. The ring-tailed lemur sits on the landing board and lets itself be picked up the way a fancier picks up a bird to ring it; hurt, it waves a stink. The cooing loon wails low and long in the dark, the call that brings the stragglers home; startled, every loon wails back. The basket pika gathers the spilt corn into neat heaps like a packed basket; it keeps away. The peregrine pine marten, the loft-raider, is the hunter. Very rarely the homing dodo, the great flightless pigeon of the old world, walks home. The loft's features stop at round 1114 (the call home): when the cesspit rounds resume at 1115, the basket pika, the peregrine pine marten and the homing dodo are the kinds to write them for. The defNames are unchanged.
+
+### Redesign 49 (9 Dec), the first mixed floors
+
+The look-alike audit was run again over the 47 mixed floors (Redesign.md has the plan: the first floor a kind appears
+on keeps it, later copies are remade). The drowned garden, the blazing reef and the kelp cathedral hold only the first
+of each kind, so nothing on them is remade; each creature gets ways of its own instead (PitWays.cs): the velvet ray
+leaves a silt cloud, the moon cuttlefish dazzles, the firefly squid come round a diver's lamp, the mimic octopus inks,
+the triggerfish locks its spine, the bobbit worm's jaws carry venom, the kelp seal comes to look, wolf eels tend each
+other, the horn shark's horns stab. No art changes.
