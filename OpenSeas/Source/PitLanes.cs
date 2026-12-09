@@ -1,0 +1,101 @@
+// THE DROWNED BOWLING ALLEY (round 970), a stratum below the unbottom. A bowling alley sunk whole: long maple lanes gone
+// dull under the water (OS_PitLanesMaple), gutters either side, pins still standing at the far ends, a ball return, racks
+// of balls, hired shoes in pigeonholes, and over every lane a scoreboard with an unfinished game chalked on it
+// (OS_PitFeature_BowlingLane). By day tenpin crabs, ball snails and shoe jellies; at night gutter eels, score cuttles
+// banded like chalk, and the strike shark, which hunts. Very rarely the perfect-game whale, maple-pale, spotted red.
+//  - THE LAST FRAME (round 970). A diver who stands at the head of a lane (within Reach) LaneLooks looks, once a dive each
+//    (bowledBy), finds a ball on the approach and an unfinished game on the scoreboard over it, one of Games, one the
+//    colony has not finished yet if any (PitLog.gamesFinished), and bowls the last frame of it, the frame the water
+//    stopped, and gets whoever it was what they needed. FrameJoy recreation and OS_PitThought_LastFrame (+3).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace OpenSeas
+{
+    public static class PitLanes
+    {
+        public const string Key = "Lanes", LaneDef = "OS_PitFeature_BowlingLane", Floor = "OS_PitLanesMaple", WhaleDef = "Fish_Pit_PerfectGameWhale";
+        public const float Reach = 2f, FrameJoy = 0.15f;
+        public const int LaneLooks = 2;
+
+        // "whose game|what they needed in the last frame": sixteen games the water stopped.
+        public static readonly string[] Games =
+        {
+            "the Tuesday ladies' league final|a spare, to beat the postmen's wives by one pin",
+            "two old brothers who had bowled each other every Friday for fifty years|a strike, for the elder to win at last, once",
+            "a boy on his twelfth birthday|anything over a hundred, for the first time",
+            "the fire station against the police|seven pins, for the fire station, who had never won",
+            "a couple on their first evening out|nothing at all; they had stopped keeping score an hour before",
+            "the alley's own owner, bowling alone after closing|the perfect game, which he was two frames from",
+            "a grandmother who had never bowled before|to knock down one pin, any pin",
+            "the night shift from the gasworks|a spare, so the loser would buy the chips",
+            "a girl who bowled left-handed and was told not to|a strike, left-handed, in front of everybody",
+            "the vicar and the publican|a tie, which is what they had both secretly hoped for",
+            "a team of four sisters in matching shirts|the split, the seven-ten, which no sister had ever made",
+            "a sailor home on leave|a turkey, three strikes running, to tell the ship about",
+            "the school team against the teachers|nine pins, and the headmaster said he would let them off homework for a week",
+            "a man bowling for his late wife, as she always had|her average, exactly, to the pin",
+            "the champion of the county, going for the record|a strike, and the record was his",
+            "the last game of the night the water came|nobody knows: the scoreboard was wiped clean, all but the name, and the name is rubbed out too"
+        };
+
+        public static string Whose(int i) { string s = Games[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Needed(int i) { string s = Games[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LaneDef);
+            if (def == null) return;
+            List<Thing> lanes = map.listerThings.ThingsOfDef(def);
+            if (lanes.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(lanes, p.Position, Reach);
+                if (t == null) { mem.laneNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.laneNear.TryGetValue(p.thingIDNumber, out n);
+                mem.laneNear[p.thingIDNumber] = ++n;
+                if (n < LaneLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*chalk squeaks*", 3f); continue; }
+                mem.laneNear.Remove(p.thingIDNumber);
+                mem.bowledBy.Add(p.thingIDNumber);
+                Bowl(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the last frame (round 970)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Games.Length; i++) if (log == null || !log.gamesFinished.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Games.Length);
+        }
+
+        static void Bowl(Pawn p, Thing lane, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.gamesFinished.Contains(Whose(i));
+            if (isNew) log.gamesFinished.Add(Whose(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FrameJoy;
+            PitThoughts.Give(p, "OS_PitThought_LastFrame");
+            MoteMaker.ThrowText(lane.DrawPos, map, "*CRASH*", 5f);
+            Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

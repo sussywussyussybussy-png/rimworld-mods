@@ -204,10 +204,10 @@ What it means for the build:
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
     the drowned pawnshop (960, built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille, which what hunts a diver at the counter bites instead; 962 the broker's eye, the broker shark pricing a diver by what they have on them and hardly looking at one worth too little; 963 the ledger snail, which shows what became of the one who pawned a thing; 964 by candle-end, a tallow cuttle showing the coins nobody ever stooped for; 965 the back room, where the broker kept what he redeemed himself for its owners; 966 the three balls, three jellies juggling and everything stopping to watch; 967 in pawn, a ticket crab sending a hunter off to wait at the counter; 968 the pledge whale, in whose wake every diver redeems a pledge;
     finished in 969 with the last pledge, the broker's own keys, redeemed, and the bell over the door ringing sixteen times, and the keys for home, which lock up every night and now and then find money left on the hook), and next
-    **the drowned bowling alley** (970, to build, `PitLanes.cs`: long polished lanes gone dull under the water, pins still standing at
+    **the drowned bowling alley** (970, being built, `PitLanes.cs`; 970 the last frame of a game the water stopped, bowled at last for whoever was playing; still to come: long polished lanes gone dull under the water, pins still standing at
     the far ends, a ball return, racks of balls, shoes in pigeonholes, and over every lane a scoreboard with an unfinished game chalked
     on it; by day pin crabs, ball snails and shoe jellies; by night gutter eels, chalk cuttles, and the strike shark, which hunts; very
-    rarely the perfect-game whale. Ideas: sixteen unfinished games, the last frame bowled at last; the gutter, which a hunter knocked
+    rarely the perfect-game whale. Ideas: the gutter, which a hunter knocked
     into slides away down; a strike that scatters everything near the pins; the ball return that brings back what was lost; the
     scoreboard, which chalks up the colony; the shoe jellies; the strike shark; the perfect-game whale; finished at 979 when all sixteen
     games are finished, with something from the lanes for home).
@@ -1223,6 +1223,8 @@ What it means for the build:
 - The whale's own pledge: a ticket tied round the pledge whale's flipper; whoever reads it learns the whale itself was pawned once, by the sea, and never redeemed.
 - Bowling at home: the keys, the fire bell and the little figures could one day be set out together in a little museum room, with a mood for the whole collection.
 - The alley's lost-and-found: one odd bowling shoe from every stratum above, each with a story.
+- The pinsetter: a machine behind the pins that resets them; a diver who mends it makes every pin crab on the layer stand up in rows, out of the way.
+- Hired shoes: a diver who puts on a pair from the pigeonholes moves quietly on the lanes, and the strike shark cannot hear them coming.
 
 ## Done
 
@@ -3339,4 +3341,20 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Every GiftDays (15) days, GiftMin to GiftMax (20 to 60) silver is left beside them.
   - Its inspect string counts both. ErrorOnce 81224248.
 - Next, round 970: the drowned bowling alley is named and planned in the backlog and in Part 8.
+- Not tested in the game.
+
+### Round 970, the drowned bowling alley, the last frame
+- A new stratum, **the drowned bowling alley** (`PitLanes.cs`).
+- The layer:
+  - A new floor, OS_PitLanesMaple, and a PitBiome with the perfect-game whale as its rare.
+  - A feature, OS_PitFeature_BowlingLane (drawSize 2, 3 a layer, art 'BowlingLane' in three variants: maple boards, gutters, ten pins, a ball, a scoreboard with the last frame empty).
+  - A GenStepDef and MapGeneratorDef, OS_CesspitLayer9_Lanes.
+  - A PitHunt tick hook (ErrorOnce 81224249).
+- Seven creatures, with art:
+  - By day: tenpin crab, ball snail, shoe jelly.
+  - By night: gutter eel, score cuttle, strike shark (hunts, 3/7).
+  - Rare: perfect-game whale.
+  - Pin crab and chalk cuttle were already taken by the tailor's stratum, so these are tenpin crab and score cuttle.
+  - Four descriptions were fixed to match the art.
+- The last frame: a diver at a lane for LaneLooks (2) looks, once a dive each (mem.laneNear and bowledBy), bowls the last frame of one of 16 Games, preferring ones the colony has not finished yet (PitLog.gamesFinished). They get FrameJoy and OS_PitThought_LastFrame (+3), and the count of 16 shows.
 - Not tested in the game.

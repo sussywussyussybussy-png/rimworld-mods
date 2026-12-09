@@ -229,6 +229,8 @@ namespace OpenSeas
         public List<int> likenessUsed = new List<int>();                        // round 942: likeness cuttles that have taken a diver's face, this dive
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
+        public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
+        public List<int> bowledBy = new List<int>();                            // divers who have bowled a last frame, this dive
         public Dictionary<int, int> pawnNear = new Dictionary<int, int>();      // round 960: diver -> looks at the pawnshop counter
         public Dictionary<int, int> grilleBit = new Dictionary<int, int>();     // round 961: hunter -> tick it last bit the pawnshop grille
         public List<int> brokerValued = new List<int>();                        // round 962: divers the broker shark has priced, this dive
@@ -770,6 +772,10 @@ namespace OpenSeas
             if (pressNear == null) pressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref figureNear, "osFigureNear", LookMode.Value, LookMode.Value);
             if (figureNear == null) figureNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref laneNear, "osLaneNear", LookMode.Value, LookMode.Value);
+            if (laneNear == null) laneNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref bowledBy, "osBowledBy", LookMode.Value);
+            if (bowledBy == null) bowledBy = new List<int>();
             Scribe_Collections.Look(ref pawnNear, "osPawnNear", LookMode.Value, LookMode.Value);
             if (pawnNear == null) pawnNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref redeemedBy, "osRedeemedBy", LookMode.Value);

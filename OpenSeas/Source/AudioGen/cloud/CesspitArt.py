@@ -1776,6 +1776,39 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 84 + rnd.randint(0, 168); y = 60 + rnd.randint(0, 44)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=green + (220,))                                           # verdigris
+    elif kind == 'BowlingLane':
+        # round 970: the head of a bowling lane seen from above and behind, narrowing away: pale maple boards with arrows,
+        # a gutter either side, ten pins in a triangle at the far end, a black ball on the near approach, and over it a
+        # little scoreboard with a game chalked on it, the last frame empty
+        cx = 100 + rnd.randint(-3, 3)
+        maple = rnd.choice([(214, 180, 130), (204, 170, 120), (222, 190, 140)])
+        d.polygon([(cx - 70, 196), (cx + 70, 196), (cx + 34, 40), (cx - 34, 40)], fill=(60, 60, 66, 255), outline=OUTLINE)   # gutters
+        d.polygon([(cx - 56, 196), (cx + 56, 196), (cx + 26, 40), (cx - 26, 40)], fill=maple + (255,), outline=OUTLINE)       # the lane
+        for k in range(9):
+            fx = cx - 50 + k * 12.5
+            d.line([(fx, 196), (cx - 24 + k * 6, 40)], fill=(190, 156, 108, 255), width=1)                     # boards
+        for k in range(5):
+            ax = cx - 20 + k * 10
+            d.polygon([(ax, 128), (ax - 3, 136), (ax + 3, 136)], fill=(150, 60, 50, 255))                       # arrows
+        pins = [(0, 0), (-5, -7), (5, -7), (-10, -14), (0, -14), (10, -14), (-15, -21), (-5, -21), (5, -21), (15, -21)]
+        for (px, py) in pins:
+            x = cx + px; y = 70 + py
+            d.ellipse([x - 3, y - 6, x + 3, y + 4], fill=(244, 240, 232, 255), outline=OUTLINE)                  # a pin
+            d.line([(x - 2, y - 3), (x + 2, y - 3)], fill=(200, 40, 34, 255), width=1)
+        d.ellipse([cx - 14, 160, cx + 14, 188], fill=(26, 26, 32, 255), outline=OUTLINE, width=3)                  # the ball
+        for (hx, hy) in ((-4, 168), (4, 168), (0, 176)):
+            d.ellipse([cx + hx - 2, hy - 2, cx + hx + 2, hy + 2], fill=(70, 70, 80, 255))
+        d.ellipse([cx - 9, 164, cx - 4, 168], fill=(120, 120, 140, 255))
+        d.rectangle([cx - 46, 4, cx + 46, 30], fill=(40, 46, 44, 255), outline=(150, 110, 60, 255), width=3)      # scoreboard
+        for k in range(10):
+            x = cx - 42 + k * 8.4
+            d.rectangle([x, 8, x + 8, 26], outline=(220, 220, 210, 255), width=1)
+            if k < 9:
+                d.line([(x + 2, 14), (x + 6, 14)], fill=(230, 230, 220, 255), width=1)                          # chalk
+                d.line([(x + 2, 20), (x + 5, 22)], fill=(230, 230, 220, 255), width=1)
+        for k in range(rnd.randint(3, 6)):
+            x = cx - 50 + rnd.randint(0, 100); y = 60 + rnd.randint(0, 130)
+            d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                    # weed
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -4297,7 +4330,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane']
 
 def features():
     import os

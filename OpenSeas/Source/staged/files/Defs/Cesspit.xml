@@ -11935,6 +11935,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TenpinCrab</defName>
+    <label>tenpin crab</label>
+    <description>A small white crab on bright red legs, white and red like a tenpin, that stands in rows at the far ends of the lanes of the drowned bowling alley by day, very still, and falls over when anything rolls near.\n\nFound nowhere but the cesspit. Sweet and white. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TenpinCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BallSnail</defName>
+    <label>ball snail</label>
+    <description>A snail with a round glossy black shell like a bowling ball, that rolls slowly along the ball return of the drowned bowling alley by day.\n\nFound nowhere but the cesspit. Tender, a little smoky. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BallSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShoeJelly</defName>
+    <label>shoe jelly</label>
+    <description>A two-toned jelly, red and cream like a pair of hired bowling shoes, that drifts among the pigeonholes of the drowned bowling alley by day, trailing its tentacles like laces.\n\nFound nowhere but the cesspit. Light and faintly sweet. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShoeJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GutterEel</defName>
+    <label>gutter eel</label>
+    <description>A long dark eel barred with pale bands like the boards across a lane, that lies in the gutters of the drowned bowling alley at night and lets nothing that falls in get out again in a hurry.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GutterEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ScoreCuttle</defName>
+    <label>score cuttle</label>
+    <description>A slate-grey cuttlefish banded with white like chalk marks on a scoreboard, that comes out at night in the drowned bowling alley and changes its bands, slowly, as if keeping score.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScoreCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StrikeShark</defName>
+    <label>strike shark</label>
+    <description>A heavy black shark with a glossy hide and a red belly, that hunts the drowned bowling alley at night and comes straight down the lanes at whatever it is after, like a ball at the pins.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StrikeShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PerfectGameWhale</defName>
+    <label>perfect-game whale</label>
+    <description>A vast whale, polished pale as maple lanes and spotted with red, very rarely in the drowned bowling alley, which goes the whole length of the alley in one long, straight, perfect roll.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned bowling alley, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PerfectGameWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20242,6 +20326,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 970: the drowned bowling alley (PitLanes) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BowlingLane</defName>
+    <label>drowned bowling lane</label>
+    <description>The head of a bowling lane, its maple boards gone dull and pale, gutters either side, the pins still standing in their triangle at the far end, a ball waiting on the approach, and over it a scoreboard with a game chalked on it, stopped in the last frame.\n\nA diver who stands at it a while can bowl that last frame for whoever was playing. A different game for every diver; the colony remembers every one it has finished.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BowlingLane</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastFrame</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bowled the last frame</label>
+        <description>I bowled the last frame of a game in the drowned bowling alley for somebody the water stopped, and the pins went down, and the score chalked itself in. They got what they needed.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Lanes</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitLanesMaple</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_BowlingLane</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Lanes</defName>
+    <label>the drowned bowling alley</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Lanes</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 960: the drowned pawnshop (PitPawnshop) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_PawnCounter</defName>

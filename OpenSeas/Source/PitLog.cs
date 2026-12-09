@@ -58,6 +58,7 @@ namespace OpenSeas
         public bool studioPacked;                                                     // every portrait given: the photographer packed up (round 849)
         public List<string> skatesHired = new List<string>();                         // skates hired at the drowned roller rink, ever (round 860)
         public List<string> flavoursTasted = new List<string>();                      // flavours scooped at the drowned ice-cream parlour, ever (round 870)
+        public List<string> gamesFinished = new List<string>();                       // games finished at the drowned bowling alley, ever (round 970)
         public List<string> pledgesRedeemed = new List<string>();                     // pledges redeemed at the drowned pawnshop, ever (round 960)
         public List<string> rescuesThanked = new List<string>();                      // rescues thanked at the drowned fire station, ever (round 950)
         public List<string> figuresNamed = new List<string>();                        // wax figures named at the drowned waxworks, ever (round 940)
@@ -249,6 +250,8 @@ namespace OpenSeas
             if (rescuesThanked == null) rescuesThanked = new List<string>();
             Scribe_Collections.Look(ref pledgesRedeemed, "osPitLogPledgesRedeemed", LookMode.Value);
             if (pledgesRedeemed == null) pledgesRedeemed = new List<string>();
+            Scribe_Collections.Look(ref gamesFinished, "osPitLogGamesFinished", LookMode.Value);
+            if (gamesFinished == null) gamesFinished = new List<string>();
             Scribe_Collections.Look(ref flavoursTasted, "osPitLogFlavoursTasted", LookMode.Value);
             if (flavoursTasted == null) flavoursTasted = new List<string>();
             Scribe_Collections.Look(ref roomKeys, "osPitLogRoomKeys", LookMode.Value);
