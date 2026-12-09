@@ -491,12 +491,12 @@ namespace OpenSeas
         public int film = -1;                                                   // round 810: the film on the drowned cinema's screen this dive
         public Dictionary<int, int> seatNear = new Dictionary<int, int>();    // diver -> looks at a row of seats
         public List<int> watched = new List<int>();                             // divers who have watched the film, this dive
-        public List<int> ladybirdLucky = new List<int>();                       // round 808: divers a ladybird snail climbed onto, this dive
+        public List<int> ladybirdLucky = new List<int>();                       // round 808: divers a lucky ladybird climbed onto, this dive
         public List<int> seedsPicked = new List<int>();                         // round 805: divers who picked a sunflower head, this dive
         public Dictionary<int, int> flowerNear = new Dictionary<int, int>();  // diver -> looks at a sunflower
         public bool sunflowersUp;                                               // round 804: the sunflowers stood up, this dive
         public List<int> sunflowerTurned = new List<int>();                     // hunters the sunflowers have turned to face, this dive
-        public bool pinkSeen;                                                   // round 803: the orchid whale's pink light seen, this dive
+        public bool pinkSeen;                                                   // round 803: the orchid armadillo's pink light seen, this dive
         public bool shedPlaced, shedKnocked;                                    // round 801: the gardener's shed, placed and knocked at, this dive
         public Dictionary<int, int> shedNear = new Dictionary<int, int>();    // diver -> looks at the shed door
         public Dictionary<int, int> benchNear = new Dictionary<int, int>();   // round 800: diver -> looks at a potting bench

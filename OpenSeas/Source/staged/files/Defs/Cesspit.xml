@@ -10509,8 +10509,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PottingCrab</defName>
-    <label>potting crab</label>
-    <description>A small crab with a shell the colour of a terracotta pot, rough and dusted with old soil, that sits on the drowned greenhouse's potting benches by day and digs in the pots for something it planted long ago. Now and then one keeps a seed packet under its shell.\n\nFound nowhere but the cesspit. Earthy and sweet; a little gritty. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <label>potting gopher</label>
+    <description>A pocket gopher, a squat furry digger the colour of a terracotta pot and dusted with old soil, with long orange front teeth and great claws, that sits on the drowned greenhouse's potting benches by day and digs in the pots for something it planted long ago, stuffing whatever it finds into the fur-lined pouches in its cheeks. Now and then one has a seed packet in there, folded small. It bolts down the nearest hole from anyone who comes close.\n\nFound nowhere but the cesspit. Lean and earthy; check the cheeks first. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PottingCrab</texPath>
     </graphicData>
@@ -10521,8 +10521,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GreenflyJelly</defName>
-    <label>greenfly jelly</label>
-    <description>A little pale green jelly, soft and see-through as a new leaf, that drifts in clouds along the drowned greenhouse's glass by day and settles on every green thing it finds.\n\nFound nowhere but the cesspit. Light and green; tastes of sap. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <label>greenfly water flea</label>
+    <description>A water flea as big as a thumb, a see-through bean of a shell green as a new leaf with its gut and its eggs showing inside, one great black eye, and two branched antennae it rows with in little jerks, that drifts about in clouds along the drowned greenhouse's glass by day and settles on every green thing it finds, and sucks at it. Kill one and the young it was carrying swim out of it.\n\nFound nowhere but the cesspit. Light and green; tastes of sap. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GreenflyJelly</texPath>
     </graphicData>
@@ -10533,8 +10533,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LadybirdSnail</defName>
-    <label>ladybird snail</label>
-    <description>A snail with a round glossy red shell, red as a ladybird's back, that goes slowly up the drowned greenhouse's canes by day, eating the greenfly jellies one at a time.\n\nFound nowhere but the cesspit. Soft and rich; lucky. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <label>lucky ladybird</label>
+    <description>A ladybird, a high glossy dome of red with seven round black spots, as big as a saucer, that goes slowly up the drowned greenhouse's canes by day eating the greenfly water fleas one at a time, and climbs onto a held-out hand and sits there, which is lucky; everyone knows that is lucky. Hurt one and it bleeds a bitter yellow from its knees, and nothing wants to eat it after that.\n\nFound nowhere but the cesspit. Bitter; and very unlucky. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LadybirdSnail</texPath>
     </graphicData>
@@ -10545,8 +10545,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HawkmothSquid</defName>
-    <label>hawkmoth squid</label>
-    <description>A dusty brown squid, soft and powdery as the wings of a moth, with big round staring eyes, that comes into the drowned greenhouse only at night and hangs very still at the glass, looking at the lamps of the colony far above.\n\nFound nowhere but the cesspit. Soft and dusty; tastes of night. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <label>hawkmoth bat</label>
+    <description>A nectar bat, dusty brown and soft as a moth, with a long thin snout and a longer tongue for the throats of flowers and great round dark eyes, that comes into the drowned greenhouse only at night and hovers at the glass with its wings a blur, looking at the lamps of the colony far above as if they were flowers. Startle one and it shrieks, and every bat in the house is gone at once.\n\nFound nowhere but the cesspit. Very little meat; it tastes of honey. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HawkmothSquid</texPath>
     </graphicData>
@@ -10557,8 +10557,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightshadeCuttle</defName>
-    <label>nightshade cuttle</label>
-    <description>A cuttlefish purple-black as a nightshade berry, banded in pale violet, that moves among the drowned greenhouse's beds at night, and everything it brushes against droops a little.\n\nFound nowhere but the cesspit. Dark and sweet; eat only a little. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <label>nightshade loris</label>
+    <description>A slow loris, a small round woolly thing purple-black as a nightshade berry with a pale violet stripe down its back, huge round eyes in dark rings, and small gripping hands, that creeps among the drowned greenhouse's beds at night, very slowly, hand over hand along the canes, and everything it brushes against droops a little. It licks a gland at its elbow before it bites, and the bite is poison, the only poisonous bite of any furred thing.\n\nFound nowhere but the cesspit. Dark and sweet; eat only a little. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightshadeCuttle</texPath>
     </graphicData>
@@ -10569,8 +10569,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThornShark</defName>
-    <label>thorn shark</label>
-    <description>A long dark green shark like a rose stem, every fin tipped with a pale thorn, that comes down the drowned greenhouse's aisles at night, and anyone it finds among the beds it prunes.\n\nFound nowhere but the cesspit. Strong and green; mind the thorns. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <label>thorn shrike</label>
+    <description>A shrike as big as a man, the butcher bird, ash-grey above and white beneath, with a black mask through its eyes, black wings barred white, a long black tail and a short hooked black bill, that comes down the drowned greenhouse's aisles at night, and anyone it finds among the beds it prunes, and hangs on the thorns of the roses to keep. It does not let go of what it has caught.\n\nFound nowhere but the cesspit. Strong and gamey; mind the thorns. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThornShark</texPath>
     </graphicData>
@@ -10581,8 +10581,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrchidWhale</defName>
-    <label>orchid whale</label>
-    <description>A vast pale whale flushed orchid pink and freckled in mauve, like the throat of a flower, that very rarely comes into the drowned greenhouse and lies along the glass roof, and the whole house goes pink with the light through it. Hunters see only half as far in the pink.\n\nFound nowhere but the cesspit. Rich and perfumed; tastes of a hothouse. Found nowhere but the drowned greenhouse, very rarely, below the unbottom.</description>
+    <label>orchid armadillo</label>
+    <description>An armadillo as long as the house, a pink fairy armadillo grown vast, its shell a mantle of thin pale bands flushed orchid pink, so thin the light comes through it, over a fringe of long white silky fur, with great digging claws and a little pointed snout, that very rarely comes into the drowned greenhouse and lies along the glass roof, and the whole house goes pink with the light through its shell. Hunters see half as far in the pink.\n\nFound nowhere but the cesspit. Rich and pale; you would have to be a monster. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrchidWhale</texPath>
     </graphicData>
@@ -18643,7 +18643,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a ladybird landed on me</label>
-        <description>A ladybird snail climbed onto my hand in the drowned greenhouse and just sat there, red and shiny. That's lucky. I don't care that it was a snail. That's lucky.</description>
+        <description>A ladybird climbed onto my hand in the drowned greenhouse and just sat there, red and shiny, as big as a saucer. That's lucky. I don't care how big it was. That's lucky.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -18679,7 +18679,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>in the pink</label>
-        <description>A whale the colour of an orchid lay down on the roof of the drowned greenhouse and everything went pink. The tiles, the leaves, my own hands. Like being inside a flower. I wasn't afraid of anything down there for a while.</description>
+        <description>An armadillo the size of a barn, the colour of an orchid, lay down on the roof of the drowned greenhouse and everything went pink. The tiles, the leaves, my own hands. Like being inside a flower. I wasn't afraid of anything down there for a while.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

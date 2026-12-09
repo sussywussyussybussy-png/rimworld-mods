@@ -1,10 +1,11 @@
 // THE DROWNED GREENHOUSE (round 800), a stratum below the unbottom. A long glasshouse sunk whole: terracotta tiles
 // (OS_PitGreenhouseTiles) between raised beds, panes of glass gone green overhead, a garden that has gone on growing
 // upward into the water, and down the aisles wooden potting benches (OS_PitFeature_PottingBench) stacked with clay pots,
-// a trowel, and seed packets that never rotted. By day potting crabs dig in the pots, greenfly jellies drift in clouds
-// along the glass and ladybird snails climb the canes eating them; at night hawkmoth squid hang at the glass looking up
-// at the colony's lamps, nightshade cuttles move among the beds, and the thorn shark, green as a rose stem, hunts the
-// aisles. Very rarely the orchid whale lies along the roof and the whole house goes pink.
+// a trowel, and seed packets that never rotted. By day potting gophers dig in the pots, greenfly water fleas row in
+// clouds along the glass and lucky ladybirds climb the canes eating them; at night hawkmoth bats hang at the glass
+// looking up at the colony's lamps, nightshade lorises creep among the beds, and the thorn shrike, the butcher bird,
+// hunts the aisles. Very rarely the orchid armadillo lies along the roof and the whole house goes pink.
+// Redesign 17 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - THE SEED PACKETS (round 800). Every potting bench has seed packets on it. A diver who stands at a bench (within
 //    Reach) BenchLooks looks takes a packet, once a dive each (packetTaken): one of Seeds, one the colony has not got
 //    yet if there is one (PitLog.seedPackets keeps those). They learn PacketXp Plants and have "a seed packet"
@@ -20,7 +21,7 @@
 //    SproutHour, the next packet the colony has that has not come up yet comes up in it (PitLog.seedsSprouted): a
 //    message saying what it does (Sprout), a small harvest of berries (Harvest), and everyone in its room has
 //    "something came up" (OS_PitThought_SomethingCameUp, +2). ErrorOnce 81224166.
-//  - IN THE PINK (round 803). While the orchid whale, the rare, lives on the layer it lies along the glass roof and
+//  - IN THE PINK (round 803). While the orchid armadillo, the rare, lives on the layer it lies along the glass roof and
 //    the whole house goes pink with the light through it: every hunter sees PinkSight as far (PitGreenhouse.Pink, in
 //    PitHunt beside the lighthouse fog). The first time in a dive (pinkSeen) every diver on the layer has "in the pink"
 //    (OS_PitThought_InThePink, +3), and a message.
@@ -37,13 +38,13 @@
 //  - A GARNISH FROM THE SEED TRAY (round 806). A sushi bar with a seed tray within its stock radius garnishes every
 //    plate with something that came up in it: GarnishStars, and GarnishPerSprout more for each packet that has come
 //    up (at most GarnishMax), and the review names one (PitGreenhouse.Garnish, a bar hook in SushiBar.cs).
-//  - THE POTTING CRAB'S PACKET (round 807). Butchering a potting crab, CrabPacketOdds of the time, there is a seed
-//    packet tucked under its shell, one the colony has not got if there is one (PitLog.seedPackets; PitKeepsakes calls
+//  - THE POTTING GOPHER'S PACKET (round 807). Butchering a potting gopher, CrabPacketOdds of the time, there is a
+//    seed packet folded in its cheek pouch, one the colony has not got if there is one (PitLog.seedPackets; PitKeepsakes calls
 //    PitGreenhouse.CrabPacket). The colony's first packet found this way also brings the seed tray, as the bench does.
-//  - LADYBIRDS AND GREENFLY (round 808). A diver who comes within LadybirdReach of a ladybird snail has it climb onto
+//  - LADYBIRDS AND GREENFLY (round 808). A diver who comes within LadybirdReach of a lucky ladybird has it climb onto
 //    their hand, once a dive (ladybirdLucky): "a ladybird landed on me" (OS_PitThought_Ladybird, +2), and they are lucky
-//    for the dive: the packet they take from a bench is two packets. But where greenfly jellies outnumber the ladybird
-//    snails on the layer (Blighted), the benches are crawling with greenfly, and a packet taken is eaten through
+//    for the dive: the packet they take from a bench is two packets. But where greenfly water fleas outnumber the
+//    ladybirds on the layer (Blighted), the benches are crawling with greenfly, and a packet taken is eaten through
 //    BlightOdds of the time: no packet, and a message.
 //  - THE GARDENER (round 809), the end of the greenhouse. When the colony has heard every piece of Advice, the next
 //    knock opens the shed door all the way (PitLog.gardenerMet, once ever): the gardener comes out, every colonist has
@@ -232,7 +233,7 @@ namespace OpenSeas
             "Talk to your tomatoes. It is not that they listen. It is that you stand next to them long enough to see what's wrong.",
             "Never plant mint in the open ground. Never. I did, once. Look around you.",
             "Sow thinly, and thin ruthlessly. A crowded row grows nothing well. Nor does a crowded house.",
-            "Put the eggshells round the lettuces, for the snails. Not the red snails. Leave the red snails be.",
+            "Put the eggshells round the lettuces, for the slugs. Never the ladybirds. Leave the ladybirds be.",
             "A garden is never finished. That is the whole point of it. Off you go.",
             "Compost everything. Everything comes back, if you give it time. Everything.",
             "Mulch in the autumn, before the frost. Not after. After is too late, for most things.",
@@ -243,7 +244,7 @@ namespace OpenSeas
             "Leave a corner wild, for the creatures. They do more good than you do, and they do not ask for thanks.",
             "Save your own seed. Dry it in paper, not in glass, and keep it in the dark. It will wait for you. Seeds are very patient.",
             "Never cut a sunflower while it is still looking at something.",
-            "Go home before dark. The thorn shark does the pruning at night, and it is not particular about what.",
+            "Go home before dark. The thorn shrike does the pruning at night, and hangs what it prunes on the roses, and it is not particular about what.",
         };
 
         // The seed packets of the drowned greenhouse: "name|what the back of the packet says".
@@ -307,7 +308,7 @@ namespace OpenSeas
             if (!lucky && Blighted(map) && Rand.Chance(BlightOdds))
             {
                 MoteMaker.ThrowText(bench.DrawPos, map, "*greenfly*", 3f);
-                Messages.Message(p.LabelShort + " picked up a seed packet off a potting bench in the drowned greenhouse, and it was crawling with greenfly jellies, and eaten through, and empty. There are too many greenfly down there, and not enough ladybirds.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " picked up a seed packet off a potting bench in the drowned greenhouse, and it was crawling with greenfly water fleas, and eaten through, and empty. There are too many greenfly down there, and not enough ladybirds.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             if (lucky) TakeOne(p, bench, map, log, true);
@@ -347,7 +348,7 @@ namespace OpenSeas
                 mem.ladybirdLucky.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Ladybird");
                 MoteMaker.ThrowText(p.DrawPos, map, "*a ladybird*", 3f);
-                Messages.Message("A ladybird snail in the drowned greenhouse climbed onto " + p.LabelShort + "'s hand, slowly, red and glossy, and sat there. That's lucky. Everyone knows that's lucky.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A lucky ladybird in the drowned greenhouse climbed onto " + p.LabelShort + "'s hand, slowly, red and glossy and as big as a saucer, and sat there. That's lucky. Everyone knows that's lucky.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -393,7 +394,7 @@ namespace OpenSeas
             }
         }
 
-        // ---------------------------------------------------------------- the potting crab's packet (round 807)
+        // ---------------------------------------------------------------- the potting gopher's packet (round 807)
         public static void CrabPacket(Pawn crab, List<Thing> made)
         {
             if (!Rand.Chance(CrabPacketOdds)) return;
@@ -413,10 +414,10 @@ namespace OpenSeas
                 {
                     Thing t = ThingMaker.MakeThing(td);
                     made.Add(td.Minifiable ? MinifyUtility.MakeMinified(t) : t);
-                    tray = " And under the packet, pressed flat, a wooden seed tray, as if the crab had been carrying the whole of a garden on its back.";
+                    tray = " And under the packet, pressed flat, a wooden seed tray, as if the gopher had been carrying the whole of a garden about in its cheeks.";
                 }
             }
-            Messages.Message("Under the potting crab's terracotta shell, kept dry in a fold of the gills the way it might keep a secret, was a seed packet: " + Name(s).ToUpper() + ". On the back: " + Back(s) + ". (" + log.seedPackets.Count + " of " + Seeds.Length + " packets.)" + tray, MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("In the potting gopher's cheek pouch, folded small and kept dry the way it might keep a secret, was a seed packet: " + Name(s).ToUpper() + ". On the back: " + Back(s) + ". (" + log.seedPackets.Count + " of " + Seeds.Length + " packets.)" + tray, MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a garnish from the seed tray (round 806)
@@ -497,7 +498,7 @@ namespace OpenSeas
             mem.pinkSeen = true;
             foreach (Pawn p in divers) PitThoughts.Give(p, "OS_PitThought_InThePink");
             MoteMaker.ThrowText(whales[0].DrawPos, map, "*the house goes pink*", 5f);
-            Messages.Message("The orchid whale has come into the drowned greenhouse and lain down along the glass roof, the whole length of it, and the light through it has turned the house pink: the tiles, the beds, the canes, the divers' hands. In the pink light nothing hunting can see half so far.", new LookTargets(whales[0]), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The orchid armadillo has come into the drowned greenhouse and lain down along the glass roof, the whole length of it, and the light through its thin pink shell has turned the house pink: the tiles, the beds, the canes, the divers' hands. In the pink light nothing hunting can see half so far.", new LookTargets(whales[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static bool Pink(Map map)

@@ -292,7 +292,7 @@ namespace OpenSeas
                 if (!Wild(f) || f.Fish == null) continue;
                 float sight = PitCreatures.Sight(f.Fish.defName, night);
                 if (sight > 0f && PitLighthouse.Fogged(map)) sight *= PitLighthouse.FogSight;      // fog on the drowned lighthouse (round 735)
-                if (sight > 0f && PitGreenhouse.Pink(map)) sight *= PitGreenhouse.PinkSight;      // the orchid whale's pink light (round 803)
+                if (sight > 0f && PitGreenhouse.Pink(map)) sight *= PitGreenhouse.PinkSight;      // the orchid armadillo's pink light (round 803)
                 if (sight > 0f && PitStudio.InTheFlash(f, map)) sight *= PitStudio.ShutterSight;  // the shutter shark in the afterglow of a flash (round 845)
                 if (sight > 0f && PitRink.Dazzled(map)) sight *= PitRink.HokeySight;              // the spinning spots after the hokey-cokey (round 865)
                 if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)

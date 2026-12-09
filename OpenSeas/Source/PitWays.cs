@@ -165,6 +165,13 @@ namespace OpenSeas
             { "Fish_Pit_TruantSquid", Curious },             // the class clown comes to see if you're any fun
             { "Fish_Pit_PrefectCuttle", ShellUp },           // a caddis larva pulls into its case
             { "Fish_Pit_HeadmasterShark", Numb },            // a rap of the bill, like the knuckles
+            // the drowned greenhouse (redesign 17)
+            { "Fish_Pit_PottingCrab", Shy },                 // a gopher bolts down a hole
+            { "Fish_Pit_GreenflyJelly", Brood },             // a water flea's young swim out of it
+            { "Fish_Pit_LadybirdSnail", Ink },               // a ladybird bleeds bitter yellow from its knees
+            { "Fish_Pit_HawkmothSquid", Alarm },             // one bat shrieks and they all go
+            { "Fish_Pit_NightshadeCuttle", Venom },          // the loris's poison bite
+            { "Fish_Pit_ThornShark", Grip },                 // the butcher bird does not let go
         };
 
         public static int Of(Thing t)

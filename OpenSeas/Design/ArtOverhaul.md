@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 114 of 627.
+Done: 121 of 627.
 
 ### bonyfish (75)
 
@@ -131,7 +131,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_DomeJelly (redesigned)
 - [x] Fish_Pit_ChandelierJelly (redesigned)
 - [x] Fish_Pit_SudsJelly (redesigned)
-- [ ] Fish_Pit_GreenflyJelly
+- [x] Fish_Pit_GreenflyJelly
 - [ ] Fish_Pit_IcesJelly
 - [ ] Fish_Pit_MarbleJelly
 - [ ] Fish_Pit_DoughJelly
@@ -314,7 +314,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_WaltzCrab (redesigned)
 - [x] Fish_Pit_OddSockCrab (redesigned)
 - [x] Fish_Pit_ChalkCrab (redesigned)
-- [ ] Fish_Pit_PottingCrab
+- [x] Fish_Pit_PottingCrab
 - [ ] Fish_Pit_PopcornCrab
 - [ ] Fish_Pit_TinSoldierCrab
 - [ ] Fish_Pit_CrustyCrab
@@ -366,7 +366,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_TailLampSnail (redesigned)
 - [x] Fish_Pit_HatboxSnail (redesigned)
 - [x] Fish_Pit_HopscotchSnail (redesigned)
-- [ ] Fish_Pit_LadybirdSnail
+- [x] Fish_Pit_LadybirdSnail
 - [ ] Fish_Pit_ReelSnail
 - [ ] Fish_Pit_SpinningTopSnail
 - [ ] Fish_Pit_BunSnail
@@ -407,7 +407,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_FurCuttle (redesigned)
 - [x] Fish_Pit_MaskCuttle (redesigned)
 - [x] Fish_Pit_PrefectCuttle (redesigned)
-- [ ] Fish_Pit_NightshadeCuttle
+- [x] Fish_Pit_NightshadeCuttle
 - [ ] Fish_Pit_UsheretteCuttle
 - [ ] Fish_Pit_PuppetCuttle
 - [ ] Fish_Pit_FlourCuttle
@@ -455,7 +455,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_TangoSquid (redesigned)
 - [x] Fish_Pit_SpinSquid (redesigned)
 - [x] Fish_Pit_TruantSquid (redesigned)
-- [ ] Fish_Pit_HawkmothSquid
+- [x] Fish_Pit_HawkmothSquid
 - [ ] Fish_Pit_NewsreelSquid
 - [ ] Fish_Pit_JackInTheBoxSquid
 - [ ] Fish_Pit_YeastSquid
@@ -643,7 +643,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_CutInShark (redesigned)
 - [x] Fish_Pit_TumbleShark (redesigned)
 - [x] Fish_Pit_HeadmasterShark (redesigned)
-- [ ] Fish_Pit_ThornShark
+- [x] Fish_Pit_ThornShark
 - [ ] Fish_Pit_LateShowShark
 - [ ] Fish_Pit_NutcrackerShark
 - [ ] Fish_Pit_RollingPinShark
@@ -693,7 +693,7 @@ Done: 114 of 627.
 - [x] Fish_Pit_CraterWhale (redesigned)
 - [x] Fish_Pit_WallflowerWhale (redesigned)
 - [x] Fish_Pit_LollipopWhale (redesigned)
-- [ ] Fish_Pit_OrchidWhale
+- [x] Fish_Pit_OrchidWhale
 - [ ] Fish_Pit_SilverScreenWhale
 - [ ] Fish_Pit_WeddingCakeWhale
 - [ ] Fish_Pit_SepiaWhale

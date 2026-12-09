@@ -169,6 +169,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - caddisfly larva: prefect caddisfly (school)
 - marabou stork: headmaster marabou (school)
 - elephant: lollipop elephant (school)
+- pocket gopher: potting gopher (greenhouse)
+- water flea (Daphnia): greenfly water flea (greenhouse; the lens copepod is the other small crustacean, a different body)
+- ladybird: lucky ladybird (greenhouse; the third beetle, after the whirligig and the tar diving beetle)
+- bat (nectar bat): hawkmoth bat (greenhouse)
+- slow loris: nightshade loris (greenhouse)
+- shrike: thorn shrike (greenhouse)
+- armadillo (pink fairy armadillo): orchid armadillo (greenhouse)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -185,7 +192,7 @@ flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), o
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
 (eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
-gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish.
+gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike).
 
 ## The floors
 
@@ -210,7 +217,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned planetarium** (redesign 14, 9 Dec): usher pineconefish (a torch on its jaw; the seats), dome larvacean (its house hung over the bar), orrery whirligig (beetles that orbit; the sun), projector stargazer (eyes up; the lens), meteor arrow worm (the wishes), blackout jaguar (the hunter; no use with the moon up), crater puffer (the rare one; the moon)
 - [x] **the drowned ballroom** (redesign 15, 9 Dec): waltz grebe (dances in pairs; comes back for a hurt partner), chandelier gnat (a cave glowworm, its beaded threads among the drops), sequin sardine (the shoal), tango lionfish (venomous spines), masquerade angelfish (the mask), cutting-in frigatebird (the hunter; takes partners as frigatebirds take food), wallflower tapir (the rare one; the dance card)
 - [x] **the drowned school** (redesign 16, 9 Dec): chalk foram (a giant foraminiferan in a chalk shell), pencil fish (kept: a pencilfish already; redrawn, and its shoal scatters), hopscotch frog (sports day), truant clownfish (the class clown; the school play), prefect caddisfly (a larva in a blazer case), headmaster marabou (the hunter; parents' evening), lollipop elephant (the rare one; the crossing)
-- [ ] **the drowned greenhouse** (Greenhouse): PottingCrab (potting crab), GreenflyJelly (greenfly jelly), LadybirdSnail (ladybird snail), HawkmothSquid (hawkmoth squid), NightshadeCuttle (nightshade cuttle), ThornShark (thorn shark), OrchidWhale (orchid whale)
+- [x] **the drowned greenhouse** (redesign 17, 9 Dec): potting gopher (a pocket gopher; the seed packet is in its cheek pouch now), greenfly water flea (a Daphnia; still outnumbers the ladybirds into blight), lucky ladybird (still lucky on the hand), hawkmoth bat (a nectar bat at the glass), nightshade loris (a slow loris; the poison bite), thorn shrike (the hunter; the butcher bird does the pruning), orchid armadillo (the rare one; a pink fairy armadillo, the pink light through its shell)
 - [ ] **the drowned cinema** (Cinema): PopcornCrab (popcorn crab), IcesJelly (ices jelly), ReelSnail (reel snail), NewsreelSquid (newsreel squid), UsheretteCuttle (usherette cuttle), LateShowShark (late show shark), SilverScreenWhale (silver screen whale)
 - [ ] **the drowned toyshop** (Toyshop): TinSoldierCrab (tin soldier crab), MarbleJelly (marble jelly), SpinningTopSnail (spinning top snail), JackInTheBoxSquid (jack-in-the-box squid), PuppetCuttle (puppet cuttle), NutcrackerShark (nutcracker shark), TeddySeal (teddy seal)
 - [ ] **the drowned bakery** (Bakery): CrustyCrab (crusty crab), DoughJelly (dough jelly), BunSnail (bun snail), YeastSquid (yeast squid), FlourCuttle (flour cuttle), RollingPinShark (rolling pin shark), WeddingCakeWhale (wedding cake whale)

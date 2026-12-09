@@ -3336,3 +3336,196 @@ def lollipop_elephant(p, side):
             p.part(tube([(s * 0.1, 0.52), (s * 0.14, 0.7)], [0.03, 0.015]), tusk, rim=0.03)
             p.eye(s * 0.13, 0.46, 0.018, OL, False)
 make('Fish_Pit_LollipopWhale', lollipop_elephant, 0.55)
+
+# ------------------------------------------------------------------ redesign 17 (9 Dec): the drowned greenhouse
+def potting_gopher(p, side):
+    # a pocket gopher: a squat tube of a body, fur the colour of a terracotta pot dusted with old soil, no neck, fat
+    # cheek pouches bulging either side of the face, long orange front teeth, tiny eyes, a short bare tail; big
+    # digging claws on the front stubs
+    fur, dust, pouch, tooth, tail = C('b86a42'), C('8a6a50'), C('c88058'), C('f0a030'), C('d8a088')
+    rnd = __import__('random').Random(1701)
+    if side:
+        stubs(p, [(-0.34, 0.2), (0.26, 0.2)], [(-0.26, 0.18), (0.34, 0.18)], dim(fur, 0.1), (0.08, 0.07))
+        for k in range(3): p.line([(0.24 + k * 0.035, 0.24), (0.27 + k * 0.035, 0.3)], C('e8d8c0'), 4)
+        p.part(tube([(-0.5, 0.06), (-0.66, 0.1), (-0.74, 0.14)], [0.04, 0.03, 0.02]), tail, rim=0.03)
+        dots = [(rnd.uniform(-0.45, 0.3), rnd.uniform(-0.18, 0.1)) for i in range(26)]
+        merged(p, [lambda e: ell(-0.08, 0.02, 0.46 - e, 0.21 - e, 0.0, 96), lambda e: ell(0.36, 0.0, 0.2 - e, 0.17 - e)], fur,
+               lambda d, p: [p.dot(x, y, 0.018, dust, d) for x, y in dots] + [p.line([(-0.45, 0.16), (0.3, 0.16)], lit(fur, 0.15), 24, d)])
+        p.part(ell(0.34, 0.08, 0.12, 0.1), pouch, lambda d, p: p.line(ell(0.34, 0.08, 0.08, 0.06, 0, 16, 3.6, 5.6), dim(pouch, 0.2), 4, d), rim=0.03)
+        p.part([(0.5, 0.06), (0.53, 0.2), (0.57, 0.2), (0.56, 0.06)], tooth, rim=0.02)
+        p.part(ell(0.28, -0.14, 0.04, 0.035), fur, rim=0.03)
+        p.eye(0.42, -0.06, 0.016, OL, False)
+        p.dot(0.56, -0.01, 0.022, C('5a3a30'))
+    else:
+        stubs(p, [(-0.24, -0.3), (0.24, -0.3), (-0.26, 0.24), (0.26, 0.24)], [], dim(fur, 0.1), (0.08, 0.08))
+        p.part(tube([(0, -0.5), (0, -0.7), (0.03, -0.8)], [0.04, 0.03, 0.02]), tail, rim=0.03)
+        dots = [(rnd.uniform(-0.18, 0.18), rnd.uniform(-0.45, 0.2)) for i in range(26)]
+        for s in (-1, 1): p.part(ell(s * 0.17, 0.33, 0.1, 0.11), pouch, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.08, 0.24 - e, 0.44 - e, 0.0, 96), lambda e: ell(0, 0.38, 0.16 - e, 0.18 - e)], fur,
+               lambda d, p: [p.dot(x, y, 0.018, dust, d) for x, y in dots])
+        for s in (-1, 1): p.part(ell(s * 0.17, 0.33, 0.1, 0.11), pouch, rim=0.03)
+        p.part([(-0.04, 0.54), (-0.035, 0.62), (0.035, 0.62), (0.04, 0.54)], tooth, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.08, 0.42, 0.015, OL, False)
+make('Fish_Pit_PottingCrab', potting_gopher, 0.6)
+
+def greenfly_water_flea(p, side):
+    # a water flea (Daphnia): a see-through leaf-green bean of a shell with the gut and a clutch of eggs showing
+    # inside, one big black eye in a round head, great branched antennae it rows with, a thin spine out behind
+    shell, gut, egg, ant, eye = C('a8d870', 190), C('5a8a30'), C('d8e8a0'), C('7aa850'), C('101010')
+    if side:
+        p.part(tube([(-0.36, 0.08), (-0.6, 0.22), (-0.78, 0.3)], [0.03, 0.02, 0.006]), shell, rim=0.03)
+        for sgn in (-1, 1):
+            base = (0.3, -0.12)
+            tip = (0.12, -0.12 + sgn * 0.5) if sgn > 0 else (0.0, -0.6)
+            p.part(tube([base, ((base[0] + tip[0]) / 2 + 0.05, (base[1] + tip[1]) / 2), tip], [0.035, 0.03, 0.02]), ant, rim=0.03)
+            for k in range(5): p.line([tip, (tip[0] - 0.22 + k * 0.03, tip[1] + sgn * (0.05 + k * 0.035))], ant, 5)
+        def deco(d, p):
+            p.line(path(lambda u: (0.28 - 0.62 * u, -0.04 + 0.12 * math.sin(u * 3.0)), 16), gut, 30, d)
+            for x, y in ((-0.12, -0.12), (-0.02, -0.15), (-0.22, -0.08), (0.06, -0.13)): p.dot(x, y, 0.045, egg, d)
+        p.part(ell(-0.04, 0.02, 0.38, 0.27, -0.2, 80), shell, deco, rim=0.04)
+        p.part(ell(0.34, -0.06, 0.13, 0.12), shell, rim=0.04)
+        p.dot(0.38, -0.08, 0.055, eye)
+        p.dot(0.36, -0.1, 0.015, C('ffffff', 200))
+    else:
+        p.part(tube([(0, -0.36), (0, -0.62), (0.02, -0.8)], [0.03, 0.02, 0.006]), shell, rim=0.03)
+        for s in (-1, 1):
+            tip = (s * 0.6, 0.2)
+            p.part(tube([(s * 0.06, 0.32), (s * 0.3, 0.3), tip], [0.035, 0.03, 0.02]), ant, rim=0.03)
+            for k in range(5): p.line([tip, (tip[0] + s * (0.05 + k * 0.03), tip[1] - 0.22 + k * 0.08)], ant, 5)
+        def deco(d, p):
+            p.line([(0, 0.25), (0, -0.3)], gut, 30, d)
+            for x, y in ((-0.1, -0.05), (0.1, -0.05), (-0.08, -0.16), (0.08, -0.16)): p.dot(x, y, 0.045, egg, d)
+        p.part(ell(0, -0.04, 0.24, 0.36, 0, 80), shell, deco, rim=0.04)
+        p.part(ell(0, 0.34, 0.12, 0.12), shell, rim=0.04)
+        p.dot(0, 0.38, 0.055, eye)
+make('Fish_Pit_GreenflyJelly', greenfly_water_flea, 0.6)
+
+def lucky_ladybird(p, side):
+    # a ladybird: a high glossy dome of red wing cases, seven round black spots, a black head and shield with two white
+    # cheek patches, short clubbed feelers; six stubs underneath
+    red, black, white = C('d8201c'), C('141414'), C('f4f4f0')
+    if side:
+        stubs(p, [(-0.24, 0.14), (0.0, 0.16), (0.22, 0.14)], [(-0.16, 0.12), (0.08, 0.13), (0.3, 0.12)], black, (0.035, 0.07), [0.3, 0.1, -0.3, 0.3, 0.1, -0.3])
+        p.part(ell(0.36, 0.0, 0.14, 0.1), black, lambda d, p: p.dot(0.4, -0.02, 0.035, white, d), rim=0.03)
+        p.part(ell(0.26, -0.02, 0.12, 0.12), black, lambda d, p: p.dot(0.28, -0.06, 0.05, white, d), rim=0.03)
+        for k in (0, 1): p.line([(0.46, -0.02), (0.58, -0.12 + k * 0.03)], black, 4)
+        dome = [(-0.42, 0.1)] + ell(-0.04, 0.1, 0.4, 0.36, 0, 60, math.pi, 2 * math.pi) + [(0.36, 0.1)]
+        p.part(dome, red, lambda d, p: [p.dot(x, y, r, black, d) for x, y, r in ((-0.2, -0.04, 0.08), (0.1, -0.08, 0.08), (-0.05, -0.2, 0.07), (0.18, 0.02, 0.06))] + [p.line(ell(0.0, -0.08, 0.22, 0.12, -0.4, 16, 3.6, 4.6), C('ffb0a0', 220), 10, d)], rim=0.04)
+        p.line([(-0.42, 0.1), (0.36, 0.1)], dim(red, 0.4), 6)
+    else:
+        stubs(p, [(s * 0.32, y) for y in (-0.15, 0.03, 0.2) for s in (-1, 1)], [], black, (0.08, 0.035), [0.4, -0.4, 0.0, 0.0, -0.4, 0.4])
+        for s in (-1, 1): p.line([(s * 0.06, 0.46), (s * 0.16, 0.6)], black, 4)
+        p.part(ell(0, 0.4, 0.13, 0.08), black, lambda d, p: [p.dot(s * 0.08, 0.42, 0.035, white, d) for s in (-1, 1)], rim=0.03)
+        p.part(ell(0, 0.3, 0.22, 0.09), black, lambda d, p: [p.dot(s * 0.12, 0.3, 0.05, white, d) for s in (-1, 1)], rim=0.03)
+        p.part(ell(0, -0.06, 0.36, 0.36, 0, 80), red, lambda d, p: [p.line([(0, 0.28), (0, -0.42)], black, 8, d)] + [p.dot(x, y, r, black, d) for x, y, r in ((0, 0.22, 0.07), (-0.17, 0.08, 0.08), (0.17, 0.08, 0.08), (-0.2, -0.18, 0.07), (0.2, -0.18, 0.07), (-0.08, -0.3, 0.05), (0.08, -0.3, 0.05))] + [p.line(ell(-0.1, 0.06, 0.16, 0.1, 0.5, 14, 3.4, 4.4), C('ffb0a0', 220), 10, d)], rim=0.04)
+make('Fish_Pit_LadybirdSnail', lucky_ladybird, 0.6)
+
+def hawkmoth_bat(p, side):
+    # a nectar bat at a lamp: a small furry body dusty moth-brown, wings of thin brown skin stretched on long fingers,
+    # a long narrow snout with a long tongue out for nectar, great round dark eyes, small round ears; it hovers
+    fur, wing, bone, tongue, eye = C('8a7058'), C('6a5444', 220), C('4a3a30'), C('e890a0'), C('1a1410')
+    if side:
+        p.part([(-0.05, -0.05), (-0.25, -0.5), (-0.55, -0.72), (-0.62, -0.5), (-0.7, -0.3), (-0.45, -0.2), (-0.3, -0.02)], wing,
+               lambda d, p: [p.line([(-0.08, -0.06), q], bone, 6, d) for q in ((-0.55, -0.72), (-0.62, -0.5), (-0.7, -0.3))], rim=0.03)
+        merged(p, [lambda e: ell(-0.1, 0.02, 0.26 - e, 0.13 - e, 0.15, 64), lambda e: ell(0.18, -0.02, 0.12 - e, 0.11 - e),
+                   lambda e: tube([(0.26, -0.01), (0.46, 0.03)], [0.06 - e, 0.035 - e])], fur,
+               lambda d, p: p.line([(-0.3, 0.08), (0.1, 0.08)], lit(fur, 0.2), 20, d))
+        p.part(tube([(0.46, 0.04), (0.6, 0.06), (0.7, 0.1)], [0.012, 0.01, 0.008]), tongue, rim=0.02)
+        p.part(ell(0.12, -0.14, 0.05, 0.07, -0.3), fur, rim=0.03)
+        p.eye(0.26, -0.05, 0.04, eye)
+        stubs(p, [(-0.3, 0.12)], [], bone, (0.03, 0.04))
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.1), (s * 0.4, 0.28), (s * 0.8, 0.22), (s * 0.68, 0.0), (s * 0.72, -0.22), (s * 0.4, -0.12), (s * 0.08, -0.2)], wing,
+                   lambda d, p, s=s: [p.line([(s * 0.1, 0.08), q], bone, 6, d) for q in ((s * 0.8, 0.22), (s * 0.68, 0.0), (s * 0.72, -0.22))], rim=0.03)
+        merged(p, [lambda e: ell(0, -0.04, 0.12 - e, 0.24 - e, 0, 64), lambda e: ell(0, 0.24, 0.1 - e, 0.1 - e),
+                   lambda e: tube([(0, 0.3), (0, 0.48)], [0.05 - e, 0.03 - e])], fur)
+        p.part(tube([(0, 0.48), (0.01, 0.62), (0.03, 0.7)], [0.012, 0.01, 0.008]), tongue, rim=0.02)
+        for s in (-1, 1):
+            p.part(ell(s * 0.09, 0.3, 0.05, 0.06), fur, rim=0.03)
+            p.eye(s * 0.06, 0.32, 0.035, eye)
+make('Fish_Pit_HawkmothSquid', hawkmoth_bat, 0.6)
+
+def nightshade_loris(p, side):
+    # a slow loris: a small round woolly body purple-black as a nightshade berry, a pale violet stripe down the back,
+    # a round face with huge round eyes in dark rings and a pale stripe between them, small round ears, gripping
+    # stubby hands
+    fur, stripe, face, ring, eye = C('3a2a48'), C('b098d0'), C('c8b8d8'), C('1a1220'), C('f0b030')
+    if side:
+        stubs(p, [(-0.24, 0.2), (0.16, 0.22)], [(-0.16, 0.18), (0.24, 0.2)], fur, (0.07, 0.08), [0.3, -0.3, 0.3, -0.3])
+        merged(p, [lambda e: ell(-0.08, 0.02, 0.36 - e, 0.22 - e, 0.05, 80), lambda e: ell(0.32, -0.06, 0.18 - e, 0.17 - e)], fur,
+               lambda d, p: p.line(path(lambda u: (-0.42 + 0.72 * u, -0.11 - 0.03 * math.sin(u * math.pi)), 12), stripe, 40, d))
+        p.part(ell(0.22, -0.2, 0.05, 0.045), fur, rim=0.03)
+        p.part(ell(0.44, -0.04, 0.08, 0.1), face, rim=0.02)
+        p.dot(0.42, -0.07, 0.07, ring)
+        p.eye(0.43, -0.07, 0.045, eye)
+        p.dot(0.53, 0.01, 0.018, ring)
+    else:
+        stubs(p, [(-0.24, -0.22), (0.24, -0.22), (-0.24, 0.14), (0.24, 0.14)], [], fur, (0.08, 0.07), [-0.4, 0.4, 0.4, -0.4])
+        merged(p, [lambda e: ell(0, -0.08, 0.22 - e, 0.34 - e, 0, 80), lambda e: ell(0, 0.32, 0.18 - e, 0.17 - e)], fur,
+               lambda d, p: p.line([(0, 0.25), (0, -0.4)], stripe, 26, d))
+        for s in (-1, 1): p.part(ell(s * 0.16, 0.36, 0.05, 0.045), fur, rim=0.03)
+        p.part(ell(0, 0.4, 0.13, 0.1), face, rim=0.02)
+        for s in (-1, 1):
+            p.dot(s * 0.07, 0.42, 0.065, ring)
+            p.eye(s * 0.07, 0.42, 0.042, eye)
+        p.line([(0, 0.36), (0, 0.48)], C('f4f0f8'), 10)
+make('Fish_Pit_NightshadeCuttle', nightshade_loris, 0.6)
+
+def thorn_shrike(p, side):
+    # a great grey shrike, the butcher bird: ash-grey back, white front, a black mask through the eye, black wings
+    # with a white bar, a long black tail edged white, a short hooked black bill; a thorned rose stem in its feet,
+    # for hanging what it prunes
+    grey, white, black, stem, thorn = C('9aa0a8'), C('f0f0ec'), C('16161a'), C('3a6a30'), C('d8d0a0')
+    if side:
+        p.part(tube([(-0.6, 0.3), (0.3, 0.3)], [0.03, 0.03]), stem, rim=0.03)
+        for x in (-0.45, -0.2, 0.1): p.part([(x - 0.03, 0.28), (x + 0.02, 0.18), (x + 0.03, 0.28)], thorn, rim=0.02)
+        stubs(p, [(-0.02, 0.24)], [(0.06, 0.23)], C('2a2a2e'), (0.04, 0.06))
+        p.part([(-0.38, -0.06), (-0.9, 0.06), (-0.88, 0.14), (-0.36, 0.06)], black, lambda d, p: p.line([(-0.86, 0.12), (-0.4, 0.04)], white, 8, d), rim=0.04)
+        merged(p, [lambda e: ell(-0.06, 0.0, 0.36 - e, 0.2 - e, -0.1, 80), lambda e: ell(0.32, -0.12, 0.14 - e, 0.13 - e)], white,
+               lambda d, p: p.line(path(lambda u: (-0.4 + 0.8 * u, -0.08 - 0.04 * math.sin(u * math.pi)), 12), grey, 110, d))
+        p.part([(-0.3, -0.1), (0.14, -0.1), (0.06, 0.04), (-0.36, 0.0)], black, lambda d, p: p.line([(-0.02, -0.06), (0.06, -0.06)], white, 16, d), rim=0.04)
+        p.part([(0.22, -0.16), (0.46, -0.14), (0.46, -0.08), (0.24, -0.08)], black, rim=0.02)
+        p.part([(0.44, -0.15), (0.58, -0.12), (0.6, -0.06), (0.56, -0.08), (0.44, -0.08)], black, rim=0.02)
+        p.line([(0.24, -0.12), (0.46, -0.12)], black, 30)
+        p.eye(0.38, -0.12, 0.02, C('2a2a2a'))
+    else:
+        p.part([(-0.06, -0.3), (-0.08, -0.78), (0.08, -0.78), (0.06, -0.3)], black, lambda d, p: [p.line([(s * 0.07, -0.76), (s * 0.05, -0.35)], white, 8, d) for s in (-1, 1)], rim=0.04)
+        for s in (-1, 1):
+            p.part([(s * 0.1, 0.12), (s * 0.3, 0.0), (s * 0.28, -0.32), (s * 0.12, -0.38)], black, lambda d, p, s=s: p.line([(s * 0.16, -0.02), (s * 0.27, -0.08)], white, 16, d), rim=0.04)
+        merged(p, [lambda e: ell(0, -0.06, 0.2 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.3, 0.13 - e, 0.13 - e)], grey)
+        p.line([(-0.13, 0.32), (0.13, 0.32)], black, 26)
+        p.part([(-0.04, 0.42), (0, 0.58), (0.04, 0.42)], black, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.08, 0.33, 0.018, C('2a2a2a'))
+make('Fish_Pit_ThornShark', thorn_shrike, 0.55)
+
+def orchid_armadillo(p, side):
+    # a pink fairy armadillo grown vast: a shell of thin pale-pink bands, see-through enough that the light comes
+    # through it pink, over a fringe of long silky white fur; a little pointed snout, tiny eyes, a flat spoon of a
+    # tail, and great digging claws on the front stubs
+    shell, band, fur, skin, claw = C('f0a8c4'), C('d880a8'), C('faf6f2'), C('f0c8d0'), C('f0e8d8')
+    if side:
+        stubs(p, [(-0.34, 0.24), (0.26, 0.24)], [(-0.26, 0.22), (0.34, 0.22)], skin, (0.08, 0.08))
+        for k in range(3): p.line([(0.3 + k * 0.035, 0.28), (0.34 + k * 0.035, 0.36)], claw, 5)
+        p.part(ell(-0.6, 0.06, 0.1, 0.09), shell, rim=0.04)
+        merged(p, [lambda e: ell(-0.04, 0.1, 0.5 - e, 0.17 - e, 0, 80), lambda e: ell(0.46, 0.04, 0.12 - e, 0.11 - e),
+                   lambda e: tube([(0.54, 0.05), (0.7, 0.08)], [0.06 - e, 0.025 - e])], fur,
+               lambda d, p: [p.line([(-0.5 + k * 0.05, 0.16), (-0.48 + k * 0.05, 0.25)], C('e8e0dc'), 4, d) for k in range(18)])
+        dome = [(-0.56, 0.08)] + ell(-0.04, 0.08, 0.52, 0.3, 0, 60, math.pi, 2 * math.pi) + [(0.48, 0.08)]
+        p.part(dome, shell, lambda d, p: [p.line([(x, 0.08), (x * 1.0 + 0.02, -0.25 + abs(x + 0.04) * 0.25)], band, 12, d) for x in [-0.42 + k * 0.09 for k in range(10)]]
+                                         + [p.line(ell(-0.1, -0.02, 0.3, 0.16, -0.25, 16, 3.5, 4.6), C('fff0f6', 200), 14, d)], rim=0.04)
+        p.part(ell(0.44, -0.06, 0.1, 0.07, -0.2), shell, lambda d, p: p.line([(0.4, -0.12), (0.42, -0.0)], band, 8, d), rim=0.03)
+        p.eye(0.5, 0.04, 0.014, OL, False)
+        p.dot(0.71, 0.08, 0.02, C('c87890'))
+    else:
+        stubs(p, [(-0.3, -0.3), (0.3, -0.3), (-0.3, 0.24), (0.3, 0.24)], [], skin, (0.08, 0.08))
+        for s in (-1, 1):
+            for k in range(3): p.line([(s * (0.34 + k * 0.02), 0.3), (s * (0.38 + k * 0.02), 0.38)], claw, 5)
+        for s in (-1, 1):
+            for k in range(9): p.line([(s * 0.24, -0.36 + k * 0.08), (s * 0.33, -0.38 + k * 0.08)], fur, 6)
+        p.part(tube([(0, -0.36), (0, -0.66)], [0.06, 0.08]), shell, rim=0.04)
+        p.part([(-0.26, 0.36)] + ell(0, -0.04, 0.26, 0.4, 0, 40, 0.0, math.pi)[::-1][:0] + [(-0.28, -0.42), (0.28, -0.42), (0.26, 0.36), (0.18, 0.44), (-0.18, 0.44)], shell,
+               lambda d, p: [p.line([(-0.27, y), (0.27, y)], band, 12, d) for y in [-0.34 + k * 0.08 for k in range(10)]], rim=0.04)
+        merged(p, [lambda e: ell(0, 0.48, 0.12 - e, 0.1 - e), lambda e: tube([(0, 0.54), (0, 0.72)], [0.06 - e, 0.025 - e])], skin)
+        for s in (-1, 1): p.eye(s * 0.06, 0.5, 0.014, OL, False)
+make('Fish_Pit_OrchidWhale', orchid_armadillo, 0.6)
