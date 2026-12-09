@@ -14,6 +14,10 @@
 //    down to one pink spot: OS_PitThought_CouplesSkate stage 0 (+3), stage 1 (+6) for two lovers, and
 //    OS_PitThought_SkatedWithMe for each other (+8 opinion). Lovers are preferred if there are any. A diver there
 //    without skates is shown the counter (*no skates?*).
+//  - OUTSKATED (round 862). The first time in a dive that the speed-skate shark would start after a diver carrying
+//    skates, it does not: the diver laces up and the two of them go a lap of the rink flat out, and the diver wins, by
+//    a nose (outskated). For LapTicks after (lapUntil, diver -> until) the shark does not start after them
+//    (PitRink.Outskated, in PitHunt). OS_PitThought_Outskated (+3). A diver without skates is fair game.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +34,8 @@ namespace OpenSeas
         public const int CounterLooks = 2;
         public const string SquidDef = "Fish_Pit_CouplesSkateSquid";
         public const float CoupleReach = 3f;
+        public const string SharkDef = "Fish_Pit_SpeedSkateShark";
+        public const int LapTicks = 2500;
 
         // The pairs: "size and name inside|what they are like".
         public static readonly string[] Pairs =
@@ -147,6 +153,27 @@ namespace OpenSeas
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- outskated (round 862)
+        public static bool Outskated(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            int now = Find.TickManager.TicksGame, until;
+            if (mem.lapUntil.TryGetValue(d.thingIDNumber, out until) && now < until) return true;
+            if (mem.outskated.Contains(d.thingIDNumber) || Skates(d) == 0) return false;
+            mem.outskated.Add(d.thingIDNumber);
+            mem.lapUntil[d.thingIDNumber] = now + LapTicks;
+            PitThoughts.Give(d, "OS_PitThought_Outskated");
+            MoteMaker.ThrowText(f.DrawPos, map, "*by a nose*", 5f);
+            Messages.Message("The speed-skate shark came round the turn of the drowned roller rink and saw " + d.LabelShort + ", and " + d.LabelShort + " had their skates on before it was halfway across the floor. They went a lap of the rink together, flat out, the shark on the outside, leaning into the turns, and " + d.LabelShort + " won, by a nose. The shark went on round, and round, and did not come back for them.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

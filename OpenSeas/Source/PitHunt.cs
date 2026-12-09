@@ -242,6 +242,7 @@ namespace OpenSeas
                     if (PitStudio.InNegative(d, f, map)) continue;          // a negative of themselves, a gap in the dark (round 847)
                     if (PitHotel.NotDisturbed(d, f, map)) continue;         // a do-not-disturb sign from the chambermaid (round 852)
                     if (PitHotel.Spun(f, map)) continue;                    // sent round the revolving door by the doorman (round 855)
+                    if (PitRink.Outskated(d, f, map)) continue;             // outskated by a diver in skates (round 862)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

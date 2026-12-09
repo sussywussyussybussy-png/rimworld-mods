@@ -182,7 +182,7 @@ What it means for the build:
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), the drowned grand hotel
     (850, built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab;
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
-    and next **the drowned roller rink** (860, being built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; still to come: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
+    and next **the drowned roller rink** (860, being built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; still to come: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
     roller crabs on little wheels, disco-ball jellies and the organist snail by day; by night skate-key eels, couples-skate seahorses and the speed-skate
     shark, which hunts in circles; the mirrorball whale, rare; ideas: hire a pair of skates (divers move faster), the couples' skate, the hokey-cokey,
     the organ plays a diver's song, a rink-side snack bar, finished at 869 with the last skate, lights down).
@@ -982,6 +982,7 @@ What it means for the build:
 - - Next stratum, 860: the drowned roller rink: hire a pair of skates, the couples' skate, the hokey-cokey, the speed-skate shark hunting in circles, the mirrorball whale.
 - - The couples' skate (two divers arm in arm round the rink); the hokey-cokey (every diver on the floor turns round); the organ plays a diver's song; the skate-key cuttle tightens a diver's gear; the speed-skate shark hunts in circles; the mirrorball whale makes everyone dance; the finale at 869 with the last skate, lights down.
 - - The speed-skate shark: a diver in skates can outskate it (it gives up after one lap); the skate-key cuttle tightens a diver's gear (an apparel item repaired); the organ plays a diver's song (a song for their backstory).
+- - The skate-key cuttle tightens and mends a diver's worn apparel at night; the organ plays a diver's song by day; the hokey-cokey; the mirrorball whale sets everyone dancing; the finale at 869 with the last pair hired.
 
 ## Done
 
@@ -2645,3 +2646,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 861, the couples' skate
 - 861: the couples' skate: at night two divers carrying hired skates near a couples-skate squid go round the rink arm in arm in one pink spot (+3, +6 for lovers, +8 opinion of each other).
+
+### Round 862, outskated
+- 862: a diver carrying skates outskates the speed-skate shark the first time a dive it would come for them: a lap flat out, won by a nose; it leaves them alone for an hour (+3).

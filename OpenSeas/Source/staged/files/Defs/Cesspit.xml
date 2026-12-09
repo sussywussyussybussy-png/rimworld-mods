@@ -11074,7 +11074,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpeedSkateShark</defName>
     <label>speed-skate shark</label>
-    <description>A long low shark, black, with bright yellow tips to its fins like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <description>A long low shark, black, with bright yellow tips to its fins like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in. A diver with skates on can race it once, and win.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpeedSkateShark</texPath>
     </graphicData>
@@ -18140,6 +18140,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>skated with me</label>
         <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Outskated</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>outskated a shark</label>
+        <description>A shark came for me across the floor of the drowned roller rink and I put my skates on and raced it a lap, flat out, and I won. By a nose. I beat a shark at roller skating.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
