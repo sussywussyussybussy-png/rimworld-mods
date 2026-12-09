@@ -17,6 +17,11 @@
 //    claw down on the back of their hand, thump, and leaves APPROVED there in red: OS_PitApproved for a while, and
 //    OS_PitThought_Approved (+2). The mayor shark respects the town's own stamp: it will not start on a diver who is
 //    approved (Approved, a per-pair skip in PitHunt). Other hunters do not care about stamps.
+//  - The ribbon (round 1003). The ribbon eel lies across a doorway as if waiting for somebody important. The first
+//    standing diver of a dive to come within RibbonReach of one cuts it (ribbonCut): snip, the eel slithers apart and
+//    lies stunned for RibbonHush ticks, and the whole drowned town applauds. Every diver on the layer gets RibbonJoy and
+//    OS_PitThought_Ribbon (stage 1, +4, for the one who cut it; stage 0, +2, for the rest), and while the applause lasts
+//    (applauseUntil) no hunt starts (Applause, a hush in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -35,6 +40,9 @@ namespace OpenSeas
         public const int VoteCool = 2500;
         public const string StampDef = "Fish_Pit_StampCrab", ApprovedDef = "OS_PitApproved", MayorDef = "Fish_Pit_MayorShark";
         public const float StampReach = 1.9f;
+        public const string RibbonDef = "Fish_Pit_RibbonEel";
+        public const float RibbonReach = 1.9f, RibbonJoy = 0.1f;
+        public const int RibbonHush = 1500;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -72,6 +80,7 @@ namespace OpenSeas
             if (boards.Count == 0) return;
             if (!mem.voteCast) CouncilVotes(map, mem);
             Stamps(map, mem);
+            if (!mem.ribbonCut) Ribbon(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.postedBy.Contains(p.thingIDNumber)) continue;
@@ -85,6 +94,42 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the ribbon (round 1003)
+        static void Ribbon(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = PitLido.Alive(map, RibbonDef);
+            if (eels.Count == 0) return;
+            Pawn by = null, eel = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, RibbonReach)) { eel = eels[i]; break; }
+                if (eel != null) { by = p; break; }
+            }
+            if (by == null) return;
+            mem.ribbonCut = true;
+            mem.applauseUntil = Find.TickManager.TicksGame + RibbonHush;
+            try { if (eel.stances != null && eel.stances.stunner != null) eel.stances.stunner.StunFor(RibbonHush, by, false, false); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.Ribbon: " + e, 81224273); } catch { } }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += RibbonJoy;
+                PitThoughts.Give(p, "OS_PitThought_Ribbon", p == by ? 1 : 0);
+            }
+            MoteMaker.ThrowText(eel.DrawPos, map, "*snip*", 4f);
+            MoteMaker.ThrowText(by.DrawPos, map, "*applause*", 5f);
+            Messages.Message("A ribbon eel lay across a doorway of the drowned town hall, banded red and white, as if it had been waiting for somebody important to come along and cut it. " + by.LabelShort + " came along. Snip: the eel slithered apart into two loops and lay still, and from every window and doorway of the drowned town came applause, from nobody, for a long time. While it lasts, nothing in the town hall will start a hunt.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Applause(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.applauseUntil > Find.TickManager.TicksGame;
         }
 
         // ---------------------------------------------------------------- approved (round 1002)

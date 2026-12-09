@@ -20896,6 +20896,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </HediffDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Ribbon</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the ribbon was cut</label>
+        <description>Somebody cut the ribbon in the drowned town hall, and the whole town applauded. I clapped too. I don't know what was opened, but it was good to be there.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>cut the ribbon</label>
+        <description>I cut the ribbon in the drowned town hall. Snip. And the whole drowned town applauded, from every window, for a long time. As if I were somebody important.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Approved</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
