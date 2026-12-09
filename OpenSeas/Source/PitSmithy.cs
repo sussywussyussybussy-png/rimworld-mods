@@ -43,6 +43,11 @@
 //    up for the half-day, the way village shops shut one afternoon a week: every shoe comes off (OS_PitHotShod removed
 //    from every colonist on the layer), and every diver within ClosingReach of an anvil sits out on the bench by the
 //    door in the sun with the smith's half-day: ClosingJoy recreation and OS_PitThought_HalfDay (+3). ErrorOnce 81224316.
+//  - The shire whale (round 1058). The first time in a dive a standing diver comes within WhaleReach of it (shireSeen),
+//    it stands in the drowned smithy like a great shire horse waiting to be shod, and every colonist on the layer takes
+//    a slate down and does a job (a slate each into slatesDone; smithedBy; SmithJoy and OS_PitThought_Smithed). Every
+//    hot shoe comes off (OS_PitHotShod), and every farrier shark on the layer comes out of its hunt to stand and shoe
+//    the whale instead, the work it was made for. One message. ErrorOnce 81224317.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -53,6 +58,7 @@ namespace OpenSeas
     public static class PitSmithy
     {
         public const string Key = "Smithy", AnvilDef = "OS_PitFeature_Anvil", Floor = "OS_PitSmithyCobbles", WhaleDef = "Fish_Pit_ShireWhale";
+        public const float WhaleReach = 6f;
         public const float Reach = 2.5f, SmithJoy = 0.15f;
         public const int JobLooks = 2;
         public const string LuckDef = "Fish_Pit_HorseshoeSnail", LuckyDef = "OS_PitLucky";
@@ -101,6 +107,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.shireSeen)
+            {
+                try { Shire(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Shire: " + e, 81224317); } catch { } }
+            }
             if (!PitBiomes.NightNow()) Luck(map, mem);
             if (PitBiomes.NightNow())
             {
@@ -245,6 +256,47 @@ namespace OpenSeas
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        // ---------------------------------------------------------------- the shire whale (round 1058)
+        static void Shire(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.shireSeen = true;
+                PitLog log = PitLog.Get;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.slatesDone.Contains(Whose(i));
+                    if (isNew) log.slatesDone.Add(Whose(i));
+                    if (!mem.smithedBy.Contains(p.thingIDNumber)) mem.smithedBy.Add(p.thingIDNumber);
+                    mem.anvilNear.Remove(p.thingIDNumber);
+                    done.Add(p.LabelShort + " did " + Whose(i) + "'s" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += SmithJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Smithed");
+                    if (hd != null && p.health != null)
+                    {
+                        Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                        if (h != null) p.health.RemoveHediff(h);
+                    }
+                }
+                int stood = 0;
+                foreach (Pawn s in PitLido.Alive(map, SharkDef))
+                {
+                    if (s.MentalState != null) { s.MentalState.RecoverFromState(); stood++; }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*ting, ting*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a great horse, waiting*", 6f);
+                Messages.Message("The shire whale came into the drowned smithy, vast and bay-brown and feathered pale about the fins like the feet of a great shire horse, and stood there, patient, the way the big horses stood in the doorway waiting to be shod, and the whole smithy came alive round it. Everyone down there took a slate off the nail and did a job: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : "") + " Every hot shoe came off." + (stood > 0 ? " And the farrier sharks left off hunting and came and shod the whale instead, ting, ting, ting, the work they were made for." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
 
         // ---------------------------------------------------------------- half-day closing (round 1057)
         static void HalfDay(Map map, PitMapMemory mem, List<Thing> anvils)

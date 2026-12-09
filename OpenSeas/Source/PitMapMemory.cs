@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public bool shireSeen;                                                  // round 1058: the shire whale has been, this dive
         public bool halfDay;                                                    // round 1057: the smith's half-day closing has been, this dive
         public Dictionary<int, int> shoeAt = new Dictionary<int, int>();        // round 1056: farrier shark -> tick it last shod a diver
         public bool shoeShown;                                                  // round 1056: the first shoeing of a dive has had its message
@@ -905,6 +906,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Values.Look(ref shireSeen, "osShireSeen", false);
             Scribe_Values.Look(ref halfDay, "osHalfDay", false);
             Scribe_Collections.Look(ref shoeAt, "osShoeAt", LookMode.Value, LookMode.Value);
             if (shoeAt == null) shoeAt = new Dictionary<int, int>();
