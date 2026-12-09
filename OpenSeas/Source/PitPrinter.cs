@@ -15,6 +15,10 @@
 //    them down on the boards in front of the diver, back to front as type is, spelling LOOK OUT and the hunter's name.
 //    The hunter is pointed out in a warning, anything hidden is revealed (PitAmbush.Reveal), and the diver, forewarned,
 //    is quicker on their feet for a while: OS_PitForewarned, a hediff that wears off. ErrorOnce 81224223.
+//  - BLACKED OUT (round 932). A diver who comes within InkReach of an ink jelly, once a dive each jelly (inkUsed), has
+//    it burst over them in a cloud of printer's ink, and comes out of it black from head to foot (inkUntil, InkTicks):
+//    in the black water of the printing works anything hunting sees them only InkSight as far (PitPrinter.Inked, in
+//    PitHunt's seen). It does not come off the hands for days: OS_PitThought_Inked (-1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +34,9 @@ namespace OpenSeas
         public const int PressLooks = 3;
         public const string CrabDef = "Fish_Pit_TypeCrab", ForewarnedDef = "OS_PitForewarned";
         public const float TypeReach = 4f, TypeWatch = 14f;
+        public const string JellyDef = "Fish_Pit_InkJelly";
+        public const float InkReach = 2f, InkSight = 0.4f;
+        public const int InkTicks = 5000;
 
         // "HEADLINE|what it said underneath": sixteen headlines set in type for the edition the water stopped.
         public static readonly string[] Headlines =
@@ -62,6 +69,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             LookOut(map, mem);
+            Ink(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -140,6 +148,37 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*LOOK OUT: " + name + "*", 6f);
                 Messages.Message("The type crabs in the drowned printing works came scuttling up to " + d.LabelShort + " with their lead letters and set them down on the boards in a line, back to front as type is, and " + d.LabelShort + " read it the right way round: LOOK OUT, " + name + ". It was there, coming. " + d.LabelShort + " is forewarned, and quicker on their feet for a while.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
             }
+        }
+
+        // ---------------------------------------------------------------- blacked out (round 932)
+        static void Ink(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn j in jellies)
+            {
+                if (mem.inkUsed.Contains(j.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(j.Position, InkReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.inkUsed.Add(j.thingIDNumber);
+                mem.inkUntil[d.thingIDNumber] = Find.TickManager.TicksGame + InkTicks;
+                PitThoughts.Give(d, "OS_PitThought_Inked");
+                FleckMaker.ThrowDustPuff(d.Position, map, 2f);
+                MoteMaker.ThrowText(d.DrawPos, map, "*splotch*", 4f);
+                Messages.Message("An ink jelly in the drowned printing works burst over " + d.LabelShort + " in a cloud of printer's ink, and " + d.LabelShort + " came out of it black from head to foot. In the black water down here, anything hunting will have a hard time seeing them for a while. It will not come off their hands for days.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // True while a diver is still black with ink on the printing works layer.
+        public static bool Inked(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.inkUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

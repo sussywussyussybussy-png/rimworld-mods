@@ -20042,6 +20042,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Printworks</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 932: black with printer's ink from an ink jelly (PitPrinter) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Inked</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>covered in printer's ink</label>
+        <description>An ink jelly burst all over me in the drowned printing works. It hid me from what was hunting down there, which I am grateful for, but it will not come off my hands.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 931: forewarned by the type crabs (PitPrinter) -->
   <HediffDef>
     <defName>OS_PitForewarned</defName>

@@ -221,6 +221,8 @@ namespace OpenSeas
         public Dictionary<int, int> holdUntil = new Dictionary<int, int>();     // round 922: hunter -> on hold until (tick)
         public List<int> crossedUsed = new List<int>();                         // round 921: cord jellies that have crossed a hunter's line, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
+        public List<int> inkUsed = new List<int>();                             // round 932: ink jellies that have burst over a diver, this dive
+        public Dictionary<int, int> inkUntil = new Dictionary<int, int>();      // round 932: diver -> black with ink until (tick)
         public List<int> typeUsed = new List<int>();                            // round 931: type crabs that have spelt out a warning, this dive
         public List<int> pressedBy = new List<int>();                           // divers who have printed a headline, this dive
         public List<int> calledFor = new List<int>();                           // divers who have put a call through, this dive
@@ -728,6 +730,10 @@ namespace OpenSeas
             if (pressedBy == null) pressedBy = new List<int>();
             Scribe_Collections.Look(ref typeUsed, "osTypeUsed", LookMode.Value);
             if (typeUsed == null) typeUsed = new List<int>();
+            Scribe_Collections.Look(ref inkUsed, "osInkUsed", LookMode.Value);
+            if (inkUsed == null) inkUsed = new List<int>();
+            Scribe_Collections.Look(ref inkUntil, "osInkUntil", LookMode.Value, LookMode.Value);
+            if (inkUntil == null) inkUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref crossedUsed, "osCrossedUsed", LookMode.Value);
             if (crossedUsed == null) crossedUsed = new List<int>();
             Scribe_Collections.Look(ref holdUsed, "osHoldUsed", LookMode.Value);
