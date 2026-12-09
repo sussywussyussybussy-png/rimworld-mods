@@ -1,0 +1,102 @@
+// THE DROWNED TELEPHONE EXCHANGE (round 920), a stratum below the unbottom. A telephone exchange sunk whole: brown
+// linoleum worn through where the operators' stools stood (OS_PitExchangeLino), a long room of switchboards gone green
+// with brass jacks in rows and the cords still plugged in (OS_PitFeature_Switchboard), headsets on the backs of high
+// stools, a little lamp over every jack, a supervisor's desk on a dais and a wall of swollen directories. By day jack
+// crabs poke their plug claws into the jacks, cord jellies trail their cords along the boards and bakelite snails creep
+// along the desks; at night dial squid turn slowly where they hang, lamp cuttles light up row by row, and the
+// party-line shark hunts the exchange, listening. Very rarely the trunk-call whale calls along the switchboards from
+// very far away.
+//  - A CALL PUT THROUGH (round 920). A diver who sits at a switchboard (within Reach) CallLooks looks, once a dive each
+//    (calledFor), finds a lamp lighting over a jack, and a call coming in from somebody who rang long ago and never got
+//    through: one of Calls, one the colony has not put through yet if any (PitLog.callsPut). They put it through, at
+//    last, and hear what was said. CallJoy recreation and OS_PitThought_PutThrough (+3).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitExchange
+    {
+        public const string Key = "Exchange", BoardDef = "OS_PitFeature_Switchboard", Floor = "OS_PitExchangeLino", WhaleDef = "Fish_Pit_TrunkCallWhale";
+        public const float Reach = 1.5f, CallJoy = 0.15f;
+        public const int CallLooks = 2;
+
+        // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
+        public static readonly string[] Calls =
+        {
+            "a woman ringing from a call box by the sea|to say the train was late, and not to wait up, and that she loved him",
+            "a boy ringing his grandmother|to say he had passed, he had passed, he had passed",
+            "a doctor ringing a farmhouse at night|to say it was a girl, and both of them were well",
+            "a man ringing the fire station|to say it was all right after all, it was only the toast",
+            "somebody ringing a wrong number|who stayed on the line anyway, and talked about the weather for twenty minutes",
+            "a sailor ringing from the docks|to say he was home, he was home, put the kettle on",
+            "an old man ringing his brother|after thirty years, to say he was sorry, and he was",
+            "a girl ringing the wireless station|with a request for her mother's birthday",
+            "a shopkeeper ringing a supplier|to cancel the order for umbrellas, because it had stopped raining at last",
+            "a woman ringing the hospital|to ask how he was, and the answer was: better",
+            "a child ringing the speaking clock|over and over, just to hear the lady's voice",
+            "a man ringing the newspaper|to say the cat had come home, and could they take the notice out",
+            "a mother ringing a boarding house|to say happy birthday, and that the parcel was on its way",
+            "somebody ringing the exchange itself|just to say thank you, to all the girls, for everything",
+            "a voice ringing from nowhere anyone could trace|asking for a number that was never in the book",
+            "The Last Call|which was put in on the night the water came, and is still waiting on the board",
+        };
+        public static string Caller(int i) { string s = Calls[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Said(int i) { string s = Calls[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
+            if (def == null) return;
+            List<Thing> boards = map.listerThings.ThingsOfDef(def);
+            if (boards.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.calledFor.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(boards, p.Position, Reach);
+                if (t == null) { mem.callNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.callNear.TryGetValue(p.thingIDNumber, out n);
+                mem.callNear[p.thingIDNumber] = ++n;
+                if (n < CallLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*brrring*", 3f); continue; }
+                mem.callNear.Remove(p.thingIDNumber);
+                mem.calledFor.Add(p.thingIDNumber);
+                PutThrough(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a call put through (round 920)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Calls.Length; i++) if (log == null || !log.callsPut.Contains(Caller(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Calls.Length);
+        }
+
+        static void PutThrough(Pawn p, Thing board, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.callsPut.Contains(Caller(i));
+            if (isNew) log.callsPut.Add(Caller(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CallJoy;
+            PitThoughts.Give(p, "OS_PitThought_PutThrough");
+            MoteMaker.ThrowText(board.DrawPos, map, "*putting you through*", 4f);
+            Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

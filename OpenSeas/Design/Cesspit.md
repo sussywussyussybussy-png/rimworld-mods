@@ -194,11 +194,11 @@ What it means for the build:
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home),
     the drowned bandstand (910, built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead;
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home), and next
-    **the drowned telephone exchange** (920, a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
+    **the drowned telephone exchange** (920, being built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; still to come: a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
     stools in front of them with headsets hanging off the backs, little lamps over every jack that light when a call comes in, a supervisor's
     desk, a wall of directories, and somewhere the night bell; by day jack crabs with claws like brass plugs, a cord jelly trailing patch cords,
     and a bakelite snail, black and glossy; by night a dial squid, a lamp cuttle lit with little switchboard lamps, and the party-line shark,
-    which listens in; very rarely the trunk-call whale. Ideas: a call put through a dive at a switchboard, sixteen calls from people who rang
+    which listens in; very rarely the trunk-call whale. Ideas: sixteen calls from people who rang
     and never got through, connected at last, the lamps lighting up for a diver, crossed lines that send the hunters the wrong way, "hold the
     line", the engaged tone, a call home to the colony, the night operator, the directories, finished at 929 when every call has been put
     through, with a candlestick telephone for home).
@@ -1084,6 +1084,9 @@ What it means for the build:
 - Next stratum (920): the drowned telephone exchange. It has switchboards with brass jacks and cords, headsets, little lamps, and a night bell.
 - Its creatures are jack crabs, a cord jelly, a bakelite snail, a dial squid, a lamp cuttle, the party-line shark and, rarely, the trunk-call whale.
 - Sixteen calls that never got through are put through at last. Crossed lines send the hunters the wrong way, and the engaged tone. It finishes at 929 with a candlestick telephone for home.
+- Crossed lines send the hunters the wrong way. "Hold the line" keeps a hunter waiting. The engaged tone. The lamps light up for a diver in the dark.
+- The party-line shark listens in. The jack crabs plug a diver into somewhere better. A call home to the colony. The trunk-call whale.
+- The finale at 929: The Last Call, and a candlestick telephone for home.
 
 ## Done
 
@@ -2949,3 +2952,8 @@ The last tune: once all sixteen tunes have been heard, the next time a diver is 
 Every hunt ends. The divers there have their recreation filled. Everyone gets a two-stage mood boost, and a letter arrives.
 The little bandstand (OS_PitHomeBandstand, new art) goes home. Every evening at 19:00 it plays one of the band's tunes, and everyone awake in its room gets recreation and mood +2.
 After that nothing in the park hunts again (PitBandstand.Closed). The drowned bandstand is finished.
+
+### Round 920, The drowned telephone exchange
+A new stratum, the drowned telephone exchange (PitExchange.cs). It has worn brown linoleum and rows of green-gone switchboards with brass jacks, lamps and looped cords (new feature art).
+Its creatures (new art): jack crabs, a cord jelly and a bakelite snail by day; a dial squid, a lamp cuttle and the party-line shark by night; very rarely the trunk-call whale.
+A call put through: a diver who sits at a switchboard finds a lamp lighting and a call coming in from somebody who rang long ago and never got through. It is one of sixteen calls, from a boy who passed his exams to a sailor home from sea. They put it through at last and hear what was said. Recreation and mood +3. The colony keeps track of the calls it has put through.

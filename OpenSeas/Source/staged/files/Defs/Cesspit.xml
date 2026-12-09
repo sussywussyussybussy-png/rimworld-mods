@@ -11515,6 +11515,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_JackCrab</defName>
+    <label>jack crab</label>
+    <description>A small brass-coloured crab with claws shaped like the plugs on a switchboard cord, that potters about under the switchboards of the drowned telephone exchange by day and pokes its claws into the jacks, click, to see what happens.\n\nFound nowhere but the cesspit. Sweet, with a faint tang of brass. Found nowhere but the drowned telephone exchange, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_JackCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CordJelly</defName>
+    <label>cord jelly</label>
+    <description>A dark red jelly trailing long red-brown tentacles like the cloth-covered cords of a switchboard, each with a little bright tip, that drifts along the drowned telephone exchange by day and plugs itself into things.\n\nFound nowhere but the cesspit. Light, and a little chewy. Found nowhere but the drowned telephone exchange, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CordJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BakeliteSnail</defName>
+    <label>bakelite snail</label>
+    <description>A snail with a shell as black and glossy as an old bakelite telephone, banded with dark brown, that creeps along the drowned telephone exchange's desks by day and is cold to the touch.\n\nFound nowhere but the cesspit. Tender, under all that shine. Found nowhere but the drowned telephone exchange, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BakeliteSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DialSquid</defName>
+    <label>dial squid</label>
+    <description>A cream-coloured squid with a dark round eye, that comes out at night in the drowned telephone exchange and turns slowly round and round where it hangs, like a dial going back after a number.\n\nFound nowhere but the cesspit. Firm; it keeps turning in the pan. Found nowhere but the drowned telephone exchange, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DialSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LampCuttle</defName>
+    <label>lamp cuttle</label>
+    <description>A dark cuttlefish banded with wavering stripes of amber light, like a switchboard's rows of lamps when the calls are coming in, that comes out at night in the drowned telephone exchange and lights up, row by row.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned telephone exchange, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LampCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PartyLineShark</defName>
+    <label>party-line shark</label>
+    <description>A copper-coloured shark with a pale belly and dark fin tips, that hunts the drowned telephone exchange at night, listening: it hears everything that is said there, and goes where it is said.\n\nFound nowhere but the cesspit. Firm, with a metallic sweetness; it keeps well. Found nowhere but the drowned telephone exchange, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PartyLineShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TrunkCallWhale</defName>
+    <label>trunk-call whale</label>
+    <description>A vast whale as black and glossy as bakelite, pale-bellied and spotted with brass, very rarely in the drowned telephone exchange, which calls along the switchboards in a voice that sounds as if it were coming from very far away.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned telephone exchange, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TrunkCallWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -19822,4 +19906,56 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 920: the drowned telephone exchange (PitExchange) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Switchboard</defName>
+    <label>drowned switchboard</label>
+    <description>A tall wooden switchboard gone green, with brass jacks in rows and a little lamp over every one, a shelf of plugs on red-brown cords looped down beneath, a headset on a hook, and a high stool in front of it. Now and then one of the lamps lights.\n\nA diver who sits at it and waits will find a call coming in, from somebody who rang long ago and never got through, and can put it through at last. A different call for every diver; the colony remembers every one it has put through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Switchboard</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PutThrough</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>put a call through</label>
+        <description>I sat at a drowned switchboard and a lamp lit, and it was somebody who had been trying to get through for years, and I put them through at last. I heard them say what they had been waiting to say.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Exchange</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitExchangeLino</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Switchboard</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Exchange</defName>
+    <label>the drowned telephone exchange</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Exchange</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

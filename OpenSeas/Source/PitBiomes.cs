@@ -225,6 +225,8 @@ namespace OpenSeas
                 A("Fish_Pit_PinCrab", "Fish_Pit_TapeJelly", "Fish_Pit_ThimbleSnail"), A("Fish_Pit_ShearsSquid", "Fish_Pit_ChalkCuttle", "Fish_Pit_NeedleShark")),
             new PitBiome(9, -1, "Bandstand", "the drowned bandstand", "A park, sunk whole: long dark municipal grass with the mower's stripes still in it, flower beds gone to weed, a park keeper's hut, a little lake with a boathouse, and in the middle a round cast-iron bandstand with a striped roof and a weathervane, rows of folding chairs facing it, and music stands on it with the sheet music still clipped on and lifting in the current. Now and then, from nowhere, the band plays a few bars, and stops, and somebody coughs.",
                 A("Fish_Pit_CornetCrab", "Fish_Pit_SheetMusicJelly", "Fish_Pit_BenchSnail"), A("Fish_Pit_BatonSquid", "Fish_Pit_CymbalCuttle", "Fish_Pit_TubaShark")),
+            new PitBiome(9, -1, "Exchange", "the drowned telephone exchange", "A telephone exchange, sunk whole: a long room of switchboards gone green, with brass jacks in rows and the cords still plugged in, high stools in front of them with headsets hanging off the backs, little lamps over every jack, a supervisor's desk on a dais, and a wall of directories swollen to twice their size. Now and then, somewhere along the boards, a lamp lights, and a bell rings, and nobody answers it.",
+                A("Fish_Pit_JackCrab", "Fish_Pit_CordJelly", "Fish_Pit_BakeliteSnail"), A("Fish_Pit_DialSquid", "Fish_Pit_LampCuttle", "Fish_Pit_PartyLineShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -413,6 +415,7 @@ namespace OpenSeas
             { "Chemist", "Fish_Pit_ApothecaryWhale" },
             { "Tailor", "Fish_Pit_BoltWhale" },
             { "Bandstand", "Fish_Pit_EuphoniumWhale" },
+            { "Exchange", "Fish_Pit_TrunkCallWhale" },
         };
 
         // The rare visitor of this place, or null.
