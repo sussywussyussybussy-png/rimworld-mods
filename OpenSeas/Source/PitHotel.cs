@@ -19,11 +19,18 @@
 //    (OS_PitPillowChocolate, a sweet, new art), and a do-not-disturb sign hung on them. For MaidTicks (dndHung, diver ->
 //    until) the do-not-disturb shark does not start after them (PitHotel.NotDisturbed, in PitHunt); everything else
 //    still might. OS_PitThought_TurnedDown (+2).
+//  - SLEEPWALKERS (round 853). At night a sleepwalker squid that comes within WalkReach of a diver who is not drafted,
+//    once a dive each (sleepwalked), shuts their eyes for them, and they follow it, arms out, to a cell WalkMin to
+//    WalkMax away (sleepwalkTo, diver -> cell index; the squid goes too). When they get there, or are woken (drafted,
+//    or the walk is broken off), they wake up rested (rest +WakeRest) in a room of the hotel that is there, just this
+//    once: one of Rooms, a fresh one if any, and the key to it in their hand (a second way to the keys, PitLog.roomKeys).
+//    OS_PitThought_Sleepwalked (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -39,6 +46,9 @@ namespace OpenSeas
         public const string MaidDef = "Fish_Pit_ChambermaidCuttle", SharkDef = "Fish_Pit_DoNotDisturbShark", ChocDef = "OS_PitPillowChocolate";
         public const float MaidReach = 2f;
         public const int MaidTicks = 2500;
+        public const string WalkerDef = "Fish_Pit_SleepwalkerSquid";
+        public const float WalkReach = 2f, WakeRest = 0.3f;
+        public const int WalkMin = 12, WalkMax = 25;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -73,6 +83,7 @@ namespace OpenSeas
             if (def == null) return;
             Service(map, mem);
             Turndown(map, mem);
+            Sleepwalk(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -170,6 +181,67 @@ namespace OpenSeas
                 MoteMaker.ThrowText(m.DrawPos, map, "*turndown service*", 4f);
                 Messages.Message("A chambermaid cuttle came along the corridor of the drowned grand hotel at night, neat in black and white, and turned " + p.LabelShort + " down as if they were a bed: smoothed them, folded back a corner of them, left a little chocolate shell in gold foil where a pillow would be, and hung a card on them. DO NOT DISTURB. For an hour the shark that reads those signs will leave them be.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- sleepwalkers (round 853)
+        static void Sleepwalk(Map map, PitMapMemory mem)
+        {
+            // wake those who have got there, or been woken
+            if (mem.sleepwalkTo.Count > 0)
+            {
+                foreach (int id in new List<int>(mem.sleepwalkTo.Keys))
+                {
+                    Pawn p = null;
+                    foreach (Pawn q in map.mapPawns.FreeColonistsSpawned) if (q.thingIDNumber == id) { p = q; break; }
+                    if (p == null) { mem.sleepwalkTo.Remove(id); continue; }
+                    IntVec3 to = map.cellIndices.IndexToCell(mem.sleepwalkTo[id]);
+                    bool walking = p.CurJob != null && p.CurJob.def == JobDefOf.Goto && !p.Drafted && !p.Downed;
+                    if (walking && !p.Position.InHorDistOf(to, 1.9f)) continue;
+                    mem.sleepwalkTo.Remove(id);
+                    Wake(p, map);
+                }
+            }
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, WalkerDef);
+            if (squids.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.Drafted || p.jobs == null || mem.sleepwalked.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < squids.Count; i++) if (squids[i].Position.InHorDistOf(p.Position, WalkReach)) { s = squids[i]; break; }
+                if (s == null) continue;
+                mem.sleepwalked.Add(p.thingIDNumber);
+                IntVec3 from = p.Position;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(from, map, WalkMax, TraverseParms.For(p), c => c.Standable(map) && !c.Fogged(map) && !c.InHorDistOf(from, WalkMin), null, out to)) continue;
+                try
+                {
+                    p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced);
+                    if (s.jobs != null) s.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Sleepwalk: " + e, 81224183); continue; }
+                mem.sleepwalkTo[p.thingIDNumber] = map.cellIndices.CellToIndex(to);
+                MoteMaker.ThrowText(s.DrawPos, map, "*zzz*", 4f);
+                Messages.Message("A sleepwalker squid drifted past " + p.LabelShort + " in the drowned grand hotel at night, arms out in front of it, and as it went by " + p.LabelShort + "'s eyes closed, and they put their own arms out, and followed it down the corridor.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        static void Wake(Pawn p, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.roomKeys.Contains(Room(i));
+            if (isNew) log.roomKeys.Add(Room(i));
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(KeyDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + WakeRest);
+            PitThoughts.Give(p, "OS_PitThought_Sleepwalked");
+            MoteMaker.ThrowText(p.DrawPos, map, "*yawn*", 4f);
+            Messages.Message(p.LabelShort + " woke up, rested, not where they had been. For a moment they were standing in " + Room(i) + " of the drowned grand hotel, which is not on the layer, and saw " + Inside(i) + "; and then they were standing on the carpet again, in the corridor, with the key to " + Room(i) + " in their hand." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // a diver with a do-not-disturb sign on them: the do-not-disturb shark does not start after them

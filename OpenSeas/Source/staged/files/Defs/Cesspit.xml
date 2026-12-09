@@ -10966,7 +10966,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SleepwalkerSquid</defName>
     <label>sleepwalker squid</label>
-    <description>A pale grey squid with heavy, faraway eyes that never seem to see what is in front of them, that drifts along the drowned grand hotel's corridors at night with its arms held out in front of it, and goes into rooms that are not its own, and lies down.\n\nFound nowhere but the cesspit. Soft and mild; it makes you drowsy. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <description>A pale grey squid with heavy, faraway eyes that never seem to see what is in front of them, that drifts along the drowned grand hotel's corridors at night with its arms held out in front of it, and goes into rooms that are not its own, and lies down. A diver it passes close to shuts their eyes and follows it, and wakes up rested somewhere else, with a key in their hand.\n\nFound nowhere but the cesspit. Soft and mild; it makes you drowsy. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleepwalkerSquid</texPath>
     </graphicData>
@@ -17791,6 +17791,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>turned down</label>
         <description>A chambermaid cuttle in the drowned hotel turned me down like a bed, and left me a chocolate, and hung a do-not-disturb sign on me. Nobody has ever looked after me so carefully. It was a cuttlefish.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Sleepwalked</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sleepwalked</label>
+        <description>A squid in the drowned hotel walked me in my sleep, down a corridor, into a room that was only there for a moment. I woke up with a key in my hand and the best sleep I have had in weeks.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
