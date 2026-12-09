@@ -158,6 +158,7 @@ namespace OpenSeas
         public bool chandelierFell;                                             // round 774: tonight's chandelier has come down
         public int fallingId, fallAt;                                           // the chandelier creaking, and when it falls
         public int bandHour = -1;                                               // round 772: the hour of the band's last number
+        public bool sportsDay;                                                  // round 797: sports day has been run, this dive
         public bool parentsEvening; public int parentsUntil;                     // round 796: parents' evening, this dive, and when it ends
         public List<int> parentsMet = new List<int>();                          // round 796: divers who sat across from the headmaster
         public List<int> pupils = new List<int>();                              // round 795: hunters that learned their lesson in detention
@@ -401,6 +402,7 @@ namespace OpenSeas
             if (pupils == null) pupils = new List<int>();
             Scribe_Values.Look(ref detentionOver, "osDetentionOver", false);
             Scribe_Values.Look(ref parentsEvening, "osParentsEvening", false);
+            Scribe_Values.Look(ref sportsDay, "osSportsDay", false);
             Scribe_Values.Look(ref parentsUntil, "osParentsUntil", 0);
             Scribe_Collections.Look(ref parentsMet, "osParentsMet", LookMode.Value);
             if (parentsMet == null) parentsMet = new List<int>();

@@ -37,6 +37,10 @@
 //    hunts no one meanwhile (PitSchool.Interviewing, a per-pair skip in PitHunt). A diver who comes within ParentsReach
 //    of it has the colony's report read back to them, once (parentsMet): OS_PitThought_ParentsEvening, "a word with
 //    the headmaster" (-1, under ReportCredit gold stars) or "a glowing report" (+3).
+//  - SPORTS DAY (round 797). At SportsHour, once a dive (sportsDay), the divers on the layer run a race across the
+//    flooded playing field, each by MoveSpeed and luck; a lone diver races the hopscotch snail, if there is one, and
+//    loses SnailWins of the time. The winner (if a diver) gets a rosette (OS_PitRosette; PitLog.rosettes, read on the
+//    school report) and "won on sports day" (+4); everyone else who ran, "ran on sports day" (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -62,7 +66,7 @@ namespace OpenSeas
             string s = base.GetInspectString();
             PitLog log = PitLog.Get;
             if (log == null) return s;
-            string add = "Gold stars: " + log.goldStars + "\nLessons learned: " + log.lessonsLearned.Count + " of " + PitSchool.Questions.Length + "\nTeacher's remark: \"" + PitSchool.Remark(log.goldStars, log.lessonsLearned.Count) + "\"";
+            string add = "Gold stars: " + log.goldStars + "\nLessons learned: " + log.lessonsLearned.Count + " of " + PitSchool.Questions.Length + (log.rosettes > 0 ? "\nSports day rosettes: " + log.rosettes : "") + "\nTeacher's remark: \"" + PitSchool.Remark(log.goldStars, log.lessonsLearned.Count) + "\"";
             return s.NullOrEmpty() ? add : s + "\n" + add;
         }
 
@@ -105,6 +109,9 @@ namespace OpenSeas
         public const string HeadDef = "Fish_Pit_HeadmasterShark";
         public const int ParentsHour = 20, ParentsTicks = 5000;
         public const float ParentsReach = 3f;
+        public const int SportsHour = 11;
+        public const float SnailWins = 0.15f;
+        public const string SnailDef = "Fish_Pit_HopscotchSnail", RosetteDef = "OS_PitRosette";
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -141,6 +148,7 @@ namespace OpenSeas
             Bell(map, mem);
             DetentionOver(map, mem);
             ParentsEvening(map, mem);
+            SportsDay(map, mem);
             Register(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
@@ -262,6 +270,54 @@ namespace OpenSeas
         }
 
         // Hunters in detention do not hunt (round 791).
+        // ---------------------------------------------------------------- sports day (round 797)
+        static void SportsDay(Map map, PitMapMemory mem)
+        {
+            if (mem.sportsDay || GenLocalDate.HourOfDay(map) != SportsHour) return;
+            var runners = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && !p.InMentalState) runners.Add(p);
+            if (runners.Count == 0) return;
+            mem.sportsDay = true;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            Pawn winner = null;
+            float best = -1f;
+            foreach (Pawn p in runners)
+            {
+                float score = p.GetStatValue(StatDefOf.MoveSpeed) * Rand.Range(0.7f, 1.3f);
+                if (score > best) { best = score; winner = p; }
+            }
+            string names = "";
+            for (int i = 0; i < runners.Count; i++) names += (i == 0 ? "" : i == runners.Count - 1 ? " and " : ", ") + runners[i].LabelShort;
+            string text;
+            bool snailWon = runners.Count == 1 && snails.Count > 0 && Rand.Chance(SnailWins);
+            if (runners.Count == 1 && snails.Count > 0)
+                text = "Eleven o'clock: sports day in the drowned school, on the playing field under the water, with chalk lines on the mud. " + names + " was the only one running, so they raced the hopscotch snail, one square at a time" + (snailWon ? ", and somehow, nobody saw how, the snail won. It does not seem surprised." : ", and won, though the snail did very well.");
+            else if (runners.Count == 1)
+                text = "Eleven o'clock: sports day in the drowned school, on the playing field under the water, with chalk lines on the mud. " + names + " was the only one running, and won by the whole length of the field.";
+            else
+                text = "Eleven o'clock: sports day in the drowned school, on the playing field under the water, with chalk lines on the mud. " + names + " lined up and raced, slow as dreams, and " + winner.LabelShort + " won.";
+            foreach (Pawn p in runners)
+            {
+                bool won = p == winner && !snailWon;
+                PitThoughts.Give(p, "OS_PitThought_SportsDay", won ? 1 : 0);
+                MoteMaker.ThrowText(p.DrawPos, map, won ? "*first!*" : "*puff, puff*", 3f);
+            }
+            if (snailWon) { if (snails.Count > 0) MoteMaker.ThrowText(snails[0].DrawPos, map, "*first*", 3f); }
+            else
+            {
+                PitLog log = PitLog.Get;
+                if (log != null) log.rosettes++;
+                ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(RosetteDef);
+                if (rd != null)
+                {
+                    Thing r = ThingMaker.MakeThing(rd);
+                    if (winner.inventory == null || !winner.inventory.innerContainer.TryAdd(r)) GenPlace.TryPlaceThing(r, winner.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                text += " A blue rosette pinned itself to " + winner.LabelShort + "'s chest.";
+            }
+            Messages.Message(text, new LookTargets(winner), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // ---------------------------------------------------------------- parents' evening (round 796)
         static void ParentsEvening(Map map, PitMapMemory mem)
         {
