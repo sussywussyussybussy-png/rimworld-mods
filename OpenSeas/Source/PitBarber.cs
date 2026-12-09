@@ -1,0 +1,126 @@
+// THE DROWNED BARBER'S SHOP (round 880), a stratum below the unbottom. A barber's shop sunk whole: green linoleum
+// (OS_PitBarberLino) with drifts of cut hair in the corners, jars of blue disinfectant with combs standing in them,
+// mirrors facing mirrors so that the shop goes on for ever, a striped pole that still turns, and here and there a
+// cracked red leather barber's chair that still tips back (OS_PitFeature_BarberChair). By day lather crabs potter under
+// the chairs, pole jellies drift up and down in front of the mirrors and moustache-wax snails creep among the jars; at
+// night strop squid hang from the chairs, quiff cuttles admire themselves in the glass, and the cut-throat shark
+// hunts out of the mirrors. Very rarely the hot-towel whale settles over the chairs.
+//  - A HAIRCUT (round 880). A diver who sits a while by a barber's chair (within Reach) ChairLooks looks has their hair
+//    cut, once a dive each (cutFor), by nobody, with a great deal of snipping: one of Styles, one the colony has not
+//    had yet if any (PitLog.stylesCut), and their hair really is a new style afterwards (a HairDef that suits them,
+//    picked at random). They get OS_PitThought_FreshCut (+3) and a barber's lollipop (OS_PitLollipop, a sweet, new art).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitBarber
+    {
+        public const string Key = "Barber", ChairDef = "OS_PitFeature_BarberChair", Floor = "OS_PitBarberLino", WhaleDef = "Fish_Pit_HotTowelWhale";
+        public const string LollipopDef = "OS_PitLollipop";
+        public const float Reach = 1.5f;
+        public const int ChairLooks = 2;
+
+        // "name|what it is": sixteen styles nobody has ever asked for by name.
+        public static readonly string[] Styles =
+        {
+            "The Usual|exactly what they had before, only somehow more so",
+            "Short Back and Sides|short at the back and the sides, and at the top a small surprise",
+            "The Admiral|swept back hard, as if into a strong headwind on the bridge of a sinking ship",
+            "The Tide Line|a straight line all the way round, as level as the high-water mark",
+            "A Little Off the Top|a little off the top, and a little more off one side to even it up, and so on",
+            "The Sunday Best|parted so sharply you could post a letter through it",
+            "The Weather Vane|a single tuft at the crown that turns to point wherever the wind is coming from",
+            "The Undertow|everything combed forward and down, as if pulled by the sea",
+            "The Lighthouse|tall and narrow, with something at the very top that catches the light",
+            "Number Nine|which is like a number eight, only nobody remembers what a number eight was",
+            "The Interview|very neat, very sensible, and so forgettable that nobody can describe it afterwards",
+            "The Mermaid|long, and moving slightly by itself, even out of the water",
+            "The Quiff|swept up and back in a great glossy wave, like the quiff cuttle's",
+            "The Mirror Image|the same as the person in the next chair, though there was nobody in the next chair",
+            "The Hot Towel|soft and warm and steaming slightly, which does not stop",
+            "The Last Customer|the one the barber was cutting when the shop went under, finished at last",
+        };
+        public static string Style(int i) { string s = Styles[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Look(int i) { string s = Styles[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+            if (def == null) return;
+            List<Thing> chairs = map.listerThings.ThingsOfDef(def);
+            if (chairs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.cutFor.Contains(p.thingIDNumber)) continue;
+                Thing c = Near(chairs, p.Position, Reach);
+                if (c == null) { mem.chairNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.chairNear.TryGetValue(p.thingIDNumber, out n);
+                mem.chairNear[p.thingIDNumber] = ++n;
+                if (n < ChairLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*snip snip*", 3f); continue; }
+                mem.chairNear.Remove(p.thingIDNumber);
+                mem.cutFor.Add(p.thingIDNumber);
+                Haircut(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a haircut (round 880)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Styles.Length; i++) if (log == null || !log.stylesCut.Contains(Style(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Styles.Length);
+        }
+
+        static void Haircut(Pawn p, Thing chair, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.stylesCut.Contains(Style(i));
+            if (isNew) log.stylesCut.Add(Style(i));
+            bool restyled = Restyle(p);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(LollipopDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            PitThoughts.Give(p, "OS_PitThought_FreshCut");
+            MoteMaker.ThrowText(chair.DrawPos, map, "*" + Style(i) + "*", 4f);
+            Messages.Message(p.LabelShort + " sat down in one of the cracked red chairs of the drowned barber's shop to rest a moment, and it tipped back by itself, and a sheet settled over them, and there was a great deal of snipping from nobody at all, all round their head, for a long time. When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // A new hairstyle that suits them, at random; false if there was none to give.
+        static bool Restyle(Pawn p)
+        {
+            if (p.story == null) return false;
+            var pool = new List<HairDef>();
+            foreach (HairDef h in DefDatabase<HairDef>.AllDefsListForReading)
+            {
+                if (h == p.story.hairDef || h.defName == "Bald") continue;
+                if (p.gender == Gender.Male && (h.styleGender == StyleGender.Female || h.styleGender == StyleGender.FemaleUsually)) continue;
+                if (p.gender == Gender.Female && (h.styleGender == StyleGender.Male || h.styleGender == StyleGender.MaleUsually)) continue;
+                pool.Add(h);
+            }
+            if (pool.Count == 0) return false;
+            p.story.hairDef = pool.RandomElement();
+            try { if (p.Drawer != null && p.Drawer.renderer != null) p.Drawer.renderer.SetAllGraphicsDirty(); } catch { }
+            return true;
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

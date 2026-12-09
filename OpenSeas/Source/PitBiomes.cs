@@ -217,6 +217,8 @@ namespace OpenSeas
                 A("Fish_Pit_RollerCrab", "Fish_Pit_DiscoBallJelly", "Fish_Pit_OrganistSnail"), A("Fish_Pit_CouplesSkateSquid", "Fish_Pit_SkateKeyCuttle", "Fish_Pit_SpeedSkateShark")),
             new PitBiome(9, -1, "Parlour", "the drowned ice-cream parlour", "An ice-cream parlour, sunk whole: black and white tiles, little wire chairs and round marble tables, a soda fountain with its brass taps gone green, and long marble counters with tubs of ice cream under glass that has never melted, not in all this water, every tub a colour nobody has a name for. Somewhere a spoon chimes against a glass dish, and stops.",
                 A("Fish_Pit_SundaeCrab", "Fish_Pit_WaferJelly", "Fish_Pit_SprinkleSnail"), A("Fish_Pit_BrainFreezeSquid", "Fish_Pit_ScoopCuttle", "Fish_Pit_KnickerbockerShark")),
+            new PitBiome(9, -1, "Barber", "the drowned barber's shop", "A barber's shop, sunk whole: green linoleum with drifts of cut hair in the corners, a row of cracked red leather chairs that still tip back, a striped pole outside the door that still turns, jars of blue disinfectant with combs standing in them, and mirrors on both walls facing each other, so that the shop goes on for ever in both directions, and somewhere far along it there is always somebody else in a chair. Now and then, somewhere, a pair of scissors snips twice, and stops.",
+                A("Fish_Pit_LatherCrab", "Fish_Pit_PoleJelly", "Fish_Pit_WaxSnail"), A("Fish_Pit_StropSquid", "Fish_Pit_QuiffCuttle", "Fish_Pit_CutThroatShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -401,6 +403,7 @@ namespace OpenSeas
             { "Hotel", "Fish_Pit_HoneymoonWhale" },
             { "Rink", "Fish_Pit_MirrorballWhale" },
             { "Parlour", "Fish_Pit_NeapolitanWhale" },
+            { "Barber", "Fish_Pit_HotTowelWhale" },
         };
 
         // The rare visitor of this place, or null.

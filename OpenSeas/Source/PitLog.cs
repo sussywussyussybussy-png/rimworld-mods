@@ -58,6 +58,7 @@ namespace OpenSeas
         public bool studioPacked;                                                     // every portrait given: the photographer packed up (round 849)
         public List<string> skatesHired = new List<string>();                         // skates hired at the drowned roller rink, ever (round 860)
         public List<string> flavoursTasted = new List<string>();                      // flavours scooped at the drowned ice-cream parlour, ever (round 870)
+        public List<string> stylesCut = new List<string>();                           // styles cut at the drowned barber's shop, ever (round 880)
         public bool parlourClosed;                                                    // every flavour tasted: the last flavour (round 879)
         public bool rinkClosed;                                                       // every pair of skates hired: the last skate (round 869)
         public int racesWon;                                                          // races won against roller crabs (round 866)
@@ -204,6 +205,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref racesWon, "osPitLogRacesWon", 0);
             Scribe_Values.Look(ref rinkClosed, "osPitLogRinkClosed", false);
             Scribe_Values.Look(ref parlourClosed, "osPitLogParlourClosed", false);
+            Scribe_Collections.Look(ref stylesCut, "osPitLogStylesCut", LookMode.Value);
+            if (stylesCut == null) stylesCut = new List<string>();
             Scribe_Collections.Look(ref flavoursTasted, "osPitLogFlavoursTasted", LookMode.Value);
             if (flavoursTasted == null) flavoursTasted = new List<string>();
             Scribe_Collections.Look(ref roomKeys, "osPitLogRoomKeys", LookMode.Value);

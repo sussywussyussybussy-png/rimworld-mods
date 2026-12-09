@@ -186,7 +186,7 @@ What it means for the build:
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home),
     the drowned ice-cream parlour (870, built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach;
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home), and next **the drowned barber's shop**
-    (880, to be built, `PitBarber.cs`: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
+    (880, being built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; still to come: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
     so that the shop goes on for ever, hot towels that never cool, jars of blue disinfectant with combs standing in them;
     by day lather crabs, a pole jelly striped red and white, and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark,
     which hunts by the mirrors; very rarely the hot-towel whale. Ideas: a haircut a dive from a chair, sixteen styles nobody asks for by name, a hot
@@ -1007,6 +1007,7 @@ What it means for the build:
 - The float at the soda fountain, which lifts a diver for a while. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good. Then a new stratum at 880.
 - The finale at 879, when all 16 flavours have been tasted: the last flavour, a soda fountain to take home that pours a float on hot afternoons, and the parlour shut for good. Then a new stratum at 880.
 - Next stratum, 880: the drowned barber's shop. Cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors, hot towels that never cool. By day lather crabs, a pole jelly and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark, which hunts by the mirrors; very rarely the hot-towel whale. A haircut a dive from sixteen styles nobody asks for by name, a hot towel that ends a hunt, the mirrors that show where the shark is, a shave so close nothing can catch hold, and a finale at 889 with the striped pole for home.
+- A hot towel that ends a hunt. The mirrors that show a diver where the cut-throat shark is. The barber's chair that turns a diver round to face the other way. A shave so close nothing can catch hold. The quiff cuttle teaching a diver to admire themselves. The hot-towel whale. A finale at 889 when every style has been cut, with the striped pole for home.
 
 ## Done
 
@@ -2724,3 +2725,7 @@ A diver who has had both of this dive's scoops, the counter's and the wafer jell
 
 ### Round 879, The last flavour
 The drowned ice-cream parlour is finished. When the colony has tasted all sixteen flavours, the next time a diver is on the layer the scoop goes into a seventeenth tub with no card: the last flavour. Every diver there gets a cone, every hunt ends, every colonist gets a mood thought (+6 there, +3 elsewhere), and a letter tells the story. One diver is given the parlour's little soda fountain (new art) to take home. Every afternoon at three it pours a float by itself for everyone awake in its room: recreation and +2 mood. From then on nothing hunts in the parlour.
+
+### Round 880, The drowned barber's shop
+A new stratum: the drowned barber's shop. Green linoleum with drifts of cut hair, cracked red leather chairs that still tip back, a striped pole that still turns, and mirrors facing mirrors so that the shop goes on for ever. By day lather crabs, pole jellies and moustache-wax snails; by night they are replaced by strop squid, quiff cuttles and the cut-throat shark, which hunts out of the mirrors. Very rarely the hot-towel whale.
+A diver who sits by a barber's chair a while has their hair cut, once a dive, by nobody, with a great deal of snipping. It is one of 16 styles nobody asks for by name, a new one if any are left, and their hair really is a new style afterwards. They get a +3 mood thought and a barber's lollipop.

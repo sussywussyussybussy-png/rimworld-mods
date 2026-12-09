@@ -186,6 +186,8 @@ namespace OpenSeas
         public Dictionary<int, int> floatNear = new Dictionary<int, int>();     // round 878: diver -> looks at the counter for a float
         public List<int> floated = new List<int>();                             // round 878: divers handed a float, this dive
         public Dictionary<int, int> floatUntil = new Dictionary<int, int>();    // round 878: diver -> floating until (tick)
+        public Dictionary<int, int> chairNear = new Dictionary<int, int>();     // round 880: diver -> looks at a barber's chair
+        public List<int> cutFor = new List<int>();                              // divers who have had a haircut, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -634,6 +636,10 @@ namespace OpenSeas
             if (floated == null) floated = new List<int>();
             Scribe_Collections.Look(ref floatUntil, "osFloatUntil", LookMode.Value, LookMode.Value);
             if (floatUntil == null) floatUntil = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref chairNear, "osChairNear", LookMode.Value, LookMode.Value);
+            if (chairNear == null) chairNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref cutFor, "osCutFor", LookMode.Value);
+            if (cutFor == null) cutFor = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

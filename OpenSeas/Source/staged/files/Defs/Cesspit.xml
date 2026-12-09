@@ -11179,6 +11179,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LatherCrab</defName>
+    <label>lather crab</label>
+    <description>A small round crab, white all over and heaped up with lather like a shaving brush, the bubbles catching the light in colours like soap bubbles, that potters about the drowned barber's shop by day under the chairs.\n\nFound nowhere but the cesspit. Clean and soft; it tastes faintly of soap, but only faintly. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LatherCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PoleJelly</defName>
+    <label>pole jelly</label>
+    <description>A round red jelly with white threads trailing from it, red and white like a barber's pole, that drifts up and down in front of the drowned barber's shop's mirrors by day, turning slowly as it goes.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PoleJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WaxSnail</defName>
+    <label>moustache-wax snail</label>
+    <description>A little snail with a glossy round amber shell like the lid of a tin of moustache wax, that creeps along the drowned barber's shop's shelves by day among the jars and the combs.\n\nFound nowhere but the cesspit. Rich and a little waxy. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaxSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StropSquid</defName>
+    <label>strop squid</label>
+    <description>A long brown squid the colour of an old leather razor strop, that comes out at night in the drowned barber's shop and hangs itself from the chairs, quite flat.\n\nFound nowhere but the cesspit. Tough; beat it well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StropSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_QuiffCuttle</defName>
+    <label>quiff cuttle</label>
+    <description>A glossy black cuttlefish with grey stripes swept back along its body like a head of hair combed into a quiff, that comes out at night in the drowned barber's shop and admires itself in the mirrors.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QuiffCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CutThroatShark</defName>
+    <label>cut-throat shark</label>
+    <description>A steel-grey shark with a white belly and dark red tips to its fins, sharp as an open razor, that hunts the drowned barber's shop at night and comes at you out of the mirrors.\n\nFound nowhere but the cesspit. Lean and firm; it keeps well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CutThroatShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HotTowelWhale</defName>
+    <label>hot-towel whale</label>
+    <description>A vast soft white whale, faintly speckled like a towel that has been through a great many washes, steaming gently all over like a hot towel just out of the steamer, very rarely in the drowned barber's shop, settling over the chairs as gently as a towel over a face.\n\nFound nowhere but the cesspit. Very tender, and warm all through. Found nowhere but the drowned barber's shop, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HotTowelWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -18627,4 +18711,84 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 880: the drowned barber's shop (PitBarber) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BarberChair</defName>
+    <label>barber's chair</label>
+    <description>A barber's chair of cracked red leather on a chrome pedestal, with a footrest and a white headrest, tipped back a little as if somebody had only just got out of it, and beside it a striped pole in a glass case that still turns.\n\nA diver who sits by it a while has their hair cut, by nobody, with a great deal of snipping. A different style for every diver; the colony remembers every one it has had.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BarberChair</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitLollipop</defName>
+    <label>barber's lollipop</label>
+    <description>A flat round lollipop swirled red and white like a barber's pole, on a paper stick, in a twist of cellophane, left on the arm of a chair in the drowned barber's shop for whoever sat in it and kept still. It has not gone sticky in all that water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLollipop</texPath>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.15</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Nutrition>0.05</Nutrition>
+      <Mass>0.05</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FreshCut</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fresh haircut</label>
+        <description>Nobody cut my hair in a drowned barber's shop, with a great deal of snipping, and I keep catching sight of it. It is a style nobody has a name for, except that it has one now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Barber</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitBarberLino</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Slate</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_BarberChair</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Barber</defName>
+    <label>the drowned barber's shop</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Barber</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>
