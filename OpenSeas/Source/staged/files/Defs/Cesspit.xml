@@ -21498,6 +21498,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1029: the boatyard's ship in a bottle, given at the last launch (PitBoatyard, Building_PitHomeShipInBottle); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeShipInBottle</defName>
+    <label>ship in a bottle</label>
+    <description>A green glass bottle lying on a little wooden stand, corked, and inside it a boat standing in her frames, half-built, with a scrap of sail: the boat from the shed of the drowned boatyard, as she stood on the night the water came. Found on the bench where she had stood, on the day she was finished and launched at last.\n\nEvery morning at high water she rocks in her bottle as if the tide had come in under her, and whoever is about in its room is glad to see it, and gladder still if they were there when she went down the slip.</description>
+    <thingClass>OpenSeas.Building_PitHomeShipInBottle</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeShipInBottle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>7</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastLaunch</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last launch</label>
+        <description>They say the half-built boat in the drowned boatyard was finished in the night with our name on her, and went down the slip at last. There is a ship in a bottle here now that rocks on the tide.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last launch</label>
+        <description>The half-built boat in the shed was finished in the night, and her name board had our name on it in wet paint. We knocked out the chocks together and she went down the slip and away into the dark. Every boat launched.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HighWater</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>high water</label>
+        <description>The ship in the bottle from the drowned boatyard rocked this morning, as if the tide had come in under her. A good start to the day.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>high water, and the last launch</label>
+        <description>The ship in the bottle rocked on the tide this morning. I was there when she went down the slip at last, with our name on her. I knocked out a chock myself.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1019: the garage's pump globe, given at the last job (PitGarage, Building_PitHomePumpGlobe); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomePumpGlobe</defName>

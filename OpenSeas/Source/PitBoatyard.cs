@@ -43,6 +43,15 @@
 //    keel eel, once a dive each (keeledBy), sees it lying dead straight along the floor like the keel of a boat before
 //    anything else is built on it, and is righted: the break ends (RecoverFromState) and they have
 //    OS_PitThought_EvenKeel (+3). ErrorOnce 81224291.
+//  - The last launch (round 1029, the finale). When every boat on the board has been launched (PitLog.boatsLaunched
+//    reaches Boats.Length), the next time divers are on the layer the half-built boat in the shed is found finished in
+//    the night, her name board painted with the colony's own name, and she goes down the slip for them: every hunter on
+//    the layer recovers, every diver there has their recreation filled, every colonist has OS_PitThought_LastLaunch (+6
+//    there, +3 at home), and a letter tells it. Those there are remembered (PitLog.lastLaunchCrew). A ship in a bottle,
+//    the half-built boat as she stood in her frames, is given to one of them, minified, as OS_PitHomeShipInBottle
+//    (Building_PitHomeShipInBottle: at TideHour every morning she rocks on the tide in her bottle, and every awake
+//    colonist in its room has OS_PitThought_HighWater, +3 for the crew of the last launch and +2 for the rest). Then
+//    the boatyard is closed (PitLog.boatyardClosed; Closed, a hush in PitHunt). ErrorOnce 81224292.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -69,6 +78,7 @@ namespace OpenSeas
         public const string CaulkDef = "Fish_Pit_CaulkingCrab", CaulkedDef = "OS_PitCaulked";
         public const float CaulkReach = 1.9f, CaulkGap = 6f;
         public const string KeelDef = "Fish_Pit_KeelEel";
+        public const string HomeDef = "OS_PitHomeShipInBottle";
         public const float KeelReach = 2.5f;
         public const float PartyReach = 6f, PartyJoy = 0.2f;
 
@@ -102,6 +112,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.boatyardClosed && fin.boatsLaunched.Count >= Boats.Length) { LastLaunch(map, fin); return; }
             UnderSail(map, mem);
             if (!mem.figureheadSeen) Figurehead(map, mem);
             Caulk(map, mem);
@@ -127,6 +139,51 @@ namespace OpenSeas
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last launch (round 1029, the finale)
+        static void LastLaunch(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.boatyardClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.LastLaunch: " + e, 81224292); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+                if (!log.lastLaunchCrew.Contains(p.LabelShort)) log.lastLaunchCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastLaunch", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*down the slip she goes*", 6f);
+            Find.LetterStack.ReceiveLetter("The last launch", col + " has launched every boat on the board of the drowned boatyard now, from Doris, painted on twice, to Patience, that the boatbuilder's wife waited forty years for, and every one of them has gone down the slip and away into the dark for whoever she was built for.\n\nAll but one: the half-built boat that stood in her frames in the shed on the night the water came. When " + names.ToCommaList(true) + " came down, she was not half-built any more. Somebody, nobody, had finished her in the night: planked, caulked, tarred, her mast stepped and her sail bent on, and she was standing on the launching cradle at the top of the slip. On her name board, in fresh white paint, still wet, was " + col + ".\n\nThey knocked out the chocks together and said her name out loud the way it is done, and she went down the slipway, slow, then quicker, and away into the dark, and she did not look back. The adze shark laid its edge flat along the floor and did not hunt anyone. The caulking crabs went quiet. And on the bench in the shed, where she had stood in her frames, there was a bottle with her inside it, as she had been, half-built, and " + by.LabelShort + " put it in their pack.\n\nAt home, every morning at high water, she rocks in her bottle as if the tide had come in under her.\n\nThe boatyard is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.boatyardClosed;
         }
 
         // ---------------------------------------------------------------- an even keel (round 1028)
@@ -391,6 +448,52 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- the ship in a bottle, at home (round 1029)
+    public class Building_PitHomeShipInBottle : Building
+    {
+        public const int TideHour = 6;
+        int lastDay = -1, tides;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeShipInBottleDay", -1);
+            Scribe_Values.Look(ref tides, "osHomeShipInBottleTides", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != TideHour) return;
+                lastDay = day;
+                tides++;
+                MoteMaker.ThrowText(DrawPos, Map, "*she rocks on the tide*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.lastLaunchCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_HighWater", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the boatyard's ship in a bottle: " + e, 81224292); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Mornings she has rocked on the tide: " + tides + (log != null ? "\nCrew of the last launch: " + log.lastLaunchCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
