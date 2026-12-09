@@ -21290,6 +21290,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1050: the drowned smithy (PitSmithy) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HalfDay</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>half-day closing</label>
+        <description>The drowned smithy shut up for the afternoon, the way the village shops used to one day a week, and I sat out on the bench by the door with nothing to do.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitHotShod</defName>
     <label>shod with hot iron</label>

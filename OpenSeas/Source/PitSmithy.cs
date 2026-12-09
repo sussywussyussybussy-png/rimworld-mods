@@ -39,6 +39,10 @@
 //    the layer hears it and sees them at ShodSight (Shod, a seen multiplier in PitHunt after Quenched). A quenched
 //    diver is spared: cold iron will not take a shoe. The first shoeing of a dive has a message (shoeShown).
 //    ErrorOnce 81224315.
+//  - Half-day closing (round 1057). At ClosingHour, once a dive (halfDay), with any diver on the layer, the smith shuts
+//    up for the half-day, the way village shops shut one afternoon a week: every shoe comes off (OS_PitHotShod removed
+//    from every colonist on the layer), and every diver within ClosingReach of an anvil sits out on the bench by the
+//    door in the sun with the smith's half-day: ClosingJoy recreation and OS_PitThought_HalfDay (+3). ErrorOnce 81224316.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -65,6 +69,8 @@ namespace OpenSeas
         public const string ShodDef = "OS_PitHotShod";
         public const float ShoeReach = 1.5f, ShodSight = 1.6f;
         public const int ShoeCool = 2500;
+        public const int ClosingHour = 12;
+        public const float ClosingReach = 6f, ClosingJoy = 0.25f;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -114,6 +120,11 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> anvils = map.listerThings.ThingsOfDef(def);
             if (anvils.Count == 0) return;
+            if (!mem.halfDay && GenLocalDate.HourOfDay(map) == ClosingHour)
+            {
+                try { HalfDay(map, mem, anvils); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.HalfDay: " + e, 81224316); } catch { } }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.smithedBy.Contains(p.thingIDNumber)) continue;
@@ -234,6 +245,37 @@ namespace OpenSeas
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        // ---------------------------------------------------------------- half-day closing (round 1057)
+        static void HalfDay(Map map, PitMapMemory mem, List<Thing> anvils)
+        {
+            List<Pawn> all = map.mapPawns.FreeColonistsSpawned;
+            if (all.Count == 0) return;
+            mem.halfDay = true;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+            var unshod = new List<string>();
+            var bench = new List<Pawn>();
+            foreach (Pawn p in all)
+            {
+                if (p.health == null) continue;
+                if (hd != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                    if (h != null) { p.health.RemoveHediff(h); unshod.Add(p.LabelShort); MoteMaker.ThrowText(p.DrawPos, map, "*the shoe comes off*", 3f); }
+                }
+                if (!p.Downed && Near(anvils, p.Position, ClosingReach) != null) bench.Add(p);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in bench)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ClosingJoy;
+                PitThoughts.Give(p, "OS_PitThought_HalfDay");
+            }
+            Thing at = Near(anvils, bench.Count > 0 ? bench[0].Position : all[0].Position, 9999f);
+            if (at != null) MoteMaker.ThrowText(at.DrawPos, map, "*CLOSED*", 5f);
+            Messages.Message("Twelve o'clock in the drowned smithy, and it is half-day closing: the fire is banked, the hammers are hung up and the door is pulled to, the way the village shops all shut one afternoon a week." + (names.Count > 0 ? " " + names.ToCommaList(true) + (names.Count == 1 ? " sat" : " sat together") + " out on the bench by the door in the sun with nothing to do, the way the smith did." : "") + (unshod.Count > 0 ? " And before the smith went, every shoe was taken off: " + unshod.ToCommaList(true) + (unshod.Count == 1 ? " is" : " are") + " clanking no more." : ""), at != null ? new LookTargets(at) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+        }
 
         // ---------------------------------------------------------------- the quench (round 1055)
         static void Quench(Map map, PitMapMemory mem)
