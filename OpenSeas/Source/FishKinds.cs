@@ -605,7 +605,7 @@ namespace OpenSeas
                 case "Fish_Pit_RollerCrab": return T(0.2f, 0.5f, 1.0f, 2, 5, false, 0.1f, 2f, FishGrade.Blade, "A cherry-red, white-spotted crab that rolls about the drowned rink by day as if on wheels.");
                 case "Fish_Pit_DiscoBallJelly": return T(0.05f, 0.3f, 0.6f, 4, 10, false, 0f, 1f, FishGrade.Blade, "A mirrorball-silver jelly with a light at its heart that turns over the drowned rink by day.");
                 case "Fish_Pit_OrganistSnail": return T(0.2f, 0.5f, 0.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A bronze-shelled snail that plays the drowned rink's organ by day.");
-                case "Fish_Pit_CouplesSkateSquid": return T(0.3f, 0.9f, 1.6f, 1, 3, false, 0.1f, 3f, FishGrade.Harpoon, "A lilac squid that skates the drowned rink at night, arm in arm with another.");
+                case "Fish_Pit_CouplesSkateSquid": return T(0.3f, 0.9f, 1.6f, 1, 3, false, 0.1f, 3f, FishGrade.Harpoon, "A lilac squid that skates the drowned rink at night, arm in arm with another, and takes couples round.");
                 case "Fish_Pit_SkateKeyCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A steel-grey cuttle that tightens what is loose in the drowned rink at night.");
                 case "Fish_Pit_SpeedSkateShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A black, yellow-tipped shark that hunts the drowned rink at night, in circles.");
                 case "Fish_Pit_MirrorballWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast silver whale spotted with light, very rarely turning over the drowned rink.");

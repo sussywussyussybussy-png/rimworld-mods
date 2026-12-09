@@ -11050,7 +11050,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CouplesSkateSquid</defName>
     <label>couples-skate squid</label>
-    <description>A pale lilac squid that comes out at night in the drowned roller rink, always in pairs, arm in arm, gliding round the floor the same way as everyone else, forever.\n\nFound nowhere but the cesspit. Soft and mild; best shared. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <description>A pale lilac squid that comes out at night in the drowned roller rink, always in pairs, arm in arm, gliding round the floor the same way as everyone else, forever. Two divers in skates near a pair of them, at night, are taken round for the couples' skate.\n\nFound nowhere but the cesspit. Soft and mild; best shared. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CouplesSkateSquid</texPath>
     </graphicData>
@@ -18113,4 +18113,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Rink</li>
     </genSteps>
   </MapGeneratorDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CouplesSkate</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the couples' skate</label>
+        <description>The lights in the drowned rink went down to one pink spot and a pair of squid took us round for the couples' skate, holding hands. I did not mean to hold hands. I did not let go.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the couples' skate</label>
+        <description>We went round the drowned rink for the couples' skate in one pink spot of light, holding hands, a squid on either side of us. Like the first time. Better than the first time; I did not fall over.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SkatedWithMe</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>skated with me</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -161,6 +161,7 @@ namespace OpenSeas
         public List<int> luggageGiven = new List<int>();                        // round 858: divers a bellhop crab has brought lost luggage, this dive
         public Dictionary<int, int> counterNear = new Dictionary<int, int>(); // round 860: diver -> looks at a skate-hire counter
         public List<int> skatesFor = new List<int>();                           // divers who have hired skates, this dive
+        public bool couplesSkated;                                              // round 861: the couples' skate has been, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -565,6 +566,7 @@ namespace OpenSeas
             if (counterNear == null) counterNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref skatesFor, "osSkatesFor", LookMode.Value);
             if (skatesFor == null) skatesFor = new List<int>();
+            Scribe_Values.Look(ref couplesSkated, "osCouplesSkated", false);
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

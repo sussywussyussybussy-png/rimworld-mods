@@ -9,6 +9,11 @@
 //    a pair of skates across it, once a dive each (skatesFor): one of Pairs, one the colony has not been handed yet if
 //    any (PitLog.skatesHired), with the name of whoever wore them last inked inside the tongue (OS_PitRinkSkates, new
 //    art). They lace up and go once round the rink. OS_PitThought_LacedUp (+2). ErrorOnce 81224187 (PitHunt).
+//  - THE COUPLES' SKATE (round 861). At night two divers within CoupleReach of a couples-skate squid, both carrying
+//    skates (OS_PitRinkSkates), once a dive (couplesSkated), are taken arm in arm round the rink while the lights go
+//    down to one pink spot: OS_PitThought_CouplesSkate stage 0 (+3), stage 1 (+6) for two lovers, and
+//    OS_PitThought_SkatedWithMe for each other (+8 opinion). Lovers are preferred if there are any. A diver there
+//    without skates is shown the counter (*no skates?*).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +28,8 @@ namespace OpenSeas
         public const string SkatesDef = "OS_PitRinkSkates";
         public const float Reach = 1.5f;
         public const int CounterLooks = 2;
+        public const string SquidDef = "Fish_Pit_CouplesSkateSquid";
+        public const float CoupleReach = 3f;
 
         // The pairs: "size and name inside|what they are like".
         public static readonly string[] Pairs =
@@ -53,6 +60,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.couplesSkated) CouplesSkate(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -96,6 +104,49 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_LacedUp");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Pair(i) + "*", 4f);
             Messages.Message(p.LabelShort + " waited at the skate-hire counter of the drowned roller rink, and after a while a pair of skates was pushed across it through the hatch, though nobody was behind it: " + Pair(i) + ", " + Like(i) + ". They fitted. " + p.LabelShort + " laced them up and went once round the rink, slowly, holding the rail, and somewhere the organ started up." + (isNew ? " (" + log.skatesHired.Count + " of " + Pairs.Length + " pairs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the couples' skate (round 861)
+        public static int Skates(Pawn p)
+        {
+            int n = 0;
+            if (p == null || p.inventory == null) return 0;
+            foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == SkatesDef) n += t.stackCount;
+            return n;
+        }
+
+        static void CouplesSkate(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            foreach (Pawn s in squids)
+            {
+                var shod = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || !p.Position.InHorDistOf(s.Position, CoupleReach)) continue;
+                    if (Skates(p) > 0) shod.Add(p);
+                    else if (Rand.Chance(0.25f)) MoteMaker.ThrowText(s.DrawPos, map, "*no skates?*", 3f);
+                }
+                if (shod.Count < 2) continue;
+                Pawn a = shod[0], b = shod[1];
+                bool lovers = false;
+                for (int i = 0; i < shod.Count && !lovers; i++)
+                    for (int j = i + 1; j < shod.Count; j++)
+                        if (LovePartnerRelationUtility.LovePartnerRelationExists(shod[i], shod[j])) { a = shod[i]; b = shod[j]; lovers = true; break; }
+                mem.couplesSkated = true;
+                Pawn[] two = { a, b };
+                ThoughtDef od = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_SkatedWithMe");
+                for (int i = 0; i < 2; i++)
+                {
+                    Pawn p = two[i], other = two[1 - i];
+                    PitThoughts.Give(p, "OS_PitThought_CouplesSkate", lovers ? 1 : 0);
+                    if (od != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(od, other);
+                }
+                MoteMaker.ThrowText(s.DrawPos, map, "*couples only*", 5f);
+                Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
