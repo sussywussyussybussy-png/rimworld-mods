@@ -8506,7 +8506,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggThief</defName>
     <label>egg thief</label>
-    <description>A small yellow wrasse with a black collar behind its head like a robber's scarf, that works through the egg orchard by day in gangs, biting holes in the eggs' jelly skins and sucking out what is inside. The pruner crabs chase them off the trees, and they come straight back.\n\nFound nowhere but the cesspit. Rich and eggy, as you would expect. Found nowhere but the egg orchard, below the unbottom.</description>
+    <description>A small yellow wrasse with a black collar behind its head like a robber's scarf, that works through the egg orchard by day in gangs, biting holes in the eggs' jelly skins and sucking out what is inside. The pruner crossbills chase them off the trees, and they come straight back.\n\nFound nowhere but the cesspit. Rich and eggy, as you would expect. Found nowhere but the egg orchard, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggThief</texPath>
     </graphicData>

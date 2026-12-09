@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills).
 
-Done: 442 of 627.
+Done: 456 of 627.
 
 ### bonyfish (75)
 
@@ -57,20 +57,20 @@ Done: 442 of 627.
 - [x] Fish_Pit_Owlfish
 - [x] Fish_Pit_Jewelfish
 - [x] Fish_Pit_PhoenixFish
-- [ ] Fish_Pit_Titanichthys
-- [ ] Fish_Pit_AsphaltSturgeon
-- [ ] Fish_Pit_ChoirmasterAngler
-- [ ] Fish_Pit_ToothFairy
-- [ ] Fish_Pit_StoneCarp
-- [ ] Fish_Pit_Hummingfish
-- [ ] Fish_Pit_EggThief
-- [ ] Fish_Pit_Hatchling
-- [ ] Fish_Pit_UpsideDownCatfish
-- [ ] Fish_Pit_MoonGazer
-- [ ] Fish_Pit_Tearfish
-- [ ] Fish_Pit_Sandmonger
-- [ ] Fish_Pit_Sugarfish
-- [ ] Fish_Pit_Scullion
+- [x] Fish_Pit_Titanichthys
+- [x] Fish_Pit_AsphaltSturgeon
+- [x] Fish_Pit_ChoirmasterAngler
+- [x] Fish_Pit_ToothFairy
+- [x] Fish_Pit_StoneCarp
+- [x] Fish_Pit_Hummingfish
+- [x] Fish_Pit_EggThief
+- [x] Fish_Pit_Hatchling
+- [x] Fish_Pit_UpsideDownCatfish
+- [x] Fish_Pit_MoonGazer
+- [x] Fish_Pit_Tearfish
+- [x] Fish_Pit_Sandmonger
+- [x] Fish_Pit_Sugarfish
+- [x] Fish_Pit_Scullion
 - [ ] Fish_Pit_Saltfin
 - [ ] Fish_Pit_Coinfish
 - [ ] Fish_Pit_Gawper
