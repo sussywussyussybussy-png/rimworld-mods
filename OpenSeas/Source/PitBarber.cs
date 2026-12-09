@@ -29,6 +29,10 @@
 //    cuttle, once a dive (quiffed), is shown in the mirrors how to wear it: the cuttle combs it up into a quiff like its
 //    own, which counts as a style had (Style 12, "The Quiff", PitLog.stylesCut), and their hair is restyled again.
 //    OS_PitThought_LookingSharp (+2).
+//  - WAXED TO POINTS (round 886). By day a diver who comes within WaxReach of a moustache-wax snail, once a dive
+//    (waxed), has the snail climb up and wax their moustache (or, failing a moustache, their eyebrows) out into two
+//    fine curled points. They get OS_PitThought_Waxed (+2), and every other colonist on the layer who sees it within
+//    WaxSeen has OS_PitThought_FineMoustache of them (+5 opinion) and a laugh (WaxJoy recreation).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -56,6 +60,8 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_QuiffCuttle";
         public const float QuiffReach = 2f;
         public const int QuiffStyle = 12;
+        public const string SnailDef = "Fish_Pit_WaxSnail";
+        public const float WaxReach = 1.5f, WaxSeen = 12f, WaxJoy = 0.1f;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -91,6 +97,7 @@ namespace OpenSeas
             Lather(map, mem);
             if (!mem.towelled) HotTowel(map, mem);
             Quiff(map, mem);
+            Wax(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
@@ -107,6 +114,35 @@ namespace OpenSeas
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
                 Haircut(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- waxed to points (round 886)
+        static void Wax(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            ThoughtDef od = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_FineMoustache");
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.waxed.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, WaxReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.waxed.Add(p.thingIDNumber);
+                bool tache = p.style != null && p.style.beardDef != null && p.style.beardDef != BeardDefOf.NoBeard;
+                PitThoughts.Give(p, "OS_PitThought_Waxed");
+                var saw = new List<string>();
+                foreach (Pawn o in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (o == p || o.Downed || !o.Awake() || !o.Position.InHorDistOf(p.Position, WaxSeen)) continue;
+                    saw.Add(o.LabelShort);
+                    if (o.needs != null && o.needs.joy != null) o.needs.joy.GainJoy(WaxJoy, JoyKindDefOf.Social);
+                    if (od != null && o.needs != null && o.needs.mood != null) o.needs.mood.thoughts.memories.TryGainMemory(od, p);
+                }
+                MoteMaker.ThrowText(p.DrawPos, map, "*twirl*", 4f);
+                Messages.Message("A moustache-wax snail climbed up " + p.LabelShort + " in the drowned barber's shop, all the way to their face, and went along " + (tache ? "their moustache" : "their eyebrows, there being no moustache to be had") + " from the middle outwards, once each way, and left it waxed out into two fine curled points that will not come down." + (saw.Count > 0 ? " " + string.Join(", ", saw.ToArray()) + (saw.Count == 1 ? " has" : " have") + " not stopped looking at it, and laughing, kindly." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

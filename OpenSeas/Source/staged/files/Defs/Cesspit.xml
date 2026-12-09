@@ -11206,7 +11206,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaxSnail</defName>
     <label>moustache-wax snail</label>
-    <description>A little snail with a glossy round amber shell like the lid of a tin of moustache wax, that creeps along the drowned barber's shop's shelves by day among the jars and the combs.\n\nFound nowhere but the cesspit. Rich and a little waxy. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <description>A little snail with a glossy round amber shell like the lid of a tin of moustache wax, that creeps along the drowned barber's shop's shelves by day among the jars and the combs. It waxes a diver's moustache into points, or their eyebrows if there is no moustache.\n\nFound nowhere but the cesspit. Rich and a little waxy. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaxSnail</texPath>
     </graphicData>
@@ -18836,6 +18836,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>looking sharp</label>
         <description>A cuttlefish combed my hair up into a quiff like its own in the mirrors of the drowned barber's shop, and we admired ourselves together, a hundred times over. I look sharp.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Waxed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>waxed to points</label>
+        <description>A snail waxed my moustache out into two fine curled points in the drowned barber's shop, and they will not come down, and I find I do not want them to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FineMoustache</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>a fine waxed moustache</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>

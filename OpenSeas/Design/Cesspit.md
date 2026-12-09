@@ -186,7 +186,7 @@ What it means for the build:
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home),
     the drowned ice-cream parlour (870, built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach;
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home), and next **the drowned barber's shop**
-    (880, being built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; still to come: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
+    (880, being built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; still to come: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
     so that the shop goes on for ever, hot towels that never cool, jars of blue disinfectant with combs standing in them;
     by day lather crabs, a pole jelly striped red and white, and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark,
     which hunts by the mirrors; very rarely the hot-towel whale. Ideas: a haircut a dive from a chair, sixteen styles nobody asks for by name, a hot
@@ -1013,6 +1013,7 @@ What it means for the build:
 - A hot towel from the hot-towel whale that ends a hunt. The barber's chair that turns a diver round to face the other way. The quiff cuttle teaching a diver to admire themselves. The pole jelly. A finale at 889 when every style has been cut, with the striped pole for home.
 - The barber's chair that turns a diver round to face the other way. The quiff cuttle teaching a diver to admire themselves. The pole jelly, which goes up for ever and never gets anywhere. The moustache-wax snail. A finale at 889 when every style has been cut, with the striped pole for home.
 - The barber's chair that turns a diver round to face the other way. The pole jelly, which goes up for ever and never gets anywhere. The moustache-wax snail, which waxes a moustache into points. A second chair for the regulars. A finale at 889 when every style has been cut, with the striped pole for home.
+- The barber's chair that turns a diver round to face the other way. The pole jelly, which goes up for ever and never gets anywhere and takes a hunter with it. A finale at 889 when every style has been cut, with the striped pole for home.
 
 ## Done
 
@@ -2749,3 +2750,6 @@ When a diver comes within six cells of the rare hot-towel whale, once a dive, it
 
 ### Round 885, The quiff
 At night, a diver who has had their haircut this dive and comes within two cells of a quiff cuttle has it combed up into a quiff like the cuttle's own, once a dive. Their hair is restyled again, "The Quiff" counts as one of the 16 styles toward the finale, and they get a +2 mood thought. The cuttle's description now mentions it.
+
+### Round 886, Waxed to points
+By day, a diver who comes within one and a half cells of a moustache-wax snail has their moustache waxed out into two fine curled points, once a dive. If they have no moustache, the snail waxes their eyebrows instead. They get a +2 mood thought. Every other colonist who sees it nearby gets a little recreation from laughing, kindly, and +5 opinion of them. The snail's description now mentions it.
