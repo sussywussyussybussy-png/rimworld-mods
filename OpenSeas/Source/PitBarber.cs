@@ -17,6 +17,10 @@
 //    once a dive (stropped), has it stropped: the squid hangs itself flat from a chair and the blade goes up and down
 //    it, slap, slap, and comes back one quality better (CompQuality); already legendary, it comes back whole instead.
 //    ErrorOnce 81224196.
+//  - A CLOSE SHAVE (round 883). By day a diver who comes within LatherReach of a lather crab, once a dive (latherFor),
+//    is lathered all over, and stays lathered (lathered) until the first time a hunter turns on them: then it cannot
+//    get hold of them at all and slides off, stunned SlipStun, and the lather is gone (PitBarber.Slippery, per pair,
+//    in PitHunt). OS_PitThought_CloseShave (+2) when it saves them.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -36,6 +40,9 @@ namespace OpenSeas
         public const int MirrorStun = 240;
         public const string SquidDef = "Fish_Pit_StropSquid";
         public const float StropReach = 2f;
+        public const string CrabDef = "Fish_Pit_LatherCrab";
+        public const float LatherReach = 1.5f;
+        public const int SlipStun = 180;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -68,6 +75,7 @@ namespace OpenSeas
             if (mem == null) return;
             InTheMirror(map, mem);
             Strop(map, mem);
+            Lather(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
@@ -85,6 +93,40 @@ namespace OpenSeas
                 mem.cutFor.Add(p.thingIDNumber);
                 Haircut(p, c, map);
             }
+        }
+
+        // ---------------------------------------------------------------- a close shave (round 883)
+        static void Lather(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.latherFor.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, LatherReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.latherFor.Add(p.thingIDNumber);
+                if (!mem.lathered.Contains(p.thingIDNumber)) mem.lathered.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(c.DrawPos, map, "*lather*", 4f);
+                Messages.Message("A lather crab came out from under a chair in the drowned barber's shop and climbed " + p.LabelShort + " like a shaving brush, round and round, until they were white with lather from head to foot, bubbles and all, and it would not come off. It is very slippery.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        public static bool Slippery(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null || !mem.lathered.Contains(d.thingIDNumber)) return false;
+            mem.lathered.Remove(d.thingIDNumber);
+            if (f.stances != null) f.stances.stunner.StunFor(SlipStun, d, false, false);
+            PitThoughts.Give(d, "OS_PitThought_CloseShave");
+            if (f.Spawned) MoteMaker.ThrowText(f.DrawPos, map, "*slip*", 4f);
+            Messages.Message(f.LabelShort.CapitalizeFirst() + " came for " + d.LabelShort + " and could not get hold of them at all for the lather, and slid off, and went round and round on the linoleum. A close shave. The lather is gone now.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         // ---------------------------------------------------------------- the strop (round 882)

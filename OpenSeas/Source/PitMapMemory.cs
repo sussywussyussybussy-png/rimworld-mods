@@ -190,6 +190,8 @@ namespace OpenSeas
         public List<int> cutFor = new List<int>();                              // divers who have had a haircut, this dive
         public List<int> mirrorWarned = new List<int>();                        // round 881: divers who saw the cut-throat shark in the mirrors, this dive
         public List<int> stropped = new List<int>();                            // round 882: divers whose blade a strop squid has stropped, this dive
+        public List<int> latherFor = new List<int>();                           // round 883: divers a lather crab has lathered, this dive
+        public List<int> lathered = new List<int>();                            // round 883: divers still lathered (until a hunter slides off)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -646,6 +648,10 @@ namespace OpenSeas
             if (mirrorWarned == null) mirrorWarned = new List<int>();
             Scribe_Collections.Look(ref stropped, "osStropped", LookMode.Value);
             if (stropped == null) stropped = new List<int>();
+            Scribe_Collections.Look(ref latherFor, "osLatherFor", LookMode.Value);
+            if (latherFor == null) latherFor = new List<int>();
+            Scribe_Collections.Look(ref lathered, "osLathered", LookMode.Value);
+            if (lathered == null) lathered = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

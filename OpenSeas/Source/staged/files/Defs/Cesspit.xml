@@ -11182,7 +11182,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LatherCrab</defName>
     <label>lather crab</label>
-    <description>A small round crab, white all over and heaped up with lather like a shaving brush, the bubbles catching the light in colours like soap bubbles, that potters about the drowned barber's shop by day under the chairs.\n\nFound nowhere but the cesspit. Clean and soft; it tastes faintly of soap, but only faintly. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <description>A small round crab, white all over and heaped up with lather like a shaving brush, the bubbles catching the light in colours like soap bubbles, that potters about the drowned barber's shop by day under the chairs. It lathers any diver it can climb, and nothing can get hold of a lathered diver, once.\n\nFound nowhere but the cesspit. Clean and soft; it tastes faintly of soap, but only faintly. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LatherCrab</texPath>
     </graphicData>
@@ -18800,6 +18800,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>saw it coming</label>
         <description>I saw the cut-throat shark coming in the mirrors of the drowned barber's shop, a hundred of it, and turned round, and it stopped. It does not like to be seen.</description>
         <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CloseShave</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a close shave</label>
+        <description>Something came for me in the drowned barber's shop and could not get hold of me for the lather, and slid off. A close shave.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
