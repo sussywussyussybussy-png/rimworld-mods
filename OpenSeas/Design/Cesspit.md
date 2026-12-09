@@ -164,7 +164,7 @@ What it means for the build:
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
     **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift; 786 a warm towel from under the seal; 787 a service wash). After it **the drowned school** (790: rows of little desks, a blackboard that
+    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift; 786 a warm towel from under the seal; 787 a service wash; 788 the crab's other sock, and suds by the sink). After it **the drowned school** (790: rows of little desks, a blackboard that
     writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
@@ -783,6 +783,7 @@ What it means for the build:
 - For the launderette: a sock given to a colonist who is sad lifts them out of a minor break
 - For the launderette: a towel rail at home that keeps every warm towel warm and dries a wet colonist who walks past
 - For the launderette: a load that comes out someone else's: a stranger's coat, too big, with a letter in the pocket
+- For the launderette: lint fish drifts that block a doorway in the dryer room until swept, and lint felt from them for warm hats
 
 ## Done
 
@@ -2180,3 +2181,7 @@ Used at home (CompUseEffect_PitWarmTowel, "Wrap up in the warm towel") it takes 
 
 ### Round 787, a service wash
 A service wash: a diver with five silver in their pack who stays three checks at a washing machine already opened (its sock out) feeds it the coins ("*clink*") and puts their clothes through, once a dive each: everything they wear is mended to full hit points and, if it was worn by a corpse, is no longer (the private flag is cleared by reflection, so it is safe if a version renames it), and they are "fresh from the wash" (+3, "*slosh, spin, ding*"). PitMapMemory.washed, washNear. The machine's description says so.
+
+### Round 788, one short of a pair, and suds by the sink
+One short of a pair: an odd-sock crab's body (PitKeepsakes) holds the other one of one of the colony's odd socks, if it has any, and that is a pair at last at once: every colonist is "a pair at last", and a message counts pairs and odd socks. If it is the colony's first pair, the sock drawer comes out of the crab too (minified, with the butchering products).
+A clean kitchen: a suds jelly within a sushi bar's stock radius does the washing up: +0.05, and a line about every plate and cup coming back squeaking clean (PitLaunderette.Suds, a new hook in SushiBar.cs, ErrorOnce 81224160). Both creatures' descriptions say so.

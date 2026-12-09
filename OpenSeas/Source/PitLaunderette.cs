@@ -31,6 +31,10 @@
 //    WashCost silver in their pack, feeds it the coins and puts their clothes through, once a dive each (washed):
 //    everything they wear comes out whole and clean (hit points back to full, and no longer worn by a corpse), and
 //    they are "fresh from the wash" (+3).
+//  - ONE SHORT OF A PAIR (round 788). An odd-sock crab's body holds a sock: the other one of one of the colony's odd
+//    socks, if it has any, and that is a pair at last, at once (CrabSock, from PitKeepsakes; the first pair brings the
+//    sock drawer with it, in the body). And a suds jelly hung in a dining room is a clean kitchen: SudsStars at a sushi
+//    bar within its stock radius (Suds, from the bar's stars).
 //  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
 //    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
 //    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
@@ -52,6 +56,8 @@ namespace OpenSeas
         public const float StirOdds = 0.3f;
         public const string TowelDef = "OS_PitWarmTowel";
         public const int WashLooks = 3, WashCost = 5;
+        public const string SudsDef = "Fish_Pit_SudsJelly";
+        public const float SudsStars = 0.05f;
         public const string RayDef = "Fish_Pit_IroningRay";
         public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
         public const int SpinEvery = 3, SpinStun = 180;
@@ -142,6 +148,44 @@ namespace OpenSeas
             Thing mini = dd.Minifiable ? MinifyUtility.MakeMinified(d) : d;
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("A sock drawer", "The colony's first pair of socks, found one sock at a time, dives apart, in the drowned launderette. And when " + p.LabelShort + " shut the machine there was a little chest of drawers on the folding table that had not been there before, painted white, with a paper label on the top drawer in careful handwriting: PAIRS.\n\n" + p.LabelShort + " has it. At home it keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- one short of a pair (round 788)
+        public static void CrabSock(Pawn crab, List<Thing> made)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.socksOdd.Count == 0) return;
+            string sock = log.socksOdd[Rand.Range(0, log.socksOdd.Count)];
+            log.socksOdd.Remove(sock);
+            log.socksPaired.Add(sock);
+            if (!log.sockDrawer)
+            {
+                log.sockDrawer = true;
+                ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DrawerDef);
+                if (dd != null)
+                {
+                    Thing d = ThingMaker.MakeThing(dd, dd.MadeFromStuff ? GenStuff.DefaultStuffFor(dd) : null);
+                    made.Add(dd.Minifiable ? MinifyUtility.MakeMinified(d) : d);
+                }
+            }
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_PairAtLast");
+            Messages.Message("Inside the odd-sock crab, folded small, was a sock: " + sock + ". The other one of a sock the colony has been keeping. They match. A pair at last. (" + log.socksPaired.Count + " pairs; " + log.socksOdd.Count + " odd socks still waiting.)", MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static float Suds(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SudsDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and there was a suds jelly from the drowned launderette in a bowl by the sink, so that every plate and cup came back squeaking clean";
+                return SudsStars;
+            }
+            return 0f;
         }
 
         // ---------------------------------------------------------------- a service wash (round 787)

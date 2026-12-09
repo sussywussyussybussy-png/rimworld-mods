@@ -9966,7 +9966,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OddSockCrab</defName>
     <label>odd-sock crab</label>
-    <description>A little crab with a pink shell covered in big yellow spots and long blue legs, as if it were dressed in two odd socks that never matched, that scuttles in and out of the drowned launderette's machines by day, and is always one short of a pair.\n\nFound nowhere but the cesspit. Sweet, with a faint taste of fabric softener. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <description>A little crab with a pink shell covered in big yellow spots and long blue legs, as if it were dressed in two odd socks that never matched, that scuttles in and out of the drowned launderette's machines by day, and is always one short of a pair. Inside it, folded small, there is often the other one of a sock the colony has been keeping.\n\nFound nowhere but the cesspit. Sweet, with a faint taste of fabric softener. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OddSockCrab</texPath>
     </graphicData>
@@ -9978,7 +9978,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SudsJelly</defName>
     <label>suds jelly</label>
-    <description>A pale jelly, white and soap-blue, frothy all round the edge of its bell like suds over the rim of a machine, that drifts about the drowned launderette by day and leaves everything it touches a little cleaner.\n\nFound nowhere but the cesspit. Clean and light; do not swallow the bubbles. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <description>A pale jelly, white and soap-blue, frothy all round the edge of its bell like suds over the rim of a machine, that drifts about the drowned launderette by day and leaves everything it touches a little cleaner. In a bowl by the sink of a dining room, it does the washing up.\n\nFound nowhere but the cesspit. Clean and light; do not swallow the bubbles. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SudsJelly</texPath>
     </graphicData>
