@@ -1,0 +1,308 @@
+// WAYS (the creature redesign, Design/Redesign.md). Too many of the cesspit's creatures were the same animal in a new
+// colour: every themed floor had a crab, a jelly, a snail, an eel, a cuttle, a hunting shark and a whale, built alike
+// and behaving alike. In the redesign each of those becomes a different kind of animal, and most get one or two WAYS
+// of their own: what their attack does, what they do when hurt, what they do when they die, and what they do while
+// they are about. A way belongs to the kind of animal, not to its grade (the counterparts of Counterparts.cs are a
+// grade's, and come on top).
+//
+//  WHAT ITS ATTACK DOES (on a hit in melee):
+//   - Venom: toxic buildup.            - Grip: holds the victim a moment (a short stun).
+//   - Leech: heals itself a little.    - Numb: the victim is a little numbed (anaesthetic, a little).
+//   - Scald: a small burn.             - Chill: a little hypothermia.
+//  WHEN IT IS HURT:
+//   - Ink: a cloud in the attacker's face (a moment's stun) and it is gone (flees).
+//   - Spines: whoever hit it in melee is stabbed.      - Shock: whoever hit it in melee is stunned, sparks.
+//   - ShellUp: it shuts itself up and takes half from every blow for a while (ShellTicks).
+//   - Shed: once, it leaves a piece of itself behind (one of its own fish) and gets away.
+//   - Alarm: every one of its kind near it scatters.
+//  WHEN IT DIES:
+//   - Brood: its young, carried on it, swim free (BroodCount of its kind, the small ones only).
+//  WHILE IT IS ABOUT (every 250 ticks, from PitHunt):
+//   - Zap: a diver right beside it is jolted, now and then.
+//   - Shy: it keeps away from divers (flees one within ShyRange).
+//   - Mend: it tends a hurt one of its kind near it.
+//   - Curious: it comes up to the nearest diver and keeps beside them, harmless (until it is hurt).
+//
+// Only in the cesspit's layers, like everything that lives there. ErrorOnce 81224373 to 81224380. Not tested in the
+// game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace OpenSeas
+{
+    public static class PitWays
+    {
+        public const int Venom = 1, Grip = 2, Leech = 4, Numb = 8, Scald = 16, Chill = 32;
+        public const int Ink = 64, Spines = 128, Shock = 256, ShellUp = 512, Shed = 1024, Alarm = 2048;
+        public const int Brood = 4096;
+        public const int Zap = 8192, Shy = 16384, Mend = 32768, Curious = 65536;
+
+        public const int GripTicks = 40, InkTicks = 50, ShockTicks = 90, ZapTicks = 45, ShellTicks = 600;
+        public const float ShyRange = 6f, CuriousRange = 10f, MendRange = 6f, AlarmRange = 16f;
+        public const int BroodCount = 2, BroodCap = 8;     // no more young once there are this many of its kind about
+        static readonly HashSet<int> born = new HashSet<int>();
+
+        // Every redesigned creature's ways. Filled in round by round as the redesign goes (Design/Redesign.md).
+        static readonly Dictionary<string, int> ways = new Dictionary<string, int>
+        {
+            // the drowned launderette (redesign round 1)
+            { "Fish_Pit_OddSockCrab", Shed | Shy },          // a sock-shaped sea cucumber: leaves its sock behind
+            { "Fish_Pit_SudsJelly", Alarm | Brood },         // a soap-bubble raft of tiny snails
+            { "Fish_Pit_LintFish", Curious },                // a fluffy sea mouse (a bristle worm) that follows you about
+            { "Fish_Pit_SpinSquid", Ink | Grip },            // a whirligig nautilus
+            { "Fish_Pit_IroningRay", Scald | ShellUp },      // a flat hot slipper lobster
+            { "Fish_Pit_TumbleShark", Grip | Numb },         // a sheet-white sea snake that wraps and rolls
+            { "Fish_Pit_DryerSeal", Mend },                  // a towel-fluffy sea otter
+        };
+
+        public static int Of(Thing t)
+        {
+            FishPawn f = t as FishPawn;
+            if (f == null || f.Fish == null) return 0;
+            int w;
+            return ways.TryGetValue(f.Fish.defName, out w) ? w : 0;
+        }
+
+        public static int Of(string defName)
+        {
+            int w;
+            return defName != null && ways.TryGetValue(defName, out w) ? w : 0;
+        }
+
+        static bool InPit(Map map)
+        {
+            if (map == null) return false;
+            try { return CesspitLayers.DepthOf(map) >= 1 || Cesspit.IsSurface(map); }
+            catch (Exception) { return false; }
+        }
+
+        static bool busy;
+        static readonly Dictionary<int, int> shellUntil = new Dictionary<int, int>();
+        static readonly HashSet<int> shed = new HashSet<int>();
+
+        static bool Melee(DamageInfo d, Pawn by, Pawn victim)
+        {
+            return d.Def != null && !d.Def.isRanged && !d.Def.isExplosive && by != null && by.Spawned && victim.Spawned && by.Map == victim.Map && by.Position.InHorDistOf(victim.Position, 2.1f);
+        }
+
+        static void Stun(Pawn p, int ticks, Thing by)
+        {
+            if (p != null && !p.Dead && p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(ticks, by, false, true);
+        }
+
+        static void Flee(Pawn p, Thing from, float dist)
+        {
+            if (p == null || p.jobs == null || p.Downed || p.Dead || from == null || !p.Spawned) return;
+            if (p.CurJobDef == JobDefOf.Flee) return;
+            IntVec3 to = CellFinderLoose.GetFleeDest(p, new List<Thing> { from }, dist);
+            if (to.IsValid && to != p.Position) p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Flee, to, from), JobCondition.InterruptForced);
+        }
+
+        // ------------------------------------------------------------------ before a blow lands (FishPawn.PreApplyDamage)
+        public static void Before(FishPawn f, ref DamageInfo d)
+        {
+            try
+            {
+                if ((Of(f) & ShellUp) == 0) return;
+                int until;
+                if (shellUntil.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until)
+                    d.SetAmount(d.Amount * 0.5f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.Before: " + e, 81224373); }
+        }
+
+        // ------------------------------------------------------------------ a blow (FishGrade.Damage_Post)
+        // by hit victim, or victim was hurt by by (either may be one of ours)
+        public static void OnDamage(Pawn victim, DamageInfo d)
+        {
+            if (busy || victim == null) return;
+            Pawn by = d.Instigator as Pawn;
+            int hit = by == null || by == victim ? 0 : Of(by);
+            int hurt = Of(victim);
+            if (hit == 0 && hurt == 0) return;
+            if (!InPit(victim.MapHeld)) return;
+            busy = true;
+            try
+            {
+                if (hit != 0 && !victim.Dead && Melee(d, by, victim)) Bite(by, hit, victim);
+                if (hurt != 0 && !victim.Dead && victim.Spawned) Hurt((FishPawn)victim, hurt, by, d);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.OnDamage: " + e, 81224374); }
+            finally { busy = false; }
+        }
+
+        static void Bite(Pawn by, int w, Pawn victim)
+        {
+            if ((w & Venom) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.ToxicBuildup, 0.05f);
+            if ((w & Numb) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.Anesthetic, 0.06f);
+            if ((w & Chill) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.Hypothermia, 0.04f);
+            if ((w & Scald) != 0 && !victim.Dead) victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, 3f, 0f, -1f, by));
+            if ((w & Grip) != 0 && !victim.Dead)
+            {
+                Stun(victim, GripTicks, by);
+                if (victim.Spawned) MoteMaker.ThrowText(victim.DrawPos, victim.Map, "Held!", new Color(1f, 0.85f, 0.6f), 2f);
+            }
+            if ((w & Leech) != 0 && by.health != null)
+            {
+                Hediff_Injury worst = null;
+                List<Hediff> hs = by.health.hediffSet.hediffs;
+                for (int i = 0; i < hs.Count; i++)
+                {
+                    Hediff_Injury inj = hs[i] as Hediff_Injury;
+                    if (inj != null && (worst == null || inj.Severity > worst.Severity)) worst = inj;
+                }
+                if (worst != null) worst.Heal(3f);
+            }
+        }
+
+        static void Hurt(FishPawn f, int w, Pawn by, DamageInfo d)
+        {
+            bool melee = by != null && Melee(d, by, f);
+            if ((w & ShellUp) != 0 && !f.Downed)
+            {
+                int now = Find.TickManager.TicksGame, until;
+                if (!shellUntil.TryGetValue(f.thingIDNumber, out until) || now >= until)
+                {
+                    shellUntil[f.thingIDNumber] = now + ShellTicks;
+                    MoteMaker.ThrowText(f.DrawPos, f.Map, "shut tight", 2f);
+                }
+            }
+            if ((w & Spines) != 0 && melee && !by.Dead) by.TakeDamage(new DamageInfo(DamageDefOf.Stab, 3f, 0.2f, -1f, f));
+            if ((w & Shock) != 0 && melee)
+            {
+                Stun(by, ShockTicks, f);
+                FleckMaker.ThrowMicroSparks(by.DrawPos, by.Map);
+            }
+            if (f.Dead || f.Downed) return;
+            if ((w & Ink) != 0 && by != null && by.Spawned)
+            {
+                if (melee) Stun(by, InkTicks, f);
+                MoteMaker.ThrowText(f.DrawPos, f.Map, "ink!", new Color(0.3f, 0.3f, 0.45f), 2f);
+                Flee(f, by, 16f);
+            }
+            if ((w & Shed) != 0 && !shed.Contains(f.thingIDNumber) && f.Fish != null)
+            {
+                shed.Add(f.thingIDNumber);
+                Thing piece = ThingMaker.MakeThing(f.Fish);
+                piece.stackCount = 1;
+                GenPlace.TryPlaceThing(piece, f.Position, f.Map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(f.DrawPos, f.Map, "shed!", 2f);
+                if (by != null) Flee(f, by, 18f);
+            }
+            if ((w & Alarm) != 0)
+            {
+                Thing from = (Thing)by ?? f;
+                IReadOnlyList<Pawn> all = f.Map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Pawn k = all[i];
+                    if (k == f || k.def != f.def || k.Dead || k.Downed || k.Faction != f.Faction || !k.Position.InHorDistOf(f.Position, AlarmRange)) continue;
+                    Flee(k, from, 14f);
+                }
+                if (by != null) Flee(f, by, 14f);
+            }
+        }
+
+        // ------------------------------------------------------------------ a death (FishGrade.Kill_Pre)
+        public static void OnDeath(Pawn p)
+        {
+            try
+            {
+                FishPawn f = p as FishPawn;
+                if (f == null || !f.Spawned || f.Faction != null || (Of(f) & Brood) == 0 || !InPit(f.Map)) return;
+                PawnKindDef kind = f.kindDef;
+                if (kind == null) return;
+                IntVec3 at = f.Position;
+                Map map = f.Map;
+                if (born.Contains(f.thingIDNumber)) return;      // the young do not carry young of their own
+                int kin = 0;
+                IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < all.Count; i++) if (all[i].def == f.def && !all[i].Dead) kin++;
+                if (kin > BroodCap) return;
+                int made = 0;
+                for (int i = 0; i < BroodCount; i++)
+                {
+                    Pawn young = PawnGenerator.GeneratePawn(kind, null);
+                    IntVec3 c = CellFinder.RandomClosewalkCellNear(at, map, 2);
+                    GenSpawn.Spawn(young, c, map);
+                    born.Add(young.thingIDNumber);
+                    made++;
+                }
+                if (made > 0) Messages.Message("The " + f.LabelNoCount + " is dead, and the young it carried swim free.", new LookTargets(at, map), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.OnDeath: " + e, 81224375); }
+        }
+
+        // ------------------------------------------------------------------ while it is about (every 250 ticks, PitHunt)
+        public static void Tick(Map map)
+        {
+            if (ways.Count == 0) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || !f.Spawned || f.Faction != null) continue;
+                int w = Of(f);
+                if ((w & (Zap | Shy | Mend | Curious)) == 0) continue;
+                try
+                {
+                    if ((w & Mend) != 0) Tend(f, all);
+                    if (ours.Count == 0 || f.InMentalState) continue;
+                    Pawn near = Nearest(f, ours);
+                    if (near == null) continue;
+                    float dist = near.Position.DistanceTo(f.Position);
+                    if ((w & Zap) != 0 && dist <= 1.5f && Rand.Chance(0.35f))
+                    {
+                        Stun(near, ZapTicks, f);
+                        FleckMaker.ThrowMicroSparks(near.DrawPos, map);
+                        MoteMaker.ThrowText(near.DrawPos, map, "Zap!", new Color(0.7f, 0.9f, 1f), 2f);
+                    }
+                    if ((w & Shy) != 0 && dist <= ShyRange) Flee(f, near, 12f);
+                    else if ((w & Curious) != 0 && dist <= CuriousRange && dist > 2.5f && f.jobs != null && f.CurJobDef != JobDefOf.Flee)
+                    {
+                        IntVec3 to = CellFinder.RandomClosewalkCellNear(near.Position, map, 2);
+                        if (to.IsValid && to != f.Position) f.jobs.StartJob(JobMaker.MakeJob(JobDefOf.GotoWander, to), JobCondition.InterruptOptional);
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.Tick: " + e, 81224376); }
+            }
+        }
+
+        static Pawn Nearest(Pawn f, IReadOnlyList<Pawn> ours)
+        {
+            Pawn best = null;
+            float bd = 999f;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                if (d.Dead || d.Map != f.Map) continue;
+                float dd = d.Position.DistanceTo(f.Position);
+                if (dd < bd) { bd = dd; best = d; }
+            }
+            return best;
+        }
+
+        static void Tend(FishPawn f, IReadOnlyList<Pawn> all)
+        {
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn k = all[i];
+                if (k == f || k.def != f.def || k.Dead || k.health == null || !k.Position.InHorDistOf(f.Position, MendRange)) continue;
+                List<Hediff> hs = k.health.hediffSet.hediffs;
+                for (int j = 0; j < hs.Count; j++)
+                {
+                    Hediff_Injury inj = hs[j] as Hediff_Injury;
+                    if (inj == null) continue;
+                    inj.Heal(2f);
+                    MoteMaker.ThrowText(k.DrawPos, k.Map, "tended", 1.5f);
+                    return;
+                }
+            }
+        }
+    }
+}

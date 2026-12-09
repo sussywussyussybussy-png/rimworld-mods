@@ -67,6 +67,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] moods from the deep: " + e, 81223977); }
             try { Escort(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's escorts: " + e, 81223979); }
+            try { PitWays.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.Tick (map): " + e, 81224377); }
             try { PitStings.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's stings: " + e, 81223978); }
             try { PitLamprey.Tick(map); }

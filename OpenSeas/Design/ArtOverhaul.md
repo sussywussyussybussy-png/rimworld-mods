@@ -2,6 +2,8 @@
 
 The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused ... some animals are literally just slightly different colored versions of others". Every creature gets its own drawing, and so do the home gifts and items. The cesspit feature rounds are paused until it is done (the pigeon loft resumes at round 1115).
 
+**Redesign first (9 Dec, later):** the user then asked that creatures alike in body, behaviour and class be changed completely, not just redrawn. So the rounds now follow `Design/Redesign.md` first: one templated floor a round, all seven of its creatures made into new animals (kind, label, descriptions, stats, attacks, ways in PitWays.cs, and the new picture here). Their art is ticked off below as "(redesigned)". The art-only list below is for creatures that were already their own animal, and comes after the redesign; the AI showpiece plan applies only to whales and sharks that survive the redesign as whales and sharks.
+
 ## How
 
 - New drawings go in `Source/AudioGen/cloud/Bestiary.py`, one function per creature, registered with `make(defName, draw)` (draw(p, side) makes both views) or `reg(defName, top, side)`. `CreatureArt.render` uses a Bestiary drawing whenever there is one, so the old drawing stays as a fallback until replaced.
@@ -13,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 6 of 627.
+Done: 13 of 627.
 
 ### bonyfish (75)
 
@@ -90,7 +92,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_LiftAngler
 - [ ] Fish_Pit_OrreryFish
 - [ ] Fish_Pit_SequinFish
-- [ ] Fish_Pit_LintFish
+- [x] Fish_Pit_LintFish (redesigned)
 - [ ] Fish_Pit_PencilFish
 
 ### lanternjelly (66)
@@ -128,7 +130,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_BathingCapJelly
 - [ ] Fish_Pit_DomeJelly
 - [ ] Fish_Pit_ChandelierJelly
-- [ ] Fish_Pit_SudsJelly
+- [x] Fish_Pit_SudsJelly (redesigned)
 - [ ] Fish_Pit_GreenflyJelly
 - [ ] Fish_Pit_IcesJelly
 - [ ] Fish_Pit_MarbleJelly
@@ -310,7 +312,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_DeckchairCrab
 - [ ] Fish_Pit_UsherCrab
 - [ ] Fish_Pit_WaltzCrab
-- [ ] Fish_Pit_OddSockCrab
+- [x] Fish_Pit_OddSockCrab (redesigned)
 - [ ] Fish_Pit_ChalkCrab
 - [ ] Fish_Pit_PottingCrab
 - [ ] Fish_Pit_PopcornCrab
@@ -451,7 +453,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_Astronomer
 - [ ] Fish_Pit_PriceTagSquid
 - [ ] Fish_Pit_TangoSquid
-- [ ] Fish_Pit_SpinSquid
+- [x] Fish_Pit_SpinSquid (redesigned)
 - [ ] Fish_Pit_TruantSquid
 - [ ] Fish_Pit_HawkmothSquid
 - [ ] Fish_Pit_NewsreelSquid
@@ -496,7 +498,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_SignalRay
 - [ ] Fish_Pit_BeamRay
 - [ ] Fish_Pit_ChlorineRay
-- [ ] Fish_Pit_IroningRay
+- [x] Fish_Pit_IroningRay (redesigned)
 
 ### kelpseal (13)
 
@@ -511,7 +513,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_SeaElephant
 - [ ] Fish_Pit_Lifeguard
 - [ ] Fish_Pit_GrottoSeal
-- [ ] Fish_Pit_DryerSeal
+- [x] Fish_Pit_DryerSeal (redesigned)
 - [ ] Fish_Pit_TeddySeal
 
 ### shrimp (8)
@@ -639,7 +641,7 @@ Done: 6 of 627.
 - [ ] Fish_Pit_FloorwalkerShark
 - [ ] Fish_Pit_BlackoutShark
 - [ ] Fish_Pit_CutInShark
-- [ ] Fish_Pit_TumbleShark
+- [x] Fish_Pit_TumbleShark (redesigned)
 - [ ] Fish_Pit_HeadmasterShark
 - [ ] Fish_Pit_ThornShark
 - [ ] Fish_Pit_LateShowShark

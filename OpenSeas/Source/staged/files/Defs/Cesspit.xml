@@ -1999,7 +1999,7 @@
     <stages>
       <li>
         <label>wrapped in a warm towel</label>
-        <description>I wrapped myself in the towel from under the dryer seal, and it was warm, straight-out-of-the-dryer warm, after all this time. It smells of clean washing and very faintly of seal.</description>
+        <description>I wrapped myself in the towel from under the dryer bear, and it was warm, straight-out-of-the-dryer warm, after all this time. It smells of clean washing and very faintly of bear.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -2086,8 +2086,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>woke the dryer seal</label>
-        <description>Somebody went too close and woke the seal asleep in the dryer in the drowned launderette. You should have heard it. We were told. Everyone knows you don't wake it.</description>
+        <label>woke the dryer bear</label>
+        <description>Somebody went too close and woke the bear asleep in the dryer in the drowned launderette. You should have heard it. We were told. Everyone knows you don't wake it.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
@@ -10341,8 +10341,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OddSockCrab</defName>
-    <label>odd-sock crab</label>
-    <description>A little crab with a pink shell covered in big yellow spots and long blue legs, as if it were dressed in two odd socks that never matched, that scuttles in and out of the drowned launderette's machines by day, and is always one short of a pair. Inside it, folded small, there is often the other one of a sock the colony has been keeping.\n\nFound nowhere but the cesspit. Sweet, with a faint taste of fabric softener. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <label>odd-sock cucumber</label>
+    <description>A sea cucumber the shape and size of a lost sock, pink and covered in big yellow spots, bent at the heel, with a cuff of frilly blue feeding tentacles at its open end, that creeps in and out of the drowned launderette's machines by day on rows of tiny feet and keeps well away from divers. Frightened, it does what sea cucumbers do: it leaves a piece of itself behind, a limp spotted sock of skin, and creeps off without it. Inside it, folded small, there is often the other one of a sock the colony has been keeping.\n\nFound nowhere but the cesspit. Sweet and chewy, with a faint taste of fabric softener. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OddSockCrab</texPath>
     </graphicData>
@@ -10353,8 +10353,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SudsJelly</defName>
-    <label>suds jelly</label>
-    <description>A pale jelly, white and soap-blue, frothy all round the edge of its bell like suds over the rim of a machine, that drifts about the drowned launderette by day and leaves everything it touches a little cleaner. In a bowl by the sink of a dining room, it does the washing up.\n\nFound nowhere but the cesspit. Clean and light; do not swallow the bubbles. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <label>suds salp</label>
+    <description>A chain of salps: clear little barrels, each with a soap-blue band round it and a pale bubble of a gut, joined end to end in a ring that froths at the edges like suds over the rim of a machine. The chain drifts about the drowned launderette by day pumping water through itself and leaves everything it passes a little cleaner. Hurt one and the whole chain breaks and scatters, every barrel a salp of its own; a dead one lets go the buds it was growing. In a bowl by the sink of a dining room, it does the washing up.\n\nFound nowhere but the cesspit. Clean and light; do not swallow the bubbles. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SudsJelly</texPath>
     </graphicData>
@@ -10365,8 +10365,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LintFish</defName>
-    <label>lint fish</label>
-    <description>A small soft grey fish, dull as the fluff in a dryer's filter and covered in little pale bobbles, that gathers in drifts in the drowned launderette's corners by day, and nobody ever cleans them out.\n\nFound nowhere but the cesspit. Mild and soft; a little fluffy. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <label>lint mouse</label>
+    <description>A sea mouse, which is not a mouse but a fat oval bristle worm the size of a fist, all over soft grey felt like the fluff in a dryer's filter, with a fringe of fine bristles along its sides that shimmer green and gold when the light catches them. Lint mice shuffle about the drowned launderette's corners by day and are curious: one will come up to a diver and shuffle along beside them wherever they go. Grab one roughly and its bristles prickle.\n\nFound nowhere but the cesspit. Mild and soft; pull the bristles out first. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LintFish</texPath>
     </graphicData>
@@ -10377,8 +10377,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpinSquid</defName>
-    <label>spin-cycle squid</label>
-    <description>A pale squid with blue arms that gets into the drowned launderette's machines at night and goes round and round and round in them, faster and faster, so that the whole room hums and the floor shakes.\n\nFound nowhere but the cesspit. Firm and clean; it has been through the wash. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <label>spin dolphin</label>
+    <description>A small pale grey dolphin with a white belly and a blue stripe from its eye to its tail that gets into the drowned launderette's machines at night in twos and threes and spins in them, round and round and round, faster and faster, leaping out of one drum and into the next, so that the whole room hums and the floor shakes. Spin dolphins look after one another: a hurt one is nosed and nursed by the rest until it is well.\n\nFound nowhere but the cesspit. Firm and dark; it has been through the wash. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpinSquid</texPath>
     </graphicData>
@@ -10389,8 +10389,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_IroningRay</defName>
-    <label>ironing ray</label>
-    <description>A flat ray, grey above and white beneath, with little orange lights along it like the lamp on an iron, warm to the touch as a hot one, that glides over the drowned launderette's folding tables at night and presses flat whatever it glides over, including, now and then, a diver, whose clothes come out crisp and mended, and who is sometimes a little scorched.\n\nFound nowhere but the cesspit. Warm and flat; neatly pressed. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <label>ironing lobster</label>
+    <description>A slipper lobster, flat as an iron and shaped like one, its broad carapace grey above and white at the rim, with little orange lights along its edges like the lamp on an iron, and two flat shovel plates in front where another lobster has feelers. It is warm to the touch as a hot iron. It walks over the drowned launderette's folding tables at night on short legs and presses flat whatever it walks over, including, now and then, a diver, whose clothes come out crisp and mended, and who is sometimes a little scorched. Its pinch is hot; struck, it clamps its plates shut and takes the blows on its shell.\n\nFound nowhere but the cesspit. Warm and sweet; neatly pressed. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IroningRay</texPath>
     </graphicData>
@@ -10401,8 +10401,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TumbleShark</defName>
-    <label>tumble shark</label>
-    <description>A shark white all over as a sheet in the wash, only its fin tips grey, that rolls and tumbles through the drowned launderette at night the way the washing tumbles in the dryer, over and over, and anything it catches tumbles with it.\n\nFound nowhere but the cesspit. Strong and clean; round and round. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <label>tumble sea snake</label>
+    <description>A sea snake white all over as a sheet in the wash, banded faintly grey, with a flat paddle of a tail, that hunts the drowned launderette at night, divers included, by rolling: it throws its coils round whatever it catches and tumbles over and over with it the way the washing tumbles in the dryer, and its bite numbs. Whatever it catches is held, and goes limp, and tumbles with it.\n\nFound nowhere but the cesspit. Lean and clean; round and round. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TumbleShark</texPath>
     </graphicData>
@@ -10413,8 +10413,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DryerSeal</defName>
-    <label>dryer seal</label>
-    <description>A plump seal with thick cream fur, fluffy as a towel straight out of the dryer and warm all through, that very rarely is found curled up asleep in the drowned launderette's biggest dryer, and should not, on any account, be woken. Asleep, it is as warm to stand near as a dryer on a cold night; go too close and it wakes, and is not pleased. Somebody patient could slide a towel out from under it.\n\nFound nowhere but the cesspit. Rich and warm; tastes of clean towels. Found nowhere but the drowned launderette, very rarely, below the unbottom.</description>
+    <label>dryer bear</label>
+    <description>A bear, and a big one, with thick cream fur fluffy as a towel straight out of the dryer and warm all through, that very rarely is found curled up asleep in the drowned launderette's biggest dryer, and should not, on any account, be woken. How a bear came to the bottom of the cesspit nobody knows; it swims well enough, like the white bears of the north. Asleep, it is as warm to stand near as a dryer on a cold night; go too close and it wakes, and is not pleased, and what it catches it hugs and does not let go. Somebody patient could slide a towel out from under it.\n\nFound nowhere but the cesspit. Rich and warm; tastes of clean towels. Found nowhere but the drowned launderette, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DryerSeal</texPath>
     </graphicData>
@@ -15885,11 +15885,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
   </ThingDef>
-  <!-- round 786: a warm towel from under the dryer seal (PitLaunderette, CompUseEffect_PitWarmTowel) -->
+  <!-- round 786: a warm towel from under the dryer bear (PitLaunderette, CompUseEffect_PitWarmTowel) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitWarmTowel</defName>
     <label>warm towel</label>
-    <description>A thick cream towel, fluffy, folded in three, slid out from under the dryer seal asleep in the drowned launderette. It is warm, straight-out-of-the-dryer warm, and it stays warm, whatever the weather.\n\nWrapped round someone, it takes the cold out of them, hypothermia and all.</description>
+    <description>A thick cream towel, fluffy, folded in three, slid out from under the dryer bear asleep in the drowned launderette. It is warm, straight-out-of-the-dryer warm, and it stays warm, whatever the weather.\n\nWrapped round someone, it takes the cold out of them, hypothermia and all.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitWarmTowel</texPath>

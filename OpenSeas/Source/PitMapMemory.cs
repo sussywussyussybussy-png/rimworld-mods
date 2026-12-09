@@ -136,7 +136,7 @@ namespace OpenSeas
         public Dictionary<int, int> machineNear = new Dictionary<int, int>(); // round 780: diver -> looks at a washing machine
         public List<int> machinesOpened = new List<int>();                      // washing machines opened, this dive
         public int spinHour = -1;                                               // round 783: the hour of the last spin cycle
-        public List<int> pressed = new List<int>();                             // round 782: divers an ironing ray has pressed, this dive
+        public List<int> pressed = new List<int>();                             // round 782: divers an ironing lobster has pressed, this dive
         public bool registerCalled;                                             // round 792: the register has been called, this dive
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
@@ -506,10 +506,10 @@ namespace OpenSeas
         public List<int> answered = new List<int>();                            // divers who have answered the question, this dive
         public List<int> washed = new List<int>();                              // round 787: divers who have had a service wash, this dive
         public Dictionary<int, int> washNear = new Dictionary<int, int>();    // diver -> looks at an opened machine, with coins
-        public bool towelTaken;                                                 // round 786: a towel taken from under the dryer seal
+        public bool towelTaken;                                                 // round 786: a towel taken from under the dryer bear
         public Dictionary<int, int> towelNear = new Dictionary<int, int>();   // diver -> looks warm by the sleeping seal
-        public bool sealWoken;                                                  // round 781: the dryer seal has been woken
-        public Dictionary<int, int> dryerNear = new Dictionary<int, int>();   // diver -> looks too close to the dryer seal
+        public bool sealWoken;                                                  // round 781: the dryer bear has been woken
+        public Dictionary<int, int> dryerNear = new Dictionary<int, int>();   // diver -> looks too close to the dryer bear
         public bool mirrorsHung;                                                // round 777: the gilt mirrors are up, this dive
         public List<int> giltLooked = new List<int>();                          // divers who have looked in a gilt mirror, this dive
         public Dictionary<int, int> mirrorNear = new Dictionary<int, int>();  // diver -> looks at a mirror

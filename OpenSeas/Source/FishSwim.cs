@@ -235,6 +235,7 @@ namespace OpenSeas
         public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PreApplyDamage(ref dinfo, out absorbed);
+            if (!absorbed) PitWays.Before(this, ref dinfo);       // the redesign's ways (PitWays.cs): shut up in its shell
             if (absorbed || Fish == null || Fish.defName != "Fish_Pit_StoneCarp" || !Spawned || pather == null || pather.Moving) return;
             absorbed = true;
             MoteMaker.ThrowText(DrawPos, Map, "stone", 2f);
@@ -249,6 +250,7 @@ namespace OpenSeas
 
         public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null)
         {
+            PitWays.OnDeath(this);                                  // its young swim free (PitWays.cs)
             try { PitAmbush.Reveal(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
             try { PitBounty b = PitBounty.Get; if (b != null) b.Killed(this, dinfo); }     // BANK'S BOUNTIES (PitBounty.cs)

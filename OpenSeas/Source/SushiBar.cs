@@ -13150,7 +13150,7 @@ namespace OpenSeas
             try { stars += PitStudio.Faces(this, ref why); }        // A FACE ON THE WALL (PitStudio.cs, round 848)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a face on the wall: " + e, 81224180); }
             try { stars += PitLaunderette.Suds(this, ref why); }        // A CLEAN KITCHEN (PitLaunderette.cs, round 788)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a suds jelly by the sink: " + e, 81224160); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a suds salp by the sink: " + e, 81224160); }
             try { stars += PitBallroom.Dinner(this, ref why); }        // THE DINNER DANCE (PitBallroom.cs, round 778)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a dinner dance: " + e, 81224155); }
             try { stars += PitPlanetarium.Globe(this, ref why); }        // THE SKY THAT NEVER WAS, ON A GLOBE (PitPlanetarium.cs, round 763)

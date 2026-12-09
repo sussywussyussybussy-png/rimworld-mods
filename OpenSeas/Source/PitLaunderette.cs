@@ -1,18 +1,19 @@
 // THE DROWNED LAUNDERETTE (round 780), a stratum below the unbottom. A long room of black and white lino
 // (OS_PitLaunderetteLino), rows of washing machines (OS_PitFeature_WashingMachine) with round glass doors, all still
-// turning, forever, warm, the light on inside. By day odd-sock crabs scuttle in and out of the machines, suds jellies
-// drift and lint fish gather in the corners; at night spin-cycle squid go round in the drums, ironing rays press flat
-// whatever they glide over, and the tumble shark, white as a sheet, hunts. Very rarely the dryer seal is asleep in the
-// biggest dryer, and should not be woken.
+// turning, forever, warm, the light on inside. By day odd-sock cucumbers creep in and out of the machines, suds salps
+// drift and lint mice shuffle in the corners; at night spin dolphins go round in the drums, ironing lobsters press flat
+// whatever they walk over, and the tumble sea snake, white as a sheet, hunts. Very rarely the dryer bear is asleep in
+// the biggest dryer, and should not be woken. (Redesign 1, 9 Dec: these were a crab, a jelly, a fish, a squid, a ray,
+// a shark and a seal, the same seven as every other floor; their code names are unchanged.)
 //  - A LOST SOCK IN EVERY ONE (round 780). A diver who stands at a washing machine (within Reach) OpenLooks looks
 //    opens it: there is one sock inside, one of Socks. Each machine opens once a dive (machinesOpened). The colony
 //    keeps its odd socks (PitLog.socksOdd): a sock whose other one is already waiting there makes a pair at last
 //    (PitLog.socksPaired; "a pair at last", +4), otherwise it is one more odd sock ("found an odd sock", +1).
-//  - DO NOT WAKE THE DRYER SEAL (round 781). When the dryer seal is asleep in the launderette it is warm as a dryer:
+//  - DO NOT WAKE THE DRYER BEAR (round 781). When the dryer bear is asleep in the launderette it is warm as a dryer:
 //    a diver within WarmReach of it, but not too close, is "warm as a dryer" (+2). A diver who goes within WakeReach
 //    WakeLooks looks wakes it (sealWoken): it is not pleased, and it hunts whoever is nearest (a manhunter), and every
-//    diver on the floor is "woke the dryer seal" (-3). Asleep, it says so ("*zzz*").
-//  - PRESSED (round 782). An ironing ray that comes within PressReach of a diver glides over them, once a dive each
+//    diver on the floor is "woke the dryer bear" (-3). Asleep, it says so ("*zzz*").
+//  - PRESSED (round 782). An ironing lobster that comes within PressReach of a diver walks over them, once a dive each
 //    (pressed): everything they are wearing is pressed, mended by PressMend of its hit points, and they are "neatly
 //    pressed" (+2); but it is hot, and BurnOdds of the time they come away with a small burn (PressBurn).
 //  - THE SPIN CYCLE (round 783). Every SpinEvery hours (spinHour) every machine in the launderette goes into its spin
@@ -23,7 +24,7 @@
 //    (OS_PitSockDrawer, Building_PitSockDrawer; PitLog.sockDrawer): its inspection lists every pair and how many odd
 //    socks are waiting. On a cold morning (outdoors below freezing, ColdFrom to ColdTo) everyone awake in its room puts
 //    on a pair and has "warm socks" (+2, +1 more for every PairsPerStep pairs, up to +5).
-//  - A WARM TOWEL (round 786). A diver who stays warm by the sleeping dryer seal (within WarmReach, not WakeReach)
+//  - A WARM TOWEL (round 786). A diver who stays warm by the sleeping dryer bear (within WarmReach, not WakeReach)
 //    TowelLooks looks reaches in and slides a towel out from under it, once a dive (towelTaken): StirOdds of the time
 //    it stirs, and wakes, as above; otherwise they have a warm towel (OS_PitWarmTowel), still warm, that stays warm.
 //    Used at home (CompUseEffect_PitWarmTowel) it takes away hypothermia and is "wrapped in a warm towel" (+4).
@@ -31,9 +32,9 @@
 //    WashCost silver in their pack, feeds it the coins and puts their clothes through, once a dive each (washed):
 //    everything they wear comes out whole and clean (hit points back to full, and no longer worn by a corpse), and
 //    they are "fresh from the wash" (+3).
-//  - ONE SHORT OF A PAIR (round 788). An odd-sock crab's body holds a sock: the other one of one of the colony's odd
+//  - ONE SHORT OF A PAIR (round 788). An odd-sock cucumber's body holds a sock: the other one of one of the colony's odd
 //    socks, if it has any, and that is a pair at last, at once (CrabSock, from PitKeepsakes; the first pair brings the
-//    sock drawer with it, in the body). And a suds jelly hung in a dining room is a clean kitchen: SudsStars at a sushi
+//    sock drawer with it, in the body). And a suds salp hung in a dining room is a clean kitchen: SudsStars at a sushi
 //    bar within its stock radius (Suds, from the bar's stars).
 //  - EVERY SOCK PAIRED (round 789), the end of the launderette. When every one of Socks has been paired at least once
 //    (PitLog.allPaired, once ever; AllPairedCheck after any pair), every machine in the launderette stops at once, for
@@ -174,7 +175,7 @@ namespace OpenSeas
                 else if (by == null || by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) { if (by != null) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near); }
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
-            Find.LetterStack.ReceiveLetter("Every sock paired", "Every sock of the drowned launderette has its pair now, all sixteen, found a sock at a time, dives apart, out of the machines and out of crabs: the argyle and the bed sock and the one for something with one foot and the lilac one that smells of the ballroom.\n\nAnd down in the launderette every machine stopped. All at once. For the first time since the water came in, nothing was going round. In the silence the lights in the drums went out one by one, and on the folding table there was a laundry basket that had not been there before, wicker, with a card tucked in the handle: THANK YOU. WE WERE ONLY WAITING FOR EVERYONE TO BE PAIRED.\n\n" + col + " has it. At home, every morning, it is full of everyone's washing, clean and folded, and nobody puts it there.", LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
+            Find.LetterStack.ReceiveLetter("Every sock paired", "Every sock of the drowned launderette has its pair now, all sixteen, found a sock at a time, dives apart, out of the machines and out of cucumbers: the argyle and the bed sock and the one for something with one foot and the lilac one that smells of the ballroom.\n\nAnd down in the launderette every machine stopped. All at once. For the first time since the water came in, nothing was going round. In the silence the lights in the drums went out one by one, and on the folding table there was a laundry basket that had not been there before, wicker, with a card tucked in the handle: THANK YOU. WE WERE ONLY WAITING FOR EVERYONE TO BE PAIRED.\n\n" + col + " has it. At home, every morning, it is full of everyone's washing, clean and folded, and nobody puts it there.", LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
         }
 
         // ---------------------------------------------------------------- one short of a pair (round 788)
@@ -198,7 +199,7 @@ namespace OpenSeas
             foreach (Map m in Find.Maps)
                 foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_PairAtLast");
             AllPairedCheck(log, null, null, made);
-            Messages.Message("Inside the odd-sock crab, folded small, was a sock: " + sock + ". The other one of a sock the colony has been keeping. They match. A pair at last. (" + log.socksPaired.Count + " pairs; " + log.socksOdd.Count + " odd socks still waiting.)", MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Inside the odd-sock cucumber, folded small, was a sock: " + sock + ". The other one of a sock the colony has been keeping. They match. A pair at last. (" + log.socksPaired.Count + " pairs; " + log.socksOdd.Count + " odd socks still waiting.)", MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static float Suds(Building_SushiBar bar, ref string why)
@@ -210,7 +211,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
-                why += ", and there was a suds jelly from the drowned launderette in a bowl by the sink, so that every plate and cup came back squeaking clean";
+                why += ", and there was a suds salp from the drowned launderette in a bowl by the sink, so that every plate and cup came back squeaking clean";
                 return SudsStars;
             }
             return 0f;
@@ -321,11 +322,11 @@ namespace OpenSeas
                 if (burnt) p.TakeDamage(new DamageInfo(DamageDefOf.Burn, PressBurn, 0f, -1f, ray));
                 PitThoughts.Give(p, "OS_PitThought_Pressed");
                 MoteMaker.ThrowText(p.DrawPos, map, burnt ? "*tssss* ow" : "*tssss*", 3f);
-                Messages.Message("An ironing ray has glided over " + p.LabelShort + " in the drowned launderette, warm as a hot iron, and pressed them flat, and everything they have on is crisp and neat" + (mended > 0 ? " and mended where it was worn" : "") + (burnt ? ". It was a little too hot." : "."), new LookTargets(p), burnt ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("An ironing lobster has walked over " + p.LabelShort + " in the drowned launderette, warm as a hot iron, and pressed them flat, and everything they have on is crisp and neat" + (mended > 0 ? " and mended where it was worn" : "") + (burnt ? ". It was a little too hot." : "."), new LookTargets(p), burnt ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // ---------------------------------------------------------------- the dryer seal (round 781)
+        // ---------------------------------------------------------------- the dryer bear (round 781; a seal until redesign 1)
         static void Seal(Map map, PitMapMemory mem)
         {
             if (mem.sealWoken) return;
@@ -364,7 +365,7 @@ namespace OpenSeas
                     if (p.inventory == null || !p.inventory.innerContainer.TryAdd(towel)) GenPlace.TryPlaceThing(towel, p.PositionHeld, map, ThingPlaceMode.Near);
                 }
                 MoteMaker.ThrowText(p.DrawPos, map, "*a warm towel*", 3f);
-                Messages.Message(p.LabelShort + " has tiptoed up to the dryer in the drowned launderette and, very slowly, slid a towel out from under the sleeping dryer seal. It didn't stir. The towel is still warm, and it stays warm.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has tiptoed up to the dryer in the drowned launderette and, very slowly, slid a towel out from under the sleeping dryer bear. It didn't stir. The towel is still warm, and it stays warm.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             if (waker == null) return;
             mem.sealWoken = true;
@@ -372,7 +373,7 @@ namespace OpenSeas
             seal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_WokeTheSeal");
             MoteMaker.ThrowText(seal.DrawPos, map, "*HRRMPH*", 5f);
-            Messages.Message(waker.LabelShort + " has gone too close to the dryer in the drowned launderette and woken the dryer seal, which was asleep in it, warm, and had been asleep for a very long time. It is not pleased. It is coming out.", new LookTargets(seal), MessageTypeDefOf.ThreatBig, false);
+            Messages.Message(waker.LabelShort + " has gone too close to the dryer in the drowned launderette and woken the dryer bear, which was asleep in it, warm, and had been asleep for a very long time. It is not pleased. It is coming out.", new LookTargets(seal), MessageTypeDefOf.ThreatBig, false);
         }
 
         // the nearest machine to a cell that has not been opened this dive, or null
@@ -452,7 +453,7 @@ namespace OpenSeas
         }
     }
 
-    // A warm towel from under the dryer seal (round 786): used, it takes away hypothermia and is a comfort.
+    // A warm towel from under the dryer bear (round 786): used, it takes away hypothermia and is a comfort.
     public class CompUseEffect_PitWarmTowel : CompUseEffect
     {
         public override void DoEffect(Pawn usedBy)

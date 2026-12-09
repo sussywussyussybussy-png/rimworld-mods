@@ -368,3 +368,231 @@ def xiphactinus(p, side):
         p.line([(0.58, -0.14), (0.62, 0.0), (0.56, 0.14)], dim(skin, 0.35), 5)
     fisheye(p, side, B, 0.86, -0.4, 0.04)
 make('Fish_Pit_Xiphactinus', xiphactinus, 0.5)
+
+# ======================================================================== the redesign (Design/Redesign.md)
+# The look-alikes of the themed floors are new animals now, not just new pictures: these draw what they became.
+
+def _spots(p, d, pts, r, col):
+    for x, y in pts: p.dot(x, y, r, col, d)
+
+# ------------------------------------------------------------------ redesign 1 (9 Dec): the drowned launderette
+def oddsock_cucumber(p, side):
+    # a sea cucumber shaped like a lost sock: pink with big yellow spots, bent at the heel, a cuff of blue feeding
+    # tentacles at its open end (the head), rows of little tube feet underneath
+    skin, spot, cuff, foot = C('e889a8'), C('f6d64a'), C('7aa8f4'), C('c8647e')
+    if side:
+        sp = path(lambda u: (-0.62 + 1.0 * u + 0.08 * math.sin(u * math.pi), 0.12 - 0.34 * max(0.0, u - 0.55) ** 1.3 - 0.06 * math.sin(u * math.pi * 0.9)), 30)
+        rr = [0.15 + 0.05 * math.sin(u * math.pi) for u in [i / 29.0 for i in range(30)]]
+        for i in range(2, 26, 3):
+            x, y = sp[i]
+            p.part(tube([(x, y + rr[i] * 0.8), (x + 0.01, y + rr[i] + 0.06)], [0.022, 0.018]), foot, rim=0.03)
+        rnd = __import__('random').Random(11)
+        sp_pts = [(sp[i][0] + rnd.uniform(-0.04, 0.04), sp[i][1] + rnd.uniform(-0.09, 0.07)) for i in range(2, 27, 3)]
+        p.part(tube(sp, rr), skin, lambda d, p: _spots(p, d, sp_pts, 0.045, spot))
+        hx, hy = sp[-1]
+        for a in (-1.1, -0.6, -0.1, 0.4, 0.9):
+            ex, ey = hx + 0.17 * math.cos(a), hy + 0.17 * math.sin(a) - 0.02
+            p.part(tube([(hx, hy), (ex, ey)], [0.04, 0.03]), cuff, rim=0.04)
+            for b in (-0.5, 0.5):
+                p.line([(ex, ey), (ex + 0.06 * math.cos(a + b), ey + 0.06 * math.sin(a + b))], lit(cuff, 0.3), 5)
+        p.part(ell(hx, hy, 0.06, 0.12, 0.5), dim(cuff, 0.2), rim=0.03)
+    else:
+        sp = path(lambda u: (0.05 * math.sin(u * math.pi * 1.3), -0.62 + 1.12 * u), 30)
+        rr = [0.17 + 0.04 * math.sin(u * math.pi) for u in [i / 29.0 for i in range(30)]]
+        rnd = __import__('random').Random(12)
+        sp_pts = [(sp[i][0] + rnd.uniform(-0.1, 0.1), sp[i][1]) for i in range(1, 28, 2)]
+        p.part(tube(sp, rr), skin, lambda d, p: _spots(p, d, sp_pts, 0.045, spot))
+        hx, hy = sp[-1]
+        for a in [math.pi * 0.5 + (i - 4) * 0.33 for i in range(9)]:
+            ex, ey = hx + 0.18 * math.cos(a), hy + 0.18 * math.sin(a)
+            p.part(tube([(hx, hy - 0.04), (ex, ey)], [0.038, 0.028]), cuff, rim=0.04)
+            p.line([(ex, ey), (ex + 0.05 * math.cos(a + 0.5), ey + 0.05 * math.sin(a + 0.5))], lit(cuff, 0.3), 5)
+make('Fish_Pit_OddSockCrab', oddsock_cucumber)
+
+def suds_salp(p, side):
+    # a chain of salps: clear little barrels, each with a soap-blue band and a pale bubble of a gut, joined in a ring
+    # that froths at the edges like suds
+    glass, band, gut, froth = C('e8f8ff', 190), C('6ab8e8'), C('f4e2b8'), C('ffffff', 220)
+    n = 9
+    rnd = __import__('random').Random(21)
+    if side:
+        cells = [(-0.68 + i * 0.17, 0.05 * math.sin(i * 1.3), 0.0) for i in range(n)]
+        rx, ry = 0.1, 0.17
+    else:
+        cells = [(0.5 * math.cos(2 * math.pi * i / n), 0.5 * math.sin(2 * math.pi * i / n), 2 * math.pi * i / n + math.pi / 2) for i in range(n)]
+        rx, ry = 0.1, 0.17
+    for x, y, a in cells:
+        def deco(d, p, x=x, y=y, a=a):
+            for k in (-0.5, 0.4):
+                ox, oy = -k * ry * math.sin(a), k * ry * math.cos(a)
+                p.line([(x + ox - rx * math.cos(a), y + oy - rx * math.sin(a)), (x + ox + rx * math.cos(a), y + oy + rx * math.sin(a))], band, 6, d)
+        p.part(ell(x, y, rx, ry, a), glass, deco, rim=0.03)
+        p.dot(x + 0.02, y + 0.03, 0.035, gut, ol=OL)
+    for x, y, a in cells:
+        for j in range(3):
+            bx = x + rnd.uniform(-0.12, 0.12); by = y + rnd.uniform(-0.2, 0.2)
+            p.dot(bx, by, rnd.uniform(0.018, 0.035), froth, ol=C('9fcbe0'))
+make('Fish_Pit_SudsJelly', suds_salp)
+
+def lint_mouse(p, side):
+    # a sea mouse: a fat oval bristle worm all over grey felt like dryer fluff, a fringe of fine shimmering bristles
+    # along its sides, a small blunt head
+    felt, fluff, b1, b2 = C('9a979a'), C('c2bfc0'), C('6fe0c8'), C('f0c860')
+    rnd = __import__('random').Random(31)
+    if side:
+        for i in range(26):
+            x = -0.6 + i * 0.047
+            c = b1 if i % 3 else b2
+            p.line([(x, 0.12), (x - 0.07, 0.24 + 0.03 * math.sin(i))], c, 4)
+        body = ell(0.0, 0.0, 0.62, 0.26, 0, 72, math.pi, 2 * math.pi) + [(0.62, 0.12), (-0.62, 0.12)]
+        dots = [(rnd.uniform(-0.55, 0.55), rnd.uniform(-0.2, 0.08)) for i in range(40)]
+        p.part(body, felt, lambda d, p: _spots(p, d, dots, 0.022, fluff), rim=0.04)
+        p.part(ell(0.64, 0.06, 0.08, 0.07), dim(felt, 0.15), rim=0.04)
+        p.dot(0.68, 0.04, 0.014, OL)
+    else:
+        for i in range(48):
+            a = 2 * math.pi * i / 48
+            c = b1 if i % 3 else b2
+            p.line([(0.36 * math.cos(a), 0.6 * math.sin(a)), (0.47 * math.cos(a), 0.7 * math.sin(a))], c, 4)
+        dots = [(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.5, 0.5)) for i in range(50)]
+        p.part(ell(0, 0, 0.37, 0.61), felt, lambda d, p: _spots(p, d, dots, 0.024, fluff), rim=0.04)
+        p.part(ell(0, 0.62, 0.09, 0.07), dim(felt, 0.15), rim=0.04)
+        for s in (-1, 1): p.dot(s * 0.035, 0.64, 0.013, OL)
+make('Fish_Pit_LintFish', lint_mouse)
+
+def spin_dolphin(p, side):
+    # a small pale grey dolphin with a blue stripe from eye to tail, a short beak, a curved fin, flukes
+    back, belly, stripe = C('8c96a2'), C('e8ecf0'), C('3c7ad0')
+    B = Body(-0.7, 0.78, lambda t: (0.19 * blob(t, 0.55, 0.7) + 0.02) * (0.4 if t > 0.92 else 1) + (0.035 if 0.8 < t < 0.92 else 0),
+             lambda t: 0.16 * blob(t, 0.5, 0.8) + 0.02, lambda t: 0.15 * blob(t, 0.55, 0.8) + 0.02)
+    if side:
+        bx = B.x(0)
+        p.part([(bx + 0.05, -0.02), (bx - 0.16, -0.1), (bx - 0.2, -0.06), (bx - 0.05, 0.0), (bx - 0.2, 0.06), (bx - 0.16, 0.1), (bx + 0.05, 0.02)], back, rim=0.04)
+        fx, fy = B.M(True)(0.52, -1); bx2, by2 = B.M(True)(0.36, -1)
+        p.part([(fx, fy + 0.02), (fx - 0.08, fy - 0.12), (bx2 - 0.06, fy - 0.2), (bx2 - 0.02, fy - 0.12), (bx2, by2 + 0.02)], back, rim=0.04)
+    else:
+        by = B.x(0)
+        p.part([(-0.02, by + 0.05), (-0.3, by - 0.1), (-0.26, by - 0.16), (0, by - 0.08), (0.26, by - 0.16), (0.3, by - 0.1), (0.02, by + 0.05)], back, rim=0.04)
+    side_fin(p, side, B, 0.68, 0.14, dim(back, 0.1), kind='wing' if not side else 'oval', angle=0.9)
+    def deco(d, p):
+        M = B.M(side)
+        if side:
+            pts = [M(t / 20.0 * 0.85 + 0.05, 0.05 - 0.25 * math.sin(t / 20.0 * math.pi)) for t in range(21)]
+            p.line(pts, stripe, 8, d)
+            p.part(spindle(B.x(0.05), B.x(0.98), lambda t: -0.02, lambda t: 0.16 * blob(t, 0.5, 0.8)), belly, ol=False, shade=False) if False else None
+            p.line([M(t / 20.0, 0.75) for t in range(1, 21)], belly, 18, d)
+        else:
+            for s in (-1, 1):
+                p.line([M(0.1 + t / 20.0 * 0.78, s * 0.75) for t in range(21)], stripe, 6, d)
+    p.part(B.side_pts() if side else B.top_pts(), back, deco)
+    if side:
+        p.eye(0.56, -0.02, 0.03)
+        p.line([(0.66, 0.05), (0.77, 0.03)], OL, 3)
+    else:
+        for s in (-1, 1): p.eye(s * 0.11, 0.55, 0.025)
+        p.dot(0, 0.28, 0.02, OL)
+make('Fish_Pit_SpinSquid', spin_dolphin)
+
+def ironing_lobster(p, side):
+    # a slipper lobster flat as an iron and shaped like one: a broad pointed carapace, grey above and white at the rim,
+    # little orange lights along its edges, shovel plates for feelers, short legs, a segmented tail and a fan
+    shell, rim, light, leg = C('8a8e96'), C('eef0f2'), C('ff9a2a'), C('6a6e76')
+    if side:
+        for x in (-0.15, 0.0, 0.15, 0.3):
+            p.part(tube([(x, 0.08), (x - 0.06, 0.24)], [0.03, 0.022]), leg, rim=0.03)
+        p.part([(-0.75, 0.02), (-0.86, -0.08), (-0.86, 0.12), (-0.72, 0.09)], dim(shell, 0.1), rim=0.04)
+        tail = [(-0.72, 0.1)] + [(-0.72 + i * 0.07, -0.02 - 0.015 * (i % 2)) for i in range(6)] + [(-0.3, 0.12)]
+        p.part(tail, shell, rim=0.04)
+        iron = [(-0.32, 0.14), (-0.32, -0.06), (0.1, -0.16), (0.5, -0.1), (0.78, 0.04), (0.8, 0.14)]
+        p.part(iron, shell, lambda d, p: p.line([(-0.32, 0.12), (0.8, 0.12)], rim, 14, d), rim=0.04)
+        for x in (-0.2, 0.05, 0.3, 0.55): p.shine(x, 0.08, 0.02, light)
+        p.part([(0.6, 0.0), (0.92, 0.04), (0.9, 0.12), (0.62, 0.12)], dim(shell, 0.12), rim=0.04)
+        p.dot(0.55, -0.04, 0.02, OL)
+    else:
+        for s in (-1, 1):
+            for y in (-0.12, 0.05, 0.2, 0.34):
+                p.part(tube([(s * 0.3, y), (s * 0.44, y + 0.04)], [0.03, 0.022]), leg, rim=0.03)
+        p.part([(-0.22, -0.72), (0, -0.62), (0.22, -0.72), (0.18, -0.88), (0, -0.8), (-0.18, -0.88)], dim(shell, 0.1), rim=0.04)
+        segs = []
+        for i in range(5):
+            y = -0.62 + i * 0.07
+            p.part(ell(0, y + 0.03, 0.2 - i * 0.01, 0.05), shell, rim=0.04)
+        iron = [(-0.36, -0.3), (0.36, -0.3), (0.36, 0.1), (0.22, 0.5), (0, 0.72), (-0.22, 0.5), (-0.36, 0.1)]
+        def deco(d, p):
+            p.line(iron + [iron[0]], rim, 12, d)
+            p.line([(-0.24, -0.1), (0.24, -0.1)], dim(shell, 0.2), 4, d)
+            p.line([(-0.2, 0.2), (0.2, 0.2)], dim(shell, 0.2), 4, d)
+        p.part(iron, shell, deco, rim=0.04)
+        for x, y in ((-0.33, -0.2), (0.33, -0.2), (-0.32, 0.12), (0.32, 0.12), (-0.18, 0.5), (0.18, 0.5)): p.shine(x, y, 0.022, light)
+        for s in (-1, 1):
+            p.part(ell(s * 0.14, 0.76, 0.12, 0.06, s * 0.4), dim(shell, 0.12), rim=0.04)
+            p.dot(s * 0.07, 0.62, 0.02, OL)
+make('Fish_Pit_IroningRay', ironing_lobster)
+
+def tumble_snake(p, side):
+    # a sea snake white as a sheet, banded faintly grey, with a flat paddle tail, coiling as it rolls
+    skin, band, eye = C('f2f2ee'), C('c6c8cc'), C('4a5a7a')
+    if side:
+        sp = path(lambda u: (-0.66 + 1.32 * u, 0.18 * math.sin(u * math.pi * 2.2 + 0.4) * (1 - 0.3 * u)), 50)
+        rr = [0.035 + 0.05 * math.sin(min(1.0, u * 1.3) * math.pi * 0.5) for u in [i / 49.0 for i in range(50)]]
+        rr[-3:] = [0.07, 0.068, 0.06]
+        tx, ty = sp[0]
+        p.part([(tx + 0.06, ty - 0.03), (tx - 0.16, ty - 0.2), (tx - 0.2, ty + 0.0), (tx - 0.12, ty + 0.16), (tx + 0.06, ty + 0.04)], band, rim=0.04)
+    else:
+        sp = path(lambda u: (0.3 * math.sin(u * math.pi * 2.0 + 0.6) * (1 - 0.35 * u), -0.66 + 1.32 * u), 50)
+        rr = [0.035 + 0.05 * math.sin(min(1.0, u * 1.3) * math.pi * 0.5) for u in [i / 49.0 for i in range(50)]]
+        rr[-3:] = [0.075, 0.07, 0.06]
+        tx, ty = sp[0]
+        p.part(ell(tx, ty - 0.06, 0.03, 0.1), band, rim=0.04)
+    def deco(d, p):
+        for i in range(3, 46, 4):
+            a, b = sp[i - 1], sp[i + 1]
+            nx, ny = -(b[1] - a[1]), b[0] - a[0]
+            m = math.hypot(nx, ny) or 1
+            r = rr[i] * 1.3
+            p.line([(sp[i][0] - nx / m * r, sp[i][1] - ny / m * r), (sp[i][0] + nx / m * r, sp[i][1] + ny / m * r)], band, 9, d)
+    p.part(tube(sp, rr), skin, deco, rim=0.04)
+    hx, hy = sp[-1]
+    if side:
+        p.eye(hx - 0.01, hy - 0.025, 0.02, eye)
+        p.line([(hx + 0.06, hy + 0.02), (hx + 0.11, hy + 0.04), (hx + 0.13, hy + 0.02)], C('d04a6a'), 3)
+    else:
+        for s in (-1, 1): p.eye(hx + s * 0.04, hy, 0.018, eye)
+make('Fish_Pit_TumbleShark', tumble_snake)
+
+def dryer_bear(p, side):
+    # a big bear with thick cream fur fluffy as a towel out of the dryer, swimming: round ears, a dark nose, paddling paws
+    fur, shade, nose = C('efe4cc'), C('d8c8a8'), C('3a2e2a')
+    fluff = lambda a: 1.0 + 0.035 * math.sin(a * 23)
+    rnd = __import__('random').Random(41)
+    curls = lambda xs, ys, n: [(rnd.uniform(*xs), rnd.uniform(*ys)) for i in range(n)]
+    if side:
+        for x, ph in ((-0.35, 0.4), (0.25, -0.3)):
+            p.part(tube([(x, 0.15), (x - 0.06 + 0.06 * ph, 0.42), (x + 0.04 + 0.1 * ph, 0.5)], [0.09, 0.08, 0.07]), shade, rim=0.04)
+        cs = curls((-0.6, 0.3), (-0.25, 0.15), 30)
+        p.part(ell(-0.12, 0.02, 0.56, 0.3, 0, 96, bump=fluff), fur, lambda d, p: [p.line([(x, y), (x + 0.03, y - 0.02), (x + 0.05, y)], shade, 4, d) for x, y in cs], rim=0.04)
+        p.part(ell(-0.66, -0.06, 0.07, 0.06, bump=fluff), fur, rim=0.04)
+        for x, ph in ((-0.45, -0.2), (0.15, 0.4)):
+            p.part(tube([(x, 0.18), (x + 0.04 * ph, 0.44), (x + 0.1 + 0.08 * ph, 0.52)], [0.1, 0.09, 0.08]), fur, rim=0.04)
+        p.part(ell(0.5, -0.14, 0.22, 0.19, 0, 64, bump=fluff), fur, rim=0.04)
+        p.part(ell(0.44, -0.3, 0.06, 0.06, bump=fluff), fur, rim=0.04)
+        p.part(ell(0.7, -0.08, 0.13, 0.09, 0.15), lit(fur, 0.1), rim=0.04)
+        p.dot(0.82, -0.08, 0.035, nose)
+        p.line([(0.74, 0.0), (0.82, 0.01)], nose, 3)
+        p.eye(0.58, -0.18, 0.022, nose, False)
+        p.dot(0.44, -0.3, 0.03, shade)
+    else:
+        for s in (-1, 1):
+            for y, ph in ((-0.3, 1), (0.25, -1)):
+                p.part(tube([(s * 0.26, y), (s * 0.46, y + 0.08 * ph), (s * 0.52, y + 0.2 * ph)], [0.09, 0.08, 0.075]), fur, rim=0.04)
+        cs = curls((-0.25, 0.25), (-0.5, 0.3), 34)
+        p.part(ell(-0.0, -0.12, 0.33, 0.55, 0, 96, bump=fluff), fur, lambda d, p: [p.line([(x, y), (x + 0.03, y - 0.02), (x + 0.05, y)], shade, 4, d) for x, y in cs], rim=0.04)
+        p.part(ell(0, -0.68, 0.07, 0.07, bump=fluff), fur, rim=0.04)
+        p.part(ell(0, 0.5, 0.2, 0.2, 0, 64, bump=fluff), fur, rim=0.04)
+        for s in (-1, 1):
+            p.part(ell(s * 0.16, 0.38, 0.06, 0.06, bump=fluff), fur, rim=0.04)
+            p.dot(s * 0.16, 0.38, 0.03, shade)
+            p.eye(s * 0.08, 0.56, 0.02, nose, False)
+        p.part(ell(0, 0.68, 0.09, 0.08), lit(fur, 0.1), rim=0.04)
+        p.dot(0, 0.74, 0.035, nose)
+make('Fish_Pit_DryerSeal', dryer_bear, 0.5)

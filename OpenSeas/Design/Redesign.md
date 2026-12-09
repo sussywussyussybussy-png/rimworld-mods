@@ -1,0 +1,176 @@
+# The creature redesign (from 9 Dec)
+
+The user: "creatures that are akin to others not just in body but behavior and class... they need to be changed
+completely, not just visually, because I do NOT want repetition."
+
+## What was wrong (the audit, 9 Dec)
+
+Grouping the 627 drawn creatures by body drawing, attacks, size, speed, school size, predator or not, hunter or not and
+ambusher or not gave 285 different kinds, and 57 groups of look-alikes holding 399 creatures. The cause: from the
+lost-property office onward, every themed floor was made from the same seven slots: a crab, a jelly, a snail, an eel
+or squid, a cuttle, a shark that hunts divers at night (always sight 7 by night, 3 by day, "jaws/tail"), and a rare
+whale or seal. The biggest groups: 49 hunting sharks, 40 snails, 37 crabs, 36 whales, 30 cuttles, 19 squid, 16 eels,
+13 jellies, all with the same stats and attacks within their group. By label: crab 68, jelly 60, shark 55, snail 46,
+whale 44, eel 41, cuttle 36, squid 27, ray 20.
+
+## The rule
+
+- On one floor, no two creatures are the same kind of animal, and no two have the same ways.
+- Across the mod, no kind of animal is used more than about 10 times, and no two creatures share kind AND ways AND attacks.
+- The seven old kinds (crab, jelly, shark, snail, whale, eel, cuttle, squid, ray, seal) take no new members until
+  they are down to 10 each.
+- A floor keeps its story: whatever its features do (the launderette's pressing, the sleeping thing in the dryer, the
+  sock inside) still happens, done by the new animal, with every message, thought, item and comment that names it
+  rewritten.
+- A floor's hunter stays a hunter (PitCreatures.Hunters, Sight) unless the floor's story says otherwise, but it hunts
+  as its new kind does (its ways and attacks), not as one more shark.
+
+## What changes, for each creature redesigned
+
+1. The kind of animal, and its label (Cesspit.xml). The defName stays (saves and every feature use it); the comment in
+   the floor's file says what it was.
+2. Its description (Cesspit.xml) and its short one (FishKinds.cs, T(...)): written for the new animal.
+3. Its stats (T(...)): size, speed, school, predator, temper, bite, the way it is best taken, to suit the new animal.
+4. Its attacks (PitCreatures.ToolLabel).
+5. Its ways (PitWays.cs), one or two, different from the rest of its floor.
+6. Its picture (Bestiary.py): drawn as the new animal, both views; ticked off in ArtOverhaul.md too.
+7. Every text that names it: the floor's Pit*.cs (comments and messages), Cesspit.xml (thoughts, items, letters),
+   SushiBar.cs and the rest (grep the old label).
+
+One floor a round, all seven. Compile, commit, push.
+
+## Ways (PitWays.cs)
+
+Attack: Venom, Grip, Leech, Numb, Scald, Chill. When hurt: Ink, Spines, Shock, ShellUp, Shed, Alarm. On death: Brood.
+While about: Zap, Shy, Mend, Curious. Older ones that are also ways of a kind: hunting on sight (PitHunt), packs,
+rivals, diets, scavengers, escorts (PitHunt), ambush and startle (PitAmbush), stings (PitStings), fastening on
+(PitLamprey). New ways may be added to PitWays.cs when a new animal needs one (ErrorOnce from 81224378).
+
+## Kinds of animal used by the redesign (the ledger)
+
+Add each kind as it is used; do not use one twice until the list of fresh kinds runs out.
+
+- sea cucumber: odd-sock cucumber (launderette)
+- salp: suds salp (launderette)
+- sea mouse (bristle worm): lint mouse (launderette)
+- dolphin: spin dolphin (launderette)
+- slipper lobster: ironing lobster (launderette)
+- sea snake: tumble sea snake (launderette)
+- bear: dryer bear (launderette)
+
+Fresh kinds still to use (each once to begin with): sea urchin, sand dollar, brittle star, basket star, sea lily, sea
+pen, sea squirt, sponge, anemone, coral polyp, siphonophore, pyrosome, comb jelly (as a chain), sea butterfly, sea
+hare, nudibranch, chiton, limpet, abalone, scallop, giant clam, mussel, oyster, argonaut, horseshoe crab, pistol
+shrimp, cleaner shrimp, hermit crab (as a kind, not a crab), coconut crab, decorator crab, copepod, sea firefly
+(ostracod), amphipod, barnacle, goose barnacle, feather duster worm, fireworm, peanut worm, ribbon worm, arrow worm,
+flatworm, lancelet, hagfish, sturgeon, paddlefish, lungfish, seahorse, pipefish, sea moth, frogfish, batfish, flying
+fish, mudskipper, pufferfish, boxfish, porcupinefish, triggerfish, sawfish, guitarfish, electric ray (one), stingray
+(one), wobbegong (one shark kind), walrus, sea lion, manatee, narwhal, porpoise, penguin, cormorant, marine iguana,
+sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly), tardigrade (sparingly),
+mantis shrimp (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
+
+## The floors
+
+Order: the templated floors below, top to bottom, one a round; then the mixed floors, for any single look-alike left
+(run the audit again: group by body, attacks, stats and ways); then ArtOverhaul.md's art-only list for creatures that
+were already their own animal. The rare boss of a floor is the last name in its line.
+
+Floors: 94. Templated (5 or more of the seven old classes): 47.
+
+- [ ] **the fallen stars** (Starfall): CometCrab (comet crab), SeaAngel (sea angel), MeteorSnail (meteor snail), StarWhale (star whale), NebulaEel (nebula eel), Constellation (constellation ray)
+- [ ] **the salt cathedral** (Salt): Saltfin (saltfin), HaliteCrab (halite crab), SaltSunfish (salt sunfish), PillarEel (pillar eel), BrineShark (brine shark), CenserJelly (censer jelly), RoseRay (rose window ray)
+- [ ] **the lost property office** (Lost): Tagfish (tagfish), SockEel (odd-sock eel), ClerkCrab (clerk crab), MothJelly (moth jelly), NightPorter (night porter), WatchSnail (pocket-watch snail), UnclaimedWhale (unclaimed whale)
+- [ ] **the drowned bathhouse** (Bath): Soapfish (soapfish), LoofahCrab (loofah crab), TowelRay (towel ray), SteamEel (steam eel), ScaldShark (scald shark), PlugSnail (plug snail), BathMatron (bath matron)
+- [ ] **the drowned clockworks** (Clock): Cogfish (cogfish), TickCrab (tick crab), PendulumRay (pendulum ray), CuckooEel (cuckoo eel), RatchetShark (ratchet shark), HourglassSnail (hourglass snail), Grandfather (grandfather)
+- [ ] **the drowned observatory** (Stars): Lensfish (lensfish), OrreryCrab (orrery crab), ChartRay (chart ray), CometEel (comet eel), EclipseShark (eclipse shark), MoonSnail (moon snail), Astronomer (astronomer)
+- [ ] **the drowned nursery** (Nursery): CradleFry (cradle fry), RattleCrab (rattle crab), MobileJelly (mobile jelly), LullabyEel (lullaby eel), BogeyShark (bogey shark), NightlightSnail (nightlight snail), Nursemaid (nursemaid)
+- [ ] **the sea's post office** (Post): Stampfish (stampfish), FrankingCrab (franking crab), EnvelopeRay (envelope ray), SealingWaxEel (sealing-wax eel), DeadLetterShark (dead-letter shark), InkwellSnail (inkwell snail), Postmaster (postmaster)
+- [ ] **the drowned fairground** (Fair): CandyflossJelly (candyfloss jelly), HooplaCrab (hoopla crab), DodgemRay (dodgem ray), GhostTrainEel (ghost-train eel), BarkerShark (barker shark), MirrorCarp (mirror carp), CalliopeWhale (calliope whale)
+- [ ] **the drowned railway station** (Station): PorterCrab (porter crab), SignalRay (signal ray), WhistleFish (whistle fish), CoalEel (coal eel), GuardShark (guard shark), TailLampSnail (tail-lamp snail), NightMail (night mail)
+- [ ] **the drowned lido** (Lido): BathingCapJelly (bathing-cap jelly), CostumeMullet (costume mullet), DeckchairCrab (deckchair crab), TurnstileEel (turnstile eel), ChlorineRay (chlorine ray), DrainShark (drain shark), Lifeguard (lifeguard)
+- [ ] **the drowned department store** (Store): MannequinCrab (mannequin crab), HatboxSnail (hatbox snail), PriceTagSquid (price-tag squid), LiftAngler (lift-operator angler), FurCuttle (fur-coat cuttle), FloorwalkerShark (floorwalker shark), GrottoSeal (grotto seal)
+- [ ] **the drowned planetarium** (Planetarium): UsherCrab (usher crab), DomeJelly (dome jelly), OrreryFish (orrery fish), ProjectorOctopus (projector octopus), MeteorEel (meteor eel), BlackoutShark (blackout shark), CraterWhale (crater whale)
+- [ ] **the drowned ballroom** (Ballroom): WaltzCrab (waltz crab), ChandelierJelly (chandelier jelly), SequinFish (sequin fish), TangoSquid (tango squid), MaskCuttle (masquerade cuttle), CutInShark (cutting-in shark), WallflowerWhale (wallflower whale)
+- [ ] **the drowned school** (School): ChalkCrab (chalk crab), PencilFish (pencil fish), HopscotchSnail (hopscotch snail), TruantSquid (truant squid), PrefectCuttle (prefect cuttle), HeadmasterShark (headmaster shark), LollipopWhale (lollipop whale)
+- [ ] **the drowned greenhouse** (Greenhouse): PottingCrab (potting crab), GreenflyJelly (greenfly jelly), LadybirdSnail (ladybird snail), HawkmothSquid (hawkmoth squid), NightshadeCuttle (nightshade cuttle), ThornShark (thorn shark), OrchidWhale (orchid whale)
+- [ ] **the drowned cinema** (Cinema): PopcornCrab (popcorn crab), IcesJelly (ices jelly), ReelSnail (reel snail), NewsreelSquid (newsreel squid), UsheretteCuttle (usherette cuttle), LateShowShark (late show shark), SilverScreenWhale (silver screen whale)
+- [ ] **the drowned toyshop** (Toyshop): TinSoldierCrab (tin soldier crab), MarbleJelly (marble jelly), SpinningTopSnail (spinning top snail), JackInTheBoxSquid (jack-in-the-box squid), PuppetCuttle (puppet cuttle), NutcrackerShark (nutcracker shark), TeddySeal (teddy seal)
+- [ ] **the drowned bakery** (Bakery): CrustyCrab (crusty crab), DoughJelly (dough jelly), BunSnail (bun snail), YeastSquid (yeast squid), FlourCuttle (flour cuttle), RollingPinShark (rolling pin shark), WeddingCakeWhale (wedding cake whale)
+- [ ] **the drowned photographer's studio** (Studio): TripodCrab (tripod crab), FlashbulbJelly (flashbulb jelly), SepiaSnail (sepia snail), NegativeSquid (negative squid), DarkroomCuttle (darkroom cuttle), ShutterShark (shutter shark), SepiaWhale (sepia whale)
+- [ ] **the drowned grand hotel** (Hotel): BellhopCrab (bellhop crab), RoomServiceJelly (room-service jelly), DoormanSnail (doorman snail), SleepwalkerSquid (sleepwalker squid), ChambermaidCuttle (chambermaid cuttle), DoNotDisturbShark (do-not-disturb shark), HoneymoonWhale (honeymoon whale)
+- [ ] **the drowned roller rink** (Rink): RollerCrab (roller crab), DiscoBallJelly (disco-ball jelly), OrganistSnail (organist snail), CouplesSkateSquid (couples-skate squid), SkateKeyCuttle (skate-key cuttle), SpeedSkateShark (speed-skate shark), MirrorballWhale (mirrorball whale)
+- [ ] **the drowned ice-cream parlour** (Parlour): SundaeCrab (sundae crab), WaferJelly (wafer jelly), SprinkleSnail (sprinkle snail), BrainFreezeSquid (brain-freeze squid), ScoopCuttle (scoop cuttle), KnickerbockerShark (knickerbocker shark), NeapolitanWhale (neapolitan whale)
+- [ ] **the drowned barber's shop** (Barber): LatherCrab (lather crab), PoleJelly (pole jelly), WaxSnail (moustache-wax snail), StropSquid (strop squid), QuiffCuttle (quiff cuttle), CutThroatShark (cut-throat shark), HotTowelWhale (hot-towel whale)
+- [ ] **the drowned chemist's shop** (Chemist): PillCrab (pill crab), CarboyJelly (carboy jelly), CoughDropSnail (cough-drop snail), LeechSquid (leech squid), PestleCuttle (pestle cuttle), PoisonShark (poison shark), ApothecaryWhale (apothecary whale)
+- [ ] **the drowned tailor's shop** (Tailor): PinCrab (pin crab), TapeJelly (tape-measure jelly), ThimbleSnail (thimble snail), ShearsSquid (shears squid), ChalkCuttle (chalk cuttle), NeedleShark (needle shark), BoltWhale (bolt whale)
+- [ ] **the drowned bandstand** (Bandstand): CornetCrab (cornet crab), SheetMusicJelly (sheet-music jelly), BenchSnail (park-bench snail), BatonSquid (baton squid), CymbalCuttle (cymbal cuttle), TubaShark (tuba shark), EuphoniumWhale (euphonium whale)
+- [ ] **the drowned telephone exchange** (Exchange): JackCrab (jack crab), CordJelly (cord jelly), BakeliteSnail (bakelite snail), DialSquid (dial squid), LampCuttle (lamp cuttle), PartyLineShark (party-line shark), TrunkCallWhale (trunk-call whale)
+- [ ] **the drowned printing works** (Printworks): TypeCrab (type crab), InkJelly (ink jelly), GalleySnail (galley snail), PressSquid (press squid), ProofCuttle (proof cuttle), GuillotineShark (guillotine shark), BroadsheetWhale (broadsheet whale)
+- [ ] **the drowned waxworks** (Waxworks): WickCrab (wick crab), DripJelly (drip jelly), SealSnail (seal snail), MouldSquid (mould squid), LikenessCuttle (likeness cuttle), CurtainShark (curtain shark), EffigyWhale (effigy whale)
+- [ ] **the drowned fire station** (FireStation): HydrantCrab (hydrant crab), HelmetJelly (helmet jelly), BucketSnail (bucket snail), HoseSquid (hose squid), EmberCuttle (ember cuttle), AlarmShark (alarm shark), EngineWhale (engine whale)
+- [ ] **the drowned pawnshop** (Pawnshop): TicketCrab (ticket crab), LedgerSnail (ledger snail), ThreeBallJelly (three-ball jelly), GrilleEel (grille eel), TallowCuttle (tallow cuttle), BrokerShark (broker shark), PledgeWhale (pledge whale)
+- [ ] **the drowned bowling alley** (Lanes): TenpinCrab (tenpin crab), BallSnail (ball snail), ShoeJelly (shoe jelly), GutterEel (gutter eel), ScoreCuttle (score cuttle), StrikeShark (strike shark), PerfectGameWhale (perfect-game whale)
+- [ ] **the drowned cottage hospital** (Hospital): BedpanCrab (bedpan crab), ThermometerSnail (thermometer snail), BandageJelly (bandage jelly), DripEel (drip eel), StarchCuttle (starch cuttle), NightSisterShark (night-sister shark), LinenWhale (linen whale)
+- [ ] **the drowned weather station** (Weather): BarometerCrab (barometer crab), RainGaugeSnail (rain-gauge snail), WindsockJelly (windsock jelly), IsobarEel (isobar eel), CloudCuttle (cloud cuttle), SquallShark (squall shark), RainbowWhale (rainbow whale)
+- [ ] **the drowned town hall** (TownHall): StampCrab (stamp crab), BallotSnail (ballot snail), BuntingJelly (bunting jelly), RibbonEel (ribbon eel), MinuteCuttle (minute cuttle), MayorShark (mayor shark), ChainOfOfficeWhale (chain-of-office whale)
+- [ ] **the drowned motor garage** (Garage): SpannerCrab (spanner crab), SumpSnail (sump snail), InnerTubeJelly (inner-tube jelly), DipstickEel (dipstick eel), GoggleCuttle (goggle cuttle), TowTruckShark (tow-truck shark), CharabancWhale (charabanc whale)
+- [ ] **the drowned boatyard** (Boatyard): CaulkingCrab (caulking crab), TarSnail (tar snail), SailJelly (sail jelly), KeelEel (keel eel), PlumbLineCuttle (plumb-line cuttle), AdzeShark (adze shark), FigureheadWhale (figurehead whale)
+- [ ] **the drowned watermill** (Mill): MillstoneCrab (millstone crab), SackSnail (sack snail), ChaffJelly (chaff jelly), MillraceEel (millrace eel), HopperCuttle (hopper cuttle), SluiceShark (sluice shark), WaterwheelWhale (waterwheel whale)
+- [ ] **the drowned pottery** (Pottery): ClayCrab (clay crab), GlazeSnail (glaze snail), SlipJelly (slip jelly), ThrowingEel (throwing eel), SaggerCuttle (sagger cuttle), KilnShark (kiln shark), BottleKilnWhale (bottle-kiln whale)
+- [ ] **the drowned smithy** (Smithy): AnvilCrab (anvil crab), BellowsJelly (bellows jelly), HorseshoeSnail (horseshoe snail), TongsEel (tongs eel), QuenchCuttle (quench cuttle), FarrierShark (farrier shark), ShireWhale (shire whale)
+- [ ] **the drowned brewery** (Brewery): CaskCrab (cask crab), FrothJelly (froth jelly), MaltSnail (malt snail), BungEel (bung eel), CopperCuttle (copper cuttle), DraymanShark (drayman shark), VatWhale (vat whale)
+- [ ] **the drowned dairy** (Dairy): ChurnCrab (churn crab), CreamJelly (cream jelly), CurdSnail (curd snail), WheyEel (whey eel), ButterCuttle (butter cuttle), MilkmaidShark (milkmaid shark), HerdWhale (herd whale)
+- [ ] **the drowned ropewalk** (Ropewalk): HempCrab (hemp crab), TwineJelly (twine jelly), OakumSnail (oakum snail), HawserEel (hawser eel), KnotCuttle (knot cuttle), RopemakerShark (ropemaker shark), BellWhale (bell whale)
+- [ ] **the drowned apiary** (Apiary): CombCrab (comb crab), SmokeJelly (smoke jelly), PropolisSnail (propolis snail), DroneEel (drone eel), SwarmCuttle (swarm cuttle), QueenShark (queen shark), HiveWhale (hive whale)
+- [ ] **the drowned canal lock** (Canal): WindlassCrab (windlass crab), SluiceJelly (sluice jelly), PuddleSnail (puddle snail), LeggerEel (legger eel), TillerCuttle (tiller cuttle), PaddleShark (paddle shark), PaintedWhale (painted whale)
+- [ ] **the drowned pigeon loft** (Loft): GritCrab (grit crab), DownJelly (down jelly), RingSnail (ring snail), CooingEel (cooing eel), BasketCuttle (basket cuttle), PeregrineShark (peregrine shark), HomingWhale (homing whale)
+
+Floors already mixed (fewer than 5 of the old classes), checked last for single look-alikes:
+
+- [ ] the drowned garden: coral-eye snapper, weed sprite, velvet ray, sleepy grouper, moon cuttlefish, firefly squid
+- [ ] the blazing reef: coral-backed crab, mimic octopus, clown triggerfish, night moray, reef prowler, bobbit worm
+- [ ] the kelp cathedral: kelp seal, helicoprion, garibaldi, kelp dragon, wolf eel, horn shark
+- [ ] the ice grotto: frostshell turtle, tusk whale, harp seal, frost krill, dunkleosteus, snow crab
+- [ ] the glass forest: mirror gar, bellfish, hollow cod, shard pike, ghost shrimp, flashlightfish
+- [ ] the sunken city: cobble crab, archelon, sergeant major, lamplighter octopus, gargoyle ray, spanish dancer
+- [ ] the whale fall: mourning whale, sleeper shark, squat lobster, grave hagfish, megalodon, rattail
+- [ ] the brinicle field: frostshell turtle, frost ray, crocodile icefish, rime serpent, leopard seal, giant sea spider
+- [ ] the twilight shelf: frost hake, ghost sole, hatchetfish, lamp-jaw, lumenfish, sixgill shark
+- [ ] the jellyfish bloom: lantern jelly, ocean sunfish, man o' war, lion's mane jelly, box jelly, leatherback
+- [ ] the amber trench: amber ammonite, anomalocaris, orthocone, ironclaw sea scorpion, ichthyosaur, liopleurodon
+- [ ] the aurora shelf: aurora starfish, beluga, bowhead whale, aurora longneck, aurora orca, glimmer squid
+- [ ] the brine vents: ash tetra, boiling bream, pompeii worm, vent eel, ember goby, yeti crab
+- [ ] the lava gardens: cinder crab, ember isopod, pumice puffer, lava newt, magma wyrm, obsidian ray
+- [ ] the tar pits: tar diving beetle, pitch conch, spike-toothed salmon, tar crocodile, basilosaurus, pitch lamprey
+- [ ] the sulphur springs: brimstone shrimp, sulphur slug, sulphur octopus, sulphur bell, scaly-foot snail, eelpout
+- [ ] the pressing dark: inkwing, hush ray, fangtooth, needle angler, blind maw, dragonfish
+- [ ] the bone choir: chorister, bone carp, bone-eating worm, marrow eel, choir sea spider, chimaera
+- [ ] the mirror floor: twinfish, pale sole, lookdown, glassjaw, mirror starfish, reflection
+- [ ] the unbottom: crownfish, unbottom drifter, cookiecutter shark, starless eel, unbottom wyrm, vampire squid
+- [ ] the glowing curtain: veil jelly, chain siphon, lanternfish, cloak squid, barreleye, stoplight loosejaw
+- [ ] the brine lake: brine shrimp, coelacanth, brine crab, brine leech, goblin shark, brine skater
+- [ ] the sponge cathedral: lattice crab, sea pig, basket shrimp, glass octopus, deep angler, glass rockfish
+- [ ] the ship graveyard: barnacle turtle, goliath grouper, shipworm, wreck conger, wreck wraith, ghost net
+- [ ] the kraken's garden: krakenling, sperm whale, flamboyant cuttlefish, kraken, colossal squid, humboldt squid
+- [ ] the pearl beds: pearl starfish, sea otter, pearlfish, pearl nautilus, oarfish, money cowrie
+- [ ] the prism caves: prism mantis shrimp, prism parrotfish, mandarinfish, comb jelly, glass squid, crystal jelly
+- [ ] the fossil bed: trilobite, feather star, cladoselache, mosasaur, xiphactinus, leedsichthys
+- [ ] the leviathan's road: bone sea scorpion, pilotfish, remora, leviathan, giant spider crab, black swallower
+- [ ] the hollow moon: moon sea spider, dust bear, crater crab, moon jelly, moonfish, earthshine fish
+- [ ] the black maw: maw newt, tooth cleaner, tongue-biter, black gulper, viperfish, tooth hermit
+- [ ] the drowned sky: sky ray, featherfin, cloud whale, storm eel, rain jelly, owlfish
+- [ ] the beating heart: bloodworm, pulse crab, corpuscle, heart jelly, vein eel, white cell
+- [ ] the drowned hall: marble crab, mosaic fish, red-lipped batfish, hall warden, plinth octopus, sexton crab
+- [ ] the drowned library: page louse, quillfish, archivist turtle, ink squid, shelf moray, candle jelly
+- [ ] the glass garden: petal angel, glass snail, jewelfish, shard mantis, light-eater, glass eel
+- [ ] the field of bells: brass crab, rust star, clapper fish, helmet eel, bell ringer, porthole octopus
+- [ ] the egg orchard: egg thief, nursemaid shrimp, pruner crab, hatchling, brood eel, egg warden, egg mother
+- [ ] the upside-down sea: upside-down catfish, blue dragon, blue button, upside-down jelly, keel shark, moon-gazer, evening ray
+- [ ] the drowned kitchen: pot hermit, sugarfish, ladle eel, scullion, cleaver prawn, steam jelly, stockpot turtle
+- [ ] the wishing floor: coinfish, bucket crab, rope eel, wish jelly, penny shark, coin grubber, penny turtle
+- [ ] the upturned aquarium: gawper, glass-licker, docent, tank jelly, turnkey crab, snorer, curator ray
+- [ ] the drowned theatre: usherfish, curtain jelly, prompt crab, ghost-light jelly, understudy, footlight snail, diva
+- [ ] the drowned menagerie: keeper wrasse, peanut crab, sawdust flounder, escapologist octopus, menagerie tiger shark, bars eel, old jumbo
+- [ ] the drowned lighthouse: lens jelly, foghorn cod, stair eel, wrecker angler, wick octopus, beam ray, lightkeeper
+- [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear
+- [ ] the open eye: lash mite, tearfish, floater, cataract jelly, lid crab, sandmonger

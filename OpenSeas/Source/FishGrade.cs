@@ -503,6 +503,7 @@ namespace OpenSeas
             try
             {
                 if (__1 <= 0f || __instance == null) return;
+                PitWays.OnDamage(__instance, __0);           // the redesign's ways: venom, grip, ink, spines... (PitWays.cs)
                 // what a creature with a counterpart does to what it bites (Counterparts.cs)
                 Pawn by = __0.Instigator as Pawn;
                 if (by != null && by != __instance)
