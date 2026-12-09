@@ -4752,3 +4752,14 @@ the glimmer squid (a lit squid shoal like the firefly squid) is now the glimmer 
 with tall clear wings veined green to violet, whose swarms rise off the shelf at night like a little aurora (it still
 gives the sea-sparkle thought, PitThoughts.Sparkle); caught in a lamp the swarm dazzles (Dazzle). The starfish sheds an
 arm, the beluga comes to look, the bowhead sinks away, the longneck grips.
+
+### Redesign 54 (9 Dec), the brine vents and the lava gardens
+
+The brine vents are kept, with ways: the ash tetra shoal turns at once, the boiling bream keeps to the boiling water,
+the pompeii worm goes down its tube, the vent eel holds on, the ember goby's bite is like a coal, the yeti crab tends a
+hurt one. In the lava gardens the cinder crab is now the cinder bombardier beetle (black, blotched with glowing orange,
+still walking the black glass by day), which fires a boiling spray in the face of whoever hurts it and is gone (Ink);
+the magma wyrm (a hunting sea serpent like the rime serpent) is now the magma giant centipede, longer than a cart,
+banded black and glowing red, still the floor's hunter, with a bite that burns (Scald). Both keep their glow
+(PitGlow.cs). The ember isopod rolls up, the pumice puffer swells spiny, the lava newt grips, the obsidian ray cracks
+in sparks when struck (Shock).

@@ -5758,8 +5758,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CinderCrab</defName>
-    <label>cinder crab</label>
-    <description>A black crab whose shell is blotched with glowing orange, like coals not quite out. By day it walks over the black glass of the lava gardens and picks at the cracks.\n\nFound nowhere but the cesspit. It comes out of the water already half cooked, and smells of it; sweet, smoky meat.</description>
+    <label>cinder bombardier beetle</label>
+    <description>A beetle as long as a hand, its wing cases black and blotched with glowing orange like coals not quite out, with an orange-red head and long feelers. By day it walks over the black glass of the lava gardens and picks at the cracks. Hurt it and there is a pop and a puff of something boiling from its tail end, straight into the face of whoever did it, and by the time they can see again the beetle has gone.\n\nFound nowhere but the cesspit. It comes out of the water already half cooked; crack it like a nut.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CinderCrab</texPath>
     </graphicData>
@@ -6525,8 +6525,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MagmaWyrm</defName>
-    <label>magma wyrm</label>
-    <description>A black sea serpent banded in glowing red, that sleeps in the lava's cracks by day and swims out at night hot enough to boil the water around it. It hunts divers, and its bite burns.\n\nFound nowhere but the cesspit.</description>
+    <label>magma giant centipede</label>
+    <description>A centipede longer than a cart, flat and many-jointed, banded black and glowing red, with a pair of legs at every joint, a flat red head and two curved claws under it that carry its venom. It lies in the lava gardens' cracks by day and pours out of them at night, hot enough to make the water shimmer round it, to hunt whatever is there, divers too. Its bite burns as if the lava had done it.\n\nFound nowhere but the cesspit. Not eaten; the venom claws are kept, and do not cool.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MagmaWyrm</texPath>
     </graphicData>

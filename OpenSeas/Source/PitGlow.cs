@@ -35,7 +35,7 @@ namespace OpenSeas
             { "Fish_Pit_MirrorStar", new ColorInt(230, 240, 255, 0) },
             { "Fish_Pit_FrostKrill", new ColorInt(160, 220, 255, 0) },
             { "Fish_Pit_AuroraStar", new ColorInt(120, 255, 190, 0) },
-            { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },
+            { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder bombardier beetle (redesign 54)
             { "Fish_Pit_LavaNewt", new ColorInt(255, 110, 40, 0) },
             { "Fish_Pit_SulphurBell", new ColorInt(240, 230, 110, 0) },
             { "Fish_Pit_VeilJelly", new ColorInt(190, 150, 255, 0) },
@@ -43,7 +43,7 @@ namespace OpenSeas
             { "Fish_Pit_CometCrab", new ColorInt(200, 230, 255, 0) },
             { "Fish_Pit_AuroraOrca", new ColorInt(110, 255, 180, 0) },
             { "Fish_Pit_EmberIsopod", new ColorInt(255, 130, 60, 0) },
-            { "Fish_Pit_MagmaWyrm", new ColorInt(255, 100, 30, 0) },
+            { "Fish_Pit_MagmaWyrm", new ColorInt(255, 100, 30, 0) },       // a magma giant centipede (redesign 54)
             { "Fish_Pit_ChainSiphon", new ColorInt(170, 140, 255, 0) },
             { "Fish_Pit_DeepAngler", new ColorInt(150, 255, 220, 0) },
             { "Fish_Pit_SeaAngel", new ColorInt(200, 220, 255, 0) },

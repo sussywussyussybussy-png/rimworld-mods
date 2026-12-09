@@ -477,6 +477,22 @@ namespace OpenSeas
             { "Fish_Pit_Bowhead", Shy },                     // it sinks away under the shelf
             { "Fish_Pit_AuroraLongneck", Grip },             // a long neck, and teeth that hold
             { "Fish_Pit_GlimmerSquid", Dazzle },             // a mayfly swarm in a lamp, like thrown glass
+            // redesign 54 (9 Dec): the brine vents (all kept) and the lava gardens (the cinder crab and the magma wyrm, copies
+            // of the coral-backed crab and the rime serpent, are now a cinder bombardier beetle and a magma giant centipede)
+            // the brine vents
+            { "Fish_Pit_AshTetra", Alarm },                  // the shoal turns all at once, like sparks going up
+            { "Fish_Pit_BoilingBream", Shy },                // back into the boiling water where nothing follows
+            { "Fish_Pit_PompeiiWorm", ShellUp },             // down into its tube
+            { "Fish_Pit_VentEel", Grip },                    // it bites, and holds on
+            { "Fish_Pit_EmberGoby", Scald },                 // a bite like a coal
+            { "Fish_Pit_YetiCrab", Mend },                   // it waves its farmed arms over a hurt one
+            // the lava gardens
+            { "Fish_Pit_CinderCrab", Ink },                  // a bombardier beetle's boiling spray in the face, and gone
+            { "Fish_Pit_EmberIsopod", ShellUp },             // it rolls up in its plates
+            { "Fish_Pit_PumiceFish", Spines },               // a puffer swells up rough and spiny
+            { "Fish_Pit_LavaNewt", Grip },                   // its jaws hold
+            { "Fish_Pit_MagmaWyrm", Scald },                 // a giant centipede's bite burns
+            { "Fish_Pit_ObsidianRay", Shock },               // strike the black glass and it cracks in orange sparks
         };
 
         public static int Of(Thing t)

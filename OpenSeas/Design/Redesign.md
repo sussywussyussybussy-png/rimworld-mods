@@ -397,6 +397,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - guineafowl (helmeted): cobble guineafowl (sunken city)
 - flying dragon (draco, a gliding lizard): gargoyle flying dragon (sunken city)
 - mayfly: glimmer mayfly (aurora shelf)
+- bombardier beetle (the fifth beetle): cinder bombardier beetle (lava gardens)
+- giant centipede: magma giant centipede (lava gardens)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -483,7 +485,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid, prism cuttlefish are remade.
-- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder, brine, lattice,
+- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine, lattice,
   crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
   turnkey crab are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle, archivist turtle are remade.
@@ -497,7 +499,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
   escapologist are remade; the krakenling stays (the kraken's young).
 - whales: cloud whale (a mourning whale in white) is remade.
-- sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm, unbottom wyrm are
+- sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm are
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade.
 - the rest, one each: bone sea scorpion (copies the ironclaw), page louse (the ember isopod), maw newt (the lava
@@ -517,8 +519,8 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the jellyfish bloom (redesign 53, 9 Dec; all kept): lantern jelly (Zap), ocean sunfish (Curious), man o' war (Spines: touch it and it stings), lion's mane (Numb), box jelly (Venom), leatherback (Grip)
 - [x] the amber trench (redesign 53; all kept): amber ammonite (ShellUp), anomalocaris (Grip), orthocone (Ink), ironclaw sea scorpion (Venom), ichthyosaur (Alarm), liopleurodon (none: the hunt)
 - [x] the aurora shelf (redesign 53): aurora starfish (Shed), beluga (Curious), bowhead whale (Shy), aurora longneck (Grip), aurora orca (none: the pack hunt), glimmer mayfly (Dazzle; was the glimmer squid, a copy of the firefly squid; still gives the sea-sparkle thought)
-- [ ] the brine vents: ash tetra, boiling bream, pompeii worm, vent eel, ember goby, yeti crab
-- [ ] the lava gardens: cinder crab, ember isopod, pumice puffer, lava newt, magma wyrm, obsidian ray
+- [x] the brine vents (redesign 54, 9 Dec; all kept): ash tetra (Alarm), boiling bream (Shy), pompeii worm (ShellUp), vent eel (Grip), ember goby (Scald), yeti crab (Mend)
+- [x] the lava gardens (redesign 54): cinder bombardier beetle (Ink: its boiling spray; was the cinder crab), ember isopod (ShellUp), pumice puffer (Spines), lava newt (Grip), magma giant centipede (Scald; the hunter; was the magma wyrm, a copy of the rime serpent), obsidian ray (Shock)
 - [ ] the tar pits: tar diving beetle, pitch conch, spike-toothed salmon, tar crocodile, basilosaurus, pitch lamprey
 - [ ] the sulphur springs: brimstone shrimp, sulphur slug, sulphur octopus, sulphur bell, scaly-foot snail, eelpout
 - [ ] the pressing dark: inkwing, hush ray, fangtooth, needle angler, blind maw, dragonfish

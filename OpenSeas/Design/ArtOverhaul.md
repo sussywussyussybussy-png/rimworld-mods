@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 342 of 627.
+Done: 344 of 627.
 
 ### bonyfish (75)
 
@@ -184,7 +184,7 @@ Done: 342 of 627.
 - [ ] Fish_Pit_FrostKrill
 - [x] Fish_Pit_CobbleCrab
 - [ ] Fish_Pit_AuroraStar
-- [ ] Fish_Pit_CinderCrab
+- [x] Fish_Pit_CinderCrab
 - [ ] Fish_Pit_LavaNewt
 - [ ] Fish_Pit_TarBeetle
 - [ ] Fish_Pit_TarCroc
@@ -241,7 +241,7 @@ Done: 342 of 627.
 - [ ] Fish_Pit_Leviathan
 - [ ] Fish_Pit_Gulper
 - [ ] Fish_Pit_WolfEel
-- [ ] Fish_Pit_MagmaWyrm
+- [x] Fish_Pit_MagmaWyrm
 - [ ] Fish_Pit_Basilosaurus
 - [ ] Fish_Pit_Oarfish
 - [x] Fish_Pit_NebulaEel (redesigned)

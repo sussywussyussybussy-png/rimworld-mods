@@ -8948,3 +8948,60 @@ def glimmer_mayfly(p, side):
         p.part(ell(0, 0.25, 0.07, 0.06), body, rim=0.012)
         for s in (-1, 1): p.eye(s * 0.045, 0.27, 0.026, C('3a3a50'))
 make('Fish_Pit_GlimmerSquid', glimmer_mayfly, 0.45)
+
+# ------------------------------------------------------------------ redesign 54 (9 Dec): the lava gardens
+def cinder_bombardier(p, side):
+    # a bombardier beetle: a rounded oblong of a beetle, its wing cases black blotched with glowing orange like coals not
+    # quite out, an orange-red head and neck shield, long feelers, short stubs; a wisp of hot spray at its tail end
+    black, coal, red, dark, spray = C('1e1c1c'), C('ff8a30'), C('d05028'), C('3a2a26'), C('f0e0c0', 160)
+    def blotches(pts):
+        return lambda d, p: [p.dot(x, y, r, coal, d) for x, y, r in pts]
+    if side:
+        stubs(p, [(-0.1, 0.1), (0.04, 0.1), (0.16, 0.09)], [(-0.06, 0.09), (0.08, 0.09), (0.2, 0.08)], C('2a2424'), (0.02, 0.035))
+        p.part(ell(-0.32, 0.0, 0.05, 0.03), spray, rim=0.0)
+        p.part(ell(-0.04, -0.01, 0.24, 0.15, 0, 60, a0=math.pi, a1=2 * math.pi) + [(0.2, 0.06), (-0.28, 0.06)], black,
+               lambda d, p: (p.line([(-0.26, -0.01), (0.18, -0.03)], dark, 2, d),
+                             blotches([(-0.18, -0.06, 0.03), (-0.06, -0.08, 0.035), (0.08, -0.07, 0.03), (-0.12, 0.02, 0.025), (0.04, 0.02, 0.025)])(d, p)), rim=0.016)
+        p.part(ell(0.25, -0.01, 0.07, 0.06), red, rim=0.014)
+        p.part(ell(0.34, 0.0, 0.045, 0.04), red, rim=0.012)
+        p.line([(0.36, -0.03), (0.46, -0.14), (0.54, -0.18)], C('9a7060'), 3)
+        p.eye(0.36, -0.01, 0.012, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.16, 0.1), (0.16, 0.1), (-0.17, -0.02), (0.17, -0.02), (-0.16, -0.14), (0.16, -0.14)], [], C('2a2424'), (0.04, 0.02))
+        p.part(ell(0, -0.32, 0.04, 0.05), spray, rim=0.0)
+        p.part(ell(0, -0.06, 0.15, 0.24, 0, 60), black,
+               lambda d, p: (p.line([(0, 0.16), (0, -0.28)], dark, 2, d),
+                             blotches([(-0.07, 0.06, 0.035), (0.07, 0.06, 0.035), (-0.08, -0.08, 0.04), (0.08, -0.08, 0.04), (-0.05, -0.2, 0.03), (0.05, -0.2, 0.03)])(d, p)), rim=0.016)
+        p.part(ell(0, 0.22, 0.1, 0.06), red, rim=0.014)
+        p.part(ell(0, 0.31, 0.06, 0.045), red, rim=0.012)
+        for s in (-1, 1):
+            p.line([(s * 0.03, 0.34), (s * 0.12, 0.46), (s * 0.18, 0.54)], C('9a7060'), 3)
+            p.eye(s * 0.045, 0.33, 0.012, C('1a1a1a'))
+make('Fish_Pit_CinderCrab', cinder_bombardier, 0.5)
+
+def magma_centipede(p, side):
+    # a giant centipede: long, flat and many-jointed, banded black and glowing red, a pair of stubs at every joint, a
+    # flat red head with feelers and curved venom claws, two long trailing hind legs at the tail
+    black, red, glow, head, leg = C('241c1a'), C('c83020'), C('ff7a30'), C('a02818'), C('e06030')
+    n = 11
+    if side:
+        xs = [-0.5 + k * 0.088 for k in range(n)]
+        stubs(p, [(x, 0.06) for x in xs], [(x + 0.03, 0.055) for x in xs], leg, (0.016, 0.03))
+        p.part(tube([(-0.52, 0.0), (-0.62, 0.06), (-0.7, 0.1)], [0.016, 0.012, 0.008]), leg, rim=0.008)
+        p.part(tube([(x, 0.0) for x in xs] + [(0.44, -0.005)], [0.04] + [0.055] * (n - 1) + [0.05]), black,
+               lambda d, p: [p.line([(x + 0.044, -0.045), (x + 0.044, 0.045)], red, 9, d) for x in xs[:-1]] + [p.line([(x + 0.044, -0.045), (x + 0.044, -0.02)], glow, 5, d) for x in xs[:-1]], rim=0.014)
+        p.part([(0.42, -0.05), (0.54, -0.04), (0.58, 0.0), (0.54, 0.04), (0.42, 0.05)], head, rim=0.012)
+        p.part(tube([(0.54, 0.03), (0.6, 0.06), (0.58, 0.09)], [0.014, 0.01, 0.006]), C('2a1a16'), rim=0.006)
+        p.line([(0.56, -0.03), (0.64, -0.1), (0.7, -0.12)], C('d88050'), 3)
+        p.eye(0.5, -0.02, 0.009, C('1a1a1a'))
+    else:
+        pts = [(0.04 * math.sin(k * 0.7), -0.5 + k * 0.085) for k in range(n)]
+        stubs(p, [(x + s * 0.08, y) for x, y in pts for s in (-1, 1)], [], leg, (0.03, 0.014))
+        for s in (-1, 1): p.part(tube([(pts[0][0], -0.52), (s * 0.06, -0.62), (s * 0.1, -0.7)], [0.016, 0.012, 0.008]), leg, rim=0.008)
+        p.part(tube(pts + [(0.0, 0.42)], [0.04] + [0.06] * (n - 1) + [0.055]), black,
+               lambda d, p: [p.line([(x - 0.055, y + 0.042), (x + 0.055, y + 0.042)], red, 9, d) for x, y in pts[:-1]] + [p.dot(x, y + 0.042, 0.018, glow, d) for x, y in pts[:-1]], rim=0.014)
+        p.part([(-0.06, 0.4), (-0.07, 0.48), (0, 0.54), (0.07, 0.48), (0.06, 0.4)], head, rim=0.012)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.04, 0.52), (s * 0.06, 0.58), (s * 0.02, 0.6)], [0.014, 0.01, 0.006]), C('2a1a16'), rim=0.006)
+            p.line([(s * 0.03, 0.53), (s * 0.12, 0.64), (s * 0.16, 0.7)], C('d88050'), 3)
+make('Fish_Pit_MagmaWyrm', magma_centipede, 0.7)

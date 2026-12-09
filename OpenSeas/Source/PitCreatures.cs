@@ -273,7 +273,7 @@ namespace OpenSeas
                 case "Fish_Pit_Beluga": return i == 0 ? "head" : "flukes";
                 case "Fish_Pit_AuroraOrca": return i == 0 ? "jaws" : "flukes";
                 case "Fish_Pit_EmberIsopod": return i == 0 ? "mandibles" : "legs";
-                case "Fish_Pit_MagmaWyrm": return i == 0 ? "burning fangs" : "coils";
+                case "Fish_Pit_MagmaWyrm": return i == 0 ? "venom claws" : "legs";
                 case "Fish_Pit_PitchConch": return i == 0 ? "foot" : "shell";
                 case "Fish_Pit_Basilosaurus": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_SulphurSlug": return i == 0 ? "stinging fingers" : "foot";
@@ -853,7 +853,7 @@ namespace OpenSeas
                 case "Fish_Pit_Kraken": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_PearlStar": return i == 0 ? "arms" : "arms";
                 case "Fish_Pit_Nautilus": return i == 0 ? "beak" : "arms";
-                case "Fish_Pit_CinderCrab": return i == 0 ? "claw" : "small claw";
+                case "Fish_Pit_CinderCrab": return i == 0 ? "mandibles" : "legs";
                 case "Fish_Pit_LavaNewt": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_TarBeetle": return i == 0 ? "mandibles" : "legs";
                 case "Fish_Pit_TarCroc": return i == 0 ? "jaws" : "tail";
