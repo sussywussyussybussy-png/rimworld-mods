@@ -21,6 +21,13 @@
 //    (boundUp), winds its long pale ribbons round the place, firm, like a field dressing: OS_PitBandaged for a while,
 //    bleeding halved and pain halved, so they can keep going. It does not tend the wound (the tailor's shears squid
 //    does that, round 906); it only holds them together until they are home.
+//  - OFF DUTY (round 984). A thermometer snail within ThermoReach of a diver, once a dive (offDutyAt, -1 until then),
+//    climbs the chart at the foot of the nearest bed and reads the night's temperatures off it, every one taken at the
+//    same hours, and the last one each night in another hand: so the divers learn the hour the night sister goes off
+//    duty (OffFrom to OffTo, one hour of them a dive). From that hour until dawn (OffUntil) the night-sister shark does
+//    not start to hunt anyone (OffDuty, a per-pair skip in PitHunt); and the first time that hour comes in the dive
+//    (offDutyDone), every night sister that is hunting gives it up and goes off down the ward. Nobody who did not read
+//    the chart knows the hour, so she keeps it only once it is known.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,6 +47,9 @@ namespace OpenSeas
         public const int ShooStun = 360;
         public const string BandageDef = "Fish_Pit_BandageJelly", BoundDef = "OS_PitBandaged";
         public const float BandageReach = 2f;
+        public const string ThermoDef = "Fish_Pit_ThermometerSnail";
+        public const float ThermoReach = 2f;
+        public const int OffFrom = 1, OffTo = 4, OffUntil = 6;
 
         // "who was in the bed|what they were in for": sixteen patients the water kept.
         public static readonly string[] Patients =
@@ -78,6 +88,8 @@ namespace OpenSeas
             Screens(map, mem, beds);
             LooksInOnThem(map, mem, beds);
             BindUp(map, mem);
+            if (mem.offDutyAt < 0) ReadTheChart(map, mem, beds);
+            else if (!mem.offDutyDone) GoesOff(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.dischargedBy.Contains(p.thingIDNumber)) continue;
@@ -142,6 +154,57 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- off duty (round 984)
+        static bool InOffHours(Map map, int from)
+        {
+            int h = GenLocalDate.HourOfDay(map);
+            return h >= from && h < OffUntil;
+        }
+
+        static void ReadTheChart(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            List<Pawn> snails = PitLido.Alive(map, ThermoDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, ThermoReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.offDutyAt = Rand.RangeInclusive(OffFrom, OffTo);
+                MoteMaker.ThrowText(s.DrawPos, map, "*" + mem.offDutyAt + " a.m.*", 5f);
+                Messages.Message("A thermometer snail climbed the chart at the foot of a bed in the drowned cottage hospital while " + p.LabelShort + " watched, slow as mercury going up, and stopped against the night's temperatures: taken every two hours, the same hand every time, and then the last one every night at " + mem.offDutyAt + " in the morning in a different, rounder hand. That is when the night sister goes off duty. From " + mem.offDutyAt + " until dawn, the night-sister shark will not start on anyone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        static void GoesOff(Map map, PitMapMemory mem)
+        {
+            if (!InOffHours(map, mem.offDutyAt)) return;
+            mem.offDutyDone = true;
+            int n = 0;
+            Pawn last = null;
+            foreach (Pawn a in PitLido.Alive(map, SisterDef))
+            {
+                if (!Hunting(a)) continue;
+                try { a.MentalState.RecoverFromState(); n++; last = a; }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.GoesOff: " + e, 81224259); } catch { } }
+            }
+            if (n == 0) return;
+            MoteMaker.ThrowText(last.DrawPos, map, "*off duty*", 5f);
+            Messages.Message("It came " + mem.offDutyAt + " in the morning in the drowned cottage hospital, and the night sister went off duty, as the chart said she would: " + (n == 1 ? "she" : "all " + n + " of them") + " left off what " + (n == 1 ? "she was" : "they were") + " hunting and went away down the dark ward to wherever night sisters go, and will not start on anyone again until the night is over.", new LookTargets(last), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool OffDuty(Pawn f, Map map)
+        {
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SisterDef || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.offDutyAt >= 0 && InOffHours(map, mem.offDutyAt);
         }
 
         // ---------------------------------------------------------------- bound up (round 983)
