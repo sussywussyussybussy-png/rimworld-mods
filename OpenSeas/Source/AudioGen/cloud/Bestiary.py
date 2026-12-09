@@ -7981,3 +7981,181 @@ def vat_glyptodon(p, side):
         p.part(ell(0, -0.02, 0.32, 0.38, 0, 90), shell,
                plates([(x, y) for y in [(-0.3 + 0.1 * k) for k in range(7)] for x in [(-0.24 + 0.08 * k) for k in range(7)] if (x / 0.32) ** 2 + ((y + 0.02) / 0.38) ** 2 < 0.78]), rim=0.02)
 make('Fish_Pit_VatWhale', vat_glyptodon, 0.65)
+
+# ------------------------------------------------------------------ redesign 44 (9 Dec): the drowned dairy
+def churn_bustard(p, side):
+    # a great bustard: heavy and stately, a grey head and neck, the back barred buff and black, long white whiskers by
+    # the beak, and the wings half twisted round to show great puffs of white like whipped butter; grey stubs
+    grey, buff, bar, white, dark = C('9a9ca0'), C('c8945a'), C('3a2a1a'), C('f8f4ec'), C('2a2a2a')
+    barred = lambda pts: (lambda d, p: [p.line(seg, bar, 3, d) for seg in pts])
+    if side:
+        p.part(ell(-0.24, -0.06, 0.1, 0.12, 0.6), white, rim=0.012)
+        stubs(p, [(-0.04, 0.2)], [(0.04, 0.19)], C('6a6a6a'), (0.03, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.22 - e, 0.13 - e, -0.1, 60), lambda e: tube([(0.12, -0.02), (0.18, -0.14), (0.2, -0.2)], [0.06 - e, 0.045 - e, 0.04 - e])], buff,
+               barred([[(x, -0.08), (x + 0.04, 0.06)] for x in (-0.22, -0.14, -0.06, 0.02)]))
+        p.part(tube([(0.12, -0.02), (0.18, -0.14), (0.2, -0.2)], [0.055, 0.045, 0.04]), grey, rim=0.012)
+        p.part(ell(0.21, -0.2, 0.055, 0.045, 0.1), grey, rim=0.012)
+        p.part(ell(-0.06, 0.1, 0.12, 0.05), white, rim=0.01)
+        p.part([(0.25, -0.22), (0.32, -0.2), (0.25, -0.18)], C('5a5a50'), rim=0.006)
+        for dy in (-0.01, 0.01): p.line([(0.24, -0.17 + dy), (0.34, -0.12 + dy * 2)], white, 2)
+        p.eye(0.22, -0.21, 0.01, C('3a2a1a'))
+    else:
+        p.part([(-0.08, -0.18), (0, -0.32), (0.08, -0.18)], white, rim=0.012)
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.12), (s * 0.22, 0.04), (s * 0.24, -0.16), (s * 0.08, -0.16)], buff, barred([[(s * 0.08, y), (s * 0.22, y - 0.02)] for y in (0.02, -0.06, -0.12)]), rim=0.012)
+            p.part(ell(s * 0.18, -0.2, 0.07, 0.06), white, rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.18 - e, 0, 60), lambda e: ell(0, 0.2, 0.05 - e, 0.07 - e)], grey)
+        p.part([(-0.02, 0.26), (0, 0.32), (0.02, 0.26)], C('5a5a50'), rim=0.006)
+        for s in (-1, 1):
+            p.line([(s * 0.02, 0.24), (s * 0.1, 0.3)], white, 2)
+            p.eye(s * 0.03, 0.22, 0.009, C('3a2a1a'))
+make('Fish_Pit_ChurnCrab', churn_bustard, 0.5)
+
+def cream_skylark(p, side):
+    # a skylark: a small streaked lark, cream with brown streaks, a buttercup-yellow throat and breast, a little raised
+    # crest; it rises singing, wings up; pale stubs
+    cream, streak, yellow, dark = C('ecdcb8'), C('8a6a44'), C('f0c838'), C('3a2a1a')
+    streaks = lambda pts: (lambda d, p: [p.line(seg, streak, 2, d) for seg in pts])
+    if side:
+        p.part([(-0.12, 0.0), (-0.26, -0.02), (-0.26, 0.04), (-0.12, 0.05)], streak, rim=0.01)
+        p.part([(-0.02, -0.02), (-0.18, -0.24), (-0.06, -0.22), (0.06, -0.04)], cream, streaks([[(-0.06, -0.06), (-0.14, -0.2)], [(0.0, -0.06), (-0.08, -0.2)]]), rim=0.01)
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.09)], C('b09070'), (0.015, 0.03))
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.12 - e, 0.07 - e, -0.1, 60), lambda e: ell(0.1, -0.03, 0.05 - e, 0.045 - e)], cream,
+               streaks([[(-0.1, -0.02), (-0.02, -0.03)], [(-0.08, 0.02), (0.0, 0.01)], [(0.08, -0.06), (0.12, -0.06)]]))
+        p.part(ell(0.1, 0.02, 0.04, 0.035), yellow, rim=0.008)
+        p.part([(0.07, -0.07), (0.06, -0.12), (0.11, -0.07)], streak, rim=0.006)
+        p.part([(0.14, -0.04), (0.2, -0.03), (0.14, -0.01)], dark, rim=0.005)
+        p.eye(0.11, -0.04, 0.008, C('1a1a1a'))
+    else:
+        p.part([(-0.04, -0.12), (0, -0.22), (0.04, -0.12)], streak, rim=0.01)
+        for s in (-1, 1): p.part([(s * 0.04, 0.06), (s * 0.24, 0.02), (s * 0.22, -0.06), (s * 0.04, -0.06)], cream,
+                                 streaks([[(s * 0.08, 0.0), (s * 0.2, -0.02)], [(s * 0.08, -0.04), (s * 0.18, -0.04)]]), rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.06 - e, 0.11 - e, 0, 60), lambda e: ell(0, 0.11, 0.045 - e, 0.045 - e)], cream,
+               streaks([[(0, -0.1), (0, 0.04)]]))
+        p.part(ell(0, 0.08, 0.025, 0.02), yellow, rim=0.006)
+        p.part([(-0.012, 0.15), (0, 0.19), (0.012, 0.15)], dark, rim=0.005)
+        for s in (-1, 1): p.eye(s * 0.025, 0.12, 0.007, C('1a1a1a'))
+make('Fish_Pit_CreamJelly', cream_skylark, 0.35)
+
+def curd_porcupine(p, side):
+    # a porcupine: a big slow round-backed rodent, short-legged, the whole back and tail a coat of long quills curd-white
+    # banded grey like cheesecloth, a blunt dark face with small eyes; dark stubs
+    quill, band, face, dark = C('f0ece0'), C('8a8a84'), C('4a3a30'), C('2a2018')
+    if side:
+        stubs(p, [(-0.14, 0.14), (0.08, 0.14)], [(-0.08, 0.13), (0.14, 0.13)], dark, (0.035, 0.04))
+        p.part(ell(0.18, 0.04, 0.09, 0.07, 0.15), face, rim=0.012)
+        for k in range(15):
+            a = math.pi * (1.05 + 0.9 * k / 14.0)
+            x0, y0 = -0.04 + 0.16 * math.cos(a), 0.06 + 0.1 * math.sin(a)
+            x1, y1 = -0.04 + 0.3 * math.cos(a), 0.06 + 0.24 * math.sin(a)
+            p.line([(x0, y0), (x1, y1)], quill, 5)
+            p.line([((x0 + x1) / 2, (y0 + y1) / 2), (x0 * 0.4 + x1 * 0.6, y0 * 0.4 + y1 * 0.6)], band, 5)
+        p.part(ell(-0.04, 0.04, 0.2, 0.12), C('5a4a40'), lambda d, p: [p.line([(x, -0.06), (x + 0.04, 0.1)], quill, 3, d) for x in (-0.16, -0.08, 0.0, 0.08)], rim=0.012)
+        p.dot(0.26, 0.04, 0.014, dark)
+        p.eye(0.2, 0.0, 0.01, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.14, -0.12), (0.14, -0.12), (-0.14, 0.1), (0.14, 0.1)], [], dark, (0.04, 0.035))
+        p.part(ell(0, 0.24, 0.07, 0.08), face, rim=0.012)
+        for k in range(24):
+            a = 2 * math.pi * k / 24.0
+            if math.sin(a) > 0.85: continue
+            x0, y0 = 0.1 * math.cos(a), -0.02 + 0.14 * math.sin(a)
+            x1, y1 = 0.24 * math.cos(a), -0.02 + 0.3 * math.sin(a)
+            p.line([(x0, y0), (x1, y1)], quill, 5)
+            p.line([((x0 + x1) / 2, (y0 + y1) / 2), (x0 * 0.4 + x1 * 0.6, y0 * 0.4 + y1 * 0.6)], band, 5)
+        p.part(ell(0, -0.02, 0.14, 0.2), C('5a4a40'), lambda d, p: [p.line([(x, -0.18), (x, 0.14)], quill, 3, d) for x in (-0.08, 0.0, 0.08)], rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.035, 0.26, 0.009, C('1a1a1a'))
+make('Fish_Pit_CurdSnail', curd_porcupine, 0.45)
+
+def whey_tadpole(p, side):
+    # a giant tadpole: a round soft head-and-body, whey-pale and nearly see-through with the coiled gut showing, small
+    # eyes set wide, a long flat tail with a fin above and below; no legs yet
+    whey, fin, gut, dark = C('e0e6cc'), C('c8d0b4'), C('a8a880'), C('3a3a30')
+    if side:
+        p.part(tube([(-0.06, 0.0), (-0.3, -0.01), (-0.52, 0.02), (-0.62, 0.0)], [0.1, 0.07, 0.04, 0.01]), fin, rim=0.01)
+        p.part(tube([(-0.06, 0.0), (-0.3, 0.0), (-0.5, 0.01)], [0.04, 0.025, 0.01]), whey, rim=0.01)
+        p.part(ell(0.08, 0.0, 0.17, 0.13), whey,
+               lambda d, p: [p.line([(0.02 + 0.05 * math.cos(t), 0.03 + 0.05 * math.sin(t) * 0.8) for t in [k * 0.4 for k in range(16)]], gut, 3, d)], rim=0.014)
+        p.eye(0.18, -0.04, 0.013, C('1a1a1a'))
+        p.line([(0.24, 0.02), (0.25, 0.04)], dark, 2)
+    else:
+        p.part(tube([(0, -0.06), (0.03, -0.3), (-0.02, -0.52), (0.0, -0.62)], [0.08, 0.065, 0.045, 0.012]), fin, rim=0.01)
+        p.part(tube([(0, -0.06), (0.03, -0.3), (-0.02, -0.5)], [0.04, 0.03, 0.014]), whey, rim=0.01)
+        p.part(ell(0, 0.06, 0.16, 0.18), whey,
+               lambda d, p: [p.line([(0.05 * math.cos(t) * (1 + k * 0.0), 0.02 + 0.05 * math.sin(t)) for k, t in enumerate([j * 0.4 for j in range(16)])], gut, 3, d)], rim=0.014)
+        for s in (-1, 1): p.eye(s * 0.1, 0.18, 0.012, C('1a1a1a'))
+make('Fish_Pit_WheyEel', whey_tadpole, 0.45)
+
+def butter_squirrel(p, side):
+    # a red squirrel coloured butter-gold: ear tufts, a soft cream belly, a great plumed tail; side, sitting up with the
+    # tail curled over its back; top, splayed out flat on the cool slate with its stubs out behind
+    gold, cream, tail, dark = C('e0a838'), C('f6ead0'), C('d09030'), C('5a3a18')
+    if side:
+        p.part(tube([(-0.12, 0.12), (-0.22, 0.08), (-0.28, -0.02), (-0.28, -0.14), (-0.22, -0.24), (-0.12, -0.28)], [0.04, 0.07, 0.09, 0.09, 0.08, 0.05]), tail,
+               lambda d, p: [p.line([(-0.26, -0.02), (-0.26, -0.16)], C('e8b858'), 6, d)], rim=0.016)
+        stubs(p, [(-0.06, 0.18), (0.1, 0.1)], [(0.0, 0.17)], dark, (0.03, 0.035))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.12 - e, 0.15 - e, -0.4, 60), lambda e: ell(0.1, -0.12, 0.075 - e, 0.07 - e)], gold,
+               lambda d, p: p.line([(0.0, 0.08), (0.06, -0.04)], cream, 8, d))
+        p.part([(0.08, -0.18), (0.08, -0.28), (0.12, -0.18)], gold, rim=0.008)
+        p.line([(0.09, -0.26), (0.09, -0.31)], dark, 2)
+        p.dot(0.17, -0.11, 0.01, dark)
+        p.eye(0.12, -0.13, 0.012, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.18), (0.02, -0.36), (-0.02, -0.52)], [0.06, 0.1, 0.07]), tail,
+               lambda d, p: [p.line([(0.0, -0.26), (0.0, -0.48)], C('e8b858'), 6, d)], rim=0.016)
+        stubs(p, [(-0.16, 0.06), (0.16, 0.06)], [], dark, (0.045, 0.02))
+        stubs(p, [(-0.1, -0.2), (0.1, -0.2)], [], dark, (0.025, 0.05))
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.18 - e, 0, 60), lambda e: ell(0, 0.18, 0.075 - e, 0.07 - e)], gold)
+        for s in (-1, 1):
+            p.part([(s * 0.04, 0.22), (s * 0.07, 0.32), (s * 0.08, 0.22)], gold, rim=0.008)
+            p.eye(s * 0.04, 0.2, 0.01, C('1a1a1a'))
+make('Fish_Pit_ButterCuttle', butter_squirrel, 0.4)
+
+def milkmaid_assassin_bug(p, side):
+    # an assassin bug: long and narrow, pale milk-grey, a slim head on a neck, a long curved beak folded under it, long
+    # feelers, the legs banded blue (stubs, banded); the wings folded flat with a darker tip
+    milk, shade, blue, dark = C('d8d8d0'), C('a8a8a0'), C('5a7ab0'), C('3a3a3a')
+    if side:
+        stubs(p, [(-0.14, 0.1), (0.0, 0.1), (0.12, 0.1)], [], blue, (0.02, 0.06))
+        p.part(ell(-0.1, 0.0, 0.26, 0.07, 0.0), milk, rim=0.014)
+        p.part([(0.04, -0.06), (-0.36, -0.06), (-0.4, -0.02), (-0.36, 0.0), (0.04, -0.01)], shade,
+               lambda d, p: [p.line([(-0.2, -0.05), (-0.38, -0.03)], dark, 4, d)], rim=0.012)
+        p.part(tube([(0.12, -0.02), (0.22, -0.04), (0.3, -0.05)], [0.05, 0.025, 0.03]), milk, rim=0.012)
+        p.part(tube([(0.32, -0.04), (0.34, 0.02), (0.26, 0.08)], [0.012, 0.01, 0.006]), dark, rim=0.005)
+        p.line([(0.3, -0.07), (0.42, -0.2), (0.5, -0.22)], dark, 2)
+        p.eye(0.29, -0.06, 0.012, C('8a2a2a'))
+    else:
+        stubs(p, [(s * 0.08, y) for y in (-0.12, 0.0, 0.1) for s in (-1, 1)], [], blue, (0.06, 0.02))
+        p.part(ell(0, -0.08, 0.08, 0.26), milk, rim=0.014)
+        for s in (-1, 1): p.part([(s * 0.01, 0.1), (s * 0.07, 0.06), (s * 0.06, -0.34), (s * 0.01, -0.3)], shade,
+                                 lambda d, p, s=s: p.line([(s * 0.04, -0.2), (s * 0.04, -0.32)], dark, 4, d), rim=0.012)
+        p.part(tube([(0, 0.14), (0, 0.24), (0, 0.32)], [0.05, 0.025, 0.03]), milk, rim=0.012)
+        p.line([(0, 0.34), (0, 0.4)], dark, 3)
+        for s in (-1, 1):
+            p.line([(s * 0.02, 0.34), (s * 0.12, 0.46), (s * 0.14, 0.54)], dark, 2)
+            p.eye(s * 0.03, 0.31, 0.012, C('8a2a2a'))
+make('Fish_Pit_MilkmaidShark', milkmaid_assassin_bug, 0.55)
+
+def herd_aurochs(p, side):
+    # an aurochs: the great wild cow, deep-chested, tall at the shoulder, great pale horns curving out and forward, here
+    # creamy-white patched black like the best cow in the herd, a pale stripe down the back; dark stubs
+    cream, patch, horn, dark, muzzle = C('f0e8d4'), C('1e1e20'), C('e8dcc0'), C('2a2420'), C('b8a090')
+    if side:
+        stubs(p, [(-0.28, 0.26), (0.16, 0.26)], [(-0.2, 0.25), (0.24, 0.25)], dark, (0.06, 0.09))
+        p.part(tube([(-0.38, -0.04), (-0.46, 0.1), (-0.48, 0.22)], [0.02, 0.018, 0.03]), cream, rim=0.012)
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.36 - e, 0.2 - e, -0.05, 80), lambda e: ell(0.38, 0.0, 0.12 - e, 0.1 - e, 0.3)], cream,
+               lambda d, p: [p.dot(x, y, r, patch, d) for x, y, r in ((-0.22, -0.02, 0.09), (0.04, 0.06, 0.08), (-0.3, 0.12, 0.05), (0.18, -0.08, 0.06), (0.36, -0.04, 0.05))])
+        p.part(ell(0.46, 0.06, 0.05, 0.045, 0.3), muzzle, rim=0.012)
+        p.part(tube([(0.32, -0.08), (0.34, -0.2), (0.44, -0.26), (0.5, -0.22)], [0.03, 0.025, 0.016, 0.006]), horn, rim=0.01)
+        p.part(ell(0.28, -0.04, 0.04, 0.025, -0.3), cream, rim=0.01)
+        p.eye(0.38, -0.04, 0.012, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.2, -0.22), (0.2, -0.22), (-0.2, 0.16), (0.2, 0.16)], [], dark, (0.07, 0.07))
+        p.part(tube([(0, -0.36), (0.02, -0.46), (0.0, -0.54)], [0.02, 0.018, 0.03]), cream, rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.2 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.38, 0.1 - e, 0.12 - e)], cream,
+               lambda d, p: [p.dot(x, y, r, patch, d) for x, y, r in ((-0.1, -0.2, 0.08), (0.1, 0.0, 0.09), (-0.08, 0.16, 0.06), (0.06, -0.26, 0.05))] + [p.line([(0, -0.34), (0, 0.3)], C('fffaf0'), 5, d)])
+        p.part(ell(0, 0.48, 0.06, 0.04), muzzle, rim=0.012)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.06, 0.38), (s * 0.18, 0.38), (s * 0.24, 0.46), (s * 0.2, 0.54)], [0.03, 0.025, 0.016, 0.006]), horn, rim=0.01)
+            p.eye(s * 0.06, 0.4, 0.012, C('1a1a1a'))
+make('Fish_Pit_HerdWhale', herd_aurochs, 0.65)

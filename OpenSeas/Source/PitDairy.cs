@@ -2,50 +2,51 @@
 // milk pans still on them, the churns and the butter-worker, the separator with its handle, the pails on their hooks,
 // a floor of white-glazed tiles (OS_PitDairyTiles), and in the cheese room by the press (OS_PitFeature_CheesePress)
 // sixteen cheeses pressed and wrapped in cloth for somebody and never fetched, each with a name on a paper label. By
-// day churn crabs, cream jellies and curd snails; at night whey eels, butter cuttles, and the milkmaid shark, which
-// hunts. Very rarely the herd whale.
+// day churn bustards, cream skylarks and curd porcupines; at night whey tadpoles, butter squirrels, and the milkmaid
+// assassin bug, which hunts. Very rarely the herd aurochs.
+// Redesign 44 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A CHEESE UNWRAPPED (round 1070). A diver who stands at the cheese press (within Reach) UnwrapLooks looks, once a
 //    dive each (unwrappedBy), reads the label on one of Cheeses, one the colony has not unwrapped yet if any
 //    (PitLog.cheesesUnwrapped), and unwraps it at last, for whoever it was made for, and it is perfect, ripe to the
 //    rind. UnwrapJoy recreation and OS_PitThought_Unwrapped (+3). The first cheese the colony ever unwraps, every milk
 //    pan on the slate shelves turns to cream at once. ErrorOnce 81224328 (the tick hook in PitHunt).
-//  - The butter comes (round 1071). By day a diver who comes within ChurnReach of a churn crab, once a dive each
-//    (churnedBy), takes a turn at the churn with it, round and round the way the crab turns, until the butter comes
+//  - The butter comes (round 1071). By day a diver who comes within ChurnReach of a churn bustard, once a dive each
+//    (churnedBy), takes a turn at the churn with it, round and round the way the bustard turns, until the butter comes
 //    with the slap and thud a dairymaid listens for: ChurnXp Cooking experience (the knack of knowing when it is done)
 //    and OS_PitThought_ButterCame (+2). ErrorOnce 81224329.
-//  - The cream of the crop (round 1072). By day a diver who comes within CreamReach of a cream jelly, once a dive each
-//    (creamedBy), watches it rise slowly to the top of the water the way cream rises to the top of the pan, and comes
+//  - The cream of the crop (round 1072). By day a diver who comes within CreamReach of a cream skylark, once a dive each
+//    (creamedBy), watches it rise slowly singing the way cream rises to the top of the pan, and comes
 //    up the same: OS_PitCreamOfTheCrop for a long while (SocialImpact +0.2), so people listen to them and are won over,
 //    the cream of the crop. It lasts long enough to bring home and use there. ErrorOnce 81224330.
-//  - Set firm (round 1073). By day a diver who comes within CurdReach of a curd snail, once a dive each (curdedBy),
+//  - Set firm (round 1073). By day a diver who comes within CurdReach of a curd porcupine, once a dive each (curdedBy),
 //    watches the milk set behind it the way rennet sets it in the vat, soft and then firm, and comes up the same:
 //    OS_PitSetFirm for a good while (PainShockThreshold +0.2), so it takes far more pain to put them down, set firm
 //    like a good curd. ErrorOnce 81224331.
-//  - It slips away (round 1074). At night a diver who comes within WheyReach of a whey eel, once a dive each
+//  - It slips away (round 1074). At night a diver who comes within WheyReach of a whey tadpole, once a dive each
 //    (wheyedBy), tries to catch hold of it and it slips out of their hands and away down the dairy drain, and takes
 //    with it whatever the diver had brought down from the brewery: any drunkenness (AlcoholHigh) and any hangover
 //    slip away down the drain too, the old dairymaid's cure of a cup of whey. Rest +WheyRest whether or not there was
 //    anything to take, and OS_PitThought_SlippedAway (+3). ErrorOnce 81224332.
-//  - Smooth as butter (round 1075). At night a diver who comes within ButterReach of a butter cuttle, with a grudge
+//  - Smooth as butter (round 1075). At night a diver who comes within ButterReach of a butter squirrel, with a grudge
 //    against anyone (a social memory that lowers their opinion of someone), once a dive each (butteredBy), watches it
-//    smooth itself over the butter-worker like the butter-hands smoothing a pat, and the worst of their grudges is
+//    splay itself flat on the butter-worker like the butter-hands smoothing a pat, and the worst of their grudges is
 //    smoothed over and gone; OS_PitThought_SmoothAsButter (+2). A diver with no grudge is passed by and can come
 //    back later. (The chemist's cough-drop dormouse clears a worry, never a grudge; this clears only a grudge.)
 //    ErrorOnce 81224333.
-//  - Milked dry (round 1076), the dairy's danger. The milkmaid shark, when it is hunting and not stunned, comes up
+//  - Milked dry (round 1076), the dairy's danger. The milkmaid assassin bug, when it is hunting and not stunned, comes up
 //    alongside the nearest diver within MilkReach and milks them the way a milkmaid strips a cow, steady and patient,
 //    until they are milked dry: rest -MilkRest and OS_PitMilkedDry for a while (moving and manipulation down), then it
-//    lets them go and does not come back to them for MilkCool ticks (milkedAt, per shark). A diver set firm by a curd
-//    snail (OS_PitSetFirm, round 1073) is spared: set curd will not come through the cloth. ErrorOnce 81224334.
+//    lets them go and does not come back to them for MilkCool ticks (milkedAt, per bug). A diver set firm by a curd
+//    porcupine (OS_PitSetFirm, round 1073) is spared: set curd will not come through its beak. ErrorOnce 81224334.
 //  - The milking hour (round 1077). At MilkingHour (five in the morning), once a dive (milkingDone), if any awake
 //    diver is within MilkingReach of the cheese press: the dairy wakes for the morning milking, and every diver there
 //    is given a cup of milk warm from the pail (MilkingFood food, MilkingRest rest, the milked-dry condition gone)
 //    and OS_PitThought_MilkingHour (+4), one more cheese is unwrapped for the log (PitLog.cheesesUnwrapped), and every
-//    milkmaid shark on the layer goes off to the milking and stops hunting. ErrorOnce 81224335.
-//  - The herd whale (round 1078). The first time in a dive a standing diver comes within WhaleReach of it (herdSeen),
+//    milkmaid assassin bug on the layer goes off to the milking and stops hunting. ErrorOnce 81224335.
+//  - The herd aurochs (round 1078). The first time in a dive a standing diver comes within WhaleReach of it (herdSeen),
 //    the herd comes in: every colonist on the layer has a cheese brought down off the shelf and unwraps it
 //    (PitLog.cheesesUnwrapped; each joins unwrappedBy so the press is done with them this dive), with UnwrapJoy
-//    recreation and OS_PitThought_Unwrapped, and every milkmaid shark stops hunting and stands with the herd.
+//    recreation and OS_PitThought_Unwrapped, and every milkmaid assassin bug stops hunting and stands with the herd.
 //    ErrorOnce 81224336.
 //  - The last cheese (round 1079, the finale). When every cheese is unwrapped (PitLog.cheesesUnwrapped reaches
 //    Cheeses.Length), the next time divers are on the layer the press has been unscrewed in the night by nobody, and
@@ -178,7 +179,7 @@ namespace OpenSeas
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Cooking, ChurnXp, false);
                 PitThoughts.Give(p, "OS_PitThought_ButterCame");
                 MoteMaker.ThrowText(c.DrawPos, map, "*slap, thud*", 4f);
-                Messages.Message(p.LabelShort + " found a churn crab turning round and round on the floor of the drowned dairy, and took a turn at the old churn beside it, round and round in time with it, the way the dairymaid did of a morning, until the butter came, with the slap and thud she used to listen for. " + p.LabelShort + " has the knack of it now, knowing when a thing is done.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " found a churn bustard turned inside out into a ball of white feathers, turning round and round on the floor of the drowned dairy, and took a turn at the old churn beside it, round and round in time with it, the way the dairymaid did of a morning, until the butter came, with the slap and thud she used to listen for. " + p.LabelShort + " has the knack of it now, knowing when a thing is done.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -197,8 +198,8 @@ namespace OpenSeas
                 if (j == null) continue;
                 mem.creamedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
-                MoteMaker.ThrowText(j.DrawPos, map, "*rises to the top*", 4f);
-                Messages.Message("A cream jelly rose slowly up past " + p.LabelShort + " in the drowned dairy, thick and ivory with a buttercup heart, the way the cream rises to the top of a pan of milk left to stand overnight, and " + p.LabelShort + " has come up the same: the cream of the crop. People will listen to them, for a while, and be won over.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(j.DrawPos, map, "*rises singing*", 4f);
+                Messages.Message("A cream skylark rose slowly up singing past " + p.LabelShort + " in the drowned dairy, cream with a buttercup throat, higher and higher, the way the cream rises to the top of a pan of milk left to stand overnight, and " + p.LabelShort + " has come up the same: the cream of the crop. People will listen to them, for a while, and be won over.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -218,7 +219,7 @@ namespace OpenSeas
                 mem.curdedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*it sets*", 4f);
-                Messages.Message(p.LabelShort + " followed a curd snail along the slate shelves of the drowned dairy and watched the milk in the pans set behind it, the way the rennet sets it in the vat, soft at first and then firm enough to cut. " + p.LabelShort + " has come up the same: set firm. It will take a great deal more pain to put them down, for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " followed a curd porcupine waddling along the slate shelves of the drowned dairy and watched the milk in the pans set behind it, the way the rennet sets it in the vat, soft at first and then firm enough to cut. " + p.LabelShort + " has come up the same: set firm. It will take a great deal more pain to put them down, for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -246,7 +247,7 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += WheyRest;
                 PitThoughts.Give(p, "OS_PitThought_SlippedAway");
                 MoteMaker.ThrowText(e.DrawPos, map, "*slips away*", 4f);
-                Messages.Message(p.LabelShort + " tried to catch hold of a whey eel sliding along the drains of the drowned dairy, and it slipped straight out of their hands and away down the drain" + (took ? ", and took with it every drop of the brewery that " + p.LabelShort + " had brought down: the drink and the sore head after it slipped away down the drain as well, like the old dairymaid's cup of whey of a morning." : ", and the tiredness of the dive slipped away down the drain with it.") + " " + p.LabelShort + " feels lighter for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " tried to catch hold of a whey tadpole sliding along the drains of the drowned dairy, and it slipped straight out of their hands and away down the drain" + (took ? ", and took with it every drop of the brewery that " + p.LabelShort + " had brought down: the drink and the sore head after it slipped away down the drain as well, like the old dairymaid's cup of whey of a morning." : ", and the tiredness of the dive slipped away down the drain with it.") + " " + p.LabelShort + " feels lighter for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -278,7 +279,7 @@ namespace OpenSeas
                 mh.RemoveMemory(worst);
                 PitThoughts.Give(p, "OS_PitThought_SmoothAsButter");
                 MoteMaker.ThrowText(c.DrawPos, map, "*smooth as butter*", 4f);
-                Messages.Message(p.LabelShort + " watched a butter cuttle in the drowned dairy smooth itself down over the old butter-worker, slow and soft, the way the butter-hands smooth a pat flat, and something in " + p.LabelShort + " smoothed over the same way: the grudge they had been keeping against " + who + " (\"" + what + "\") has gone smooth as butter, and they cannot find the edge of it now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " watched a butter squirrel in the drowned dairy lie down splayed flat on the cool old butter-worker, slow and soft, the way the butter-hands smooth a pat flat, and something in " + p.LabelShort + " smoothed over the same way: the grudge they had been keeping against " + who + " (\"" + what + "\") has gone smooth as butter, and they cannot find the edge of it now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -309,7 +310,7 @@ namespace OpenSeas
                 if (firm != null && d.health.hediffSet.HasHediff(firm))
                 {
                     MoteMaker.ThrowText(d.DrawPos, map, "*set firm*", 4f);
-                    Messages.Message("The milkmaid shark came up alongside " + d.LabelShort + " in the drowned dairy, patient as a milkmaid on her stool, and set to work, and got nothing: " + d.LabelShort + " was set firm by a curd snail, and set curd will not come through the cloth. It gave up and slid away.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The milkmaid assassin bug came up alongside " + d.LabelShort + " in the drowned dairy, patient as a milkmaid on her stool, and put its beak in, and got nothing: " + d.LabelShort + " was set firm by a curd porcupine, and set curd will not come through its beak. It gave up and stalked away.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 if (d.needs != null && d.needs.rest != null) d.needs.rest.CurLevel = Math.Max(0f, d.needs.rest.CurLevel - MilkRest);
@@ -320,7 +321,7 @@ namespace OpenSeas
                     d.health.AddHediff(dry);
                 }
                 MoteMaker.ThrowText(d.DrawPos, map, "*milked dry*", 4f);
-                Messages.Message("The milkmaid shark came up alongside " + d.LabelShort + " in the drowned dairy and milked them, steady and patient, the way a milkmaid strips a cow at dawn, until there was nothing left: " + d.LabelShort + " is milked dry, worn out and slow and clumsy with it. (A diver set firm by a curd snail would have given it nothing.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("The milkmaid assassin bug came up alongside " + d.LabelShort + " in the drowned dairy and put its beak in and drew, steady and patient, the way a milkmaid strips a cow at dawn, until there was nothing left: " + d.LabelShort + " is milked dry, worn out and slow and clumsy with it. (A diver set firm by a curd porcupine would have given it nothing.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 
@@ -357,7 +358,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*ripe to the rind*", 6f);
-            Find.LetterStack.ReceiveLetter("The last cheese", col + " has unwrapped every cheese on the slate shelf of the drowned dairy now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Cheeses.Length - 2) + "'s, and fetched every one of them at last, late as it was.\n\nAll but one, it seemed: the cheese that was still in the press on the night the water came, its label not yet written. When " + names.ToCommaList(true) + " came down, the press had been unscrewed in the night by nobody, and the cheese was out, wrapped in a clean cloth, and its paper label written at last in the dairymaid's round careful hand: " + col + ". Over it on the slate stood a glass cheese dome, polished.\n\nThe milkmaid shark lay down by the milking stool and did not hunt anyone. The churn crabs stopped turning. Somewhere far off the herd lowed once, the way it does when it has been milked and turned out, and the dairy went quiet for good, and " + by.LabelShort + " lifted the dome and brought it up, with the cheese under it.\n\nAt home, every day at one, the hour the dairymaid stopped for her bread and cheese, whoever is about lifts the dome and cuts a sliver.\n\nThe dairy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last cheese", col + " has unwrapped every cheese on the slate shelf of the drowned dairy now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Cheeses.Length - 2) + "'s, and fetched every one of them at last, late as it was.\n\nAll but one, it seemed: the cheese that was still in the press on the night the water came, its label not yet written. When " + names.ToCommaList(true) + " came down, the press had been unscrewed in the night by nobody, and the cheese was out, wrapped in a clean cloth, and its paper label written at last in the dairymaid's round careful hand: " + col + ". Over it on the slate stood a glass cheese dome, polished.\n\nThe milkmaid assassin bug lay down by the milking stool and did not hunt anyone. The churn bustards stopped turning. Somewhere far off the herd lowed once, the way it does when it has been milked and turned out, and the dairy went quiet for good, and " + by.LabelShort + " lifted the dome and brought it up, with the cheese under it.\n\nAt home, every day at one, the hour the dairymaid stopped for her bread and cheese, whoever is about lifts the dome and cuts a sliver.\n\nThe dairy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -369,7 +370,7 @@ namespace OpenSeas
             return log != null && log.dairyClosed;
         }
 
-        // ---------------------------------------------------------------- the herd whale (round 1078)
+        // ---------------------------------------------------------------- the herd aurochs (round 1078)
         static void HerdWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -399,7 +400,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*stands with the herd*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the herd comes in*", 6f);
-                Messages.Message("The herd whale came slowly up to the door of the drowned dairy, vast and creamy-white and spotted black like the best cow in the herd, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid shark left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The herd aurochs came slowly up to the door of the drowned dairy, vast and creamy-white and patched black like the best cow in the herd, its great horns curving forward, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -438,7 +439,7 @@ namespace OpenSeas
             }
             Thing at = Near(presses, hands[0].Position, MilkingReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the milking hour*", 5f);
-            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid shark went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }

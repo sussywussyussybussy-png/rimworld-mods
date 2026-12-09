@@ -250,14 +250,14 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock betta has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall harpy eagle, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
-        public bool herdSeen;                                                   // round 1078: the herd whale has been, this dive
+        public bool herdSeen;                                                   // round 1078: the herd aurochs has been, this dive
         public bool milkingDone;                                                // round 1077: the dairy's milking hour has been, this dive
-        public Dictionary<int, int> milkedAt = new Dictionary<int, int>();      // round 1076: milkmaid shark -> tick it last milked a diver dry
-        public List<int> butteredBy = new List<int>();                          // round 1075: divers a butter cuttle has smoothed a grudge for, this dive
-        public List<int> wheyedBy = new List<int>();                            // round 1074: divers a whey eel has slipped away from, this dive
-        public List<int> curdedBy = new List<int>();                            // round 1073: divers who have watched a curd snail set the milk, this dive
-        public List<int> creamedBy = new List<int>();                           // round 1072: divers who have watched a cream jelly rise, this dive
-        public List<int> churnedBy = new List<int>();                           // round 1071: divers who have turned the churn with a churn crab, this dive
+        public Dictionary<int, int> milkedAt = new Dictionary<int, int>();      // round 1076: milkmaid assassin bug -> tick it last milked a diver dry
+        public List<int> butteredBy = new List<int>();                          // round 1075: divers a butter squirrel has smoothed a grudge for, this dive
+        public List<int> wheyedBy = new List<int>();                            // round 1074: divers a whey tadpole has slipped away from, this dive
+        public List<int> curdedBy = new List<int>();                            // round 1073: divers who have watched a curd porcupine set the milk, this dive
+        public List<int> creamedBy = new List<int>();                           // round 1072: divers who have watched a cream skylark rise, this dive
+        public List<int> churnedBy = new List<int>();                           // round 1071: divers who have turned the churn with a churn bustard, this dive
         public bool bellSeen;                                                   // round 1088: the bell whale has been, this dive
         public bool knockedOff;                                                 // round 1087: the ropewalk's knocking-off bell has rung, this dive
         public Dictionary<int, int> woundUpAt = new Dictionary<int, int>();     // round 1086: ropemaker shark -> tick it last wound a diver up

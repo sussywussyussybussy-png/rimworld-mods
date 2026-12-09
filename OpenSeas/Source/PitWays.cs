@@ -354,6 +354,13 @@ namespace OpenSeas
             { "Fish_Pit_BungEel", Curious },                 // a nuthatch noses round anything new
             { "Fish_Pit_CopperCuttle", Scald },              // a copper monkey's bite is hot as copper
             { "Fish_Pit_DraymanShark", Grip },               // a lammergeier's talons hold
+            // the drowned dairy (redesign 44)
+            { "Fish_Pit_ChurnCrab", Dazzle },                // a bustard turns itself inside out, a burst of white
+            { "Fish_Pit_CreamJelly", Alarm },                // a skylark goes up singing a warning
+            { "Fish_Pit_CurdSnail", Spines },                // a porcupine's quills
+            { "Fish_Pit_WheyEel", Shy },                     // a tadpole keeps away
+            { "Fish_Pit_ButterCuttle", Mend },               // squirrels tend each other
+            { "Fish_Pit_MilkmaidShark", Leech },             // an assassin bug drains
         };
 
         public static int Of(Thing t)

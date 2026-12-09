@@ -12777,8 +12777,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChurnCrab</defName>
-    <label>churn crab</label>
-    <description>A squat crab the pale scrubbed colour of a wooden churn, its shell mottled with darker knots, that sits on the dairy floor of the drowned dairy by day and turns slowly round and round on the spot, the way a churn is turned.\n\nFound nowhere but the cesspit. Sweet and buttery. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <label>churn bustard</label>
+    <description>A great bustard, a heavy, stately ground bird, grey-headed, its back barred buff and black like a milking stool's grain, with long white whiskers either side of its beak; to show off it turns itself inside out, the tail up over its back and the wings twisted round until it is nothing but a great white ball of feathers like butter whipped in the churn, and in that shape it turns round and round on the dairy floor, round and round, and stamps, slap and thud, the way the butter comes. Hurt one and it does it at you, all at once, a blinding burst of white.\n\nFound nowhere but the cesspit. Rich game. Found nowhere but the drowned dairy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChurnCrab</texPath>
     </graphicData>
@@ -12789,8 +12789,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CreamJelly</defName>
-    <label>cream jelly</label>
-    <description>A thick ivory jelly with a buttercup-yellow heart, that rises slowly to the top of the water in the drowned dairy by day the way cream rises to the top of a pan of milk left to stand.\n\nFound nowhere but the cesspit. Rich and mild. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <label>cream skylark</label>
+    <description>A skylark, a small streaked lark, the colour of cream with a buttercup-yellow throat and breast and a little crest it lifts when it sings; it rises straight up off the drowned dairy's floor singing, slowly, higher and higher and never stopping, the way the cream rises to the top of a pan of milk left to stand overnight, and a diver who watches one rise comes up the same, and people listen to them. Startle one and it goes up singing a warning, and every lark on the layer goes up with it.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned dairy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CreamJelly</texPath>
     </graphicData>
@@ -12801,8 +12801,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CurdSnail</defName>
-    <label>curd snail</label>
-    <description>A snail with a soft-looking shell the creamy white of fresh curds, ringed pale yellow, that creeps along the slate shelves of the drowned dairy by day, and where it has been the milk in the pans has set.\n\nFound nowhere but the cesspit. Tender and milky. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <label>curd porcupine</label>
+    <description>A porcupine, a big slow rodent, short-legged and round-backed, its whole back and tail a thick coat of long quills, curd-white banded with grey like the cloth round a cheese, that waddles along the slate shelves of the drowned dairy by day, slowly, from pan to pan, and the milk in the pans sets behind it the way the rennet sets it in the vat, soft and then firm enough to cut; a diver who follows one comes up set firm the same. Touch it and you will carry its quills away in you.\n\nFound nowhere but the cesspit. Fatty, mild meat. Found nowhere but the drowned dairy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurdSnail</texPath>
     </graphicData>
@@ -12813,8 +12813,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WheyEel</defName>
-    <label>whey eel</label>
-    <description>A long thin eel the watery greenish-white of whey, banded faintly paler, so slippery that it slips out of any hand that tries to hold it, that slides along the drains of the drowned dairy at night.\n\nFound nowhere but the cesspit. Light and clean. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <label>whey tadpole</label>
+    <description>A tadpole, the young of a paradoxical frog that grows a tadpole far bigger than itself, as long as your arm, pale and watery and nearly see-through like whey, a round soft head and body with its coiled gut showing through and a long flat finned tail, that slides along the drains of the drowned dairy at night; it is too slippery to hold, and a diver who tries to catch one feels it slip straight out of their hands and away down the drain, and their troubles go down after it. It keeps away from anything that comes near.\n\nFound nowhere but the cesspit. Soft and bland. Found nowhere but the drowned dairy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WheyEel</texPath>
     </graphicData>
@@ -12825,8 +12825,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ButterCuttle</defName>
-    <label>butter cuttle</label>
-    <description>A cuttlefish the soft yellow of fresh butter, banded paler where the butter-hands patted it, that hangs over the butter-worker of the drowned dairy at night, smooth as a pat of butter.\n\nFound nowhere but the cesspit. Mild and rich. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <label>butter squirrel</label>
+    <description>A squirrel, a red squirrel but butter-gold all over, ear-tufted, with a soft cream belly and a great plume of a tail, that comes down at night onto the cool slate butter-worker of the drowned dairy and lies down on it splayed out flat, belly to the slate and legs out behind, slow and soft, the way the butter-hands smooth a pat flat; a diver with a grudge who watches it feels the grudge smoothed over the same way. They tend to each other, and to their own hurt.\n\nFound nowhere but the cesspit. Lean and sweet. Found nowhere but the drowned dairy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ButterCuttle</texPath>
     </graphicData>
@@ -12837,8 +12837,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MilkmaidShark</defName>
-    <label>milkmaid shark</label>
-    <description>A pale grey shark with a white belly and fins tipped the blue of a milkmaid's apron, that hunts the drowned dairy at night, and whoever it catches is left as worn out as after a morning's milking.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <label>milkmaid assassin bug</label>
+    <description>An assassin bug, a long-legged hunting insect as big as a dog, pale milk-grey with its legs banded blue like a milkmaid's striped skirts, a narrow head on a neck, and a long curved beak folded under it like a milking stool's leg; it hunts the drowned dairy at night, slow and patient, and comes up alongside a diver and puts its beak in and draws, steady and patient, the way a milkmaid strips a cow at dawn, until they are milked dry. Set curd will not come through its beak.\n\nFound nowhere but the cesspit. Do not eat assassin bugs. Found nowhere but the drowned dairy, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MilkmaidShark</texPath>
     </graphicData>
@@ -12849,8 +12849,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HerdWhale</defName>
-    <label>herd whale</label>
-    <description>A vast creamy-white whale spotted black like a dairy cow, very rarely in the drowned dairy, which comes slowly up to the dairy door at milking time as if the herd were coming in.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned dairy, very rarely, below the unbottom.</description>
+    <label>herd aurochs</label>
+    <description>An aurochs, the great wild cow of the old world long gone that every herd came from, as tall at the shoulder as a man is tall, with great pale horns curving out and forward, but this one creamy-white and patched black like the best cow in the herd, with a pale stripe down its back; very rarely it comes slowly up to the door of the drowned dairy, the way the herd comes in of its own accord at milking time, and as it comes every cheese on the shelves loosens in its cloth.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned dairy, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HerdWhale</texPath>
     </graphicData>
@@ -22827,7 +22827,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitMilkedDry</defName>
     <label>milked dry</label>
-    <description>The milkmaid shark in the drowned dairy came up alongside this one and milked them dry, steady and patient, until there was nothing left. Worn out, slow and clumsy with it. It will pass.</description>
+    <description>The milkmaid assassin bug in the drowned dairy came up alongside this one and drew from them until they were milked dry, steady and patient, until there was nothing left. Worn out, slow and clumsy with it. It will pass.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.85, 0.8)</defaultLabelColor>
     <isBad>true</isBad>
@@ -22860,7 +22860,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>smooth as butter</label>
-        <description>I watched a butter cuttle smooth itself flat in the drowned dairy, and a grudge I had been keeping went smooth with it. I can't find the edge of it now.</description>
+        <description>I watched a butter squirrel splay itself flat on the butter-worker in the drowned dairy, and a grudge I had been keeping went smooth with it. I can't find the edge of it now.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -22872,7 +22872,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>it slipped away</label>
-        <description>A whey eel slipped right out of my hands in the drowned dairy and away down the drain, and it took my troubles down there with it.</description>
+        <description>A whey tadpole slipped right out of my hands in the drowned dairy and away down the drain, and it took my troubles down there with it.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -22880,7 +22880,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitSetFirm</defName>
     <label>set firm</label>
-    <description>A curd snail in the drowned dairy set the milk behind it, soft and then firm enough to cut, and this one came up the same. It takes far more pain to put them down. It will soften in a while.</description>
+    <description>A curd porcupine in the drowned dairy set the milk behind it, soft and then firm enough to cut, and this one came up the same. It takes far more pain to put them down. It will soften in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.96, 0.94, 0.78)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22902,7 +22902,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitCreamOfTheCrop</defName>
     <label>the cream of the crop</label>
-    <description>A cream jelly in the drowned dairy rose to the top of the water beside this one, the way cream rises in the pan, and they came up the same. People listen to them and are won over. It will settle in a while.</description>
+    <description>A cream skylark in the drowned dairy rose singing beside this one, the way cream rises in the pan, and they came up the same. People listen to them and are won over. It will settle in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.95, 0.88, 0.6)</defaultLabelColor>
     <isBad>false</isBad>
