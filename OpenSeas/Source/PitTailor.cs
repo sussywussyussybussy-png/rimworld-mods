@@ -2,29 +2,30 @@
 // dusted with chalk (OS_PitTailorBoards), bolts of cloth stacked to the ceiling, tailor's dummies standing about in
 // half-finished suits with the tacking still in, tape measures on every hook, a fitting room at the back with a
 // three-way mirror, and here and there a long cutting table with cloth and chalk and shears on it
-// (OS_PitFeature_CuttingTable). By day pin crabs potter under the tables, tape-measure jellies drift about trailing
-// their tapes and thimble snails creep along the table edges; at night shears squid snip along lines nobody can see,
-// chalk cuttles draw lines across the floor, and the needle shark hunts along the seams. Very rarely the bolt whale
-// swims between the shelves as if it were unrolling.
+// (OS_PitFeature_CuttingTable). By day pin tenrecs potter under the tables, tape-measure birds-of-paradise flutter
+// about trailing their tapes and thimble chinchillas hop along the table edges; at night shears tailorbirds snip along
+// lines nobody can see, chalk platypuses draw lines across the floor, and the needle hornet hunts along the seams.
+// Very rarely the bolt merino goes between the shelves, unrolling.
+// Redesign 27 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A FITTING (round 900). A diver who waits at a cutting table (within Reach) FittingLooks looks is measured, by
 //    nobody, once a dive each (fittedFor), and from the rail at the back comes one of Suits, made to measure for
 //    somebody who never came back to collect it, one the colony has not been fitted with yet if any
 //    (PitLog.suitsMeasured); it is let out and taken in until it fits them. They cannot carry it up, so the shop does
 //    the next best thing: the worst-worn thing they have on is mended to its full hit points along every seam, and if
 //    it is below MendUpTo it is made one quality better. OS_PitThought_Fitted (+3).
-//  - A CHALK LINE (round 901). At night a diver who comes within ChalkReach of a chalk cuttle, while not inside a line
-//    already, has the cuttle go round them on the floor dragging its fins, once a dive each cuttle (chalkUsed), and
+//  - A CHALK LINE (round 901). At night a diver who comes within ChalkReach of a chalk platypus, while not inside a line
+//    already, has the platypus go round them on the floor pushing its bill, once a dive each platypus (chalkUsed), and
 //    leave a clean chalk circle ChalkRadius across with them in the middle of it (chalkAt, chalkUntil, ChalkTicks).
 //    Hunters will not cross a tailor's chalk line: anything already hunting within ChalkStop of it stops at the line
 //    (RecoverFromState), and while the diver stays inside it nothing starts hunting them (PitTailor.Chalked, per pair,
 //    in PitHunt). OS_PitThought_ChalkLine (+2). ErrorOnce 81224204.
-//  - PINNED BY ITS SHADOW (round 902). A hunter that comes within PinReach of a pin crab while a diver is within
-//    PinWatch is pinned to the floor by its shadow: every pin crab within PinReach of it runs in and pins its shadow
-//    down at the edges with pins off its back, and it cannot move for PinStun ticks for every crab that pinned it,
-//    up to PinMost crabs. Its hunt goes on afterwards; it only loses the time. Each hunter is pinned once a dive
+//  - PINNED BY ITS SHADOW (round 902). A hunter that comes within PinReach of a pin tenrec while a diver is within
+//    PinWatch is pinned to the floor by its shadow: every pin tenrec within PinReach of it runs in and pins its shadow
+//    down at the edges with pins off its back, and it cannot move for PinStun ticks for every tenrec that pinned it,
+//    up to PinMost tenrecs. Its hunt goes on afterwards; it only loses the time. Each hunter is pinned once a dive
 //    (pinnedDown). ErrorOnce 81224205.
-//  - TAKING THEIR MEASUREMENTS (round 903). By day a diver who comes within TapeReach of a tape-measure jelly, once a
-//    dive (tapeMeasured), has the jelly lay its tapes across them, chest and waist and inside leg, and their
+//  - TAKING THEIR MEASUREMENTS (round 903). By day a diver who comes within TapeReach of a tape-measure bird-of-paradise, once a
+//    dive (tapeMeasured), has the bird lay its tail-tapes across them, chest and waist and inside leg, and their
 //    measurements are written out in chalk on the floor (the same every dive for the same diver). Measured, their
 //    fitting at a cutting table this dive comes at once, at the first look, and is made exactly to measure: their worst
 //    garment is made MeasuredSteps qualities better instead of one, still only up to MendUpTo.
@@ -41,16 +42,16 @@
 //    MirrorTicks afterwards there are three of them to anything hunting (mirrorUntil), the mirror still holding the
 //    other two, and it cannot tell which to go for: seen only MirrorSight as far (PitTailor.Tripled, in PitHunt).
 //  - A SEAM (round 906). At night a diver with a wound that wants tending who comes within ShearsReach of a shears
-//    squid, once a dive each (stitchedUp), has the squid cut away the torn cloth round it, snip, snip, and stitch the
+//    tailorbird, once a dive each (stitchedUp), has the bird cut away the torn cloth round it, snip, snip, and stitch the
 //    wound shut like a seam: every condition of theirs that can be tended now is tended, at SeamQuality.
 //    OS_PitThought_Stitched (+2). ErrorOnce 81224207.
-//  - A THIMBLE (round 907). By day a diver who comes within ThimbleReach of a thimble snail, once a dive each
-//    (thimbled), is given a thimble off its back, a hard silver-grey one, dimpled all over, that fits their finger as
-//    if it had been made for it. The needle shark knows a thimble when it sees one, and a needle cannot get through a
+//  - A THIMBLE (round 907). By day a diver who comes within ThimbleReach of a thimble chinchilla, once a dive each
+//    (thimbled), is given a thimble out of its fur, a hard silver-grey one, dimpled all over, that fits their finger as
+//    if it had been made for it. The needle hornet knows a thimble when it sees one, and a needle cannot get through a
 //    thimble: for the rest of the dive it will not start after a diver who has one (PitTailor.Thimbled, per pair, in
-//    PitHunt; only the needle shark). OS_PitThought_Thimble (+1).
-//  - THE BOLT WHALE UNROLLING (round 908). When a diver comes within WhaleReach of the bolt whale, once a dive
-//    (boltUnrolled), it swims slowly past them all and unrolls as it goes, yard after yard of it, and leaves a length of
+//    PitHunt; only the needle hornet). OS_PitThought_Thimble (+1).
+//  - THE BOLT MERINO UNROLLING (round 908). When a diver comes within WhaleReach of the bolt merino, once a dive
+//    (boltUnrolled), it goes slowly past them all and its fleece unrolls as it goes, yard after yard of it, and leaves a length of
 //    cloth on the floor by each diver within WhaleReach (Lengths: mostly plain cloth, sometimes synthread or
 //    devilstrand, very rarely hyperweave), and somewhere in the shop a suit is hung up for each of them, a fresh one if
 //    any (PitLog.suitsMeasured): it is the quickest way through the sixteen. OS_PitThought_Unrolled (+3).
@@ -99,7 +100,7 @@ namespace OpenSeas
         public const float WhaleReach = 6f;
         public const string HomeDummyDef = "OS_PitHomeDummy";
 
-        // "def|least|most|chance": the length of cloth the bolt whale leaves, picked in order by chance, the last for sure.
+        // "def|least|most|chance": the length of cloth the bolt merino leaves, picked in order by chance, the last for sure.
         public static readonly string[] Lengths = { "Hyperweave|6|10|0.05", "DevilstrandCloth|12|20|0.15", "Synthread|15|25|0.25", "Cloth|30|50|1" };
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
@@ -195,7 +196,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last suit*", 6f);
-            Find.LetterStack.ReceiveLetter("The last suit", col + " has been measured now for every suit on the rail of the drowned tailor's shop, all sixteen of them, from Mr Abernethy's wedding three-piece to the christening gown that was the only thing the shop ever made for nothing, every one of them made for somebody who never came back to collect it.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the sewing machine at the back began to run by itself, all the way to the end of a long seam, and stopped, and the tape measures on all the hooks stopped swinging, and from the rail at the back came the last suit, cut to a pattern in the book with no name against it.\n\nIt was for " + by.LabelShort + ". It fitted them before anybody had let it out or taken it in; it had always been going to. They could not carry it up, any more than the others, but while they stood in it everything they had on was mended to the last thread and made better than it was, and they came out of the fitting room standing up straighter than anyone had seen them stand.\n\nThe pin crabs came out from under the cutting tables to see it, and the tape-measure jellies hung still, and the needle shark lay along a seam in the floor with its fins folded.\n\nThen the dummies in their half-finished suits turned, one by one, to face the door, all but one, and somebody, nobody, lifted it down off its stand and put it in " + by.LabelShort + "'s arms.\n\nAt home, every morning, whoever is in the room with it straightens up in front of it and finds their clothes a little better mended than they were.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last suit", col + " has been measured now for every suit on the rail of the drowned tailor's shop, all sixteen of them, from Mr Abernethy's wedding three-piece to the christening gown that was the only thing the shop ever made for nothing, every one of them made for somebody who never came back to collect it.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the sewing machine at the back began to run by itself, all the way to the end of a long seam, and stopped, and the tape measures on all the hooks stopped swinging, and from the rail at the back came the last suit, cut to a pattern in the book with no name against it.\n\nIt was for " + by.LabelShort + ". It fitted them before anybody had let it out or taken it in; it had always been going to. They could not carry it up, any more than the others, but while they stood in it everything they had on was mended to the last thread and made better than it was, and they came out of the fitting room standing up straighter than anyone had seen them stand.\n\nThe pin tenrecs came out from under the cutting tables to see it, and the tape-measure birds-of-paradise sat still with their tapes hanging, and the needle hornet lay along a seam in the floor with its wings folded.\n\nThen the dummies in their half-finished suits turned, one by one, to face the door, all but one, and somebody, nobody, lifted it down off its stand and put it in " + by.LabelShort + "'s arms.\n\nAt home, every morning, whoever is in the room with it straightens up in front of it and finds their clothes a little better mended than they were.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -342,7 +343,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(d, "OS_PitThought_ChalkLine");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a chalk line*", 4f);
-                Messages.Message("A chalk cuttle came out of the dark of the drowned tailor's shop and went round " + d.LabelShort + " on the floor, once, dragging its fins, and left a clean chalk circle with them in the middle of it, the kind a tailor draws round a pattern before he cuts. Nothing that hunts will cross a tailor's line" + (stopped > 0 ? (stopped == 1 ? "; the thing that was coming for them stopped at it, and turned away." : "; the " + stopped + " things that were coming stopped at it, and turned away.") : ".") + " It will not last the night, and it is only good while they stand inside it.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A chalk platypus came out of the dark of the drowned tailor's shop and went round " + d.LabelShort + " on the floor, once, pushing its bill along, and left a clean chalk circle with them in the middle of it, the kind a tailor draws round a pattern before he cuts. Nothing that hunts will cross a tailor's line" + (stopped > 0 ? (stopped == 1 ? "; the thing that was coming for them stopped at it, and turned away." : "; the " + stopped + " things that were coming stopped at it, and turned away.") : ".") + " It will not last the night, and it is only good while they stand inside it.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -365,7 +366,7 @@ namespace OpenSeas
                 try { if (f.stances != null) f.stances.stunner.StunFor(PinStun * n, by[0], false, false); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.Pin: " + e, 81224205); } catch { } }
                 MoteMaker.ThrowText(f.DrawPos, map, n == 1 ? "*pinned*" : "*pinned, " + n + " times*", 4f);
-                Messages.Message((n == 1 ? "A pin crab" : n + " pin crabs") + " ran in under " + f.LabelShort + " as it came for " + d.LabelShort + " across the drowned tailor's shop, and pinned its shadow to the floor at the edges with pins off " + (n == 1 ? "its back" : "their backs") + ", neatly, the way a pattern is pinned to the cloth before it is cut. It cannot go anywhere until the pins come out" + (n > 1 ? ", and there are a great many of them." : ".") + " It is still hunting; it has only lost the time.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message((n == 1 ? "A pin tenrec" : n + " pin tenrecs") + " ran in under " + f.LabelShort + " as it came for " + d.LabelShort + " across the drowned tailor's shop, and pinned its shadow to the floor at the edges with quills off " + (n == 1 ? "its back" : "their backs") + ", neatly, the way a pattern is pinned to the cloth before it is cut. It cannot go anywhere until the pins come out" + (n > 1 ? ", and there are a great many of them." : ".") + " It is still hunting; it has only lost the time.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -394,7 +395,7 @@ namespace OpenSeas
                 finally { Rand.PopState(); }
                 PitThoughts.Give(p, "OS_PitThought_Measured");
                 MoteMaker.ThrowText(p.DrawPos, map, "*" + chest + ", " + waist + ", " + leg + "*", 4f);
-                Messages.Message("A tape-measure jelly drifted up to " + p.LabelShort + " in the drowned tailor's shop and laid its tapes across them, very lightly, chest and waist and inside leg, and somewhere in the shop a piece of chalk wrote it all down on the floor in a neat round hand: chest " + chest + ", waist " + waist + ", inside leg " + leg + ". Their fitting at a cutting table this dive will be made exactly to measure.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A tape-measure bird-of-paradise fluttered up to " + p.LabelShort + " in the drowned tailor's shop and laid its long tail-tapes across them, very lightly, chest and waist and inside leg, and somewhere in the shop a piece of chalk wrote it all down on the floor in a neat round hand: chest " + chest + ", waist " + waist + ", inside leg " + leg + ". Their fitting at a cutting table this dive will be made exactly to measure.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -475,7 +476,7 @@ namespace OpenSeas
                 if (done == 0) continue;
                 PitThoughts.Give(p, "OS_PitThought_Stitched");
                 MoteMaker.ThrowText(s.DrawPos, map, "*snip, snip*", 4f);
-                Messages.Message("A shears squid came out of the dark of the drowned tailor's shop to " + p.LabelShort + ", and cut away the torn cloth round " + (done == 1 ? "their wound" : "their wounds") + ", snip, snip, as neatly as a tailor cuts a pattern, and then stitched " + (done == 1 ? "it" : "every one of them") + " shut, small and even, like a seam that is meant to be seen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A shears tailorbird came out of the dark of the drowned tailor's shop to " + p.LabelShort + ", and with its bill cut away the torn cloth round " + (done == 1 ? "their wound" : "their wounds") + ", snip, snip, as neatly as a tailor cuts a pattern, and then stitched " + (done == 1 ? "it" : "every one of them") + " shut, small and even, like a seam that is meant to be seen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -494,11 +495,11 @@ namespace OpenSeas
                 mem.thimbled.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Thimble");
                 MoteMaker.ThrowText(s.DrawPos, map, "*ting*", 3f);
-                Messages.Message("A thimble snail crept up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble off its back, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it. The needle shark knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A thimble chinchilla hopped up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble out of its fur, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it. The needle hornet knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // ---------------------------------------------------------------- the bolt whale unrolling (round 908)
+        // ---------------------------------------------------------------- the bolt merino unrolling (round 908)
         static Thing Length()
         {
             foreach (string l in Lengths)
@@ -535,7 +536,7 @@ namespace OpenSeas
                     left.Add((t != null ? t.stackCount + " " + t.def.label + " by " : "nothing by ") + p.LabelShort + " and " + Suit(i) + " hung up for them");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*yard after yard*", 6f);
-                Messages.Message("The bolt whale came slowly between the shelves of the drowned tailor's shop and past " + (near.Count == 1 ? near[0].LabelShort : "them all") + ", and unrolled as it went, yard after yard of it, the way a bolt of cloth goes across a cutting table, and where it had been there was cloth on the floor: " + string.Join("; ", left.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The bolt merino came slowly between the shelves of the drowned tailor's shop and past " + (near.Count == 1 ? near[0].LabelShort : "them all") + ", and its fleece unrolled as it went, yard after yard of it, the way a bolt of cloth goes across a cutting table, and where it had been there was cloth on the floor: " + string.Join("; ", left.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

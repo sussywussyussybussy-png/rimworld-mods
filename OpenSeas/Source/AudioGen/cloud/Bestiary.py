@@ -5147,3 +5147,188 @@ def apothecary_anteater(p, side):
             p.part(ell(s * 0.08, 0.26, 0.03, 0.03), grey, rim=0.02)
             p.eye(s * 0.04, 0.34, 0.011, C('1a1a1a'))
 make('Fish_Pit_ApothecaryWhale', apothecary_anteater, 0.55)
+
+# ------------------------------------------------------------------ redesign 27 (9 Dec): the drowned tailor's shop
+def pin_tenrec(p, side):
+    # a streaked tenrec: a little shrew-faced body striped black and yellow, bristling with fine quills tipped white,
+    # pink, blue and gold like the heads of pins in a pincushion, a long pointed snout; stub feet
+    black, yellow, quill = C('2a2622'), C('e8c030'), C('d8d0c0')
+    heads = [C('ffffff'), C('f080a0'), C('60a0f0'), C('f0c020')]
+    rnd = __import__('random').Random(2701)
+    if side:
+        stubs(p, [(-0.16, 0.22), (0.14, 0.22)], [(-0.08, 0.21), (0.22, 0.21)], C('c8a090'), (0.04, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.3 - e, 0.18 - e, 0, 80), lambda e: tube([(0.2, 0.0), (0.4, 0.02), (0.54, 0.06)], [0.12 - e, 0.07 - e, 0.025 - e])], black,
+               lambda d, p: [p.line([(-0.3, y), (0.3, y - 0.04)], yellow, 18, d) for y in (-0.06, 0.04)])
+        for i in range(26):
+            a = math.pi + 0.15 + i * (math.pi * 0.85) / 26
+            x0, y0 = -0.04 + 0.26 * math.cos(a), 0.04 + 0.15 * math.sin(a)
+            x1, y1 = -0.04 + 0.42 * math.cos(a), 0.04 + 0.3 * math.sin(a)
+            p.line([(x0, y0), (x1, y1)], quill, 6)
+            p.dot(x1, y1, 0.022, heads[i % 4])
+        p.eye(0.36, -0.02, 0.014, C('1a1a1a'))
+        p.dot(0.55, 0.06, 0.016, C('d07080'))
+    else:
+        stubs(p, [(-0.16, -0.16), (0.16, -0.16), (-0.16, 0.12), (0.16, 0.12)], [], C('c8a090'), (0.04, 0.04))
+        merged(p, [lambda e: ell(0, -0.06, 0.18 - e, 0.3 - e, 0, 80), lambda e: tube([(0, 0.2), (0, 0.4), (0, 0.54)], [0.12 - e, 0.07 - e, 0.025 - e])], black,
+               lambda d, p: [p.line([(x, -0.32), (x, 0.24)], yellow, 18, d) for x in (-0.06, 0.06)])
+        for i in range(30):
+            a = rnd.uniform(0, 2 * math.pi)
+            if math.sin(a) > 0.7: continue
+            x0, y0 = 0.14 * math.cos(a), -0.06 + 0.24 * math.sin(a)
+            x1, y1 = 0.3 * math.cos(a), -0.06 + 0.4 * math.sin(a)
+            p.line([(x0, y0), (x1, y1)], quill, 6)
+            p.dot(x1, y1, 0.022, heads[i % 4])
+        for s in (-1, 1): p.eye(s * 0.05, 0.3, 0.013, C('1a1a1a'))
+        p.dot(0, 0.55, 0.016, C('d07080'))
+make('Fish_Pit_PinCrab', pin_tenrec, 0.55)
+
+def tape_measure_bird_of_paradise(p, side):
+    # a bird-of-paradise: small and velvety black with a mustard-yellow cape and an emerald throat, two tail feathers
+    # far longer than the bird, fine pale ribbons barred along their length like a tailor's tape; stub feet
+    black, cape, throat, tape, mark = C('1a1418'), C('e0b030'), C('30b070'), C('f0e4c0'), C('3a3028')
+    if side:
+        for k in range(2):
+            pts = path(lambda u: (-0.2 - 0.56 * u, 0.04 + 0.2 * math.sin(u * 3.0 + k * 0.6) * u + k * 0.06), 16)
+            p.line(pts, tape, 18)
+            for x, y in pts[1::2]: p.line([(x, y - 0.02), (x, y + 0.02)], mark, 5)
+        stubs(p, [(0.0, 0.22)], [(0.08, 0.21)], C('4a4a4a'), (0.03, 0.045))
+        merged(p, [lambda e: ell(-0.02, 0.04, 0.24 - e, 0.15 - e, -0.05, 80), lambda e: ell(0.22, -0.08, 0.1 - e, 0.1 - e)], black)
+        p.part([(0.16, -0.14), (-0.22, -0.04), (-0.1, 0.06), (0.18, -0.02)], cape, rim=0.02)
+        p.part(ell(0.26, 0.0, 0.06, 0.05), throat, rim=0.02)
+        p.part([(0.3, -0.1), (0.42, -0.08), (0.3, -0.05)], C('8a8a8a'), rim=0.015)
+        p.eye(0.25, -0.1, 0.014, C('e0e0e0'))
+    else:
+        for s in (-1, 1):
+            pts = path(lambda u: (s * (0.03 + 0.22 * math.sin(u * 2.6) * u), -0.2 - 0.66 * u), 16)
+            p.line(pts, tape, 18)
+            for x, y in pts[1::2]: p.line([(x - 0.02, y), (x + 0.02, y)], mark, 5)
+        merged(p, [lambda e: ell(0, 0.0, 0.15 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.24, 0.09 - e, 0.09 - e)], black)
+        p.part([(-0.17, 0.12), (0.17, 0.12), (0.12, -0.16), (-0.12, -0.16)], cape, rim=0.02)
+        p.part([(-0.02, 0.32), (0, 0.42), (0.02, 0.32)], C('8a8a8a'), rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.05, 0.27, 0.012, C('e0e0e0'))
+make('Fish_Pit_TapeJelly', tape_measure_bird_of_paradise, 0.6)
+
+def thimble_chinchilla(p, side):
+    # a chinchilla: round and very soft, silver-grey with a pale belly, great round ears, long whiskers, a bushy tail
+    # curled up behind, bright black eyes; a silver thimble or two tucked in its fur; stub feet
+    grey, pale, ear, thim, dimple = C('a8acb4'), C('eceef0'), C('c8b8c0'), C('d0d4da'), C('8a8e96')
+    def thimble(x, y, d=None):
+        p.part([(x - 0.045, y + 0.04), (x - 0.035, y - 0.04), (x + 0.035, y - 0.04), (x + 0.045, y + 0.04)], thim,
+               lambda dd, p: [p.dot(x + i * 0.02, y + j * 0.025, 0.007, dimple, dd) for i in (-1, 0, 1) for j in (-1, 0, 1)], rim=0.015)
+    if side:
+        p.part(tube(path(lambda u: (-0.3 - 0.2 * math.sin(u * 2.2), 0.06 - 0.3 * u), 10), taper(10, 0.07, 0.09)), grey, rim=0.03)
+        stubs(p, [(-0.12, 0.24), (0.12, 0.24)], [(-0.04, 0.23), (0.2, 0.23)], C('c8b8b0'), (0.035, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.28 - e, 0.22 - e, 0, 80), lambda e: ell(0.24, -0.04, 0.15 - e, 0.14 - e)], grey,
+               lambda d, p: p.line([(-0.18, 0.18), (0.16, 0.18)], pale, 30, d))
+        p.part(ell(0.18, -0.24, 0.08, 0.1, 0.2), grey, lambda d, p: p.dot(0.18, -0.24, 0.05, ear, d), rim=0.03)
+        for k in range(3): p.line([(0.36, 0.0), (0.54, -0.06 + k * 0.05)], C('eeeeee'), 3)
+        p.eye(0.3, -0.06, 0.024, C('101010'))
+        thimble(-0.12, -0.12)
+    else:
+        p.part(tube(path(lambda u: (0.1 * math.sin(u * 3), -0.24 - 0.34 * u), 10), taper(10, 0.07, 0.09)), grey, rim=0.03)
+        stubs(p, [(-0.16, -0.12), (0.16, -0.12), (-0.16, 0.12), (0.16, 0.12)], [], C('c8b8b0'), (0.04, 0.035))
+        merged(p, [lambda e: ell(0, -0.02, 0.22 - e, 0.26 - e, 0, 80), lambda e: ell(0, 0.24, 0.14 - e, 0.13 - e)], grey)
+        for s in (-1, 1):
+            p.part(ell(s * 0.14, 0.32, 0.08, 0.09, -s * 0.3), grey, lambda d, p, s=s: p.dot(s * 0.14, 0.32, 0.05, ear, d), rim=0.03)
+            for k in range(3): p.line([(s * 0.04, 0.36), (s * 0.24, 0.34 + k * 0.04)], C('eeeeee'), 3)
+            p.eye(s * 0.07, 0.3, 0.02, C('101010'))
+        thimble(0.06, -0.06)
+make('Fish_Pit_ThimbleSnail', thimble_chinchilla, 0.6)
+
+def shears_tailorbird(p, side):
+    # a tailorbird: a little olive-green bird with a rust-red cap, a pale throat, a tail cocked straight up, and a long
+    # fine bill that opens like a pair of shears; a white thread trailing from it; stub feet
+    olive, cap, throat, bill, thread = C('7a9a40'), C('c85a28'), C('f0ece0'), C('6a6050'), C('f8f8f8')
+    if side:
+        p.part([(-0.24, -0.02), (-0.34, -0.5), (-0.24, -0.52), (-0.16, -0.04)], olive, rim=0.03)
+        stubs(p, [(0.0, 0.24)], [(0.08, 0.23)], C('c8a888'), (0.03, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.24 - e, 0.16 - e, -0.1, 80), lambda e: ell(0.2, -0.08, 0.11 - e, 0.1 - e)], olive,
+               lambda d, p: p.line([(-0.1, 0.12), (0.2, 0.06)], throat, 30, d))
+        p.part(ell(0.2, -0.16, 0.08, 0.04, -0.1), cap, rim=0.02)
+        p.line([(0.3, -0.1), (0.56, -0.14)], bill, 10); p.line([(0.3, -0.07), (0.54, -0.04)], bill, 10)
+        p.line(path(lambda u: (0.56 - 0.1 * u, -0.14 + 0.36 * u + 0.05 * math.sin(u * 8)), 12), thread, 4)
+        p.eye(0.23, -0.1, 0.014, C('1a1a1a'))
+    else:
+        p.part([(-0.05, -0.2), (-0.06, -0.58), (0.06, -0.58), (0.05, -0.2)], olive, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.02, 0.15 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.24, 0.09 - e, 0.09 - e)], olive)
+        p.part(ell(0, 0.26, 0.05, 0.07), cap, rim=0.02)
+        for s in (-1, 1): p.line([(s * 0.01, 0.32), (s * 0.05, 0.6)], bill, 10)
+        p.line(path(lambda u: (0.05 + 0.3 * u, 0.6 - 0.3 * u + 0.04 * math.sin(u * 8)), 12), thread, 4)
+        for s in (-1, 1): p.eye(s * 0.05, 0.26, 0.012, C('1a1a1a'))
+make('Fish_Pit_ShearsSquid', shears_tailorbird, 0.55)
+
+def chalk_platypus(p, side):
+    # a platypus: pale chalk-grey with a cream belly, a flat broad paddle tail, a flat wedge of a bill like a piece of
+    # tailor's chalk, blue-grey and dusty at the edge, small eyes; webbed stub feet; a chalk line trailing behind
+    fur, belly, bill, dust, line = C('b8b0a8'), C('eee4d4'), C('7a8a9a'), C('c8d4e0'), C('f4f6f8')
+    if side:
+        p.line([(-0.86, 0.26), (0.5, 0.26)], line, 12)
+        p.part(ell(-0.5, 0.08, 0.2, 0.06, 0.1), fur, rim=0.03)
+        stubs(p, [(-0.2, 0.2), (0.16, 0.2)], [(-0.12, 0.19), (0.24, 0.19)], C('5a5a5a'), (0.06, 0.035))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.34 - e, 0.15 - e, 0, 80), lambda e: ell(0.3, 0.02, 0.12 - e, 0.11 - e)], fur,
+               lambda d, p: p.line([(-0.3, 0.14), (0.2, 0.14)], belly, 24, d))
+        p.part([(0.38, -0.02), (0.68, 0.02), (0.7, 0.1), (0.38, 0.1)], bill, lambda d, p: p.line([(0.66, 0.0), (0.68, 0.1)], dust, 12, d), rim=0.02)
+        p.eye(0.34, -0.02, 0.014, C('1a1a1a'))
+    else:
+        p.line([(0.0, -0.86), (0.0, 0.0)], line, 12)
+        p.part(ell(0, -0.52, 0.13, 0.2), fur, rim=0.03)
+        stubs(p, [(-0.2, -0.18), (0.2, -0.18), (-0.2, 0.14), (0.2, 0.14)], [], C('5a5a5a'), (0.06, 0.045))
+        merged(p, [lambda e: ell(0, -0.04, 0.18 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.3, 0.12 - e, 0.11 - e)], fur)
+        p.part([(-0.08, 0.38), (-0.12, 0.66), (0.12, 0.66), (0.08, 0.38)], bill, lambda d, p: p.line([(-0.11, 0.64), (0.11, 0.64)], dust, 12, d), rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.07, 0.32, 0.012, C('1a1a1a'))
+make('Fish_Pit_ChalkCuttle', chalk_platypus, 0.55)
+
+def needle_hornet(p, side):
+    # a hornet as big as a dog: body banded silver and thread-red, smoky wings, great dark eyes, strong jaws, and a
+    # sting drawn out long and fine as a darning needle with an eye at its root; stub legs
+    silver, red, wing, eyec, needle = C('c0c8d0'), C('b02a2a'), C('a8b0c0', 150), C('2a1a1a'), C('e8ecf0')
+    if side:
+        for k, a in enumerate((-0.4, -0.7)): p.part(ell(-0.08 - k * 0.1, -0.24, 0.3, 0.08, a), wing, rim=0.02)
+        p.line([(-0.6, 0.12), (-0.88, 0.2)], needle, 8)
+        p.part(ell(-0.6, 0.12, 0.025, 0.018), C('1a1a1a'), rim=0.0)
+        stubs(p, [(-0.02, 0.14), (0.14, 0.14), (0.24, 0.12)], [(0.06, 0.13)], red, (0.03, 0.05))
+        p.part(ell(-0.34, 0.06, 0.28, 0.14, 0.15), silver, lambda d, p: [p.line([(x, -0.08), (x - 0.04, 0.2)], red, 30, d) for x in (-0.46, -0.3, -0.14)], rim=0.03)
+        p.part(ell(0.08, 0.0, 0.12, 0.1), red, rim=0.03)
+        p.part(ell(0.28, -0.02, 0.1, 0.1), silver, rim=0.03)
+        p.part(ell(0.3, -0.04, 0.05, 0.07), eyec, rim=0.01)
+        p.line([(0.36, 0.06), (0.42, 0.1)], C('3a2a20'), 10)
+        p.line([(0.3, -0.12), (0.44, -0.28)], C('3a3a3a'), 6)
+    else:
+        for s in (-1, 1):
+            for k, a in enumerate((0.3, 0.55)): p.part(ell(s * 0.26, 0.04 - k * 0.12, 0.26, 0.08, s * a), wing, rim=0.02)
+        p.line([(0, -0.56), (0, -0.86)], needle, 8)
+        stubs(p, [(-0.12, 0.02), (0.12, 0.02), (-0.12, 0.14), (0.12, 0.14)], [], red, (0.05, 0.03))
+        p.part(ell(0, -0.3, 0.14, 0.28), silver, lambda d, p: [p.line([(-0.14, y), (0.14, y)], red, 30, d) for y in (-0.44, -0.3, -0.16)], rim=0.03)
+        p.part(ell(0, 0.08, 0.1, 0.12), red, rim=0.03)
+        p.part(ell(0, 0.28, 0.1, 0.09), silver, rim=0.03)
+        for s in (-1, 1):
+            p.part(ell(s * 0.07, 0.3, 0.04, 0.06), eyec, rim=0.01)
+            p.line([(s * 0.04, 0.36), (s * 0.14, 0.52)], C('3a3a3a'), 6)
+make('Fish_Pit_NeedleShark', needle_hornet, 0.55)
+
+def bolt_merino(p, side):
+    # a merino ram as big as a hay cart: a fleece so deep it hangs off it in folds like a bolt of cloth, brown tweed
+    # with a faint herringbone, a length of it unrolling off the back onto the floor, a pale face, great curling
+    # horns; stub legs
+    tweed, fold, herring, face, horn = C('8a6a48'), C('6a5038'), C('a8886a'), C('ece4d4'), C('c8b898')
+    if side:
+        p.part([(-0.42, 0.06), (-0.88, 0.3), (-0.62, 0.34), (-0.3, 0.2)], tweed, lambda d, p: [p.line([(-0.8 + k * 0.08, 0.3), (-0.76 + k * 0.08, 0.24)], herring, 5, d) for k in range(6)], rim=0.03)
+        stubs(p, [(-0.24, 0.3), (0.16, 0.3)], [(-0.16, 0.29), (0.24, 0.29)], C('3a3430'), (0.05, 0.05))
+        def deco(d, p):
+            for k in range(6): p.line([(-0.42, -0.12 + k * 0.07), (0.24, -0.12 + k * 0.07)], fold, 8, d)
+            for x in [-0.4 + k * 0.08 for k in range(9)]:
+                for y in (-0.08, 0.06, 0.18): p.line([(x, y), (x + 0.03, y - 0.03)], herring, 4, d)
+        merged(p, [lambda e: ell(-0.08, 0.04, 0.4 - e, 0.28 - e, 0, 80)], tweed, deco)
+        p.part(ell(0.38, -0.06, 0.12, 0.1, 0.2), face, rim=0.03)
+        p.part(tube(path(lambda u: (0.32 + 0.12 * math.cos(u * 5.2), -0.12 + 0.1 * math.sin(u * 5.2) * (1 - u * 0.4)), 16), taper(16, 0.05, 0.025)), horn, rim=0.02)
+        p.eye(0.42, -0.08, 0.014, C('1a1a1a'))
+    else:
+        p.part([(-0.1, -0.4), (-0.24, -0.88), (0.24, -0.88), (0.1, -0.4)], tweed, lambda d, p: [p.line([(-0.2, y), (0.2, y)], herring, 5, d) for y in (-0.5, -0.62, -0.74, -0.84)], rim=0.03)
+        stubs(p, [(-0.24, -0.2), (0.24, -0.2), (-0.24, 0.16), (0.24, 0.16)], [], C('3a3430'), (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.3 - e, 0.42 - e, 0, 80)], tweed,
+               lambda d, p: [p.line([(x, -0.4), (x, 0.3)], fold, 8, d) for x in (-0.2, -0.1, 0.0, 0.1, 0.2)])
+        p.part(ell(0, 0.44, 0.1, 0.12), face, rim=0.03)
+        for s in (-1, 1):
+            p.part(tube(path(lambda u: (s * (0.12 + 0.1 * math.sin(u * 4.6)), 0.4 + 0.12 * math.cos(u * 4.6)), 14), taper(14, 0.05, 0.025)), horn, rim=0.02)
+            p.eye(s * 0.05, 0.48, 0.012, C('1a1a1a'))
+make('Fish_Pit_BoltWhale', bolt_merino, 0.55)

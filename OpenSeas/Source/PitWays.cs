@@ -235,6 +235,13 @@ namespace OpenSeas
             { "Fish_Pit_LeechSquid", Curious },              // a mongoose comes to look at anyone new
             { "Fish_Pit_PestleCuttle", Alarm },              // a kiwi shrieks
             { "Fish_Pit_PoisonShark", Venom },               // a komodo's bite is venomous
+            // the drowned tailor's shop (redesign 27)
+            { "Fish_Pit_PinCrab", Spines },                  // a tenrec is all pins
+            { "Fish_Pit_TapeJelly", Dazzle },                // a bird-of-paradise flares its cape
+            { "Fish_Pit_ThimbleSnail", Shed },               // a chinchilla leaves a handful of fur
+            { "Fish_Pit_ShearsSquid", Mend },                // tailorbirds stitch each other's hurts
+            { "Fish_Pit_ChalkCuttle", Venom },               // a platypus's spur
+            { "Fish_Pit_NeedleShark", Numb },                // a hornet's sting numbs
         };
 
         public static int Of(Thing t)

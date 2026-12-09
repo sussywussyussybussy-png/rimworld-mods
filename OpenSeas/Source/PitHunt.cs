@@ -347,7 +347,7 @@ namespace OpenSeas
                     if (PitParlour.Floating(d, map)) continue;              // floating on the fizz of a float (round 878)
                     if (PitBarber.Slippery(d, f, map)) continue;            // too slippery with lather to catch hold of (round 883)
                     if (PitChemist.Blunted(f, map)) continue;               // its teeth ground down by a pestle kiwi (round 892)
-                    if (PitTailor.Chalked(d, map)) continue;                // inside a chalk cuttle's line (round 901)
+                    if (PitTailor.Chalked(d, map)) continue;                // inside a chalk platypus's line (round 901)
                     if (PitTailor.Thimbled(d, f, map)) continue;            // a needle cannot get through a thimble (round 907)
                     if (PitExchange.OnHold(f, map)) continue;               // holding the line for a dial squid (round 922)
                     if (PitExchange.Engaged(d, map)) continue;              // the diver's line is engaged (round 927)

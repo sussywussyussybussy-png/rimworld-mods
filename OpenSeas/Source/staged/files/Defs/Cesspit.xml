@@ -11349,8 +11349,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PinCrab</defName>
-    <label>pin crab</label>
-    <description>A small round crab with a shell as red and plump as a pincushion, stuck all over with pin heads, white and pink and blue and gold, that potters about under the cutting tables of the drowned tailor's shop by day and picks up whatever has been dropped.\n\nFound nowhere but the cesspit. Sweet, with a little give, like a pincushion. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <label>pin tenrec</label>
+    <description>A tenrec, a little shrew-faced thing striped black and yellow, bristling all over with fine quills tipped white and pink and blue and gold like the heads of pins in a pincushion, that potters about under the cutting tables of the drowned tailor's shop by day in little bands and picks up whatever has been dropped. When something hunts there, they run in together under it and pin its shadow to the floor at the edges with quills off their backs. Grab one and you are full of pins.\n\nFound nowhere but the cesspit. Sweet, once you have got the quills out. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PinCrab</texPath>
     </graphicData>
@@ -11361,8 +11361,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TapeJelly</defName>
-    <label>tape-measure jelly</label>
-    <description>A round mustard-yellow jelly trailing long fine pale tentacles marked off along their length like a tailor's tape, that drifts about the drowned tailor's shop by day and lays them gently across whoever passes.\n\nFound nowhere but the cesspit. Light, and it comes in neat lengths. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <label>tape-measure bird-of-paradise</label>
+    <description>A bird-of-paradise, small and velvety black with a mustard-yellow cape and an emerald throat, that trails two tail feathers longer than a man is tall, fine pale ribbons marked off in little dark bars along their length exactly like a tailor's tape, and flutters about the drowned tailor's shop by day laying them gently across whoever passes, chest and waist and inside leg. Startle one and it flares its cape and throat at you, a blaze of yellow and green, and is gone while you blink.\n\nFound nowhere but the cesspit. Light, and it comes in neat lengths. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TapeJelly</texPath>
     </graphicData>
@@ -11373,8 +11373,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThimbleSnail</defName>
-    <label>thimble snail</label>
-    <description>A little snail with a silver-grey shell as hard and as dimpled as a thimble, that creeps along the edges of the cutting tables of the drowned tailor's shop by day, and rings faintly when it bumps into the shears.\n\nFound nowhere but the cesspit. Tender, once you get it out of its thimble. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <label>thimble chinchilla</label>
+    <description>A chinchilla, round and very soft, silver-grey as a thimble, with great round ears, long whiskers and a bushy tail, that hops along the edges of the cutting tables of the drowned tailor's shop by day, and keeps thimbles tucked away in its thick fur, which ring faintly when it bumps into the shears. It gives one to a diver now and then, a hard silver-grey one, dimpled all over. Grab one and you are left with a handful of fur and no chinchilla.\n\nFound nowhere but the cesspit. Tender and mild. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThimbleSnail</texPath>
     </graphicData>
@@ -11385,8 +11385,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShearsSquid</defName>
-    <label>shears squid</label>
-    <description>A steel-grey squid whose two long arms close on each other with a soft snip like a pair of tailor's shears, that comes out at night in the drowned tailor's shop and cuts along lines that nobody else can see.\n\nFound nowhere but the cesspit. Firm; cut it on the bias. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <label>shears tailorbird</label>
+    <description>A tailorbird, a little olive-green bird with a rust-red cap, a pale throat and a tail cocked straight up, and a long fine bill that opens and shuts with a soft snip like a pair of tailor's shears, that comes out at night in the drowned tailor's shop and cuts along lines nobody else can see, and sews: tailorbirds stitch their nests together with thread through holes they make with their bills. It will stitch a diver's wound shut the same way. They stitch each other's hurts, too.\n\nFound nowhere but the cesspit. Small and fine; cut it on the bias. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShearsSquid</texPath>
     </graphicData>
@@ -11397,8 +11397,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChalkCuttle</defName>
-    <label>chalk cuttle</label>
-    <description>A pale cuttlefish, white with bands of tailor's-chalk blue, that comes out at night in the drowned tailor's shop and drags its fins across the floor and the cloth, leaving long clean chalk lines behind it.\n\nFound nowhere but the cesspit. Clean and firm, and a little dusty. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <label>chalk platypus</label>
+    <description>A platypus, pale chalk-grey with a cream belly and a flat broad tail, with a bill like a flat wedge of tailor's chalk, blue-grey and dusty at the edge, that comes out at night in the drowned tailor's shop and pushes its bill along the floor and the cloth, leaving long clean chalk lines behind it. It will go round a diver once and leave them in a chalk circle that nothing hunting will cross. The males have a spur on each back foot, and it is venomous.\n\nFound nowhere but the cesspit. Clean and firm, and a little dusty. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChalkCuttle</texPath>
     </graphicData>
@@ -11409,8 +11409,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NeedleShark</defName>
-    <label>needle shark</label>
-    <description>A long silver shark with a pale belly and a snout drawn out as fine as a needle, its fins tipped thread-red, that hunts the drowned tailor's shop at night along the seams of the floor.\n\nFound nowhere but the cesspit. Firm and fine-grained; it keeps well. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
+    <label>needle hornet</label>
+    <description>A hornet grown as big as a dog, its body banded silver and thread-red, its wings smoky, with great dark eyes and a sting drawn out as fine and long as a darning needle, that hunts the drowned tailor's shop at night along the seams of the floor, droning. It knows a thimble when it sees one: a needle cannot get through a thimble, and it will not go after a diver who has one. Its sting numbs whatever it goes into.\n\nFound nowhere but the cesspit. Firm and fine-grained; it keeps well. Found nowhere but the drowned tailor's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeedleShark</texPath>
     </graphicData>
@@ -11421,8 +11421,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BoltWhale</defName>
-    <label>bolt whale</label>
-    <description>A vast whale the colour of brown tweed, mottled in a faint herringbone all over, very rarely in the drowned tailor's shop, which swims slowly between the shelves as if it were unrolling, yard after yard of it.\n\nFound nowhere but the cesspit. Tender, and there is a great deal of it. Found nowhere but the drowned tailor's shop, very rarely, below the unbottom.</description>
+    <label>bolt merino</label>
+    <description>A merino ram as big as a hay cart, with great curling horns and a fleece so deep and so fine, brown and woven over in a faint herringbone like tweed, that it hangs off it in folds like a bolt of cloth, very rarely in the drowned tailor's shop, going slowly between the shelves; and as it goes its fleece unrolls, yard after yard of it, and is left on the floor in lengths.\n\nFound nowhere but the cesspit. Tender, and there is a great deal of it. Found nowhere but the drowned tailor's shop, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoltWhale</texPath>
     </graphicData>
@@ -21116,7 +21116,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Tailor</li>
     </genSteps>
   </MapGeneratorDef>
-  <!-- round 901: a chalk cuttle's line (PitTailor) -->
+  <!-- round 901: a chalk platypus's line (PitTailor) -->
   <ThoughtDef>
     <defName>OS_PitThought_ChalkLine</defName>
     <durationDays>1</durationDays>
@@ -21124,12 +21124,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>inside the chalk line</label>
-        <description>A cuttlefish drew a tailor's chalk line round me on the floor of a drowned shop, and the thing that was hunting me stopped at it as if it were a wall. I have never felt so safe standing still.</description>
+        <description>A platypus drew a tailor's chalk line round me on the floor of a drowned shop with its bill, and the thing that was hunting me stopped at it as if it were a wall. I have never felt so safe standing still.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 903: measured by a tape-measure jelly (PitTailor) -->
+  <!-- round 903: measured by a tape-measure bird-of-paradise (PitTailor) -->
   <ThoughtDef>
     <defName>OS_PitThought_Measured</defName>
     <durationDays>1</durationDays>
@@ -21137,7 +21137,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>measured</label>
-        <description>A jellyfish took my measurements with its tapes and something wrote them on the floor in chalk. It is nice to be taken seriously by a tailor, even a drowned one.</description>
+        <description>A bird took my measurements with its long tail-tapes and something wrote them on the floor in chalk. It is nice to be taken seriously by a tailor, even a drowned one.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -21184,7 +21184,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 906: stitched up by a shears squid (PitTailor) -->
+  <!-- round 906: stitched up by a shears tailorbird (PitTailor) -->
   <ThoughtDef>
     <defName>OS_PitThought_Stitched</defName>
     <durationDays>2</durationDays>
@@ -21192,12 +21192,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>stitched like a seam</label>
-        <description>A squid with arms like shears cut away the torn cloth and stitched me shut in a drowned tailor's shop, small and even, the way you'd finish a good coat. It's the neatest anybody has ever been with me.</description>
+        <description>A little bird with a bill like shears cut away the torn cloth and stitched me shut in a drowned tailor's shop, small and even, the way you'd finish a good coat. It's the neatest anybody has ever been with me.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 907: a thimble from a thimble snail (PitTailor) -->
+  <!-- round 907: a thimble from a thimble chinchilla (PitTailor) -->
   <ThoughtDef>
     <defName>OS_PitThought_Thimble</defName>
     <durationDays>1</durationDays>
@@ -21205,12 +21205,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a thimble</label>
-        <description>A snail gave me a thimble off its back in a drowned tailor's shop, and it fits my finger exactly. The shark with the needle nose took one look at it and went the other way.</description>
+        <description>A chinchilla gave me a thimble out of its fur in a drowned tailor's shop, and it fits my finger exactly. The hornet with the needle sting took one look at it and went the other way.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 908: the bolt whale unrolling (PitTailor) -->
+  <!-- round 908: the bolt merino unrolling (PitTailor) -->
   <ThoughtDef>
     <defName>OS_PitThought_Unrolled</defName>
     <durationDays>3</durationDays>
@@ -21218,7 +21218,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>yard after yard</label>
-        <description>A whale the colour of tweed swam past me in a drowned tailor's shop and unrolled as it went, like a bolt of cloth, and left a length of it at my feet. Somewhere in the shop a suit was hung up for me.</description>
+        <description>A great ram with a fleece like tweed went past me in a drowned tailor's shop and its fleece unrolled as it went, like a bolt of cloth, and left a length of it at my feet. Somewhere in the shop a suit was hung up for me.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

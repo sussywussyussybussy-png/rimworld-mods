@@ -19,7 +19,7 @@
 //    stunned for ShooStun ticks, and the diver is tucked in (OS_PitThought_TuckedIn, +2).
 //  - BOUND UP (round 983). A bandage jelly within BandageReach of a diver who is bleeding, once a dive each diver
 //    (boundUp), winds its long pale ribbons round the place, firm, like a field dressing: OS_PitBandaged for a while,
-//    bleeding halved and pain halved, so they can keep going. It does not tend the wound (the tailor's shears squid
+//    bleeding halved and pain halved, so they can keep going. It does not tend the wound (the tailor's shears tailorbird
 //    does that, round 906); it only holds them together until they are home.
 //  - OFF DUTY (round 984). A thermometer snail within ThermoReach of a diver, once a dive (offDutyAt, -1 until then),
 //    climbs the chart at the foot of the nearest bed and reads the night's temperatures off it, every one taken at the

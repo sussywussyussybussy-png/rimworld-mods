@@ -437,16 +437,16 @@ namespace OpenSeas
         public List<int> crashUsed = new List<int>();                           // round 911: cymbal cuttles that have crashed, this dive
         public Dictionary<int, int> fittingNear = new Dictionary<int, int>();   // round 900: diver -> looks at a cutting table
         public List<int> fittedFor = new List<int>();                           // divers given a fitting, this dive
-        public List<int> chalkUsed = new List<int>();                           // round 901: chalk cuttles that have drawn a line, this dive
+        public List<int> chalkUsed = new List<int>();                           // round 901: chalk platypuses that have drawn a line, this dive
         public Dictionary<int, int> chalkAt = new Dictionary<int, int>();       // round 901: diver -> the cell index in the middle of their chalk circle
         public Dictionary<int, int> chalkUntil = new Dictionary<int, int>();    // round 901: diver -> chalked until (tick)
         public Dictionary<int, int> mirrorUntil = new Dictionary<int, int>();   // round 905: diver -> three of them in the fitting-room mirror until (tick)
-        public bool boltUnrolled;                                               // round 908: the bolt whale has unrolled, this dive
-        public List<int> thimbled = new List<int>();                            // round 907: divers given a thimble by a thimble snail, this dive
-        public List<int> stitchedUp = new List<int>();                          // round 906: divers a shears squid has stitched, this dive
+        public bool boltUnrolled;                                               // round 908: the bolt merino has unrolled, this dive
+        public List<int> thimbled = new List<int>();                            // round 907: divers given a thimble by a thimble chinchilla, this dive
+        public List<int> stitchedUp = new List<int>();                          // round 906: divers a shears tailorbird has stitched, this dive
         public bool dummiesSet;                                                 // round 904: the tailor's dummies have been stood out, this dive
-        public List<int> tapeMeasured = new List<int>();                        // round 903: divers a tape-measure jelly has measured, this dive
-        public List<int> pinnedDown = new List<int>();                          // round 902: hunters pin crabs have pinned by the shadow, this dive
+        public List<int> tapeMeasured = new List<int>();                        // round 903: divers a tape-measure bird-of-paradise has measured, this dive
+        public List<int> pinnedDown = new List<int>();                          // round 902: hunters pin tenrecs have pinned by the shadow, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service pangolin has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
