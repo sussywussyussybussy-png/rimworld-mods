@@ -7,6 +7,10 @@
 //  - WINDING A TOY (round 820). A diver who stands at a shelf (within Reach) ShelfLooks looks takes down a tin toy and
 //    winds it, once a dive each (toyWound): one of Toys, one the colony has not wound if any (PitLog.toysWound). It does
 //    what it does, in a message; "wound a tin toy" (OS_PitThought_WoundAToy, +3) and ToyJoy recreation.
+//  - THE ROCKING HORSE (round 821). At the start of a dive a rocking horse (OS_PitFeature_RockingHorse, new art) is
+//    stood in the window, by a wall (horsePlaced); it rocks by itself. A diver who stands at it HorseLooks looks gets on
+//    and rides it, once a dive each (horseRidden): it takes them somewhere, one of Rides, and brings them back, a day
+//    older or a day younger (biological age, AgeShift ticks, even odds). OS_PitThought_RockingHorse (+4) and recreation.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -20,6 +24,25 @@ namespace OpenSeas
         public const string Key = "Toyshop", ShelfDef = "OS_PitFeature_ToyShelf", Boards = "OS_PitToyshopBoards", SealDef = "Fish_Pit_TeddySeal";
         public const float Reach = 1.5f, ToyJoy = 0.25f;
         public const int ShelfLooks = 2;
+        public const string HorseDef = "OS_PitFeature_RockingHorse";
+        public const int HorseLooks = 2, AgeShift = 60000;
+
+        // Where the rocking horse goes when a diver rides it.
+        public static readonly string[] Rides =
+        {
+            "over a green hill on a summer afternoon that never ended, and down the other side, and back",
+            "along a beach at low tide with the sea a long way out, and gulls, and a dog running alongside barking",
+            "through a fair at night, all the lights, under the strings of bulbs, past the carousel, which was empty, and turning",
+            "into a nursery somewhere, where a child was asleep, and round the bed once, very quietly, and out of the window",
+            "across the colony, just above the roofs, in the dark, and everyone down there asleep, and the lamps lit",
+            "up, and up, through the water and out of the top of the cesspit, into the sky, among the stars, and down again",
+            "through a snowy wood on a Christmas Eve, with bells somewhere, and smoke from a chimney",
+            "round and round a field of buttercups, as fast as it could go, which was very fast, laughing",
+            "to the edge of the map of the world, where the drawings of sea monsters were, and they waved",
+            "along a long road at dusk to a house with one window lit, and stopped at the gate, and turned round",
+            "into a picture in a book, an old one, and out again, with the smell of the pages still on them",
+            "nowhere at all, just back and forth, back and forth, in the window, and it was the best ride of all",
+        };
 
         // The tin toys on the drowned toyshop's shelves: "the toy|what it does when it is wound".
         public static readonly string[] Toys =
@@ -52,6 +75,7 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShelfDef);
             if (def == null) return;
+            Horse(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -88,6 +112,67 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_WoundAToy");
             MoteMaker.ThrowText(shelf.DrawPos, map, "*whirr*", 4f);
             Messages.Message(p.LabelShort + " took down " + Toy(t) + " from a shelf in the drowned toyshop and wound it, the key stiff and then easy, and put it down, and it " + Does(t) + "." + (isNew ? " (" + log.toysWound.Count + " of " + Toys.Length + " toys wound.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the rocking horse (round 821)
+        static void Horse(Map map, PitMapMemory mem)
+        {
+            ThingDef hd = DefDatabase<ThingDef>.GetNamedSilentFail(HorseDef);
+            if (hd == null) return;
+            if (!mem.horsePlaced)
+            {
+                mem.horsePlaced = true;
+                for (int tries = 0; tries < 400; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || !ByWall(c, map)) continue;
+                    GenSpawn.Spawn(hd, c, map);
+                    break;
+                }
+                return;
+            }
+            List<Thing> horses = map.listerThings.ThingsOfDef(hd);
+            if (horses.Count == 0) return;
+            if (Rand.Chance(0.05f)) MoteMaker.ThrowText(horses[0].DrawPos, map, "*creak... creak...*", 3f);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.horseRidden.Contains(p.thingIDNumber)) continue;
+                Thing h = Near(horses, p.Position, Reach);
+                if (h == null) { mem.horseNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.horseNear.TryGetValue(p.thingIDNumber, out n);
+                mem.horseNear[p.thingIDNumber] = ++n;
+                if (n < HorseLooks) continue;
+                mem.horseNear.Remove(p.thingIDNumber);
+                mem.horseRidden.Add(p.thingIDNumber);
+                Ride(p, h, map);
+            }
+        }
+
+        static void Ride(Pawn p, Thing horse, Map map)
+        {
+            string where = Rides.RandomElement();
+            bool older = Rand.Bool;
+            string age = "";
+            if (p.ageTracker != null)
+            {
+                if (older) { p.ageTracker.AgeBiologicalTicks += AgeShift; age = " a day older"; }
+                else if (p.ageTracker.AgeBiologicalTicks > AgeShift * 2) { p.ageTracker.AgeBiologicalTicks -= AgeShift; age = " a day younger"; }
+            }
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(ToyJoy, JoyKindDefOf.Meditative);
+            PitThoughts.Give(p, "OS_PitThought_RockingHorse");
+            MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
+            Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static bool ByWall(IntVec3 c, Map map)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 n = c + GenAdj.CardinalDirections[i];
+                if (n.InBounds(map) && !n.Walkable(map)) return true;
+            }
+            return false;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

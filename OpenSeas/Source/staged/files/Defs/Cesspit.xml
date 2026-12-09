@@ -16542,6 +16542,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 821: the drowned toyshop's rocking horse (PitToyshop) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RockingHorse</defName>
+    <label>rocking horse</label>
+    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, stood in the window of the drowned toyshop, rocking, very slowly, by itself, creak, creak.\n\nA diver who stands at it a moment gets on, and it takes them somewhere, and brings them back, a day older or a day younger.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RockingHorse</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RockingHorse</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rode the rocking horse</label>
+        <description>I got on the rocking horse in the window of the drowned toyshop and it took me somewhere. I don't know how. I was far too big for it. I'd like to go back.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_WoundAToy</defName>
     <durationDays>2</durationDays>

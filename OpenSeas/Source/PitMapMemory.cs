@@ -141,6 +141,9 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public bool horsePlaced;                                                // round 821: the rocking horse stood in the toyshop window, this dive
+        public Dictionary<int, int> horseNear = new Dictionary<int, int>();   // diver -> looks at the rocking horse
+        public List<int> horseRidden = new List<int>();                         // divers who rode it, this dive
         public Dictionary<int, int> shelfNear = new Dictionary<int, int>();   // round 820: diver -> looks at a toy shelf
         public List<int> toyWound = new List<int>();                            // divers who have wound a tin toy, this dive
         public bool newsreel;                                                   // round 817: the newsreel has played, this dive
@@ -458,6 +461,11 @@ namespace OpenSeas
             Scribe_Collections.Look(ref shelfNear, "osShelfNear", LookMode.Value, LookMode.Value);
             if (shelfNear == null) shelfNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref toyWound, "osToyWound", LookMode.Value);
+            Scribe_Values.Look(ref horsePlaced, "osHorsePlaced", false);
+            Scribe_Collections.Look(ref horseNear, "osHorseNear", LookMode.Value, LookMode.Value);
+            if (horseNear == null) horseNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref horseRidden, "osHorseRidden", LookMode.Value);
+            if (horseRidden == null) horseRidden = new List<int>();
             if (toyWound == null) toyWound = new List<int>();
             if (popcorn == null) popcorn = new List<int>();
             if (whaleWatched == null) whaleWatched = new List<int>();

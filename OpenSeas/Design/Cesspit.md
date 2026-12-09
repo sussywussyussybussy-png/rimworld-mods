@@ -175,7 +175,7 @@ What it means for the build:
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; still to come: a rocking horse that rocks by itself, a dolls' house with lights on inside).
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; still to come: a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -868,6 +868,9 @@ What it means for the build:
 - The rocking horse in the window rocks by itself; a diver who gets on rides it somewhere, for an hour, and comes back older or younger by a day.
 - The dolls' house with its lights on: someone small at the window; a diver who looks in sees the colony's own rooms in miniature, and something moved in one of them.
 - The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
+- The dolls' house with its lights on: someone small at the window; a diver who looks in sees the colony's own rooms in miniature, and something moved in one of them.
+- The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
+- Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
 
 ## Done
 
@@ -2387,3 +2390,8 @@ From then on nothing hunts in the drowned cinema (PitCinema.TheEnd, a map-wide h
 The drowned toyshop (PitToyshop.cs), a new stratum below the unbottom: honey-coloured toyshop boards (OS_PitToyshopBoards), tall shelves of tin toys still very slowly going (OS_PitFeature_ToyShelf, new art in three variants: a robot, a drum, a clockwork mouse, a red bus, a spinning top), a PitBiome with its day and night rosters, the teddy seal as its rare visitor, GenStep and MapGenerator OS_CesspitLayer9_Toyshop, and the tick hook in PitHunt (ErrorOnce 81224173).
 Winding a toy: a diver who stands at a shelf for two looks takes down a tin toy and winds it, once a dive each; one of 16 Toys, one the colony has not wound if any (PitLog.toysWound). Each does something no toy does (says your name, fetches a coin, walks off the shelf into the dark). "Wound a tin toy" (+3) and recreation. Memory: mem.shelfNear, mem.toyWound (renamed from wound, which the drowned clockworks already use).
 Seven creatures: by day the tin soldier crab, marble jelly and spinning top snail; by night the jack-in-the-box squid, puppet cuttle and nutcracker shark (hunter, sight 3 by day, 7 at night); rare, the teddy seal. Descriptions reworded to match the art.
+
+### Round 821, the rocking horse
+The rocking horse (PitToyshop.Horse): at the start of a toyshop dive a dapple-grey rocking horse on red rockers (OS_PitFeature_RockingHorse, new art in three variants) is stood by a wall, in the window; it creaks now and then, rocking by itself.
+A diver who stands at it for two looks gets on and rides it, once a dive each: it takes them to one of 12 places (a summer hill, a fair at night, over the colony's roofs, up out of the cesspit among the stars...) and brings them back a day older or a day younger in biological age, at even odds.
+"Rode the rocking horse" (OS_PitThought_RockingHorse, +4, three days) and recreation. Memory: mem.horsePlaced, horseNear, horseRidden.
