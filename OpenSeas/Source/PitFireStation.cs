@@ -41,6 +41,16 @@
 //    and the pages of the day book come loose and ride its wake, and every diver on the layer catches one and reads a
 //    rescue, one each, one the colony has not thanked yet if any (the quickest way through the sixteen), and thanks it.
 //    ThankJoy and OS_PitThought_Thanked for each, and each of them is one of the watch now (thankedBy: down the pole).
+//  - THE LAST RESCUE (round 959, the fire station finished). When the colony has thanked all sixteen rescues
+//    (PitLog.rescuesThanked), the next time a diver is on the layer the great alarm bell rings once, softly, and the last
+//    page of the day book writes itself: the last call-out, the night the water came, and this time the book says that
+//    they came back, every one, and hung their helmets on the pegs. Every hunt on the layer ends; every diver there has
+//    their recreation filled; every colonist has OS_PitThought_LastRescue (+6 there, +3 elsewhere); a letter; and the
+//    diver who came in first is given a little brass fire bell, OS_PitHomeFireBell (Building_PitHomeFireBell, new art):
+//    every morning at RollHour it rings the roll call and everyone awake in its room gets OS_PitThought_FireBell (+2),
+//    and whenever there is a fire in the home area it rings by itself, the alarm, no more often than every AlarmGap
+//    ticks. From then on nothing hunts in the fire station (PitFireStation.Closed, in PitHunt).
+//    PitLog.fireStationClosed. ErrorOnce 81224241.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +62,7 @@ namespace OpenSeas
 {
     public static class PitFireStation
     {
+        public const string HomeDef = "OS_PitHomeFireBell";
         public const string Key = "FireStation", EngineDef = "OS_PitFeature_FireEngine", Floor = "OS_PitFireStationTiles", WhaleDef = "Fish_Pit_EngineWhale";
         public const float Reach = 2f, ThankJoy = 0.15f, WhaleReach = 6f;
         public const int EngineLooks = 2;
@@ -101,6 +112,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.fireStationClosed && fin.rescuesThanked.Count >= Rescues.Length) { LastRescue(map, fin); return; }
             if (!mem.engineWhaleSeen) EngineWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(EngineDef);
             if (def == null) return;
@@ -344,6 +357,47 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the last rescue (round 959)
+        static void LastRescue(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.fireStationClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.LastRescue: " + e, 81224241); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastRescue", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last rescue*", 6f);
+            Find.LetterStack.ReceiveLetter("The last rescue", col + " has thanked every rescue in the day book of the drowned fire station now, from the harbourmaster's cat on the gasworks chimney to the whole of Fen Lane, woken and got out door by door, and every one of them has been thanked at last, out loud, by somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the great alarm bell on the wall rang once, softly, not an alarm, and the day book on the running board turned to its last page by itself. The last call-out: the night the water came, when the station went out to it, all of them, and the book did not say whether they came back.\n\nIt says so now, in the same hurried hand. They came back, every one. They got everybody out that night that could be got out, and came back, and hung their helmets on the pegs, and went up to bed.\n\nThe helmets are on the pegs. The engines' brass is bright. The hoses are coiled, and the alarm shark lay down under the bell like a station dog and did not hunt anyone. And on the hook by the bell there was a little brass one, no bigger than a fist, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it rings the roll call; and if ever there is a fire, it rings the alarm.\n\nThe fire station is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.fireStationClosed;
+        }
+
         // ---------------------------------------------------------------- the engine whale (round 958)
         static void EngineWhale(Map map, PitMapMemory mem)
         {
@@ -455,6 +509,71 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A little brass fire bell from the drowned fire station, at home (round 959): every morning at RollHour it rings the
+    // roll call, and everyone awake in its room is glad the watch is on; and whenever there is a fire in the home area it
+    // rings by itself, the alarm, no more often than every AlarmGap ticks.
+    public class Building_PitHomeFireBell : Building
+    {
+        public const int RollHour = 7, AlarmGap = 7500;
+        int lastDay = -1, mornings, alarms, lastAlarm = -99999;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeFireBellDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeFireBellMornings", 0);
+            Scribe_Values.Look(ref alarms, "osHomeFireBellAlarms", 0);
+            Scribe_Values.Look(ref lastAlarm, "osHomeFireBellLastAlarm", -99999);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int now = Find.TickManager.TicksGame;
+                if (now - lastAlarm >= AlarmGap)
+                {
+                    List<Thing> fires = Map.listerThings.ThingsOfDef(ThingDefOf.Fire);
+                    Area home = Map.areaManager.Home;
+                    for (int i = 0; i < fires.Count; i++)
+                    {
+                        if (home == null || !home[fires[i].Position]) continue;
+                        lastAlarm = now;
+                        alarms++;
+                        MoteMaker.ThrowText(DrawPos, Map, "*FIRE! FIRE!*", 6f);
+                        Messages.Message("The little brass fire bell from the drowned fire station rang by itself, the alarm, hard and fast, the way the great bell rang for a call-out: there is a fire.", new LookTargets(fires[i]), MessageTypeDefOf.ThreatSmall, false);
+                        break;
+                    }
+                }
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != RollHour) return;
+                lastDay = day;
+                mornings++;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_FireBell");
+                    there.Add(p.LabelShort);
+                }
+                MoteMaker.ThrowText(DrawPos, Map, "*ding*", 4f);
+                if (there.Count > 0) Messages.Message("The little brass fire bell from the drowned fire station rang the roll call this morning, once, as it does, and " + string.Join(", ", there.ToArray()) + " answered to their names, and the watch is on.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little brass fire bell: " + e, 81224241); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Mornings it has rung the roll call: " + mornings + "\nFires it has rung the alarm for: " + alarms;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

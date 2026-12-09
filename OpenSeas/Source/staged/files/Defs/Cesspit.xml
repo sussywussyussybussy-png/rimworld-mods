@@ -20181,6 +20181,65 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 959: a little brass fire bell, given at the last rescue (PitFireStation, Building_PitHomeFireBell); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeFireBell</defName>
+    <label>little brass fire bell</label>
+    <description>A brass fire bell no bigger than a fist, on a red wall bracket, with a short pull-rope and a tassel: from the hook by the great alarm bell in the drowned fire station, given on the night the last rescue was thanked.\n\nEvery morning it rings the roll call, once, and everyone in its room is glad the watch is on. And if ever there is a fire in the home area, it rings by itself, the alarm, hard and fast.</description>
+    <thingClass>OpenSeas.Building_PitHomeFireBell</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeFireBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>800</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastRescue</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last rescue</label>
+        <description>They say the day book of the drowned fire station turned to its last page by itself, and it says now that the watch came back from the last call-out, every one. There is a little brass fire bell at home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last rescue</label>
+        <description>The great bell rang once, softly, and the day book turned to its last page, and it said they came back, every one, and hung their helmets on the pegs. The helmets were on the pegs. I saw them.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FireBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the watch is on</label>
+        <description>The little brass fire bell rang the roll call this morning and I answered to my name. The watch is on. If anything catches, it will ring.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitWading</defName>
     <label>wading</label>

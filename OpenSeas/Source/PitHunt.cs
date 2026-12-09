@@ -213,6 +213,7 @@ namespace OpenSeas
             if (PitBath.Order(map)) return;          // the bath matron keeps order (round 641)
             if (PitBallroom.Slow(map)) return;       // a slow number in the drowned ballroom (round 772)
             if (PitSchool.Detention(map)) return;    // detention in the drowned school (round 791)
+            if (PitFireStation.Closed(map)) return;  // the drowned fire station after the last rescue (round 959)
             if (PitWaxworks.Closed(map)) return;     // the drowned waxworks after the last figure (round 949)
             if (PitPrinter.Closed(map)) return;      // the drowned printing works after the last edition (round 939)
             if (PitExchange.Closed(map)) return;     // the drowned exchange after the last call (round 929)
