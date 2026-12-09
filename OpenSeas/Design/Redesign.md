@@ -142,6 +142,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - goby (neon cleaner goby): chlorine goby (lido; the ember goby is the other)
 - snakehead: drain snakehead (lido)
 - capybara: lifeguard capybara (lido)
+- egret (heron): mannequin egret (store)
+- lamp shell (brachiopod): hatbox lamp shell (store)
+- butterflyfish: price-tag butterflyfish (store)
+- diving bell spider: lift-operator spider (store)
+- sloth: fur-coat sloth (store)
+- crocodile (salt-water): floorwalker crocodile (store; the tar crocodile is the other)
+- reindeer: grotto reindeer (store)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -149,8 +156,8 @@ crab (as a kind, not a crab), coconut crab, decorator crab, barnacle,
 arrow worm, hagfish, sturgeon, 
 batfish, pufferfish, guitarfish,
 stingray (one), porpoise, 
-sea krait, crocodile (salt-water), axolotl, giant isopod, sea spider (sparingly),
-velvet worm, water beetle, diving bell spider, caddis larva.
+sea krait, axolotl, giant isopod, sea spider (sparingly),
+velvet worm, water beetle, caddis larva.
 
 Already in the game outside the redesign, so not fresh after all (check the labels in Cesspit.xml before using a kind):
 anemone (snow anemone), crocodile (tar crocodile), argonaut (paper argonaut), comb jelly, flounder (sawdust
@@ -179,7 +186,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned fairground** (redesign 10, 9 Dec): candyfloss coral (a soft coral), hoopla penguin, dodgem porcupinefish, ghost-train olm, barker cormorant (the hunter), mirror sea moth, calliope iguana (a marine iguana; the rare one)
 - [x] **the drowned railway station** (redesign 11, 9 Dec): porter jawfish (carries the ticket in its jaws), signal gurnard (a flying gurnard), whistle razorfish (a shrimpfish, head down in shoals), coal tardigrade, guard swordfish (the hunter), tail-lamp glowworm (a railroad worm), night mail (a chain of comb jellies; the rare one)
 - [x] **the drowned lido** (redesign 12, 9 Dec): bathing-cap sea pansy (the ices), costume humbug (a damselfish; the gala judges), deckchair plaice (lounges; the deckchair), turnstile caecilian (holds the ticketless), chlorine goby (a cleaner; comes up to divers), drain snakehead (the hunter; breathes air), lifeguard capybara (the rare one; whistles)
-- [ ] **the drowned department store** (Store): MannequinCrab (mannequin crab), HatboxSnail (hatbox snail), PriceTagSquid (price-tag squid), LiftAngler (lift-operator angler), FurCuttle (fur-coat cuttle), FloorwalkerShark (floorwalker shark), GrottoSeal (grotto seal)
+- [x] **the drowned department store** (redesign 13, 9 Dec): mannequin egret (poses), hatbox lamp shell (a brachiopod; the hatbox), price-tag butterflyfish (the specials), lift-operator spider (a diving bell spider, its bell the lift), fur-coat sloth (hangs among the coats), floorwalker crocodile (the hunter; the badge), grotto reindeer (the rare one; the presents)
 - [ ] **the drowned planetarium** (Planetarium): UsherCrab (usher crab), DomeJelly (dome jelly), OrreryFish (orrery fish), ProjectorOctopus (projector octopus), MeteorEel (meteor eel), BlackoutShark (blackout shark), CraterWhale (crater whale)
 - [ ] **the drowned ballroom** (Ballroom): WaltzCrab (waltz crab), ChandelierJelly (chandelier jelly), SequinFish (sequin fish), TangoSquid (tango squid), MaskCuttle (masquerade cuttle), CutInShark (cutting-in shark), WallflowerWhale (wallflower whale)
 - [ ] **the drowned school** (School): ChalkCrab (chalk crab), PencilFish (pencil fish), HopscotchSnail (hopscotch snail), TruantSquid (truant squid), PrefectCuttle (prefect cuttle), HeadmasterShark (headmaster shark), LollipopWhale (lollipop whale)

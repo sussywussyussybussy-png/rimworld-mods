@@ -137,6 +137,13 @@ namespace OpenSeas
             { "Fish_Pit_TurnstileEel", Grip },               // a caecilian winds round the ankle
             { "Fish_Pit_ChlorineRay", Curious },             // a cleaner goby comes up to be useful
             { "Fish_Pit_DrainShark", Leech },                // a snakehead feeds as it bites
+            // the drowned department store (redesign 13)
+            { "Fish_Pit_MannequinCrab", Alarm },             // the egrets all go at once
+            { "Fish_Pit_HatboxSnail", ShellUp },             // a lamp shell shuts its lid
+            { "Fish_Pit_PriceTagSquid", Dazzle },            // a butterflyfish's eye-spot flashes
+            { "Fish_Pit_LiftAngler", Venom },                // a diving bell spider's bite
+            { "Fish_Pit_FurCuttle", Curious },               // a sloth comes slowly to see what kind of coat you are
+            { "Fish_Pit_FloorwalkerShark", Grip },           // what a crocodile seizes it holds
         };
 
         public static int Of(Thing t)

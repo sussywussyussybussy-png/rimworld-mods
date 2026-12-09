@@ -1,41 +1,43 @@
 // THE DROWNED DEPARTMENT STORE (round 750), a stratum below the unbottom. A great department store, sunk whole: six
 // floors of it with the sea in all its windows, glass and mahogany counters, rails of coats, hatstands, a grand
 // staircase nobody uses, and the escalators (OS_PitFeature_Escalator), which still run, clattering softly, always and
-// only down. Its floor is shop carpet (OS_PitStoreCarpet). By day mannequin crabs pose in the windows, hatbox snails
-// stack themselves on the counters and price-tag squid drift between the rails; at night the lift-operator angler
-// rides the lift shaft calling the floors, fur-coat cuttles hang among the coats, and the floorwalker shark patrols the
-// aisles and hunts. Very rarely the grotto seal sits in the grotto at the back of the toy floor.
+// only down. Its floor is shop carpet (OS_PitStoreCarpet). By day mannequin egrets pose in the windows, hatbox lamp
+// shells stack themselves on the counters and price-tag butterflyfish drift between the rails; at night the
+// lift-operator spider (a diving bell spider, its bell the lift car) rides the shaft calling the floors, fur-coat
+// sloths hang among the coats, and the floorwalker crocodile patrols the aisles and hunts. Very rarely the grotto
+// reindeer sits in the grotto at the back of the toy floor.
+// Redesign 13 (9 Dec): these were a crab, a snail, a squid, an angler, a cuttle, a shark and a seal; the defNames stay.
 //  - DOWN ONLY (round 750). A diver who stands at an escalator (within Reach) StepLooks looks is carried down: moved
 //    to another escalator on the layer (a random one), at most once every RideGap ticks each (rode). Every ride goes
 //    down one more floor (storeFloor, this dive), and a voice calls what is on it (Floors, and past the end of the
 //    list, only the number). The diver "went down the escalator" (+2). The deepest floor the colony has ever reached
 //    is kept (PitLog.storeDeepest), and a ride below it says so.
-//  - THE LIFT (round 751). The only way up in the store is the lift, and the lift-operator angler is the lift, or
-//    runs it: a diver who comes within LiftReach of one alive is taken in, the brass gate clangs, "Going up", and they
+//  - THE LIFT (round 751). The only way up in the store is the lift, and the lift-operator spider's bell is the lift
+//    car: a diver who comes within LiftReach of one alive is taken in, the brass gate clangs, "Going up", and they
 //    are set down by another escalator a floor higher (storeFloor goes back one; the same RideGap as the escalators).
 //    From the ground floor it goes to the top: the restaurant and the roof garden, where, once a dive (roofTea), there
 //    is tea, "tea in the roof garden" (+3), and the floors start again from the ground.
-//  - THE GROTTO SEAL (round 752). While the grotto seal (the rare visitor) is alive on the layer, a diver who keeps
+//  - THE GROTTO REINDEER (round 752). While the grotto reindeer (the rare visitor) is alive on the layer, a diver who keeps
 //    beside it (within SealReach) SealLooks looks is asked, in a voice like the sea going out, what they want, and,
 //    once a dive each (presented), given a present (OS_PitPresent, wrapped in red paper with a gold ribbon) to open at
 //    home (CompUseEffect_PitPresent): a painted toy boat, a rattle, chocolate, wishing coins, or a cog music box. A
 //    diver who has been naughty (Naughty: abrasive, a psychopath, or a pyromaniac) gets an ever-coal from the drowned
 //    station instead, which, in fairness, never goes out.
-//  - THE WINDOWS AND THE RAILS (round 753). By day a diver who keeps beside a mannequin crab (within Reach) PoseLooks
+//  - THE WINDOWS AND THE RAILS (round 753). By day a diver who keeps beside a mannequin egret (within Reach) PoseLooks
 //    looks strikes the same pose, once a dive each (posed): "posed in the shop window" (+2). By night a diver standing
-//    still (not walking) within Reach of a fur-coat cuttle, among the coats on the rails, is taken for a coat: nothing
+//    still (not walking) within Reach of a fur-coat sloth, among the coats on the rails, is taken for a coat: nothing
 //    that hunts on the store's layer turns on them (AmongCoats, from PitHunt). The first time it saves a diver in a
 //    dive (coated) there is a message.
 //  - EVERYTHING MUST GO (round 754). The first ride in a dive that lands on the bargain basement or below
 //    (BargainFloor) finds a bargain bin (bargained): one of Bargains, a price tag on it crossed out and crossed out
-//    again, picked up for nothing. At home, a price-tag squid in stock by the sushi bar puts up a specials board,
+//    again, picked up for nothing. At home, a price-tag butterflyfish in stock by the sushi bar puts up a specials board,
 //    everything marked down (Specials, a review hook): SpecialStars.
-//  - STAFF ONLY (round 755). A floorwalker shark, butchered (PitKeepsakes), leaves its name badge
-//    (OS_PitFloorwalkerBadge): a diver carrying it, on any layer, is staff, and no floorwalker shark turns on them
-//    (Staff, from PitHunt). The grotto seal, butchered, leaves its sack (Sack): SackPresents grotto presents, every one
-//    with a name on it, none of them the butcher's; and every colonist but the hard-hearted is "the grotto seal is
+//  - STAFF ONLY (round 755). A floorwalker crocodile, butchered (PitKeepsakes), leaves its name badge
+//    (OS_PitFloorwalkerBadge): a diver carrying it, on any layer, is staff, and no floorwalker crocodile turns on them
+//    (Staff, from PitHunt). The grotto reindeer, butchered, leaves its sack (Sack): SackPresents grotto presents, every one
+//    with a name on it, none of them the butcher's; and every colonist but the hard-hearted is "the grotto reindeer is
 //    dead" (-3).
-//  - MILLINERY (round 756). A hatbox snail, butchered, now and then (HatboxOdds) leaves its shell, which is a hatbox
+//  - MILLINERY (round 756). A hatbox lamp shell, butchered, now and then (HatboxOdds) leaves its shell, which is a hatbox
 //    (OS_PitHatbox): opened at home (CompUseEffect_PitHatbox), tissue paper, and a hat from Hats, good or better, and
 //    whoever opened it is "a new hat" (+2).
 //  - THE DEEP FLOORS (round 757). Below the bargain basement each floor has its own bin, searched the first time a
@@ -45,7 +47,7 @@
 //    with no bottom, nothing at all, and a long way down, "the floor with no bottom" (-1).
 //  - THE TANNOY (round 758). At MusicHour (eleven at night), once a dive (liftMusic), the store's tannoy crackles and
 //    plays its tune, lift music, tinny and slow, through every floor: every wild thing on the layer that has turned
-//    on someone forgets about it (recovers), the floorwalker sharks stop where they are a while (MusicStun), and every
+//    on someone forgets about it (recovers), the floorwalker crocodiles stop where they are a while (MusicStun), and every
 //    diver is "lift music" (+1).
 //  - THE CLOSING-DOWN SALE (round 759, the end of the store). The first time anyone from the colony rides down to the
 //    floor with no bottom (the last of Floors), the store closes down (PitLog.storeClosed): every light on every floor
@@ -118,9 +120,9 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's tannoy: " + e, 81224141); }
             }
             try { Poses(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a mannequin crab: " + e, 81224136); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a mannequin egret: " + e, 81224136); }
             try { Grotto(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grotto seal: " + e, 81224134); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grotto reindeer: " + e, 81224134); }
             int now = Find.TickManager.TicksGame;
             var divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
             foreach (Pawn p in divers)
@@ -215,7 +217,7 @@ namespace OpenSeas
                 mem.posed.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Posed");
                 MoteMaker.ThrowText(p.DrawPos, map, "*strikes a pose*", 3f);
-                Messages.Message(p.LabelShort + " has stood a while beside a mannequin crab in a window of the drowned department store, and the crab raised one claw, and turned its head just so, and " + p.LabelShort + " did the same, and for a moment there were two figures in the window, posed, very elegant, modelling nothing at all for nobody at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has stood a while beside a mannequin egret in a window of the drowned department store, and the egret lifted one wing a little, and turned its long neck just so, and " + p.LabelShort + " did the same, and for a moment there were two figures in the window, posed, very elegant, modelling nothing at all for nobody at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -235,12 +237,12 @@ namespace OpenSeas
             {
                 mem.coated.Add(d.thingIDNumber);
                 MoteMaker.ThrowText(d.DrawPos, map, "*very still*", 3f);
-                Messages.Message("Something that hunts went down the aisle of the drowned department store, slow, looking, and " + d.LabelShort + " stood very still among the coats on the rail, beside a fur-coat cuttle, and was a coat, and it went by.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("Something that hunts went down the aisle of the drowned department store, slow, looking, and " + d.LabelShort + " stood very still among the coats on the rail, beside a fur-coat sloth, and was a coat, and it went by.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
             return true;
         }
 
-        // ---------------------------------------------------------------- the grotto seal (round 752)
+        // ---------------------------------------------------------------- the grotto reindeer (round 752)
         static void Grotto(Map map, PitMapMemory mem)
         {
             Pawn seal = null;
@@ -265,7 +267,7 @@ namespace OpenSeas
                 Thing gift = ThingMaker.MakeThing(pd);
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(gift)) GenPlace.TryPlaceThing(gift, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(seal.DrawPos, map, "*ho*", 3f);
-                Messages.Message(p.LabelShort + " has sat a while by the grotto seal in the drowned department store, in its grotto at the back of the toy floor among the paper snow, and it turned its great whiskered head and asked them, in a voice like the sea going out, what they wanted. They told it. It looked at them a long time, as if it knew everything they had done, and then it gave them a present, wrapped in red paper with a gold ribbon. Not to be opened until they get home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has sat a while by the grotto reindeer in the drowned department store, in its grotto at the back of the toy floor among the paper snow, and it turned its great antlered head, tinsel swinging, and asked them, in a voice like the sea going out, what they wanted. They told it. It looked at them a long time, as if it knew everything they had done, and then it gave them a present, wrapped in red paper with a gold ribbon. Not to be opened until they get home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -315,7 +317,7 @@ namespace OpenSeas
                 called = "Top floor: the restaurant, and the roof garden";
                 if (!mem.roofTea) { mem.roofTea = true; tea = true; PitThoughts.Give(p, "OS_PitThought_RoofTea"); }
             }
-            Messages.Message("The lift-operator angler in the drowned department store slid open its brass gate for " + p.LabelShort + ", CLANG, and shut it, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The lift-operator spider in the drowned department store took " + p.LabelShort + " into its bell of air, silver, as big as a lift car, and drew a brass gate of silk across, CLANG, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- everything must go (round 754)
@@ -349,7 +351,7 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
-            Find.LetterStack.ReceiveLetter("Closing down", p.LabelShort + " rode the last escalator in the drowned department store down to the floor with no bottom, and as they stepped off, every light in the store came on at once: every floor, every counter, every chandelier, every window, all the way up to the roof garden, blazing yellow through the dark water, so that the whole store stood lit at the bottom of the sea like a ship.\n\nThe tannoy crackled. \"Ladies and gentlemen. The store is closing down. Thank you for shopping with us. We have so enjoyed having " + col + ".\" And all through the store the fish came out, the mannequin crabs from the windows, the hatbox snails from the counters, the price-tag squid from the rails, and the floorwalkers in their long dark lines, and they lined the aisles.\n\nThe lift-operator angler came down the shaft, slowly, with something in its jaws: the store's till, brass, scrolled, heavy, its drawer shut. It gave it to " + p.LabelShort + ". Then the lights went out, floor by floor, from the top.\n\nThe till still rings itself up, once a day. There is always a little silver in the drawer.", LetterDefOf.PositiveEvent, new LookTargets(p));
+            Find.LetterStack.ReceiveLetter("Closing down", p.LabelShort + " rode the last escalator in the drowned department store down to the floor with no bottom, and as they stepped off, every light in the store came on at once: every floor, every counter, every chandelier, every window, all the way up to the roof garden, blazing yellow through the dark water, so that the whole store stood lit at the bottom of the sea like a ship.\n\nThe tannoy crackled. \"Ladies and gentlemen. The store is closing down. Thank you for shopping with us. We have so enjoyed having " + col + ".\" And all through the store the fish came out, the mannequin egrets from the windows, the hatbox lamp shells from the counters, the price-tag butterflyfish from the rails, the sloths down from among the coats, and the floorwalkers in their long dark lines, and they lined the aisles.\n\nThe lift-operator spider came down the shaft on a thread, slowly, in its bell, with something in it: the store's till, brass, scrolled, heavy, its drawer shut. It gave it to " + p.LabelShort + ". Then the lights went out, floor by floor, from the top.\n\nThe till still rings itself up, once a day. There is always a little silver in the drawer.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // ---------------------------------------------------------------- the tannoy (round 758)
@@ -376,7 +378,7 @@ namespace OpenSeas
                 PitThoughts.Give(d, "OS_PitThought_LiftMusic");
                 heard.Add(d.LabelShort);
             }
-            Messages.Message("Eleven at night in the drowned department store: the tannoy crackled, on every floor at once, and a tune came out of it, tinny and slow, the sort of tune they play in lifts, with a little xylophone in it. " + (calmed > 0 ? "Everything that was hunting forgot what it was doing and drifted, listening (" + calmed + "). " : "") + "The floorwalker sharks stopped where they were, as if they knew the tune, and swayed. " + (heard.Count > 0 ? string.Join(", ", heard.ToArray()) + (heard.Count == 1 ? " found themself humming it." : " found themselves humming it.") : ""), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Eleven at night in the drowned department store: the tannoy crackled, on every floor at once, and a tune came out of it, tinny and slow, the sort of tune they play in lifts, with a little xylophone in it. " + (calmed > 0 ? "Everything that was hunting forgot what it was doing and drifted, listening (" + calmed + "). " : "") + "The floorwalker crocodiles stopped where they were, as if they knew the tune, and swayed their long tails. " + (heard.Count > 0 ? string.Join(", ", heard.ToArray()) + (heard.Count == 1 ? " found themself humming it." : " found themselves humming it.") : ""), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the deep floors (round 757)
@@ -418,7 +420,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
-                why += ", and there was a specials board up by the door, chalked in the marks off a price-tag squid from the drowned department store: everything reduced, and reduced again";
+                why += ", and there was a specials board up by the door, chalked in the marks off a price-tag butterflyfish from the drowned department store: everything reduced, and reduced again";
                 return SpecialStars;
             }
             return 0f;
@@ -448,7 +450,7 @@ namespace OpenSeas
                     if (c.story != null && c.story.traits != null && c.story.traits.HasTrait(TraitDefOf.Psychopath)) continue;
                     PitThoughts.Give(c, "OS_PitThought_SealDead");
                 }
-            Messages.Message("Cut open, the grotto seal from the drowned department store had a sack in it, or under it, red, tied at the neck, and in the sack were presents, wrapped, each with a name on its tag in careful brown ink. None of them is the name of whoever did the cutting. Word has got round the colony, and most of them would rather not have known.", seal != null && seal.Spawned ? new LookTargets(seal) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, false);
+            Messages.Message("Cut open, the grotto reindeer from the drowned department store had a sack in it, or under it, red, tied at the neck, and in the sack were presents, wrapped, each with a name on its tag in careful brown ink. None of them is the name of whoever did the cutting. Word has got round the colony, and most of them would rather not have known.", seal != null && seal.Spawned ? new LookTargets(seal) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -458,7 +460,7 @@ namespace OpenSeas
         }
     }
 
-    // A present from the grotto seal (round 752): opened at home.
+    // A present from the grotto reindeer (round 752): opened at home.
     public class CompUseEffect_PitPresent : CompUseEffect
     {
         public override void DoEffect(Pawn usedBy)
@@ -474,7 +476,7 @@ namespace OpenSeas
                 {
                     ThingDef coal = DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.CoalDef);
                     got = coal != null ? ThingMaker.MakeThing(coal) : ThingMaker.MakeThing(ThingDefOf.WoodLog);
-                    what = "a lump of coal. The grotto seal knew. (It is an ever-coal from the drowned station, though, and it never goes out, so it is not the worst present.)";
+                    what = "a lump of coal. The grotto reindeer knew. (It is an ever-coal from the drowned station, though, and it never goes out, so it is not the worst present.)";
                 }
                 else
                 {
@@ -491,13 +493,13 @@ namespace OpenSeas
                 GenPlace.TryPlaceThing(got, usedBy.PositionHeld, map, ThingPlaceMode.Near);
                 PitThoughts.Give(usedBy, "OS_PitThought_Present");
                 MoteMaker.ThrowText(usedBy.DrawPos, map, "*rip*", 3f);
-                Messages.Message(usedBy.LabelShort + " has opened the present from the grotto seal: red paper, gold ribbon, a little tag in brown ink with their name on it, which they had not told it. Inside: " + what, new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(usedBy.LabelShort + " has opened the present from the grotto reindeer: red paper, gold ribbon, a little tag in brown ink with their name on it, which they had not told it. Inside: " + what, new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a grotto present: " + e, 81224135); }
         }
     }
 
-    // A hatbox from a hatbox snail (round 756): a hat inside.
+    // A hatbox from a hatbox lamp shell (round 756): a hat inside.
     public class CompUseEffect_PitHatbox : CompUseEffect
     {
         public override void DoEffect(Pawn usedBy)

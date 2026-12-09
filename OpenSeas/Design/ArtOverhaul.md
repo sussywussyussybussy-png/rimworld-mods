@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 86 of 627.
+Done: 93 of 627.
 
 ### bonyfish (75)
 
@@ -89,7 +89,7 @@ Done: 86 of 627.
 - [ ] Fish_Pit_WreckerAngler
 - [ ] Fish_Pit_Lightkeeper
 - [x] Fish_Pit_CostumeMullet (redesigned)
-- [ ] Fish_Pit_LiftAngler
+- [x] Fish_Pit_LiftAngler (redesigned)
 - [ ] Fish_Pit_OrreryFish
 - [ ] Fish_Pit_SequinFish
 - [x] Fish_Pit_LintFish (redesigned)
@@ -364,7 +364,7 @@ Done: 86 of 627.
 - [x] Fish_Pit_NightlightSnail (redesigned)
 - [x] Fish_Pit_InkwellSnail (redesigned)
 - [x] Fish_Pit_TailLampSnail (redesigned)
-- [ ] Fish_Pit_HatboxSnail
+- [x] Fish_Pit_HatboxSnail (redesigned)
 - [ ] Fish_Pit_HopscotchSnail
 - [ ] Fish_Pit_LadybirdSnail
 - [ ] Fish_Pit_ReelSnail
@@ -404,7 +404,7 @@ Done: 86 of 627.
 - [ ] Fish_Pit_CloakSquid
 - [ ] Fish_Pit_FlamboyantCuttle
 - [ ] Fish_Pit_PrismCuttle
-- [ ] Fish_Pit_FurCuttle
+- [x] Fish_Pit_FurCuttle (redesigned)
 - [ ] Fish_Pit_MaskCuttle
 - [ ] Fish_Pit_PrefectCuttle
 - [ ] Fish_Pit_NightshadeCuttle
@@ -451,7 +451,7 @@ Done: 86 of 627.
 - [ ] Fish_Pit_GlimmerSquid
 - [ ] Fish_Pit_HumboldtSquid
 - [x] Fish_Pit_Astronomer (redesigned)
-- [ ] Fish_Pit_PriceTagSquid
+- [x] Fish_Pit_PriceTagSquid (redesigned)
 - [ ] Fish_Pit_TangoSquid
 - [x] Fish_Pit_SpinSquid (redesigned)
 - [ ] Fish_Pit_TruantSquid
@@ -512,7 +512,7 @@ Done: 86 of 627.
 - [x] Fish_Pit_Nursemaid (redesigned)
 - [ ] Fish_Pit_SeaElephant
 - [x] Fish_Pit_Lifeguard (redesigned)
-- [ ] Fish_Pit_GrottoSeal
+- [x] Fish_Pit_GrottoSeal (redesigned)
 - [x] Fish_Pit_DryerSeal (redesigned)
 - [ ] Fish_Pit_TeddySeal
 
@@ -535,7 +535,7 @@ Done: 86 of 627.
 - [x] Fish_Pit_HaliteCrab (redesigned)
 - [ ] Fish_Pit_Grubber
 - [ ] Fish_Pit_Turnkey
-- [ ] Fish_Pit_MannequinCrab
+- [x] Fish_Pit_MannequinCrab (redesigned)
 
 ### nudibranch (6)
 
@@ -638,7 +638,7 @@ Done: 86 of 627.
 - [ ] Fish_Pit_TigerShark
 - [x] Fish_Pit_GuardShark (redesigned)
 - [x] Fish_Pit_DrainShark (redesigned)
-- [ ] Fish_Pit_FloorwalkerShark
+- [x] Fish_Pit_FloorwalkerShark (redesigned)
 - [ ] Fish_Pit_BlackoutShark
 - [ ] Fish_Pit_CutInShark
 - [x] Fish_Pit_TumbleShark (redesigned)

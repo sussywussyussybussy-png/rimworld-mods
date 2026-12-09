@@ -2365,8 +2365,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>the grotto seal is dead</label>
-        <description>Somebody killed the seal in the grotto at the bottom of the department store, the one that asked you what you wanted. There was a sack of presents in it, with names on. I feel about seven years old and very sad.</description>
+        <label>the grotto reindeer is dead</label>
+        <description>Somebody killed the reindeer in the grotto at the bottom of the department store, the one that asked you what you wanted. There was a sack of presents in it, with names on. I feel about seven years old and very sad.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
@@ -2378,7 +2378,7 @@
     <stages>
       <li>
         <label>posed in the shop window</label>
-        <description>A crab in a shop window at the bottom of the sea struck a pose and I struck it too. I think I was very good. I think I have been wasted all these years.</description>
+        <description>An egret in a shop window at the bottom of the sea struck a pose and I struck it too. I think I was very good. I think I have been wasted all these years.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -5412,7 +5412,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitTill</defName>
     <label>department store till</label>
-    <description>A brass cash register from the drowned department store, scrolled and heavy, with round white keys, a little window at the top where the price pops up, and a drawer that slides out with a ring of its bell. The lift-operator angler gave it to the colony when the store closed down.\n\nOnce a day it rings itself up, ka-ching, and there is a little silver in the drawer that nobody put there.</description>
+    <description>A brass cash register from the drowned department store, scrolled and heavy, with round white keys, a little window at the top where the price pops up, and a drawer that slides out with a ring of its bell. The lift-operator spider gave it to the colony when the store closed down.\n\nOnce a day it rings itself up, ka-ching, and there is a little silver in the drawer that nobody put there.</description>
     <thingClass>OpenSeas.Building_PitTill</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitTill</texPath>
@@ -10089,8 +10089,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MannequinCrab</defName>
-    <label>mannequin crab</label>
-    <description>A long-legged crab, smooth and pale as plaster, that stands quite still in the drowned department store's window displays by day, posed, one claw raised, as if modelling something. Stand beside one a while and you strike the same pose.\n\nFound nowhere but the cesspit. Pale and dry; rather stiff. Found nowhere but the drowned department store, below the unbottom.</description>
+    <label>mannequin egret</label>
+    <description>An egret, plaster-white all over, long-necked and long-billed, with lace plumes down its back like a stole, that stands in the drowned department store's windows by day holding a pose, neck just so, one wing a little lifted, for as long as anybody watches, and longer. Stand beside one long enough and you find you are holding the same pose. A flock all goes at once when one is hurt.\n\nFound nowhere but the cesspit. Dark meat, very little of it. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MannequinCrab</texPath>
     </graphicData>
@@ -10101,8 +10101,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HatboxSnail</defName>
-    <label>hatbox snail</label>
-    <description>A snail with a round shell banded in cream and dusty pink like a hatbox, that creeps along the drowned department store's counters by day and stacks itself on others of its kind. Its shell, now and then, is a hatbox with a hat in it.\n\nFound nowhere but the cesspit. Soft and sweet; tissue-paper-mild. Found nowhere but the drowned department store, below the unbottom.</description>
+    <label>hatbox lamp shell</label>
+    <description>A lamp shell, a brachiopod, not a clam at all though it has two shells: round, cream banded with dusty pink, one valve fitting over the other like the lid of a hatbox, that hitches itself up onto the drowned department store's counters by day on its fleshy stalk and stacks itself there with others, three or four high. Hurt one and it shuts tight. Its empty shell is a hatbox, and now and then there is a hat in it.\n\nFound nowhere but the cesspit. A sweet little scrap of meat inside. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HatboxSnail</texPath>
     </graphicData>
@@ -10113,8 +10113,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PriceTagSquid</defName>
-    <label>price-tag squid</label>
-    <description>A small white squid with neat dark markings along its arms like the figures on a price tag, that drifts between the drowned department store's rails by day, marked down, and down, and down. In stock by a sushi bar, it puts up a specials board.\n\nFound nowhere but the cesspit. Tender, and a bargain. Found nowhere but the drowned department store, below the unbottom.</description>
+    <label>price-tag butterflyfish</label>
+    <description>A threadfin butterflyfish, flat and white as card, with a round black spot near its tail like the hole punched in a price tag, and a long thread trailing off the back of its fin like the string, and fine lines across it like a price written, crossed out and written again. They drift in pairs between the drowned department store's rails by day. Hurt one and its spot flashes like an eye, and whatever hurt it cannot see for a moment.\n\nFound nowhere but the cesspit. Small and sweet; the sushi bar chalks up specials off it. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PriceTagSquid</texPath>
     </graphicData>
@@ -10125,8 +10125,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LiftAngler</defName>
-    <label>lift-operator angler</label>
-    <description>A deep-water angler in maroon, with a gold-braided look to its fins and a lure like a little brass lamp, that rides the drowned department store's lift shaft at night, up and down, and calls the floors in a voice like bubbles. It is the only way up in the store: come close and it takes you in, and up a floor, and from the ground floor to the roof garden.\n\nFound nowhere but the cesspit. Rich and dark; going down. Found nowhere but the drowned department store, below the unbottom.</description>
+    <label>lift-operator spider</label>
+    <description>A diving bell spider as big as a dog, velvet maroon with brass-coloured bands, that lives in the drowned department store's lift shaft and spins there, at night, a bell of air as big as a lift car, silver, held in silk. It takes divers up in it, the only way up in the store, and calls the floors in a voice like bubbles. Its bite is venomous, and it will bite.\n\nFound nowhere but the cesspit. Not much to eat on a spider. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LiftAngler</texPath>
     </graphicData>
@@ -10137,8 +10137,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FurCuttle</defName>
-    <label>fur-coat cuttle</label>
-    <description>A cuttlefish in soft browns, its back ridged across in bands like the pelts sewn into an old fur coat, with a fringe of arms like a collar, that hangs on the drowned department store's coat rails at night among the real coats, and is only noticed when it moves. A diver standing still beside one among the coats is taken for a coat, and nothing hunts them.\n\nFound nowhere but the cesspit. Soft and rich; a little musty. Found nowhere but the drowned department store, below the unbottom.</description>
+    <label>fur-coat sloth</label>
+    <description>A sloth, shaggy and grey-brown and green with the weed that grows in its fur, that hangs from the drowned department store's rails at night among the old fur coats, hooked on by its long claws, and looks exactly like one. Sloths swim well, slowly, and this one comes slowly over to anyone who stands still near it, as if to see what kind of coat they are. A diver standing very still among the coats beside one is taken for a coat too.\n\nFound nowhere but the cesspit. Lean, gamey and slow to cook. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FurCuttle</texPath>
     </graphicData>
@@ -10149,8 +10149,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FloorwalkerShark</defName>
-    <label>floorwalker shark</label>
-    <description>A long dark shark, charcoal-grey, with pale tips to its fins like a floorwalker's shirt cuffs, that patrols the drowned department store's aisles at night in long slow lines, and does not care for anyone in the shop after hours. Its name badge, carried, makes a diver staff.\n\nFound nowhere but the cesspit. Dark and strong; staff only. Found nowhere but the drowned department store, below the unbottom.</description>
+    <label>floorwalker crocodile</label>
+    <description>A salt-water crocodile, long and charcoal-grey with pale scales at the throat and the joints of its tail like the cuffs and collar of a shirt, that patrols the drowned department store's aisles at night, slow, looking at everyone, and hunts divers. What it seizes it holds. There is a brass name badge in it, engraved FLOORWALKER, and no floorwalker turns on anyone who carries one.\n\nFound nowhere but the cesspit. Firm, white, like chicken. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FloorwalkerShark</texPath>
     </graphicData>
@@ -10161,8 +10161,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GrottoSeal</defName>
-    <label>grotto seal</label>
-    <description>A vast old seal, deep red, flecked all over with white like snow, with a white chest and long white whiskers, that very rarely sits in the drowned department store's grotto at the back of the toy floor, among the paper snow, as if waiting for someone to come and tell it what they want. Sit by it a while and it asks you what you want, and gives you a present, unless you have been naughty. Cut open, it has a sack of presents, with names on.\n\nFound nowhere but the cesspit. Rich and warm; tastes of cinnamon, somehow. Found nowhere but the drowned department store, very rarely, below the unbottom.</description>
+    <label>grotto reindeer</label>
+    <description>A vast old reindeer, grey-brown with a great white ruff at its throat like a beard, a red harness on it with little bells, and antlers like a winter tree hung with tinsel and paper snow, that very rarely sits in the grotto at the back of the drowned department store's toy floor. It asks anyone who sits by it what they want, in a voice like the sea going out, and gives them a present.\n\nFound nowhere but the cesspit. Rich and dark; but you would have to be very hard-hearted. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrottoSeal</texPath>
     </graphicData>
@@ -15851,11 +15851,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
-  <!-- round 756: a hatbox snail's shell, a hatbox (PitKeepsakes, PitStore, CompUseEffect_PitHatbox) -->
+  <!-- round 756: a hatbox lamp shell's shell, a hatbox (PitKeepsakes, PitStore, CompUseEffect_PitHatbox) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitHatbox</defName>
     <label>hatbox</label>
-    <description>A round hatbox banded in cream and dusty pink, with a lid and a cord handle, that was the shell of a hatbox snail from the drowned department store. It is very light, and something inside it rustles.\n\nOpened at home, there is a hat in it, a good one.</description>
+    <description>A round hatbox banded in cream and dusty pink, with a lid and a cord handle, that was the shell of a hatbox lamp shell from the drowned department store. It is very light, and something inside it rustles.\n\nOpened at home, there is a hat in it, a good one.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHatbox</texPath>
@@ -16039,11 +16039,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
-  <!-- round 755: the floorwalker shark's name badge (PitKeepsakes, PitStore) -->
+  <!-- round 755: the floorwalker crocodile's name badge (PitKeepsakes, PitStore) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitFloorwalkerBadge</defName>
     <label>floorwalker's badge</label>
-    <description>A brass name badge, oval, on a pin, engraved FLOORWALKER and under that MAY I HELP YOU?, found in a floorwalker shark from the drowned department store. There is no name on it. There never was.\n\nA diver carrying it, on any layer of the cesspit, is staff: no floorwalker shark turns on them.</description>
+    <description>A brass name badge, oval, on a pin, engraved FLOORWALKER and under that MAY I HELP YOU?, found in a floorwalker crocodile from the drowned department store. There is no name on it. There never was.\n\nA diver carrying it, on any layer of the cesspit, is staff: no floorwalker crocodile turns on them.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFloorwalkerBadge</texPath>
@@ -16062,11 +16062,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
-  <!-- round 752: a present from the grotto seal (PitStore, CompUseEffect_PitPresent) -->
+  <!-- round 752: a present from the grotto reindeer (PitStore, CompUseEffect_PitPresent) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitPresent</defName>
     <label>grotto present</label>
-    <description>A box wrapped in red paper, a little soggy, with a gold ribbon tied in a bow and a brown tag with a name on it in careful handwriting. The grotto seal in the drowned department store gave it to a diver, after asking them what they wanted. It does not rattle, or it does.\n\nOpened at home, it is something they wanted, unless they have been naughty.</description>
+    <description>A box wrapped in red paper, a little soggy, with a gold ribbon tied in a bow and a brown tag with a name on it in careful handwriting. The grotto reindeer in the drowned department store gave it to a diver, after asking them what they wanted. It does not rattle, or it does.\n\nOpened at home, it is something they wanted, unless they have been naughty.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitPresent</texPath>

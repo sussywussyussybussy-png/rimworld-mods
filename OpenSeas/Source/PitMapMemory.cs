@@ -115,9 +115,9 @@ namespace OpenSeas
         public List<int> chlorinated = new List<int>();
         public List<int> turnstiled = new List<int>();
         public bool wavesOn;
-        public Dictionary<int, int> sealNear = new Dictionary<int, int>();     // round 752: diver -> looks beside the grotto seal
+        public Dictionary<int, int> sealNear = new Dictionary<int, int>();     // round 752: diver -> looks beside the grotto reindeer
         public List<int> presented = new List<int>();
-        public Dictionary<int, int> poseNear = new Dictionary<int, int>();     // round 753: diver -> looks beside a mannequin crab
+        public Dictionary<int, int> poseNear = new Dictionary<int, int>();     // round 753: diver -> looks beside a mannequin egret
         public List<int> posed = new List<int>();
         public List<int> coated = new List<int>();                              // divers told they passed for a coat
         public List<int> deepFinds = new List<int>();                           // round 757: deep floors searched, this dive
