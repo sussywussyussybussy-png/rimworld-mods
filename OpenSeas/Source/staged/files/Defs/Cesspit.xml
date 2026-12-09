@@ -20042,6 +20042,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Printworks</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 935: read about themselves in tomorrow's paper, on a proof cuttle (PitPrinter) -->
+  <HediffDef>
+    <defName>OS_PitProofed</defName>
+    <label>home safe, it says</label>
+    <description>A proof cuttle in the drowned printing works showed them tomorrow's paper, in mirror writing, and in the stop-press column it said their name, and HOME SAFE. They have read it in print, so it must be true, and it very nearly is: whatever comes for them does them only half the harm. It will wear off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.9, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
   <!-- round 932: black with printer's ink from an ink jelly (PitPrinter) -->
   <ThoughtDef>
     <defName>OS_PitThought_Inked</defName>

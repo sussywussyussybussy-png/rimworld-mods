@@ -29,6 +29,11 @@
 //    yet if any, which counts as printed (PitLog.headlinesPrinted), and OS_PitThought_Printed. Without, they get it
 //    wrong, and what they make of it is so much funnier than the real thing that they laugh for a minute
 //    (GalleyJoy recreation), and the colony is no further on.
+//  - IN TOMORROW'S PAPER (round 935). At night a diver who comes within ProofReach of a proof cuttle, once a dive each
+//    cuttle (proofUsed), sees the page on its skin, and it is a proof of tomorrow's paper, in mirror writing, and in
+//    the stop-press column there is a line about them: their name, and HOME SAFE. Having read it in print they believe
+//    it, and it is very nearly so: OS_PitProofed, a hediff that halves the harm that comes to them (IncomingDamageFactor
+//    0.5) for a while and then wears off.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +57,8 @@ namespace OpenSeas
         public const string SnailDef = "Fish_Pit_GalleySnail";
         public const float GalleyReach = 1.5f, GalleyJoy = 0.1f;
         public const int GalleySkill = 4;
+        public const string CuttleDef = "Fish_Pit_ProofCuttle", ProofedDef = "OS_PitProofed";
+        public const float ProofReach = 3f;
 
         // What a diver makes of a headline read back to front, when they make the wrong thing of it.
         static readonly string[] Misreads =
@@ -94,6 +101,7 @@ namespace OpenSeas
             Ink(map, mem);
             if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
             if (!PitBiomes.NightNow()) Galley(map, mem);
+            else Proof(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -254,6 +262,28 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*" + m + "?*", 5f);
                     Messages.Message(d.LabelShort + " found a galley snail in the drowned printing works with a page of set type on its back, and tried to read it, back to front and upside down as type is, and made it out to say " + m + ", and laughed for a minute. That is not what it says. (Reading set type takes Intellectual " + GalleySkill + ".)", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                 }
+            }
+        }
+
+        // ---------------------------------------------------------------- in tomorrow's paper (round 935)
+        static void Proof(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ProofedDef);
+            if (hd == null) return;
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.proofUsed.Contains(c.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, ProofReach) && p.health != null && !p.health.hediffSet.HasHediff(hd)) { d = p; break; }
+                if (d == null) continue;
+                mem.proofUsed.Add(c.thingIDNumber);
+                try { d.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.Proof: " + e, 81224224); } catch { } }
+                string line = d.LabelShort.ToUpperInvariant() + " HOME SAFE";
+                MoteMaker.ThrowText(c.DrawPos, map, "*" + line + "*", 5f);
+                Messages.Message("A proof cuttle hung in front of " + d.LabelShort + " in the drowned printing works, and the page on its skin was a proof of tomorrow's paper, in mirror writing, and in the stop-press column at the bottom there was one line: " + line + ". " + d.LabelShort + " has read it in print, and believes it, and it is very nearly so: for a while, whatever comes for them will do them only half the harm.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
