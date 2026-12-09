@@ -17,6 +17,10 @@
 //    to hunt them (LooksIn, a per-pair skip in PitHunt). The first time each dive a downed diver lies by a bed with a
 //    night sister about (tuckedIn), she looks in, and everything already hunting within ShooReach of them is shooed off,
 //    stunned for ShooStun ticks, and the diver is tucked in (OS_PitThought_TuckedIn, +2).
+//  - BOUND UP (round 983). A bandage jelly within BandageReach of a diver who is bleeding, once a dive each diver
+//    (boundUp), winds its long pale ribbons round the place, firm, like a field dressing: OS_PitBandaged for a while,
+//    bleeding halved and pain halved, so they can keep going. It does not tend the wound (the tailor's shears squid
+//    does that, round 906); it only holds them together until they are home.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -34,6 +38,8 @@ namespace OpenSeas
         public const string SisterDef = "Fish_Pit_NightSisterShark";
         public const float BedSide = 2.5f, ShooReach = 10f;
         public const int ShooStun = 360;
+        public const string BandageDef = "Fish_Pit_BandageJelly", BoundDef = "OS_PitBandaged";
+        public const float BandageReach = 2f;
 
         // "who was in the bed|what they were in for": sixteen patients the water kept.
         public static readonly string[] Patients =
@@ -71,6 +77,7 @@ namespace OpenSeas
             if (beds.Count == 0) return;
             Screens(map, mem, beds);
             LooksInOnThem(map, mem, beds);
+            BindUp(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.dischargedBy.Contains(p.thingIDNumber)) continue;
@@ -135,6 +142,28 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- bound up (round 983)
+        static void BindUp(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(BoundDef);
+            if (hd == null) return;
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.boundUp.Contains(p.thingIDNumber) || p.health == null || p.health.hediffSet == null) continue;
+                if (p.health.hediffSet.BleedRateTotal <= 0.001f) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, BandageDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, BandageReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.boundUp.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.BindUp: " + e, 81224258); } catch { } }
+                MoteMaker.ThrowText(j.DrawPos, map, "*bound up*", 4f);
+                Messages.Message("A bandage jelly drifted down the ward of the drowned cottage hospital to " + p.LabelShort + ", who was bleeding, and wound its long pale ribbons round the place, round and round and firm, like a field dressing done by somebody who has done a great many, and tucked the end in. It will not mend anything; but it will hold " + p.LabelShort + " together until they are home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the night sister looks in (round 982)

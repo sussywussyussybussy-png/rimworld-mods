@@ -20529,6 +20529,27 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(2.0,2.0)</drawSize>
     </graphicData>
   </ThingDef>
+  <HediffDef>
+    <defName>OS_PitBandaged</defName>
+    <label>bound up by a bandage jelly</label>
+    <description>A bandage jelly in the drowned cottage hospital wound its long pale ribbons round this one where they were bleeding, firm, like a field dressing. It holds them together: they bleed half as much and it hurts half as much. It mends nothing. It will drift off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.86, 0.76)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000~15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+        <totalBleedFactor>0.5</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_TuckedIn</defName>
     <durationDays>1</durationDays>
