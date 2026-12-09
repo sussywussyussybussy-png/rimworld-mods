@@ -10446,7 +10446,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PottingCrab</defName>
     <label>potting crab</label>
-    <description>A small crab with a shell the colour of a terracotta pot, rough and dusted with old soil, that sits on the drowned greenhouse's potting benches by day and digs in the pots for something it planted long ago.\n\nFound nowhere but the cesspit. Earthy and sweet; a little gritty. Found nowhere but the drowned greenhouse, below the unbottom.</description>
+    <description>A small crab with a shell the colour of a terracotta pot, rough and dusted with old soil, that sits on the drowned greenhouse's potting benches by day and digs in the pots for something it planted long ago. Now and then one keeps a seed packet under its shell.\n\nFound nowhere but the cesspit. Earthy and sweet; a little gritty. Found nowhere but the drowned greenhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PottingCrab</texPath>
     </graphicData>

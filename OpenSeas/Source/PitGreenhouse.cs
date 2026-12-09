@@ -37,6 +37,9 @@
 //  - A GARNISH FROM THE SEED TRAY (round 806). A sushi bar with a seed tray within its stock radius garnishes every
 //    plate with something that came up in it: GarnishStars, and GarnishPerSprout more for each packet that has come
 //    up (at most GarnishMax), and the review names one (PitGreenhouse.Garnish, a bar hook in SushiBar.cs).
+//  - THE POTTING CRAB'S PACKET (round 807). Butchering a potting crab, CrabPacketOdds of the time, there is a seed
+//    packet tucked under its shell, one the colony has not got if there is one (PitLog.seedPackets; PitKeepsakes calls
+//    PitGreenhouse.CrabPacket). The colony's first packet found this way also brings the seed tray, as the bench does.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -126,6 +129,7 @@ namespace OpenSeas
         public const float SunflowerReach = 4f;
         public const string SeedsDef = "OS_PitSunflowerSeeds";
         public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14;
+        public const float CrabPacketOdds = 0.5f;
         public const float GarnishStars = 0.04f, GarnishPerSprout = 0.004f, GarnishMax = 0.1f;
 
         // How each packet's harvest goes on a plate at the sushi bar (the same order as Seeds).
@@ -294,6 +298,32 @@ namespace OpenSeas
                 }
                 Messages.Message("Every sunflower in the drowned greenhouse has turned at once, with a dry rustle, the great heads swinging round together on their stalks, to face the same way: towards the " + f.LabelNoCount + ", which has started hunting.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the potting crab's packet (round 807)
+        public static void CrabPacket(Pawn crab, List<Thing> made)
+        {
+            if (!Rand.Chance(CrabPacketOdds)) return;
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            var fresh = new List<int>();
+            for (int i = 0; i < Seeds.Length; i++) if (!log.seedPackets.Contains(Name(i))) fresh.Add(i);
+            if (fresh.Count == 0) return;
+            int s = fresh.RandomElement();
+            log.seedPackets.Add(Name(s));
+            string tray = "";
+            if (!log.seedTray)
+            {
+                log.seedTray = true;
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(TrayDef);
+                if (td != null && made != null)
+                {
+                    Thing t = ThingMaker.MakeThing(td);
+                    made.Add(td.Minifiable ? MinifyUtility.MakeMinified(t) : t);
+                    tray = " And under the packet, pressed flat, a wooden seed tray, as if the crab had been carrying the whole of a garden on its back.";
+                }
+            }
+            Messages.Message("Under the potting crab's terracotta shell, kept dry in a fold of the gills the way it might keep a secret, was a seed packet: " + Name(s).ToUpper() + ". On the back: " + Back(s) + ". (" + log.seedPackets.Count + " of " + Seeds.Length + " packets.)" + tray, MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a garnish from the seed tray (round 806)
