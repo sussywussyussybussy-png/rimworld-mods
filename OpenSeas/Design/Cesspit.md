@@ -176,7 +176,7 @@ What it means for the build:
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), the drowned toyshop (820, built, `PitToyshop.cs`;
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
-    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830, being built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; still to come:
+    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830, being built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; still to come:
     ovens still warm under the water, loaves that rise and rise and never stop, a baker's dozen that is always thirteen).
     Strike as built and add more.
 
@@ -903,6 +903,9 @@ What it means for the build:
 - The loaves that never stop rising: an oven a diver has opened goes on rising, and an hour later dough comes out over the hearth and pushes back anything standing in front of it, hunters too.
 - The wedding cake whale waiting to be cut: a diver who cuts it gets a slice of wedding cake for two colonists at home, a romance nudge.
 - Bread at the sushi bar: a loaf from the drowned oven within reach of a sushi bar, a side of bread, the review better for every loaf tasted.
+- - The loaves that never stop rising: a loaf left on the layer swells each hour and shoves creatures and divers aside.
+- - The wedding cake whale waits to be cut: two divers together cut a slice and share it (a romance nudge).
+- - Yeast squid make the dough rise at night; flour cuttle leave white footprints that hunters follow; the rolling pin shark flattens.
 
 ## Done
 
@@ -2476,3 +2479,6 @@ Seven creatures: by day the crusty crab, dough jelly and bun snail; by night the
 ### Round 831, a baker's dozen
 A baker's dozen (PitBakery.BakersDozen): PitLog.ovensOpened counts every oven the colony has ever opened in the drowned bakery. Every thirteenth one, a tray comes out behind the loaf: thirteen bread rolls (OS_PitBakersRoll: a small simple-meal food, 0.15 nutrition each, stacks to 26, new icon of three glossy seeded rolls, one split open).
 Every diver on the layer gets "a baker's dozen" (OS_PitThought_BakersDozen, +4, two days), and a message.
+
+### Round 832, bread at the bar
+Bread at the bar: a sushi bar with a drowned loaf or a baker's roll within its stock radius gets +0.04 stars, plus 0.003 for every loaf the colony has tasted, at most +0.1. The review names the loaf "out of the drowned bakery's ovens, still warm" (PitBakery.Bread, hooked in SushiBar.cs after the greenhouse garnish, ErrorOnce 81224177). The loaf and roll descriptions now say so. They are not counted as pit fish (IsPitFish keys on the Fish_Pit_ prefix).

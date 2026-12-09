@@ -16939,7 +16939,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitDrownedLoaf</defName>
     <label>loaf from the drowned oven</label>
-    <description>A round crusty loaf, golden-brown, slashed across the top in a cross and dusted with flour, still steaming, taken out of a bread oven at the bottom of the cesspit whose fire has never gone out. Every one of them tastes of something different, and none of them tastes of the sea, except the one that does.</description>
+    <description>A round crusty loaf, golden-brown, slashed across the top in a cross and dusted with flour, still steaming, taken out of a bread oven at the bottom of the cesspit whose fire has never gone out. Every one of them tastes of something different, and none of them tastes of the sea, except the one that does.\n\nKept within reach of a sushi bar, it goes on the plates as a side of bread, and the reviews are better for every loaf the colony has tasted.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitDrownedLoaf</texPath>
     </graphicData>
@@ -16967,7 +16967,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitBakersRoll</defName>
     <label>bread roll</label>
-    <description>A little round bread roll, glossy and golden and seeded, one of a baker's dozen that came out of a drowned bread oven on a tray behind the thirteenth loaf. Soft and white inside. It is always still warm.</description>
+    <description>A little round bread roll, glossy and golden and seeded, one of a baker's dozen that came out of a drowned bread oven on a tray behind the thirteenth loaf. Soft and white inside. It is always still warm.\n\nKept within reach of a sushi bar, it goes on the plates as a side of bread.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitBakersRoll</texPath>
     </graphicData>
