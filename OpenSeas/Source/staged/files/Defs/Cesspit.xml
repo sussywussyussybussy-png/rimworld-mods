@@ -12273,8 +12273,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpannerCrab</defName>
-    <label>spanner crab</label>
-    <description>A steel-grey crab, its shell spotted paler like worn metal, whose claws close like a pair of spanners, that sits on the workbench of the drowned motor garage by day and turns anything with a nut on it, a quarter-turn at a time.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <label>spanner kea</label>
+    <description>A kea, a big olive-green parrot of the mountains, every feather edged in black, with a long grey hooked beak and a flash of fiery orange under its wings when it opens them, that hops about the workshop of the drowned motor garage by day and cannot leave anything mechanical alone; keas will take a car to pieces in a car park, and these, instead, go over a diver's kit with their beaks a quarter-turn on every buckle and strap, the way a mechanic goes over a car on the ramp. It is the nosiest bird there is, and follows whoever is about to see what they will do next.\n\nFound nowhere but the cesspit. Lean and tough. Found nowhere but the drowned motor garage, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpannerCrab</texPath>
     </graphicData>
@@ -12285,8 +12285,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SumpSnail</defName>
-    <label>sump snail</label>
-    <description>A snail as black as old engine oil, with a rainbow sheen on its shell where the light catches it, that creeps along the bottom of the inspection pit of the drowned motor garage by day and leaves a dark, slippery trail.\n\nFound nowhere but the cesspit. Tender, a little smoky. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <label>sump oilbird</label>
+    <description>An oilbird, a dark rufous-brown bird the size of a crow, freckled with white, with a strong hooked bill, long whiskers round it and great dark eyes, that roosts by day in the inspection pit of the drowned motor garage and shuffles about the oil-stained concrete; it is so full of oil (they used to boil them down for it) that it leaves a black, slick trail wherever it goes, and anything hunting that comes after the divers across it goes down in a heap. Startle one and it screams, a horrible screaming in the dark of the pit that brings all the rest out screaming too.\n\nFound nowhere but the cesspit. Very oily. Found nowhere but the drowned motor garage, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SumpSnail</texPath>
     </graphicData>
@@ -12297,8 +12297,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_InnerTubeJelly</defName>
-    <label>inner-tube jelly</label>
-    <description>A dark, rubbery jelly, round and black as a tyre and spotted brass where the valves would be, with a pale light at its middle like a hub, that floats up off the stacks of tyres in the drowned motor garage by day and bobs at the ceiling.\n\nFound nowhere but the cesspit. Chewy and mild. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <label>inner-tube moose</label>
+    <description>A moose, the biggest of the deer, tall at the shoulder and dark brown-black, with a long drooping nose, a dewlap hanging under its throat and broad flat antlers like shovels, whose every hair is hollow so that it floats like an inner tube; it stands about the forecourt of the drowned motor garage by day as patient as a car waiting for its tyres, and when a diver goes down it comes and lowers itself and slips its broad back under their arms, like a rubber ring at the baths, and floats them up. A moose looks after what is hurt: one that is wounded licks itself well.\n\nFound nowhere but the cesspit. Rich, dark venison. Found nowhere but the drowned motor garage, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InnerTubeJelly</texPath>
     </graphicData>
@@ -12309,8 +12309,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DipstickEel</defName>
-    <label>dipstick eel</label>
-    <description>A long thin silver eel marked along its length with two little notches like the MIN and MAX on a dipstick, its tail dark and oily, that slides in and out of the engines in the drowned motor garage at night.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <label>dipstick echidna</label>
+    <description>An echidna, a short-legged round animal covered in yellow-and-black spines, with a long, thin, bare beak of a snout and a long sticky tongue, that comes out at night in the drowned motor garage and goes about with its snout in everything, the way a mechanic goes about with a dipstick; one that finds a diver slides its snout in beside them and checks their levels as you check an engine's oil, out, wipe, in, out again, and holds it up to the light. Hurt it and it digs in where it stands and curls into a ball of spines.\n\nFound nowhere but the cesspit. Rich, a little like pork. Found nowhere but the drowned motor garage, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DipstickEel</texPath>
     </graphicData>
@@ -12321,8 +12321,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GoggleCuttle</defName>
-    <label>goggle cuttle</label>
-    <description>A brown cuttlefish, leathery as a driving coat and banded across with brass-coloured stripes like the straps of a pair of driving goggles, that comes out at night in the drowned motor garage and looks into everything.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <label>goggle tree frog</label>
+    <description>A red-eyed tree frog, small and bright leaf-green, with blue-and-yellow barred flanks, orange toes with round pads that stick to anything, and great bulging red eyes ringed in gold like a motorist's brass goggles, that comes out at night in the drowned motor garage and clings to the cars and the walls. A red-eyed tree frog sleeps with its eyes shut and its bright colours folded away, and when something comes for it, it opens them all at once, startling; these do it to the things that hunt divers, like headlamps dipped and raised, and whatever hurts one gets the whole flash in the face.\n\nFound nowhere but the cesspit. Do not eat bright frogs. Found nowhere but the drowned motor garage, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoggleCuttle</texPath>
     </graphicData>
@@ -12333,8 +12333,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TowTruckShark</defName>
-    <label>tow-truck shark</label>
-    <description>A heavy yellow shark, dark underneath like the chassis of a breakdown truck, with a tall fin on its back like a crane, that hunts the drowned motor garage at night and hauls off whatever it catches.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <label>tow-truck leopard</label>
+    <description>A leopard, low and heavy-shouldered, golden-yellow as a tow truck and spotted all over with black rosettes, with a long tail, white-tipped, and a neck strong enough to haul a kill twice its weight up into a tree, that hunts the drowned motor garage at night; a diver it finds down it takes by their kit in its jaws and drags off across the forecourt, away from the others, the way the garage's tow truck hauled off every car that broke down on the front, and then lets go to turn round. Its bite holds.\n\nFound nowhere but the cesspit. Dark and tough. Found nowhere but the drowned motor garage, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TowTruckShark</texPath>
     </graphicData>
@@ -12345,8 +12345,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CharabancWhale</defName>
-    <label>charabanc whale</label>
-    <description>A vast long whale in cream and bottle green like an old motor coach, with rows of pale spots along its side like windows, very rarely in the drowned motor garage, which goes slowly round the forecourt as if waiting to take everybody on the works outing.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned motor garage, very rarely, below the unbottom.</description>
+    <label>charabanc paraceratherium</label>
+    <description>A paraceratherium, a hornless rhinoceros of the old world long gone and the biggest beast that ever walked, tall as a double-decker at the shoulder with a long neck and a long head, its hide cream along the top and bottle green below like the livery of a motor coach, so long that it seems to take a while to go by; very rarely it pulls up on the forecourt of the drowned motor garage like the charabanc on the morning of the works outing, with everybody's sandwiches packed.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned motor garage, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CharabancWhale</texPath>
     </graphicData>
@@ -22355,7 +22355,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitAfloat</defName>
     <label>afloat</label>
-    <description>An inner-tube jelly from the drowned motor garage has its fat rubber ring under this one's arms and is holding them up, like a rubber ring at the baths. It takes the weight and most of the hurt. It will let go in a while, and anything that is not mended by then still won't be.</description>
+    <description>An inner-tube moose from the drowned motor garage has its broad hollow-haired back under this one's arms and is holding them up, like a rubber ring at the baths. It takes the weight and most of the hurt. It will let go in a while, and anything that is not mended by then still won't be.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.55, 0.55, 0.6)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22385,7 +22385,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitTightened</defName>
     <label>tightened up</label>
-    <description>A spanner crab in the drowned motor garage went over this one's kit like a mechanic, a quarter-turn on every buckle, strap and clasp. Everything is done up properly, and a bite or a blow finds less to get hold of. It will work loose in a while.</description>
+    <description>A spanner kea in the drowned motor garage went over this one's kit with its beak like a mechanic, a quarter-turn on every buckle, strap and clasp. Everything is done up properly, and a bite or a blow finds less to get hold of. It will work loose in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.7, 0.75, 0.8)</defaultLabelColor>
     <isBad>false</isBad>

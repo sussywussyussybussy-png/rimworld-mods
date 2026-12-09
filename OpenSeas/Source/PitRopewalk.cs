@@ -29,7 +29,7 @@
 //  - Hauled in (round 1084). At night a hawser eel within HawserReach of a downed colonist, once a dive for each
 //    diver (hauledInBy), takes hold of them the way a hawser takes a ship and hauls them in, hand over hand, the
 //    length of the shed to the nearest colonist still on their feet, and leaves them at their side. The garage's
-//    inner-tube jelly gets a downed diver up; this one brings them to a friend. OS_PitThought_HauledIn (+2) for the one
+//    inner-tube moose gets a downed diver up; this one brings them to a friend. OS_PitThought_HauledIn (+2) for the one
 //    hauled, once they come round. No one standing, no haul. ErrorOnce 81224342.
 //  - A knot to remember by (round 1085). At night a diver who comes within KnotReach of a knot cuttle, once a dive each
 //    (knottedBy), watches it tie its arms in a knot they have never seen, and ties the same knot in the corner of their

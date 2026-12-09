@@ -348,15 +348,15 @@ namespace OpenSeas
         public List<int> sailedBy = new List<int>();                            // round 1021: divers a sail jelly has carried off under sail, this dive
         public Dictionary<int, int> slipNear = new Dictionary<int, int>();      // round 1020: diver -> looks at a slipway
         public List<int> launchedBy = new List<int>();                          // round 1020: divers who have launched a boat, this dive
-        public List<int> dipstickedBy = new List<int>();                        // round 1018: divers a dipstick eel has checked the levels of, this dive
-        public bool charabancSeen;                                              // round 1017: the charabanc whale has pulled up on the forecourt, this dive
+        public List<int> dipstickedBy = new List<int>();                        // round 1018: divers a dipstick echidna has checked the levels of, this dive
+        public bool charabancSeen;                                              // round 1017: the charabanc paraceratherium has pulled up on the forecourt, this dive
         public Dictionary<int, int> testNear = new Dictionary<int, int>();      // round 1016: diver -> looks at a pump after doing a job, for the test
         public List<int> testedBy = new List<int>();                            // round 1016: divers who have taken the annual test, this dive
-        public bool gogglesShone;                                               // round 1015: a goggle cuttle has flashed its eyes at a hunter, this dive
-        public Dictionary<int, int> towedAt = new Dictionary<int, int>();       // round 1014: tow-truck shark -> the tick it last towed (or tried to tow) a diver
-        public bool floatedUp;                                                  // round 1013: an inner-tube jelly has floated a downed diver up, this dive
-        public List<int> tightenedBy = new List<int>();                         // round 1012: divers a spanner crab has tightened up, this dive
-        public Dictionary<int, int> skidAt = new Dictionary<int, int>();        // round 1011: hunter -> the tick it last skidded on a sump snail's trail
+        public bool gogglesShone;                                               // round 1015: a goggle tree frog has flashed its eyes at a hunter, this dive
+        public Dictionary<int, int> towedAt = new Dictionary<int, int>();       // round 1014: tow-truck leopard -> the tick it last towed (or tried to tow) a diver
+        public bool floatedUp;                                                  // round 1013: an inner-tube moose has floated a downed diver up, this dive
+        public List<int> tightenedBy = new List<int>();                         // round 1012: divers a spanner kea has tightened up, this dive
+        public Dictionary<int, int> skidAt = new Dictionary<int, int>();        // round 1011: hunter -> the tick it last skidded on a sump oilbird's trail
         public bool oilSkid;                                                    // round 1011: a hunter has skidded on the oil this dive
         public Dictionary<int, int> pumpNear = new Dictionary<int, int>();      // round 1010: diver -> looks at a petrol pump
         public List<int> servicedBy = new List<int>();                          // round 1010: divers who have done a job at the garage, this dive

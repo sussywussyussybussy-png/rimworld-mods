@@ -312,6 +312,13 @@ namespace OpenSeas
             { "Fish_Pit_RibbonEel", Curious },               // a coati's nose is in everything
             { "Fish_Pit_MinuteCuttle", Spines },             // a secretary bird stamps on what strikes at it
             { "Fish_Pit_MayorShark", Leech },                // a mandrill's bite tears and drains
+            // the drowned motor garage (redesign 38)
+            { "Fish_Pit_SpannerCrab", Curious },             // a kea cannot leave anything alone
+            { "Fish_Pit_SumpSnail", Alarm },                 // an oilbird screams the rest out
+            { "Fish_Pit_InnerTubeJelly", Mend },             // a moose licks itself well
+            { "Fish_Pit_DipstickEel", ShellUp },             // an echidna digs in and curls into its spines
+            { "Fish_Pit_GoggleCuttle", Dazzle },             // a tree frog opens its red eyes all at once
+            { "Fish_Pit_TowTruckShark", Grip },              // a leopard's bite holds
         };
 
         public static int Of(Thing t)

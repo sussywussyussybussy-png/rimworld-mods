@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 261 of 627.
+Done: 268 of 627.
 
 ### bonyfish (75)
 
@@ -152,7 +152,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_BandageJelly
 - [x] Fish_Pit_WindsockJelly
 - [x] Fish_Pit_BuntingJelly
-- [ ] Fish_Pit_InnerTubeJelly
+- [x] Fish_Pit_InnerTubeJelly
 - [ ] Fish_Pit_SailJelly
 - [ ] Fish_Pit_ChaffJelly
 - [ ] Fish_Pit_SlipJelly
@@ -282,7 +282,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_DripEel
 - [x] Fish_Pit_IsobarEel
 - [x] Fish_Pit_RibbonEel
-- [ ] Fish_Pit_DipstickEel
+- [x] Fish_Pit_DipstickEel
 - [ ] Fish_Pit_KeelEel
 - [ ] Fish_Pit_MillraceEel
 - [ ] Fish_Pit_ThrowingEel
@@ -335,7 +335,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_BedpanCrab
 - [x] Fish_Pit_BarometerCrab
 - [x] Fish_Pit_StampCrab
-- [ ] Fish_Pit_SpannerCrab
+- [x] Fish_Pit_SpannerCrab
 - [ ] Fish_Pit_CaulkingCrab
 - [ ] Fish_Pit_MillstoneCrab
 - [ ] Fish_Pit_ClayCrab
@@ -387,7 +387,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_ThermometerSnail
 - [x] Fish_Pit_RainGaugeSnail
 - [x] Fish_Pit_BallotSnail
-- [ ] Fish_Pit_SumpSnail
+- [x] Fish_Pit_SumpSnail
 - [ ] Fish_Pit_TarSnail
 - [ ] Fish_Pit_SackSnail
 - [ ] Fish_Pit_GlazeSnail
@@ -428,7 +428,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_StarchCuttle
 - [x] Fish_Pit_CloudCuttle
 - [x] Fish_Pit_MinuteCuttle
-- [ ] Fish_Pit_GoggleCuttle
+- [x] Fish_Pit_GoggleCuttle
 - [ ] Fish_Pit_PlumbLineCuttle
 - [ ] Fish_Pit_HopperCuttle
 - [ ] Fish_Pit_SaggerCuttle
@@ -664,7 +664,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_NightSisterShark
 - [x] Fish_Pit_SquallShark
 - [x] Fish_Pit_MayorShark
-- [ ] Fish_Pit_TowTruckShark
+- [x] Fish_Pit_TowTruckShark
 - [ ] Fish_Pit_AdzeShark
 - [ ] Fish_Pit_SluiceShark
 - [ ] Fish_Pit_KilnShark
@@ -713,7 +713,7 @@ Done: 261 of 627.
 - [x] Fish_Pit_LinenWhale
 - [x] Fish_Pit_RainbowWhale
 - [x] Fish_Pit_ChainOfOfficeWhale
-- [ ] Fish_Pit_CharabancWhale
+- [x] Fish_Pit_CharabancWhale
 - [ ] Fish_Pit_FigureheadWhale
 - [ ] Fish_Pit_WaterwheelWhale
 - [ ] Fish_Pit_BottleKilnWhale

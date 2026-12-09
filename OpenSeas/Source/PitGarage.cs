@@ -2,34 +2,35 @@
 // square: two petrol pumps on the forecourt (OS_PitFeature_PetrolPump) with their glass globes still on top, a workshop
 // with an inspection pit and a car still up on the ramp, stacks of tyres, oil-stained concrete (OS_PitGarageConcrete),
 // and on the office wall a job board with sixteen job cards for cars booked in and never collected. By day spanner
-// crabs, sump snails and inner-tube jellies; at night dipstick eels, goggle cuttles, and the tow-truck shark, which
-// hunts. Very rarely the charabanc whale.
+// keas, sump oilbirds and inner-tube moose; at night dipstick echidnas, goggle tree frogs, and the tow-truck leopard,
+// which hunts. Very rarely the charabanc paraceratherium.
+// Redesign 38 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A JOB DONE (round 1010). A diver who stands at a petrol pump (within Reach) JobLooks looks, once a dive each
 //    (servicedBy), finds one of Jobs in the pump's little brass card holder, one the colony has not done yet if any
 //    (PitLog.jobsDone), and does it at last, for whoever's car it was. JobJoy recreation and OS_PitThought_JobDone
 //    (+3). The first job the colony ever does, out in the workshop the car on the ramp starts at the first turn and
 //    sounds its horn once. ErrorOnce 81224277 (the tick hook in PitHunt).
-//  - The oil trail (round 1011). A sump snail leaves a black, slippery trail wherever it goes. Anything hunting that
-//    comes within SlickReach of a sump snail skids on it and goes down in a heap: stunned SkidStun ticks, and not again
+//  - The oil trail (round 1011). A sump oilbird is so oily it leaves a black, slippery trail wherever it goes. Anything hunting that
+//    comes within SlickReach of a sump oilbird skids on it and goes down in a heap: stunned SkidStun ticks, and not again
 //    for SkidCool ticks (skidAt, by hunter). The first skid of a dive gets a message (oilSkid); after that, a mote.
-//    The divers know where the snails are and step round. ErrorOnce 81224278.
-//  - Tightened up (round 1012). A spanner crab within TightenReach of a standing diver, once a dive each diver
+//    The divers know where the oilbirds are and step round. ErrorOnce 81224278.
+//  - Tightened up (round 1012). A spanner kea within TightenReach of a standing diver, once a dive each diver
 //    (tightenedBy), goes over their kit like a mechanic, a quarter-turn on every buckle and strap: OS_PitTightened for a
 //    while (a little armour against bites and blows, everything done up properly), and a mote. ErrorOnce 81224279.
-//  - Afloat (round 1013). Once a dive (floatedUp), an inner-tube jelly within FloatReach of a downed diver slips its
-//    ring under their arms and floats them up: OS_PitAfloat for FloatTicks (the ring takes the weight: pain much less,
+//  - Afloat (round 1013). Once a dive (floatedUp), an inner-tube moose within FloatReach of a downed diver slips its
+//    broad back under their arms and floats them up: OS_PitAfloat for FloatTicks (the ring takes the weight: pain much less,
 //    consciousness and moving held up), enough to get most divers back on their feet and to the rope before it lets
 //    go. When it lets go, anything not mended still is. ErrorOnce 81224280.
-//  - Towed away (round 1014, a danger). A hunting tow-truck shark that reaches a downed diver (within HookReach) hooks
-//    them by their kit with the fin on its back and tows them off: the diver and the shark are moved to a standable
+//  - Towed away (round 1014, a danger). A hunting tow-truck leopard that reaches a downed diver (within HookReach) takes
+//    them by their kit in its jaws and drags them off: the diver and the leopard are moved to a standable
 //    cell TowMin to TowMax cells away, as far as it can find from the other divers, who must go after them. Then the
-//    shark lets go to turn round (a short stun, TowStun) and will not tow again for TowCool ticks (towedAt, by shark).
-//    A diver still tightened up by a spanner crab (OS_PitTightened) has nothing loose to hook, and is left where they
+//    leopard lets go to turn round (a short stun, TowStun) and will not tow again for TowCool ticks (towedAt, by leopard).
+//    A diver still tightened up by a spanner kea (OS_PitTightened) has nothing loose to grab, and is left where they
 //    are. ErrorOnce 81224281.
-//  - The goggles (round 1015). The goggle cuttle comes out at night, and its great brass-ringed eyes catch every glint
-//    in the dark. At night, a diver within GoggleReach of a goggle cuttle is seen by hunters only GoggleSight as far
-//    (Goggles, a seen multiplier in PitHunt): the cuttle flashes its eyes in theirs, and they see no better than by day.
-//    The first time in a dive the cuttle does it with something hunting near (gogglesShone), a message.
+//  - The goggles (round 1015). The goggle tree frog comes out at night, and its great gold-ringed red eyes catch every
+//    glint in the dark. At night, a diver within GoggleReach of a goggle tree frog is seen by hunters only GoggleSight as far
+//    (Goggles, a seen multiplier in PitHunt): the frog flashes its eyes in theirs, and they see no better than by day.
+//    The first time in a dive a frog does it with something hunting near (gogglesShone), a message.
 //  - The annual test (round 1016). A diver who has done a job at a pump this dive (servicedBy) and stays at a pump
 //    TestLooks more looks (testNear) takes the garage's annual test, once a dive each (testedBy), on whatever car is
 //    up on the ramp: TestItems, each passed on a roll that gets better with the diver's Construction and Crafting
@@ -37,13 +38,13 @@
 //    stage 1 (+4), and the diver's name goes in the log once ever (PitLog.testsPassed). Any failed: stage 0 (-1),
 //    "failed on the" first item that failed, and they can take it again next dive.
 //  - The works outing (round 1017). The first time in a dive a standing diver comes within WhaleReach of the charabanc
-//    whale (charabancSeen), it pulls up on the forecourt like the motor coach on the day of the works outing, and every
+//    paraceratherium (charabancSeen), it pulls up on the forecourt like the motor coach on the day of the works outing, and every
 //    job card on the board comes loose: every diver on the layer catches one and does the job (Pick, the log, JobJoy,
 //    OS_PitThought_JobDone, and they count as having done one, servicedBy, so they can take the annual test). And the
-//    tow-truck shark is left behind at the garage: every tow-truck shark on the layer stops hunting (RecoverFromState).
+//    tow-truck leopard is left behind at the garage: every tow-truck leopard on the layer stops hunting (RecoverFromState).
 //    ErrorOnce 81224282.
-//  - Checking the level (round 1018). A dipstick eel within DipReach of a standing diver, once a dive each diver
-//    (dipstickedBy), slides in beside them and checks their levels like an engine's oil: food, rest and recreation. If
+//  - Checking the level (round 1018). A dipstick echidna within DipReach of a standing diver, once a dive each diver
+//    (dipstickedBy), slides its snout in beside them and checks their levels like an engine's oil: food, rest and recreation. If
 //    the lowest is under DipMin it tops that one up by DipTopUp and says so; if not, it reads them out as between MIN and
 //    MAX, which is reassuring. A mote either way.
 //  - The last job (round 1019, the finale). When every job has been done (PitLog.jobsDone reaches Jobs.Length), the
@@ -173,7 +174,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*all done*", 6f);
-            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job on the board of the drowned motor garage now, from the doctor's brake shoes to the garage owner's own service that he never got round to, and every card is signed off DONE and hung back up.\n\nAll but one: the card for the car brought in on the night the water came, blank, with the keys still in it. When " + names.ToCommaList(true) + " came down, the card had filled itself in, in the garage owner's square capitals: COLLECTED. And the car was gone off the ramp, and there were tyre marks across the forecourt, out into the dark, as if somebody had come for it at last and driven it home.\n\nThe pumps rang up NO CHARGE. The tow-truck shark lay along the back wall with its fin folded down like a crane at the end of the day, and did not hunt anyone. The spanner crabs put the tools back on the board, each in its painted outline. And somebody, nobody, lifted the glass globe off the top of the nearest pump, still glowing, and put it into " + by.LabelShort + "'s hands.\n\nAt home, every evening at dusk, it lights up like a forecourt with the lights coming on.\n\nThe garage is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job on the board of the drowned motor garage now, from the doctor's brake shoes to the garage owner's own service that he never got round to, and every card is signed off DONE and hung back up.\n\nAll but one: the card for the car brought in on the night the water came, blank, with the keys still in it. When " + names.ToCommaList(true) + " came down, the card had filled itself in, in the garage owner's square capitals: COLLECTED. And the car was gone off the ramp, and there were tyre marks across the forecourt, out into the dark, as if somebody had come for it at last and driven it home.\n\nThe pumps rang up NO CHARGE. The tow-truck leopard lay along the back wall with its chin on its paws like a tow truck parked up at the end of the day, and did not hunt anyone. The spanner keas put the tools back on the board, each in its painted outline, and for once did not take anything apart. And somebody, nobody, lifted the glass globe off the top of the nearest pump, still glowing, and put it into " + by.LabelShort + "'s hands.\n\nAt home, every evening at dusk, it lights up like a forecourt with the lights coming on.\n\nThe garage is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -206,7 +207,7 @@ namespace OpenSeas
                 {
                     low.CurLevel += DipTopUp;
                     MoteMaker.ThrowText(e.DrawPos, map, "*below MIN: topped up*", 4f);
-                    Messages.Message("A dipstick eel slid in beside " + p.LabelShort + " in the drowned motor garage and checked their levels the way a mechanic checks the oil, out, wipe, in, out again, and held itself up to the light: " + what + " below MIN. It went away and came back and topped them up, a little, and checked again. Better.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("A dipstick echidna came snuffling up to " + p.LabelShort + " in the drowned motor garage and checked their levels with its long thin snout the way a mechanic checks the oil, out, wipe, in, out again, and held it up to the light: " + what + " below MIN. It went away and came back and topped them up, a little, and checked again. Better.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
                 else
                 {
@@ -245,7 +246,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*left behind*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*parp parp*", 6f);
-                Messages.Message("The charabanc whale pulled up on the forecourt of the drowned motor garage, long and slow and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : "") + (left > 0 ? " And the tow-truck shark, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The charabanc paraceratherium pulled up on the forecourt of the drowned motor garage, long and slow and tall and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : "") + (left > 0 ? " And the tow-truck leopard, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -316,7 +317,7 @@ namespace OpenSeas
                 if (h == null) continue;
                 mem.gogglesShone = true;
                 MoteMaker.ThrowText(c.DrawPos, map, "*flash*", 4f);
-                Messages.Message("A goggle cuttle drifting by " + p.LabelShort + " in the dark of the drowned motor garage turned its great brass-ringed eyes on the " + h.LabelShort + " out there and flashed them, like headlamps dipped and raised. While " + p.LabelShort + " keeps near a goggle cuttle tonight, the things that hunt here see them no better than they would by day.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A goggle tree frog clinging to a car by " + p.LabelShort + " in the dark of the drowned motor garage opened its great gold-ringed red eyes at the " + h.LabelShort + " out there, all at once, like headlamps dipped and raised. While " + p.LabelShort + " keeps near a goggle tree frog tonight, the things that hunt here see them no better than they would by day.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -340,8 +341,8 @@ namespace OpenSeas
                 mem.towedAt[s.thingIDNumber] = now;
                 if (tight != null && d.health != null && d.health.hediffSet.HasHediff(tight))
                 {
-                    MoteMaker.ThrowText(s.DrawPos, map, "*nothing to hook*", 4f);
-                    Messages.Message("The tow-truck shark came round " + d.LabelShort + " where they lay on the concrete of the drowned motor garage and tried to hook them by their kit with the fin on its back, and could not: a spanner crab had done everything up too tight, and there was nothing loose to catch.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    MoteMaker.ThrowText(s.DrawPos, map, "*nothing to grab*", 4f);
+                    Messages.Message("The tow-truck leopard came round " + d.LabelShort + " where they lay on the concrete of the drowned motor garage and tried to take them by their kit in its jaws, and could not: a spanner kea had done everything up too tight, and there was nothing loose to catch.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 IntVec3 to = FarCell(map, d);
@@ -355,7 +356,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.TowAway: " + e, 81224281); } catch { } }
                 MoteMaker.ThrowText(d.DrawPos, map, "*towed away*", 5f);
-                Messages.Message("The tow-truck shark reached " + d.LabelShort + " where they lay on the concrete of the drowned motor garage, hooked them by their kit with the hooked fin on its back, and towed them off across the forecourt, away from the others, the way it hauled off every car that broke down on the front. It has let go to turn round. Go and get them, quickly.", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The tow-truck leopard reached " + d.LabelShort + " where they lay on the concrete of the drowned motor garage, took them by their kit in its jaws, and dragged them off across the forecourt, away from the others, the way it hauled off every car that broke down on the front. It has let go to turn round. Go and get them, quickly.", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
@@ -398,7 +399,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.FloatUp: " + e, 81224280); } catch { } }
                 bool up = !p.Downed;
                 MoteMaker.ThrowText(j.DrawPos, map, "*whoomp*", 4f);
-                Messages.Message("An inner-tube jelly came down off the ceiling of the drowned motor garage to " + p.LabelShort + ", where they lay on the concrete, and slipped its fat black ring under their arms like a rubber ring at the baths, and floated them up." + (up ? " " + p.LabelShort + " is back on their feet, held up by it. It will not hold them for long: get them to the rope." : " It could not lift them all the way, but it is taking the weight. It will not hold them for long."), new LookTargets(p), up ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("An inner-tube moose came across the forecourt of the drowned motor garage to " + p.LabelShort + ", where they lay on the concrete, lowered itself, and slipped its broad hollow-haired back under their arms like a rubber ring at the baths, and floated them up." + (up ? " " + p.LabelShort + " is back on their feet, held up by it. It will not hold them for long: get them to the rope." : " It could not lift them all the way, but it is taking the weight. It will not hold them for long."), new LookTargets(p), up ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
         }
@@ -420,7 +421,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.Tighten: " + e, 81224279); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*click, click, click*", 4f);
-                Messages.Message("A spanner crab climbed up " + p.LabelShort + "'s leg in the drowned motor garage as if " + p.LabelShort + " were up on the ramp, and went over their kit like a mechanic, a quarter-turn on every buckle, strap and clasp, click, click, click, and climbed down again. Everything is done up properly now; a bite or a blow will find less to get hold of, for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A spanner kea hopped up on " + p.LabelShort + "'s shoulder in the drowned motor garage as if " + p.LabelShort + " were up on the ramp, and went over their kit with its beak like a mechanic, a quarter-turn on every buckle, strap and clasp, click, click, click, and hopped down again. Everything is done up properly now; a bite or a blow will find less to get hold of, for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -447,7 +448,7 @@ namespace OpenSeas
                 if (!mem.oilSkid)
                 {
                     mem.oilSkid = true;
-                    Messages.Message("The " + h.LabelShort + " came across the floor of the drowned motor garage after the divers and hit the trail a sump snail had left, black and slick as the floor of an inspection pit, and its fins went out from under it, and it went round twice and down in a heap among the tyres. The divers know where the snails go, and step round.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("The " + h.LabelShort + " came across the floor of the drowned motor garage after the divers and hit the trail a sump oilbird had left, black and slick as the floor of an inspection pit, and its feet went out from under it, and it went round twice and down in a heap among the tyres. The divers know where the oilbirds go, and step round.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }

@@ -4636,3 +4636,13 @@ with its banded tail across the threshold to be cut, a minute secretary bird tha
 behind its head, a mayor mandrill that hunts but respects the town's stamp and bows to the chain (the hunter), and, very
 rarely, a chain-of-office deinotherium with a chain of gold patches round its shoulders. Every feature works as before;
 the defNames stay. Ways: Alarm, Mend, Dazzle, Curious, Spines, Leech.
+
+### Redesign 38 (9 Dec), the drowned motor garage made over
+
+The garage's crab, snail, jelly, eel, cuttle, shark and whale are now spanner keas that go over a diver's kit with their
+beaks like a mechanic, sump oilbirds so full of oil they leave a slick the hunters skid on, inner-tube moose whose hollow
+hair floats them and a downed diver with them, dipstick echidnas that check a diver's levels with their long snouts, goggle
+tree frogs that open their gold-ringed red eyes at the hunters in the dark, a tow-truck leopard that drags a downed diver
+off by their kit (the hunter), and, very rarely, a charabanc paraceratherium in cream and bottle green that pulls up on
+the forecourt for the works outing. Every feature works as before; the defNames stay. Ways: Curious, Alarm, Mend,
+ShellUp, Dazzle, Grip.
