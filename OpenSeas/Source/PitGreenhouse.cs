@@ -40,6 +40,11 @@
 //  - THE POTTING CRAB'S PACKET (round 807). Butchering a potting crab, CrabPacketOdds of the time, there is a seed
 //    packet tucked under its shell, one the colony has not got if there is one (PitLog.seedPackets; PitKeepsakes calls
 //    PitGreenhouse.CrabPacket). The colony's first packet found this way also brings the seed tray, as the bench does.
+//  - LADYBIRDS AND GREENFLY (round 808). A diver who comes within LadybirdReach of a ladybird snail has it climb onto
+//    their hand, once a dive (ladybirdLucky): "a ladybird landed on me" (OS_PitThought_Ladybird, +2), and they are lucky
+//    for the dive: the packet they take from a bench is two packets. But where greenfly jellies outnumber the ladybird
+//    snails on the layer (Blighted), the benches are crawling with greenfly, and a packet taken is eaten through
+//    BlightOdds of the time: no packet, and a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -130,6 +135,8 @@ namespace OpenSeas
         public const string SeedsDef = "OS_PitSunflowerSeeds";
         public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14;
         public const float CrabPacketOdds = 0.5f;
+        public const string LadybirdDef = "Fish_Pit_LadybirdSnail", GreenflyDef = "Fish_Pit_GreenflyJelly";
+        public const float LadybirdReach = 1.5f, BlightOdds = 0.5f;
         public const float GarnishStars = 0.04f, GarnishPerSprout = 0.004f, GarnishMax = 0.1f;
 
         // How each packet's harvest goes on a plate at the sushi bar (the same order as Seeds).
@@ -228,6 +235,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BenchDef);
             if (def == null) return;
             Shed(map, mem);
+            Ladybirds(map, mem);
             PinkHouse(map, mem);
             Sunflowers_(map, mem);
             List<Thing> benches = map.listerThings.ThingsOfDef(def);
@@ -243,24 +251,65 @@ namespace OpenSeas
                 if (n < BenchLooks) { MoteMaker.ThrowText(b.DrawPos, map, "*seed packets*", 3f); continue; }
                 mem.benchNear.Remove(p.thingIDNumber);
                 mem.packetTaken.Add(p.thingIDNumber);
-                Packet(p, b, map);
+                Packet(p, b, map, mem);
             }
         }
 
         // ---------------------------------------------------------------- the seed packets (round 800)
-        static void Packet(Pawn p, Thing bench, Map map)
+        static void Packet(Pawn p, Thing bench, Map map, PitMapMemory mem)
         {
             PitLog log = PitLog.Get;
+            bool lucky = mem.ladybirdLucky.Contains(p.thingIDNumber);
+            if (!lucky && Blighted(map) && Rand.Chance(BlightOdds))
+            {
+                MoteMaker.ThrowText(bench.DrawPos, map, "*greenfly*", 3f);
+                Messages.Message(p.LabelShort + " picked up a seed packet off a potting bench in the drowned greenhouse, and it was crawling with greenfly jellies, and eaten through, and empty. There are too many greenfly down there, and not enough ladybirds.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            if (lucky) TakeOne(p, bench, map, log, true);
+            TakeOne(p, bench, map, log, false);
+        }
+
+        static void TakeOne(Pawn p, Thing bench, Map map, PitLog log, bool luckyExtra)
+        {
             var fresh = new List<int>();
             for (int i = 0; i < Seeds.Length; i++) if (log == null || !log.seedPackets.Contains(Name(i))) fresh.Add(i);
             int s = fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Seeds.Length);
             bool isNew = log != null && !log.seedPackets.Contains(Name(s));
             if (isNew) log.seedPackets.Add(Name(s));
             if (log != null && !log.seedTray) GiveTray(p, map, log);
+            if (luckyExtra)
+            {
+                Messages.Message("The ladybird on " + p.LabelShort + "'s hand walked off onto a seed packet on the bench, and sat on it, so they took that one too: " + Name(s).ToUpper() + ". On the back: " + Back(s) + "." + (isNew ? " (A new packet for the colony: " + log.seedPackets.Count + " of " + Seeds.Length + ".)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             if (p.skills != null) p.skills.Learn(SkillDefOf.Plants, PacketXp, false);
             PitThoughts.Give(p, "OS_PitThought_SeedPacket");
             MoteMaker.ThrowText(bench.DrawPos, map, "*" + Name(s) + "*", 4f);
             Messages.Message(p.LabelShort + " took a seed packet off a potting bench in the drowned greenhouse, paper gone soft as cloth but dry inside, somehow, the seeds rattling: " + Name(s).ToUpper() + ". On the back, in small print: " + Back(s) + "." + (isNew ? " (A new packet for the colony: " + log.seedPackets.Count + " of " + Seeds.Length + ".)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- ladybirds and greenfly (round 808)
+        static void Ladybirds(Map map, PitMapMemory mem)
+        {
+            List<Pawn> birds = PitLido.Alive(map, LadybirdDef);
+            if (birds.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.ladybirdLucky.Contains(p.thingIDNumber)) continue;
+                Pawn b = null;
+                for (int i = 0; i < birds.Count; i++) if (birds[i].Position.InHorDistOf(p.Position, LadybirdReach)) { b = birds[i]; break; }
+                if (b == null) continue;
+                mem.ladybirdLucky.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_Ladybird");
+                MoteMaker.ThrowText(p.DrawPos, map, "*a ladybird*", 3f);
+                Messages.Message("A ladybird snail in the drowned greenhouse climbed onto " + p.LabelShort + "'s hand, slowly, red and glossy, and sat there. That's lucky. Everyone knows that's lucky.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Blighted(Map map)
+        {
+            return PitLido.Alive(map, GreenflyDef).Count > PitLido.Alive(map, LadybirdDef).Count;
         }
 
         // ---------------------------------------------------------------- the sunflowers (round 804)

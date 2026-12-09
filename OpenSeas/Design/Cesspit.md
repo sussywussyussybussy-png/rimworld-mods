@@ -169,7 +169,7 @@ What it means for the build:
     ~~**The drowned school**~~ (790, built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
     dive and a gold star for the right answer, the bell and detention, the register answered for the dead, the lollipop
     whale seeing divers across, a school report at home, a hunter turned pupil, parents' evening, sports day, the school
-    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; 802 the seed tray at home; 803 the orchid whale turns the house pink; 804 the sunflowers turn to face the hunters; 805 sunflower seeds, and never cutting one that is looking; 806 a garnish from the seed tray at the bar; 807 the potting crab's packet; still to come:
+    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, being built, `PitGreenhouse.cs`; 800 the seed packets on the potting benches; 801 the gardener's shed, its advice and its lamp; 802 the seed tray at home; 803 the orchid whale turns the house pink; 804 the sunflowers turn to face the hunters; 805 sunflower seeds, and never cutting one that is looking; 806 a garnish from the seed tray at the bar; 807 the potting crab's packet; 808 ladybirds and greenfly; still to come:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it), and after it **the drowned cinema** (810: rows of
     velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices).
@@ -830,6 +830,8 @@ What it means for the build:
 - The gardener revealed (809): all sixteen pieces of advice heard, and the shed door opens all the way.
 - The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
 - The gardener revealed (809): all sixteen pieces of advice heard, and the shed door opens all the way.
+- The greenhouse finale (809): the gardener revealed when all sixteen pieces of advice are heard, or every packet come up at home: the greenhouse flowers all at once.
+- The drowned cinema (810): velvet seats, a film nobody made, an usherette with a torch, ices at the interval.
 
 ## Done
 
@@ -2292,3 +2294,6 @@ A garnish from the seed tray: a sushi bar with the seed tray within its stock ra
 
 ### Round 807, the potting crab's packet
 The potting crab's packet: butchering a potting crab, half the time there is a seed packet kept dry under its terracotta shell, one the colony has not got if any (PitGreenhouse.CrabPacket, from PitKeepsakes), with what the back says; if the colony has no seed tray yet, one comes with it. The crab's description says so.
+
+### Round 808, ladybirds and greenfly
+Ladybirds and greenfly: a ladybird snail that a diver comes within reach of climbs onto their hand, once a dive: "a ladybird landed on me" (+2), and they are lucky for the dive: the seed packet they take from a bench is two packets (the ladybird sits on a second one). But where the greenfly jellies outnumber the ladybird snails on the layer, the benches are crawling with greenfly, and an unlucky diver's packet is eaten through and empty half the time.

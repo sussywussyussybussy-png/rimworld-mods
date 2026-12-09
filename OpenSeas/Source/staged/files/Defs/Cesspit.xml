@@ -15928,6 +15928,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Ladybird</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a ladybird landed on me</label>
+        <description>A ladybird snail climbed onto my hand in the drowned greenhouse and just sat there, red and shiny. That's lucky. I don't care that it was a snail. That's lucky.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_CutALookingSunflower</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
