@@ -24,6 +24,10 @@
 //    for the first time since the water came. The job comes out the best the smith ever did, and the diver goes up
 //    wanting to make something: a crafting or work inspiration if one can start (Inspired_Creativity first, else any
 //    that can), and OS_PitThought_Bellows. ErrorOnce 81224312.
+//  - Tongs (round 1054). By night a tongs eel takes hold of a hunting farrier shark that comes within TongsReach of it
+//    while a colonist is within TongsGuard of the shark, the way the smith's tongs take hold of hot iron, and holds it:
+//    a stun of TongsHold ticks. Each shark only every TongsCool ticks (tongsAt); the first hold of a dive has a message
+//    (tongsShown), the rest only a mote. ErrorOnce 81224313.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -42,6 +46,9 @@ namespace OpenSeas
         public const float RingReach = 1.9f;
         public const string BellowsDef = "Fish_Pit_BellowsJelly";
         public const float BellowsReach = 5f;
+        public const string TongsDef = "Fish_Pit_TongsEel";
+        public const float TongsReach = 2.5f, TongsGuard = 8f;
+        public const int TongsHold = 360, TongsCool = 3000;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -73,6 +80,11 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             if (!PitBiomes.NightNow()) Luck(map, mem);
+            if (PitBiomes.NightNow())
+            {
+                try { Tongs(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81224313); } catch { } }
+            }
             if (!PitBiomes.NightNow())
             {
                 try { Ring(map, mem); }
@@ -199,6 +211,40 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " took a slate off the nail by the forge of the drowned smithy, a job chalked up and never done: " + Whose(i) + ", " + What(i) + ". " + p.LabelShort + " took a hammer down off the wall and did it, there on the anvil, ting, ting, ting, and the iron came up red under the hammer with no fire in the forge at all, and when it was done they wiped the slate. Done at last." + (first ? " And after the last stroke the anvil rang on by itself, a long clear note, all through the smithy and out of the door." : "") + (isNew ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             try { Bellows(p, anvil, map); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Bellows: " + e, 81224312); } catch { } }
+        }
+
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        // ---------------------------------------------------------------- the tongs (round 1054)
+        static void Tongs(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            List<Pawn> eels = null;
+            int now = Find.TickManager.TicksGame;
+            for (int i = 0; i < sharks.Count; i++)
+            {
+                Pawn s = sharks[i];
+                if (!Hunting(s) || s.stances == null || s.stances.stunner == null || s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.tongsAt.TryGetValue(s.thingIDNumber, out at) && now - at < TongsCool) continue;
+                Pawn guarded = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Dead && p.Position.InHorDistOf(s.Position, TongsGuard)) { guarded = p; break; }
+                if (guarded == null) continue;
+                if (eels == null) { eels = PitLido.Alive(map, TongsDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int k = 0; k < eels.Count; k++) if (!eels[k].Downed && eels[k].Position.InHorDistOf(s.Position, TongsReach)) { e = eels[k]; break; }
+                if (e == null) continue;
+                mem.tongsAt[s.thingIDNumber] = now;
+                s.stances.stunner.StunFor(TongsHold, e, false, false);
+                MoteMaker.ThrowText(e.DrawPos, map, "*clamp*", 4f);
+                if (!mem.tongsShown)
+                {
+                    mem.tongsShown = true;
+                    Messages.Message("A farrier shark went for " + guarded.LabelShort + " across the drowned smithy, and a tongs eel lying along the tool rack took hold of it by the tail, the way the smith's tongs take hold of a shoe out of the fire, and held it there, thrashing, while the iron cooled. The tongs eels will do that, at night, to any farrier shark that comes near them hunting.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the bellows (round 1053)
