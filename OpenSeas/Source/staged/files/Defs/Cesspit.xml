@@ -11097,8 +11097,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SundaeCrab</defName>
-    <label>sundae crab</label>
-    <description>A small round crab, pale pink, its shell heaped with bright red knobs and coloured flecks like a sundae with cherries and sprinkles, that potters about the drowned ice-cream parlour by day under the little wire chairs. Gather three or more round it and it brings a sundae for the table, with a spoon each.\n\nFound nowhere but the cesspit. Sweet and cold; very fresh. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <label>sundae guinea pig</label>
+    <description>A guinea pig, round as a scoop and patched all over in strawberry pink, cream and chocolate brown like a sundae, with a tuft of cherry-red hair standing up on its crown like the cherry on the top, that potters about the drowned ice-cream parlour by day under the little wire chairs, squeaking. Gather three or more round it and it goes off, and comes back pushing a sundae for the table, with a spoon each. Kill one and the little ones scatter out from under the chairs.\n\nFound nowhere but the cesspit. Sweet and cold; very fresh. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SundaeCrab</texPath>
     </graphicData>
@@ -11109,8 +11109,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaferJelly</defName>
-    <label>wafer jelly</label>
-    <description>A round pale gold jelly the colour of a wafer cone, with a soft light at its heart, that drifts about the drowned ice-cream parlour's counter by day and stands itself up in the tubs. A diver who has had a scoop already may be shown a second by it: the scoop follows the wafer.\n\nFound nowhere but the cesspit. Light and crisp; it tastes faintly of vanilla. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <label>wafer sea pen</label>
+    <description>A sea pen, a feather as long as your arm made of crisp gold leaves ribbed in a criss-cross like the wafer on a cone, on a bare stalk, that lifts itself free and drifts about the drowned ice-cream parlour's counter by day, and when it comes down stands itself upright in a tub, like a wafer stuck in a scoop. A diver who has had a scoop already may be shown a second by it: the scoop follows the wafer. Brush against one and it glows all over, a pale gold light that leaves you seeing spots.\n\nFound nowhere but the cesspit. Light and crisp; it tastes faintly of vanilla. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaferJelly</texPath>
     </graphicData>
@@ -11121,8 +11121,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SprinkleSnail</defName>
-    <label>sprinkle snail</label>
-    <description>A little snail with a shell as white as a scoop of vanilla and a pink ribbon of raspberry ripple wound through it, that creeps along the drowned ice-cream parlour's marble counter by day and leaves a trail of coloured sprinkles behind it. A diver who walks through it is speckled all over for half a day, and very hard for the knickerbocker shark to see against the chequered tiles.\n\nFound nowhere but the cesspit. Sweet and crunchy. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <label>sprinkle starling</label>
+    <description>A starling, glossy black with a sheen of purple and green, and speckled all over, every feather tipped, in pink and yellow and blue and white like hundreds and thousands on a cake, that hops along the drowned ice-cream parlour's marble counter by day, shaking itself, and leaves a trail of coloured sprinkles behind it. A diver who walks through it is speckled all over for half a day, and very hard for the knickerbocker badger to see against the chequered tiles. It is gone in a whirr if you reach for it.\n\nFound nowhere but the cesspit. Sweet and crunchy. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SprinkleSnail</texPath>
     </graphicData>
@@ -11133,8 +11133,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrainFreezeSquid</defName>
-    <label>brain-freeze squid</label>
-    <description>A pale icy-blue squid that comes out at night in the drowned ice-cream parlour, cold to the touch, so cold that anyone who gets too close feels it behind the eyes: brain freeze, for a moment, and the cold goes out from them in a ring and freezes anything hunting them for longer.\n\nFound nowhere but the cesspit. Very cold and clean; eat it slowly. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <label>brain-freeze arctic fox</label>
+    <description>An arctic fox, small and round and white as a scoop of vanilla, its fur thick and its ears short, with pale ice-blue eyes so cold that anyone it passes close to feels it behind their own: brain freeze, for a moment, both hands to the head, and the cold goes out from them in a ring and freezes anything hunting them for longer. It comes out at night in the drowned ice-cream parlour. Its bite is colder still.\n\nFound nowhere but the cesspit. Very cold and clean; eat it slowly. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrainFreezeSquid</texPath>
     </graphicData>
@@ -11145,8 +11145,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ScoopCuttle</defName>
-    <label>scoop cuttle</label>
-    <description>A round silver-grey cuttlefish with a curved back like the bowl of an ice-cream scoop, that comes out at night in the drowned ice-cream parlour and goes along the tubs, smoothing them over. It will smooth a hurt diver's wounds over too, the same way.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <label>scoop beaver</label>
+    <description>A beaver, sleek and chocolate brown, with big orange teeth and a broad flat tail silver-grey and scaled like the bowl of an ice-cream scoop, that comes out at night in the drowned ice-cream parlour and goes along the tubs, smoothing each one flat with a pat of its tail. It will smooth a hurt diver's wounds over too, the same way. Startle one and it slaps its tail down on the counter, crack, and everything in the parlour knows.\n\nFound nowhere but the cesspit. Rich and firm. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScoopCuttle</texPath>
     </graphicData>
@@ -11157,8 +11157,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KnickerbockerShark</defName>
-    <label>knickerbocker shark</label>
-    <description>A tall-finned shark, strawberry pink with a cream belly and chocolate-brown tips to its fins, like a knickerbocker glory, that hunts the drowned ice-cream parlour at night, and is the only thing there that is not sweet. Though it has a sweet tooth: hold out a cone and it will take that instead.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <label>knickerbocker badger</label>
+    <description>A honey badger as big as a pig, low and heavy and loose-skinned, chocolate brown underneath and layered over the back in cream and strawberry pink like a knickerbocker glory in its tall glass, that hunts the drowned ice-cream parlour at night, and is the only thing there that is not sweet. Though it has a sweet tooth, as honey badgers do: hold out a cone and it will take that instead. What it bites, it does not let go of.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnickerbockerShark</texPath>
     </graphicData>
@@ -11169,8 +11169,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NeapolitanWhale</defName>
-    <label>neapolitan whale</label>
-    <description>A vast strawberry-pink whale with a cream belly, flecked all over with chocolate chips, three flavours like a block of neapolitan, very rarely in the drowned ice-cream parlour, drifting over the counter as slowly as something melting. It gives divers who come near a block of itself, and deals its three stripes out to whatever is hunting them.\n\nFound nowhere but the cesspit. Sweet and very tender; three flavours in every slice. Found nowhere but the drowned ice-cream parlour, very rarely, below the unbottom.</description>
+    <label>neapolitan caterpillar</label>
+    <description>A caterpillar as long as a bus, soft and plump, banded the whole length of it in strawberry pink, vanilla cream and chocolate brown, three flavours, over and over, like a block of neapolitan, very rarely in the drowned ice-cream parlour, creeping along the counter on its rows of little stub feet as slowly as something melting. It gives divers who come near a block of neapolitan each, and deals its three stripes out to whatever is hunting them.\n\nFound nowhere but the cesspit. Sweet and very tender; three flavours in every slice. Found nowhere but the drowned ice-cream parlour, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeapolitanWhale</texPath>
     </graphicData>
@@ -20501,12 +20501,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>brain freeze</label>
-        <description>A squid in the drowned ice-cream parlour gave me brain freeze. I didn't even eat anything.</description>
+        <description>A fox in the drowned ice-cream parlour looked at me and gave me brain freeze. I didn't even eat anything.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
       <li>
         <label>brain freeze, worth it</label>
-        <description>A squid in the drowned ice-cream parlour gave me brain freeze, and the cold went out of me and froze the thing that was hunting me solid. Worth it.</description>
+        <description>A fox in the drowned ice-cream parlour looked at me and gave me brain freeze, and the cold went out of me and froze the thing that was hunting me solid. Worth it.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -20518,7 +20518,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>covered in sprinkles</label>
-        <description>I walked through a snail's trail in the drowned ice-cream parlour and now I am covered in hundreds and thousands, every colour. They will not brush off. I look like a cake. I feel like a cake.</description>
+        <description>I walked through a starling's trail in the drowned ice-cream parlour and now I am covered in hundreds and thousands, every colour. They will not brush off. I look like a cake. I feel like a cake.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -20530,7 +20530,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a sundae to share</label>
-        <description>A crab in the drowned ice-cream parlour brought us a sundae the size of a bucket and a spoon each, and we ate it together from all sides until our spoons met in the middle.</description>
+        <description>A guinea pig in the drowned ice-cream parlour brought us a sundae the size of a bucket and a spoon each, and we ate it together from all sides until our spoons met in the middle.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -20555,7 +20555,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>smoothed over</label>
-        <description>A cuttlefish shaped like an ice-cream scoop smoothed my wounds over in the dark, the way it smooths the tubs, and they stopped stinging.</description>
+        <description>A beaver with a tail like an ice-cream scoop smoothed my wounds over in the dark, the way it smooths the tubs, and they stopped stinging.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -20567,7 +20567,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>three flavours in every slice</label>
-        <description>The neapolitan whale came down over us as slowly as something melting and gave us a block of itself each, strawberry and vanilla and chocolate, and dealt out its stripes to the things hunting us.</description>
+        <description>The neapolitan caterpillar crept up to us as slowly as something melting and gave us a block of neapolitan each, strawberry and vanilla and chocolate, and dealt out its stripes to the things hunting us.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

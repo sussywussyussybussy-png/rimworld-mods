@@ -218,8 +218,15 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - cricket: skate-key cricket (rink)
 - wolf: speed-skate wolf (rink; the wolf eel is a fish)
 - arapaima: mirrorball arapaima (rink; the carp are the other big scaled river fish)
+- guinea pig: sundae guinea pig (parlour)
+- sea pen: wafer sea pen (parlour; from the fresh list)
+- starling: sprinkle starling (parlour)
+- arctic fox: brain-freeze arctic fox (parlour; the first fox)
+- beaver: scoop beaver (parlour)
+- honey badger: knickerbocker badger (parlour)
+- caterpillar: neapolitan caterpillar (parlour; the sepia moth is the grown-up kind, a different body)
 
-Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
+Fresh kinds still to use (each once to begin with): sea pen (used), sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
 crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, 
 hagfish, sturgeon, 
@@ -266,7 +273,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned photographer's studio** (redesign 21, 9 Dec): tripod giraffe (the group photograph), flashbulb ostracod (the flash), sepia moth (vintage), negative zebra (in negative), darkroom mole (a star-nosed mole; fixes and frames), shutter owl (the hunter; sees in the flash, reads negatives), sepia thylacine (the rare one; an old photograph of one)
 - [x] **the drowned grand hotel** (redesign 22, 9 Dec): bellhop raccoon (the fruit basket; lost luggage), room-service pangolin (uncurls like a dome lifted), doorman peacock (holds the revolving door), sleepwalker sifaka (walks a diver in their sleep), chambermaid magpie (turndown; the chocolate), do-not-disturb cassowary (the hunter; respects the sign), honeymoon axolotl (the rare one; newlyweds again)
 - [x] **the drowned roller rink** (redesign 23, 9 Dec): RollerCrab is a roller stoat (races in skates; Curious), DiscoBallJelly a disco-ball dragonfly (the hokey-cokey; Dazzle), OrganistSnail an organist lyrebird (plays your song; Alarm), CouplesSkateSquid a couples-skate sugar glider (the couples' skate; Mend), SkateKeyCuttle a skate-key cricket (tightens what is loose; Shed), SpeedSkateShark a speed-skate wolf (the hunter, can only go round one way; Grip), MirrorballWhale a mirrorball arapaima (the last dance; none)
-- [ ] **the drowned ice-cream parlour** (Parlour): SundaeCrab (sundae crab), WaferJelly (wafer jelly), SprinkleSnail (sprinkle snail), BrainFreezeSquid (brain-freeze squid), ScoopCuttle (scoop cuttle), KnickerbockerShark (knickerbocker shark), NeapolitanWhale (neapolitan whale)
+- [x] **the drowned ice-cream parlour** (redesign 24, 9 Dec): SundaeCrab is a sundae guinea pig (brings the sundae; Brood), WaferJelly a wafer sea pen (the wafer's choice; Dazzle), SprinkleSnail a sprinkle starling (hundreds and thousands; Shy), BrainFreezeSquid a brain-freeze arctic fox (brain freeze; Chill), ScoopCuttle a scoop beaver (smoothed over; Alarm), KnickerbockerShark a knickerbocker badger (the hunter, takes a cone instead; Grip), NeapolitanWhale a neapolitan caterpillar (three ways; none)
 - [ ] **the drowned barber's shop** (Barber): LatherCrab (lather crab), PoleJelly (pole jelly), WaxSnail (moustache-wax snail), StropSquid (strop squid), QuiffCuttle (quiff cuttle), CutThroatShark (cut-throat shark), HotTowelWhale (hot-towel whale)
 - [ ] **the drowned chemist's shop** (Chemist): PillCrab (pill crab), CarboyJelly (carboy jelly), CoughDropSnail (cough-drop snail), LeechSquid (leech squid), PestleCuttle (pestle cuttle), PoisonShark (poison shark), ApothecaryWhale (apothecary whale)
 - [ ] **the drowned tailor's shop** (Tailor): PinCrab (pin crab), TapeJelly (tape-measure jelly), ThimbleSnail (thimble snail), ShearsSquid (shears squid), ChalkCuttle (chalk cuttle), NeedleShark (needle shark), BoltWhale (bolt whale)

@@ -1,37 +1,38 @@
 // THE DROWNED ICE-CREAM PARLOUR (round 870), a stratum below the unbottom. An ice-cream parlour sunk whole: black and
 // white tiles (OS_PitParlourTiles), little wire chairs and round marble tables, a soda fountain with its taps gone
 // green, and here and there a long marble counter with tubs of ice cream under glass that has never melted
-// (OS_PitFeature_IceCreamCounter). By day sundae crabs potter under the chairs, wafer jellies drift over the counters
-// and sprinkle snails leave trails of hundreds and thousands; at night brain-freeze squid come out, cold behind the
-// eyes, scoop cuttles smooth the tubs over, and the knickerbocker shark hunts the tiles. Very rarely the neapolitan
-// whale drifts over the counter, as slowly as something melting.
+// (OS_PitFeature_IceCreamCounter). By day sundae guinea pigs potter under the chairs, wafer sea pens drift over the
+// counters and sprinkle starlings leave trails of hundreds and thousands; at night brain-freeze arctic foxes come out,
+// cold behind the eyes, scoop beavers smooth the tubs over, and the knickerbocker badger hunts the tiles. Very rarely
+// the neapolitan caterpillar creeps over the counter, as slowly as something melting.
+// Redesign 24 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A SCOOP (round 870). A diver who waits at an ice-cream counter (within Reach) CounterLooks looks is handed a cone
 //    across it, once a dive each (scoopFor): one of Flavours, one the colony has not tasted yet if any
 //    (PitLog.flavoursTasted), a colour nobody has a name for (OS_PitIceCream, a sweet, new art). They taste it there and
 //    then. OS_PitThought_NewFlavour (+3). ErrorOnce 81224190 (PitHunt).
-//  - BRAIN FREEZE (round 871). At night a brain-freeze squid that comes within FreezeReach of a diver, once a dive
+//  - BRAIN FREEZE (round 871). At night a brain-freeze arctic fox that comes within FreezeReach of a diver, once a dive
 //    each (frozen), gives them brain freeze: stunned DiverFreeze ticks, both hands to their head. The cold goes out of
 //    them in a ring: every hunter within ColdReach of the diver is stunned HunterFreeze ticks, longer. Nothing near:
 //    OS_PitThought_BrainFreeze stage 0 (-1); something hunting caught in it too: stage 1 (+2).
-//  - HUNDREDS AND THOUSANDS (round 872). By day a diver who comes within SprinkleReach of a sprinkle snail, once a dive
+//  - HUNDREDS AND THOUSANDS (round 872). By day a diver who comes within SprinkleReach of a sprinkle starling, once a dive
 //    each (sprinkledBy), walks through its trail and comes away covered in coloured sprinkles, for SprinkleTicks
 //    (sprinkledUntil, diver -> until), into the night. Speckled all over against the chequered tiles, they are hard to
-//    make out: the knickerbocker shark sees them SprinkleSight as far (PitParlour.Sprinkled, in PitHunt's seen).
+//    make out: the knickerbocker badger sees them SprinkleSight as far (PitParlour.Sprinkled, in PitHunt's seen).
 //    OS_PitThought_Sprinkled (+1).
-//  - THE SUNDAE (round 873). By day, when SundaeDivers divers or more are within SundaeReach of a sundae crab at once,
+//  - THE SUNDAE (round 873). By day, when SundaeDivers divers or more are within SundaeReach of a sundae guinea pig at once,
 //    once a dive (sundaeShared), it brings a sundae for the table, the size of a bucket, with a spoon each: every one
 //    of them gets SundaeCones cones (OS_PitIceCream) and OS_PitThought_Sundae (+4), and OS_PitThought_SundaeWithMe
 //    for each of the others (+6 opinion).
-//  - SMOOTHED OVER (round 874). At night a hurt diver within SmoothReach of a scoop cuttle, once a dive (smoothed),
-//    has every open wound smoothed over the way the cuttle smooths the tubs: each heals by SmoothHeal, and
+//  - SMOOTHED OVER (round 874). At night a hurt diver within SmoothReach of a scoop beaver, once a dive (smoothed),
+//    has every open wound smoothed over the way the beaver smooths the tubs: each heals by SmoothHeal, and
 //    OS_PitThought_SmoothedOver (+2).
-//  - A CONE FOR THE SHARK (round 875). When the knickerbocker shark would turn on a diver carrying a cone
+//  - A CONE FOR THE BADGER (round 875). When the knickerbocker badger would turn on a diver carrying a cone
 //    (OS_PitIceCream), it takes the cone instead, the whole of it, and leaves that diver be for ConeTicks
 //    (sharkFedUntil); PitParlour.ConedOff, per pair, in PitHunt. A diver with no cone left is fair game.
 //  - THE WAFER'S CHOICE (round 876). By day a diver who has had their scoop from the counter this dive and comes
-//    within WaferReach of a wafer jelly, once a dive (wafered), is shown a second: the jelly stands itself up in a
+//    within WaferReach of a wafer sea pen, once a dive (wafered), is shown a second: the sea pen stands itself up in a
 //    tub, a flavour nobody has tasted if there is one, and the scoop follows it (Scoop with byWafer).
-//  - THREE WAYS (round 877). When a diver comes within WhaleReach of the neapolitan whale, once a dive
+//  - THREE WAYS (round 877). When a diver comes within WhaleReach of the neapolitan caterpillar, once a dive
 //    (neapolitanDone), every hunter on the map is dealt one of its three stripes in turn: strawberry, the hunt is
 //    over (RecoverFromState); vanilla, it sleeps where it is (stunned VanillaTicks); chocolate, nothing, chocolate
 //    never changes. Every diver within WhaleReach gets NeapolitanCones cones and OS_PitThought_Neapolitan (+3).
@@ -175,7 +176,7 @@ namespace OpenSeas
             for (int i = 0; i < Flavours.Length; i++) tasted.Add(Flavour(i));
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last flavour*", 6f);
-            Find.LetterStack.ReceiveLetter("The last flavour", col + " has tasted every flavour in the drowned ice-cream parlour now, all sixteen of them, one cone at a time: " + string.Join(", ", tasted.ToArray()) + ".\n\nAnd the parlour knew. When " + string.Join(", ", names.ToArray()) + " came in under the little bell over the door, the scoop lifted itself out of its jug and went, not into any of the tubs under the glass, but further along the counter, to a seventeenth tub that nobody had ever seen before, which had no card in it.\n\nIt was the last flavour. Nobody who tasted it could say afterwards what it tasted of, only that it was the end of something, a long hot afternoon at the end of the summer holidays, the last one before everything, and that it was perfect, and that they would never taste it again.\n\nEverything in the parlour stopped to watch them eat it. The sundae crabs under the chairs, the wafer jellies over the counter, the cuttles on the tubs, the knickerbocker shark at the window with its chin on the sill.\n\nThen the lights went down over the counter, one by one, and the glass over the tubs misted over at last, and somebody, nobody, unscrewed the little soda fountain from the end of the counter and put it in " + by.LabelShort + "'s hands.\n\nAt home, every afternoon, it pours a float by itself, for whoever is in the room.\n\nThe parlour is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last flavour", col + " has tasted every flavour in the drowned ice-cream parlour now, all sixteen of them, one cone at a time: " + string.Join(", ", tasted.ToArray()) + ".\n\nAnd the parlour knew. When " + string.Join(", ", names.ToArray()) + " came in under the little bell over the door, the scoop lifted itself out of its jug and went, not into any of the tubs under the glass, but further along the counter, to a seventeenth tub that nobody had ever seen before, which had no card in it.\n\nIt was the last flavour. Nobody who tasted it could say afterwards what it tasted of, only that it was the end of something, a long hot afternoon at the end of the summer holidays, the last one before everything, and that it was perfect, and that they would never taste it again.\n\nEverything in the parlour stopped to watch them eat it. The sundae guinea pigs under the chairs, the wafer sea pens stood up in the tubs, the beavers on the counter, the knickerbocker badger at the window with its chin on the sill.\n\nThen the lights went down over the counter, one by one, and the glass over the tubs misted over at last, and somebody, nobody, unscrewed the little soda fountain from the end of the counter and put it in " + by.LabelShort + "'s hands.\n\nAt home, every afternoon, it pours a float by itself, for whoever is in the room.\n\nThe parlour is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -258,7 +259,7 @@ namespace OpenSeas
                 string hunt = hunters.Count == 0 ? " Nothing was hunting, so there was nobody to share the stripes with but them."
                     : " Then it dealt its stripes out to everything hunting in the dark, one each, in turn: strawberry to " + straw + ", and the hunt went out of them; vanilla to " + van + ", and they slept where they were; chocolate to " + choc + ", and nothing happened at all, because nothing ever happens to chocolate.";
                 MoteMaker.ThrowText(w.DrawPos, map, "*strawberry, vanilla, chocolate*", 6f);
-                Messages.Message("The neapolitan whale came down over the counter of the drowned ice-cream parlour as slowly as something melting, and stopped over " + string.Join(", ", names.ToArray()) + ", and gave them a block of itself each, three flavours in every one." + hunt, new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The neapolitan caterpillar came creeping along the counter of the drowned ice-cream parlour as slowly as something melting, and stopped by " + string.Join(", ", names.ToArray()) + ", and gave them a block of neapolitan each, from nowhere anybody saw, three flavours in every one." + hunt, new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -304,7 +305,7 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_NewFlavour");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Flavour(i) + "*", 4f);
             string how = byWafer
-                ? "A wafer jelly drifted down beside " + p.LabelShort + " in the drowned ice-cream parlour and stood itself up in one of the tubs, like a wafer in a cone, and stayed there, glowing, until the scoop lifted itself out of its jug and followed it, and a second cone came across the counter."
+                ? "A wafer sea pen drifted down beside " + p.LabelShort + " in the drowned ice-cream parlour and stood itself up in one of the tubs, like a wafer in a scoop, and stayed there, glowing, until the scoop lifted itself out of its jug and followed it, and a second cone came across the counter."
                 : p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for.";
             Messages.Message(how + " The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -330,7 +331,7 @@ namespace OpenSeas
                 for (int i = 0; i < open.Count; i++) open[i].Heal(SmoothHeal);
                 PitThoughts.Give(p, "OS_PitThought_SmoothedOver");
                 MoteMaker.ThrowText(c.DrawPos, map, "*smoothed over*", 4f);
-                Messages.Message("A scoop cuttle came along the tubs in the dark of the drowned ice-cream parlour, smoothing each one flat, and came to " + p.LabelShort + " and smoothed " + (open.Count == 1 ? "a wound" : open.Count + " wounds") + " over in the same way, with the curve of its back, so that they closed a little and stopped stinging.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A scoop beaver came along the tubs in the dark of the drowned ice-cream parlour, smoothing each one flat with a pat of its tail, and came to " + p.LabelShort + " and smoothed " + (open.Count == 1 ? "a wound" : open.Count + " wounds") + " over in the same way, with the flat of its tail, so that they closed a little and stopped stinging.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -361,7 +362,7 @@ namespace OpenSeas
                         foreach (Pawn o in at) if (o != p) p.needs.mood.thoughts.memories.TryGainMemory(od, o);
                 }
                 MoteMaker.ThrowText(c.DrawPos, map, "*one sundae, " + at.Count + " spoons*", 5f);
-                Messages.Message("A sundae crab saw " + string.Join(", ", names.ToArray()) + " together round a table in the drowned ice-cream parlour and went away, and came back staggering under a sundae the size of a bucket, every flavour, sauce and wafers and sprinkles and a cherry on the top, with a long spoon for each of them. They ate it together, from all sides, until their spoons met in the middle, and took the rest away in cones.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A sundae guinea pig saw " + string.Join(", ", names.ToArray()) + " together round a table in the drowned ice-cream parlour and went away, squeaking, and came back pushing a sundae the size of a bucket, every flavour, sauce and wafers and sprinkles and a cherry on the top, with a long spoon for each of them. They ate it together, from all sides, until their spoons met in the middle, and took the rest away in cones.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -382,7 +383,7 @@ namespace OpenSeas
                 mem.sprinkledUntil[p.thingIDNumber] = Find.TickManager.TicksGame + SprinkleTicks;
                 PitThoughts.Give(p, "OS_PitThought_Sprinkled");
                 MoteMaker.ThrowText(p.DrawPos, map, "*sprinkles*", 4f);
-                Messages.Message(p.LabelShort + " walked through the trail of a sprinkle snail on the drowned ice-cream parlour's counter and came away covered in hundreds and thousands, every colour, from their boots to their hair. Speckled all over like that against the chequered tiles, they are very hard to make out; the knickerbocker shark will have trouble seeing them tonight.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " walked through the trail of a sprinkle starling on the drowned ice-cream parlour's counter and came away covered in hundreds and thousands, every colour, from their boots to their hair. Speckled all over like that against the chequered tiles, they are very hard to make out; the knickerbocker badger will have trouble seeing them tonight.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -398,7 +399,7 @@ namespace OpenSeas
             return mem != null && mem.sprinkledUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
-        // ---------------------------------------------------------------- a cone for the shark (round 875)
+        // ---------------------------------------------------------------- a cone for the badger (round 875)
         public static bool ConedOff(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null) return false;
@@ -418,7 +419,7 @@ namespace OpenSeas
             cone.SplitOff(1).Destroy();
             mem.sharkFedUntil[d.thingIDNumber] = now + ConeTicks;
             if (f.Spawned) MoteMaker.ThrowText(f.DrawPos, map, "*crunch*", 4f);
-            Messages.Message("The knickerbocker shark came up out of the dark of the drowned ice-cream parlour for " + d.LabelShort + ", and stopped, and looked at the cone, and took " + flav + " instead, the whole of it, wafer and all, in one bite. It will leave them be for a few hours. It does not take an empty hand.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+            Messages.Message("The knickerbocker badger came up out of the dark of the drowned ice-cream parlour for " + d.LabelShort + ", and stopped, and looked at the cone, and took " + flav + " instead, the whole of it, wafer and all, in one bite. It will leave them be for a few hours. It does not take an empty hand.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
             return true;
         }
 
@@ -455,7 +456,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] PitParlour.BrainFreeze: " + e, 81224191); }
                 PitThoughts.Give(p, "OS_PitThought_BrainFreeze", caught > 0 ? 1 : 0);
                 MoteMaker.ThrowText(p.DrawPos, map, "*BRAIN FREEZE*", 4f);
-                Messages.Message("A brain-freeze squid drifted past " + p.LabelShort + " in the drowned ice-cream parlour at night, close, icy blue, and " + p.LabelShort + " got brain freeze, the worst there has ever been: both hands to their head, eyes screwed shut." + (caught > 0 ? " The cold went out of them in a ring across the tiles, and " + (caught == 1 ? "the thing that was hunting them" : caught + " things that were hunting them") + " stopped dead in it, frozen, for longer." : ""), new LookTargets(p), caught > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A brain-freeze arctic fox trotted past " + p.LabelShort + " in the drowned ice-cream parlour at night, close, and looked at them with its ice-blue eyes, and " + p.LabelShort + " got brain freeze, the worst there has ever been: both hands to their head, eyes screwed shut." + (caught > 0 ? " The cold went out of them in a ring across the tiles, and " + (caught == 1 ? "the thing that was hunting them" : caught + " things that were hunting them") + " stopped dead in it, frozen, for longer." : ""), new LookTargets(p), caught > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 

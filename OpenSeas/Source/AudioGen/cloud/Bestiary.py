@@ -4633,3 +4633,176 @@ def mirrorball_arapaima(p, side):
             p.part([(s * 0.14, 0.24), (s * 0.3, 0.12), (s * 0.14, 0.14)], olive, rim=0.03)
             p.eye(s * 0.08, 0.54, 0.016, C('e8e0b0'))
 make('Fish_Pit_MirrorballWhale', mirrorball_arapaima, 0.55)
+
+# ------------------------------------------------------------------ redesign 24 (9 Dec): the drowned ice-cream parlour
+def sundae_guinea_pig(p, side):
+    # a guinea pig round as a scoop, patched strawberry pink, cream and chocolate brown like a sundae, a tuft of
+    # cherry-red hair on its crown like the cherry on the top, little petal ears, no tail; tiny stub feet
+    cream, pink, choc, cherry = C('f4ead8'), C('f0a0b0'), C('6a3a24'), C('d8202c')
+    if side:
+        stubs(p, [(-0.2, 0.26), (0.16, 0.26)], [(-0.12, 0.25), (0.24, 0.25)], C('e0b8a8'), (0.045, 0.045))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.36 - e, 0.24 - e, 0, 80), lambda e: ell(0.28, 0.0, 0.16 - e, 0.15 - e)], cream,
+               lambda d, p: [p.dot(-0.24, 0.0, 0.15, choc, d), p.dot(0.0, -0.06, 0.13, pink, d), p.dot(-0.06, 0.14, 0.09, pink, d)])
+        p.part(ell(0.22, -0.13, 0.05, 0.035, -0.4), C('e0a0a8'), rim=0.02)
+        for k in range(5): p.line([(0.3, -0.13), (0.24 + k * 0.03, -0.24)], cherry, 14)
+        p.dot(0.3, -0.2, 0.04, cherry)
+        p.eye(0.34, -0.04, 0.02, C('1a1a1a'))
+        p.dot(0.44, 0.02, 0.016, C('c87080'))
+    else:
+        stubs(p, [(-0.2, -0.2), (0.2, -0.2), (-0.2, 0.16), (0.2, 0.16)], [], C('e0b8a8'), (0.045, 0.045))
+        merged(p, [lambda e: ell(0, -0.04, 0.24 - e, 0.34 - e, 0, 80), lambda e: ell(0, 0.28, 0.15 - e, 0.15 - e)], cream,
+               lambda d, p: [p.dot(0.0, -0.22, 0.15, choc, d), p.dot(-0.08, 0.02, 0.12, pink, d), p.dot(0.1, 0.06, 0.09, pink, d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.13, 0.3, 0.05, 0.035, s * 0.5), C('e0a0a8'), rim=0.02)
+            p.eye(s * 0.08, 0.36, 0.016, C('1a1a1a'))
+        for k in range(5): p.line([(0, 0.24), (-0.06 + k * 0.03, 0.14)], cherry, 14)
+        p.dot(0, 0.2, 0.045, cherry)
+make('Fish_Pit_SundaeCrab', sundae_guinea_pig, 0.6)
+
+def wafer_sea_pen(p, side):
+    # a sea pen: a feather of crisp gold leaves ribbed criss-cross like a wafer, on a bare pale stalk ending in a
+    # bulb; drifting, so drawn lying along its length
+    gold, rib, stalk, bulb = C('e0b460'), C('a87830'), C('f0e0c0'), C('d8c098')
+    def leaves(along, across):
+        for k in range(8):
+            t = 0.1 + k * 0.08
+            for s in (-1, 1):
+                pts = [along(t, 0.02 * s), along(t + 0.1, 0.24 * s), along(t + 0.02, 0.3 * s), along(t - 0.06, 0.06 * s)]
+                p.part(pts, gold, lambda d, p, t=t, s=s: [p.line([along(t + 0.02 * j, 0.04 * s), along(t + 0.06 + 0.02 * j, 0.26 * s)], rib, 5, d) for j in range(3)] + [p.line([along(t - 0.03, (0.08 + 0.07 * j) * s), along(t + 0.08, (0.1 + 0.07 * j) * s)], rib, 5, d) for j in range(3)], rim=0.02)
+    if side:
+        along = lambda t, w: (-0.8 + t * 1.4, w * 0.9)
+    else:
+        along = lambda t, w: (w * 0.9, -0.8 + t * 1.4)
+    p.part(tube([along(0.0, 0), along(0.3, 0), along(1.0, 0)], [0.05, 0.04, 0.03]), stalk, rim=0.03)
+    p.part(ell(along(0.0, 0)[0], along(0.0, 0)[1], 0.08, 0.08), bulb, rim=0.03)
+    leaves(along, None)
+make('Fish_Pit_WaferJelly', wafer_sea_pen, 0.6)
+
+def sprinkle_starling(p, side):
+    # a starling: glossy black with a purple-green sheen, every feather tipped in pink, yellow, blue and white like
+    # hundreds and thousands, a sharp yellow bill, a short square tail; stub feet
+    black, sheen, bill = C('1a1a22'), C('3a2a5a'), C('f0c830')
+    cols = [C('f080a8'), C('f8e050'), C('60b0f0'), C('ffffff'), C('70d070')]
+    rnd = __import__('random').Random(2403)
+    if side:
+        p.part([(-0.26, 0.0), (-0.6, -0.02), (-0.6, 0.08), (-0.26, 0.1)], black, rim=0.03)
+        stubs(p, [(0.0, 0.26)], [(0.08, 0.25)], C('c87868'), (0.035, 0.05))
+        sp = [(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.12, 0.16)) for i in range(40)]
+        merged(p, [lambda e: ell(-0.02, 0.04, 0.3 - e, 0.17 - e, -0.05, 80), lambda e: ell(0.26, -0.1, 0.12 - e, 0.11 - e)], black,
+               lambda d, p: [p.line([(-0.2, -0.04), (0.2, -0.1)], sheen, 30, d)])
+        for i, (x, y) in enumerate(sp): p.dot(x, y, 0.016, cols[i % 5])
+        for i in range(10): p.dot(rnd.uniform(0.18, 0.34), rnd.uniform(-0.18, -0.04), 0.012, cols[i % 5])
+        p.part([(0.34, -0.13), (0.52, -0.1), (0.34, -0.07)], bill, rim=0.015)
+        p.eye(0.28, -0.12, 0.016, C('2a2a2a'))
+    else:
+        p.part([(-0.08, -0.26), (-0.1, -0.58), (0.1, -0.58), (0.08, -0.26)], black, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.02, 0.17 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.28, 0.11 - e, 0.11 - e)], black,
+               lambda d, p: p.line([(0, -0.24), (0, 0.2)], sheen, 30, d))
+        for i in range(44): p.dot(rnd.uniform(-0.14, 0.14), rnd.uniform(-0.28, 0.3), 0.016, cols[i % 5])
+        p.part([(-0.03, 0.37), (0, 0.5), (0.03, 0.37)], bill, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.055, 0.3, 0.014, C('2a2a2a'))
+make('Fish_Pit_SprinkleSnail', sprinkle_starling, 0.55)
+
+def brain_freeze_arctic_fox(p, side):
+    # an arctic fox: small, round and white as a scoop of vanilla, thick fur, short rounded ears, a short muzzle, a
+    # great bushy tail, pale ice-blue eyes, a black nose; frost on its fur; stub legs
+    white, shade, ice, frost = C('f6f8fa'), C('c8d8e4'), C('70d0f0'), C('a8e0f4')
+    if side:
+        p.part(tube([(-0.32, 0.04), (-0.56, 0.0), (-0.74, -0.08)], [0.1, 0.13, 0.08]), white, lambda d, p: p.line([(-0.5, 0.06), (-0.72, -0.02)], shade, 24, d), rim=0.04)
+        stubs(p, [(-0.2, 0.26), (0.16, 0.26)], [(-0.12, 0.25), (0.24, 0.25)], white, (0.05, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.06, 0.32 - e, 0.2 - e, 0, 80), lambda e: ell(0.3, -0.04, 0.16 - e, 0.15 - e), lambda e: tube([(0.4, 0.0), (0.54, 0.03)], [0.08 - e, 0.04 - e])], white,
+               lambda d, p: [p.line([(-0.3, 0.2), (0.14, 0.22)], shade, 24, d)])
+        p.part(ell(0.24, -0.19, 0.05, 0.05), white, lambda d, p: p.dot(0.24, -0.19, 0.022, shade, d), rim=0.03)
+        p.part(ell(0.38, -0.06, 0.035, 0.03), ice, rim=0.015)
+        p.dot(0.39, -0.06, 0.014, C('1a2a3a'))
+        p.dot(0.55, 0.03, 0.02, C('1a1a1a'))
+        for x, y in ((-0.2, -0.12), (0.0, -0.14), (0.12, -0.1), (-0.6, -0.1)): p.dot(x, y, 0.018, frost)
+    else:
+        p.part(tube([(0, -0.3), (0.06, -0.54), (0.0, -0.76)], [0.1, 0.13, 0.08]), white, lambda d, p: p.line([(0.03, -0.5), (0, -0.74)], shade, 24, d), rim=0.04)
+        stubs(p, [(-0.18, -0.2), (0.18, -0.2), (-0.18, 0.12), (0.18, 0.12)], [], white, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.2 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.3, 0.16 - e, 0.15 - e), lambda e: tube([(0, 0.4), (0, 0.52)], [0.08 - e, 0.04 - e])], white)
+        for s in (-1, 1):
+            p.part(ell(s * 0.12, 0.34, 0.05, 0.05), white, lambda d, p, s=s: p.dot(s * 0.12, 0.34, 0.022, shade, d), rim=0.03)
+            p.part(ell(s * 0.06, 0.4, 0.03, 0.03), ice, rim=0.015)
+            p.dot(s * 0.06, 0.4, 0.012, C('1a2a3a'))
+        p.dot(0, 0.53, 0.02, C('1a1a1a'))
+        for x, y in ((-0.1, -0.1), (0.08, 0.06), (0.1, -0.2)): p.dot(x, y, 0.018, frost)
+make('Fish_Pit_BrainFreezeSquid', brain_freeze_arctic_fox, 0.55)
+
+def scoop_beaver(p, side):
+    # a beaver: sleek chocolate brown, a blunt head with big orange front teeth and small round ears, a broad flat tail
+    # silver-grey and scaled like the bowl of an ice-cream scoop; stub feet
+    brown, dark, tailc, scale, teeth = C('6a3e24'), C('4a2a18'), C('9aa0a8'), C('6a7078'), C('f08a20')
+    if side:
+        p.part(ell(-0.58, 0.14, 0.2, 0.06, -0.15), tailc, lambda d, p: [p.line([(x, 0.08 + (x + 0.58) * 0.15), (x, 0.2 + (x + 0.58) * 0.15)], scale, 6, d) for x in (-0.7, -0.62, -0.54, -0.46)], rim=0.03)
+        stubs(p, [(-0.2, 0.28), (0.18, 0.28)], [(-0.12, 0.27), (0.26, 0.27)], dark, (0.05, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.06, 0.34 - e, 0.22 - e, 0, 80), lambda e: ell(0.3, -0.02, 0.15 - e, 0.14 - e)], brown,
+               lambda d, p: [p.line([(-0.3, -0.08), (0.1, -0.12)], C('8a5a3a'), 24, d)])
+        p.part(ell(0.24, -0.15, 0.035, 0.035), dark, rim=0.02)
+        p.part([(0.38, 0.06), (0.42, 0.06), (0.42, 0.14), (0.38, 0.14)], teeth, rim=0.012)
+        p.eye(0.34, -0.06, 0.016, C('1a1a1a'))
+        p.dot(0.45, -0.01, 0.022, C('1a1a1a'))
+    else:
+        p.part(ell(0, -0.56, 0.14, 0.24), tailc, lambda d, p: [p.line([(-0.12, y), (0.12, y)], scale, 6, d) for y in (-0.42, -0.5, -0.58, -0.66)] + [p.line([(0, -0.34), (0, -0.78)], scale, 6, d)], rim=0.03)
+        stubs(p, [(-0.2, -0.2), (0.2, -0.2), (-0.2, 0.14), (0.2, 0.14)], [], dark, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.22 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.3, 0.14 - e, 0.14 - e)], brown)
+        for s in (-1, 1):
+            p.part(ell(s * 0.12, 0.34, 0.035, 0.035), dark, rim=0.02)
+            p.eye(s * 0.07, 0.36, 0.014, C('1a1a1a'))
+        p.part([(-0.04, 0.44), (0.04, 0.44), (0.04, 0.5), (-0.04, 0.5)], teeth, rim=0.012)
+make('Fish_Pit_ScoopCuttle', scoop_beaver, 0.6)
+
+def knickerbocker_badger(p, side):
+    # a honey badger: low, heavy and broad, loose-skinned, chocolate brown underneath and layered over the back in cream
+    # and strawberry pink like a knickerbocker glory, a blunt head, small ears, a short tail; stub legs with claws
+    choc, cream, pink, cherry = C('3a2018'), C('f4ead0'), C('f090a8'), C('d8202c')
+    if side:
+        p.part(tube([(-0.44, -0.02), (-0.6, -0.06)], [0.06, 0.035]), choc, rim=0.03)
+        stubs(p, [(-0.28, 0.22), (0.2, 0.22)], [(-0.2, 0.21), (0.28, 0.21)], choc, (0.07, 0.06))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.44 - e, 0.2 - e, 0, 80), lambda e: ell(0.42, 0.02, 0.14 - e, 0.12 - e), lambda e: tube([(0.5, 0.04), (0.6, 0.06)], [0.07 - e, 0.04 - e])], choc)
+        p.part([(-0.44, -0.04), (-0.3, -0.15), (0.1, -0.17), (0.4, -0.08), (0.48, -0.02), (0.1, -0.06), (-0.3, -0.02)], cream,
+               lambda d, p: p.line([(-0.36, -0.06), (0.0, -0.12), (0.4, -0.06)], pink, 40, d), rim=0.02)
+        p.dot(0.0, -0.17, 0.04, cherry)
+        p.eye(0.46, 0.0, 0.016, C('1a1a1a'))
+        p.dot(0.61, 0.06, 0.02, C('000000'))
+    else:
+        p.part(tube([(0, -0.44), (0, -0.6)], [0.06, 0.035]), choc, rim=0.03)
+        stubs(p, [(-0.24, -0.24), (0.24, -0.24), (-0.24, 0.16), (0.24, 0.16)], [], choc, (0.07, 0.07))
+        merged(p, [lambda e: ell(0, -0.04, 0.25 - e, 0.44 - e, 0, 80), lambda e: ell(0, 0.42, 0.13 - e, 0.13 - e)], choc)
+        p.part(ell(0, -0.02, 0.17, 0.42, 0, 60), cream, lambda d, p: [p.line([(-0.06, -0.38), (-0.08, 0.36)], pink, 30, d), p.line([(0.06, -0.38), (0.08, 0.36)], pink, 30, d)], rim=0.02)
+        p.dot(0, 0.0, 0.045, cherry)
+        for s in (-1, 1): p.eye(s * 0.06, 0.46, 0.014, C('1a1a1a'))
+        p.dot(0, 0.55, 0.02, C('000000'))
+make('Fish_Pit_KnickerbockerShark', knickerbocker_badger, 0.55)
+
+def neapolitan_caterpillar(p, side):
+    # a caterpillar grown vast: soft plump segments banded strawberry pink, vanilla cream and chocolate brown over and
+    # over like a block of neapolitan, a round chocolate head with small dark eyes and little mandibles; a row of
+    # stub feet under every segment
+    cols = [C('f4a0b4'), C('f6ecd6'), C('6a3a24')]
+    n = 11
+    if side:
+        for i in range(n):
+            x = -0.74 + i * 0.13
+            y = 0.04 * math.sin(i * 0.9)
+            stubs(p, [(x, y + 0.15)], [(x + 0.03, y + 0.14)], cols[2] if i % 3 != 2 else dim(cols[2], 0.2), (0.035, 0.04))
+        for i in range(n):
+            x = -0.74 + i * 0.13
+            y = 0.04 * math.sin(i * 0.9)
+            p.part(ell(x, y, 0.13, 0.17), cols[i % 3], lambda d, p, x=x, y=y: p.dot(x - 0.02, y - 0.08, 0.025, lit(cols[i % 3], 0.4), d), rim=0.03)
+        hx, hy = -0.74 + n * 0.13 - 0.02, 0.04 * math.sin(n * 0.9) - 0.02
+        p.part(ell(hx, hy, 0.12, 0.13), cols[2], rim=0.03)
+        p.eye(hx + 0.05, hy - 0.04, 0.016, C('f6ecd6'))
+        p.line([(hx + 0.1, hy + 0.06), (hx + 0.14, hy + 0.1)], C('2a1a10'), 10)
+    else:
+        for i in range(n):
+            y = -0.74 + i * 0.13
+            x = 0.04 * math.sin(i * 0.9)
+            stubs(p, [(x - 0.15, y), (x + 0.15, y)], [], cols[2], (0.04, 0.035))
+            p.part(ell(x, y, 0.17, 0.13), cols[i % 3], rim=0.03)
+        hy, hx = -0.74 + n * 0.13 - 0.02, 0.04 * math.sin(n * 0.9)
+        p.part(ell(hx, hy, 0.12, 0.11), cols[2], rim=0.03)
+        for s in (-1, 1):
+            p.eye(hx + s * 0.06, hy + 0.04, 0.014, C('f6ecd6'))
+            p.line([(hx + s * 0.04, hy + 0.1), (hx + s * 0.02, hy + 0.15)], C('2a1a10'), 10)
+make('Fish_Pit_NeapolitanWhale', neapolitan_caterpillar, 0.55)

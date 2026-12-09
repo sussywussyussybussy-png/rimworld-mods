@@ -175,14 +175,14 @@ namespace OpenSeas
         public bool mirrorballDanced;                                           // round 868: the mirrorball arapaima has turned, this dive
         public Dictionary<int, int> tubNear = new Dictionary<int, int>();     // round 870: diver -> looks at an ice-cream counter
         public List<int> scoopFor = new List<int>();                            // divers who have been given a scoop, this dive
-        public List<int> frozen = new List<int>();                              // round 871: divers a brain-freeze squid has frozen, this dive
-        public List<int> sprinkledBy = new List<int>();                         // round 872: divers a sprinkle snail has covered, this dive
+        public List<int> frozen = new List<int>();                              // round 871: divers a brain-freeze arctic fox has frozen, this dive
+        public List<int> sprinkledBy = new List<int>();                         // round 872: divers a sprinkle starling has covered, this dive
         public Dictionary<int, int> sprinkledUntil = new Dictionary<int, int>(); // diver -> speckled until (tick)
-        public bool sundaeShared;                                               // round 873: a sundae crab has brought the sundae, this dive
-        public List<int> smoothed = new List<int>();                            // round 874: divers a scoop cuttle has smoothed over, this dive
-        public Dictionary<int, int> sharkFedUntil = new Dictionary<int, int>(); // round 875: diver -> left be by the knickerbocker shark until (tick)
-        public List<int> wafered = new List<int>();                             // round 876: divers a wafer jelly has shown a second scoop, this dive
-        public bool neapolitanDone;                                             // round 877: the neapolitan whale has dealt its stripes, this dive
+        public bool sundaeShared;                                               // round 873: a sundae guinea pig has brought the sundae, this dive
+        public List<int> smoothed = new List<int>();                            // round 874: divers a scoop beaver has smoothed over, this dive
+        public Dictionary<int, int> sharkFedUntil = new Dictionary<int, int>(); // round 875: diver -> left be by the knickerbocker badger until (tick)
+        public List<int> wafered = new List<int>();                             // round 876: divers a wafer sea pen has shown a second scoop, this dive
+        public bool neapolitanDone;                                             // round 877: the neapolitan caterpillar has dealt its stripes, this dive
         public Dictionary<int, int> floatNear = new Dictionary<int, int>();     // round 878: diver -> looks at the counter for a float
         public List<int> floated = new List<int>();                             // round 878: divers handed a float, this dive
         public Dictionary<int, int> floatUntil = new Dictionary<int, int>();    // round 878: diver -> floating until (tick)

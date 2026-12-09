@@ -214,6 +214,13 @@ namespace OpenSeas
             { "Fish_Pit_CouplesSkateSquid", Mend },          // sugar gliders groom each other
             { "Fish_Pit_SkateKeyCuttle", Shed },             // a cricket leaves you a leg
             { "Fish_Pit_SpeedSkateShark", Grip },            // a wolf does not let go
+            // the drowned ice-cream parlour (redesign 24)
+            { "Fish_Pit_SundaeCrab", Brood },                // the little ones scatter from under the chairs
+            { "Fish_Pit_WaferJelly", Dazzle },               // a sea pen glows when touched
+            { "Fish_Pit_SprinkleSnail", Shy },               // a starling is gone in a whirr
+            { "Fish_Pit_BrainFreezeSquid", Chill },          // an arctic fox's bite is colder still
+            { "Fish_Pit_ScoopCuttle", Alarm },               // a beaver slaps its tail
+            { "Fish_Pit_KnickerbockerShark", Grip },         // a honey badger does not let go
         };
 
         public static int Of(Thing t)
