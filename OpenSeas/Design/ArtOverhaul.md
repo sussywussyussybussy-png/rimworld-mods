@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 51 of 627.
+Done: 58 of 627.
 
 ### bonyfish (75)
 
@@ -80,7 +80,7 @@ Done: 51 of 627.
 - [ ] Fish_Pit_Usherfish
 - [x] Fish_Pit_Cogfish (redesigned)
 - [x] Fish_Pit_Lensfish (redesigned)
-- [ ] Fish_Pit_CradleFry
+- [x] Fish_Pit_CradleFry (redesigned)
 - [ ] Fish_Pit_Stampfish
 - [ ] Fish_Pit_MirrorCarp
 - [ ] Fish_Pit_KeeperWrasse
@@ -124,7 +124,7 @@ Done: 51 of 627.
 - [x] Fish_Pit_MothJelly (redesigned)
 - [ ] Fish_Pit_CurtainJelly
 - [ ] Fish_Pit_GhostLightJelly
-- [ ] Fish_Pit_MobileJelly
+- [x] Fish_Pit_MobileJelly (redesigned)
 - [ ] Fish_Pit_CandyflossJelly
 - [ ] Fish_Pit_LensJelly
 - [ ] Fish_Pit_BathingCapJelly
@@ -269,7 +269,7 @@ Done: 51 of 627.
 - [x] Fish_Pit_SteamEel (redesigned)
 - [x] Fish_Pit_CuckooEel (redesigned)
 - [x] Fish_Pit_CometEel (redesigned)
-- [ ] Fish_Pit_LullabyEel
+- [x] Fish_Pit_LullabyEel (redesigned)
 - [ ] Fish_Pit_SealingWaxEel
 - [ ] Fish_Pit_GhostTrainEel
 - [ ] Fish_Pit_BarsEel
@@ -304,7 +304,7 @@ Done: 51 of 627.
 - [ ] Fish_Pit_PromptCrab
 - [x] Fish_Pit_TickCrab (redesigned)
 - [x] Fish_Pit_OrreryCrab (redesigned)
-- [ ] Fish_Pit_RattleCrab
+- [x] Fish_Pit_RattleCrab (redesigned)
 - [ ] Fish_Pit_FrankingCrab
 - [ ] Fish_Pit_HooplaCrab
 - [ ] Fish_Pit_PeanutCrab
@@ -361,7 +361,7 @@ Done: 51 of 627.
 - [ ] Fish_Pit_FootlightSnail
 - [x] Fish_Pit_HourglassSnail (redesigned)
 - [x] Fish_Pit_MoonSnail (redesigned)
-- [ ] Fish_Pit_NightlightSnail
+- [x] Fish_Pit_NightlightSnail (redesigned)
 - [ ] Fish_Pit_InkwellSnail
 - [ ] Fish_Pit_TailLampSnail
 - [ ] Fish_Pit_HatboxSnail
@@ -509,7 +509,7 @@ Done: 51 of 627.
 - [ ] Fish_Pit_StellerSeaCow
 - [ ] Fish_Pit_AuroraSiren
 - [x] Fish_Pit_BathMatron (redesigned)
-- [ ] Fish_Pit_Nursemaid
+- [x] Fish_Pit_Nursemaid (redesigned)
 - [ ] Fish_Pit_SeaElephant
 - [ ] Fish_Pit_Lifeguard
 - [ ] Fish_Pit_GrottoSeal
@@ -632,7 +632,7 @@ Done: 51 of 627.
 - [ ] Fish_Pit_Understudy
 - [x] Fish_Pit_RatchetShark (redesigned)
 - [x] Fish_Pit_EclipseShark (redesigned)
-- [ ] Fish_Pit_BogeyShark
+- [x] Fish_Pit_BogeyShark (redesigned)
 - [ ] Fish_Pit_DeadLetterShark
 - [ ] Fish_Pit_BarkerShark
 - [ ] Fish_Pit_TigerShark

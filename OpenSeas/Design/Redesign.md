@@ -101,15 +101,26 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - sea lion: eclipse sea lion (observatory)
 - abalone: moon abalone (observatory)
 - narwhal: astronomer (observatory)
+- lancelet: cradle lancelet (nursery)
+- boxfish: rattle boxfish (nursery)
+- goose barnacle: barnacle mobile (nursery)
+- pipefish: lullaby pipefish (nursery)
+- frogfish: bogey frogfish (nursery)
+- oyster: nightlight oyster (nursery)
+- manatee: nursemaid (nursery)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
-coral polyp, comb jelly (as a chain), giant clam, mussel, oyster, argonaut, cleaner shrimp, hermit
-crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, goose barnacle,
-feather duster worm, fireworm, arrow worm, lancelet, hagfish, sturgeon, paddlefish,
-pipefish, sea moth, frogfish, batfish, mudskipper, pufferfish, boxfish, porcupinefish, guitarfish,
-electric ray (one), stingray (one), manatee, porpoise, penguin,
+coral polyp, comb jelly (as a chain), giant clam, mussel, argonaut, cleaner shrimp, hermit
+crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, 
+feather duster worm, fireworm, arrow worm, hagfish, sturgeon, paddlefish,
+sea moth, batfish, mudskipper, pufferfish, porcupinefish, guitarfish,
+electric ray (one), stingray (one), porpoise, penguin,
 cormorant, marine iguana, sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly),
 tardigrade (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
+
+Already in the game outside the redesign, so not fresh after all (check the labels in Cesspit.xml before using a kind):
+anemone (snow anemone), crocodile (tar crocodile), argonaut (paper argonaut), comb jelly, flounder (sawdust
+flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod).
 
 ## The floors
 
@@ -125,7 +136,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned bathhouse** (redesign 5, 9 Dec): soapfish (kept: a real soapy fish), loofah star (a cushion star), towel flatworm, steam lungfish, scald barracuda (the hunter), plug sea squirt, bath matron (a hippopotamus; the rare one)
 - [x] **the drowned clockworks** (redesign 6, 9 Dec): cog limpet (a limpet), tick firefly (a sea firefly, an ostracod), pendulum sea lily (a crinoid), cuckoo toadfish, ratchet mantis (a mantis shrimp; the hunter), hourglass peanut worm, grandfather (kept: the clock-faced turtle; the rare one)
 - [x] **the drowned observatory** (redesign 7, 9 Dec): lens copepod, orrery brittle star, chart wobbegong (a carpet shark, the one shark kind), comet flying fish, eclipse sea lion (the hunter), moon abalone, astronomer (a narwhal; the rare one)
-- [ ] **the drowned nursery** (Nursery): CradleFry (cradle fry), RattleCrab (rattle crab), MobileJelly (mobile jelly), LullabyEel (lullaby eel), BogeyShark (bogey shark), NightlightSnail (nightlight snail), Nursemaid (nursemaid)
+- [x] **the drowned nursery** (redesign 8, 9 Dec): cradle lancelet, rattle boxfish, barnacle mobile (goose barnacles on driftwood), lullaby pipefish, bogey frogfish (the hunter), nightlight oyster, nursemaid (a manatee; the rare one)
 - [ ] **the sea's post office** (Post): Stampfish (stampfish), FrankingCrab (franking crab), EnvelopeRay (envelope ray), SealingWaxEel (sealing-wax eel), DeadLetterShark (dead-letter shark), InkwellSnail (inkwell snail), Postmaster (postmaster)
 - [ ] **the drowned fairground** (Fair): CandyflossJelly (candyfloss jelly), HooplaCrab (hoopla crab), DodgemRay (dodgem ray), GhostTrainEel (ghost-train eel), BarkerShark (barker shark), MirrorCarp (mirror carp), CalliopeWhale (calliope whale)
 - [ ] **the drowned railway station** (Station): PorterCrab (porter crab), SignalRay (signal ray), WhistleFish (whistle fish), CoalEel (coal eel), GuardShark (guard shark), TailLampSnail (tail-lamp snail), NightMail (night mail)
