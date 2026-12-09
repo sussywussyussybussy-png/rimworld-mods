@@ -58,6 +58,7 @@ namespace OpenSeas
         public bool studioPacked;                                                     // every portrait given: the photographer packed up (round 849)
         public List<string> skatesHired = new List<string>();                         // skates hired at the drowned roller rink, ever (round 860)
         public List<string> flavoursTasted = new List<string>();                      // flavours scooped at the drowned ice-cream parlour, ever (round 870)
+        public List<string> cheesesUnwrapped = new List<string>();                    // cheeses unwrapped at the drowned dairy, ever (round 1070)
         public List<string> casksTapped = new List<string>();                         // casks tapped at the drowned brewery, ever (round 1060)
         public List<string> slatesDone = new List<string>();                          // jobs done at the drowned smithy, ever (round 1050)
         public List<string> handprints = new List<string>();                          // colonists whose handprint a clay crab took at the drowned pottery (round 1042)
@@ -295,6 +296,8 @@ namespace OpenSeas
             if (rescuesThanked == null) rescuesThanked = new List<string>();
             Scribe_Collections.Look(ref pledgesRedeemed, "osPitLogPledgesRedeemed", LookMode.Value);
             if (pledgesRedeemed == null) pledgesRedeemed = new List<string>();
+            Scribe_Collections.Look(ref cheesesUnwrapped, "osPitLogCheesesUnwrapped", LookMode.Value);
+            if (cheesesUnwrapped == null) cheesesUnwrapped = new List<string>();
             Scribe_Collections.Look(ref casksTapped, "osPitLogCasksTapped", LookMode.Value);
             if (casksTapped == null) casksTapped = new List<string>();
             Scribe_Collections.Look(ref slatesDone, "osPitLogSlatesDone", LookMode.Value);

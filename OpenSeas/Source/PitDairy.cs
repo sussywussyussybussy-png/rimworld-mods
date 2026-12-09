@@ -1,0 +1,100 @@
+// THE DROWNED DAIRY (round 1070), a stratum below the unbottom. A farm dairy sunk whole: cool slate shelves with the
+// milk pans still on them, the churns and the butter-worker, the separator with its handle, the pails on their hooks,
+// a floor of white-glazed tiles (OS_PitDairyTiles), and in the cheese room by the press (OS_PitFeature_CheesePress)
+// sixteen cheeses pressed and wrapped in cloth for somebody and never fetched, each with a name on a paper label. By
+// day churn crabs, cream jellies and curd snails; at night whey eels, butter cuttles, and the milkmaid shark, which
+// hunts. Very rarely the herd whale.
+//  - A CHEESE UNWRAPPED (round 1070). A diver who stands at the cheese press (within Reach) UnwrapLooks looks, once a
+//    dive each (unwrappedBy), reads the label on one of Cheeses, one the colony has not unwrapped yet if any
+//    (PitLog.cheesesUnwrapped), and unwraps it at last, for whoever it was made for, and it is perfect, ripe to the
+//    rind. UnwrapJoy recreation and OS_PitThought_Unwrapped (+3). The first cheese the colony ever unwraps, every milk
+//    pan on the slate shelves turns to cream at once. ErrorOnce 81224328 (the tick hook in PitHunt).
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitDairy
+    {
+        public const string Key = "Dairy", PressDef = "OS_PitFeature_CheesePress", Floor = "OS_PitDairyTiles", WhaleDef = "Fish_Pit_HerdWhale";
+        public const float Reach = 2.5f, UnwrapJoy = 0.15f;
+        public const int UnwrapLooks = 2;
+
+        // "whose it was|what it was for"
+        public static readonly string[] Cheeses = {
+            "the vicar's wife|the church fete, to be cut in front of everyone at the cake stall",
+            "the farmer's eldest|her wedding breakfast, a whole truckle, the best of the year",
+            "the shepherd up on the hill|to see him through the lambing, when he never comes down",
+            "the agricultural show|the cheese class, which the farm had never once won",
+            "the old cowman|his retirement, after fifty years of milking the same herd",
+            "the carrier|to take to market on Thursday, and be paid in silver",
+            "a little boy|the cheese he helped to make himself, with his name on the label in crayon",
+            "the doctor|in place of his fee, for seeing the farmer through the winter",
+            "the hunt breakfast|on the lawn, with the hounds about everyone's feet",
+            "the dairymaid's mother|at the almshouse, who used to make them herself",
+            "the harvest supper|to go with the bread and the pickles and the beer",
+            "the squire's cook|who said nobody made a cheese like this farm's, and was right",
+            "the soldier son|to be sent out to him in a parcel, by the post, wherever he was",
+            "the miller|in fair exchange for the flour, as every year",
+            "the dairymaid herself|the first cheese she ever made on her own, for keeping",
+            "the night the water came|a cheese still in the press, its label not yet written"
+        };
+
+        public static string Whose(int i) { string s = Cheeses[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string ForWhat(int i) { string s = Cheeses[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
+            if (def == null) return;
+            List<Thing> presses = map.listerThings.ThingsOfDef(def);
+            if (presses.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.unwrappedBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(presses, p.Position, Reach);
+                if (t == null) { mem.cheesePressNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.cheesePressNear.TryGetValue(p.thingIDNumber, out n);
+                mem.cheesePressNear[p.thingIDNumber] = ++n;
+                if (n < UnwrapLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a name on a paper label*", 3f); continue; }
+                mem.cheesePressNear.Remove(p.thingIDNumber);
+                mem.unwrappedBy.Add(p.thingIDNumber);
+                Unwrap(p, t, map);
+            }
+        }
+
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Cheeses.Length; i++) if (log == null || !log.cheesesUnwrapped.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Cheeses.Length);
+        }
+
+        static void Unwrap(Pawn p, Thing press, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.cheesesUnwrapped.Count == 0;
+            bool isNew = log != null && !log.cheesesUnwrapped.Contains(Whose(i));
+            if (isNew) log.cheesesUnwrapped.Add(Whose(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += UnwrapJoy;
+            PitThoughts.Give(p, "OS_PitThought_Unwrapped");
+            MoteMaker.ThrowText(press.DrawPos, map, "*ripe to the rind*", 5f);
+            Messages.Message(p.LabelShort + " took a cheese down off the slate shelf by the press in the drowned dairy, wrapped in its cloth, and read the paper label: " + Whose(i) + ", for " + ForWhat(i) + ". Made for them and never fetched. " + p.LabelShort + " unwrapped it, and it was perfect, ripe right through to the rind, the best the dairy ever made, and they cut a sliver off for whoever it was meant for, and ate it. Fetched at last." + (first ? " And as the first cheese was unwrapped, every pan of milk on the cool slate shelves turned to cream at once, thick and yellow, as if it had stood the night." : "") + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

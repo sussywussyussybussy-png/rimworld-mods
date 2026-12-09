@@ -12775,6 +12775,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChurnCrab</defName>
+    <label>churn crab</label>
+    <description>A squat crab the pale scrubbed colour of a wooden churn, its shell mottled with darker knots, that sits on the dairy floor of the drowned dairy by day and turns slowly round and round on the spot, the way a churn is turned.\n\nFound nowhere but the cesspit. Sweet and buttery. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChurnCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CreamJelly</defName>
+    <label>cream jelly</label>
+    <description>A thick ivory jelly with a buttercup-yellow heart, that rises slowly to the top of the water in the drowned dairy by day the way cream rises to the top of a pan of milk left to stand.\n\nFound nowhere but the cesspit. Rich and mild. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CreamJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CurdSnail</defName>
+    <label>curd snail</label>
+    <description>A snail with a soft-looking shell the creamy white of fresh curds, ringed pale yellow, that creeps along the slate shelves of the drowned dairy by day, and where it has been the milk in the pans has set.\n\nFound nowhere but the cesspit. Tender and milky. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurdSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WheyEel</defName>
+    <label>whey eel</label>
+    <description>A long thin eel the watery greenish-white of whey, banded faintly paler, so slippery that it slips out of any hand that tries to hold it, that slides along the drains of the drowned dairy at night.\n\nFound nowhere but the cesspit. Light and clean. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WheyEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ButterCuttle</defName>
+    <label>butter cuttle</label>
+    <description>A cuttlefish the soft yellow of fresh butter, banded paler where the butter-hands patted it, that hangs over the butter-worker of the drowned dairy at night, smooth as a pat of butter.\n\nFound nowhere but the cesspit. Mild and rich. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ButterCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MilkmaidShark</defName>
+    <label>milkmaid shark</label>
+    <description>A pale grey shark with a white belly and fins tipped the blue of a milkmaid's apron, that hunts the drowned dairy at night, and whoever it catches is left as worn out as after a morning's milking.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned dairy, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MilkmaidShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HerdWhale</defName>
+    <label>herd whale</label>
+    <description>A vast creamy-white whale spotted black like a dairy cow, very rarely in the drowned dairy, which comes slowly up to the dairy door at milking time as if the herd were coming in.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned dairy, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HerdWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -22389,6 +22473,57 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Brewery</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1070: the drowned dairy (PitDairy) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CheesePress</defName>
+    <label>drowned cheese press</label>
+    <description>A farmhouse cheese press in a drowned dairy, oak posts and an iron screw, with a cheese still in it, and beside it on a slate shelf a stack of cheeses wrapped in cloth for somebody and never fetched, each with a name on a paper label.\n\nA diver who stands at it a while can unwrap one of the cheeses at last, for whoever it was made for. A different cheese for every diver; the colony remembers every one it has unwrapped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CheesePress</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Unwrapped</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>unwrapped a cheese</label>
+        <description>In the drowned dairy I unwrapped a cheese that was made for somebody and never fetched, and it was perfect, ripe right through. I had a sliver for them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Dairy</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitDairyTiles</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_CheesePress</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Dairy</defName>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Dairy</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1069: the brewery's pewter tankard, given at the last cask (PitBrewery, Building_PitHomeTankard); not built, only given -->
