@@ -208,6 +208,7 @@ namespace OpenSeas
         public Dictionary<int, int> tintedUntil = new Dictionary<int, int>();   // round 894: diver -> green until (tick)
         public bool rightDrawer;                                                // round 895: the apothecary whale has found the right drawers, this dive
         public List<int> weighed = new List<int>();                             // round 896: divers a pill crab has brought a fortune card, this dive
+        public List<int> draught = new List<int>();                             // round 897: divers served a sleeping draught at the night bell, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -698,6 +699,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref rightDrawer, "osRightDrawer", false);
             Scribe_Collections.Look(ref weighed, "osWeighed", LookMode.Value);
             if (weighed == null) weighed = new List<int>();
+            Scribe_Collections.Look(ref draught, "osDraught", LookMode.Value);
+            if (draught == null) draught = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

@@ -32,6 +32,9 @@
 //    (weighed), is brought a little printed card from the weighing machine in the corner: their weight in stones and
 //    pounds, and one of Fortunes, which comes true at once (more rest, more recreation, or a remedy in their pocket).
 //    OS_PitThought_WeightAndFortune (+2).
+//  - THE NIGHT BELL (round 897). At night a tired diver (rest below DraughtTired) who comes within Reach of a dispensing
+//    counter, once a dive (draught), is served at the night bell: a sleeping draught in a little glass, which does the
+//    work of a night's sleep in a moment, DraughtRest rest. OS_PitThought_SleepingDraught (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -59,6 +62,7 @@ namespace OpenSeas
         public const float WhaleReach = 6f;
         public const string CrabDef = "Fish_Pit_PillCrab";
         public const float CardReach = 1.5f, FortuneRest = 0.3f, FortuneJoy = 0.3f;
+        public const float DraughtTired = 0.35f, DraughtRest = 0.5f;
 
         // "fortune|what comes true": 0 rest, 1 recreation, 2 a remedy.
         public static readonly string[] Fortunes =
@@ -112,6 +116,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
             if (counters.Count == 0) return;
+            NightBell(map, mem, counters);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.dispensedFor.Contains(p.thingIDNumber)) continue;
@@ -124,6 +129,23 @@ namespace OpenSeas
                 mem.dispenseNear.Remove(p.thingIDNumber);
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the night bell (round 897)
+        static void NightBell(Map map, PitMapMemory mem, List<Thing> counters)
+        {
+            if (!PitBiomes.NightNow()) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.draught.Contains(p.thingIDNumber) || p.needs == null || p.needs.rest == null || p.needs.rest.CurLevel >= DraughtTired) continue;
+                Thing c = Near(counters, p.Position, Reach);
+                if (c == null) continue;
+                mem.draught.Add(p.thingIDNumber);
+                p.needs.rest.CurLevel += DraughtRest;
+                PitThoughts.Give(p, "OS_PitThought_SleepingDraught");
+                MoteMaker.ThrowText(c.DrawPos, map, "*night bell*", 4f);
+                Messages.Message(p.LabelShort + " was so tired by the time they came to the counter of the drowned chemist's shop in the dark that they leaned on the night bell without meaning to, and a little glass came across the counter with something in it that smelled of camomile and the bottom of the sea. They drank it standing up, and for a moment they were asleep, deeply, a whole night of it, and then they were awake again and quite rested, and the glass was gone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
