@@ -39,6 +39,10 @@
 //    (caulkedBy), follows them a little way and caulks every gap they came through, oakum and tar, as tight as a hull:
 //    OS_PitCaulked for a while. While it lasts, nothing hunting further off than CaulkGap can start on them (the way
 //    behind them is sealed: SealedBehind, a per-pair skip in PitHunt); anything closer still can. ErrorOnce 81224290.
+//  - An even keel (round 1028). A diver of the colony in a mental break (any kind) who comes within KeelReach of a
+//    keel eel, once a dive each (keeledBy), sees it lying dead straight along the floor like the keel of a boat before
+//    anything else is built on it, and is righted: the break ends (RecoverFromState) and they have
+//    OS_PitThought_EvenKeel (+3). ErrorOnce 81224291.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -64,6 +68,8 @@ namespace OpenSeas
         public const int PartyHour = 11, PartyCrowd = 2;
         public const string CaulkDef = "Fish_Pit_CaulkingCrab", CaulkedDef = "OS_PitCaulked";
         public const float CaulkReach = 1.9f, CaulkGap = 6f;
+        public const string KeelDef = "Fish_Pit_KeelEel";
+        public const float KeelReach = 2.5f;
         public const float PartyReach = 6f, PartyJoy = 0.2f;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
@@ -99,6 +105,7 @@ namespace OpenSeas
             UnderSail(map, mem);
             if (!mem.figureheadSeen) Figurehead(map, mem);
             Caulk(map, mem);
+            EvenKeel(map, mem);
             Pitch(map, mem);
             Shaving(map, mem);
             ShowTrue(map, mem);
@@ -119,6 +126,28 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- an even keel (round 1028)
+        static void EvenKeel(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = null;
+            List<Pawn> ps = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            for (int k = 0; k < ps.Count; k++)
+            {
+                Pawn p = ps[k];
+                if (p.Dead || p.Downed || !p.InMentalState || p.MentalState == null || mem.keeledBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, KeelDef); if (eels.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, KeelReach)) { c = eels[i]; break; }
+                if (c == null) continue;
+                mem.keeledBy.Add(p.thingIDNumber);
+                try { p.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.EvenKeel: " + e, 81224291); } catch { } }
+                PitThoughts.Give(p, "OS_PitThought_EvenKeel");
+                MoteMaker.ThrowText(c.DrawPos, map, "*steady*", 4f);
+                Messages.Message("A keel eel lay dead straight along the floor of the drowned boatyard in front of " + p.LabelShort + ", oak-coloured and still, like the keel of a boat before a single frame is set on it, and " + p.LabelShort + " stopped where they were and looked at it, and came back to themselves. They are on an even keel again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

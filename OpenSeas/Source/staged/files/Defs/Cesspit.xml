@@ -21111,6 +21111,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_EvenKeel</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>on an even keel</label>
+        <description>I was beside myself in the drowned boatyard, and then there was a keel eel lying dead straight along the floor in front of me, like the keel of a boat before anything is built on it. I stopped and looked at it, and came back to myself.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_LaunchParty</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
