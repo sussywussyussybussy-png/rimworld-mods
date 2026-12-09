@@ -177,10 +177,12 @@ What it means for the build:
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), the drowned toyshop (820, built, `PitToyshop.cs`;
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
     finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
-    finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), and next **the drowned photographer's studio**
-    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; 846 sepia snails fade clothes to vintage; 847 the negative squid turns a diver into a negative; 848 framed portraits watch the diners at the sushi bar; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
-    a darkroom under a red lamp by night; tripod crabs, flashbulb jellies and sepia snails by day, negative squid, darkroom
-    cuttles and a shutter shark that strikes in the flash by night; the sepia whale, rare, that is a photograph of a whale).
+    finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), the drowned photographer's studio
+    (840, built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; 846 sepia snails fade clothes to vintage; 847 the negative squid turns a diver into a negative; 848 framed portraits watch the diners at the sushi bar;
+    finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), and next **the drowned grand hotel**
+    (850: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
+    bellhop crabs, room-service jellies and doorman snails by day, sleepwalker squid, chambermaid cuttles and the do-not-disturb shark
+    by night; the honeymoon whale, rare).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -956,6 +958,8 @@ What it means for the build:
 - - The finale at 849: all sixteen portraits, the photographer comes out from under the cloth, and a camera for home that takes a photograph of the colony every so often.
 - - The finale at 849: all sixteen portraits, the photographer comes out from under the cloth (something with a lens for an eye), and gives a camera for home that photographs the colony every few days (a mood for its room, and a photograph).
 - - A new stratum at 850.
+- - A new stratum at 850: the drowned grand hotel. A lobby with a brass bell on the front desk; room keys on hooks, each opening a room on the layer.
+- - Creatures: bellhop crabs, room-service jellies, doorman snails by day; sleepwalker squid, chambermaid cuttles, the do-not-disturb shark by night; the honeymoon whale, rare.
 
 ## Done
 
@@ -2580,3 +2584,6 @@ In negative: at night a negative squid that comes within 2 cells of a diver, onc
 
 ### Round 848, a face on the wall
 A face on the wall: framed portraits within a sushi bar's stock radius give +0.03 stars, plus 0.02 for each frame after the first, at most +0.1. The review names one of the portraits the colony has been given, "whose eyes follow you round the room in a way the diners found they liked" (PitStudio.Faces, hooked in SushiBar.cs after the bakery's bread, ErrorOnce 81224180). The framed portrait's description says so.
+
+### Round 849, the photographer
+The photographer, the studio finished: when the colony has been given all sixteen portraits, the photographer comes out from under the black cloth, an old anglerfish whose lure is a flashbulb and whose one eye is a brass lens. It arranges the divers and takes one last photograph: every frame in the studio shows the whole colony, the living and the dead. Every hunt ends; a letter; OS_PitThought_ThePhotographer +6 there, +3 elsewhere. A diver is given its camera (OS_PitStudioCamera, Building_PitStudioCamera, new art). Every three days at six in the evening it goes off by itself: everyone awake in its room gets +2 (OS_PitThought_SatForTheCamera), and a photograph lies beside it unless three are there already, which a darkroom cuttle can frame on a later dive. Nothing hunts in the studio again (PitStudio.PackedUp in PitHunt; PitLog.studioPacked; ErrorOnce 81224181).

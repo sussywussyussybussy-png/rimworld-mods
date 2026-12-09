@@ -3284,6 +3284,29 @@ def filmreel():
     im.save(OUT + 'PitFilmReel.png')
 
 
+def studiocamera():
+    # round 849: a small folding travelling camera of dark wood and brass on three short legs, black leather bellows
+    # folded out to a brass lens, a flashbulb on a stalk with a silver reflector dish
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    wood = (110, 70, 42, 255); brass = (214, 172, 80, 255)
+    for (x0, x1) in ((70, 40), (70, 100), (74, 78)):
+        d.line([(x0, 84), (x1, 122)], fill=(80, 52, 32, 255), width=6); d.line([(x0, 84), (x1, 122)], fill=OUTLINE, width=1)
+    d.rectangle([60, 78, 84, 88], fill=brass, outline=OUTLINE, width=2)                                   # tripod head
+    d.rectangle([66, 40, 104, 80], fill=wood, outline=OUTLINE, width=3)                                   # body
+    for k in range(4):                                                                                    # bellows
+        x = 62 - k * 8; h = 18 - k * 2
+        d.rectangle([x - 6, 60 - h, x + 2, 60 + h], fill=(40, 30, 28, 255) if k % 2 else (60, 44, 40, 255), outline=OUTLINE, width=2)
+    d.rectangle([26, 48, 34, 72], fill=wood, outline=OUTLINE, width=2)                                    # lens board
+    d.ellipse([12, 50, 30, 70], fill=brass, outline=OUTLINE, width=3)                                     # lens
+    d.ellipse([16, 54, 26, 66], fill=(30, 40, 60, 255)); d.ellipse([18, 56, 21, 59], fill=(200, 220, 255, 255))
+    d.line([(96, 40), (100, 16)], fill=(160, 160, 166, 255), width=3)                                     # flash stalk
+    d.pieslice([86, 0, 116, 26], 180, 360, fill=(220, 224, 230, 255), outline=OUTLINE, width=2)           # reflector
+    d.ellipse([95, 6, 107, 18], fill=(255, 252, 230, 255), outline=OUTLINE, width=1)                      # bulb
+    d.line([(70, 46), (100, 46)], fill=brass, width=2); d.line([(70, 74), (100, 74)], fill=brass, width=2)
+    im.save(OUT + 'PitStudioCamera.png')
+
+
 def framedportrait():
     # round 842: a sepia portrait in a heavy dark wooden frame with a gilt slip, on a little easel stand, seen front-on
     S = 128
@@ -3642,5 +3665,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

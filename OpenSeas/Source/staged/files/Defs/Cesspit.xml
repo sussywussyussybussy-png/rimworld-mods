@@ -17524,4 +17524,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 849: the photographer's camera, given when every portrait has been given (PitStudio, Building_PitStudioCamera); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStudioCamera</defName>
+    <label>the photographer's camera</label>
+    <description>A little folding travelling camera of dark wood and brass and black leather bellows, on a tripod of three short legs, with a flashbulb on a stalk. The photographer of the drowned studio, an old anglerfish with a lens for an eye, folded it up and gave it to a diver after it had taken its last photograph.\n\nEvery few days, of an evening, it goes off by itself: everyone in its room is pleased to have been photographed, and a photograph lies beside it, unless there are three there already. Nobody ever has to press anything.</description>
+    <thingClass>OpenSeas.Building_PitStudioCamera</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStudioCamera</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ThePhotographer</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last photograph</label>
+        <description>They say the photographer of the drowned studio came out from under its cloth and took one last photograph, of all of us, even the ones who are gone, and then it turned off the lights. We have its camera now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last photograph</label>
+        <description>An old anglerfish with a lens for an eye arranged us, gently, chin up, a little to the left, and took one last photograph, and every frame in the drowned studio had all of us in it. All of us. Even the ones we lost. We looked like we belonged together. We do.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SatForTheCamera</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>had my photograph taken</label>
+        <description>The photographer's camera went off by itself while I was in the room, and there's a photograph of me beside it now, just as I am. Not as I never was. As I am. I look all right.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

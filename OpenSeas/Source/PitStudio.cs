@@ -47,6 +47,15 @@
 //  - A FACE ON THE WALL (round 848). Framed portraits (round 842) within a sushi bar's stock radius are a face on the
 //    wall for the diners: FaceStars, and FacePerFrame more for every frame there, at most FaceMax; the review names one
 //    of the portraits the colony has been given. PitStudio.Faces, ErrorOnce 81224180.
+//  - THE PHOTOGRAPHER (round 849, the studio finished). When the colony has been given all sixteen portraits
+//    (PitLog.portraitsTaken), the next time a diver is on the layer the photographer comes out from under the black
+//    cloth of the biggest camera: a great old anglerfish whose lure is a flashbulb and whose one eye is a brass lens.
+//    It takes one last photograph, of every diver there and every colonist who ever sat, and the lights go out. Every
+//    hunt on the layer ends; every colonist has OS_PitThought_ThePhotographer (+6 there, +3 elsewhere); a letter; and a
+//    diver is given its camera, OS_PitStudioCamera (Building_PitStudioCamera, new art): every CamDays days, at CamHour,
+//    it goes off by itself, and every colonist awake in its room has OS_PitThought_SatForTheCamera (+2), and a photograph
+//    lies beside it (unless CamKeep are there already). From then on nothing hunts in the studio (PitStudio.PackedUp, in
+//    PitHunt). PitLog.studioPacked. ErrorOnce 81224181.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -79,6 +88,7 @@ namespace OpenSeas
         public const float NegativeReach = 2f;
         public const int NegativeTicks = 2500;
         public const float FaceStars = 0.03f, FacePerFrame = 0.02f, FaceMax = 0.1f;
+        public const string HomeCameraDef = "OS_PitStudioCamera";
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -109,6 +119,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.studioPacked && fin.portraitsTaken.Count >= Portraits.Length) { Photographer(map, fin); return; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CameraDef);
             if (def == null) return;
             Flash(map, mem);
@@ -364,6 +376,42 @@ namespace OpenSeas
             return mem != null && mem.inverted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
+        // ---------------------------------------------------------------- the photographer (round 849)
+        static void Photographer(Map map, PitLog log)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            log.studioPacked = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_ThePhotographer", c.Map == map ? 1 : 0);
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(CameraDef);
+            if (cd != null) foreach (Thing c in map.listerThings.ThingsOfDef(cd)) MoteMaker.ThrowText(c.DrawPos, map, "*FLASH*", 6f);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeCameraDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The photographer", "Every portrait the drowned studio had to give, " + col + " has been given now, all sixteen of them: the bathing belle and the sailor and the twins and the empty chair, every one of you as you never were.\n\nAnd then the black cloth over the back of the biggest camera lifted, and out from under it came the photographer. A great old anglerfish, slow and courteous, and the lure that hung in front of its face was a flashbulb, and its one eye was a brass lens that opened and shut with a click. It looked at the divers for a long time, the way photographers do. Then it arranged them, gently, with its fins, a little to the left, chin up, and went back under the cloth, and said, quite clearly: one more.\n\nThe flash filled the whole studio, every camera at once, and when the white went out of the room every frame on every wall had the same photograph in it: the colony, all of it, everyone who ever sat, the living and the dead, standing together very straight, not smiling, in a studio none of them would ever have chosen.\n\nThe photographer came out from under the cloth one last time, and folded up its little travelling camera, and put it in " + by.LabelShort + "'s hands, and turned off the lights.\n\nAt home, every few days, of an evening, the camera goes off by itself, and there is a photograph beside it.\n\nThe studio is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool PackedUp(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.studioPacked;
+        }
+
         // ---------------------------------------------------------------- a face on the wall (round 848)
         public static float Faces(Building_SushiBar bar, ref string why)
         {
@@ -396,6 +444,63 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The photographer's camera at home (round 849): every CamDays days at CamHour it goes off by itself.
+    public class Building_PitStudioCamera : Building
+    {
+        public const int CamDays = 3, CamHour = 18, CamKeep = 3;
+        public const float CamReach = 2f;
+        int lastDay = -1, lastShot = -1000, shots;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osStudioCamDay", -1);
+            Scribe_Values.Look(ref lastShot, "osStudioCamShot", -1000);
+            Scribe_Values.Look(ref shots, "osStudioCamShots", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != CamHour) return;
+                lastDay = day;
+                if (day - lastShot < CamDays) return;
+                lastShot = day;
+                shots++;
+                Room room = this.GetRoom();
+                var sat = new List<string>();
+                if (room != null && !room.PsychologicallyOutdoors)
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (!p.Awake() || p.GetRoom() != room) continue;
+                        PitThoughts.Give(p, "OS_PitThought_SatForTheCamera");
+                        sat.Add(p.LabelShort);
+                    }
+                MoteMaker.ThrowText(DrawPos, Map, "*FLASH*", 4f);
+                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PitStudio.PhotoDef);
+                if (pd == null) return;
+                int there = 0;
+                foreach (Thing t in Map.listerThings.ThingsOfDef(pd)) if (t.Position.InHorDistOf(Position, CamReach)) there += t.stackCount;
+                if (there >= CamKeep) return;
+                GenPlace.TryPlaceThing(ThingMaker.MakeThing(pd), Position, Map, ThingPlaceMode.Near);
+                if (sat.Count > 0) Messages.Message("The photographer's camera went off by itself, and beside it there is a photograph of " + string.Join(", ", sat.ToArray()) + ", just as they are, for once.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the photographer's camera: " + e, 81224181); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Portraits from the drowned studio: " + (log != null ? log.portraitsTaken.Count : 0) + " of " + PitStudio.Portraits.Length + "\nPhotographs it has taken by itself: " + shots;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
