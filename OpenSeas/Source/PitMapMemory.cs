@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> kilnNear = new Dictionary<int, int>();      // round 1040: diver -> looks at a bottle kiln
+        public List<int> firedBy = new List<int>();                             // round 1040: divers who have fired a pot, this dive
         public List<int> taggedBy = new List<int>();                            // round 1038: divers who have found a COLLECTED tag on a sack snail, this dive
         public bool wheelSeen;                                                  // round 1037: the waterwheel whale has set the wheel turning, this dive
         public bool millDinner;                                                 // round 1036: the miller's dinner hour has been, this dive
@@ -885,6 +887,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref kilnNear, "osKilnNear", LookMode.Value, LookMode.Value);
+            if (kilnNear == null) kilnNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref firedBy, "osFiredBy", LookMode.Value);
+            if (firedBy == null) firedBy = new List<int>();
             Scribe_Collections.Look(ref taggedBy, "osTaggedBy", LookMode.Value);
             if (taggedBy == null) taggedBy = new List<int>();
             Scribe_Values.Look(ref wheelSeen, "osWheelSeen", false);

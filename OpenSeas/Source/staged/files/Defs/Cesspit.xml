@@ -12523,6 +12523,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClayCrab</defName>
+    <label>clay crab</label>
+    <description>A squat crab the red-brown of wet clay, its shell blotched paler where it has dried, that presses itself into the soft clay of the drowned pottery by day and leaves a perfect print of itself behind wherever it has sat.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClayCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlazeSnail</defName>
+    <label>glaze snail</label>
+    <description>A snail with a round shell as glossy as a glazed pot, deep blue-green and streaked paler where the glaze ran, that creeps along the drying racks of the drowned pottery by day and leaves a hard, shining trail behind it.\n\nFound nowhere but the cesspit. Tender and clean. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlazeSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SlipJelly</defName>
+    <label>slip jelly</label>
+    <description>A pale grey jelly the colour of liquid slip, with ochre spots at its heart like grog in the clay, that drifts over the slip tank of the drowned pottery by day and leaves a thin film of clay on whatever it touches.\n\nFound nowhere but the cesspit. Light and smooth. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SlipJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThrowingEel</defName>
+    <label>throwing eel</label>
+    <description>A long eel the grey-brown of worked clay, ringed with paler bands like the throwing lines on a pot, that coils round and round on the kick wheels of the drowned pottery at night as if it were being thrown.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThrowingEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SaggerCuttle</defName>
+    <label>sagger cuttle</label>
+    <description>A cuttlefish the buff of fireclay, banded darker, that hangs in the dark of the drowned pottery at night and closes its mantle round whatever it finds, the way a sagger closes round a pot in the kiln to keep the flames off it.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaggerCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KilnShark</defName>
+    <label>kiln shark</label>
+    <description>A soot-dark shark with a pale belly and fins tipped ember-orange like the fire showing through a kiln's spy-hole, that hunts the drowned pottery at night, and the water round it is warm.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KilnShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BottleKilnWhale</defName>
+    <label>bottle-kiln whale</label>
+    <description>A vast round whale the brick-red of an old bottle kiln, flecked with soot black, very rarely in the drowned pottery, which glows faintly from inside as it passes, like a kiln at full fire seen through the dark.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned pottery, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BottleKilnWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -21119,6 +21203,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Weather</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1040: the drowned pottery (PitPottery) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BottleKiln</defName>
+    <label>drowned bottle kiln</label>
+    <description>The foot of a great brick bottle kiln, cold, its door bricked up for a firing that never came, with a shelf beside it of pots made to order and never fired, each with a name scratched into its foot.\n\nA diver who stands at it a while can fire one of them at last, for whoever ordered it. A different pot for every diver; the colony remembers every one it has fired.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BottleKiln</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Fired</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fired a pot</label>
+        <description>I read the name on the foot of a pot in the drowned pottery, made to order and never fired, and set it in the kiln, and the kiln glowed for me with no fuel at all. When it cooled the pot rang like a bell. Fired at last, for whoever ordered it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Pottery</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitPotteryBrick</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_BottleKiln</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Pottery</defName>
+    <label>the drowned pottery</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Pottery</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1030: the drowned watermill (PitMill) -->
