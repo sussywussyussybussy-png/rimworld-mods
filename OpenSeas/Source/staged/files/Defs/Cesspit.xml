@@ -10918,7 +10918,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SepiaWhale</defName>
     <label>sepia whale</label>
-    <description>A vast whale all in browns and creams, faded and speckled like an old print, a little blurred at the edges, that very rarely comes into the drowned photographer's studio, and is not so much a whale as a photograph of one, very old, of a whale that was somewhere once.\n\nFound nowhere but the cesspit. Mellow and old; it tastes of a summer long ago. Found nowhere but the drowned photographer's studio, very rarely, below the unbottom.</description>
+    <description>A vast whale all in browns and creams, faded and speckled like an old print, a little blurred at the edges, that very rarely comes into the drowned photographer's studio, and is not so much a whale as a photograph of one, very old, of a whale that was somewhere once. Everything near it goes brown and cream at the edges, divers too, and they find themselves, for a moment, inside an old photograph.\n\nFound nowhere but the cesspit. Mellow and old; it tastes of a summer long ago. Found nowhere but the drowned photographer's studio, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaWhale</texPath>
     </graphicData>
@@ -17455,6 +17455,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>fixed in the red light</label>
         <description>A cuttle the colour of a darkroom lamp hung over me in the drowned studio, and my photograph came out fixed, and framed. It's going on a wall at home. Me, as I never was, looking down at me, as I am.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_OldPhotograph</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>an old photograph</label>
+        <description>The sepia whale went past me in the drowned studio and for a moment I was in an old photograph of myself as a child. The child looked right at me. I hope I was what they wanted.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>an old photograph</label>
+        <description>The sepia whale went past me in the drowned studio and for a moment I was in an old photograph, and someone we lost was in it with me, alive, about to say something. I didn't hear what. I'd give anything to hear what.</description>
+        <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

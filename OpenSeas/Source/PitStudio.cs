@@ -19,6 +19,10 @@
 //    the studio, once a dive each (photoFixed), drifts over it glowing red, like a safelight over a tray, and fixes it:
 //    the photograph is gone, and in its place a framed portrait, OS_PitFramedPortrait (new art), a minified piece of
 //    furniture for home, beautiful (Beauty). PitLog.portraitsFramed. OS_PitThought_RedLight (+2).
+//  - AN OLD PHOTOGRAPH (round 843). A diver within SepiaReach of the sepia whale and in sight of it, once a dive each
+//    (sepiaSeen), goes brown and cream at the edges, like everything near it, and for a moment is inside an old
+//    photograph: of a colonist who died (PitStage.Mourned), as they were, OS_PitThought_OldPhotograph stage 1 (+4); or,
+//    if there is nobody to mourn, of the diver themselves as a child, by their childhood backstory, stage 0 (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +42,7 @@ namespace OpenSeas
         public const int FlashStunDiver = 60, FlashStunHunter = 300;
         public const string CuttleDef = "Fish_Pit_DarkroomCuttle", FrameDef = "OS_PitFramedPortrait";
         public const float FixReach = 2f;
+        public const float SepiaReach = 6f;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -72,6 +77,7 @@ namespace OpenSeas
             if (def == null) return;
             Flash(map, mem);
             Darkroom(map, mem);
+            Sepia(map, mem);
             List<Thing> cameras = map.listerThings.ThingsOfDef(def);
             if (cameras.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -172,6 +178,37 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_RedLight");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a red glow*", 4f);
                 Messages.Message("A darkroom cuttle drifted down out of the dark of the drowned studio and hung over " + p.LabelShort + ", glowing deep red, like the safelight over a developing tray, and the photograph in their pack grew warm, and when they took it out it was fixed: deeper, sharper, done, and in a heavy dark frame that had not been there before. A portrait for a wall at home." + (log != null ? " (" + log.portraitsFramed + " framed.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- an old photograph (round 843)
+        static void Sepia(Map map, PitMapMemory mem)
+        {
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (whales.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sepiaSeen.Contains(p.thingIDNumber)) continue;
+                Pawn w = null;
+                for (int i = 0; i < whales.Count; i++)
+                    if (whales[i].Position.InHorDistOf(p.Position, SepiaReach) && GenSight.LineOfSight(whales[i].Position, p.Position, map)) { w = whales[i]; break; }
+                if (w == null) continue;
+                mem.sepiaSeen.Add(p.thingIDNumber);
+                Pawn dead = PitStage.Mourned(p);
+                string text;
+                if (dead != null)
+                {
+                    PitThoughts.Give(p, "OS_PitThought_OldPhotograph", 1);
+                    text = "The sepia whale turned slowly in the drowned studio, and everything near it went brown and cream and soft at the edges, " + p.LabelShort + " too, and for a moment they were inside an old photograph, and " + dead.LabelShort + " was in it with them, alive, exactly as they were, squinting into a sun, about to say something. Then the whale moved on, and the colour came back, and " + dead.LabelShort + " did not.";
+                }
+                else
+                {
+                    PitThoughts.Give(p, "OS_PitThought_OldPhotograph", 0);
+                    string child = p.story != null && p.story.Childhood != null ? p.story.Childhood.TitleShortFor(p.gender) : null;
+                    text = "The sepia whale turned slowly in the drowned studio, and everything near it went brown and cream and soft at the edges, " + p.LabelShort + " too, and for a moment they were inside an old photograph, and in it they were a child" + (string.IsNullOrEmpty(child) ? "" : ("aeiou".IndexOf(char.ToLower(child[0])) >= 0 ? ", an " : ", a ") + child.ToLower() + ", just as they were then") + ", looking straight out at themselves, as if to ask how it all turned out.";
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a long time ago*", 5f);
+                Messages.Message(text, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
