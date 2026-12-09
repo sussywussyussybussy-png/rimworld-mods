@@ -19,6 +19,10 @@
 //    from Tunes for the season, slow and fast by turns. During a slow number the hunters sway and do not hunt
 //    (Slow, checked in PitHunt with the other hushes); the fast numbers are when they hunt. Each number is called out
 //    over the chandeliers, and a fast one with a message, so divers know when to keep still.
+//  - THE MASQUERADE (round 773). A masquerade cuttle's body holds a gold mask on a stick, MaskOdds of the time
+//    (PitKeepsakes). A diver carrying one, on any layer of the cesspit, is not known at first: each hunter that sees
+//    them is fooled for MaskTicks, once a dive ("who is that?"; maskFooled keeps when each hunter was fooled), and
+//    after that knows them (Masked, checked in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -35,6 +39,9 @@ namespace OpenSeas
         public const int StepLooks = 2;
         public const string CutInDef = "Fish_Pit_CutInShark";
         public const int SpinMin = 7, SpinMax = 14, SpinStun = 120;
+        public const string MaskDef = "OS_PitMasqueradeMask";
+        public const float MaskOdds = 0.5f;
+        public const int MaskTicks = 2500;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -194,6 +201,26 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
+        }
+
+        // ---------------------------------------------------------------- the masquerade (round 773)
+        public static bool Masked(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.inventory == null) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            int now = Find.TickManager.TicksGame, when;
+            if (mem.maskFooled.TryGetValue(f.thingIDNumber, out when)) return now - when < MaskTicks;
+            ThingOwner held = d.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != MaskDef) continue;
+                mem.maskFooled[f.thingIDNumber] = now;
+                MoteMaker.ThrowText(f.DrawPos, map, "*who is that?*", 3f);
+                Messages.Message("The " + f.LabelNoCount + " has seen " + d.LabelShort + ", masked, and does not know who it is. It will work it out within the hour.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                return true;
+            }
+            return false;
         }
 
         // ---------------------------------------------------------------- may I cut in? (round 771)

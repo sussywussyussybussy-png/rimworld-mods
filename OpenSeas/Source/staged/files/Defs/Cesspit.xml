@@ -9622,7 +9622,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MaskCuttle</defName>
     <label>masquerade cuttle</label>
-    <description>A gold cuttlefish with dark bands across it like a masquerade mask, that drifts about the drowned ballroom at night and is never the same cuttle twice, or always the same one; nobody can say, and that is rather the point.\n\nFound nowhere but the cesspit. Sweet, with a hint of something hidden. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <description>A gold cuttlefish with dark bands across it like a masquerade mask, that drifts about the drowned ballroom at night and is never the same cuttle twice, or always the same one; nobody can say, and that is rather the point. Half the time there is a gold mask inside it.\n\nFound nowhere but the cesspit. Sweet, with a hint of something hidden. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MaskCuttle</texPath>
     </graphicData>
@@ -12344,6 +12344,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
+  </ThingDef>
+  <!-- round 773: a masquerade mask from a masquerade cuttle (PitKeepsakes, PitBallroom) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMasqueradeMask</defName>
+    <label>masquerade mask</label>
+    <description>A gold half-mask on a stick, banded across with black like the cuttle it came out of, with a little plume of red feathers at one side, found in a masquerade cuttle from the drowned ballroom. Held up, nobody knows who you are. Not even, for a moment, you.\n\nA diver carrying it, on any layer of the cesspit, is not known at first: every hunter that sees them is fooled for an hour, once a dive.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMasqueradeMask</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>110</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
   <!-- round 755: the floorwalker shark's name badge (PitKeepsakes, PitStore) -->
   <ThingDef ParentName="ResourceBase">
