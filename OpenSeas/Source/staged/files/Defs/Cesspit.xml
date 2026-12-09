@@ -6333,8 +6333,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Tuskwhale</defName>
-    <label>tusk whale</label>
-    <description>A mottled grey whale with a single long spiral tusk, that comes up under the ice grotto's roof by day to breathe at the cracks. It is shy, and the tusk is worth a great deal.\n\nFound nowhere but the cesspit.</description>
+    <label>frost muskrat</label>
+    <description>A muskrat: a stocky brown water rat as long as a forearm, with thick glossy fur that water runs off, small ears hidden in it, little hands, and a long flat scaly tail it sculls with, edge-on. A family of them lives under the ice grotto's roof, and by day they come up one after another to breathe at the bubbles of air caught in the cracks, pushing their noses up into the silver pockets and then going back down. They are shy; when one is hurt the rest are gone under the ice, every one.\n\nFound nowhere but the cesspit. Dark, rich meat; the fur is thick and warm and worth a great deal.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tuskwhale</texPath>
     </graphicData>
@@ -8325,8 +8325,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BarnacleShark</defName>
-    <label>barnacle shark</label>
-    <description>A great grey shark older than any of the ships in the graveyard, grown over with barnacles, with the broken shafts of old harpoons still in its back. Sailors' stories say it sank half of them. Now and then it comes back to the ship graveyard to look at them, and it hunts divers there.\n\nFound nowhere but the cesspit. Tough, strong meat; the old harpoons come out of it, and one of them has a name carved on it.</description>
+    <label>barnacle bison</label>
+    <description>A bull bison older than any of the ships in the graveyard and bigger than any bison should be, its shaggy beard and mane gone grey and matted, its great hump crusted with barnacles and weed like an old hull, and the broken shafts of harpoons still standing out of its back: the whalers who came across it swimming, only the hump showing, took it for something else, and sailors' stories say it put its head down and stove in half of them. Now and then it wades back into the ship graveyard and goes from wreck to wreck, looking them over one by one as if counting. It charges divers there, head down, and a blow of the barnacled hump is worse than the horns.\n\nFound nowhere but the cesspit. Tough, strong, dark meat; the old harpoons come out of it, and one of them has a name carved on it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarnacleShark</texPath>
     </graphicData>

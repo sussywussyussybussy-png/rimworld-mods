@@ -415,7 +415,7 @@ namespace OpenSeas
             // redesign 50 (9 Dec): the ice grotto (all kept) and the glass forest (the ghost shrimp, a copy of the frost
             // krill, is now a ghost glass lizard; the rest kept)
             { "Fish_Pit_FrostshellTurtle", ShellUp },        // head and flippers in under the old ice of its shell
-            { "Fish_Pit_Tuskwhale", Alarm },                 // one is hurt and the pod is gone under the ice
+            { "Fish_Pit_Tuskwhale", Alarm },                 // one is hurt and the family is gone under the ice (a frost muskrat since redesign 90; was the tusk whale, a second narwhal)
             { "Fish_Pit_HarpSeal", Shy },                    // back to its hole in the ice
             { "Fish_Pit_FrostKrill", Dazzle },               // the whole cloud flashes blue at once
             { "Fish_Pit_Dunkleosteus", Grip },               // the bone blades shut like shears

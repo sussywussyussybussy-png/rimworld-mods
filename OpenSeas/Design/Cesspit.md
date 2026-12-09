@@ -5121,3 +5121,13 @@ round slow sunfish after the mola (the snowball sunfish, the egg mother). Same d
   extinct diving auk, pickled pale in the brine lake and still swimming, blinking as if it had just woken (bill, wings).
 - The petal angel (glass garden) was a copy of the sea angel; it is the petal hoverfly, a sparrow-sized hoverfly banded
   rose-pink and gold, hanging still before the glass flowers and drinking from them (mouth, legs; Mend, as before).
+
+## Redesign 90: the barnacle bison and the frost muskrat
+
+- The barnacle shark was a second huge, scarred, diver-hunting shark after the megalodon. It is the barnacle bison:
+  a bull bison older than the wrecks, its hump crusted with barnacles like a hull, with old harpoon shafts in its
+  back. It still comes back to the ship graveyard now and then, now charges divers head down (horns, head), and still
+  gives an old harpoon gun when butchered.
+- The tusk whale was a second mottled grey narwhal after the astronomer. It is the frost muskrat: a stocky brown
+  water rat whose family lives under the ice grotto's roof and comes up by day to breathe at the air in the cracks;
+  still Alarm (one is hurt and the rest are gone under the ice), and its fur is worth a great deal (teeth, claws).

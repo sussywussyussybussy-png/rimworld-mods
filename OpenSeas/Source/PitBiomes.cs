@@ -69,7 +69,7 @@ namespace OpenSeas
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
                 A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion", "Fish_Pit_Garibaldi"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel", "Fish_Pit_HornShark")),
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
-                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale", "Fish_Pit_HarpSeal"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus", "Fish_Pit_SnowCrab")),
+                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale" /* a frost muskrat since redesign 90 */, "Fish_Pit_HarpSeal"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus", "Fish_Pit_SnowCrab")),
             // ---- layer 2
             // Fish_Pit_GhostShrimp is a ghost glass lizard since redesign 50 (9 Dec): it was a shrimp swarm like the frost krill.
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
@@ -435,7 +435,7 @@ namespace OpenSeas
             { "Curtain", "Fish_Pit_LanternWhaleShark" },
             { "BrineLake", "Fish_Pit_PickledPlesiosaur" },   // a pickled great auk since redesign 89 (was a plesiosaur, a copy of the aurora longneck)
             { "Sponges", "Fish_Pit_SpongeHermit" },
-            { "Graveyard", "Fish_Pit_BarnacleShark" },
+            { "Graveyard", "Fish_Pit_BarnacleShark" },   // a barnacle bison since redesign 90 (was a giant shark, a copy of the megalodon)
             // round 581: every layer place has one now
             { "Kraken", "Fish_Pit_PaperArgonaut" },
             { "Pearl", "Fish_Pit_PearlDragon" },

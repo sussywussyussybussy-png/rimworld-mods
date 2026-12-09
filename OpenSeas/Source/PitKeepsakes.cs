@@ -3,7 +3,7 @@
 //  - the crowned crab: the lumps of gold its shell grew;
 //  - the tooth fairy: the little silver coin there always is in its belly (a few silver);
 //  - the pearl dragon: the pearls it took from the pearl beds, still in its crop;
-//  - the barnacle shark: one of the old harpoon guns' shafts still in its back, and the gun, rusted, on its line;
+//  - the barnacle shark (a barnacle bison since redesign 90): one of the old harpoon guns' shafts still in its back, and the gun, rusted, on its line;
 //  - the wishing star (a wishing tanuki since redesign 89): no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
 //    (an inspiration, if one is to be had).
 // Round 586, three that are not rare: the meteor chiton's iron plates (steel), the money cowrie's shell (a little

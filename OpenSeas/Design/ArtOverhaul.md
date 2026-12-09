@@ -19,7 +19,9 @@ The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). 
 
 Round 15 (9 Dec): the mosasaur, liopleurodon, pearl nautilus, ember isopod, feather star, brimstone hellbender, hallucigenia, and the first sharks drawn with a new shark body (a tall back fin and a tail whose upper lobe is longer): the reef prowler, the helicoprion with its tooth whorl, the armoured dunkleosteus and the slow sleeper shark. Three were look-alikes and were remade first (redesign 89): the wishing star is now the wishing tanuki, the pickled plesiosaur the pickled great auk, and the petal angel the petal hoverfly.
 
-Done: 608 of 627.
+Round 16 (9 Dec): the last sharks and the first whales. A new whale body (tail flukes edge-on from the side and spread from above, flippers, a back fin or none): the mourning whale (slate, white flippers and belly, pale tear-streaks), the beluga (white, a bulging melon, a smile) and the aurora orca (black, white flank and belly patches, green eye patches, a tall back fin). On the shark body: the scarred megalodon, the pink goblin shark with its blade snout, the sixgill with its green eyes and one back fin set far back, the cookiecutter with its dark collar and green belly, and the lantern whale shark spotted blue. Drawn on their own: the ichthyosaur (needle snout, ringed eye, crescent tail), the chimaera (huge green eyes, wing fins, whip tail), the spotted horn shark with its fin spines, and cladoselache. Two were look-alikes and were remade first (redesign 90): the barnacle shark, a second giant diver-hunting shark after the megalodon, is now the barnacle bison, and the tusk whale, a second narwhal after the astronomer, is now the frost muskrat. In code the AI showpieces were drawn too; the user was not asked to pay for any generation.
+
+Done: 622 of 627.
 
 ### bonyfish (75)
 
@@ -175,7 +177,7 @@ Done: 608 of 627.
 - [x] Fish_Pit_LanternJelly
 - [x] Fish_Pit_FrostshellTurtle
 - [x] Fish_Pit_KelpSeal
-- [ ] Fish_Pit_MourningWhale
+- [x] Fish_Pit_MourningWhale
 - [x] Fish_Pit_RimeSerpent
 - [x] Fish_Pit_AmberAmmonite
 - [x] Fish_Pit_IronclawScorpion
@@ -617,16 +619,16 @@ Done: 608 of 627.
 - [x] Fish_Pit_Helicoprion
 - [x] Fish_Pit_Dunkleosteus
 - [x] Fish_Pit_SleeperShark
-- [ ] Fish_Pit_Megalodon
-- [ ] Fish_Pit_Ichthyosaur
-- [ ] Fish_Pit_GoblinShark
-- [ ] Fish_Pit_SixgillShark
-- [ ] Fish_Pit_Chimaera
-- [ ] Fish_Pit_Cookiecutter
-- [ ] Fish_Pit_HornShark
-- [ ] Fish_Pit_Cladoselache
-- [ ] Fish_Pit_LanternWhaleShark
-- [ ] Fish_Pit_BarnacleShark
+- [x] Fish_Pit_Megalodon
+- [x] Fish_Pit_Ichthyosaur
+- [x] Fish_Pit_GoblinShark
+- [x] Fish_Pit_SixgillShark
+- [x] Fish_Pit_Chimaera
+- [x] Fish_Pit_Cookiecutter
+- [x] Fish_Pit_HornShark
+- [x] Fish_Pit_Cladoselache
+- [x] Fish_Pit_LanternWhaleShark
+- [x] Fish_Pit_BarnacleShark
 - [x] Fish_Pit_EggWarden
 - [x] Fish_Pit_KeelShark
 - [x] Fish_Pit_BrineShark (redesigned)
@@ -682,9 +684,9 @@ Done: 608 of 627.
 
 ### mourningwhale (46, AI showpieces)
 
-- [ ] Fish_Pit_Tuskwhale
-- [ ] Fish_Pit_Beluga
-- [ ] Fish_Pit_AuroraOrca
+- [x] Fish_Pit_Tuskwhale
+- [x] Fish_Pit_Beluga
+- [x] Fish_Pit_AuroraOrca
 - [ ] Fish_Pit_SpermWhale
 - [ ] Fish_Pit_Bowhead
 - [x] Fish_Pit_CloudWhale
