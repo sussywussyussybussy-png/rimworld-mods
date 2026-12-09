@@ -182,10 +182,12 @@ What it means for the build:
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), the drowned grand hotel
     (850, built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab;
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
-    and next **the drowned roller rink** (860, being built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance; still to come: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
-    roller crabs on little wheels, disco-ball jellies and the organist snail by day; by night skate-key eels, couples-skate seahorses and the speed-skate
-    shark, which hunts in circles; the mirrorball whale, rare; ideas: hire a pair of skates (divers move faster), the couples' skate, the hokey-cokey,
-    the organ plays a diver's song, a rink-side snack bar, finished at 869 with the last skate, lights down).
+    the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
+    finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home), and next **the drowned ice-cream parlour**
+    (870: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
+    sundae crabs, wafer jellies and sprinkle snails by day; by night brain-freeze squid, scoop cuttles and the knickerbocker shark; the neapolitan whale,
+    rare; ideas: a scoop a dive from the counter, sixteen flavours nobody has tasted, brain freeze, the float, the hundreds and thousands, the sundae
+    for a table of four, finished at 879 with the last flavour and the soda fountain for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
