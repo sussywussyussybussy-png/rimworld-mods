@@ -26,6 +26,10 @@
 //    shark lets go to turn round (a short stun, TowStun) and will not tow again for TowCool ticks (towedAt, by shark).
 //    A diver still tightened up by a spanner crab (OS_PitTightened) has nothing loose to hook, and is left where they
 //    are. ErrorOnce 81224281.
+//  - The goggles (round 1015). The goggle cuttle comes out at night, and its great brass-ringed eyes catch every glint
+//    in the dark. At night, a diver within GoggleReach of a goggle cuttle is seen by hunters only GoggleSight as far
+//    (Goggles, a seen multiplier in PitHunt): the cuttle flashes its eyes in theirs, and they see no better than by day.
+//    The first time in a dive the cuttle does it with something hunting near (gogglesShone), a message.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -48,6 +52,8 @@ namespace OpenSeas
         public const string TowDef = "Fish_Pit_TowTruckShark";
         public const float HookReach = 1.5f;
         public const int TowMin = 6, TowMax = 12, TowStun = 120, TowCool = 3000;
+        public const string GoggleDef = "Fish_Pit_GoggleCuttle";
+        public const float GoggleReach = 4f, GoggleSight = 0.45f, GoggleNotice = 14f;
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
         public static readonly string[] Jobs =
@@ -83,6 +89,7 @@ namespace OpenSeas
             Tighten(map, mem);
             if (!mem.floatedUp) FloatUp(map, mem);
             TowAway(map, mem);
+            if (!mem.gogglesShone && PitBiomes.NightNow()) GogglesShine(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
             List<Thing> pumps = map.listerThings.ThingsOfDef(def);
@@ -99,6 +106,40 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the goggles (round 1015)
+        static Pawn GoggleNear(Map map, IntVec3 at)
+        {
+            List<Pawn> cs = PitLido.Alive(map, GoggleDef);
+            for (int i = 0; i < cs.Count; i++) if (cs[i].Position.InHorDistOf(at, GoggleReach)) return cs[i];
+            return null;
+        }
+
+        public static float Goggles(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || map == null) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            if (!PitBiomes.NightNow()) return 1f;
+            return GoggleNear(map, d.Position) != null ? GoggleSight : 1f;
+        }
+
+        static void GogglesShine(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn c = GoggleNear(map, p.Position);
+                if (c == null) continue;
+                Pawn h = null;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && a.Position.InHorDistOf(p.Position, GoggleNotice)) { h = a; break; }
+                if (h == null) continue;
+                mem.gogglesShone = true;
+                MoteMaker.ThrowText(c.DrawPos, map, "*flash*", 4f);
+                Messages.Message("A goggle cuttle drifting by " + p.LabelShort + " in the dark of the drowned motor garage turned its great brass-ringed eyes on the " + h.LabelShort + " out there and flashed them, like headlamps dipped and raised. While " + p.LabelShort + " keeps near a goggle cuttle tonight, the things that hunt here see them no better than they would by day.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
