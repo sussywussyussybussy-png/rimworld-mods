@@ -258,6 +258,8 @@ namespace OpenSeas
         public List<int> curdedBy = new List<int>();                            // round 1073: divers who have watched a curd snail set the milk, this dive
         public List<int> creamedBy = new List<int>();                           // round 1072: divers who have watched a cream jelly rise, this dive
         public List<int> churnedBy = new List<int>();                           // round 1071: divers who have turned the churn with a churn crab, this dive
+        public Dictionary<int, int> ropeCoilNear = new Dictionary<int, int>();  // round 1080: diver -> looks at the rope pegs
+        public List<int> laidOutBy = new List<int>();                           // round 1080: divers who have laid out a coil, this dive
         public Dictionary<int, int> cheesePressNear = new Dictionary<int, int>();  // round 1070: diver -> looks at a cheese press
         public List<int> unwrappedBy = new List<int>();                         // round 1070: divers who have unwrapped a cheese, this dive
         public bool vatSeen;                                                    // round 1068: the vat whale has been, this dive
@@ -940,6 +942,10 @@ namespace OpenSeas
             if (creamedBy == null) creamedBy = new List<int>();
             Scribe_Collections.Look(ref churnedBy, "osChurnedBy", LookMode.Value);
             if (churnedBy == null) churnedBy = new List<int>();
+            Scribe_Collections.Look(ref ropeCoilNear, "osRopeCoilNear", LookMode.Value, LookMode.Value);
+            if (ropeCoilNear == null) ropeCoilNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref laidOutBy, "osLaidOutBy", LookMode.Value);
+            if (laidOutBy == null) laidOutBy = new List<int>();
             Scribe_Collections.Look(ref cheesePressNear, "osCheesePressNear", LookMode.Value, LookMode.Value);
             if (cheesePressNear == null) cheesePressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref unwrappedBy, "osUnwrappedBy", LookMode.Value);

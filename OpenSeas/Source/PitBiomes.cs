@@ -257,6 +257,8 @@ namespace OpenSeas
                 A("Fish_Pit_CaskCrab", "Fish_Pit_FrothJelly", "Fish_Pit_MaltSnail"), A("Fish_Pit_BungEel", "Fish_Pit_CopperCuttle", "Fish_Pit_DraymanShark")),
             new PitBiome(9, -1, "Dairy", "the drowned dairy", "A farm dairy sunk whole: cool slate shelves with the milk pans still on them, the churns and the butter-worker, the separator with its handle, the pails on their hooks, and in the cheese room by the press a row of cheeses wrapped in cloth for somebody and never fetched, each with a name on a paper label. Somewhere, very faintly, a churn is turning.",
                 A("Fish_Pit_ChurnCrab", "Fish_Pit_CreamJelly", "Fish_Pit_CurdSnail"), A("Fish_Pit_WheyEel", "Fish_Pit_ButterCuttle", "Fish_Pit_MilkmaidShark")),
+            new PitBiome(9, -1, "Ropewalk", "the drowned ropewalk", "A ropewalk sunk whole: the long low shed running away into the dark a quarter of a mile, the big spinning wheel at the top, the hooks of the jack, hemp in hanks, the tar kettle gone cold, and along the wall on wooden pegs a row of coils of new rope made to order and never collected, each with a brown paper tag. Somewhere, very faintly, a wheel is turning and somebody is walking backwards.",
+                A("Fish_Pit_HempCrab", "Fish_Pit_TwineJelly", "Fish_Pit_OakumSnail"), A("Fish_Pit_HawserEel", "Fish_Pit_KnotCuttle", "Fish_Pit_RopemakerShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -461,6 +463,7 @@ namespace OpenSeas
             { "Smithy", "Fish_Pit_ShireWhale" },
             { "Brewery", "Fish_Pit_VatWhale" },
             { "Dairy", "Fish_Pit_HerdWhale" },
+            { "Ropewalk", "Fish_Pit_BellWhale" },
         };
 
         // The rare visitor of this place, or null.

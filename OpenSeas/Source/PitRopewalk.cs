@@ -1,0 +1,101 @@
+// THE DROWNED ROPEWALK (round 1080), a stratum below the unbottom. A ropewalk sunk whole: the long low shed a quarter of
+// a mile end to end, the spinning wheel at the top, the hooks of the jack and the sledge, the hemp in hanks, the tar
+// kettle, a floor of old tarred boards (OS_PitRopewalkBoards), and along the wall on the pegs (OS_PitFeature_RopeCoil)
+// sixteen coils of rope made to order for somebody and never collected, each with a brown paper tag. By day hemp crabs,
+// twine jellies and oakum snails; at night hawser eels, knot cuttles, and the ropemaker shark, which hunts, walking
+// backwards down the shed. Very rarely the bell whale.
+//  - A COIL LAID OUT (round 1080). A diver who stands at the rope pegs (within Reach) LayLooks looks, once a dive each
+//    (laidOutBy), reads the tag on one of Coils, one the colony has not laid out yet if any (PitLog.coilsLaidOut), and
+//    takes it down and lays it out at last, the whole length of the shed, for whoever ordered it, and it is sound end
+//    to end, not a strand slack. LayJoy recreation and OS_PitThought_LaidOut (+3). The first coil the colony ever lays
+//    out, the spinning wheel at the top of the walk turns once by itself and every hook on the jack spins.
+//    ErrorOnce 81224338 (the tick hook in PitHunt).
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitRopewalk
+    {
+        public const string Key = "Ropewalk", CoilDef = "OS_PitFeature_RopeCoil", Floor = "OS_PitRopewalkBoards", WhaleDef = "Fish_Pit_BellWhale";
+        public const float Reach = 2.5f, LayJoy = 0.15f;
+        public const int LayLooks = 2;
+
+        // "who ordered it|what it was for"
+        public static readonly string[] Coils = {
+            "the parish clerk|a new bell rope for the tenor bell, with a red and white sally",
+            "the farmer at the top of the lane|a well rope, sixty feet, to reach the water in a dry summer",
+            "the harbourmaster|a mooring hawser for the new pier, the thickest ever laid on the walk",
+            "the schoolmistress|a skipping rope for the playground, long enough for six to jump at once",
+            "the master of the brig Constance|a set of halyards, to sail on the spring tide",
+            "the circus that came every summer|a tightrope, tested to the weight of an elephant",
+            "the colliery|a winding rope for the pit cage, that men's lives would hang on",
+            "the bride's father|a rope for the bell to be rung at her wedding, all the bells at once",
+            "the lifeboat station|a heaving line and a lifeline, for the worst night of the year",
+            "the hay merchant|cart ropes to bring the harvest in, before the rain",
+            "the lamplighter|a pulley rope to lower the big lamp in the square to be lit",
+            "the old sailor in the almshouse|a bit of rope to practise his knots on, every day",
+            "the brewer|a sling rope for lowering casks into the cellar",
+            "the travelling show|a rope for the swing boats at the fair",
+            "the ropemaker's own children|a swing for the oak tree in the yard, made with his own hands",
+            "the night the water came|a coil still on the jack, half laid, with no tag on it yet"
+        };
+
+        public static string Whose(int i) { string s = Coils[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string ForWhat(int i) { string s = Coils[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
+            if (def == null) return;
+            List<Thing> pegs = map.listerThings.ThingsOfDef(def);
+            if (pegs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.laidOutBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(pegs, p.Position, Reach);
+                if (t == null) { mem.ropeCoilNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.ropeCoilNear.TryGetValue(p.thingIDNumber, out n);
+                mem.ropeCoilNear[p.thingIDNumber] = ++n;
+                if (n < LayLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a name on a brown paper tag*", 3f); continue; }
+                mem.ropeCoilNear.Remove(p.thingIDNumber);
+                mem.laidOutBy.Add(p.thingIDNumber);
+                LayOut(p, t, map);
+            }
+        }
+
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Coils.Length; i++) if (log == null || !log.coilsLaidOut.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Coils.Length);
+        }
+
+        static void LayOut(Pawn p, Thing peg, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.coilsLaidOut.Count == 0;
+            bool isNew = log != null && !log.coilsLaidOut.Contains(Whose(i));
+            if (isNew) log.coilsLaidOut.Add(Whose(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LayJoy;
+            PitThoughts.Give(p, "OS_PitThought_LaidOut");
+            MoteMaker.ThrowText(peg.DrawPos, map, "*not a strand slack*", 5f);
+            Messages.Message(p.LabelShort + " took a coil of new rope down off its peg on the wall of the drowned ropewalk and read the brown paper tag: " + Whose(i) + ", for " + ForWhat(i) + ". Made to order and never collected. " + p.LabelShort + " walked it out the whole length of the shed, and it was sound end to end, not a strand slack, as good a rope as was ever laid on the walk, and they coiled it down again neatly, ready for whoever ordered it. Collected at last." + (first ? " And as the first coil was laid out, the big spinning wheel at the top of the walk turned once by itself, and every hook on the jack spun." : "") + (isNew ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

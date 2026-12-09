@@ -1838,6 +1838,35 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 60 + rnd.randint(0, 120); y = 20 + rnd.randint(0, 170)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                   # weed
+    elif kind == 'RopeCoil':
+        # round 1080: a ropewalk peg board: a long oak rail on two posts with stout pegs, and hanging from them coils of
+        # new rope made to order, each a different thickness and colour of hemp or manila, each with a brown paper tag
+        # tied on with twine; and on the floor beside it a tar kettle on three legs
+        oak = rnd.choice([(124, 86, 50), (114, 78, 44), (134, 94, 56)])
+        d.rectangle([14, 30, 24, 176], fill=oak + (255,), outline=OUTLINE, width=3)                            # posts
+        d.rectangle([176, 30, 186, 176], fill=oak + (255,), outline=OUTLINE, width=3)
+        d.rectangle([8, 32, 192, 46], fill=oak + (255,), outline=OUTLINE, width=3)                             # the rail
+        ropes = [(200, 172, 104), (176, 146, 86), (214, 190, 132), (150, 120, 74), (188, 160, 110)]
+        n = rnd.randint(3, 4)
+        for k in range(n):
+            x = 40 + k * (124 // max(1, n - 1)) if n > 1 else 100
+            col = rnd.choice(ropes); dark = tuple(max(0, c - 50) for c in col)
+            w = rnd.randint(16, 22); h = rnd.randint(54, 76); t = rnd.choice([5, 6, 8])
+            d.rectangle([x - 3, 36, x + 3, 52], fill=(90, 62, 36, 255), outline=OUTLINE)                       # the peg
+            for r in range(0, 3):
+                d.ellipse([x - w + r * 2, 48 + r * 3, x + w - r * 2, 48 + h - r * 3], outline=OUTLINE, width=t + 2)
+                d.ellipse([x - w + r * 2, 48 + r * 3, x + w - r * 2, 48 + h - r * 3], outline=col + (255,), width=t)
+            for y in range(52, 48 + h, 7):
+                d.line([(x - w + 2, y), (x - w + 2 + t, y + 4)], fill=dark + (255,), width=1)                  # the lay
+            ty = 48 + h - 8
+            d.line([(x, 52), (x + 8, ty)], fill=(120, 96, 60, 255), width=1)                                    # twine
+            d.polygon([(x + 4, ty), (x + 18, ty - 2), (x + 20, ty + 10), (x + 6, ty + 12)], fill=(196, 160, 112, 255), outline=OUTLINE)  # the tag
+        d.ellipse([132, 168, 178, 182], fill=(30, 26, 22, 255), outline=OUTLINE)                               # the tar kettle
+        d.rectangle([134, 150, 176, 175], fill=(40, 34, 28, 255))
+        d.ellipse([134, 144, 176, 158], fill=(14, 12, 10, 255), outline=OUTLINE, width=2)
+        d.line([(134, 152), (134, 175)], fill=OUTLINE, width=2); d.line([(176, 152), (176, 175)], fill=OUTLINE, width=2)
+        for lx in (138, 155, 172):
+            d.line([(lx, 178), (lx - 2, 194)], fill=(40, 34, 28, 255), width=3)
     elif kind == 'CheesePress':
         # round 1070: a farmhouse cheese press: two oak posts and a crossbeam, an iron screw coming down through it with a
         # turning bar, a heavy board pressing on a round cheese in its cloth on the slate bed, whey running off the spout,
@@ -4876,7 +4905,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil']
 
 def features():
     import os

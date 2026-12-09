@@ -12859,6 +12859,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HempCrab</defName>
+    <label>hemp crab</label>
+    <description>A squat crab the dull straw-gold of raw hemp, its shell mottled with darker fibres, that sits at the top of the drowned ropewalk by day and works its claws over and over, the way a spinner feeds out yarn from the hank round their waist.\n\nFound nowhere but the cesspit. Sweet and a little grassy. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HempCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TwineJelly</defName>
+    <label>twine jelly</label>
+    <description>A pale tan jelly with long brown threads trailing under it, twisted together in pairs and threes like twine, that drifts down the length of the drowned ropewalk by day.\n\nFound nowhere but the cesspit. Light and clean. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TwineJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OakumSnail</defName>
+    <label>oakum snail</label>
+    <description>A snail with a dark, sticky-looking shell the brown-black of oakum, ringed with tow-coloured bands, that creeps along the posts of the drowned ropewalk by day, and where it has been every crack is stopped up tight.\n\nFound nowhere but the cesspit. Smoky and rich. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OakumSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HawserEel</defName>
+    <label>hawser eel</label>
+    <description>A long thick eel the grey-brown of an old hawser, banded paler in a slow twist along its whole length like the lay of a rope, with a ragged crest down its back like frayed strands, that hauls itself along the floor of the drowned ropewalk at night.\n\nFound nowhere but the cesspit. Firm and meaty. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HawserEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KnotCuttle</defName>
+    <label>knot cuttle</label>
+    <description>A cuttlefish the colour of new manila rope, banded darker, that hangs by the knotting bench of the drowned ropewalk at night with its arms tied in a different knot every time anybody looks.\n\nFound nowhere but the cesspit. Mild and sweet. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnotCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RopemakerShark</defName>
+    <label>ropemaker shark</label>
+    <description>A long brown-grey shark the colour of old tarred rope, with a paler belly and dark-tipped fins, that hunts the drowned ropewalk at night walking backwards down the shed the way the spinners did, and whoever it catches is wound up in the yarn.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RopemakerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BellWhale</defName>
+    <label>bell whale</label>
+    <description>A vast whale the dark gold of old bell metal, paler underneath and mottled green like a church bell that has hung out in the weather, very rarely in the drowned ropewalk, and when it turns, somewhere far above, a bell rings once.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned ropewalk, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -22711,6 +22795,57 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1080: the drowned ropewalk (PitRopewalk) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RopeCoil</defName>
+    <label>drowned rope pegs</label>
+    <description>An oak rail on two posts along the wall of a drowned ropewalk, with stout wooden pegs, and hanging from them coils of new rope made to order for somebody and never collected, each tied with a brown paper tag; a cold tar kettle stands beside it on three legs.\n\nA diver who stands at it a while can take a coil down and lay it out at last, for whoever ordered it. A different coil for every diver; the colony remembers every one it has laid out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RopeCoil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LaidOut</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>laid out a coil</label>
+        <description>In the drowned ropewalk I took down a coil of rope made for somebody and never collected, and walked it out the whole length of the shed, and it was sound end to end. I coiled it down again for them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Ropewalk</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitRopewalkBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_RopeCoil</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Ropewalk</defName>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Ropewalk</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 1079: the dairy's cheese dome, given at the last cheese (PitDairy, Building_PitHomeCheeseDome); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeCheeseDome</defName>
