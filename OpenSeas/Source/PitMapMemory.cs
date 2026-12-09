@@ -154,6 +154,8 @@ namespace OpenSeas
         public Dictionary<int, int> sleepwalkTo = new Dictionary<int, int>(); // diver -> the cell (index) they are sleepwalking to
         public List<int> deskLeft = new List<int>();                            // round 854: divers who have rung and gone away from the desks, this dive
         public List<int> rangTwice = new List<int>();                           // divers who have rung for service a second time, this dive
+        public List<int> doorHeld = new List<int>();                            // round 855: doorman snails that have held the revolving door, this dive
+        public Dictionary<int, int> doorSpun = new Dictionary<int, int>();    // hunter -> forgetful until (tick)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -545,6 +547,10 @@ namespace OpenSeas
             if (deskLeft == null) deskLeft = new List<int>();
             Scribe_Collections.Look(ref rangTwice, "osRangTwice", LookMode.Value);
             if (rangTwice == null) rangTwice = new List<int>();
+            Scribe_Collections.Look(ref doorHeld, "osDoorHeld", LookMode.Value);
+            if (doorHeld == null) doorHeld = new List<int>();
+            Scribe_Collections.Look(ref doorSpun, "osDoorSpun", LookMode.Value, LookMode.Value);
+            if (doorSpun == null) doorSpun = new Dictionary<int, int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

@@ -31,6 +31,11 @@
 //    OS_PitThought_Complimentary (+2). By night it is the wrong door: the nearest do-not-disturb shark within
 //    SharkReach comes for them, a hunt (ManhunterPermanent), unless they wear a do-not-disturb sign (NotDisturbed),
 //    which the shark respects even then. Nobody near: nobody comes.
+//  - THE DOORMAN (round 855). By day a doorman snail with a diver within DoorReach of it, while something is hunting
+//    within ChaseReach of that diver, holds the revolving door, once a dive each snail (doorHeld): every hunter within
+//    ChaseReach of the snail is turned round and round in the door (stunned DoorStun) and comes out calm, the hunt off
+//    (RecoverFromState), and for SpunTicks (doorSpun, hunter -> until) it does not start after anyone (PitHotel.Spun,
+//    in PitHunt). No running in the lobby. OS_PitThought_HeldTheDoor (+3) for the diver. ErrorOnce 81224185.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -58,6 +63,9 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_BellhopCrab";
         public const float CrabReach = 30f, SharkReach = 40f;
         public const int BasketBerries = 12;
+        public const string DoormanDef = "Fish_Pit_DoormanSnail";
+        public const float DoorReach = 2f, ChaseReach = 10f;
+        public const int DoorStun = 240, SpunTicks = 2500;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -93,6 +101,7 @@ namespace OpenSeas
             Service(map, mem);
             Turndown(map, mem);
             Sleepwalk(map, mem);
+            Doorman(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -188,6 +197,48 @@ namespace OpenSeas
             try { hunting = shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Complain: " + e, 81224184); }
             if (hunting) Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, in the middle of the night, and woke the whole hotel. The do-not-disturb shark came round the corner with its red fins up. It is coming for whoever knocked.", new LookTargets(shark), MessageTypeDefOf.ThreatBig, false);
+        }
+
+        // ---------------------------------------------------------------- the doorman (round 855)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && !f.Downed && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void Doorman(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, DoormanDef);
+            if (snails.Count == 0) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            foreach (Pawn s in snails)
+            {
+                if (s.Downed || mem.doorHeld.Contains(s.thingIDNumber)) continue;
+                Pawn diver = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || !p.Position.InHorDistOf(s.Position, DoorReach)) continue;
+                    for (int i = 0; i < all.Count; i++) if (Hunting(all[i]) && all[i].Position.InHorDistOf(p.Position, ChaseReach)) { diver = p; break; }
+                    if (diver != null) break;
+                }
+                if (diver == null) continue;
+                mem.doorHeld.Add(s.thingIDNumber);
+                var spun = new List<Pawn>();
+                for (int i = 0; i < all.Count; i++) if (Hunting(all[i]) && all[i].Position.InHorDistOf(s.Position, ChaseReach)) spun.Add(all[i]);
+                foreach (Pawn f in spun)
+                {
+                    try
+                    {
+                        if (f.MentalState != null) f.MentalState.RecoverFromState();
+                        if (f.stances != null) f.stances.stunner.StunFor(DoorStun, s, false, false);
+                        mem.doorSpun[f.thingIDNumber] = Find.TickManager.TicksGame + SpunTicks;
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Doorman: " + e, 81224185); }
+                }
+                PitThoughts.Give(diver, "OS_PitThought_HeldTheDoor");
+                MoteMaker.ThrowText(s.DrawPos, map, "*after you*", 4f);
+                Messages.Message("The doorman snail at the drowned grand hotel saw " + diver.LabelShort + " coming, and what was coming after them, and held the revolving door. " + diver.LabelShort + " went through. " + (spun.Count == 1 ? "The " + spun[0].LabelNoCount + " behind them went" : spun.Count + " hunters behind them went") + " round, and round, and round, and came out into the lobby again quite calm, and forgot what they had been doing. No running in the lobby.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- room service (round 851)
@@ -318,6 +369,17 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             int until;
             return mem != null && mem.dndHung.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
+        // a hunter the doorman sent round the revolving door: it has forgotten what it was doing
+        public static bool Spun(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.doorSpun.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

@@ -10954,7 +10954,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoormanSnail</defName>
     <label>doorman snail</label>
-    <description>A tall snail with a dark green shell banded in gold braid, like a doorman's greatcoat, that stands by the drowned grand hotel's revolving doors by day and very slowly lets people in.\n\nFound nowhere but the cesspit. Firm and formal; a little salty. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <description>A tall snail with a dark green shell banded in gold braid, like a doorman's greatcoat, that stands by the drowned grand hotel's revolving doors by day and very slowly lets people in. Run to it with something hunting you and it will hold the revolving door for you, once, and send whatever is behind you round and round until it forgets what it was doing.\n\nFound nowhere but the cesspit. Firm and formal; a little salty. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoormanSnail</texPath>
     </graphicData>
@@ -17816,6 +17816,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>with the compliments of the management</label>
         <description>I complained at the front desk of the drowned hotel and a crab brought me a basket of fruit and a card of apology. It is the best service I have ever had, and it was underwater.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HeldTheDoor</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the doorman held the door</label>
+        <description>Something was hunting me through the drowned hotel and the doorman snail held the revolving door for me and sent it round and round until it forgot me. I should have tipped him.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

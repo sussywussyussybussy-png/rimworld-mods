@@ -180,7 +180,7 @@ What it means for the build:
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), the drowned photographer's studio
     (840, built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; 846 sepia snails fade clothes to vintage; 847 the negative squid turns a diver into a negative; 848 framed portraits watch the diners at the sushi bar;
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), and next **the drowned grand hotel**
-    (850, being built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; still to come: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
+    (850, being built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; still to come: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
     bellhop crabs, room-service jellies and doorman snails by day, sleepwalker squid, chambermaid cuttles and the do-not-disturb shark
     by night; the honeymoon whale, rare).
     Strike as built and add more.
@@ -972,6 +972,7 @@ What it means for the build:
 - - Sleepwalker squid lead a diver, eyes shut, to a far corner of the layer; the doorman snail holds the way out; the honeymoon whale for a couple; the finale at 859.
 - - The do-not-disturb shark goes for a diver who rings the bell twice; the doorman snail holds the revolving door; the honeymoon whale for a couple; the finale at 859 when all 16 keys are held.
 - - The doorman snail holds the revolving door (a way out of a hunt); the honeymoon whale for a couple; the finale at 859 when all 16 keys are held.
+- - The honeymoon whale for a couple; a guest book at the desk; the finale at 859 when all 16 keys are held (check-out, a gift for home).
 
 ## Done
 
@@ -2614,3 +2615,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 854, ringing twice
 - 854: ringing the front desk bell a second time (after going away and coming back) is a complaint: by day a bellhop crab brings a basket of fruit and an apology (+2); by night the do-not-disturb shark hunts, unless the diver wears a do-not-disturb sign.
+
+### Round 855, the doorman
+- 855: by day the doorman snail holds the revolving door for a hunted diver who reaches it: hunters within 10 cells are spun (stunned, hunt ended, and for an hour they start after nobody), +3.
