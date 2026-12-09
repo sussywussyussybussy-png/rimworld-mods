@@ -26,6 +26,10 @@
 //    crack until a diver comes within JackReach, and then springs up out of it: the diver is frozen with fright for
 //    JackStun ticks (OS_PitThought_JackInTheBox, -2), and every hunter within JackHeard cells looks round, and
 //    JackTurnChance of them come.
+//  - A NUT FOR THE NUTCRACKER (round 825). A diver carrying something to crack (sunflower seeds from the drowned
+//    greenhouse, or any raw fruit, vegetable or seed food) who comes within NutReach of a nutcracker shark not already
+//    busy gives it one: it stops hunting and cracks it, and for CrackTicks does not start after anyone
+//    (PitToyshop.Cracking, in PitHunt; nutcracking, shark id -> until). First time each dive, OS_PitThought_FedTheNutcracker (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -41,6 +45,9 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string NutcrackerDef = "Fish_Pit_NutcrackerShark", SunflowerSeedsDef = "OS_PitSunflowerSeeds";
+        public const float NutReach = 3f;
+        public const int CrackTicks = 2500;
         public const string JackDef = "Fish_Pit_JackInTheBoxSquid";
         public const float JackReach = 2f, JackHeard = 12f, JackTurnChance = 0.5f;
         public const int JackStun = 90;
@@ -101,6 +108,7 @@ namespace OpenSeas
             DollsHouse(map, mem);
             Picked(map, mem);
             JackInTheBox(map, mem);
+            Nutcracker(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -188,6 +196,59 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a nut for the nutcracker (round 825)
+        static Thing Nut(Pawn p)
+        {
+            if (p.inventory == null) return null;
+            Thing best = null;
+            foreach (Thing t in p.inventory.innerContainer)
+            {
+                if (t.def.defName == SunflowerSeedsDef) return t;
+                if (best == null && t.def.ingestible != null && (t.def.ingestible.foodType & (FoodTypeFlags.VegetableOrFruit | FoodTypeFlags.Seed)) != 0) best = t;
+            }
+            return best;
+        }
+
+        static void Nutcracker(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, NutcrackerDef);
+            if (sharks.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn s in sharks)
+            {
+                int until;
+                if (mem.nutcracking.TryGetValue(s.thingIDNumber, out until) && now < until) continue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || !p.Position.InHorDistOf(s.Position, NutReach)) continue;
+                    Thing nut = Nut(p);
+                    if (nut == null) continue;
+                    string what = nut.def.label;
+                    Thing one = nut.SplitOff(1);
+                    if (one != null && !one.Destroyed) one.Destroy();
+                    mem.nutcracking[s.thingIDNumber] = now + CrackTicks;
+                    if (s.InMentalState && s.MentalState != null) s.MentalState.RecoverFromState();
+                    bool first = !mem.nutFed.Contains(p.thingIDNumber);
+                    if (first) { mem.nutFed.Add(p.thingIDNumber); PitThoughts.Give(p, "OS_PitThought_FedTheNutcracker"); }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*CRACK*", 5f);
+                    if (first) Messages.Message(p.LabelShort + " held out a bit of " + what + " to the nutcracker shark in the drowned toyshop, and it stopped, and opened its great square painted jaw, stiffly, all the way, and " + p.LabelShort + " put it in, and the jaw came down: CRACK. The shark is cracking it, very carefully, and will not hunt anyone for an hour.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                    break;
+                }
+            }
+        }
+
+        public static bool Cracking(FishPawn f, Map map)
+        {
+            if (f == null || map == null || f.Fish == null || f.Fish.defName != NutcrackerDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            if (mem == null || !mem.nutcracking.TryGetValue(f.thingIDNumber, out until) || Find.TickManager.TicksGame >= until) return false;
+            if (Rand.Chance(0.1f)) MoteMaker.ThrowText(f.DrawPos, map, "*crack*", 2f);
+            return true;
         }
 
         // ---------------------------------------------------------------- jack-in-the-box (round 824)

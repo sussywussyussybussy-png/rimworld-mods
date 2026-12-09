@@ -10738,7 +10738,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NutcrackerShark</defName>
     <label>nutcracker shark</label>
-    <description>A long stiff shark painted like a nutcracker soldier, a red coat of a body over a white front, and black at the tip of every fin like boots, that patrols the drowned toyshop at night and cracks whatever it catches.\n\nFound nowhere but the cesspit. Strong and hard; mind your teeth. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <description>A long stiff shark painted like a nutcracker soldier, a red coat of a body over a white front, and black at the tip of every fin like boots, that patrols the drowned toyshop at night and cracks whatever it catches. Hold out a nut, or a seed, or a bit of fruit, and it will crack that instead, and be busy for an hour.\n\nFound nowhere but the cesspit. Strong and hard; mind your teeth. Found nowhere but the drowned toyshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NutcrackerShark</texPath>
     </graphicData>
@@ -16583,6 +16583,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FedTheNutcracker</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fed the nutcracker</label>
+        <description>I gave a nut to a shark painted like a nutcracker soldier in the drowned toyshop, and it opened its jaw all the way, like the toy does, and cracked it, and forgot all about me. That's what they're for, I suppose.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_JackInTheBox</defName>
     <durationDays>1</durationDays>

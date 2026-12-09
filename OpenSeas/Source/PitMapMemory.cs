@@ -141,6 +141,8 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public Dictionary<int, int> nutcracking = new Dictionary<int, int>(); // round 825: nutcracker shark -> cracking a nut until (tick)
+        public List<int> nutFed = new List<int>();                              // divers who have fed it a nut, this dive
         public List<int> jackSprung = new List<int>();                          // round 824: jack-in-the-box squid that have sprung, this dive
         public bool teddyPicked;                                                // round 823: the teddy seal has been picked, this dive
         public bool dollsPlaced;                                                // round 822: the dolls' house stood by a wall, this dive
@@ -470,6 +472,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref dollsPlaced, "osDollsPlaced", false);
             Scribe_Values.Look(ref teddyPicked, "osTeddyPicked", false);
             Scribe_Collections.Look(ref jackSprung, "osJackSprung", LookMode.Value);
+            Scribe_Collections.Look(ref nutcracking, "osNutcracking", LookMode.Value, LookMode.Value);
+            if (nutcracking == null) nutcracking = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref nutFed, "osNutFed", LookMode.Value);
+            if (nutFed == null) nutFed = new List<int>();
             if (jackSprung == null) jackSprung = new List<int>();
             Scribe_Collections.Look(ref dollsNear, "osDollsNear", LookMode.Value, LookMode.Value);
             if (dollsNear == null) dollsNear = new Dictionary<int, int>();
