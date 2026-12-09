@@ -1,9 +1,10 @@
 // THE DROWNED TOYSHOP (round 820), a stratum below the unbottom. A toyshop sunk whole: varnished boards
 // (OS_PitToyshopBoards) between tall wooden shelves of tin toys (OS_PitFeature_ToyShelf), every one of them wound up
-// once and still going, very slowly, under the water: robots, drums, mice, buses, tops. By day tin soldier crabs march
-// along the shelves, marble jellies roll about the floor and spinning top snails turn on the spot; at night jack-in-the-
-// box squid spring out of the cracks in the floor, puppet cuttles move in jerks as if on strings, and the nutcracker
-// shark, painted like a soldier, patrols the aisles. Very rarely the teddy seal sits on the bottom shelf, waiting.
+// once and still going, very slowly, under the water: robots, drums, mice, buses, tops. By day tin soldier ants march
+// in columns along the shelves, marble volvoxes roll about the floor and spinning top phalaropes spin on the spot; at
+// night jack-in-the-box meerkats spring up out of the cracks in the floor, puppet chameleons walk in jerks as if on
+// strings, and the nutcracker hyena patrols the aisles. Very rarely the teddy koala sits on the bottom shelf, waiting.
+// Redesign 19 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a seal. The defNames stay.
 //  - WINDING A TOY (round 820). A diver who stands at a shelf (within Reach) ShelfLooks looks takes down a tin toy and
 //    winds it, once a dive each (toyWound): one of Toys, one the colony has not wound if any (PitLog.toysWound). It does
 //    what it does, in a message; "wound a tin toy" (OS_PitThought_WoundAToy, +3) and ToyJoy recreation.
@@ -17,20 +18,20 @@
 //    each in a tiny copy of the room they are in now, doing what they are doing now; and in one window, something small
 //    that is none of them, which waves. OS_PitThought_DollsHouse (+2); if nobody is at home, the house is dark inside,
 //    and stage 1 (-1).
-//  - PICKED (round 823). While the teddy seal is on the layer, the first diver to come within TeddyReach of it, once a
+//  - PICKED (round 823). While the teddy koala is on the layer, the first diver to come within TeddyReach of it, once a
 //    dive (teddyPicked), picks it, the way you pick a bear off a shelf in a shop: it does not come, it is far too big,
 //    but where it was sitting there is a teddy bear, OS_PitTeddy (Building_PitTeddy), which the diver takes home.
 //    OS_PitThought_Picked (+5). At home, at night, everyone asleep in the teddy's room sleeps soundly,
 //    OS_PitThought_SleptWithTeddy (+3). ErrorOnce 81224174.
-//  - JACK-IN-THE-BOX (round 824). At night each jack-in-the-box squid, once a dive (jackSprung), waits folded in a
+//  - JACK-IN-THE-BOX (round 824). At night each jack-in-the-box meerkat, once a dive (jackSprung), waits folded in a
 //    crack until a diver comes within JackReach, and then springs up out of it: the diver is frozen with fright for
 //    JackStun ticks (OS_PitThought_JackInTheBox, -2), and every hunter within JackHeard cells looks round, and
 //    JackTurnChance of them come.
 //  - A NUT FOR THE NUTCRACKER (round 825). A diver carrying something to crack (sunflower seeds from the drowned
-//    greenhouse, or any raw fruit, vegetable or seed food) who comes within NutReach of a nutcracker shark not already
+//    greenhouse, or any raw fruit, vegetable or seed food) who comes within NutReach of a nutcracker hyena not already
 //    busy gives it one: it stops hunting and cracks it, and for CrackTicks does not start after anyone
-//    (PitToyshop.Cracking, in PitHunt; nutcracking, shark id -> until). First time each dive, OS_PitThought_FedTheNutcracker (+2).
-//  - AN ESCORT (round 826). By day, a diver who comes within SoldierReach of a tin soldier crab, once a dive each
+//    (PitToyshop.Cracking, in PitHunt; nutcracking, hyena id -> until). First time each dive, OS_PitThought_FedTheNutcracker (+2).
+//  - AN ESCORT (round 826). By day, a diver who comes within SoldierReach of a tin soldier ant, once a dive each
 //    (escortGiven), is saluted, and the tin soldiers fall in behind them for EscortTicks (escorted, diver -> until):
 //    while escorted no hunter starts after them (PitToyshop.Escorted, in PitHunt). OS_PitThought_Escorted (+2).
 //  - THE PENNY ARCADE (round 827). At the start of a dive a fortune machine (OS_PitFeature_FortuneTeller, new art: a
@@ -38,10 +39,10 @@
 //    FortuneLooks looks puts a coin in, once a dive each (fortuneTold): the octopus deals a card, one of Fortunes, about
 //    a colonist at home (or the diver). Good fortunes OS_PitThought_ArcadeFortune stage 0 (+2), ominous ones stage 1 (-1). No
 //    silver, no fortune. And the clockwork mouse (Toys[2]) now really does bring back a coin, one silver.
-//  - MARBLES (round 828). By day, a diver who comes within MarbleReach of a marble jelly, once a dive each (marbled),
+//  - MARBLES (round 828). By day, a diver who comes within MarbleReach of a marble volvox, once a dive each (marbled),
 //    steps among them: SlipChance of the time they slip and go down for SlipStun ticks (OS_PitThought_Marbles stage 1,
 //    -1); otherwise they come up with a lucky marble (OS_PitLuckyMarble, new art; stage 0, +2). A diver carrying a lucky
-//    marble is not startled by a jack-in-the-box squid: no freeze, no fright, and nothing hears it (PitToyshop.Lucky).
+//    marble is not startled by a jack-in-the-box meerkat: no freeze, no fright, and nothing hears it (PitToyshop.Lucky).
 //  - CLOSING TIME (round 829, the finale). Once every one of the Toys has been wound (PitLog.toysWound), the next tick
 //    a diver is on the layer (PitLog.toyshopClosed, once ever) the toymaker comes down the stairs at the back: every
 //    toy in the shop winds down and stops, and the lights in the dolls' house go out, and it is closing time. Every
@@ -310,7 +311,7 @@ namespace OpenSeas
                     try { if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(SlipStun, m, false, false); } catch { }
                     PitThoughts.Give(p, "OS_PitThought_Marbles", 1);
                     MoteMaker.ThrowText(p.DrawPos, map, "*whoops*", 4f);
-                    Messages.Message(p.LabelShort + " stepped among the marble jellies rolling about the drowned toyshop's floor, and they rolled, and " + p.LabelShort + "'s feet went out from under them, and down they went, among the marbles, clicking.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " stepped among the marble volvoxes rolling about the drowned toyshop's floor, and they rolled, and " + p.LabelShort + "'s feet went out from under them, and down they went, among the marbles, clicking.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(LuckyMarbleDef);
@@ -321,7 +322,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_Marbles", 0);
                 MoteMaker.ThrowText(p.DrawPos, map, "*a marble*", 4f);
-                Messages.Message(p.LabelShort + " stepped carefully among the marble jellies rolling about the drowned toyshop's floor, and bent down among them, and came up with a marble, a real one, glass, a twist of red and yellow and blue in it. A lucky one; you can tell. Whoever carries it will not be startled by anything in here.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " stepped carefully among the marble volvoxes rolling about the drowned toyshop's floor, and bent down among them, and came up with a marble, a real one, glass, a twist of red and yellow and blue in it. A lucky one; you can tell. Whoever carries it will not be startled by anything in here.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -413,7 +414,7 @@ namespace OpenSeas
                 foreach (Pawn o in soldiers) if (o.Position.InHorDistOf(s.Position, 8f)) n++;
                 PitThoughts.Give(p, "OS_PitThought_Escorted");
                 MoteMaker.ThrowText(s.DrawPos, map, "*salutes*", 4f);
-                Messages.Message("A tin soldier crab on the drowned toyshop's floor stopped in front of " + p.LabelShort + ", stiffly, and raised one red claw in a salute, and turned about, and " + (n > 1 ? "the " + n + " of them fell in behind " + p.LabelShort + " in a line" : "it fell in behind " + p.LabelShort) + ", marching. For an hour " + p.LabelShort + " has an escort, and nothing in here will start after them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A tin soldier ant on the drowned toyshop's floor stopped in front of " + p.LabelShort + ", stiffly, and raised one red foreleg in a salute, and turned about, and " + (n > 1 ? "the " + n + " of them fell in behind " + p.LabelShort + " in a line" : "it fell in behind " + p.LabelShort) + ", marching. For an hour " + p.LabelShort + " has an escort, and nothing in here will start after them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -462,7 +463,7 @@ namespace OpenSeas
                     bool first = !mem.nutFed.Contains(p.thingIDNumber);
                     if (first) { mem.nutFed.Add(p.thingIDNumber); PitThoughts.Give(p, "OS_PitThought_FedTheNutcracker"); }
                     MoteMaker.ThrowText(s.DrawPos, map, "*CRACK*", 5f);
-                    if (first) Messages.Message(p.LabelShort + " held out a bit of " + what + " to the nutcracker shark in the drowned toyshop, and it stopped, and opened its great square painted jaw, stiffly, all the way, and " + p.LabelShort + " put it in, and the jaw came down: CRACK. The shark is cracking it, very carefully, and will not hunt anyone for an hour.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                    if (first) Messages.Message(p.LabelShort + " held out a bit of " + what + " to the nutcracker hyena in the drowned toyshop, and it stopped, and opened its great jaw, stiffly, all the way, like the toy does, and " + p.LabelShort + " put it in, and the jaw came down: CRACK. The hyena is cracking it, very carefully, and will not hunt anyone for an hour.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
                     break;
                 }
             }
@@ -496,7 +497,7 @@ namespace OpenSeas
                 if (Lucky(p))
                 {
                     MoteMaker.ThrowText(j.DrawPos, map, "*boing?*", 4f);
-                    Messages.Message("A jack-in-the-box squid sprang up out of a crack in the drowned toyshop's floor, right in " + p.LabelShort + "'s face, all arms, and " + p.LabelShort + ", who had a lucky marble in their pocket, only said \"oh, hello\". The squid, put out, folded itself back down into the crack. Nothing heard a thing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("A jack-in-the-box meerkat sprang up bolt upright out of a crack in the drowned toyshop's floor, right in " + p.LabelShort + "'s face, paws up, and " + p.LabelShort + ", who had a lucky marble in their pocket, only said \"oh, hello\". The meerkat, put out, sank back down into the crack without a sound. Nothing heard a thing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     continue;
                 }
                 try { if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(JackStun, j, false, false); } catch { }
@@ -512,7 +513,7 @@ namespace OpenSeas
                     if (!Rand.Chance(JackTurnChance)) continue;
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) came++;
                 }
-                Messages.Message(p.LabelShort + " stepped over a crack in the drowned toyshop's floor in the dark, and out of it, all at once, to the full length of its arms, red and yellow, sprang a jack-in-the-box squid, right in their face. " + p.LabelShort + " froze." + (came > 0 ? " Everything in the shop heard it. " + (came == 1 ? "Something" : came + " things") + " in the dark turned round, and is coming." : ""), new LookTargets(p), came > 0 ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " stepped over a crack in the drowned toyshop's floor in the dark, and out of it, all at once, bolt upright, paws up, shrieking, sprang a jack-in-the-box meerkat, right in their face. " + p.LabelShort + " froze." + (came > 0 ? " Everything in the shop heard it. " + (came == 1 ? "Something" : came + " things") + " in the dark turned round, and is coming." : ""), new LookTargets(p), came > 0 ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -538,7 +539,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_Picked");
                 MoteMaker.ThrowText(s.DrawPos, map, "*pick me*", 4f);
-                Messages.Message("The teddy seal was sitting on the bottom shelf of the drowned toyshop, waiting, the way the bears in shops wait, and " + p.LabelShort + " reached out and picked it. It did not come; it is far too big, and it belongs here. But it looked at them for a long time with its soft brown face, and when it shuffled off the shelf there was a teddy bear sitting where it had been, an old one, worn on the tummy, with a red bow. " + p.LabelShort + " has it. At home, whoever sleeps in its room will sleep soundly.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The teddy koala was sitting on the bottom shelf of the drowned toyshop, waiting, the way the bears in shops wait, and " + p.LabelShort + " reached out and picked it. It did not come; it is far too big, and it belongs here. But it looked at them for a long time with its soft brown face, and when it shuffled off the shelf there was a teddy bear sitting where it had been, an old one, worn on the tummy, with a red bow. " + p.LabelShort + " has it. At home, whoever sleeps in its room will sleep soundly.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

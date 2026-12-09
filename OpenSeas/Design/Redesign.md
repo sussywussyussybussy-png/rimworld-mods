@@ -183,6 +183,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - lanternfly: usherette lanternfly (cinema)
 - tarpon: late show tarpon (cinema)
 - gorilla (silverback): silver screen gorilla (cinema)
+- ant (soldier ant): tin soldier ant (toyshop)
+- volvox (a colonial alga; like the foram, a one-celled sort of thing): marble volvox (toyshop)
+- phalarope: spinning top phalarope (toyshop)
+- meerkat: jack-in-the-box meerkat (toyshop)
+- chameleon: puppet chameleon (toyshop; the calliope iguana is the other lizard, a different body)
+- hyena: nutcracker hyena (toyshop)
+- koala: teddy koala (toyshop; no bears: the dryer bear is the one)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -226,7 +233,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned school** (redesign 16, 9 Dec): chalk foram (a giant foraminiferan in a chalk shell), pencil fish (kept: a pencilfish already; redrawn, and its shoal scatters), hopscotch frog (sports day), truant clownfish (the class clown; the school play), prefect caddisfly (a larva in a blazer case), headmaster marabou (the hunter; parents' evening), lollipop elephant (the rare one; the crossing)
 - [x] **the drowned greenhouse** (redesign 17, 9 Dec): potting gopher (a pocket gopher; the seed packet is in its cheek pouch now), greenfly water flea (a Daphnia; still outnumbers the ladybirds into blight), lucky ladybird (still lucky on the hand), hawkmoth bat (a nectar bat at the glass), nightshade loris (a slow loris; the poison bite), thorn shrike (the hunter; the butcher bird does the pruning), orchid armadillo (the rare one; a pink fairy armadillo, the pink light through its shell)
 - [x] **the drowned cinema** (redesign 18, 9 Dec): popcorn earwig (still pinches the hand that reaches for popcorn), ices cone worm (an ice-cream-cone worm; comes round at the interval), reel millipede (coils up like a reel; leads up to the projection room), newsreel parrot (an African grey; reads the colony's news), usherette lanternfly (its lit snout for a torch), late show tarpon (the hunter; takes the ones out of their seats), silver screen gorilla (the rare one; the films play on its silver back)
-- [ ] **the drowned toyshop** (Toyshop): TinSoldierCrab (tin soldier crab), MarbleJelly (marble jelly), SpinningTopSnail (spinning top snail), JackInTheBoxSquid (jack-in-the-box squid), PuppetCuttle (puppet cuttle), NutcrackerShark (nutcracker shark), TeddySeal (teddy seal)
+- [x] **the drowned toyshop** (redesign 19, 9 Dec): tin soldier ant (the escort), marble volvox (the marbles you slip on, or keep), spinning top phalarope, jack-in-the-box meerkat (springs up and shrieks; hunters hear), puppet chameleon (walks in jerks as if on strings), nutcracker hyena (the hunter; feed it a nut), teddy koala (the rare one; pick it and a teddy is left)
 - [ ] **the drowned bakery** (Bakery): CrustyCrab (crusty crab), DoughJelly (dough jelly), BunSnail (bun snail), YeastSquid (yeast squid), FlourCuttle (flour cuttle), RollingPinShark (rolling pin shark), WeddingCakeWhale (wedding cake whale)
 - [ ] **the drowned photographer's studio** (Studio): TripodCrab (tripod crab), FlashbulbJelly (flashbulb jelly), SepiaSnail (sepia snail), NegativeSquid (negative squid), DarkroomCuttle (darkroom cuttle), ShutterShark (shutter shark), SepiaWhale (sepia whale)
 - [ ] **the drowned grand hotel** (Hotel): BellhopCrab (bellhop crab), RoomServiceJelly (room-service jelly), DoormanSnail (doorman snail), SleepwalkerSquid (sleepwalker squid), ChambermaidCuttle (chambermaid cuttle), DoNotDisturbShark (do-not-disturb shark), HoneymoonWhale (honeymoon whale)

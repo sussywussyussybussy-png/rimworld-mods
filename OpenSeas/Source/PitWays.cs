@@ -179,6 +179,13 @@ namespace OpenSeas
             { "Fish_Pit_NewsreelSquid", Curious },           // a parrot comes to see who is in
             { "Fish_Pit_UsheretteCuttle", Dazzle },          // the usherette's torch in your eyes
             { "Fish_Pit_LateShowShark", Chill },             // the worst part of the picture
+            // the drowned toyshop (redesign 19)
+            { "Fish_Pit_TinSoldierCrab", Scald },            // a soldier ant's acid sting
+            { "Fish_Pit_MarbleJelly", Brood },               // a volvox's young roll out of it
+            { "Fish_Pit_SpinningTopSnail", Shy },            // a phalarope spins off out of reach
+            { "Fish_Pit_JackInTheBoxSquid", Alarm },         // a meerkat shrieks
+            { "Fish_Pit_PuppetCuttle", Curious },            // a chameleon comes to look, one eye then the other
+            { "Fish_Pit_NutcrackerShark", Grip },            // a hyena's jaw does not let go
         };
 
         public static int Of(Thing t)

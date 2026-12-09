@@ -3719,3 +3719,169 @@ def silver_screen_gorilla(p, side):
         p.line([(-0.12, 0.44), (0.12, 0.44)], brow, 16)
         for s in (-1, 1): p.eye(s * 0.06, 0.48, 0.016, C('6a4a30'))
 make('Fish_Pit_SilverScreenWhale', silver_screen_gorilla, 0.55)
+
+# ------------------------------------------------------------------ redesign 19 (9 Dec): the drowned toyshop
+def tin_soldier_ant(p, side):
+    # a soldier ant enamelled like a tin soldier: a big square red head with great mandibles, a red thorax dotted with
+    # yellow buttons, a glossy blue abdomen like trousers, elbowed feelers held stiff; six stubs
+    red, blue, gold, dark = C('c8241c'), C('2a4aa8'), C('f0c830'), C('1a1a22')
+    if side:
+        stubs(p, [(x, 0.14) for x in (-0.08, 0.06, 0.2)], [(x + 0.05, 0.12) for x in (-0.08, 0.06, 0.2)], dark, (0.025, 0.08), 0.15)
+        p.part(ell(-0.36, 0.0, 0.28, 0.2, 0.2, 60), blue, lambda d, p: p.line(ell(-0.4, -0.06, 0.16, 0.1, 0.2, 14, 3.6, 4.8), lit(blue, 0.4), 12, d), rim=0.04)
+        p.part(tube([(-0.1, 0.0), (0.08, -0.04), (0.24, -0.02)], [0.07, 0.09, 0.07]), red, lambda d, p: [p.dot(x, -0.02, 0.022, gold, d) for x in (-0.02, 0.08, 0.18)], rim=0.04)
+        p.part(ell(0.4, -0.06, 0.15, 0.13), red, rim=0.04)
+        p.part([(0.5, 0.0), (0.66, 0.04), (0.68, 0.1), (0.58, 0.06), (0.5, 0.05)], dark, rim=0.02)
+        p.line([(0.42, -0.16), (0.5, -0.36), (0.66, -0.32)], dark, 5)
+        p.eye(0.46, -0.08, 0.02, OL, False)
+    else:
+        stubs(p, [(s * 0.15, y) for y in (-0.06, 0.04, 0.14) for s in (-1, 1)], [], dark, (0.08, 0.025), [0.4, -0.4, 0.0, 0.0, -0.4, 0.4])
+        p.part(ell(0, -0.36, 0.2, 0.28, 0, 60), blue, lambda d, p: p.line(ell(-0.06, -0.4, 0.1, 0.16, 0, 14, 2.2, 3.6), lit(blue, 0.4), 12, d), rim=0.04)
+        p.part(tube([(0, -0.1), (0, 0.08), (0, 0.24)], [0.07, 0.09, 0.07]), red, lambda d, p: [p.dot(0, y, 0.022, gold, d) for y in (-0.02, 0.08, 0.18)], rim=0.04)
+        p.part(ell(0, 0.4, 0.15, 0.14), red, rim=0.04)
+        for s in (-1, 1):
+            p.part([(s * 0.04, 0.5), (s * 0.12, 0.66), (s * 0.04, 0.7), (s * 0.08, 0.6), (s * 0.02, 0.52)], dark, rim=0.02)
+            p.line([(s * 0.1, 0.48), (s * 0.3, 0.56), (s * 0.28, 0.72)], dark, 5)
+            p.eye(s * 0.1, 0.42, 0.02, OL, False)
+make('Fish_Pit_TinSoldierCrab', tin_soldier_ant, 0.6)
+
+def marble_volvox(p, side):
+    # a volvox colony: a hollow ball of pale clear blue glass made of thousands of tiny green-gold cells, each with a
+    # pair of fine hairs, and inside it a few bright daughter balls, yellow, and thin red threads like a marble's twist
+    glass, cell, hair, gold, red = C('b8d8f0', 200), C('8ac860'), C('d0e8f4', 160), C('f0c830'), C('d83a2a')
+    rnd = __import__('random').Random(1902)
+    for k in range(48):
+        a = k * 2 * math.pi / 48
+        p.line([(0.46 * math.cos(a), 0.46 * math.sin(a)), (0.54 * math.cos(a + 0.05), 0.54 * math.sin(a + 0.05))], hair, 3)
+    def deco(d, p):
+        p.line(path(lambda u: (0.3 * math.sin(u * 6.0) * (1 - u), -0.32 + 0.64 * u), 30), red, 10, d)
+        p.line(path(lambda u: (-0.3 + 0.6 * u, 0.25 * math.sin(u * 5.0 + 1)), 30), red, 8, d)
+        for x, y, r in ((-0.14, -0.1, 0.1), (0.16, 0.06, 0.08), (-0.02, 0.2, 0.07), (0.1, -0.2, 0.06)):
+            p.dot(x, y, r + 0.012, dim(gold, 0.3), d); p.dot(x, y, r, gold, d)
+        for k in range(60):
+            a = k * 2 * math.pi / 60
+            p.dot(0.42 * math.cos(a), 0.42 * math.sin(a), 0.018, cell, d)
+        p.line(ell(-0.1, -0.12, 0.26, 0.26, 0, 20, 3.3, 4.5), C('ffffff', 200), 14, d)
+    p.part(ell(0, 0, 0.46, 0.46, 0, 96), glass, deco, rim=0.03)
+make('Fish_Pit_MarbleJelly', marble_volvox, 0.55)
+
+def spinning_top_phalarope(p, side):
+    # a red-necked phalarope swimming in its tight circle: a small neat bird riding high on the water, slate-grey back
+    # striped with gold, a bright red band round the neck, white throat and belly, a needle-fine bill; the ring of
+    # ripples it spins in; lobed stub feet
+    slate, gold, red, white, bill, ripple = C('5a6270'), C('e0b040'), C('d0502a'), C('f4f4f0'), C('1a1a1e'), C('a8c8e0', 140)
+    if side:
+        p.line([(-0.7, 0.2), (0.6, 0.2)], ripple, 6)
+        stubs(p, [(-0.02, 0.24)], [(0.06, 0.23)], C('6a7080'), (0.06, 0.03))
+        merged(p, [lambda e: ell(-0.08, 0.06, 0.38 - e, 0.17 - e, 0.0, 80), lambda e: tube([(0.2, 0.0), (0.3, -0.16)], [0.08 - e, 0.07 - e]), lambda e: ell(0.34, -0.24, 0.11 - e, 0.1 - e)], slate,
+               lambda d, p: [p.line([(-0.42, 0.16), (0.2, 0.16)], white, 70, d)] + [p.line([(-0.36 + k * 0.12, -0.06), (-0.3 + k * 0.12, 0.0)], gold, 12, d) for k in range(5)]
+                            + [p.line([(0.2, -0.04), (0.3, -0.16)], red, 60, d), p.dot(0.38, -0.18, 0.05, white, d)])
+        p.part(tube([(0.21, -0.03), (0.29, -0.15)], [0.08, 0.07]), red, rim=0.02)
+        p.part(ell(0.41, -0.19, 0.04, 0.035), white, rim=0.015)
+        p.part([(0.44, -0.25), (0.7, -0.23), (0.44, -0.21)], bill, rim=0.015)
+        p.eye(0.37, -0.26, 0.018, C('2a2a2a'))
+    else:
+        for r in (0.6, 0.72): p.line(ell(0, 0, r, r, 0, 60), ripple, 5)
+        merged(p, [lambda e: ell(0, -0.06, 0.17 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.32, 0.1 - e, 0.1 - e)], slate,
+               lambda d, p: [p.line([(s * 0.08, -0.36), (s * 0.08, 0.1)], gold, 12, d) for s in (-1, 1)] + [p.line([(-0.12, 0.2), (0.12, 0.2)], red, 40, d)])
+        p.part([(-0.02, 0.4), (0, 0.62), (0.02, 0.4)], bill, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.06, 0.34, 0.016, C('2a2a2a'))
+make('Fish_Pit_SpinningTopSnail', spinning_top_phalarope, 0.6)
+
+def jack_in_the_box_meerkat(p, side):
+    # a meerkat sprung bolt upright: a long sandy body standing straight up on its hind stubs, dark bands across the
+    # back, a pale belly, little forepaws held up, a narrow face with dark patches round the eyes, small dark ears, a
+    # thin tail for a prop
+    sand, band, belly, patch = C('d8b480'), C('8a6a48'), C('f0dcb8'), C('3a2a20')
+    if side:
+        p.part(tube([(-0.1, 0.5), (-0.36, 0.56), (-0.5, 0.48)], [0.04, 0.03, 0.02]), sand, rim=0.03)
+        stubs(p, [(0.0, 0.58)], [(0.08, 0.56)], dim(sand, 0.1), (0.1, 0.06))
+        merged(p, [lambda e: ell(0.02, 0.18, 0.16 - e, 0.4 - e, 0.05, 80), lambda e: ell(0.06, -0.3, 0.11 - e, 0.12 - e), lambda e: tube([(0.12, -0.3), (0.28, -0.26)], [0.07 - e, 0.035 - e])], sand,
+               lambda d, p: [p.line([(0.08, 0.0), (0.12, 0.5)], belly, 60, d)] + [p.line([(-0.14, y), (-0.06, y + 0.02)], band, 12, d) for y in (0.0, 0.12, 0.24, 0.36)])
+        stubs(p, [(0.16, -0.02)], [], sand, (0.04, 0.07), 0.6)
+        p.part(ell(-0.02, -0.38, 0.035, 0.03), patch, rim=0.02)
+        p.dot(0.1, -0.32, 0.04, patch); p.eye(0.11, -0.32, 0.018, C('1a1a1a'))
+        p.dot(0.29, -0.26, 0.018, patch)
+    else:
+        p.part(tube([(0, -0.5), (0.04, -0.7), (0.0, -0.84)], [0.04, 0.03, 0.02]), sand, rim=0.03)
+        stubs(p, [(-0.16, -0.3), (0.16, -0.3), (-0.14, 0.12), (0.14, 0.12)], [], dim(sand, 0.1), (0.06, 0.06))
+        merged(p, [lambda e: ell(0, -0.1, 0.15 - e, 0.42 - e, 0, 80), lambda e: ell(0, 0.36, 0.1 - e, 0.11 - e), lambda e: tube([(0, 0.4), (0, 0.56)], [0.06 - e, 0.03 - e])], sand,
+               lambda d, p: [p.line([(-0.12, y), (0.12, y)], band, 14, d) for y in (-0.4, -0.28, -0.16, -0.04, 0.08)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.34, 0.03, 0.03), patch, rim=0.02)
+            p.dot(s * 0.05, 0.42, 0.035, patch); p.eye(s * 0.05, 0.42, 0.016, C('1a1a1a'))
+make('Fish_Pit_JackInTheBoxSquid', jack_in_the_box_meerkat, 0.6)
+
+def puppet_chameleon(p, side):
+    # a chameleon painted like a puppet's coat, rosy pink striped across in blue: a deep flat-sided body, a high helmet
+    # of a casque, turret eyes that roll, a tail curled into a tight spiral, stub feet gripping, and it walks in jerks
+    pink, blue, casque, eye = C('e890a8'), C('3a5ab8'), C('d07090'), C('f0e070')
+    if side:
+        tl = path(lambda u: (-0.36 - 0.18 * u - 0.1 * math.sin(u * 4), 0.06 + 0.24 * u - 0.12 * math.sin(u * 5.5)), 20)
+        p.part(tube(tl, taper(20, 0.06, 0.02)), pink, rim=0.03)
+        stubs(p, [(-0.24, 0.24), (0.18, 0.24)], [(-0.16, 0.22), (0.26, 0.22)], pink, (0.04, 0.08), [0.3, -0.3, 0.3, -0.3])
+        merged(p, [lambda e: [(-0.42, 0.04)] + ell(-0.04, 0.02, 0.38 - e, 0.22 - e, 0, 60, math.pi, 2 * math.pi) + ell(-0.04, 0.02, 0.38 - e, 0.14 - e, 0, 30, 0, math.pi)[::-1][:0] + [(0.34, 0.1), (0.0, 0.18), (-0.36, 0.12)],
+                   lambda e: [(0.24, -0.14), (0.42, -0.26), (0.56, -0.06), (0.52, 0.08), (0.3, 0.1)]], pink,
+               lambda d, p: [p.line([(x, -0.18), (x - 0.04, 0.14)], blue, 22, d) for x in (-0.28, -0.12, 0.04, 0.18)])
+        p.part(ell(0.44, -0.06, 0.07, 0.07), casque, lambda d, p: p.line(ell(0.44, -0.06, 0.04, 0.04, 0, 12), blue, 6, d), rim=0.03)
+        p.eye(0.46, -0.06, 0.022, OL)
+        p.line([(0.5, 0.04), (0.56, 0.02)], OL, 3)
+    else:
+        tl = path(lambda u: (0.12 * math.sin(u * 5.0) * u, -0.4 - 0.32 * u), 20)
+        p.part(tube(tl, taper(20, 0.06, 0.02)), pink, rim=0.03)
+        p.part(ell(tl[-1][0] + 0.04, tl[-1][1], 0.06, 0.06), pink, rim=0.03)
+        stubs(p, [(-0.18, -0.24), (0.18, -0.24), (-0.18, 0.16), (0.18, 0.16)], [], pink, (0.08, 0.04), [-0.4, 0.4, 0.4, -0.4])
+        merged(p, [lambda e: ell(0, -0.04, 0.13 - e, 0.4 - e, 0, 80), lambda e: [(0, 0.5), (-0.12, 0.34), (-0.1, 0.24), (0.1, 0.24), (0.12, 0.34)]], pink,
+               lambda d, p: [p.line([(-0.13, y), (0.13, y)], blue, 22, d) for y in (-0.3, -0.14, 0.02, 0.16)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.11, 0.36, 0.05, 0.05), casque, rim=0.03)
+            p.eye(s * 0.12, 0.37, 0.02, OL)
+make('Fish_Pit_PuppetCuttle', puppet_chameleon, 0.6)
+
+def nutcracker_hyena(p, side):
+    # a spotted hyena with a nutcracker's jaw: a big heavy head, a short thick muzzle with a jaw that can crack
+    # anything, round ears, a high shoulder sloping down to the haunches, a short dark-tipped tail, sandy coat dark-
+    # spotted, a little bristling mane; stub legs
+    fur, spot, muzzle, mane = C('c8a070'), C('5a4030'), C('3a2a22'), C('7a5a40')
+    rnd = __import__('random').Random(1906)
+    sp = [(rnd.uniform(-0.5, 0.25), rnd.uniform(-0.12, 0.14)) for i in range(26)]
+    if side:
+        stubs(p, [(-0.42, 0.26), (0.18, 0.28)], [(-0.34, 0.24), (0.26, 0.26)], fur, (0.07, 0.1))
+        p.part(tube([(-0.56, 0.0), (-0.7, 0.12)], [0.04, 0.05]), fur, lambda d, p: p.dot(-0.7, 0.12, 0.04, muzzle, d), rim=0.03)
+        merged(p, [lambda e: [(-0.58, 0.04), (-0.5, -0.1), (0.0, -0.2), (0.28, -0.2), (0.34, 0.1), (-0.1, 0.2), (-0.56, 0.16)],
+                   lambda e: ell(0.42, -0.1, 0.17 - e, 0.15 - e), lambda e: tube([(0.5, -0.06), (0.7, -0.02)], [0.1 - e, 0.08 - e])], fur,
+               lambda d, p: [p.dot(x, y, 0.03, spot, d) for x, y in sp] + [p.line([(-0.2, -0.17), (0.3, -0.24)], mane, 20, d)])
+        p.dot(0.7, -0.04, 0.035, muzzle)
+        p.line([(0.52, 0.04), (0.7, 0.03)], OL, 4)
+        p.part(ell(0.36, -0.26, 0.06, 0.07), fur, lambda d, p: p.dot(0.36, -0.26, 0.03, muzzle, d), rim=0.03)
+        p.eye(0.52, -0.12, 0.02, OL, False)
+    else:
+        stubs(p, [(-0.24, -0.4), (0.24, -0.4), (-0.26, 0.16), (0.26, 0.16)], [], fur, (0.08, 0.08))
+        p.part(tube([(0, -0.56), (0, -0.72)], [0.04, 0.05]), fur, lambda d, p: p.dot(0, -0.72, 0.04, muzzle, d), rim=0.03)
+        sp2 = [(y * 0.5, x) for x, y in sp]
+        merged(p, [lambda e: ell(0, -0.12, 0.2 - e, 0.44 - e, 0, 80), lambda e: ell(0, 0.36, 0.17 - e, 0.16 - e), lambda e: tube([(0, 0.46), (0, 0.66)], [0.1 - e, 0.08 - e])], fur,
+               lambda d, p: [p.dot(x, y, 0.03, spot, d) for x, y in sp2] + [p.line([(0, -0.1), (0, 0.24)], mane, 20, d)])
+        p.dot(0, 0.66, 0.04, muzzle)
+        for s in (-1, 1):
+            p.part(ell(s * 0.14, 0.3, 0.06, 0.06), fur, lambda d, p, s=s: p.dot(s * 0.14, 0.3, 0.03, muzzle, d), rim=0.03)
+            p.eye(s * 0.07, 0.44, 0.02, OL, False)
+make('Fish_Pit_NutcrackerShark', nutcracker_hyena, 0.6)
+
+def teddy_koala(p, side):
+    # a koala grown vast, sitting: a round soft body the warm brown of an old teddy bear, worn paler on the tummy, a
+    # big round head with great fluffy round ears edged cream, a big black leathery nose, small button eyes; stub paws
+    fur, worn, ear, nose = C('9a7050'), C('c8a078'), C('f0e0c8'), C('1e1a1a')
+    if side:
+        stubs(p, [(-0.04, 0.36), (0.26, 0.2)], [(0.04, 0.34), (0.32, 0.16)], fur, (0.1, 0.08), [0.0, -0.4, 0.0, -0.4])
+        merged(p, [lambda e: ell(-0.1, 0.12, 0.38 - e, 0.32 - e, 0.0, 96), lambda e: ell(0.22, -0.24, 0.24 - e, 0.22 - e)], fur,
+               lambda d, p: p.dot(0.06, 0.16, 0.18, worn, d))
+        p.part(ell(0.1, -0.4, 0.14, 0.12), fur, lambda d, p: p.dot(0.1, -0.4, 0.08, ear, d), rim=0.04)
+        p.part(ell(0.42, -0.2, 0.06, 0.09), nose, rim=0.03)
+        p.eye(0.32, -0.28, 0.022, OL, False)
+    else:
+        stubs(p, [(-0.32, -0.3), (0.32, -0.3), (-0.3, 0.16), (0.3, 0.16)], [], fur, (0.1, 0.09))
+        for s in (-1, 1): p.part(ell(s * 0.28, 0.42, 0.15, 0.13), fur, lambda d, p, s=s: p.dot(s * 0.28, 0.42, 0.08, ear, d), rim=0.04)
+        merged(p, [lambda e: ell(0, -0.1, 0.32 - e, 0.38 - e, 0, 96), lambda e: ell(0, 0.36, 0.24 - e, 0.2 - e)], fur,
+               lambda d, p: p.dot(0, -0.08, 0.18, worn, d))
+        p.part(ell(0, 0.42, 0.07, 0.09), nose, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.12, 0.38, 0.022, OL, False)
+make('Fish_Pit_TeddySeal', teddy_koala, 0.55)

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 128 of 627.
+Done: 135 of 627.
 
 ### bonyfish (75)
 
@@ -133,7 +133,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_SudsJelly (redesigned)
 - [x] Fish_Pit_GreenflyJelly
 - [x] Fish_Pit_IcesJelly
-- [ ] Fish_Pit_MarbleJelly
+- [x] Fish_Pit_MarbleJelly
 - [ ] Fish_Pit_DoughJelly
 - [ ] Fish_Pit_FlashbulbJelly
 - [ ] Fish_Pit_RoomServiceJelly
@@ -316,7 +316,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_ChalkCrab (redesigned)
 - [x] Fish_Pit_PottingCrab
 - [x] Fish_Pit_PopcornCrab
-- [ ] Fish_Pit_TinSoldierCrab
+- [x] Fish_Pit_TinSoldierCrab
 - [ ] Fish_Pit_CrustyCrab
 - [ ] Fish_Pit_TripodCrab
 - [ ] Fish_Pit_BellhopCrab
@@ -368,7 +368,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_HopscotchSnail (redesigned)
 - [x] Fish_Pit_LadybirdSnail
 - [x] Fish_Pit_ReelSnail
-- [ ] Fish_Pit_SpinningTopSnail
+- [x] Fish_Pit_SpinningTopSnail
 - [ ] Fish_Pit_BunSnail
 - [ ] Fish_Pit_SepiaSnail
 - [ ] Fish_Pit_DoormanSnail
@@ -409,7 +409,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_PrefectCuttle (redesigned)
 - [x] Fish_Pit_NightshadeCuttle
 - [x] Fish_Pit_UsheretteCuttle
-- [ ] Fish_Pit_PuppetCuttle
+- [x] Fish_Pit_PuppetCuttle
 - [ ] Fish_Pit_FlourCuttle
 - [ ] Fish_Pit_DarkroomCuttle
 - [ ] Fish_Pit_ChambermaidCuttle
@@ -457,7 +457,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_TruantSquid (redesigned)
 - [x] Fish_Pit_HawkmothSquid
 - [x] Fish_Pit_NewsreelSquid
-- [ ] Fish_Pit_JackInTheBoxSquid
+- [x] Fish_Pit_JackInTheBoxSquid
 - [ ] Fish_Pit_YeastSquid
 - [ ] Fish_Pit_NegativeSquid
 - [ ] Fish_Pit_SleepwalkerSquid
@@ -514,7 +514,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_Lifeguard (redesigned)
 - [x] Fish_Pit_GrottoSeal (redesigned)
 - [x] Fish_Pit_DryerSeal (redesigned)
-- [ ] Fish_Pit_TeddySeal
+- [x] Fish_Pit_TeddySeal
 
 ### shrimp (8)
 
@@ -645,7 +645,7 @@ Done: 128 of 627.
 - [x] Fish_Pit_HeadmasterShark (redesigned)
 - [x] Fish_Pit_ThornShark
 - [x] Fish_Pit_LateShowShark
-- [ ] Fish_Pit_NutcrackerShark
+- [x] Fish_Pit_NutcrackerShark
 - [ ] Fish_Pit_RollingPinShark
 - [ ] Fish_Pit_ShutterShark
 - [ ] Fish_Pit_DoNotDisturbShark

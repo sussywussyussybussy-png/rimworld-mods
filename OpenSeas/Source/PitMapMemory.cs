@@ -463,16 +463,16 @@ namespace OpenSeas
         public bool cakeCut;                                                    // round 833: the wedding cake whale has been cut, this dive
         public Dictionary<int, int> ovenNear = new Dictionary<int, int>();    // round 830: diver -> looks at a bread oven
         public List<int> ovenOpened = new List<int>();                          // divers who have opened an oven, this dive
-        public List<int> marbled = new List<int>();                             // round 828: divers who stepped among the marble jellies, this dive
+        public List<int> marbled = new List<int>();                             // round 828: divers who stepped among the marble volvoxes, this dive
         public bool fortunePlaced;                                              // round 827: the fortune machine stood by a wall, this dive
         public Dictionary<int, int> fortuneNear = new Dictionary<int, int>(); // diver -> looks at it
         public List<int> fortuneTold = new List<int>();                         // divers who have had a fortune, this dive
         public Dictionary<int, int> escorted = new Dictionary<int, int>();    // round 826: diver -> escorted by tin soldiers until (tick)
         public List<int> escortGiven = new List<int>();                         // divers saluted, this dive
-        public Dictionary<int, int> nutcracking = new Dictionary<int, int>(); // round 825: nutcracker shark -> cracking a nut until (tick)
+        public Dictionary<int, int> nutcracking = new Dictionary<int, int>(); // round 825: nutcracker hyena -> cracking a nut until (tick)
         public List<int> nutFed = new List<int>();                              // divers who have fed it a nut, this dive
-        public List<int> jackSprung = new List<int>();                          // round 824: jack-in-the-box squid that have sprung, this dive
-        public bool teddyPicked;                                                // round 823: the teddy seal has been picked, this dive
+        public List<int> jackSprung = new List<int>();                          // round 824: jack-in-the-box meerkats that have sprung, this dive
+        public bool teddyPicked;                                                // round 823: the teddy koala has been picked, this dive
         public bool dollsPlaced;                                                // round 822: the dolls' house stood by a wall, this dive
         public Dictionary<int, int> dollsNear = new Dictionary<int, int>();   // diver -> looks at the dolls' house
         public List<int> dollsLooked = new List<int>();                         // divers who looked in, this dive
