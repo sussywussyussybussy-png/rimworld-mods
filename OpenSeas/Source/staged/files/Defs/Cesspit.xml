@@ -11433,8 +11433,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CornetCrab</defName>
-    <label>cornet crab</label>
-    <description>A small crab with a shell of polished brass, round and bright as the bell of a cornet, that potters about between the folding chairs of the drowned bandstand by day and makes a little hoot when it is trodden near.\n\nFound nowhere but the cesspit. Sweet, with a brassy edge. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <label>cornet goose</label>
+    <description>A goose, the sort that has always owned the park, grey-brown with a white chin strap and a long black neck, and a bill of shining brass-yellow, flared at the end like the bell of a cornet, that goes about between the folding chairs of the drowned bandstand by day in a gaggle, honking. Come by a few of them and they line up and honk you a fanfare, ta-ta-ta-taaa, very brassy and a little out of tune. Startle one and the whole gaggle goes off like a brass band falling downstairs.\n\nFound nowhere but the cesspit. Rich and dark, with a brassy edge. Found nowhere but the drowned park, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CornetCrab</texPath>
     </graphicData>
@@ -11445,8 +11445,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SheetMusicJelly</defName>
-    <label>sheet-music jelly</label>
-    <description>A pale cream jelly ruled across with fine dark lines like a page of sheet music, with dark little spots on the lines like notes, that drifts about the drowned bandstand by day and settles on the music stands.\n\nFound nowhere but the cesspit. Light, and it goes down in four-four time. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <label>sheet-music butterfly</label>
+    <description>A butterfly as big as your hand, with broad thin wings like rice paper, cream-white, ruled across with fine dark veins like the lines of a stave and spotted with little round dark spots on the lines like notes, that floats about the drowned bandstand by day, slow and light, and settles on the music stands as if it were the music. It settles on a diver now and then, and leaves behind it a real page. It is off on the breeze if you reach for it.\n\nFound nowhere but the cesspit. Light, and it goes down in four-four time. Found nowhere but the drowned park, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SheetMusicJelly</texPath>
     </graphicData>
@@ -11457,8 +11457,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BenchSnail</defName>
-    <label>park-bench snail</label>
-    <description>A slow snail with a shell the dark green of a park bench, banded with slats the colour of old varnished wood, that creeps along the edges of the drowned park's flower beds by day and never seems to get anywhere.\n\nFound nowhere but the cesspit. Tender; take your time over it. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <label>park-bench wombat</label>
+    <description>A wombat, broad and square and very slow, its coarse fur dark green-brown and lying in long straight lines like the slats of a park bench, and on its flat hard rump a little brass plaque, as there is on a park bench, that ambles along the edges of the drowned park's flower beds by day and never seems to get anywhere. You can sit on one; it does not mind. Corner one and it turns its back, and its rump is as hard as a bench.\n\nFound nowhere but the cesspit. Tender; take your time over it. Found nowhere but the drowned park, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BenchSnail</texPath>
     </graphicData>
@@ -11469,8 +11469,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BatonSquid</defName>
-    <label>baton squid</label>
-    <description>A black squid with two long white arms held out in front like a conductor's batons, that comes out at night in the drowned bandstand and beats time on the water to a band that nobody else can hear.\n\nFound nowhere but the cesspit. Firm; keep strict time cooking it. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <label>baton mantis</label>
+    <description>A praying mantis as long as your arm, slender and black as a conductor's tails, with two long white forelegs held up in front of it like batons and a small triangular head that turns to look at you over its shoulder, that comes out at night in the drowned bandstand and beats time on the water, one, two, three, four, very strictly, to a band nobody else can hear. Divers near it fall into step. It comes to watch anyone who moves.\n\nFound nowhere but the cesspit. Firm; keep strict time cooking it. Found nowhere but the drowned park, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BatonSquid</texPath>
     </graphicData>
@@ -11481,8 +11481,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CymbalCuttle</defName>
-    <label>cymbal cuttle</label>
-    <description>A gold cuttlefish, flat and shining like a cymbal, banded with darker gold, that comes out at night in the drowned bandstand and sometimes claps its fins together with a crash.\n\nFound nowhere but the cesspit. Clean and firm, with a ring to it. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <label>cymbal cicada</label>
+    <description>A cicada as big as a fist, gold and shining, with clear wings veined in gold and on each side of its body a round shining plate, like a little cymbal, that it buckles in and out to sing, the way cicadas do; and this one, at night in the drowned bandstand, now and then buckles them both at once with a crash that goes right across the park and rings in the bandstand roof. Catch one and it leaves you its empty golden skin.\n\nFound nowhere but the cesspit. Crunchy, with a ring to it. Found nowhere but the drowned park, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CymbalCuttle</texPath>
     </graphicData>
@@ -11493,8 +11493,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TubaShark</defName>
-    <label>tuba shark</label>
-    <description>A big brass-coloured shark with a pale belly and dark-tipped fins, with a coil of darker tubing whorled on its flank like a tuba's, that hunts the drowned park at night to a slow oom-pah, oom-pah that it makes itself.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <label>tuba lion</label>
+    <description>A lion, big and heavy, brass-gold all over, with a great mane gone dark and whorled round its head and shoulders like the coiled tubing of a tuba, that hunts the drowned park at night and grunts as it goes, slow and deep, oom-pah, oom-pah, the way a lion grunts after it has roared, and cannot stop. You always know where it is. What it gets hold of, it holds.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned park, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TubaShark</texPath>
     </graphicData>
@@ -11505,8 +11505,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EuphoniumWhale</defName>
-    <label>euphonium whale</label>
-    <description>A vast silver-plated whale, pale-bellied and dappled with soft light like a polished euphonium, very rarely in the drowned park, which sings round the bandstand in a voice so low and warm that everyone who hears it sits down.\n\nFound nowhere but the cesspit. Tender and mellow. Found nowhere but the drowned bandstand, very rarely, below the unbottom.</description>
+    <label>euphonium parasaurolophus</label>
+    <description>A parasaurolophus, a duck-billed dinosaur as long as a bus, silver-grey dappled with soft light like a polished euphonium, with a long hollow crest curving back from its head like a length of brass tubing, very rarely in the drowned park, going slowly round the bandstand and singing through its crest in a voice so low and warm that everyone who hears it sits down.\n\nFound nowhere but the cesspit. Tender and mellow. Found nowhere but the drowned park, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EuphoniumWhale</texPath>
     </graphicData>
@@ -21334,11 +21334,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Bandstand</li>
     </genSteps>
   </MapGeneratorDef>
-  <!-- round 912: in time with the baton squid (PitBandstand) -->
+  <!-- round 912: in time with the baton mantis (PitBandstand) -->
   <HediffDef>
     <defName>OS_PitInTime</defName>
     <label>in time</label>
-    <description>A baton squid in the drowned park beat time for them, one, two, three, four, to a band nobody else could hear, and they are still walking in step with it. It will wear off, the way a tune does.</description>
+    <description>A baton mantis in the drowned park beat time for them, one, two, three, four, to a band nobody else could hear, and they are still walking in step with it. It will wear off, the way a tune does.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.75, 0.35)</defaultLabelColor>
     <isBad>false</isBad>
@@ -21357,11 +21357,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </HediffDef>
-  <!-- round 914: a page of sheet music from a sheet-music jelly (PitBandstand) -->
+  <!-- round 914: a page of sheet music from a sheet-music butterfly (PitBandstand) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitSheetMusic</defName>
     <label>drowned sheet music</label>
-    <description>A page of band music, the part for second cornet, damp and a little foxed, with a title at the top in a careful hand and five staves of notes. A sheet-music jelly left it behind in the drowned park. Whoever reads it finds they can hum the tune, though they have never heard it.</description>
+    <description>A page of band music, the part for second cornet, damp and a little foxed, with a title at the top in a careful hand and five staves of notes. A sheet-music butterfly left it behind in the drowned park. Whoever reads it finds they can hum the tune, though they have never heard it.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSheetMusic</texPath>
@@ -21394,7 +21394,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 916: a fanfare from the cornet crabs (PitBandstand) -->
+  <!-- round 916: a fanfare from the cornet geese (PitBandstand) -->
   <ThoughtDef>
     <defName>OS_PitThought_Fanfare</defName>
     <durationDays>2</durationDays>
@@ -21402,25 +21402,25 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a fanfare for me</label>
-        <description>A row of little brass crabs played me a fanfare in a drowned park, as if I were somebody important arriving. Nobody has ever played me a fanfare before.</description>
+        <description>A row of geese with brass bills honked me a fanfare in a drowned park, as if I were somebody important arriving. Nobody has ever played me a fanfare before.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 917: the euphonium whale's song (PitBandstand) -->
+  <!-- round 917: the euphonium parasaurolophus's song (PitBandstand) -->
   <ThoughtDef>
     <defName>OS_PitThought_Euphonium</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>the euphonium whale sang</label>
-        <description>A great silver whale sang round a drowned bandstand, so low and warm that I sat down on the grass where I was, and so did everything else in the park, even the things that had been hunting us.</description>
+        <label>the euphonium parasaurolophus sang</label>
+        <description>A great silver dinosaur sang through its crest round a drowned bandstand, so low and warm that I sat down on the grass where I was, and so did everything else in the park, even the things that had been hunting us.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 918: the plaque on a park-bench snail (PitBandstand) -->
+  <!-- round 918: the plaque on a park-bench wombat (PitBandstand) -->
   <ThoughtDef>
     <defName>OS_PitThought_Plaque</defName>
     <durationDays>2</durationDays>
@@ -21428,17 +21428,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>in loving memory</label>
-        <description>I sat down on a snail in a drowned park, the way you sit on a bench, and it had a little brass plaque on it in memory of somebody who loved the park. I hope they knew it was there.</description>
+        <description>I sat down on a wombat in a drowned park, the way you sit on a bench, and it had a little brass plaque on it in memory of somebody who loved the park. I hope they knew it was there.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
       <li>
         <label>in loving memory</label>
-        <description>I sat down on a snail in a drowned park, the way you sit on a bench, and the brass plaque on it had one of our dead on it. Somebody down there remembers them.</description>
+        <description>I sat down on a wombat in a drowned park, the way you sit on a bench, and the brass plaque on it had one of our dead on it. Somebody down there remembers them.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
       <li>
         <label>in loving memory</label>
-        <description>I sat down on a snail in a drowned park, the way you sit on a bench, and the brass plaque on it had a name I knew, somebody I was fond of. I sat with them a while.</description>
+        <description>I sat down on a wombat in a drowned park, the way you sit on a bench, and the brass plaque on it had a name I knew, somebody I was fond of. I sat with them a while.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
     </stages>

@@ -242,6 +242,13 @@ namespace OpenSeas
             { "Fish_Pit_ShearsSquid", Mend },                // tailorbirds stitch each other's hurts
             { "Fish_Pit_ChalkCuttle", Venom },               // a platypus's spur
             { "Fish_Pit_NeedleShark", Numb },                // a hornet's sting numbs
+            // the drowned park (redesign 28)
+            { "Fish_Pit_CornetCrab", Alarm },                // the whole gaggle goes off
+            { "Fish_Pit_SheetMusicJelly", Shy },             // a butterfly is off on the breeze
+            { "Fish_Pit_BenchSnail", ShellUp },              // a wombat turns its hard rump
+            { "Fish_Pit_BatonSquid", Curious },              // a mantis turns to watch
+            { "Fish_Pit_CymbalCuttle", Shed },               // a cicada leaves its skin
+            { "Fish_Pit_TubaShark", Grip },                  // a lion holds what it gets
         };
 
         public static int Of(Thing t)

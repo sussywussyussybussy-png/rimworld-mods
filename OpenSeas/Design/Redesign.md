@@ -246,6 +246,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - platypus: chalk platypus (tailor)
 - hornet: needle hornet (tailor; the bumblebee is round and furry, the hornet a slender hunter)
 - sheep (merino ram): bolt merino (tailor)
+- goose: cornet goose (park; the swan is the other waterfowl, a different body)
+- butterfly (paper kite): sheet-music butterfly (park; the sepia moth is the other one, a different look)
+- wombat: park-bench wombat (park)
+- praying mantis: baton mantis (park; an insect, not one of the mantis shrimps)
+- cicada: cymbal cicada (park)
+- lion: tuba lion (park; the blackout jaguar is the other big cat)
+- parasaurolophus (a hadrosaur): euphonium parasaurolophus (park)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -298,7 +305,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned barber's shop** (redesign 25, 9 Dec): LatherCrab is a lather froghopper (a close shave; Shy), PoleJelly a pole red panda (up the pole; Alarm), WaxSnail a moustache-wax bumblebee (waxed to points; Venom), StropSquid a strop colugo (the strop; Mend), QuiffCuttle a quiff hoopoe (the quiff; Ink), CutThroatShark a cut-throat trout (the hunter, out of the mirrors; Leech), HotTowelWhale a hot-towel yak (the hot towel; none)
 - [x] **the drowned chemist's shop** (redesign 26, 9 Dec): PillCrab is a pill hamster (your weight and your fortune; Brood), CarboyJelly a carboy lacewing (in a pool of colour; Dazzle), CoughDropSnail a cough-drop dormouse (a clear head; Shy), LeechSquid a leech mongoose (the leech; Curious), PestleCuttle a pestle kiwi (ground down; Alarm), PoisonShark a poison komodo (the hunter; Venom), ApothecaryWhale an apothecary anteater (the right drawer; none)
 - [x] **the drowned tailor's shop** (redesign 27, 9 Dec): PinCrab is a pin tenrec (pinned by its shadow; Spines), TapeJelly a tape-measure bird-of-paradise (taking their measurements; Dazzle), ThimbleSnail a thimble chinchilla (a thimble; Shed), ShearsSquid a shears tailorbird (a seam; Mend), ChalkCuttle a chalk platypus (a chalk line; Venom), NeedleShark a needle hornet (the hunter; Numb), BoltWhale a bolt merino (unrolling; none)
-- [ ] **the drowned bandstand** (Bandstand): CornetCrab (cornet crab), SheetMusicJelly (sheet-music jelly), BenchSnail (park-bench snail), BatonSquid (baton squid), CymbalCuttle (cymbal cuttle), TubaShark (tuba shark), EuphoniumWhale (euphonium whale)
+- [x] **the drowned bandstand** (redesign 28, 9 Dec): CornetCrab is a cornet goose (a fanfare; Alarm), SheetMusicJelly a sheet-music butterfly (sheet music; Shy), BenchSnail a park-bench wombat (a plaque; ShellUp), BatonSquid a baton mantis (a praying mantis; in time; Curious), CymbalCuttle a cymbal cicada (the crash; Shed), TubaShark a tuba lion (the hunter, oom-pah; Grip), EuphoniumWhale a euphonium parasaurolophus (the song; none)
 - [ ] **the drowned telephone exchange** (Exchange): JackCrab (jack crab), CordJelly (cord jelly), BakeliteSnail (bakelite snail), DialSquid (dial squid), LampCuttle (lamp cuttle), PartyLineShark (party-line shark), TrunkCallWhale (trunk-call whale)
 - [ ] **the drowned printing works** (Printworks): TypeCrab (type crab), InkJelly (ink jelly), GalleySnail (galley snail), PressSquid (press squid), ProofCuttle (proof cuttle), GuillotineShark (guillotine shark), BroadsheetWhale (broadsheet whale)
 - [ ] **the drowned waxworks** (Waxworks): WickCrab (wick crab), DripJelly (drip jelly), SealSnail (seal snail), MouldSquid (mould squid), LikenessCuttle (likeness cuttle), CurtainShark (curtain shark), EffigyWhale (effigy whale)

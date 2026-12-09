@@ -426,15 +426,15 @@ namespace OpenSeas
         public List<int> calledFor = new List<int>();                           // divers who have put a call through, this dive
         public Dictionary<int, int> requestNear = new Dictionary<int, int>();   // round 910: diver -> looks at the bandstand
         public List<int> requestedBy = new List<int>();                         // divers who have had a tune played, this dive
-        public List<int> plaqueRead = new List<int>();                          // round 918: divers who have read a park-bench snail's plaque, this dive
-        public bool euphoniumSang;                                              // round 917: the euphonium whale has sung, this dive
-        public bool fanfarePlayed;                                              // round 916: the cornet crabs have played a fanfare, this dive
+        public List<int> plaqueRead = new List<int>();                          // round 918: divers who have read a park-bench wombat's plaque, this dive
+        public bool euphoniumSang;                                              // round 917: the euphonium parasaurolophus has sung, this dive
+        public bool fanfarePlayed;                                              // round 916: the cornet geese have played a fanfare, this dive
         public bool gatesLocked;                                                // round 915: the park keeper has locked the gates, this dive
         public int gatesUntil;                                                  // round 915: no hunting in the park until (tick)
-        public List<int> sheetGiven = new List<int>();                          // round 914: divers a sheet-music jelly has left a page for, this dive
-        public List<int> oompahHeard = new List<int>();                         // round 913: divers who have heard the tuba shark coming, this dive
-        public List<int> batonUsed = new List<int>();                           // round 912: baton squid that have beaten time, this dive
-        public List<int> crashUsed = new List<int>();                           // round 911: cymbal cuttles that have crashed, this dive
+        public List<int> sheetGiven = new List<int>();                          // round 914: divers a sheet-music butterfly has left a page for, this dive
+        public List<int> oompahHeard = new List<int>();                         // round 913: divers who have heard the tuba lion coming, this dive
+        public List<int> batonUsed = new List<int>();                           // round 912: baton mantises that have beaten time, this dive
+        public List<int> crashUsed = new List<int>();                           // round 911: cymbal cicadas that have crashed, this dive
         public Dictionary<int, int> fittingNear = new Dictionary<int, int>();   // round 900: diver -> looks at a cutting table
         public List<int> fittedFor = new List<int>();                           // divers given a fitting, this dive
         public List<int> chalkUsed = new List<int>();                           // round 901: chalk platypuses that have drawn a line, this dive

@@ -1,28 +1,29 @@
 // THE DROWNED BANDSTAND (round 910), a stratum below the unbottom, out of the shops at last and into a drowned park:
 // long dark municipal grass with the mower's stripes still in it (OS_PitParkLawn), flower beds gone to weed, a park
 // keeper's hut, a little lake with a boathouse, rows of folding chairs, and here and there a round cast-iron bandstand
-// with a striped roof and music stands on it (OS_PitFeature_Bandstand). By day cornet crabs hoot among the chairs,
-// sheet-music jellies settle on the music stands and park-bench snails creep along the flower beds; at night baton
-// squid beat time on the water, cymbal cuttles crash, and the tuba shark hunts the park to an oom-pah it makes itself.
-// Very rarely the euphonium whale sings round the bandstand.
+// with a striped roof and music stands on it (OS_PitFeature_Bandstand). By day cornet geese honk among the chairs,
+// sheet-music butterflies settle on the music stands and park-bench wombats amble along the flower beds; at night
+// baton mantises beat time on the water, cymbal cicadas crash, and the tuba lion hunts the park to an oom-pah it
+// grunts itself. Very rarely the euphonium parasaurolophus sings round the bandstand.
+// Redesign 28 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A TUNE (round 910). A diver who waits at the steps of a bandstand (within Reach) RequestLooks looks, as if making
 //    a request, once a dive each (requestedBy), has the band strike up, though there is nobody on the bandstand: one
 //    of Tunes, one the colony has not heard yet if any (PitLog.tunesHeard). Everyone on the layer hears it: TuneJoy
 //    recreation each and OS_PitThought_ATune (+3).
-//  - THE CRASH (round 911). At night, when something hunting comes within CrashReach of a cymbal cuttle while a diver
-//    is within CrashWatch of it, the cuttle claps its fins together, once a dive each (crashUsed), with a crash that
+//  - THE CRASH (round 911). At night, when something hunting comes within CrashReach of a cymbal cicada while a diver
+//    is within CrashWatch of it, the cicada buckles both its cymbals at once, once a dive each (crashUsed), with a crash that
 //    goes right across the park: every hunter within CrashReach of it is stunned CrashStun ticks, as anyone would be
 //    who was not expecting the cymbals. Their hunts go on afterwards. ErrorOnce 81224210.
-//  - IN TIME (round 912). At night, when a diver comes within BatonReach of a baton squid, once a dive each squid
-//    (batonUsed), it holds up its two white arms and beats time, and every diver within BatonReach falls into step with
+//  - IN TIME (round 912). At night, when a diver comes within BatonReach of a baton mantis, once a dive each mantis
+//    (batonUsed), it holds up its two white forelegs and beats time, and every diver within BatonReach falls into step with
 //    a band nobody else can hear: OS_PitInTime, a hediff that makes them quicker on their feet for a couple of hours
 //    and then wears off, the way a tune does.
-//  - OOM-PAH (round 913). The tuba shark hunts to an oom-pah it makes itself, and it cannot stop making it: when one
+//  - OOM-PAH (round 913). The tuba lion hunts to an oom-pah it makes itself, and it cannot stop making it: when one
 //    that is hunting comes within OompahHear of a diver, once a dive each diver (oompahHeard), they hear it coming,
 //    oom-pah, oom-pah, out of the dark, and know exactly where it is (a warning that points at it), and step lively
-//    to the beat without meaning to: OS_PitInTime, as from a baton squid.
-//  - SHEET MUSIC (round 914). By day a diver who comes within PageReach of a sheet-music jelly, once a dive each
-//    (sheetGiven), has the jelly settle on them for a moment and slide off again, and leave behind it a page of sheet
+//    to the beat without meaning to: OS_PitInTime, as from a baton mantis.
+//  - SHEET MUSIC (round 914). By day a diver who comes within PageReach of a sheet-music butterfly, once a dive each
+//    (sheetGiven), has the butterfly settle on them for a moment and fly off again, and leave behind it a page of sheet
 //    music, the part for second cornet, damp and a little foxed: one of Tunes, one the colony has not heard yet if any,
 //    which the colony learns from it (PitLog.tunesHeard), and OS_PitSheetMusic in their pocket (new art), to take home.
 //  - CLOSING TIME (round 915). Once a dive (gatesLocked), at GatesHour, if a diver is on the layer, the park keeper,
@@ -30,17 +31,17 @@
 //    nonsense in the park after closing: every hunt on the layer ends (RecoverFromState), and for GatesTicks nothing
 //    starts one (gatesUntil; PitBandstand.GatesShut, a hush in PitHunt). OS_PitThought_LockedIn (+2), for being locked
 //    in the park after dark, which everyone always wanted to be. ErrorOnce 81224211.
-//  - A FANFARE (round 916). By day, when a diver comes within FanfareReach of FanfareCrabs or more cornet crabs at
-//    once, once a dive (fanfarePlayed), the crabs strike up a fanfare for them, ta-ta-ta-taaa, as for somebody
+//  - A FANFARE (round 916). By day, when a diver comes within FanfareReach of FanfareCrabs or more cornet geese at
+//    once, once a dive (fanfarePlayed), the geese honk a fanfare for them, ta-ta-ta-taaa, as for somebody
 //    important arriving in the park, and they are inspired by it: a random inspiration that can come to them now, if
 //    they have none already (InspirationHandler), and OS_PitThought_Fanfare (+3) whether or not. ErrorOnce 81224212.
-//  - THE EUPHONIUM WHALE'S SONG (round 917). When a diver comes within WhaleReach of the euphonium whale, once a dive
+//  - THE EUPHONIUM PARASAUROLOPHUS'S SONG (round 917). When a diver comes within WhaleReach of the euphonium parasaurolophus, once a dive
 //    (euphoniumSang), it sings round the bandstand in a voice so low and warm that everyone in the park sits down
 //    where they are: every hunt on the layer ends (RecoverFromState), every diver on the layer gets SongRest rest and
 //    SongJoy recreation and OS_PitThought_Euphonium (+4), and the colony learns a tune from it for each diver within
 //    WhaleReach, a fresh one if any (PitLog.tunesHeard): the quickest way through the sixteen. ErrorOnce 81224213.
-//  - A PLAQUE (round 918). By day a diver who comes within PlaqueReach of a park-bench snail, once a dive each
-//    (plaqueRead), sits down on it for a moment, as on a park bench, and reads the little brass plaque on its shell, as
+//  - A PLAQUE (round 918). By day a diver who comes within PlaqueReach of a park-bench wombat, once a dive each
+//    (plaqueRead), sits down on it for a moment, as on a park bench, and reads the little brass plaque on its rump, as
 //    on a park bench: "In loving memory of ..., who loved this park", with the name of one of the colony's dead on it
 //    if there are any (or a stranger's), and gets PlaqueRest rest. OS_PitThought_Plaque: +1 for a stranger, +3 for one
 //    of the colony's dead, +5 for somebody they thought well of (OpinionOf at least PlaqueFond). ErrorOnce 81224214.
@@ -173,7 +174,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last tune*", 6f);
-            Find.LetterStack.ReceiveLetter("The last tune", col + " has heard every tune the band on the drowned bandstand knew now, all sixteen of them, from The Esplanade March to Evening Hymn, played by nobody to a park full of folding chairs.\n\nAll but one. And the park knew. When " + string.Join(", ", names.ToArray()) + " came down, every music stand on every bandstand turned over its page at once, with a sound like a flock of birds getting up, and somebody, nobody, tapped a baton twice, and the band played the last tune: the one it had been rehearsing all that summer for the end of the season, and never got to play, because the water came.\n\nIt went all the way through, this time, to the end. The cornet crabs stood in a row on the steps. The sheet-music jellies hung still over the stands. The cymbal cuttles waited for their one crash, and got it right. The tuba shark lay on the grass with its fins folded and kept the oom-pah going very softly, and did not hunt anyone. And at the end there was applause, from the folding chairs, from nobody, for a long time.\n\nWhen it was over the bandstands went quiet, all but one, a little one, no bigger than a music box, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it plays a tune.\n\nThe park is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last tune", col + " has heard every tune the band on the drowned bandstand knew now, all sixteen of them, from The Esplanade March to Evening Hymn, played by nobody to a park full of folding chairs.\n\nAll but one. And the park knew. When " + string.Join(", ", names.ToArray()) + " came down, every music stand on every bandstand turned over its page at once, with a sound like a flock of birds getting up, and somebody, nobody, tapped a baton twice, and the band played the last tune: the one it had been rehearsing all that summer for the end of the season, and never got to play, because the water came.\n\nIt went all the way through, this time, to the end. The cornet geese stood in a row on the steps. The sheet-music butterflies sat still on the stands. The cymbal cicadas waited for their one crash, and got it right. The tuba lion lay on the grass with its paws folded and kept the oom-pah going very softly, and did not hunt anyone. And at the end there was applause, from the folding chairs, from nobody, for a long time.\n\nWhen it was over the bandstands went quiet, all but one, a little one, no bigger than a music box, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it plays a tune.\n\nThe park is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -246,7 +247,7 @@ namespace OpenSeas
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Crash: " + e, 81224210); } catch { } }
                 }
                 MoteMaker.ThrowText(c.DrawPos, map, "*CRASH*", 5f);
-                Messages.Message("A cymbal cuttle near " + d.LabelShort + " in the drowned park clapped its fins together, with a crash that went right across the grass and rang on in the bandstand roof for a long time afterwards, and " + (hit.Count == 1 ? hit[0].LabelShort + ", which was hunting, stopped dead where it was" : hit.Count + " things that were hunting stopped dead where they were") + ", as anyone would who was not expecting the cymbals. " + (hit.Count == 1 ? "It will" : "They will") + " get over it; but not just yet.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cymbal cicada near " + d.LabelShort + " in the drowned park buckled both its cymbals at once, with a crash that went right across the grass and rang on in the bandstand roof for a long time afterwards, and " + (hit.Count == 1 ? hit[0].LabelShort + ", which was hunting, stopped dead where it was" : hit.Count + " things that were hunting stopped dead where they were") + ", as anyone would who was not expecting the cymbals. " + (hit.Count == 1 ? "It will" : "They will") + " get over it; but not just yet.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -274,7 +275,7 @@ namespace OpenSeas
                     names.Add(p.LabelShort);
                 }
                 MoteMaker.ThrowText(s.DrawPos, map, "*one, two, three, four*", 4f);
-                Messages.Message("A baton squid rose up in front of " + string.Join(", ", names.ToArray()) + " in the drowned park and held up its two long white arms, and beat time, one, two, three, four, very strictly, to a band nobody else could hear; and " + (near.Count == 1 ? "they fell" : "they all fell") + " into step with it. For a while now they will be quicker on their feet, in time, until the tune wears off.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A baton mantis reared up in front of " + string.Join(", ", names.ToArray()) + " in the drowned park and held up its two long white forelegs, and beat time, one, two, three, four, very strictly, to a band nobody else could hear; and " + (near.Count == 1 ? "they fell" : "they all fell") + " into step with it. For a while now they will be quicker on their feet, in time, until the tune wears off.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -293,7 +294,7 @@ namespace OpenSeas
                     mem.oompahHeard.Add(p.thingIDNumber);
                     if (h != null && !p.health.hediffSet.HasHediff(h)) p.health.AddHediff(h);
                     MoteMaker.ThrowText(s.DrawPos, map, "*oom-pah, oom-pah*", 5f);
-                    Messages.Message(p.LabelShort + " heard it before they saw it: oom-pah, oom-pah, slow and heavy, out of the dark of the drowned park, getting nearer. The tuba shark is hunting, and it cannot stop making the noise; they know exactly where it is, and they have started stepping lively to the beat without meaning to.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                    Messages.Message(p.LabelShort + " heard it before they saw it: oom-pah, oom-pah, slow and heavy, out of the dark of the drowned park, getting nearer. The tuba lion is hunting, and it cannot stop making the noise; they know exactly where it is, and they have started stepping lively to the beat without meaning to.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 }
             }
         }
@@ -322,7 +323,7 @@ namespace OpenSeas
                     if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
                 }
                 MoteMaker.ThrowText(j.DrawPos, map, "*a page*", 4f);
-                Messages.Message("A sheet-music jelly drifted down onto " + p.LabelShort + " in the drowned park and settled on them for a moment, like a page blown off a music stand, and slid off again; and it left behind it a real page, damp and a little foxed, the part for second cornet of " + Tune(k) + ", " + What(k) + ". " + (isNew ? "Nobody in the colony had heard it before; now somebody can hum it. (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "The colony knows that one already, but it is nice to have it written down."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A sheet-music butterfly floated down onto " + p.LabelShort + " in the drowned park and settled on them for a moment, like a page blown off a music stand, and flew off again; and it left behind it a real page, damp and a little foxed, the part for second cornet of " + Tune(k) + ", " + What(k) + ". " + (isNew ? "Nobody in the colony had heard it before; now somebody can hum it. (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "The colony knows that one already, but it is nice to have it written down."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -382,19 +383,19 @@ namespace OpenSeas
                         if (can.Count > 0)
                         {
                             InspirationDef pick = can.RandomElement();
-                            if (ih.TryStartInspiration(pick, "a fanfare from the cornet crabs", false)) inspired = pick.label;
+                            if (ih.TryStartInspiration(pick, "a fanfare from the cornet geese", false)) inspired = pick.label;
                         }
                     }
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Fanfare: " + e, 81224212); } catch { } }
                 PitThoughts.Give(p, "OS_PitThought_Fanfare");
                 MoteMaker.ThrowText(p.DrawPos, map, "*ta-ta-ta-taaa!*", 5f);
-                Messages.Message(n + " cornet crabs came scuttling out from under the folding chairs of the drowned park as " + p.LabelShort + " went by, and lined up, and struck up a fanfare for them, ta-ta-ta-taaa, very brassy and a little out of tune, as for somebody important arriving in the park" + (inspired != null ? "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it inspired (" + inspired + ")." : "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it walking taller."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(n + " cornet geese came waddling out from between the folding chairs of the drowned park as " + p.LabelShort + " went by, and lined up, and honked a fanfare for them, ta-ta-ta-taaa, very brassy and a little out of tune, as for somebody important arriving in the park" + (inspired != null ? "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it inspired (" + inspired + ")." : "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it walking taller."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
 
-        // ---------------------------------------------------------------- the euphonium whale's song (round 917)
+        // ---------------------------------------------------------------- the euphonium parasaurolophus's song (round 917)
         static void Euphonium(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -425,7 +426,7 @@ namespace OpenSeas
                     if (log != null && !log.tunesHeard.Contains(Tune(i))) { log.tunesHeard.Add(Tune(i)); learned.Add(Tune(i)); }
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a long low note*", 6f);
-                Messages.Message("The euphonium whale came round the drowned bandstand, very slowly, and sang, in a voice so low and warm and silver that everyone in the park sat down where they were to listen, on the grass, on the steps, on the folding chairs" + (ended > 0 ? ", and " + (ended == 1 ? "the one thing that was hunting lay down too" : "the " + ended + " things that were hunting lay down too") : "") + ". " + (learned.Count > 0 ? "There were tunes in it the colony had never heard: " + string.Join(", ", learned.ToArray()) + ". (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "Nobody could have said what it was; only that they knew it."), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The euphonium parasaurolophus came round the drowned bandstand, very slowly, and sang through its crest, in a voice so low and warm and silver that everyone in the park sat down where they were to listen, on the grass, on the steps, on the folding chairs" + (ended > 0 ? ", and " + (ended == 1 ? "the one thing that was hunting lay down too" : "the " + ended + " things that were hunting lay down too") : "") + ". " + (learned.Count > 0 ? "There were tunes in it the colony had never heard: " + string.Join(", ", learned.ToArray()) + ". (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "Nobody could have said what it was; only that they knew it."), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -462,7 +463,7 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += PlaqueRest;
                 PitThoughts.Give(p, "OS_PitThought_Plaque", stage);
                 MoteMaker.ThrowText(s.DrawPos, map, "*in loving memory*", 4f);
-                Messages.Message(p.LabelShort + " sat down for a moment on a park-bench snail in the drowned park, as you would on a park bench, and it did not seem to mind; and there was a little brass plaque on its shell, as there is on a park bench, and it said: In loving memory of " + name + ", who loved this park." + (stage == 2 ? " They sat a while longer than they meant to." : stage == 1 ? " It was one of ours." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " sat down for a moment on a park-bench wombat in the drowned park, as you would on a park bench, and it did not seem to mind; and there was a little brass plaque on its rump, as there is on a park bench, and it said: In loving memory of " + name + ", who loved this park." + (stage == 2 ? " They sat a while longer than they meant to." : stage == 1 ? " It was one of ours." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

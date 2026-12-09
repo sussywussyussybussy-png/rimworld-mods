@@ -5332,3 +5332,178 @@ def bolt_merino(p, side):
             p.part(tube(path(lambda u: (s * (0.12 + 0.1 * math.sin(u * 4.6)), 0.4 + 0.12 * math.cos(u * 4.6)), 14), taper(14, 0.05, 0.025)), horn, rim=0.02)
             p.eye(s * 0.05, 0.48, 0.012, C('1a1a1a'))
 make('Fish_Pit_BoltWhale', bolt_merino, 0.55)
+
+# ------------------------------------------------------------------ redesign 28 (9 Dec): the drowned park
+def cornet_goose(p, side):
+    # a park goose: grey-brown body barred paler, a long black neck with a white chin strap, a black head, a bill of
+    # shining brass flared at the end like the bell of a cornet, a white rump under a dark tail; stub feet
+    body, bar, black, white, brass = C('8a7c6a'), C('b0a490'), C('1e1c1a'), C('f4f2ee'), C('e8b830')
+    if side:
+        p.part([(-0.3, 0.0), (-0.5, -0.04), (-0.48, 0.1), (-0.3, 0.12)], black, rim=0.03)
+        stubs(p, [(-0.04, 0.28)], [(0.04, 0.27)], C('2a2a2a'), (0.04, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.08, 0.3 - e, 0.18 - e, 0, 80)], body,
+               lambda d, p: [p.line([(x, -0.04), (x - 0.06, 0.2)], bar, 12, d) for x in (-0.24, -0.12, 0.0, 0.12)] + [p.line([(-0.3, 0.2), (0.1, 0.22)], white, 24, d)])
+        p.part(tube([(0.18, 0.0), (0.26, -0.24), (0.3, -0.42)], [0.06, 0.045, 0.045]), black, rim=0.03)
+        p.part(ell(0.33, -0.46, 0.08, 0.06), black, rim=0.03)
+        p.part(ell(0.3, -0.4, 0.04, 0.03, 0.4), white, rim=0.0)
+        p.part([(0.39, -0.48), (0.5, -0.47), (0.56, -0.52), (0.56, -0.4), (0.5, -0.45), (0.39, -0.44)], brass, rim=0.015)
+        p.eye(0.35, -0.48, 0.012, C('f0f0f0'))
+    else:
+        p.part([(-0.08, -0.28), (-0.12, -0.46), (0.12, -0.46), (0.08, -0.28)], black, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.02, 0.18 - e, 0.3 - e, 0, 80)], body,
+               lambda d, p: [p.line([(-0.18, y), (0.18, y)], bar, 12, d) for y in (-0.18, -0.06, 0.06)])
+        p.part(tube([(0, 0.2), (0, 0.44)], [0.05, 0.045]), black, rim=0.03)
+        p.part(ell(0, 0.48, 0.06, 0.07), black, lambda d, p: p.line([(-0.05, 0.44), (0.05, 0.44)], white, 16, d), rim=0.03)
+        p.part([(-0.025, 0.54), (-0.03, 0.62), (-0.06, 0.68), (0.06, 0.68), (0.03, 0.62), (0.025, 0.54)], brass, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.04, 0.5, 0.011, C('f0f0f0'))
+make('Fish_Pit_CornetCrab', cornet_goose, 0.55)
+
+def sheet_music_butterfly(p, side):
+    # a paper kite butterfly: broad thin rice-paper wings, cream-white, ruled with fine dark veins like the lines of a
+    # stave and spotted with round dark spots on the lines like notes; a slim dark body, long clubbed antennae
+    paper, line, note, body = C('f6f0e0'), C('4a4038'), C('1a1614'), C('2a2420')
+    def wing(cx, cy, rx, ry, a):
+        def d_(d, p):
+            ca, sa = math.cos(a), math.sin(a)
+            for j in range(-2, 3):
+                v = j * ry * 0.3
+                p.line([(cx - rx * 0.8 * ca - v * sa, cy - rx * 0.8 * sa + v * ca), (cx + rx * 0.8 * ca - v * sa, cy + rx * 0.8 * sa + v * ca)], line, 4, d)
+            for k, (u, j) in enumerate(((-0.5, -2), (-0.2, 1), (0.1, -1), (0.4, 2), (0.6, 0), (-0.3, 0))):
+                v = j * ry * 0.3
+                p.dot(cx + rx * u * ca - v * sa, cy + rx * u * sa + v * ca, 0.024, note, d)
+        p.part(ell(cx, cy, rx, ry, a), paper, d_, rim=0.02)
+    if side:
+        wing(-0.04, -0.3, 0.34, 0.2, -1.3); wing(-0.16, -0.18, 0.24, 0.14, -1.0)
+        p.part(tube([(-0.3, 0.04), (0.0, 0.02), (0.18, 0.0)], [0.025, 0.04, 0.04]), body, rim=0.02)
+        p.dot(0.22, -0.01, 0.04, body)
+        p.line(path(lambda u: (0.24 + 0.24 * u, -0.04 - 0.24 * u), 6), body, 5); p.dot(0.48, -0.28, 0.02, body)
+        stubs(p, [(0.04, 0.06), (0.12, 0.06)], [], body, (0.015, 0.03))
+    else:
+        for s in (-1, 1):
+            wing(s * 0.34, 0.12, 0.36, 0.22, s * 0.25)
+            wing(s * 0.26, -0.26, 0.26, 0.16, -s * 0.3)
+        p.part(tube([(0, -0.4), (0, 0.0), (0, 0.24)], [0.025, 0.04, 0.04]), body, rim=0.02)
+        p.dot(0, 0.28, 0.04, body)
+        for s in (-1, 1):
+            p.line([(s * 0.02, 0.3), (s * 0.16, 0.56)], body, 5); p.dot(s * 0.16, 0.56, 0.02, body)
+make('Fish_Pit_SheetMusicJelly', sheet_music_butterfly, 0.6)
+
+def park_bench_wombat(p, side):
+    # a wombat: broad, square and very slow, coarse brown fur with a green tinge lying in long straight lines like the
+    # slats of a park bench, a flat hard rump with a little brass plaque on it, a big blunt head with a bare nose and
+    # small rounded ears; stub legs
+    fur, slat, dark, brass, nose = C('6a5a40'), C('8a7a58'), C('3a3020'), C('e0b840'), C('2a2420')
+    rnd = __import__('random').Random(2803)
+    if side:
+        stubs(p, [(-0.28, 0.26), (0.16, 0.26)], [(-0.2, 0.25), (0.24, 0.25)], dark, (0.06, 0.05))
+        merged(p, [lambda e: ell(-0.08, 0.06, 0.38 - e, 0.21 - e, 0, 80), lambda e: ell(0.34, 0.0, 0.19 - e, 0.17 - e)], fur,
+               lambda d, p: [p.line([(-0.42, y), (0.18, y + 0.01)], slat, 10, d) for y in (-0.08, 0.0, 0.08)] + [p.line([(x, 0.18), (x - 0.03, 0.24)], dark, 5, d) for x in (-0.3, -0.1, 0.1)])
+        p.part([(-0.47, -0.02), (-0.4, -0.03), (-0.4, 0.07), (-0.47, 0.07)], brass, rim=0.012)
+        p.part(ell(0.28, -0.17, 0.05, 0.045), fur, lambda d, p: p.dot(0.28, -0.17, 0.02, dark, d), rim=0.02)
+        p.part(ell(0.52, 0.04, 0.06, 0.06), nose, rim=0.02)
+        p.eye(0.4, -0.04, 0.015, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.24, -0.22), (0.24, -0.22), (-0.24, 0.14), (0.24, 0.14)], [], dark, (0.06, 0.05))
+        merged(p, [lambda e: ell(0, -0.08, 0.24 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.32, 0.18 - e, 0.16 - e)], fur,
+               lambda d, p: [p.line([(x, -0.38), (x, 0.18)], slat, 10, d) for x in (-0.12, -0.04, 0.04, 0.12)])
+        p.part([(-0.07, -0.42), (0.07, -0.42), (0.07, -0.36), (-0.07, -0.36)], brass, rim=0.012)
+        for s in (-1, 1):
+            p.part(ell(s * 0.14, 0.4, 0.045, 0.04), fur, lambda d, p, s=s: p.dot(s * 0.14, 0.4, 0.02, dark, d), rim=0.02)
+            p.eye(s * 0.07, 0.4, 0.014, C('1a1a1a'))
+        p.part(ell(0, 0.5, 0.07, 0.045), nose, rim=0.02)
+make('Fish_Pit_BenchSnail', park_bench_wombat, 0.55)
+
+def baton_mantis(p, side):
+    # a praying mantis: slender and black as a conductor's tails, a long thorax rising up, a small triangular head
+    # with big pale eyes, two long white forelegs held up in front like batons; wings folded along the back; stub legs
+    black, sheen, white, eyec = C('1e1e22'), C('3a3a48'), C('f4f2ee'), C('c8d8a0')
+    if side:
+        p.part(ell(-0.3, 0.08, 0.32, 0.08, 0.05), black, lambda d, p: p.line([(-0.56, 0.06), (-0.06, 0.06)], sheen, 20, d), rim=0.03)
+        stubs(p, [(-0.24, 0.16), (-0.06, 0.16)], [(-0.16, 0.16)], black, (0.025, 0.05))
+        p.part(tube([(-0.02, 0.06), (0.14, -0.12), (0.22, -0.3)], [0.045, 0.035, 0.03]), black, rim=0.03)
+        p.part([(0.18, -0.34), (0.3, -0.4), (0.3, -0.28)], black, rim=0.02)
+        p.dot(0.26, -0.36, 0.03, eyec)
+        for k in range(2):
+            p.line([(0.16, -0.16 + k * 0.03), (0.3 + k * 0.04, -0.06 + k * 0.02), (0.52 + k * 0.04, -0.3 + k * 0.04)], white, 14)
+    else:
+        p.part(ell(0, -0.34, 0.1, 0.32), black, lambda d, p: p.line([(0, -0.6), (0, -0.08)], sheen, 20, d), rim=0.03)
+        stubs(p, [(-0.1, -0.2), (0.1, -0.2), (-0.1, -0.04), (0.1, -0.04)], [], black, (0.05, 0.025))
+        p.part(tube([(0, -0.02), (0, 0.26)], [0.04, 0.03]), black, rim=0.03)
+        p.part([(-0.1, 0.3), (0.1, 0.3), (0, 0.4)], black, rim=0.02)
+        for s in (-1, 1):
+            p.dot(s * 0.07, 0.31, 0.03, eyec)
+            p.line([(s * 0.03, 0.2), (s * 0.18, 0.32), (s * 0.12, 0.62)], white, 14)
+make('Fish_Pit_BatonSquid', baton_mantis, 0.55)
+
+def cymbal_cicada(p, side):
+    # a cicada: stout and gold, broad head with wide-set dark eyes, clear wings veined in gold folded like a roof, and on
+    # each side of the body a round shining plate like a little cymbal; stub legs
+    gold, dark, wing, vein, plate, shine = C('c89a30'), C('5a4418'), C('e8f0f0', 140), C('e0b840'), C('f0c840'), C('fff0b0')
+    if side:
+        p.part([(0.1, -0.08), (-0.62, -0.02), (-0.56, 0.06), (0.1, 0.0)], wing, lambda d, p: [p.line([(0.06, -0.06), (-0.56, -0.02 + k * 0.02)], vein, 4, d) for k in range(3)], rim=0.02)
+        stubs(p, [(-0.06, 0.14), (0.08, 0.14), (0.2, 0.12)], [], dark, (0.025, 0.04))
+        merged(p, [lambda e: ell(-0.12, 0.04, 0.3 - e, 0.12 - e, 0, 80), lambda e: ell(0.24, 0.0, 0.12 - e, 0.12 - e)], gold,
+               lambda d, p: [p.line([(x, -0.06), (x, 0.14)], dark, 6, d) for x in (-0.36, -0.28, -0.2, -0.12)])
+        p.part(ell(0.02, 0.04, 0.08, 0.08), plate, lambda d, p: [p.dot(0.0, 0.02, 0.03, shine, d), p.line(ell(0.02, 0.04, 0.05, 0.05, 0, 14), C('a07820'), 4, d)], rim=0.02)
+        p.dot(0.3, -0.04, 0.035, dark)
+    else:
+        for s in (-1, 1):
+            p.part(ell(s * 0.12, -0.26, 0.1, 0.4, -s * 0.12), wing, lambda d, p, s=s: [p.line([(s * 0.1, 0.1), (s * 0.16, -0.62)], vein, 4, d), p.line([(s * 0.05, 0.06), (s * 0.08, -0.6)], vein, 4, d)], rim=0.02)
+        stubs(p, [(-0.14, -0.04), (0.14, -0.04), (-0.14, 0.08), (0.14, 0.08)], [], dark, (0.04, 0.025))
+        merged(p, [lambda e: ell(0, -0.06, 0.13 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.26, 0.16 - e, 0.1 - e)], gold)
+        for s in (-1, 1):
+            p.part(ell(s * 0.15, 0.0, 0.07, 0.07), plate, lambda d, p, s=s: p.dot(s * 0.14, 0.02, 0.026, shine, d), rim=0.02)
+            p.dot(s * 0.13, 0.28, 0.035, dark)
+make('Fish_Pit_CymbalCuttle', cymbal_cicada, 0.55)
+
+def tuba_lion(p, side):
+    # a lion: big and heavy, brass-gold, with a great dark mane whorled round the head and shoulders like the coiled
+    # tubing of a tuba, a tufted tail, a broad muzzle; stub legs
+    gold, mane, coil, muzzle, tuft = C('d8a040'), C('6a3a18'), C('8a5226'), C('f0d8a0'), C('4a2810')
+    if side:
+        p.part(tube([(-0.44, 0.0), (-0.64, 0.06), (-0.8, -0.04)], [0.04, 0.03, 0.025]), gold, rim=0.03)
+        p.part(ell(-0.82, -0.06, 0.05, 0.05), tuft, rim=0.02)
+        stubs(p, [(-0.3, 0.22), (0.16, 0.22)], [(-0.22, 0.21), (0.24, 0.21)], gold, (0.06, 0.06))
+        merged(p, [lambda e: ell(-0.1, 0.04, 0.38 - e, 0.17 - e, 0, 80)], gold)
+        p.part(ell(0.28, -0.04, 0.22, 0.22), mane, lambda d, p: [p.line(ell(0.28, -0.04, r, r, 0, 24, 0.0, 5.2), coil, 10, d) for r in (0.08, 0.14, 0.19)], rim=0.03)
+        p.part(ell(0.4, 0.0, 0.11, 0.1), gold, rim=0.03)
+        p.part(ell(0.48, 0.04, 0.06, 0.045), muzzle, rim=0.02)
+        p.eye(0.42, -0.04, 0.015, C('2a2010'))
+        p.dot(0.53, 0.02, 0.016, C('3a2010'))
+    else:
+        p.part(tube([(0, -0.44), (0.06, -0.66), (0, -0.82)], [0.04, 0.03, 0.025]), gold, rim=0.03)
+        p.part(ell(0, -0.84, 0.05, 0.05), tuft, rim=0.02)
+        stubs(p, [(-0.18, -0.28), (0.18, -0.28), (-0.18, 0.1), (0.18, 0.1)], [], gold, (0.06, 0.06))
+        merged(p, [lambda e: ell(0, -0.08, 0.17 - e, 0.38 - e, 0, 80)], gold)
+        p.part(ell(0, 0.26, 0.24, 0.22), mane, lambda d, p: [p.line(ell(0, 0.26, r, r * 0.9, 0, 24, 0.3, 5.6), coil, 10, d) for r in (0.1, 0.16, 0.21)], rim=0.03)
+        p.part(ell(0, 0.34, 0.11, 0.11), gold, rim=0.03)
+        p.part(ell(0, 0.42, 0.06, 0.045), muzzle, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.05, 0.36, 0.013, C('2a2010'))
+make('Fish_Pit_TubaShark', tuba_lion, 0.55)
+
+def euphonium_parasaurolophus(p, side):
+    # a parasaurolophus: a duck-billed dinosaur, silver-grey dappled with soft light like a polished euphonium, a long
+    # hollow crest curving back from the head like brass tubing, a broad flat beak, a deep tail; stub legs
+    silver, dapple, crest, beak, belly = C('a8b0b8'), C('d8e0e8'), C('c8a050'), C('7a7060'), C('d0d4d8')
+    rnd = __import__('random').Random(2807)
+    if side:
+        p.part(tube([(-0.3, 0.02), (-0.6, 0.0), (-0.86, -0.06)], [0.13, 0.08, 0.02]), silver, rim=0.03)
+        stubs(p, [(-0.2, 0.24), (0.1, 0.24)], [(-0.12, 0.23), (0.18, 0.23)], C('6a7078'), (0.06, 0.06))
+        dp = [(rnd.uniform(-0.4, 0.2), rnd.uniform(-0.12, 0.1)) for i in range(16)]
+        merged(p, [lambda e: ell(-0.1, 0.04, 0.34 - e, 0.2 - e, 0, 80), lambda e: tube([(0.16, -0.04), (0.32, -0.22), (0.42, -0.36)], [0.1 - e, 0.07 - e, 0.06 - e])], silver,
+               lambda d, p: [p.dot(x, y, 0.025, dapple, d) for x, y in dp] + [p.line([(-0.36, 0.18), (0.14, 0.16)], belly, 24, d)])
+        p.part(ell(0.46, -0.38, 0.09, 0.07), silver, rim=0.03)
+        p.part([(0.52, -0.4), (0.66, -0.36), (0.66, -0.3), (0.52, -0.34)], beak, rim=0.02)
+        p.part(tube([(0.44, -0.44), (0.3, -0.56), (0.12, -0.62)], [0.035, 0.03, 0.025]), crest, lambda d, p: p.line([(0.4, -0.48), (0.16, -0.6)], C('f0d890'), 8, d), rim=0.02)
+        p.eye(0.47, -0.4, 0.014, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.3), (0.06, -0.6), (0, -0.86)], [0.13, 0.08, 0.02]), silver, rim=0.03)
+        stubs(p, [(-0.2, -0.16), (0.2, -0.16), (-0.16, 0.12), (0.16, 0.12)], [], C('6a7078'), (0.06, 0.06))
+        dp = [(rnd.uniform(-0.14, 0.14), rnd.uniform(-0.36, 0.14)) for i in range(16)]
+        merged(p, [lambda e: ell(0, -0.08, 0.2 - e, 0.32 - e, 0, 80), lambda e: tube([(0, 0.2), (0, 0.44)], [0.09 - e, 0.06 - e])], silver,
+               lambda d, p: [p.dot(x, y, 0.025, dapple, d) for x, y in dp])
+        p.part(tube([(0, 0.52), (0, 0.3), (0, 0.12)], [0.035, 0.03, 0.025]), crest, rim=0.02)
+        p.part(ell(0, 0.5, 0.08, 0.08), silver, rim=0.03)
+        p.part([(-0.06, 0.56), (0.06, 0.56), (0.07, 0.66), (-0.07, 0.66)], beak, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.06, 0.52, 0.012, C('1a1a1a'))
+make('Fish_Pit_EuphoniumWhale', euphonium_parasaurolophus, 0.55)
