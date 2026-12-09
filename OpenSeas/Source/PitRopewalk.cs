@@ -20,6 +20,12 @@
 //    its trailing twine wind round everything they carry and bind it into neat tight bundles, the way a carrier ties
 //    up parcels, so it all sits snug and they can carry far more: OS_PitBundled for a good while (CarryingCapacity
 //    +BindCarry, in the hediff). Long enough to bring a full load home. ErrorOnce 81224340.
+//  - Sealed tight (round 1083). By day a diver carrying anything that rots (food, a catch) who comes within SealReach
+//    of an oakum snail, once a dive each (sealedBy), has it crawl over their pack and stop up every gap with tarry
+//    oakum, the way the ropewalk packed rope for a long voyage, and whatever was going off inside is sealed tight and
+//    fresh again: every rottable thing they carry has its rot set back to nothing. OS_PitThought_SealedTight (+1). A
+//    diver with nothing to seal is passed by and can come back. (The salt cathedral keeps whatever lies on its floor;
+//    this freshens what a diver carries, once.) ErrorOnce 81224341.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -36,6 +42,8 @@ namespace OpenSeas
         public const float YarnReach = 1.9f, YarnHear = 8f, YarnXp = 1000f, YarnJoy = 0.08f;
         public const string BindDef = "Fish_Pit_TwineJelly", BundledDef = "OS_PitBundled";
         public const float BindReach = 1.9f;
+        public const string SealDef = "Fish_Pit_OakumSnail";
+        public const float SealReach = 1.9f;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -72,6 +80,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Yarn: " + e, 81224339); } catch { } }
                 try { Bind(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Bind: " + e, 81224340); } catch { } }
+                try { Seal(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Seal: " + e, 81224341); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
             if (def == null) return;
@@ -136,6 +146,38 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(j.DrawPos, map, "*tied up neat*", 4f);
                 Messages.Message("A twine jelly drifted past " + p.LabelShort + " in the drowned ropewalk, and its long brown threads wound round everything " + p.LabelShort + " was carrying and bound it all up in neat tight bundles, the way the carrier ties up parcels at the ropewalk gate, so it all sits snug. " + p.LabelShort + " can carry a great deal more, for a good while: long enough to bring a full load home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- sealed tight (round 1083)
+        static void Seal(Map map, PitMapMemory mem)
+        {
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sealedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, SealDef); if (snails.Count == 0) return; }
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, SealReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                var going = new List<CompRottable>();
+                if (p.inventory != null)
+                    foreach (Thing t in p.inventory.innerContainer)
+                    {
+                        CompRottable r = t.TryGetComp<CompRottable>();
+                        if (r != null && r.RotProgress > 0f) going.Add(r);
+                    }
+                if (p.carryTracker != null && p.carryTracker.CarriedThing != null)
+                {
+                    CompRottable r = p.carryTracker.CarriedThing.TryGetComp<CompRottable>();
+                    if (r != null && r.RotProgress > 0f) going.Add(r);
+                }
+                if (going.Count == 0) continue;
+                mem.sealedBy.Add(p.thingIDNumber);
+                for (int i = 0; i < going.Count; i++) going[i].RotProgress = 0f;
+                PitThoughts.Give(p, "OS_PitThought_SealedTight");
+                MoteMaker.ThrowText(s.DrawPos, map, "*stopped up tight*", 4f);
+                Messages.Message("An oakum snail crawled up over " + p.LabelShort + "'s pack in the drowned ropewalk and stopped up every gap in it with dark tarry oakum, the way the ropewalk packed a coil for a long voyage, and whatever " + p.LabelShort + " was carrying that had begun to go off is sealed tight and fresh again, as if it had only just been packed (" + going.Count + (going.Count == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
