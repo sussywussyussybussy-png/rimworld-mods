@@ -10753,3 +10753,29 @@ def wick_firehawk(p, side):
         p.dot(0.16, -0.02, 0.03, ember)
         p.dot(0.16, -0.02, 0.016, glow)
 make('Fish_Pit_Wickfish', wick_firehawk, 0.9)
+
+# ------------------------------------------------------------------ redesign 84 (9 Dec): the open eye
+def cataract_slime_mould(p, side):
+    # a slime mould: no animal and no plant, one great single cell, a milky-white film that creeps over things as a fan of
+    # branching veins, thick at the middle and fine at the spreading edge, pulsing slowly as it goes; no legs, no face
+    film, vein, edge, core = C('aaa488'), C('f6eec4'), C('d8d0a8'), C('e8dca0')
+    def veins(cx, cy, sx, sy, n, d=None):
+        for k in range(n):
+            a = -0.9 + 1.8 * k / max(1, n - 1)
+            pts = [(cx + sx * 0.4 * t * math.sin(a), cy + sy * 0.4 * t * math.cos(a)) for t in (0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82, 0.94)]
+            for (x, y) in pts: p.dot(x, y, 0.016, vein, d)
+            for sgn in (-1, 1):
+                bx, by = pts[5]
+                p.dot(bx + sgn * 0.035, by + sy * 0.03, 0.01, vein, d)
+                p.dot(bx + sgn * 0.06, by + sy * 0.055, 0.008, vein, d)
+    if side:
+        p.part(ell(0.0, 0.04, 0.42, 0.06), film, lambda d, p: [p.dot(x, 0.03, 0.012, vein, d) for x in (-0.32, -0.24, -0.16, -0.08, 0.0, 0.08, 0.16, 0.24, 0.32)], rim=0.006)
+        p.part(ell(-0.04, 0.02, 0.12, 0.04), core, rim=0.0)
+        for x in (0.42, 0.46, 0.5): p.dot(x, 0.05, 0.014, edge)
+    else:
+        p.part(ell(0, 0.08, 0.36, 0.34, bump=lambda t: 1 + 0.08 * math.sin(7 * t)), film, lambda d, p: veins(0, -0.12, 1.0, 1.25, 7, d), rim=0.006)
+        p.part(ell(0, -0.14, 0.08, 0.06), core, rim=0.0)
+        for k in range(9):
+            a = -1.0 + 2.0 * k / 8
+            p.dot(0.38 * math.sin(a), 0.08 + 0.36 * math.cos(a), 0.016, edge)
+make('Fish_Pit_CataractJelly', cataract_slime_mould, 0.9)

@@ -468,6 +468,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - dhole (a rust-red whistling wild dog; the speed-skate wolf is the tall grey one, the egg warden bush dog the low short-legged one): man-eater dhole (drowned menagerie)
 - wallcreeper (a small grey cliff bird with crimson wings): stair wallcreeper (drowned lighthouse)
 - black kite (a firehawk, a forked-tailed hawk that carries burning sticks; the guillotine falcon, squall harpy eagle and queen honey buzzard are the other hawks, different bodies): wick firehawk (drowned lighthouse)
+- slime mould (a single great cell that creeps as a fan of veins; no animal and no plant, the first): cataract slime mould (open eye)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -562,7 +563,7 @@ a real animal of a different species is kept but given ways and attacks of its o
   shark are remade.
 - rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
-  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam (done, redesign 78), wish (done, redesign 79), tank (done, redesign 80), curtain (done, redesign 81), ghost-light (done, redesign 81) and cataract jelly are remade.
+  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam (done, redesign 78), wish (done, redesign 79), tank (done, redesign 80), curtain (done, redesign 81), ghost-light (done, redesign 81) and cataract jelly (done, redesign 84) are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet (done, redesign 75), shelf moray (done, redesign 73), ladle (done, redesign 78), rope (done, redesign 79), brood (done, redesign 76),
   vein (done, redesign 71), storm (done, redesign 70), stair (done, redesign 83), marrow, vent, starless eel are remade where they copy one of those.
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole (done, redesign 75), wick octopus (done, redesign 83) and the
@@ -622,4 +623,4 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the drowned menagerie (redesign 82, 9 Dec): keeper wrasse (Mend; no Shy, as divers follow it to the keys), peanut crab (ShellUp), sawdust flounder (Ink: a cloud of sawdust), escapologist spiny mouse (Shed: its skin tears away; still picks the cage locks at night; was the escapologist octopus, a copy of the octopuses), man-eater dhole (none; still the night hunter, fed at seven, cowed by old jumbo, and the man-eater in the cage; was the menagerie tiger shark, a copy of the hunting sharks), bars eel (Grip: the bar takes hold back), old jumbo (the rare visitor; none, so divers can pat him)
 - [x] the drowned lighthouse (redesign 83, 9 Dec): lens jelly (Dazzle), foghorn cod (Alarm), stair wallcreeper (Curious: it waits on the next step; still leads divers down the stair, counting; was the stair eel, a copy of the coiling eels), wrecker angler (none; the night hunter), wick firehawk (Scald: the lit stick; still lights a stair in fog and leaves a wick-light, now the burning end of its stick; was the wick octopus, a copy of the octopuses), beam ray (Numb), lightkeeper (the rare visitor; none, so divers can keep beside it)
 - [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear
-- [ ] the open eye: lash mite, tearfish, floater, cataract jelly, lid crab, sandmonger
+- [x] the open eye (redesign 84, 9 Dec): lash mite (Alarm), tearfish (Mend), floater (Shy: always off to one side), cataract slime mould (Leech: it spreads over what it touches; still clouds the eye at night; was the cataract jelly, a copy of the jellies), lid crab (ShellUp: its shell shuts over its face; still the night hunter), sandmonger (Ink: a puff of grit)

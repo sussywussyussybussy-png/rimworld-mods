@@ -5059,3 +5059,9 @@ beside it still counts the steps to the lamp (the mote is now "*flick*"). It wai
 its tip alight; it still lights a stair in fog, and the wick-light it leaves is now the burning end of its stick. Its stick
 burns (Scald). The lens jelly (Dazzle), the foghorn cod (Alarm), the beam ray (Numb), the wrecker angler (the night hunter;
 none) and the lightkeeper (the rare visitor; none) are kept.
+
+### Redesign 84 (9 Dec), the open eye
+The cataract jelly (a copy of the jellies) is a cataract slime mould, one great milky single cell that creeps out over the
+eye's floor at night as a fan of branching veins and clouds it white, and draws back at morning; it spreads over what it
+touches and feeds on it (Leech). The lash mite (Alarm), the tearfish (Mend), the floater (Shy), the lid crab (ShellUp;
+still the night hunter) and the sandmonger (Ink) are kept. This was the last mixed floor in Redesign.md.

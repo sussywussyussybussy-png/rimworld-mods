@@ -455,7 +455,7 @@ namespace OpenSeas
                 case "Fish_Pit_LashMite": return i == 0 ? "mouthparts" : "legs";
                 case "Fish_Pit_Tearfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_Floater": return i == 0 ? "end" : "knots";
-                case "Fish_Pit_CataractJelly": return i == 0 ? "arms" : "bell";
+                case "Fish_Pit_CataractJelly": return i == 0 ? "veins" : "film";
                 case "Fish_Pit_LidCrab": return i == 0 ? "pincers" : "lids";
                 case "Fish_Pit_Sandmonger": return i == 0 ? "pouch" : "fins";
                 case "Fish_Pit_PotHermit": return i == 0 ? "pincers" : "whip";

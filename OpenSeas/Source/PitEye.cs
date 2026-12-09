@@ -3,8 +3,8 @@
 // answers: the next layer made below the unbottom is not one of the strata's usual places (they are rolled as ever
 // after) but the open eye, once, and never again.
 //  - Its floor is the eye: wet, warm (30°C), ringed brown and gold, with lashes as tall as a diver standing out of it
-//    in fans, and its own small life (lash mites, tearfish and floaters by day; cataract jellies, lid crabs and
-//    sandmongers at night).
+//    in fans, and its own small life (lash mites, tearfish and floaters by day; cataract slime moulds (cataract jellies until
+//    redesign 84), lid crabs and sandmongers at night).
 //  - A letter says so as it is made, and its tears are pearls: a dozen sea pearls lie in the middle of it.
 //  - IT BLINKS. About every hour (one chance in two each hour), the floor blinks: everything on the layer, diver and
 //    creature, is thrown off its feet for three seconds, and the divers feel watched (-3).

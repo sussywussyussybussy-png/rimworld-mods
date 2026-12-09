@@ -757,6 +757,14 @@ namespace OpenSeas
             { "Fish_Pit_StairEel", Curious },                // it waits on the next step for whoever follows
             { "Fish_Pit_Wickfish", Scald },                  // the lit stick in its talons
             { "Fish_Pit_BeamRay", Numb },                    // a numbing sting
+            // redesign 84 (9 Dec): the open eye (the cataract jelly, a copy of the jellies, is now a cataract slime mould; the
+            // lash mite, the tearfish, the floater, the lid crab (the night hunter) and the sandmonger kept; PitEye)
+            { "Fish_Pit_LashMite", Alarm },                  // one is touched and the whole fan of lashes empties
+            { "Fish_Pit_Tearfish", Mend },                   // tears wash a wound clean
+            { "Fish_Pit_Floater", Shy },                     // look straight at it and it is always off to one side
+            { "Fish_Pit_CataractJelly", Leech },             // it spreads over what it touches and feeds on it
+            { "Fish_Pit_LidCrab", ShellUp },                 // its shell shuts over its face like a lid
+            { "Fish_Pit_Sandmonger", Ink },                  // a puff of grit from its pouch
         };
 
         public static int Of(Thing t)

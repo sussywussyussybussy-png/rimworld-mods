@@ -300,6 +300,7 @@ namespace OpenSeas
                 A("Fish_Pit_GritCrab", "Fish_Pit_DownJelly", "Fish_Pit_RingSnail"), A("Fish_Pit_CooingEel", "Fish_Pit_BasketCuttle", "Fish_Pit_PeregrineShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
+            // Fish_Pit_CataractJelly is a cataract slime mould since redesign 84 (9 Dec).
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
                 A("Fish_Pit_LashMite", "Fish_Pit_Tearfish", "Fish_Pit_Floater"), A("Fish_Pit_CataractJelly", "Fish_Pit_LidCrab", "Fish_Pit_Sandmonger")),
         };

@@ -8709,8 +8709,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CataractJelly</defName>
-    <label>cataract jelly</label>
-    <description>A milky jelly the size of a plate, that settles on the open eye's floor at night and clouds it white where it lies. Where many settle, the eye goes blind in patches until morning.\n\nFound nowhere but the cesspit. Like a milk pudding that tastes of the sea. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <label>cataract slime mould</label>
+    <description>Not an animal and not a plant: a slime mould, one single cell as wide as a table, a milky film with a fan of branching yellow-white veins in it, thick at the middle and fine at the spreading edge, that pulses slowly, one way and then the other, as it goes. Its kind find their way through mazes, and remember where they have been by the slime they leave behind. At night it creeps out over the open eye's floor and clouds it white where it lies, and where it spreads far the eye goes blind in patches until morning, when it draws back into the roots of the lashes.\n\nFound nowhere but the cesspit. Like a milk pudding that tastes of the sea. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CataractJelly</texPath>
     </graphicData>
