@@ -23330,6 +23330,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1100: the drowned canal lock (PitCanal) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeepersHorn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the keeper's horn</label>
+        <description>At nine the lock-keeper's horn sounded up the flight in the drowned canal lock, and we worked the first boat of the day through together, all hands on the beams.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitSluiceDragged</defName>
     <label>dragged under</label>

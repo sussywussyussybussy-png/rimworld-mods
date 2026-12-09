@@ -41,6 +41,12 @@
 //    (breathing and moving down, a little pain), and it does not come back to them for DragCool ticks (draggedAt, per
 //    shark). A diver braced by a sluice jelly that dive (bracedBy, round 1102) is wide awake to it and kicks free.
 //    ErrorOnce 81224364.
+//  - The keeper's horn (round 1107). At OpenHour (nine in the morning), once a dive (lockOpened), if any awake diver is
+//    within OpenReach of the lock gates: somewhere up the flight the lock-keeper's horn sounds for the lock opening,
+//    and they work the first boat of the day through together, all hands on the beams. Every diver there: OpenJoy
+//    recreation, anyone dragged under shakes it off (OS_PitSluiceDragged gone), OS_PitThought_KeepersHorn (+3); one
+//    more boat goes through for the log (PitLog.boatsThrough); and the paddles are wound shut for the day, so every
+//    paddle shark on the layer has no rush to drag anyone into and stops hunting. ErrorOnce 81224365.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -66,6 +72,8 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_PaddleShark", DraggedDef = "OS_PitSluiceDragged";
         public const float DragReach = 2.5f;
         public const int DragCool = 3000;
+        public const int OpenHour = 9;
+        public const float OpenReach = 6f, OpenJoy = 0.2f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -118,6 +126,11 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> gates = map.listerThings.ThingsOfDef(def);
             if (gates.Count == 0) return;
+            if (!mem.lockOpened && GenLocalDate.HourOfDay(map) == OpenHour)
+            {
+                try { KeepersHorn(map, mem, gates); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.KeepersHorn: " + e, 81224365); } catch { } }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.boatThroughBy.Contains(p.thingIDNumber)) continue;
@@ -230,6 +243,42 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*steady as she goes*", 4f);
                 Messages.Message(p.LabelShort + " found a tiller cuttle at the stern of a drowned narrowboat in the canal lock, one arm on the tiller and the rest busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the keeper's horn (round 1107)
+        static void KeepersHorn(Map map, PitMapMemory mem, List<Thing> gates)
+        {
+            var hands = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(gates, p.Position, OpenReach) != null) hands.Add(p);
+            if (hands.Count == 0) return;
+            mem.lockOpened = true;
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.boatsThrough.Contains(Whose(i));
+            if (isNew) log.boatsThrough.Add(Whose(i));
+            HediffDef dragged = DefDatabase<HediffDef>.GetNamedSilentFail(DraggedDef);
+            var names = new List<string>();
+            foreach (Pawn p in hands)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += OpenJoy;
+                if (dragged != null && p.health != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(dragged);
+                    if (h != null) p.health.RemoveHediff(h);
+                }
+                PitThoughts.Give(p, "OS_PitThought_KeepersHorn");
+            }
+            int off = 0;
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                MoteMaker.ThrowText(s.DrawPos, map, "*the paddles are shut*", 3f);
+            }
+            Thing at = Near(gates, hands[0].Position, OpenReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*a horn, up the flight*", 5f);
+            Messages.Message("Nine in the morning in the drowned canal lock, and somewhere up the flight the lock-keeper's horn sounded for the lock opening, long and low, the way it did every morning, and " + names.ToCommaList(true) + " worked the first boat of the day through together, all hands on the beams: " + Whose(i) + ", with " + ForWhat(i) + ", signed out in the ledger at last." + (isNew ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + " Anyone still choking from the sluice got their breath back on the beam. And when the boat was through they wound the paddles shut for the day" + (off > 0 ? ", and the paddle shark, with no rush to drag anyone into, sank to the bottom of the chamber and has stopped hunting." : "."), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- dragged under (round 1106)
