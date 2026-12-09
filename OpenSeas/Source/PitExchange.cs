@@ -20,6 +20,11 @@
 //    hold the line, please: and it holds. Its hunt ends (RecoverFromState) and for HoldTicks it will not start another
 //    on anyone (holdUntil; PitExchange.OnHold, per hunter, in PitHunt), waiting to be put through, listening to a
 //    little tune. Each squid holds one hunter a dive (holdUsed). ErrorOnce 81224218.
+//  - THE LAMPS (round 923). At night a diver who comes within LampReach of a lamp cuttle, once a dive each cuttle
+//    (lampUsed), sees it light up row by row, and then every lamp on every switchboard in the exchange lights at once,
+//    as if all the calls in the world were coming in, and in their amber light the diver can see everything lying in
+//    wait within LampShow of them: anything hidden there is revealed (PitAmbush.Reveal), and everything hunting or
+//    hiding there is pointed out to them, in a warning that names it. ErrorOnce 81224219.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,6 +44,8 @@ namespace OpenSeas
         public const string SquidDef = "Fish_Pit_DialSquid";
         public const float HoldReach = 3f, HoldWatch = 12f;
         public const int HoldTicks = 7500;
+        public const string CuttleDef = "Fish_Pit_LampCuttle";
+        public const float LampReach = 3f, LampShow = 25f;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -71,6 +78,7 @@ namespace OpenSeas
             if (mem == null) return;
             CrossedLines(map, mem);
             HoldTheLine(map, mem);
+            Lamps(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -182,6 +190,42 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.HoldTheLine: " + e, 81224218); } catch { } }
                 MoteMaker.ThrowText(s.DrawPos, map, "*hold the line, please*", 4f);
                 Messages.Message("A dial squid turned slowly round in front of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned telephone exchange, the way a dial goes back after a number, and said, in an operator's voice, very politely: hold the line, please. And it held. It is waiting to be put through, listening to a little tune, and it will not be hunting anyone for some hours yet.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the lamps (round 923)
+        static void Lamps(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.lampUsed.Contains(c.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, LampReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.lampUsed.Add(c.thingIDNumber);
+                var shown = new List<Thing>();
+                var names = new List<string>();
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!(a is FishPawn) || a.Dead || a.Faction != null || !a.Position.InHorDistOf(d.Position, LampShow)) continue;
+                    bool hidden = false;
+                    try { hidden = PitAmbush.Hidden(a); if (hidden) PitAmbush.Reveal(a); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.Lamps: " + e, 81224219); } catch { } }
+                    if (!hidden && !Hunting(a)) continue;
+                    shown.Add(a);
+                    names.Add(a.LabelShort + (hidden ? " (lying in wait)" : " (hunting)"));
+                }
+                MoteMaker.ThrowText(c.DrawPos, map, "*every lamp at once*", 5f);
+                if (shown.Count == 0)
+                {
+                    Messages.Message("A lamp cuttle lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light there was nothing anywhere near them lying in wait. They could see that for themselves.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                    continue;
+                }
+                shown.Insert(0, d);
+                Messages.Message("A lamp cuttle lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light " + d.LabelShort + " could see everything that was out there: " + string.Join(", ", names.ToArray()) + ".", new LookTargets(shown), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
