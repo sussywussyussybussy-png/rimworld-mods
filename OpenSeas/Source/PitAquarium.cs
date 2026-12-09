@@ -19,7 +19,7 @@
 //  - BEHIND THE GLASS (round 626, Refuge, Sheltered). A diver with their back to a dry tank is, as far as the
 //    aquarium's hunters are concerned, an exhibit, and exhibits are not food: a hunter on sight does not turn on them
 //    (PitHunt.Watch), and any hunter already after something that comes within five cells of them loses interest and
-//    swims off. Except the turnkey crab, which has the key: it is the one thing in the aquarium a tank does not stop,
+//    swims off. Except the turnkey crab (a turnkey dimetrodon since redesign 80), which has the key: it is the one thing in the aquarium a tank does not stop,
 //    and a message says so the first time it comes for a diver at the glass.
 //  - THE TURNKEY'S KEY (round 627, Open, CompUseEffect_PitTankKey). The turnkey crab, butchered, gives up its key
 //    (PitKeepsakes): a heavy iron key, bent to fit a claw. Brought back down to the upturned aquarium (it comes round
@@ -97,7 +97,7 @@ namespace OpenSeas
                         if (!mem.toldKey)
                         {
                             mem.toldKey = true;
-                            Messages.Message("The turnkey crab comes for " + d.LabelShort + " at the glass, and does not stop. It has the key. Nothing else in the aquarium will touch a diver at a tank; the turnkey will.", new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
+                            Messages.Message("The turnkey dimetrodon comes for " + d.LabelShort + " at the glass, and does not stop. It has the key. Nothing else in the aquarium will touch a diver at a tank; the turnkey will.", new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
                         }
                         continue;
                     }

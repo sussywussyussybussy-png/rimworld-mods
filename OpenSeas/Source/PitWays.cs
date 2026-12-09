@@ -718,6 +718,15 @@ namespace OpenSeas
             { "Fish_Pit_WishJelly", Alarm },                 // the flock bursts up in a rain of coins
             { "Fish_Pit_Grubber", Shy },                     // it is gone along its runs in a flash
             { "Fish_Pit_PennyTurtle", ShellUp },             // it draws in under its shell of coins
+            // redesign 80 (9 Dec): the upturned aquarium (the tank jelly and the turnkey crab, copies of the jellies and the
+            // crabs, are now a tank barn owl and a turnkey dimetrodon (still the night hunter the tanks do not stop, PitAquarium,
+            // and still gives up the key, PitKeepsakes; no way); the gawper, the glass-licker, the docent, the snorer and the
+            // curator ray (the rare visitor; no way; it still inspects and labels divers) kept)
+            { "Fish_Pit_Gawper", Curious },                  // it looks at the diver instead of the tanks
+            { "Fish_Pit_GlassLicker", ShellUp },             // an armoured catfish, it clamps down under its plates
+            { "Fish_Pit_Docent", Mend },                     // it tends the shoal it leads
+            { "Fish_Pit_TankJelly", Shy },                   // it is simply not there any more
+            { "Fish_Pit_Snorer", Spines },                   // woken, it raises the spines of its back
         };
 
         public static int Of(Thing t)

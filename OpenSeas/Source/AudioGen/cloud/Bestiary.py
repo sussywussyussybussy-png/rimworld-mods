@@ -10463,3 +10463,58 @@ def coin_sengi(p, side):
             p.dot(sd * 0.035, 0.16, 0.009, C('101010'))
         p.part(tube([(0, 0.19), (0, 0.28), (0.02, 0.36)], [0.022, 0.014, 0.01]), nose, rim=0.006)
 make('Fish_Pit_Grubber', coin_sengi, 0.7)
+
+# ------------------------------------------------------------------ redesign 80 (9 Dec): the upturned aquarium
+def turnkey_dimetrodon(p, side):
+    # a dimetrodon (a sail-backed hunter from before the dinosaurs, nearer to us than to lizards): a long low body, a
+    # tall sail of skin on long spines along the back like the bars of a cell door, a big deep head with two sizes of
+    # teeth, a long tail; iron-grey, the sail rust; an iron key in its jaws; stubs
+    grey, sail, spine, tooth, key, dark = C('5a5a5e'), C('8a4a32'), C('3a2a24'), C('f0ead8'), C('8a8a90'), C('2a2a2e')
+    if side:
+        stubs(p, [(-0.14, 0.08), (0.08, 0.08)], [(-0.1, 0.075), (0.12, 0.075)], dark, (0.035, 0.035))
+        p.part([(-0.2, -0.04), (-0.12, -0.32), (0.0, -0.38), (0.1, -0.3), (0.14, -0.05)], sail,
+               lambda d, p: [p.line([(x, -0.04), (x, -0.36 + abs(x) * 0.5)], spine, 3, d) for x in (-0.16, -0.1, -0.04, 0.02, 0.08)], rim=0.01)
+        p.part([(-0.2, -0.02), (-0.52, 0.04), (-0.2, 0.06)], grey, rim=0.008)
+        p.part(ell(-0.03, 0.01, 0.2, 0.07), grey, rim=0.01)
+        p.part([(0.14, -0.06), (0.3, -0.05), (0.36, 0.0), (0.3, 0.05), (0.16, 0.05)], grey, rim=0.01)
+        for x in (0.22, 0.27, 0.32): p.part([(x, 0.0), (x + 0.012, 0.025), (x + 0.024, 0.0)], tooth, rim=0.0)
+        p.line([(0.3, 0.02), (0.42, 0.03)], key, 4)
+        p.dot(0.44, 0.03, 0.02, key)
+        p.dot(0.44, 0.03, 0.009, dark)
+        p.eye(0.24, -0.03, 0.01, C('c8a030'))
+    else:
+        stubs(p, [(-0.1, -0.1), (0.1, -0.1), (-0.1, 0.12), (0.1, 0.12)], [], dark, (0.04, 0.03))
+        p.part([(-0.04, -0.2), (0.0, -0.54), (0.04, -0.2)], grey, rim=0.008)
+        p.part(ell(0, 0.0, 0.08, 0.22), grey, rim=0.01)
+        p.part([(-0.025, -0.2), (0.025, -0.2), (0.025, 0.16), (-0.025, 0.16)], sail,
+               lambda d, p: [p.line([(-0.025, y), (0.025, y)], spine, 3, d) for y in (-0.14, -0.06, 0.02, 0.1)], rim=0.006)
+        p.part([(-0.06, 0.2), (-0.05, 0.38), (0.0, 0.42), (0.05, 0.38), (0.06, 0.2)], grey, rim=0.01)
+        p.line([(0.0, 0.4), (0.08, 0.48)], key, 4)
+        p.dot(0.09, 0.49, 0.02, key)
+        p.dot(0.09, 0.49, 0.009, dark)
+        for sd in (-1, 1): p.eye(sd * 0.04, 0.3, 0.01, C('c8a030'))
+make('Fish_Pit_Turnkey', turnkey_dimetrodon, 1.0)
+
+def tank_barn_owl(p, side):
+    # a barn owl: a pale heart-shaped white face with small dark eyes, golden-buff back and wings speckled grey, white
+    # underneath, long feathered stubs, silent soft wings
+    buff, face, rimc, grey, white, dark = C('d8a860'), C('f6f2ea'), C('c89a60'), C('8a8478'), C('f2eee4'), C('d8d0c0')
+    if side:
+        stubs(p, [(0.02, 0.13)], [(0.06, 0.125)], dark, (0.02, 0.03))
+        p.part([(-0.1, -0.02), (-0.26, 0.06), (-0.1, 0.06)], buff, rim=0.008)
+        merged(p, [lambda e: ell(-0.01, 0.02, 0.13 - e, 0.12 - e), lambda e: ell(0.1, -0.1, 0.08 - e, 0.08 - e)], white, None)
+        p.part(ell(-0.04, -0.01, 0.12, 0.075, -0.15), buff,
+               lambda d, p: [p.dot(x, y, 0.006, grey, d) for (x, y) in ((-0.08, -0.04), (-0.02, -0.02), (-0.06, 0.03), (0.0, 0.04))], rim=0.008)
+        p.part(ell(0.13, -0.1, 0.05, 0.075), face, rim=0.0)
+        p.part([(0.17, -0.08), (0.19, -0.06), (0.17, -0.05)], C('c8b8a0'), rim=0.0)
+        p.eye(0.15, -0.11, 0.011, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.02), (0.04, 0.02)], [], dark, (0.02, 0.02))
+        p.part([(-0.05, -0.14), (0.0, -0.24), (0.05, -0.14)], buff, rim=0.008)
+        p.part(ell(0, -0.02, 0.13, 0.16), buff,
+               lambda d, p: [p.dot(x, y, 0.007, grey, d) for (x, y) in ((-0.06, -0.08), (0.05, -0.06), (-0.03, 0.0), (0.06, 0.03), (0.0, -0.12))], rim=0.012)
+        p.part([(0.0, 0.1), (-0.1, 0.12), (-0.11, 0.2), (-0.05, 0.25), (0.0, 0.22), (0.05, 0.25), (0.11, 0.2), (0.1, 0.12)], rimc, rim=0.008)
+        p.part([(0.0, 0.11), (-0.085, 0.13), (-0.095, 0.195), (-0.045, 0.235), (0.0, 0.21), (0.045, 0.235), (0.095, 0.195), (0.085, 0.13)], face, rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.04, 0.19, 0.012, C('101010'))
+        p.part([(-0.012, 0.16), (0, 0.13), (0.012, 0.16)], C('c8b8a0'), rim=0.0)
+make('Fish_Pit_TankJelly', tank_barn_owl, 0.85)

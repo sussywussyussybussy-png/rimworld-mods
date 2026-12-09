@@ -5015,3 +5015,14 @@ thin-snouted verdigris crocodile whose stomach is full of swallowed coins: it st
 night (PitWishes; the message now names it), and still has silver and a blank coin in it when butchered (PitKeepsakes). The
 coin grubber is a coin sengi, an elephant shrew that turns the coins over with its trunk of a nose and races off along its runs
 (Shy). The coinfish (Dazzle) and the penny turtle (ShellUp, the rare visitor) are kept.
+
+### Redesign 80 (9 Dec), the upturned aquarium
+
+Two of the upturned aquarium's seven were copies of kinds found elsewhere, and are now new animals with new ways. The tank jelly
+is a tank barn owl: the heart-faced owls perch on the dry tanks at night and press their faces to the glass to watch the lamps
+in the rooms, and are simply gone, without a sound, when a diver comes (Shy). The turnkey crab is a turnkey dimetrodon, a long
+iron-grey hunter with a sail on its back ribbed like the bars of a cell door, older than the dinosaurs, that carries the iron
+key in its jaws: it is still the one hunter the tanks do not stop (PitAquarium; the message and the dry tank's description now
+name it), and it still gives up the key when butchered (its description now has teeth marks on the bow, not a bend for a
+claw). Ways for the others: the gawper Curious, the glass-licker ShellUp (an armoured catfish), the docent Mend, the snorer
+Spines; the curator ray, the rare visitor, has none, and still inspects and labels divers.

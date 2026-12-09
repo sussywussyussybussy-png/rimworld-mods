@@ -9033,8 +9033,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TankJelly</defName>
-    <label>tank jelly</label>
-    <description>A square-ish clear jelly that drifts along the upturned aquarium's glass at night, pressing itself flat against it as if trying to get into the dry rooms. Now and then one gets in, and lies on the floor of the room, and goes out like a lamp.\n\nFound nowhere but the cesspit. Crisp, cold, and faintly of glass cleaner. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <label>tank barn owl</label>
+    <description>An owl, golden-buff above speckled with grey, white beneath, with a white heart-shaped face rimmed in buff and small dark eyes in it. They perch on top of the upturned aquarium's dry tanks at night, several to a tank, and lean down and press their faces to the glass, watching the lamps lit in the dry rooms, and the chairs, and the little painted town, for hours. They fly without any sound at all, and when a diver comes along the glass they are simply not there any more.\n\nFound nowhere but the cesspit. Small and pale; few would eat it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TankJelly</texPath>
     </graphicData>
@@ -9045,8 +9045,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Turnkey</defName>
-    <label>turnkey crab</label>
-    <description>A long-legged iron-grey crab, its legs knobbed at every joint like a ring of old keys, that walks the upturned aquarium at night trying the tanks, and catches whatever is outside one after closing. It hunts divers, and a tank does not stop it.\n\nSomewhere on it is the key it tries the tanks with. Butchered, it gives it up.\n\nFound nowhere but the cesspit. Rich and sweet, if you can get it out of the legs. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <label>turnkey dimetrodon</label>
+    <description>A long, low animal as long as a man and a half, iron-grey, with a big deep head full of teeth of two sizes and, along its back, a tall sail of rust-coloured skin stretched over long spines, ribbed like the bars of a cell door. Its kind are older than the dinosaurs and nearer to us than to any lizard. This one hunts divers in the upturned aquarium at night, and it carries an iron key in its jaws that it never puts down, even to bite. The tanks stop everything else in the aquarium. They do not stop it: it has the key.\n\nFound nowhere but the cesspit. Dark, dense meat. The key comes out of its jaws when it is butchered.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Turnkey</texPath>
     </graphicData>
@@ -14480,7 +14480,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitTankKey</defName>
     <label>turnkey's key</label>
-    <description>A heavy iron key, as long as a hand, with a ring bow and a bit like a little castle, bent in the middle to fit a crab's claw. It came out of a turnkey crab, the one thing in the upturned aquarium that a tank does not stop.
+    <description>A heavy iron key, as long as a hand, with a ring bow and a bit like a little castle, with old teeth marks on the bow. It came out of a turnkey dimetrodon's jaws, the one thing in the upturned aquarium that a tank does not stop.
 
 Brought down to the upturned aquarium (it comes round again) and used beside one of the dry tanks, it opens the little painted door on the tank's back wall, which a painted door should not do. What is behind it has been waiting a long time.</description>
     <thingClass>ThingWithComps</thingClass>
@@ -17300,7 +17300,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DryTank</defName>
     <label>dry tank</label>
-    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall, with a little painted door in it. A label on the glass in no language. Nobody is in it, that you can see.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.\n\nAnd a diver with their back to the glass is an exhibit, and exhibits are not food: nothing in the aquarium will turn on them there, except the turnkey crab, which has the key.\n\nThe turnkey's key, if a diver has it, opens the painted door.</description>
+    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall, with a little painted door in it. A label on the glass in no language. Nobody is in it, that you can see.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.\n\nAnd a diver with their back to the glass is an exhibit, and exhibits are not food: nothing in the aquarium will turn on them there, except the turnkey dimetrodon, which has the key.\n\nThe turnkey's key, if a diver has it, opens the painted door.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DryTank</texPath>
       <graphicClass>Graphic_Random</graphicClass>

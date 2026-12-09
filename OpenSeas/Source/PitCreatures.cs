@@ -482,8 +482,8 @@ namespace OpenSeas
                 case "Fish_Pit_Gawper": return i == 0 ? "mouth" : "eyes";
                 case "Fish_Pit_GlassLicker": return i == 0 ? "sucker" : "fins";
                 case "Fish_Pit_Docent": return i == 0 ? "mouth" : "sash";
-                case "Fish_Pit_TankJelly": return i == 0 ? "arms" : "bell";
-                case "Fish_Pit_Turnkey": return i == 0 ? "claws" : "legs";
+                case "Fish_Pit_TankJelly": return i == 0 ? "talons" : "beak";
+                case "Fish_Pit_Turnkey": return i == 0 ? "jaws" : "claws";
                 case "Fish_Pit_Snorer": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_CuratorRay": return i == 0 ? "barb" : "wings";
                 case "Fish_Pit_Tagfish": return i == 0 ? "mouthparts" : "legs";
