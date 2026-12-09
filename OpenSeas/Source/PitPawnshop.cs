@@ -34,6 +34,10 @@
 //    within JuggleWatch of them, once a dive (juggleSeen), they hang together like the sign over the door, and then they
 //    juggle: round and round each other, gold in the dark. Every diver within JuggleWatch gets JuggleJoy recreation and
 //    OS_PitThought_Juggled (+2), and anything hunting within JuggleWatch stops to watch, stunned for JuggleStun ticks.
+//  - IN PAWN (round 967). A ticket crab that comes within TicketReach of something hunting a diver (a diver within
+//    TicketDanger of it), once a dive each crab (ticketUsed), tucks itself under it as under the string of a pledge, and
+//    the hunter is in pawn: it stops hunting and goes, ticketed, to wait at the counter nearest to it, as pledges wait to
+//    be redeemed. It may take up the hunt again later, as anything here may; not yet.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -55,6 +59,8 @@ namespace OpenSeas
         public const string JellyDef = "Fish_Pit_ThreeBallJelly";
         public const float JuggleReach = 4f, JuggleWatch = 8f, JuggleJoy = 0.25f;
         public const int JuggleBalls = 3, JuggleStun = 600;
+        public const string TicketDef = "Fish_Pit_TicketCrab";
+        public const float TicketReach = 2.5f, TicketDanger = 8f;
         public const string TallowDef = "Fish_Pit_TallowCuttle";
         public const float TallowReach = 2f;
         public const int CoinsMin = 8, CoinsMax = 25;
@@ -121,6 +127,7 @@ namespace OpenSeas
             LedgerSnails(map, mem);
             CandleEnds(map, mem);
             if (!mem.juggleSeen) ThreeBalls(map, mem);
+            InPawn(map, mem, counters);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.redeemedBy.Contains(p.thingIDNumber)) continue;
@@ -209,6 +216,47 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_WhatBecame");
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
                 Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- in pawn (round 967)
+        static void InPawn(Map map, PitMapMemory mem, List<Thing> counters)
+        {
+            List<Pawn> crabs = PitLido.Alive(map, TicketDef);
+            if (crabs.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in crabs)
+            {
+                if (mem.ticketUsed.Contains(c.thingIDNumber) || Hunting(c)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn h = null, d = null;
+                foreach (Pawn a in hunters)
+                {
+                    if (!a.Spawned || !Hunting(a) || !a.Position.InHorDistOf(c.Position, TicketReach)) continue;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(a.Position, TicketDanger)) { d = p; break; }
+                    if (d != null) { h = a; break; }
+                }
+                if (h == null) continue;
+                mem.ticketUsed.Add(c.thingIDNumber);
+                try
+                {
+                    h.MentalState.RecoverFromState();
+                    Thing best = null;
+                    float bd = float.MaxValue;
+                    foreach (Thing t in counters) { float dd = t.Position.DistanceToSquared(h.Position); if (dd < bd) { bd = dd; best = t; } }
+                    IntVec3 go;
+                    Thing at = best;
+                    if (at != null && h.jobs != null && CellFinder.TryFindRandomCellNear(at.Position, map, 3, x => x.Standable(map) && !at.OccupiedRect().Contains(x), out go))
+                        h.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, go), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.InPawn: " + e, 81224247); } catch { } }
+                MoteMaker.ThrowText(h.DrawPos, map, "*PLEDGED*", 5f);
+                Messages.Message("A ticket crab in the drowned pawnshop got under what was hunting " + d.LabelShort + " and tucked itself there, as a ticket is tied on under the string of a pledge, and the thing was in pawn: it left off the hunt and went, ticketed, to wait at the counter, as pledges wait to be redeemed.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
