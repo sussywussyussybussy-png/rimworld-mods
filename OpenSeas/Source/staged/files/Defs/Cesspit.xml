@@ -11230,7 +11230,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_QuiffCuttle</defName>
     <label>quiff cuttle</label>
-    <description>A glossy black cuttlefish with grey stripes swept back along its body like a head of hair combed into a quiff, that comes out at night in the drowned barber's shop and admires itself in the mirrors.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <description>A glossy black cuttlefish with grey stripes swept back along its body like a head of hair combed into a quiff, that comes out at night in the drowned barber's shop and admires itself in the mirrors. It will comb a fresh haircut into a quiff like its own, if it likes the look of it.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QuiffCuttle</texPath>
     </graphicData>
@@ -18824,6 +18824,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>a hot towel</label>
         <description>The hot-towel whale settled over the chairs of the drowned barber's shop like a hot towel over a face, and I lay back with my eyes shut under the steam and felt every ache go out of me.</description>
         <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LookingSharp</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looking sharp</label>
+        <description>A cuttlefish combed my hair up into a quiff like its own in the mirrors of the drowned barber's shop, and we admired ourselves together, a hundred times over. I look sharp.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

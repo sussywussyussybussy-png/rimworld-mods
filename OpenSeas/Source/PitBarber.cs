@@ -25,6 +25,10 @@
 //    it settles over the shop like a hot towel over a face: every diver within TowelReach gets TowelRest rest and
 //    OS_PitThought_HotTowel (+3), and every hunter on the layer has its hunt end (RecoverFromState) and dozes off
 //    under the steam (stunned TowelStun). ErrorOnce 81224197.
+//  - THE QUIFF (round 885). At night a diver who has had their haircut this dive and comes within QuiffReach of a quiff
+//    cuttle, once a dive (quiffed), is shown in the mirrors how to wear it: the cuttle combs it up into a quiff like its
+//    own, which counts as a style had (Style 12, "The Quiff", PitLog.stylesCut), and their hair is restyled again.
+//    OS_PitThought_LookingSharp (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -49,6 +53,9 @@ namespace OpenSeas
         public const int SlipStun = 180;
         public const float TowelReach = 6f, TowelRest = 0.4f;
         public const int TowelStun = 900;
+        public const string CuttleDef = "Fish_Pit_QuiffCuttle";
+        public const float QuiffReach = 2f;
+        public const int QuiffStyle = 12;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -83,6 +90,7 @@ namespace OpenSeas
             Strop(map, mem);
             Lather(map, mem);
             if (!mem.towelled) HotTowel(map, mem);
+            Quiff(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
@@ -99,6 +107,31 @@ namespace OpenSeas
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
                 Haircut(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the quiff (round 885)
+        static void Quiff(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || !mem.cutFor.Contains(id) || mem.quiffed.Contains(id)) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, QuiffReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.quiffed.Add(id);
+                PitLog log = PitLog.Get;
+                string q = Style(QuiffStyle);
+                bool isNew = log != null && !log.stylesCut.Contains(q);
+                if (isNew) log.stylesCut.Add(q);
+                Restyle(p);
+                PitThoughts.Give(p, "OS_PitThought_LookingSharp");
+                MoteMaker.ThrowText(c.DrawPos, map, "*looking sharp*", 4f);
+                Messages.Message("A quiff cuttle came up beside " + p.LabelShort + " at the mirrors of the drowned barber's shop, in the dark, and looked at their new haircut, and at itself, and at their haircut again, and then with the tips of its arms combed it all up and back into a great glossy quiff exactly like its own, and they both turned their heads this way and that in the glass, a hundred of them, admiring." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

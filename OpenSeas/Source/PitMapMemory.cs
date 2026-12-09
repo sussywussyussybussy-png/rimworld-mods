@@ -193,6 +193,7 @@ namespace OpenSeas
         public List<int> latherFor = new List<int>();                           // round 883: divers a lather crab has lathered, this dive
         public List<int> lathered = new List<int>();                            // round 883: divers still lathered (until a hunter slides off)
         public bool towelled;                                                   // round 884: the hot-towel whale has settled, this dive
+        public List<int> quiffed = new List<int>();                             // round 885: divers a quiff cuttle has combed a quiff for, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -654,6 +655,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lathered, "osLathered", LookMode.Value);
             if (lathered == null) lathered = new List<int>();
             Scribe_Values.Look(ref towelled, "osTowelled", false);
+            Scribe_Collections.Look(ref quiffed, "osQuiffed", LookMode.Value);
+            if (quiffed == null) quiffed = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();
