@@ -27,6 +27,10 @@
 //    TowelLooks looks reaches in and slides a towel out from under it, once a dive (towelTaken): StirOdds of the time
 //    it stirs, and wakes, as above; otherwise they have a warm towel (OS_PitWarmTowel), still warm, that stays warm.
 //    Used at home (CompUseEffect_PitWarmTowel) it takes away hypothermia and is "wrapped in a warm towel" (+4).
+//  - A SERVICE WASH (round 787). A diver who stays WashLooks looks at a machine already opened (the sock out), with
+//    WashCost silver in their pack, feeds it the coins and puts their clothes through, once a dive each (washed):
+//    everything they wear comes out whole and clean (hit points back to full, and no longer worn by a corpse), and
+//    they are "fresh from the wash" (+3).
 //  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
 //    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
 //    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
@@ -47,6 +51,7 @@ namespace OpenSeas
         public const int WakeLooks = 2, TowelLooks = 3;
         public const float StirOdds = 0.3f;
         public const string TowelDef = "OS_PitWarmTowel";
+        public const int WashLooks = 3, WashCost = 5;
         public const string RayDef = "Fish_Pit_IroningRay";
         public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
         public const int SpinEvery = 3, SpinStun = 180;
@@ -91,7 +96,7 @@ namespace OpenSeas
             {
                 if (p.Downed) continue;
                 Thing m = Shut(machines, p.Position, mem);
-                if (m == null) { mem.machineNear.Remove(p.thingIDNumber); continue; }
+                if (m == null) { mem.machineNear.Remove(p.thingIDNumber); Wash(p, machines, map, mem); continue; }
                 int n;
                 mem.machineNear.TryGetValue(p.thingIDNumber, out n);
                 mem.machineNear[p.thingIDNumber] = ++n;
@@ -137,6 +142,61 @@ namespace OpenSeas
             Thing mini = dd.Minifiable ? MinifyUtility.MakeMinified(d) : d;
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("A sock drawer", "The colony's first pair of socks, found one sock at a time, dives apart, in the drowned launderette. And when " + p.LabelShort + " shut the machine there was a little chest of drawers on the folding table that had not been there before, painted white, with a paper label on the top drawer in careful handwriting: PAIRS.\n\n" + p.LabelShort + " has it. At home it keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- a service wash (round 787)
+        static void Wash(Pawn p, List<Thing> machines, Map map, PitMapMemory mem)
+        {
+            if (mem.washed.Contains(p.thingIDNumber)) return;
+            Thing m = null;
+            for (int i = 0; i < machines.Count; i++)
+                if (mem.machinesOpened.Contains(machines[i].thingIDNumber) && machines[i].Position.InHorDistOf(p.Position, Reach)) { m = machines[i]; break; }
+            if (m == null || Silver(p) < WashCost) { mem.washNear.Remove(p.thingIDNumber); return; }
+            int n;
+            mem.washNear.TryGetValue(p.thingIDNumber, out n);
+            mem.washNear[p.thingIDNumber] = ++n;
+            if (n < WashLooks) { MoteMaker.ThrowText(m.DrawPos, map, "*clink*", 2f); return; }
+            mem.washNear.Remove(p.thingIDNumber);
+            mem.washed.Add(p.thingIDNumber);
+            Pay(p, WashCost);
+            int clean = 0;
+            if (p.apparel != null)
+                foreach (Apparel a in p.apparel.WornApparel)
+                {
+                    if (a.def.useHitPoints) a.HitPoints = a.MaxHitPoints;
+                    if (a.WornByCorpse) { Untaint(a); clean++; }
+                }
+            PitThoughts.Give(p, "OS_PitThought_FreshWash");
+            MoteMaker.ThrowText(m.DrawPos, map, "*slosh, spin, ding*", 3f);
+            Messages.Message(p.LabelShort + " has fed " + WashCost + " silver into a washing machine in the drowned launderette and put everything through a service wash. It all came out whole, clean and warm" + (clean > 0 ? ", and smelling of nothing at all, not even of the dead" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static int Silver(Pawn p)
+        {
+            if (p.inventory == null) return 0;
+            int n = 0;
+            ThingOwner held = p.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++) if (held[i].def == ThingDefOf.Silver) n += held[i].stackCount;
+            return n;
+        }
+
+        static void Pay(Pawn p, int cost)
+        {
+            ThingOwner held = p.inventory.innerContainer;
+            for (int i = held.Count - 1; i >= 0 && cost > 0; i--)
+            {
+                Thing t = held[i];
+                if (t.def != ThingDefOf.Silver) continue;
+                int take = Math.Min(cost, t.stackCount);
+                t.SplitOff(take).Destroy();
+                cost -= take;
+            }
+        }
+
+        static void Untaint(Apparel a)
+        {
+            System.Reflection.FieldInfo f = typeof(Apparel).GetField("wornByCorpseInt", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+            if (f != null) f.SetValue(a, false);
         }
 
         // ---------------------------------------------------------------- the spin cycle (round 783)

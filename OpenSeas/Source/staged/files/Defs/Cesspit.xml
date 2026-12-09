@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_FreshWash</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fresh from the wash</label>
+        <description>I put a few coins in a washing machine at the bottom of the sea and everything I had on came out clean and whole and warm. I've never been so clean in a cesspit. I didn't think it was possible.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WarmTowel</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -14271,7 +14283,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_WashingMachine</defName>
     <label>washing machine</label>
-    <description>A launderette washing machine, white enamel gone yellow, with a round glass door like a porthole and the light still on inside, still turning, forever, warm to the touch, something going round and round behind the glass.\n\nA diver who stands at one a moment opens it, and there is a sock inside. Only ever one. Every three hours all the machines spin at once, and anything near them is thrown off its feet.</description>
+    <description>A launderette washing machine, white enamel gone yellow, with a round glass door like a porthole and the light still on inside, still turning, forever, warm to the touch, something going round and round behind the glass.\n\nA diver who stands at one a moment opens it, and there is a sock inside. Only ever one. Every three hours all the machines spin at once, and anything near them is thrown off its feet. Once the sock is out, a diver with five silver on them can stand at it and have a service wash: their clothes come out whole and clean.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/WashingMachine</texPath>
       <graphicClass>Graphic_Random</graphicClass>

@@ -164,7 +164,7 @@ What it means for the build:
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
     **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift; 786 a warm towel from under the seal). After it **the drowned school** (790: rows of little desks, a blackboard that
+    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer; 785 a pair given as a gift; 786 a warm towel from under the seal; 787 a service wash). After it **the drowned school** (790: rows of little desks, a blackboard that
     writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
@@ -782,6 +782,7 @@ What it means for the build:
 - For the launderette: give a pair of socks to a colonist as a gift (a good opinion of the giver)
 - For the launderette: a sock given to a colonist who is sad lifts them out of a minor break
 - For the launderette: a towel rail at home that keeps every warm towel warm and dries a wet colonist who walks past
+- For the launderette: a load that comes out someone else's: a stranger's coat, too big, with a letter in the pocket
 
 ## Done
 
@@ -2176,3 +2177,6 @@ A pair for you: every four days, between seven and ten in the morning, someone a
 ### Round 786, a warm towel
 A warm towel: a diver who stays warm beside the sleeping dryer seal (within 6 cells but not 2.5) for three checks reaches in and slides a towel out from under it, once a dive. Three times in ten the seal stirs and wakes, as if they had gone too close; otherwise they have a warm towel (`OS_PitWarmTowel`, new icon, steaming; stacks to 5), put in their inventory.
 Used at home (CompUseEffect_PitWarmTowel, "Wrap up in the warm towel") it takes away hypothermia and the colonist is "wrapped in a warm towel" (+4). PitMapMemory.towelTaken, towelNear. The seal's description hints at it. ErrorOnce 81224159.
+
+### Round 787, a service wash
+A service wash: a diver with five silver in their pack who stays three checks at a washing machine already opened (its sock out) feeds it the coins ("*clink*") and puts their clothes through, once a dive each: everything they wear is mended to full hit points and, if it was worn by a corpse, is no longer (the private flag is cleared by reflection, so it is safe if a version renames it), and they are "fresh from the wash" (+3, "*slosh, spin, ding*"). PitMapMemory.washed, washNear. The machine's description says so.
