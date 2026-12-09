@@ -1,8 +1,8 @@
 // THE DROWNED OBSERVATORY (round 670), a stratum below the unbottom. A great round hall under a dome that opens on
 // nothing, brass telescopes everywhere (OS_PitFeature_Telescope), all pointing down at the floor: dark slate set with
-// points of light in patterns, a night sky seen from above. By day lensfish look through the lenses, orrery crabs walk
-// with planets in their shells and a chart ray lies spotted like a star map; at night comet eels cross, moon snails
-// wax and wane, and the eclipse shark hunts (the night roster). Every 250 ticks on a cesspit layer, from PitHunt:
+// points of light in patterns, a night sky seen from above. By day lens copepods look through the lenses, orrery brittle stars walk
+// with planets on their arms and a chart wobbegong lies spotted like a star map; at night comet flying fish cross, moon abalones
+// wax and wane, and the eclipse sea lion hunts (the night roster). Every 250 ticks on a cesspit layer, from PitHunt:
 //  - CHARTING. At night (the lights in the floor are brighter then), a diver with their eye to a telescope (within a
 //    step and a half of one) four looks running (PitMapMemory.gazing) charts a constellation in the floor: one the
 //    colony has not charted before, from twelve (PitLog.charted), named in a message ("the Kettle, 3 of 12"); a good
@@ -19,20 +19,20 @@
 //    lens; with steel it makes a star lamp (OS_PitStarLamp, Building_PitStarLamp). At night the lamp throws the
 //    observatory's lights onto the ceiling of its room and colonists asleep there sleep under the drowned stars (+2,
 //    +4 with six constellations charted, +6 with all twelve). Not outdoors. Behind the bar unlock like the others.
-//  - THE ECLIPSE (round 674). An eclipse shark within ten cells of a telescope puts the floor's lights out: no charting
+//  - THE ECLIPSE (round 674). An eclipse sea lion within ten cells of a telescope puts the floor's lights out: no charting
 //    near it ("*the lights go out*", a message the first time, toldEclipse). But the first diver ever to finish their
 //    looks in the dark charts the thirteenth constellation, the Shark's Shadow, seen at no other time: a letter, a
 //    great deal of Intellectual, and its chart. It does not count among the twelve (Charted()).
 //  - DINING UNDER THE DROWNED STARS (round 675, Dining, from SushiBar's review): a star lamp in the bar's room at night,
 //    and three or more different star charts set out within the bar's reach, each add to the stars; both, a planetarium.
-//  - A WISH ON A COMET (round 676, Comet). At night, once a dive, the first diver to see a comet eel go by makes a
+//  - A WISH ON A COMET (round 676, Comet). At night, once a dive, the first diver to see a comet flying fish go by makes a
 //    wish: what the colony needs most (PitWishes.Choose), coming true at home two times in three (PitWishes.Come).
 //    "wished on a comet" (+3 for a day) either way. Kept in PitMapMemory.cometWished.
-//  - THE DROWNED MOON (round 677, MoonDay/Phase/Full). The moon snails wax and wane through each quadrum (new on the
+//  - THE DROWNED MOON (round 677, MoonDay/Phase/Full). The moon abalones wax and wane through each quadrum (new on the
 //    first and last days, full on the middle three). At full moon, charting at night takes one look fewer. A moon
 //    snail's shell (OS_PitMoonShell, CompPitMoonShell) shows the phase in its label and days to full: a calendar.
-//  - THE DAY LIFE (round 678). A lensfish within three cells of a telescope magnifies the floor by day, so a diver
-//    there can chart ("*magnified*"; toldLens). A chart ray lying still is spotted like a star map: the first diver of
+//  - THE DAY LIFE (round 678). A lens copepod within three cells of a telescope magnifies the floor by day, so a diver
+//    there can chart ("*magnified*"; toldLens). A chart wobbegong lying still is spotted like a star map: the first diver of
 //    a dive to stand over one by day copies it, a star chart of a constellation already known (Ray; rayCopied).
 //  - THE WHOLE DROWNED SKY (round 679, Whole). Charting the twelfth: every telescope swings up, the dome opens on
 //    lights far above, a letter; every colonist everywhere "the drowned sky is mapped" (+4, five days); and the great
@@ -62,7 +62,7 @@ namespace OpenSeas
             try { Comet(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish on a comet: " + e, 81224067); }
             try { Ray(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chart ray's spots: " + e, 81224068); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chart wobbegong's spots: " + e, 81224068); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScopeDef);
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
@@ -71,7 +71,7 @@ namespace OpenSeas
             FishPawn astro = Astronomer(map);
             bool lit = night || astro != null;
             int looks = astro != null ? AstroLooks : Looks;
-            if (night && Full(map) && looks > 1) looks--;           // round 677: the moon snails glow full
+            if (night && Full(map) && looks > 1) looks--;           // round 677: the moon abalones glow full
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.charting.Contains(p.thingIDNumber)) continue;
@@ -85,7 +85,7 @@ namespace OpenSeas
                     if (!mem.toldLens)
                     {
                         mem.toldLens = true;
-                        Messages.Message("A lensfish has come to hang in the water at the end of the telescope " + p.LabelShort + " is looking through, as lensfish do, and through the two of them the faint lights of the floor are big enough to chart, even by day.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                        Messages.Message("A lens copepod has come to hang in the water at the end of the telescope " + p.LabelShort + " is looking through, its two great lens eyes in line with it, as lens copepods do, and through the two of them the faint lights of the floor are big enough to chart, even by day.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
                 }
                 else if (!lit)
@@ -104,7 +104,7 @@ namespace OpenSeas
                     if (!mem.toldEclipse)
                     {
                         mem.toldEclipse = true;
-                        Messages.Message("Something black is passing over the floor of the drowned observatory, and the lights in it are going out under it: an eclipse shark. Nothing can be charted while it is near.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                        Messages.Message("Something black is passing over the floor of the drowned observatory, and the lights in it are going out under it: an eclipse sea lion. Nothing can be charted while it is near.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     }
                     continue;
                 }
@@ -120,9 +120,9 @@ namespace OpenSeas
             }
         }
 
-        // THE DROWNED MOON (round 677). The moon snails wax and wane together through each quadrum: new on its first and
+        // THE DROWNED MOON (round 677). The moon abalones wax and wane together through each quadrum: new on its first and
         // last days, full on the middle three. At full moon they glow so brightly that the floor is easy to read at
-        // night, and a constellation takes one look fewer. A moon snail's shell (OS_PitMoonShell, PitKeepsakes) goes
+        // night, and a constellation takes one look fewer. A moon abalone's shell (OS_PitMoonShell, PitKeepsakes) goes
         // on waxing and waning with them wherever it is, and says so: a calendar of the drowned moon.
         public const string MoonShellDef = "OS_PitMoonShell";
 
@@ -148,7 +148,7 @@ namespace OpenSeas
             return d < 6 ? 6 - d : d <= 8 ? 0 : 15 - d + 6;
         }
 
-        // A WISH ON A COMET (round 676): at night, the first time in a dive that a diver sees a comet eel go by (within
+        // A WISH ON A COMET (round 676): at night, the first time in a dive that a diver sees a comet flying fish go by (within
         // CometSight, in sight; one chance in four each look), they make a wish, for what the colony needs most
         // (PitWishes.Choose), and it comes true at home (PitWishes.Come), two times in three. Either way, the wish.
         public const string CometDef = "Fish_Pit_CometEel";
@@ -179,10 +179,10 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_CometWish");
             MoteMaker.ThrowText(comet.DrawPos, comet.Map, "*whoosh*", 3f);
             MoteMaker.ThrowText(p.DrawPos, p.Map, "*makes a wish*", 3f);
-            string head = "A comet eel went by over the floor of the drowned observatory, white and fast, its blue bands streaming out behind it like a tail, and " + p.LabelShort + " shut their eyes and made a wish on it: " + PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\n\n";
+            string head = "A comet flying fish went by over the floor of the drowned observatory, white and fast, skimming, its long blue-banded fins spread and its wake streaming out behind it like a tail, and " + p.LabelShort + " shut their eyes and made a wish on it: " + PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\n\n";
             if (home == null || !Rand.Chance(CometTrue))
             {
-                Find.LetterStack.ReceiveLetter("A wish on a comet", head + "It was only an eel. But it was a very fine one, and " + p.LabelShort + " is glad to have seen it.", LetterDefOf.NeutralEvent, new LookTargets(p));
+                Find.LetterStack.ReceiveLetter("A wish on a comet", head + "It was only a flying fish. But it was a very fine one, and " + p.LabelShort + " is glad to have seen it.", LetterDefOf.NeutralEvent, new LookTargets(p));
                 return;
             }
             Find.LetterStack.ReceiveLetter("A wish on a comet", head + PitWishes.Come(home, kind), LetterDefOf.PositiveEvent, new LookTargets(p));
@@ -245,9 +245,9 @@ namespace OpenSeas
             return stars;
         }
 
-        // THE ECLIPSE (round 674): an eclipse shark within EclipseRange of the telescope blots out the floor's lights.
+        // THE ECLIPSE (round 674): an eclipse sea lion within EclipseRange of the telescope blots out the floor's lights.
         // The first time anyone keeps looking through one, they see what only shows in the dark: a thirteenth
-        // constellation, made of the few lights the shark's shadow does not cover. Charted once, ever (it does not count
+        // constellation, made of the few lights the sea lion's shadow does not cover. Charted once, ever (it does not count
         // among the twelve); after that, an eclipse only stops the charting.
         public const string EclipseDef = "Fish_Pit_EclipseShark", Hidden = "the Shark's Shadow";
         public const float EclipseRange = 10f, HiddenXp = 4000f;
@@ -279,13 +279,13 @@ namespace OpenSeas
             if (log != null) log.charted.Add(Hidden);
             PitThoughts.Give(p, "OS_PitThought_Charted");
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Hidden + "*", 5f);
-            Find.LetterStack.ReceiveLetter("A thirteenth constellation", "An eclipse shark passed over the floor of the drowned observatory, and every light in it went out but a few, and " + p.LabelShort + " kept looking anyway. The few that were left made a shape: a shark, swimming, drawn in the only stars its own shadow does not cover. It cannot be seen at any other time.\n\n" + p.LabelShort + " has charted " + Hidden + ", the thirteenth constellation, and drawn it out on a sheet to bring home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+            Find.LetterStack.ReceiveLetter("A thirteenth constellation", "An eclipse sea lion passed over the floor of the drowned observatory, and every light in it went out but a few, and " + p.LabelShort + " kept looking anyway. The few that were left made a shape, drawn in the only stars its own shadow does not cover: a long dark fish, swimming, the one the old charts call the Shark's Shadow. It cannot be seen at any other time.\n\n" + p.LabelShort + " has charted " + Hidden + ", the thirteenth constellation, and drawn it out on a sheet to bring home.", LetterDefOf.PositiveEvent, new LookTargets(p));
             try { Drop(Hidden, p.Position, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shark's shadow: " + e, 81224065); }
         }
 
-        // THE DAY LIFE (round 678). A lensfish within LensReach of a telescope by day magnifies the floor through it, so
-        // the diver there can chart (a message the first time, toldLens). And a chart ray lying still is spotted like a
+        // THE DAY LIFE (round 678). A lens copepod within LensReach of a telescope by day magnifies the floor through it, so
+        // the diver there can chart (a message the first time, toldLens). And a chart wobbegong lying still is spotted like a
         // star map: the first diver of the dive to stand over one by day copies its spots into a star chart of a
         // constellation the colony already knows (or a nameless one, before any are charted); once a dive (rayCopied).
         public const string LensDef = "Fish_Pit_Lensfish", RayDef = "Fish_Pit_ChartRay";
@@ -315,7 +315,7 @@ namespace OpenSeas
                 if (Known(Hidden)) known.Add(Hidden);
                 string name = known.Count > 0 ? known[Rand.Range(0, known.Count)] : null;
                 MoteMaker.ThrowText(ray.DrawPos, map, "*holds still*", 3f);
-                Messages.Message(p.LabelShort + " has found a chart ray lying still on the floor of the drowned observatory, its back spotted like a star map, and has copied the spots onto a sheet before it moved: " + (name != null ? "it is " + name + ", the very same, spot for spot." : "a constellation nobody has charted yet, and no name to give it.") + " A star chart, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has found a chart wobbegong lying still on the floor of the drowned observatory, its flat back spotted like a star map, and has copied the spots onto a sheet before it moved: " + (name != null ? "it is " + name + ", the very same, spot for spot." : "a constellation nobody has charted yet, and no name to give it.") + " A star chart, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 if (name != null) Drop(name, p.Position, map);
                 else
                 {
@@ -364,7 +364,7 @@ namespace OpenSeas
             MoteMaker.ThrowText(astro.DrawPos, map, "*points*", 3f);
             if (mem.toldAstronomer) return;
             mem.toldAstronomer = true;
-            Find.LetterStack.ReceiveLetter("The astronomer points", "While " + p.LabelShort + " had their eye to a telescope in the drowned observatory, the astronomer came: a vast grey squid, glowing faintly all over" + (night ? "" : ", bright enough to light the floor in the middle of the day") + ". It leaned one long arm over " + p.LabelShort + "'s shoulder, very gently, and pointed down the telescope, at a shape in the lights.\n\nWhile the astronomer is on the layer, its light shows the floor by day as well as by night, and it helps: a constellation takes two looks to chart instead of four.", LetterDefOf.PositiveEvent, new LookTargets(p));
+            Find.LetterStack.ReceiveLetter("The astronomer points", "While " + p.LabelShort + " had their eye to a telescope in the drowned observatory, the astronomer came: a vast old grey narwhal, mottled pale like a night sky and glowing faintly all over" + (night ? "" : ", bright enough to light the floor in the middle of the day") + ". It laid its long spiralled tusk over " + p.LabelShort + "'s shoulder, very gently, and pointed down the telescope, at a shape in the lights.\n\nWhile the astronomer is on the layer, its light shows the floor by day as well as by night, and it helps: a constellation takes two looks to chart instead of four.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         static void Chart(Pawn p, Thing scope, Map map)
@@ -464,7 +464,7 @@ namespace OpenSeas
         }
     }
 
-    // a moon snail's shell, waxing and waning with the drowned moon (round 677)
+    // a moon abalone's shell, waxing and waning with the drowned moon (round 677)
     public class CompPitMoonShell : ThingComp
     {
         public override string TransformLabel(string label) { return label + " (" + PitStars.Phase(parent.MapHeld) + ")"; }

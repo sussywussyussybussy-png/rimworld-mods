@@ -9417,8 +9417,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Lensfish</defName>
-    <label>lensfish</label>
-    <description>A pale grey, almost clear fish with round glassy eyes, that hangs in front of the drowned observatory's lenses by day, looking through them, as if it were learning.\n\nFound nowhere but the cesspit. Delicate and clear; it tastes faintly of brass polish. Found nowhere but the drowned observatory, below the unbottom.</description>
+    <label>lens copepod</label>
+    <description>A copepod the size of a thumbnail, clear as glass, with two great round lenses set in the front of its head like the ends of a pair of field glasses, and a speck of red far back behind each, that hangs in front of the drowned observatory's lenses by day, looking through them, as if it were learning. They come in clouds; hurt one and the whole cloud scatters.\n\nFound nowhere but the cesspit. Delicate and clear; it tastes faintly of brass polish. Found nowhere but the drowned observatory, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lensfish</texPath>
     </graphicData>
@@ -9429,8 +9429,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrreryCrab</defName>
-    <label>orrery crab</label>
-    <description>A dark blue crab that carries little round coloured knobs set in its shell, pink, violet, yellow, blue, which the astronomers swear move, very slowly, round the middle of it like planets round a sun. It walks the drowned observatory's floor by day, very carefully.\n\nFound nowhere but the cesspit. Sweet and rich; the planets are not for eating. Found nowhere but the drowned observatory, below the unbottom.</description>
+    <label>orrery brittle star</label>
+    <description>A brittle star with a round dark blue disc in the middle like a little sun and five long thin arms, each tipped with a round coloured knob, pink, violet, yellow, blue and green, which it turns slowly round itself as it goes, like planets round a sun. It walks the drowned observatory's floor by day, very carefully, arm over arm. Take hold of an arm and it lets it go, planet and all.\n\nFound nowhere but the cesspit. Sweet and rich; the planets are not for eating. Found nowhere but the drowned observatory, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrreryCrab</texPath>
     </graphicData>
@@ -9441,8 +9441,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChartRay</defName>
-    <label>chart ray</label>
-    <description>A broad ray, deep night blue on its back and spotted with small white points in patterns, that lies flat on the drowned observatory's floor by day so still that the astronomers once copied the patterns down as stars.\n\nFound nowhere but the cesspit. Dark and tender; it is said to taste of a clear night. Found nowhere but the drowned observatory, below the unbottom.</description>
+    <label>chart wobbegong</label>
+    <description>A carpet shark as flat as a rug, with a broad flat head and a wide mouth, deep night blue on its back and spotted with small white points in patterns, that lies flat on the drowned observatory's floor by day so still that the astronomers once copied the patterns down as stars. Tread on it and it bites, and does not let go.\n\nFound nowhere but the cesspit. Dark and tender; it is said to taste of a clear night. Found nowhere but the drowned observatory, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChartRay</texPath>
     </graphicData>
@@ -9453,8 +9453,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CometEel</defName>
-    <label>comet eel</label>
-    <description>A long white eel banded with pale blue down its length, that crosses the drowned observatory at night, fast, from one side of the dark to the other, once, and is gone.\n\nFound nowhere but the cesspit. Clean and cold; it goes down like a shooting star. Found nowhere but the drowned observatory, below the unbottom.</description>
+    <label>comet flying fish</label>
+    <description>A white flying fish banded with pale blue, its long fins spread like wings and its tail streaming, that crosses the drowned observatory at night, fast, skimming from one side of the dark to the other, once, and is gone. It will not let a diver near.\n\nFound nowhere but the cesspit. Clean and cold; it goes down like a shooting star. Found nowhere but the drowned observatory, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CometEel</texPath>
     </graphicData>
@@ -9465,8 +9465,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EclipseShark</defName>
-    <label>eclipse shark</label>
-    <description>A shark black as the gap between stars, only its belly pale, that slides across the drowned observatory at night and puts out the lights in the floor as it passes over them. It hunts divers.\n\nFound nowhere but the cesspit. Dark, firm and strong; eat it with the lights on. Found nowhere but the drowned observatory, below the unbottom.</description>
+    <label>eclipse sea lion</label>
+    <description>A great sea lion black as the gap between stars, only its belly pale, that slides across the drowned observatory at night and puts out the lights in the floor as it passes over them. It hunts divers, and its bite is cold right through, as cold as the dark it came out of.\n\nFound nowhere but the cesspit. Dark, firm and strong; eat it with the lights on. Found nowhere but the drowned observatory, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EclipseShark</texPath>
     </graphicData>
@@ -9477,8 +9477,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MoonSnail</defName>
-    <label>moon snail</label>
-    <description>A snail with a round shell pale as the moon, faintly glowing, that crawls the drowned observatory's floor at night, waxing and waning: some nights it hardly shines at all.\n\nFound nowhere but the cesspit. Rich and pale; best when it is full. Found nowhere but the drowned observatory, below the unbottom.</description>
+    <label>moon abalone</label>
+    <description>An abalone with a round flat shell pale as the moon, lined with mother-of-pearl that glows through the little holes along its rim, that crawls the drowned observatory's floor at night, waxing and waning: its frilled mantle draws over the shell a little more each night, and back, and some nights it hardly shines at all. Touch it and it clamps to the floor, and no diver alive can lift it.\n\nFound nowhere but the cesspit. Rich and pale; best when it is full. Found nowhere but the drowned observatory, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonSnail</texPath>
     </graphicData>
@@ -9490,7 +9490,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Astronomer</defName>
     <label>astronomer</label>
-    <description>A vast old grey squid with great pale eyes and faint lights along its sides, who very rarely comes to the drowned observatory and puts one eye to the biggest telescope, and stays there, hours, perfectly still, looking down.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the drowned observatory, very rarely, below the unbottom.</description>
+    <description>A vast old grey narwhal, mottled all over with pale spots like a night sky and glowing faintly, its long spiralled tusk the length of a diver, who very rarely comes to the drowned observatory and puts one great pale eye to the biggest telescope, and stays there, hours, perfectly still, looking down. It likes company, and will come and look over a diver's shoulder.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the drowned observatory, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Astronomer</texPath>
     </graphicData>
@@ -14922,7 +14922,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitAstronomerEye</defName>
     <label>astronomer's eye</label>
-    <description>The eye of the astronomer, the vast grey squid that looked through the drowned observatory's telescopes: a great clear lens as big as a plate, grey at the rim, that has gone hard as glass. Look through it at a candle and the room fills with little points of light.\n\nSet on a brass stand, it makes a star lamp.</description>
+    <description>The eye of the astronomer, the vast old narwhal that looked through the drowned observatory's telescopes: a great clear lens as big as a plate, grey at the rim, that has gone hard as glass. Look through it at a candle and the room fills with little points of light.\n\nSet on a brass stand, it makes a star lamp.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitAstronomerEye</texPath>
@@ -14943,11 +14943,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
-  <!-- round 677: a moon snail's shell, a calendar of the drowned moon (PitKeepsakes, PitStars) -->
+  <!-- round 677: a moon abalone's shell, a calendar of the drowned moon (PitKeepsakes, PitStars) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitMoonShell</defName>
     <label>moon shell</label>
-    <description>The round pale shell of a moon snail from the drowned observatory, empty, and still glowing: full and white some days, a thin bright crescent others, dark on others still. It goes on waxing and waning with the moon snails down there, wherever it is.\n\nIts label says the phase of the drowned moon, and how long until it is full. At full moon the observatory's floor is bright, and charting it is quicker.</description>
+    <description>The round flat shell of a moon abalone from the drowned observatory, empty, its mother-of-pearl still glowing: full and white some days, a thin bright crescent others, dark on others still. It goes on waxing and waning with the moon abalones down there, wherever it is.\n\nIts label says the phase of the drowned moon, and how long until it is full. At full moon the observatory's floor is bright, and charting it is quicker.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitMoonShell</texPath>

@@ -48,7 +48,7 @@ namespace OpenSeas
                 case "Fish_Pit_HourglassSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.SandDef), 2); break;
                 // round 661: the gold pocket watch the grandfather swallowed long ago, still going
                 // round 673: the astronomer's eye, a great grey lens; with steel, a star lamp
-                // round 677: the moon snail's shell, which goes on waxing and waning
+                // round 677: the moon abalone's shell, which goes on waxing and waning
                 // round 683: the nursemaid's whiskers, a brush that hums her lullaby
                 case "Fish_Pit_Nursemaid": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.WhiskersDef), 1); break;
                 // round 684: the nightlight snail's shell, still glowing

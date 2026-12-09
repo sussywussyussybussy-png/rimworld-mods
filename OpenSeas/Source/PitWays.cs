@@ -92,6 +92,14 @@ namespace OpenSeas
             { "Fish_Pit_CuckooEel", Spines },                // a toadfish's hollow back spines
             { "Fish_Pit_RatchetShark", Numb },               // a mantis shrimp's blow
             { "Fish_Pit_HourglassSnail", Mend },             // a peanut worm's cut closes
+            // the drowned observatory (redesign 7)
+            { "Fish_Pit_Lensfish", Alarm },                  // a cloud of copepods scatters
+            { "Fish_Pit_OrreryCrab", Shed },                 // a brittle star lets an arm go
+            { "Fish_Pit_ChartRay", Grip },                   // a wobbegong does not let go
+            { "Fish_Pit_CometEel", Shy },                    // a flying fish will not let a diver near
+            { "Fish_Pit_EclipseShark", Chill },              // a bite as cold as the dark
+            { "Fish_Pit_MoonSnail", ShellUp },               // an abalone clamps to the floor
+            { "Fish_Pit_Astronomer", Curious },              // a narwhal looks over a diver's shoulder
         };
 
         public static int Of(Thing t)

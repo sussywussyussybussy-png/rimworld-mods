@@ -94,13 +94,20 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - toadfish: cuckoo toadfish (clockworks)
 - mantis shrimp: ratchet mantis (clockworks)
 - peanut worm: hourglass peanut worm (clockworks)
+- copepod: lens copepod (observatory)
+- brittle star: orrery brittle star (observatory)
+- wobbegong: chart wobbegong (observatory; the one shark kind)
+- flying fish: comet flying fish (observatory)
+- sea lion: eclipse sea lion (observatory)
+- abalone: moon abalone (observatory)
+- narwhal: astronomer (observatory)
 
-Fresh kinds still to use (each once to begin with): brittle star, sea pen, sponge, anemone,
-coral polyp, comb jelly (as a chain), abalone, giant clam, mussel, oyster, argonaut, cleaner shrimp, hermit
-crab (as a kind, not a crab), coconut crab, decorator crab, copepod, barnacle, goose barnacle,
+Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
+coral polyp, comb jelly (as a chain), giant clam, mussel, oyster, argonaut, cleaner shrimp, hermit
+crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, goose barnacle,
 feather duster worm, fireworm, arrow worm, lancelet, hagfish, sturgeon, paddlefish,
-pipefish, sea moth, frogfish, batfish, flying fish, mudskipper, pufferfish, boxfish, porcupinefish, guitarfish,
-electric ray (one), stingray (one), wobbegong (one shark kind), sea lion, manatee, narwhal, porpoise, penguin,
+pipefish, sea moth, frogfish, batfish, mudskipper, pufferfish, boxfish, porcupinefish, guitarfish,
+electric ray (one), stingray (one), manatee, porpoise, penguin,
 cormorant, marine iguana, sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly),
 tardigrade (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
 
@@ -117,7 +124,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the lost property office** (redesign 4, 9 Dec): tag hopper, odd-sock nudibranch, clerk shrimp (a pistol shrimp), moth sea butterfly, night porter (a triggerfish; the hunter), pocket-watch scallop, unclaimed walrus (the rare one; claimed, it bellows at dawn instead of blowing)
 - [x] **the drowned bathhouse** (redesign 5, 9 Dec): soapfish (kept: a real soapy fish), loofah star (a cushion star), towel flatworm, steam lungfish, scald barracuda (the hunter), plug sea squirt, bath matron (a hippopotamus; the rare one)
 - [x] **the drowned clockworks** (redesign 6, 9 Dec): cog limpet (a limpet), tick firefly (a sea firefly, an ostracod), pendulum sea lily (a crinoid), cuckoo toadfish, ratchet mantis (a mantis shrimp; the hunter), hourglass peanut worm, grandfather (kept: the clock-faced turtle; the rare one)
-- [ ] **the drowned observatory** (Stars): Lensfish (lensfish), OrreryCrab (orrery crab), ChartRay (chart ray), CometEel (comet eel), EclipseShark (eclipse shark), MoonSnail (moon snail), Astronomer (astronomer)
+- [x] **the drowned observatory** (redesign 7, 9 Dec): lens copepod, orrery brittle star, chart wobbegong (a carpet shark, the one shark kind), comet flying fish, eclipse sea lion (the hunter), moon abalone, astronomer (a narwhal; the rare one)
 - [ ] **the drowned nursery** (Nursery): CradleFry (cradle fry), RattleCrab (rattle crab), MobileJelly (mobile jelly), LullabyEel (lullaby eel), BogeyShark (bogey shark), NightlightSnail (nightlight snail), Nursemaid (nursemaid)
 - [ ] **the sea's post office** (Post): Stampfish (stampfish), FrankingCrab (franking crab), EnvelopeRay (envelope ray), SealingWaxEel (sealing-wax eel), DeadLetterShark (dead-letter shark), InkwellSnail (inkwell snail), Postmaster (postmaster)
 - [ ] **the drowned fairground** (Fair): CandyflossJelly (candyfloss jelly), HooplaCrab (hoopla crab), DodgemRay (dodgem ray), GhostTrainEel (ghost-train eel), BarkerShark (barker shark), MirrorCarp (mirror carp), CalliopeWhale (calliope whale)
