@@ -532,6 +532,13 @@ namespace OpenSeas
             { "Fish_Pit_Lookdown", Dazzle },                 // the mirror side turns full on a diver
             { "Fish_Pit_Glassjaw", Grip },                   // the jaw shuts like a glass trap
             { "Fish_Pit_MirrorStar", ShellUp },              // spines flat: a silver stone no blade will open
+            // redesign 58 (9 Dec): the unbottom (the unbottom wyrm, a hunting sea serpent like the rime serpent, is now an
+            // unbottom gorgonopsid; the rest kept). The gorgonopsid has none: the hunt is its way.
+            { "Fish_Pit_Crownfish", Curious },               // it comes to look at divers, as if they belonged to it
+            { "Fish_Pit_Drifter", Shy },                     // it drifts back down where nobody has followed
+            { "Fish_Pit_Cookiecutter", Leech },              // it twists out a round plug, and is fed
+            { "Fish_Pit_StarlessEel", Grip },                // it bites, and holds
+            { "Fish_Pit_VampireSquid", Ink },                // a cloud of glowing slime, and it is gone
         };
 
         public static int Of(Thing t)

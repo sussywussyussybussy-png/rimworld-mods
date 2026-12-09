@@ -9135,3 +9135,32 @@ def reflection_horned_frog(p, side):
             p.part([(s * 0.06, 0.12), (s * 0.13, 0.22), (s * 0.16, 0.12)], horn, rim=0.008)
             p.eye(s * 0.11, 0.09, 0.024, C('c89030'))
 make('Fish_Pit_Reflection', reflection_horned_frog, 0.6)
+
+# ------------------------------------------------------------------ redesign 58 (9 Dec): the unbottom
+def unbottom_gorgonopsid(p, side):
+    # a gorgonopsid: the sabre-toothed hunter from before the dinosaurs, long and low, a long deep-skulled head with two
+    # great sabre teeth hanging below the jaw, a stiff tail; black, a pale violet crest down the back and a row of
+    # violet lights along each side; heavy stubs
+    black, crest, light, tooth, dark = C('3a3446'), C('b8a0e0'), C('c8a8ff'), C('ece4d0'), C('242030')
+    if side:
+        stubs(p, [(-0.24, 0.16), (0.14, 0.16)], [(-0.18, 0.15), (0.2, 0.15)], dark, (0.05, 0.06))
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.3 - e, 0.13 - e, 0, 80),
+                   lambda e: tube([(-0.32, 0.02), (-0.5, 0.06), (-0.66, 0.1)], [0.07 - e, 0.045 - e, 0.015]),
+                   lambda e: [(0.2, -0.08), (0.38, -0.1), (0.5, -0.06), (0.52, 0.02), (0.4, 0.06), (0.22, 0.08)] if e == 0 else
+                             [(0.21, -0.07), (0.38, -0.09), (0.49, -0.05), (0.51, 0.01), (0.4, 0.05), (0.23, 0.07)]], black,
+               lambda d, p: ([p.dot(x, 0.03 + 0.0 * x, 0.016, light, d) for x in (-0.28, -0.18, -0.08, 0.02, 0.12)],
+                             p.line([(0.3, 0.02), (0.5, 0.0)], dark, 3, d)), rim=0.02)
+        p.line([(0.3, -0.085), (0.16, -0.1), (0.0, -0.105), (-0.16, -0.1), (-0.3, -0.07), (-0.42, -0.02)], crest, 7)
+        p.part([(0.38, 0.03), (0.42, 0.19), (0.47, 0.03)], tooth, rim=0.01)
+        p.eye(0.4, -0.05, 0.016, light)
+    else:
+        stubs(p, [(-0.14, -0.18), (0.14, -0.18), (-0.14, 0.12), (0.14, 0.12)], [], dark, (0.045, 0.035))
+        merged(p, [lambda e: ell(0, -0.04, 0.14 - e, 0.3 - e, 0, 80),
+                   lambda e: tube([(0, -0.3), (0.03, -0.5), (0.0, -0.66)], [0.07 - e, 0.045 - e, 0.015]),
+                   lambda e: ell(0, 0.34, 0.08 - e, 0.17 - e)], black,
+               lambda d, p: [p.dot(s * 0.11, y, 0.016, light, d) for s in (-1, 1) for y in (-0.22, -0.12, -0.02, 0.08)], rim=0.02)
+        p.line([(0, 0.2), (0, -0.04), (0.01, -0.28), (0.02, -0.46)], crest, 7)
+        for s in (-1, 1):
+            p.part([(s * 0.02, 0.44), (s * 0.05, 0.58), (s * 0.08, 0.44)], tooth, rim=0.01)
+            p.eye(s * 0.045, 0.36, 0.016, light)
+make('Fish_Pit_UnbottomWyrm', unbottom_gorgonopsid, 0.75)

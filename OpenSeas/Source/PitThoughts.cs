@@ -1,7 +1,7 @@
 // MOODS FROM THE DEEP (round 568). What divers see and what happens to them down there stays with them a while:
 //  - seen (every 250 ticks, within 15 cells and in sight): the bowhead singing by day (good), the sea sparkling with
 //    firefly squid or glimmer mayflies at night (good), something enormous (awe: the leviathan, the kraken, the colossal
-//    squid, the sperm whale, the star siphonophore, the mourning whale, the megalodon, the unbottom wyrm, the liopleurodon);
+//    squid, the sperm whale, the star siphonophore, the mourning whale, the megalodon, the unbottom gorgonopsid, the liopleurodon);
 //  - giants fighting (PitHunt.Rivals): everyone within 25 cells when it starts;
 //  - ambushed (PitAmbush.Strike, when stunned) and a lamprey drinking from them (PitLamprey) (bad).
 //  - knowing the deep (round 570): once the pit log is half filled in, divers on a layer feel at home there.

@@ -5674,8 +5674,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UnbottomWyrm</defName>
-    <label>unbottom wyrm</label>
-    <description>A black sea wyrm with a pale violet crest and lights along its whole length. At night it rises out of the unbottom, and those who see the lights coming have a little while to be somewhere else.\n\nFound nowhere but the cesspit. The meat is black and tastes of iron and cold; a dish of it is a story.</description>
+    <label>unbottom gorgonopsid</label>
+    <description>A beast from before the dinosaurs, before mammals and reptiles had quite parted ways: as long as a boat, long and low, with a deep-skulled head and two great sabre teeth hanging below its jaw. This one is black, with a pale violet crest down its back and a row of violet lights along each side. At night it rises out of the unbottom, and those who see the lights coming have a little while to be somewhere else.\n\nFound nowhere but the cesspit. The meat is black and tastes of iron and cold; a dish of it is a story.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UnbottomWyrm</texPath>
     </graphicData>

@@ -4793,3 +4793,12 @@ mirror-skinned ray) is now the reflection horned frog: a table-broad frog silver
 with only its eyes showing and rises under a diver, all mouth. It is still the floor's ambusher (PitAmbush: the feeling
 that the floor is looking back; the ambush message now ends "the reflection is all mouth"). The twinfish tend each
 other, the pale sole keeps off, the lookdown flashes its mirror side, the glassjaw's jaw grips.
+
+### Redesign 58 (9 Dec), the unbottom
+
+The unbottom wyrm (a hunting sea serpent like the rime serpent) is now the unbottom gorgonopsid: the sabre-toothed
+hunter from before the dinosaurs, boat-long, black with a pale violet crest and violet lights along its sides, that
+still rises out of the unbottom at night to hunt divers, and is still one of the things that fill a diver with awe
+(PitThoughts). The rest are kept, with ways: the crownfish comes to look at divers, the drifter goes back down, the
+cookiecutter twists out a plug and is fed (Leech), the starless eel holds, the vampire squid leaves a cloud of glowing
+slime (Ink).

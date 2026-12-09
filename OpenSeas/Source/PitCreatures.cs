@@ -863,7 +863,7 @@ namespace OpenSeas
                 case "Fish_Pit_GhostShrimp": return i == 0 ? "teeth" : "tail";
                 case "Fish_Pit_ChoirSpider": return i == 0 ? "teeth" : "tail";
                 case "Fish_Pit_MirrorStar": return i == 0 ? "short spines" : "teeth";
-                case "Fish_Pit_UnbottomWyrm": return i == 0 ? "fangs" : "coils";
+                case "Fish_Pit_UnbottomWyrm": return i == 0 ? "sabre teeth" : "claws";
                 case "Fish_Pit_NightMoray": return i == 0 ? "teeth" : "coils";
                 case "Fish_Pit_KelpDragon": return i == 0 ? "snout" : "snout";
                 case "Fish_Pit_FrostKrill": return i == 0 ? "feelers" : "feelers";

@@ -404,6 +404,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - tuatara (the last of a line older than the dinosaurs): choir tuatara (bone choir)
 - sea urchin, the second (short-spined; the comet urchin has long streaming spines): mirror urchin (mirror floor)
 - horned frog (a flat, buried, all-mouth frog): reflection horned frog (mirror floor)
+- gorgonopsid (the sabre-toothed hunter from before the dinosaurs): unbottom gorgonopsid (unbottom)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -504,7 +505,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
   escapologist are remade; the krakenling stays (the kraken's young).
 - whales: cloud whale (a mourning whale in white) is remade.
-- sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm are
+- sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade.
 - the rest, one each: bone sea scorpion (copies the ironclaw), page louse (the ember isopod), maw newt (the lava
@@ -531,7 +532,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the pressing dark (redesign 56, 9 Dec; all kept): inkwing (Ink), hush ray (Shy), fangtooth (Grip), needle angler (Numb), blind maw (Leech), dragonfish (none: the hunt)
 - [x] the bone choir (redesign 56): chorister (Alarm), bone carp (Shy), bone-eating worm (Brood), marrow eel (Grip), choir tuatara (Chill; was the choir sea spider, a copy of the giant sea spider), chimaera (Spines)
 - [x] the mirror floor (redesign 57, 9 Dec): twinfish (Mend), pale sole (Shy), lookdown (Dazzle), glassjaw (Grip), mirror urchin (ShellUp; was the mirror starfish, a copy of the aurora starfish; the second urchin, after the comet urchin, with short spines), reflection horned frog (none: the ambush is its way; was the reflection, a ray)
-- [ ] the unbottom: crownfish, unbottom drifter, cookiecutter shark, starless eel, unbottom wyrm, vampire squid
+- [x] the unbottom (redesign 58, 9 Dec): crownfish (Curious), unbottom drifter (Shy), cookiecutter shark (Leech), starless eel (Grip), unbottom gorgonopsid (none: the hunt; was the unbottom wyrm, a copy of the rime serpent; still one of the awe creatures), vampire squid (Ink: glowing slime)
 - [ ] the glowing curtain: veil jelly, chain siphon, lanternfish, cloak squid, barreleye, stoplight loosejaw
 - [ ] the brine lake: brine shrimp, coelacanth, brine crab, brine leech, goblin shark, brine skater
 - [ ] the sponge cathedral: lattice crab, sea pig, basket shrimp, glass octopus, deep angler, glass rockfish

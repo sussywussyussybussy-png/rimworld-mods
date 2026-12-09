@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 349 of 627.
+Done: 350 of 627.
 
 ### bonyfish (75)
 
@@ -233,7 +233,7 @@ Done: 349 of 627.
 
 ### rimeserpent (60)
 
-- [ ] Fish_Pit_UnbottomWyrm
+- [x] Fish_Pit_UnbottomWyrm
 - [ ] Fish_Pit_NightMoray
 - [ ] Fish_Pit_GraveHag
 - [ ] Fish_Pit_BrineLeech
