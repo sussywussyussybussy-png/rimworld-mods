@@ -10610,7 +10610,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UsheretteCuttle</defName>
     <label>usherette cuttle</label>
-    <description>A cuttlefish deep red banded in gold, like an usherette's uniform, that goes up and down the drowned cinema's aisles at night showing nobody to their seats, as if it carried a torch.\n\nFound nowhere but the cesspit. Sweet, and very polite. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <description>A cuttlefish deep red banded in gold, like an usherette's uniform, that goes up and down the drowned cinema's aisles at night showing nobody to their seats, as if it carried a torch. It will show a diver to theirs, and nothing touches anyone in their seat.\n\nFound nowhere but the cesspit. Sweet, and very polite. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UsheretteCuttle</texPath>
     </graphicData>
@@ -16185,6 +16185,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ShownToSeat</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shown to my seat</label>
+        <description>A cuttlefish in an usherette's colours showed me to my seat in the drowned cinema, down the dark aisle, as if it had a torch. I felt looked after. I felt like I'd paid.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_FilmNobodyMade</defName>
     <durationDays>2</durationDays>

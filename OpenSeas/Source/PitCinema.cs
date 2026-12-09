@@ -9,6 +9,10 @@
 //    one the colony has not seen if any; PitLog.filmsSeen). A diver who stands at a row of seats (within Reach)
 //    SeatLooks looks sits and watches it, once a dive each (watched): the film's story in a message, "a film nobody
 //    made" (OS_PitThought_FilmNobodyMade, +3), and FilmJoy recreation.
+//  - THE USHERETTE'S TORCH (round 811). A diver who comes within UsherReach of an usherette cuttle is shown to a seat,
+//    once a dive (shownToSeat): "*this way, please*", "shown to my seat" (OS_PitThought_ShownToSeat, +2). From then on,
+//    for the dive, while they are at a row of seats (within Reach) nothing hunts them: they have a ticket and they are
+//    in their seat (PitCinema.Seated, a per-pair skip in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -22,6 +26,8 @@ namespace OpenSeas
         public const string Key = "Cinema", SeatsDef = "OS_PitFeature_CinemaSeats", Carpet = "OS_PitCinemaCarpet", WhaleDef = "Fish_Pit_SilverScreenWhale";
         public const float Reach = 1.5f, FilmJoy = 0.3f;
         public const int SeatLooks = 2;
+        public const string UsheretteDef = "Fish_Pit_UsheretteCuttle";
+        public const float UsherReach = 3f;
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -57,6 +63,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> seats = map.listerThings.ThingsOfDef(def);
             if (seats.Count == 0) return;
+            Usherettes(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -95,6 +102,39 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the usherette's torch (round 811)
+        static void Usherettes(Map map, PitMapMemory mem)
+        {
+            List<Pawn> ush = PitLido.Alive(map, UsheretteDef);
+            if (ush.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.shownToSeat.Contains(p.thingIDNumber)) continue;
+                Pawn u = null;
+                for (int i = 0; i < ush.Count; i++) if (ush[i].Position.InHorDistOf(p.Position, UsherReach)) { u = ush[i]; break; }
+                if (u == null) continue;
+                mem.shownToSeat.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_ShownToSeat");
+                MoteMaker.ThrowText(u.DrawPos, map, "*this way, please*", 4f);
+                Messages.Message("An usherette cuttle in the drowned cinema came up the aisle to " + p.LabelShort + " and looked at them, and turned, and went ahead of them down the dark aisle, slowly, as if lighting the way with a torch, and stopped at a row of seats, and waited. " + p.LabelShort + " has been shown to a seat. While they are in it, nothing in here will touch them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Seated(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null || !mem.shownToSeat.Contains(d.thingIDNumber)) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SeatsDef);
+            if (def == null) return false;
+            Thing s = Near(map.listerThings.ThingsOfDef(def), d.Position, Reach);
+            if (s == null) return false;
+            if (Rand.Chance(0.1f)) MoteMaker.ThrowText(d.DrawPos, map, "*shh*", 2f);
+            return true;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

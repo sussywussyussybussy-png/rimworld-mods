@@ -172,7 +172,7 @@ What it means for the build:
     play; finished in 799 with the last day of term and the leavers' book). Next, ~~**the drowned greenhouse**~~ (800, built, `PitGreenhouse.cs`: seed packets
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
-    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; still to come: rows of
+    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; still to come: rows of
     velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
@@ -838,6 +838,8 @@ What it means for the build:
 - The drowned toyshop (820): tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house lit inside.
 - The usherette cuttle's torch: it shows a diver to a seat, and nothing hunts them while they are sitting.
 - The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
+- The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
+- The projection room: a diver who climbs up finds the reel snail threading the projector, and can change the film.
 
 ## Done
 
@@ -2309,3 +2311,6 @@ The gardener, the end of the drowned greenhouse: when the colony has heard all s
 
 ### Round 810, the drowned cinema and the film nobody made
 The drowned cinema (`PitCinema.cs`), a new stratum below the unbottom: red and gold cinema carpet (`OS_PitCinemaCarpet`) and rows of tip-up velvet seats (`OS_PitFeature_CinemaSeats`, new art: three red seats with brass numbers, one tipped down). The film nobody made: each dive the screen shows one of sixteen films nobody made ("The Long Way Down", "Whale Song", "Interval", "The End"...), one the colony has not seen if any (PitLog.filmsSeen). A diver who sits in a row a moment watches it, once a dive: its story in a message, "a film nobody made" (+3), and recreation. Seven creatures: popcorn crab, ices jelly, reel snail by day; newsreel squid, usherette cuttle, late show shark (hunter) by night; the silver screen whale, rare. ErrorOnce 81224170.
+
+### Round 811, the usherette's torch
+The usherette's torch: a diver who comes within three cells of an usherette cuttle is shown down the dark aisle to a seat, once a dive ("*this way, please*", "shown to my seat", +2). From then on, for the dive, while they are at a row of seats nothing hunts them (PitCinema.Seated, a per-pair skip in PitHunt). The usherette's description says so.
