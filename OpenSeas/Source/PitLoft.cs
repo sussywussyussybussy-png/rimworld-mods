@@ -19,6 +19,10 @@
 //    (featheredBy), is brushed all over by it, soft and warm as the breast of a bird in its nest box, and the ache goes
 //    out of them; and for a good while they sleep the way the birds do in the loft at night, heads under their wings:
 //    OS_PitSoftAsDown (RestRateMultiplier +0.2, in the hediff). ErrorOnce 81224370.
+//  - A fancier's hands (round 1113). By day a diver who comes within RingReach of a ring snail, once a dive each
+//    (ringedBy), finds it on the landing board and picks it up the way a fancier picks up a bird to ring it, both hands
+//    round it, gentle and sure, its weight just so, and their hands remember: OS_PitFanciersHands for a good while
+//    (TameAnimalChance +0.15 and TrainAnimalChance +0.15, in the hediff), and animals take to them. ErrorOnce 81224371.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -35,6 +39,8 @@ namespace OpenSeas
         public const float GritReach = 1.9f;
         public const string DownDef = "Fish_Pit_DownJelly", SoftDef = "OS_PitSoftAsDown";
         public const float DownReach = 1.9f;
+        public const string RingSnailDef = "Fish_Pit_RingSnail", HandsDef = "OS_PitFanciersHands";
+        public const float RingReach = 1.9f;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -71,6 +77,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Grit: " + e, 81224369); } catch { } }
                 try { Down(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Down: " + e, 81224370); } catch { } }
+                try { Ring(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Ring: " + e, 81224371); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
             if (def == null) return;
@@ -128,6 +136,26 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(j.DrawPos, map, "*soft as down*", 4f);
                 Messages.Message("A down jelly drifted against " + p.LabelShort + " by the nest boxes of the drowned pigeon loft and brushed them all over, soft and warm as the breast of a bird sitting its eggs, and the ache went out of their shoulders. For a good while " + p.LabelShort + " will sleep the way the birds do in the loft at night, heads under their wings, and wake rested sooner.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- a fancier's hands (round 1113)
+        static void Ring(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(HandsDef);
+            if (hd == null) return;
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.ringedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, RingSnailDef); if (snails.Count == 0) return; }
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, RingReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.ringedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(s.DrawPos, map, "*gently, gently*", 4f);
+                Messages.Message(p.LabelShort + " found a ring snail on the landing board of the drowned pigeon loft and picked it up the way a fancier picks up a bird to ring it, both hands round it, gentle and sure, its weight just so, and turned it to the light to read the number on its shell, and set it down again. Their hands remember it, and for a good while animals will take to " + p.LabelShort + ": a fancier's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
