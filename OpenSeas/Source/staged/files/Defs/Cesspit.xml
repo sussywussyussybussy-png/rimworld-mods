@@ -1797,6 +1797,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_OddSock</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found an odd sock</label>
+        <description>I opened a washing machine in a drowned launderette, still going round after all this time, and there was one sock in it. Just the one. Where is the other one? Where do they all go?</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PairAtLast</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a pair at last</label>
+        <description>I found a sock in a drowned launderette and it was the other one. The other one of a sock we found dives ago. They match. After all this time, they match. I don't know why that made me so happy.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_LastWaltz</defName>
     <durationDays>6</durationDays>
     <stackLimit>1</stackLimit>
@@ -9795,6 +9819,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OddSockCrab</defName>
+    <label>odd-sock crab</label>
+    <description>A little crab with a pink shell covered in big yellow spots and long blue legs, as if it were dressed in two odd socks that never matched, that scuttles in and out of the drowned launderette's machines by day, and is always one short of a pair.\n\nFound nowhere but the cesspit. Sweet, with a faint taste of fabric softener. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OddSockCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SudsJelly</defName>
+    <label>suds jelly</label>
+    <description>A pale jelly, white and soap-blue, frothy all round the edge of its bell like suds over the rim of a machine, that drifts about the drowned launderette by day and leaves everything it touches a little cleaner.\n\nFound nowhere but the cesspit. Clean and light; do not swallow the bubbles. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SudsJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LintFish</defName>
+    <label>lint fish</label>
+    <description>A small soft grey fish, dull as the fluff in a dryer's filter and covered in little pale bobbles, that gathers in drifts in the drowned launderette's corners by day, and nobody ever cleans them out.\n\nFound nowhere but the cesspit. Mild and soft; a little fluffy. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LintFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpinSquid</defName>
+    <label>spin-cycle squid</label>
+    <description>A pale squid with blue arms that gets into the drowned launderette's machines at night and goes round and round and round in them, faster and faster, so that the whole room hums and the floor shakes.\n\nFound nowhere but the cesspit. Firm and clean; it has been through the wash. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpinSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_IroningRay</defName>
+    <label>ironing ray</label>
+    <description>A flat ray, grey above and white beneath, with little orange lights along it like the lamp on an iron, warm to the touch as a hot one, that glides over the drowned launderette's folding tables at night and presses flat whatever it glides over, including, now and then, a diver.\n\nFound nowhere but the cesspit. Warm and flat; neatly pressed. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IroningRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TumbleShark</defName>
+    <label>tumble shark</label>
+    <description>A shark white all over as a sheet in the wash, only its fin tips grey, that rolls and tumbles through the drowned launderette at night the way the washing tumbles in the dryer, over and over, and anything it catches tumbles with it.\n\nFound nowhere but the cesspit. Strong and clean; round and round. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TumbleShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>118.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DryerSeal</defName>
+    <label>dryer seal</label>
+    <description>A plump seal with thick cream fur, fluffy as a towel straight out of the dryer and warm all through, that very rarely is found curled up asleep in the drowned launderette's biggest dryer, and should not, on any account, be woken.\n\nFound nowhere but the cesspit. Rich and warm; tastes of clean towels. Found nowhere but the drowned launderette, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DryerSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -13993,6 +14101,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 780: the drowned launderette's washing machines (PitLaunderette) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WashingMachine</defName>
+    <label>washing machine</label>
+    <description>A launderette washing machine, white enamel gone yellow, with a round glass door like a porthole and the light still on inside, still turning, forever, warm to the touch, something going round and round behind the glass.\n\nA diver who stands at one a moment opens it, and there is a sock inside. Only ever one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WashingMachine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,230,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
   <!-- round 777: the drowned ballroom's gilt mirrors, hung on the walls at the start of a dive (PitBallroom) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GiltMirror</defName>
@@ -14974,6 +15099,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Ballroom</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 780: the drowned launderette, a stratum below the unbottom (PitLaunderette) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Launderette</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitLaunderetteLino</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_WashingMachine</feature>
+      <features>10</features>
+      <featureCluster>5</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Launderette</defName>
+    <label>the drowned launderette</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Launderette</li>
     </genSteps>
   </MapGeneratorDef>
 </Defs>

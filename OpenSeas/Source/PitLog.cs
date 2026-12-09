@@ -51,6 +51,8 @@ namespace OpenSeas
         public bool lineDone;
         public List<string> keeperLog = new List<string>();                         // the drowned lighthouse keeper's log, an entry a dive (PitLighthouse, round 731)
         public int stairSteps;
+        public List<string> socksOdd = new List<string>();                          // odd socks from the drowned launderette, waiting for their pair (round 780)
+        public List<string> socksPaired = new List<string>();                       // socks paired at last
         public bool lastWaltz;                                                       // every dance danced: the last waltz (round 779)
         public int wallflowerDances;                                                 // times the wallflower whale has been asked to dance (round 776)
         public List<string> danceCard = new List<string>();                        // dances danced in the drowned ballroom, ever (round 770)
@@ -137,6 +139,10 @@ namespace OpenSeas
             if (danceCard == null) danceCard = new List<string>();
             Scribe_Values.Look(ref wallflowerDances, "osPitLogWallflowerDances", 0);
             Scribe_Values.Look(ref lastWaltz, "osPitLogLastWaltz", false);
+            Scribe_Collections.Look(ref socksOdd, "osPitLogSocksOdd", LookMode.Value);
+            if (socksOdd == null) socksOdd = new List<string>();
+            Scribe_Collections.Look(ref socksPaired, "osPitLogSocksPaired", LookMode.Value);
+            if (socksPaired == null) socksPaired = new List<string>();
             Scribe_Values.Look(ref galaWon, "osPitLogGalaWon", false);
             Scribe_Collections.Look(ref keeperLog, "osPitLogKeeperLog", LookMode.Value);
             if (keeperLog == null) keeperLog = new List<string>();

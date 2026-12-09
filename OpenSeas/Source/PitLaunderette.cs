@@ -1,0 +1,103 @@
+// THE DROWNED LAUNDERETTE (round 780), a stratum below the unbottom. A long room of black and white lino
+// (OS_PitLaunderetteLino), rows of washing machines (OS_PitFeature_WashingMachine) with round glass doors, all still
+// turning, forever, warm, the light on inside. By day odd-sock crabs scuttle in and out of the machines, suds jellies
+// drift and lint fish gather in the corners; at night spin-cycle squid go round in the drums, ironing rays press flat
+// whatever they glide over, and the tumble shark, white as a sheet, hunts. Very rarely the dryer seal is asleep in the
+// biggest dryer, and should not be woken.
+//  - A LOST SOCK IN EVERY ONE (round 780). A diver who stands at a washing machine (within Reach) OpenLooks looks
+//    opens it: there is one sock inside, one of Socks. Each machine opens once a dive (machinesOpened). The colony
+//    keeps its odd socks (PitLog.socksOdd): a sock whose other one is already waiting there makes a pair at last
+//    (PitLog.socksPaired; "a pair at last", +4), otherwise it is one more odd sock ("found an odd sock", +1).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitLaunderette
+    {
+        public const string Key = "Launderette", MachineDef = "OS_PitFeature_WashingMachine", Lino = "OS_PitLaunderetteLino", SealDef = "Fish_Pit_DryerSeal";
+        public const float Reach = 1.5f;
+        public const int OpenLooks = 2;
+
+        // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
+        public static readonly string[] Socks =
+        {
+            "a red and green argyle sock",
+            "a grey school sock with a darned heel",
+            "a long striped stocking, black and white",
+            "a baby's bootee with a pompom",
+            "a thick oiled-wool sea sock",
+            "a pink sock with a cat's face on it",
+            "a silk evening sock, gone transparent",
+            "a football sock in faded blue",
+            "a bed sock knitted in four colours",
+            "a sock with every toe separate, in yellow",
+            "a sock with a hole in exactly the shape of a heart",
+            "a sock with someone's name sewn into it",
+            "a tiny sock, for a dog",
+            "a very large sock, for something with one foot",
+            "a sock embroidered with little anchors",
+            "a lilac sock that smells faintly of the ballroom",
+        };
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MachineDef);
+            if (def == null) return;
+            List<Thing> machines = map.listerThings.ThingsOfDef(def);
+            if (machines.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing m = Shut(machines, p.Position, mem);
+                if (m == null) { mem.machineNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.machineNear.TryGetValue(p.thingIDNumber, out n);
+                mem.machineNear[p.thingIDNumber] = ++n;
+                if (n < OpenLooks) { MoteMaker.ThrowText(m.DrawPos, map, "*whirr, slosh*", 2f); continue; }
+                mem.machineNear.Remove(p.thingIDNumber);
+                mem.machinesOpened.Add(m.thingIDNumber);
+                Sock(p, m, map);
+            }
+        }
+
+        static void Sock(Pawn p, Thing machine, Map map)
+        {
+            PitLog log = PitLog.Get;
+            string sock = Socks[Rand.Range(0, Socks.Length)];
+            bool pair = log != null && log.socksOdd.Contains(sock);
+            if (log != null)
+            {
+                if (pair) { log.socksOdd.Remove(sock); log.socksPaired.Add(sock); }
+                else log.socksOdd.Add(sock);
+            }
+            MoteMaker.ThrowText(machine.DrawPos, map, pair ? "*a pair!*" : "*one sock*", 3f);
+            int odd = log != null ? log.socksOdd.Count : 0, pairs = log != null ? log.socksPaired.Count : 0;
+            if (pair)
+            {
+                PitThoughts.Give(p, "OS_PitThought_PairAtLast");
+                Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". And the colony has its other one, found dives ago, still waiting. They match. A pair at last. (" + pairs + " pairs; " + odd + " odd socks still waiting.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else
+            {
+                PitThoughts.Give(p, "OS_PitThought_OddSock");
+                Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". Only the one. The colony keeps it, with the other odd socks (" + odd + "), in case the other turns up.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // the nearest machine to a cell that has not been opened this dive, or null
+        static Thing Shut(List<Thing> machines, IntVec3 at, PitMapMemory mem)
+        {
+            for (int i = 0; i < machines.Count; i++)
+                if (!mem.machinesOpened.Contains(machines[i].thingIDNumber) && machines[i].Position.InHorDistOf(at, Reach)) return machines[i];
+            return null;
+        }
+    }
+}

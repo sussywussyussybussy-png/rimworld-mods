@@ -1773,6 +1773,16 @@ CUT_IN_SHARK = dict(skin=C('121216'), belly=C('f4f4f0'), tips=C('f4f4f0'))
 WALLFLOWER_WHALE = dict(skin=C('c8b4d8'), belly=C('ece4f4'), mottle=C('a890c0'))
 SCALE['Fish_Pit_WallflowerWhale'] = 0.6
 
+# ---- the drowned launderette (round 780)
+ODD_SOCK_CRAB = dict(shell=C('c84a6a'), leg=C('3a6ab0'), knobbed=False, mottle=C('f0d040'))
+SUDS_JELLY = dict(bell=C('d8ecf8', 190), thread=C('ffffff', 220), arm=C('b8d8f0', 190), canal=C('ffffff', 230), gonad=C('a0c8f0', 210), core=C('ffffff', 240))
+LINT_FISH = dict(skin=C('8a8a90'), belly=C('b4b4ba'), fin=C('9a9aa2'), spots=C('d4d4da'))
+SPIN_SQUID = dict(mantle=C('e4e8f0'), arm=C('5a88c8'), eye=C('203050'))
+IRONING_RAY = dict(skin=C('7a7e88'), belly=C('f0f0f4'), glow=C('ff9a50'))
+TUMBLE_SHARK = dict(skin=C('e8e8ec'), belly=C('ffffff'), tips=C('9a9aa4'))
+DRYER_SEAL = dict(fur=C('f0e4cc'), belly=C('fff8ec'), spot=C('e0cca8'))
+SCALE['Fish_Pit_DryerSeal'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2164,6 +2174,13 @@ ALL = {
     'Fish_Pit_MaskCuttle': (lambda p: cuttle_top(p, **MASK_CUTTLE), lambda p: cuttle_side(p, **MASK_CUTTLE)),
     'Fish_Pit_CutInShark': (lambda p: shark_top(p, **CUT_IN_SHARK), lambda p: shark_side(p, **CUT_IN_SHARK)),
     'Fish_Pit_WallflowerWhale': (lambda p: mourningwhale_top(p, **WALLFLOWER_WHALE), lambda p: mourningwhale_side(p, **WALLFLOWER_WHALE)),
+    'Fish_Pit_OddSockCrab': (lambda p: coralback_top(p, **ODD_SOCK_CRAB), None),
+    'Fish_Pit_SudsJelly': (lambda p: lanternjelly_top(p, **SUDS_JELLY), lambda p: lanternjelly_side(p, **SUDS_JELLY)),
+    'Fish_Pit_LintFish': (lambda p: bonyfish_top(p, **LINT_FISH), lambda p: bonyfish_side(p, **LINT_FISH)),
+    'Fish_Pit_SpinSquid': (lambda p: squid_top(p, **SPIN_SQUID), lambda p: squid_side(p, **SPIN_SQUID)),
+    'Fish_Pit_IroningRay': (lambda p: ray_top(p, **IRONING_RAY), None),
+    'Fish_Pit_TumbleShark': (lambda p: shark_top(p, **TUMBLE_SHARK), lambda p: shark_side(p, **TUMBLE_SHARK)),
+    'Fish_Pit_DryerSeal': (lambda p: kelpseal_top(p, **DRYER_SEAL), lambda p: kelpseal_side(p, **DRYER_SEAL)),
 }
 
 def render(name):

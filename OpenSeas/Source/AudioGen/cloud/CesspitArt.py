@@ -1133,6 +1133,30 @@ def _feature(kind, rnd):
         gd.line([(cx - 12, 98), (cx + 8, 94)], fill=ghost, width=4)                                           # hand in hand
         gd.line([(cx - 16, 90), (cx - 22, 72)], fill=ghost, width=3)
         im.alpha_composite(layer); d = ImageDraw.Draw(im)
+    elif kind == 'WashingMachine':
+        # round 780: a launderette washing machine face-on: a yellowed white enamel box, a control strip with dials
+        # along the top, a round glass door like a porthole with a chrome rim, lit inside, and a sock going round
+        from math import cos as _cos, sin as _sin
+        cx = 100 + rnd.randint(-4, 4)
+        enamel = rnd.choice([(236, 230, 210), (228, 224, 206), (240, 236, 222)])
+        d.rectangle([cx - 62, 22, cx + 62, 186], fill=enamel + (255,), outline=OUTLINE, width=4)               # the box
+        d.rectangle([cx - 62, 22, cx + 62, 50], fill=(200, 196, 180, 255), outline=OUTLINE, width=4)           # controls
+        for k in range(3):
+            d.ellipse([cx - 50 + k * 22, 28, cx - 36 + k * 22, 42], fill=(90, 90, 96, 255), outline=OUTLINE, width=2)
+        d.rectangle([cx + 22, 32, cx + 52, 40], fill=(60, 60, 66, 255))                                       # coin slot
+        d.ellipse([cx - 48, 64, cx + 48, 160], fill=(170, 176, 184, 255), outline=OUTLINE, width=4)            # chrome rim
+        d.ellipse([cx - 38, 74, cx + 38, 150], fill=(190, 222, 240, 255), outline=OUTLINE, width=3)            # the glass
+        d.ellipse([cx - 30, 82, cx + 30, 142], fill=(150, 196, 226, 255))                                      # the water
+        ang = rnd.uniform(0, 6.283)                                                                            # a sock
+        sx, sy = cx + _cos(ang) * 14, 112 + _sin(ang) * 14
+        col = rnd.choice([(200, 60, 70), (230, 190, 60), (90, 140, 200), (200, 120, 190)])
+        d.line([(sx - 10, sy - 8), (sx + 4, sy + 6)], fill=col + (255,), width=9)
+        d.line([(sx + 4, sy + 6), (sx + 14, sy + 2)], fill=col + (255,), width=9)
+        for k in range(6):                                                                                     # suds
+            bx, by = cx + rnd.randint(-26, 26), rnd.randint(84, 100)
+            d.ellipse([bx - 4, by - 4, bx + 4, by + 4], fill=(250, 252, 255, 255))
+        d.arc([cx - 30, 80, cx + 10, 120], 200, 260, fill=(255, 255, 255, 255), width=3)                     # a shine
+        d.rectangle([cx + 40, 104, cx + 48, 124], fill=(140, 140, 150, 255), outline=OUTLINE, width=2)         # the handle
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2801,7 +2825,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine']
 
 def features():
     import os

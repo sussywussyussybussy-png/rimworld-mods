@@ -197,6 +197,8 @@ namespace OpenSeas
                 A("Fish_Pit_UsherCrab", "Fish_Pit_DomeJelly", "Fish_Pit_OrreryFish"), A("Fish_Pit_ProjectorOctopus", "Fish_Pit_MeteorEel", "Fish_Pit_BlackoutShark")),
             new PitBiome(9, -1, "Ballroom", "the drowned ballroom", "A ballroom, sunk whole: a great sprung floor of parquet gone dark and swollen, gilt mirrors down the walls, little gold chairs along them, and from the ceiling, far up, the chandeliers, still lit somehow, swaying in the slow water as if the room were still turning under them. Somebody is always about to ask somebody to dance.",
                 A("Fish_Pit_WaltzCrab", "Fish_Pit_ChandelierJelly", "Fish_Pit_SequinFish"), A("Fish_Pit_TangoSquid", "Fish_Pit_MaskCuttle", "Fish_Pit_CutInShark")),
+            new PitBiome(9, -1, "Launderette", "the drowned launderette", "A launderette, sunk whole: a long room of black and white lino, rows of washing machines down both walls with their round glass doors, folding tables, a bench, a sign that says NO DYEING, and the machines still turning, all of them, forever, warm, with the light on inside and something going round behind every glass.",
+                A("Fish_Pit_OddSockCrab", "Fish_Pit_SudsJelly", "Fish_Pit_LintFish"), A("Fish_Pit_SpinSquid", "Fish_Pit_IroningRay", "Fish_Pit_TumbleShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -371,6 +373,7 @@ namespace OpenSeas
             { "Store", "Fish_Pit_GrottoSeal" },
             { "Planetarium", "Fish_Pit_CraterWhale" },
             { "Ballroom", "Fish_Pit_WallflowerWhale" },
+            { "Launderette", "Fish_Pit_DryerSeal" },
         };
 
         // The rare visitor of this place, or null.
