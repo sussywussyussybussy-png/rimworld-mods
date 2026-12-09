@@ -231,6 +231,7 @@ namespace OpenSeas
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
         public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin crabs back up, this dive
+        public bool linenSeen;                                                  // round 987: the linen whale has made up every bed, this dive
         public List<int> dripUsed = new List<int>();                            // round 986: drip eels that have put a hunter under, this dive
         public bool visitBell;                                                  // round 985: the bell for visiting hours has gone, this dive
         public List<int> visitedBy = new List<int>();                           // round 985: divers somebody came to visit at a ward bed, this dive
@@ -819,6 +820,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref perfectSeen, "osPerfectSeen", false);
             Scribe_Values.Look(ref offDutyAt, "osOffDutyAt", -1);
             Scribe_Values.Look(ref visitBell, "osVisitBell", false);
+            Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Collections.Look(ref dripUsed, "osDripUsed", LookMode.Value);
             if (dripUsed == null) dripUsed = new List<int>();
             Scribe_Collections.Look(ref visitedBy, "osVisitedBy", LookMode.Value);

@@ -39,6 +39,11 @@
 //    puts the line in, and it goes under: the game's own anaesthetic (HediffDefOf.Anesthetic), so it lies down asleep for
 //    a while, where a diver can deal with it or go round. It does not slow or stun it as the wax and the hydrants do: it
 //    puts it out.
+//  - THE LINEN WHALE (round 987). The first time a diver comes within WhaleReach of the linen whale in a dive
+//    (linenSeen), it goes down the wards so slowly that every bed it passes is made up fresh behind it, the sheets
+//    turned down with hospital corners, and every chart at every foot is turned to a clean page: every diver on the
+//    layer reads one, one each, one the colony has not discharged yet if any (the quickest way through the sixteen),
+//    and signs it off. DischargeJoy and OS_PitThought_Discharged for each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -107,6 +112,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.linenSeen) LinenWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return;
             List<Thing> beds = map.listerThings.ThingsOfDef(def);
@@ -182,6 +188,33 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- the linen whale (round 987)
+        static void LinenWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.linenSeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.patientsDischarged.Contains(Who(i));
+                    if (isNew) log.patientsDischarged.Add(Who(i));
+                    read.Add(p.LabelShort + " discharged " + Who(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += DischargeJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Discharged");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*fresh sheets*", 6f);
+                Messages.Message("The linen whale went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- put under (round 986)
