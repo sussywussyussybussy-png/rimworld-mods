@@ -78,13 +78,14 @@ namespace OpenSeas
             "Fish_Pit_UsherCrab", "Fish_Pit_DomeJelly", "Fish_Pit_OrreryFish", "Fish_Pit_ProjectorOctopus", "Fish_Pit_MeteorEel", "Fish_Pit_BlackoutShark", "Fish_Pit_CraterWhale",
             "Fish_Pit_WaltzCrab", "Fish_Pit_ChandelierJelly", "Fish_Pit_SequinFish", "Fish_Pit_TangoSquid", "Fish_Pit_MaskCuttle", "Fish_Pit_CutInShark", "Fish_Pit_WallflowerWhale",
             "Fish_Pit_OddSockCrab", "Fish_Pit_SudsJelly", "Fish_Pit_LintFish", "Fish_Pit_SpinSquid", "Fish_Pit_IroningRay", "Fish_Pit_TumbleShark", "Fish_Pit_DryerSeal",
+            "Fish_Pit_ChalkCrab", "Fish_Pit_PencilFish", "Fish_Pit_HopscotchSnail", "Fish_Pit_TruantSquid", "Fish_Pit_PrefectCuttle", "Fish_Pit_HeadmasterShark", "Fish_Pit_LollipopWhale",
         };
 
         // Every creature that hunts divers on sight (Sight above 0), for a lair that needs a keeper.
         public static readonly string[] Hunters =
         {
             "Fish_Pit_RimeSerpent", "Fish_Pit_UnbottomWyrm", "Fish_Pit_TarCroc", "Fish_Pit_Kraken", "Fish_Pit_WreckConger", "Fish_Pit_BrineLeech",
-            "Fish_Pit_Leviathan", "Fish_Pit_Mosasaur", "Fish_Pit_Gulper", "Fish_Pit_BoneScorpion", "Fish_Pit_ReefProwler", "Fish_Pit_Dunkleosteus", "Fish_Pit_Megalodon", "Fish_Pit_LeopardSeal", "Fish_Pit_AuroraOrca", "Fish_Pit_MagmaWyrm", "Fish_Pit_Basilosaurus", "Fish_Pit_GoblinShark", "Fish_Pit_DeepAngler", "Fish_Pit_ColossalSquid", "Fish_Pit_Xiphactinus", "Fish_Pit_NebulaEel", "Fish_Pit_Viperfish", "Fish_Pit_StormEel", "Fish_Pit_HallWarden", "Fish_Pit_ShardMantis", "Fish_Pit_HelmetEel", "Fish_Pit_TumbleShark", "Fish_Pit_CutInShark", "Fish_Pit_BlackoutShark", "Fish_Pit_FloorwalkerShark", "Fish_Pit_DrainShark", "Fish_Pit_WreckerAngler", "Fish_Pit_GuardShark", "Fish_Pit_TigerShark", "Fish_Pit_BarkerShark", "Fish_Pit_DeadLetterShark", "Fish_Pit_BogeyShark", "Fish_Pit_EclipseShark", "Fish_Pit_RatchetShark", "Fish_Pit_Understudy", "Fish_Pit_ScaldShark", "Fish_Pit_NightPorter", "Fish_Pit_Turnkey", "Fish_Pit_PennyShark", "Fish_Pit_BrineShark", "Fish_Pit_CleaverPrawn", "Fish_Pit_LidCrab", "Fish_Pit_KeelShark", "Fish_Pit_EggWarden", "Fish_Pit_BarnacleShark", "Fish_Pit_Owlfish", "Fish_Pit_WhiteCell", "Fish_Pit_HumboldtSquid", "Fish_Pit_Loosejaw", "Fish_Pit_Liopleurodon", "Fish_Pit_PitchLamprey", "Fish_Pit_ObsidianRay", "Fish_Pit_BobbitWorm", "Fish_Pit_Reflection", "Fish_Pit_SixgillShark", "Fish_Pit_Dragonfish", "Fish_Pit_ShelfMoray", "Fish_Pit_VeinEel", "Fish_Pit_PlinthOctopus", "Fish_Pit_LavaNewt", "Fish_Pit_IronclawScorpion",
+            "Fish_Pit_Leviathan", "Fish_Pit_Mosasaur", "Fish_Pit_Gulper", "Fish_Pit_BoneScorpion", "Fish_Pit_ReefProwler", "Fish_Pit_Dunkleosteus", "Fish_Pit_Megalodon", "Fish_Pit_LeopardSeal", "Fish_Pit_AuroraOrca", "Fish_Pit_MagmaWyrm", "Fish_Pit_Basilosaurus", "Fish_Pit_GoblinShark", "Fish_Pit_DeepAngler", "Fish_Pit_ColossalSquid", "Fish_Pit_Xiphactinus", "Fish_Pit_NebulaEel", "Fish_Pit_Viperfish", "Fish_Pit_StormEel", "Fish_Pit_HallWarden", "Fish_Pit_ShardMantis", "Fish_Pit_HelmetEel", "Fish_Pit_HeadmasterShark", "Fish_Pit_TumbleShark", "Fish_Pit_CutInShark", "Fish_Pit_BlackoutShark", "Fish_Pit_FloorwalkerShark", "Fish_Pit_DrainShark", "Fish_Pit_WreckerAngler", "Fish_Pit_GuardShark", "Fish_Pit_TigerShark", "Fish_Pit_BarkerShark", "Fish_Pit_DeadLetterShark", "Fish_Pit_BogeyShark", "Fish_Pit_EclipseShark", "Fish_Pit_RatchetShark", "Fish_Pit_Understudy", "Fish_Pit_ScaldShark", "Fish_Pit_NightPorter", "Fish_Pit_Turnkey", "Fish_Pit_PennyShark", "Fish_Pit_BrineShark", "Fish_Pit_CleaverPrawn", "Fish_Pit_LidCrab", "Fish_Pit_KeelShark", "Fish_Pit_EggWarden", "Fish_Pit_BarnacleShark", "Fish_Pit_Owlfish", "Fish_Pit_WhiteCell", "Fish_Pit_HumboldtSquid", "Fish_Pit_Loosejaw", "Fish_Pit_Liopleurodon", "Fish_Pit_PitchLamprey", "Fish_Pit_ObsidianRay", "Fish_Pit_BobbitWorm", "Fish_Pit_Reflection", "Fish_Pit_SixgillShark", "Fish_Pit_Dragonfish", "Fish_Pit_ShelfMoray", "Fish_Pit_VeinEel", "Fish_Pit_PlinthOctopus", "Fish_Pit_LavaNewt", "Fish_Pit_IronclawScorpion",
             "Fish_Pit_LampJaw", "Fish_Pit_Glassjaw", "Fish_Pit_BlindMaw", "Fish_Pit_VentEel",
         };
 
@@ -101,6 +102,7 @@ namespace OpenSeas
                 case "Fish_Pit_TarCroc": return night ? 10f : 7f;
                 case "Fish_Pit_Kraken": return night ? 12f : 9f;
                 case "Fish_Pit_Leviathan": return night ? 14f : 10f;
+                case "Fish_Pit_HeadmasterShark": return night ? 7f : 3f;
                 case "Fish_Pit_TumbleShark": return night ? 7f : 3f;
                 case "Fish_Pit_CutInShark": return night ? 7f : 3f;
                 case "Fish_Pit_BlackoutShark": return night ? 7f : 3f;
@@ -532,6 +534,13 @@ namespace OpenSeas
                 case "Fish_Pit_IroningRay": return i == 0 ? "mouth" : "wings";
                 case "Fish_Pit_TumbleShark": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_DryerSeal": return i == 0 ? "jaws" : "flippers";
+                case "Fish_Pit_ChalkCrab": return i == 0 ? "claws" : "legs";
+                case "Fish_Pit_PencilFish": return i == 0 ? "snout" : "fins";
+                case "Fish_Pit_HopscotchSnail": return i == 0 ? "foot" : "shell";
+                case "Fish_Pit_TruantSquid": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_PrefectCuttle": return i == 0 ? "beak" : "fins";
+                case "Fish_Pit_HeadmasterShark": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_LollipopWhale": return i == 0 ? "jaws" : "flukes";
                 case "Fish_Pit_MantisShrimp": return i == 0 ? "club" : "feelers";
                 case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
                 case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";

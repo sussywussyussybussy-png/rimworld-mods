@@ -1783,6 +1783,16 @@ TUMBLE_SHARK = dict(skin=C('e8e8ec'), belly=C('ffffff'), tips=C('9a9aa4'))
 DRYER_SEAL = dict(fur=C('f0e4cc'), belly=C('fff8ec'), spot=C('e0cca8'))
 SCALE['Fish_Pit_DryerSeal'] = 0.6
 
+# ---- the drowned school (round 790)
+CHALK_CRAB = dict(shell=C('d4d4cc'), leg=C('b4b4ac'), knobbed=False, mottle=C('ffffff'))
+PENCIL_FISH = dict(skin=C('e8c030'), belly=C('f4dc80'), fin=C('c8a020'), stripes=C('3a3020'))
+HOPSCOTCH_SNAIL = dict(shell=C('d8d0b8'), foot=C('a8a090'), band=C('5a5048'))
+TRUANT_SQUID = dict(mantle=C('2a5a3a'), arm=C('1e4028'), eye=C('f0e0a0'))
+PREFECT_CUTTLE = dict(body=C('1e2a5a'), band=C('d8b040'), fin=C('3a4a80', 220))
+HEADMASTER_SHARK = dict(skin=C('141418'), belly=C('6a6a74'), tips=C('2a2a30'))
+LOLLIPOP_WHALE = dict(skin=C('f4f2ea'), belly=C('ffffff'), mottle=C('f0c020'))
+SCALE['Fish_Pit_LollipopWhale'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2181,6 +2191,13 @@ ALL = {
     'Fish_Pit_IroningRay': (lambda p: ray_top(p, **IRONING_RAY), None),
     'Fish_Pit_TumbleShark': (lambda p: shark_top(p, **TUMBLE_SHARK), lambda p: shark_side(p, **TUMBLE_SHARK)),
     'Fish_Pit_DryerSeal': (lambda p: kelpseal_top(p, **DRYER_SEAL), lambda p: kelpseal_side(p, **DRYER_SEAL)),
+    'Fish_Pit_ChalkCrab': (lambda p: coralback_top(p, **CHALK_CRAB), None),
+    'Fish_Pit_PencilFish': (lambda p: bonyfish_top(p, **PENCIL_FISH), lambda p: bonyfish_side(p, **PENCIL_FISH)),
+    'Fish_Pit_HopscotchSnail': (lambda p: snail_top(p, **HOPSCOTCH_SNAIL), lambda p: snail_side(p, **HOPSCOTCH_SNAIL)),
+    'Fish_Pit_TruantSquid': (lambda p: squid_top(p, **TRUANT_SQUID), lambda p: squid_side(p, **TRUANT_SQUID)),
+    'Fish_Pit_PrefectCuttle': (lambda p: cuttle_top(p, **PREFECT_CUTTLE), lambda p: cuttle_side(p, **PREFECT_CUTTLE)),
+    'Fish_Pit_HeadmasterShark': (lambda p: shark_top(p, **HEADMASTER_SHARK), lambda p: shark_side(p, **HEADMASTER_SHARK)),
+    'Fish_Pit_LollipopWhale': (lambda p: mourningwhale_top(p, **LOLLIPOP_WHALE), lambda p: mourningwhale_side(p, **LOLLIPOP_WHALE)),
 }
 
 def render(name):

@@ -553,6 +553,13 @@ namespace OpenSeas
                 case "Fish_Pit_IroningRay": return T(0.4f, 1.0f, 1.0f, 1, 2, false, 0.2f, 4f, FishGrade.Harpoon, "A hot, flat ray that presses whatever it glides over in the drowned launderette at night.");
                 case "Fish_Pit_TumbleShark": return T(1.0f, 1.8f, 2.8f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A sheet-white shark that tumbles through the drowned launderette at night.");
                 case "Fish_Pit_DryerSeal": return T(2.0f, 3.0f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A fluffy cream seal that very rarely sleeps in the drowned launderette's biggest dryer.");
+                case "Fish_Pit_ChalkCrab": return T(0.2f, 0.5f, 1.0f, 2, 5, false, 0.1f, 2f, FishGrade.Blade, "A chalk-dusted crab that leaves white footprints across the drowned school's desks by day.");
+                case "Fish_Pit_PencilFish": return T(0.2f, 0.4f, 1.5f, 3, 9, false, 0f, 1f, FishGrade.Blade, "A lead-dark, yellow-bellied pencil of a fish that swims in straight lines across the drowned school by day.");
+                case "Fish_Pit_HopscotchSnail": return T(0.2f, 0.5f, 0.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A pale snail with a shell scratched like a rubbed-out hopscotch grid, slow round the drowned school's playground by day.");
+                case "Fish_Pit_TruantSquid": return T(0.3f, 0.9f, 1.6f, 1, 3, false, 0.1f, 3f, FishGrade.Harpoon, "A dark green squid that sits at the back of the drowned school's classrooms at night.");
+                case "Fish_Pit_PrefectCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A navy and gold banded cuttle that patrols the drowned school's corridors at night.");
+                case "Fish_Pit_HeadmasterShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A black-gowned shark that hunts the drowned school's corridors at night.");
+                case "Fish_Pit_LollipopWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast white, yellow-spotted whale that very rarely waits at the drowned school's gate.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

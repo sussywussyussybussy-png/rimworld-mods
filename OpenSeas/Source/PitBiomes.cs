@@ -199,6 +199,8 @@ namespace OpenSeas
                 A("Fish_Pit_WaltzCrab", "Fish_Pit_ChandelierJelly", "Fish_Pit_SequinFish"), A("Fish_Pit_TangoSquid", "Fish_Pit_MaskCuttle", "Fish_Pit_CutInShark")),
             new PitBiome(9, -1, "Launderette", "the drowned launderette", "A launderette, sunk whole: a long room of black and white lino, rows of washing machines down both walls with their round glass doors, folding tables, a bench, a sign that says NO DYEING, and the machines still turning, all of them, forever, warm, with the light on inside and something going round behind every glass.",
                 A("Fish_Pit_OddSockCrab", "Fish_Pit_SudsJelly", "Fish_Pit_LintFish"), A("Fish_Pit_SpinSquid", "Fish_Pit_IroningRay", "Fish_Pit_TumbleShark")),
+            new PitBiome(9, -1, "School", "the drowned school", "A school, sunk whole: classrooms of little wooden desks in rows, each with its inkwell, coats still on the pegs, a blackboard at the front of every room with chalk writing on it that nobody has wiped off, and a bell in the corridor that rings for lessons nobody comes to. Except the fish. The fish come, and sit in rows.",
+                A("Fish_Pit_ChalkCrab", "Fish_Pit_PencilFish", "Fish_Pit_HopscotchSnail"), A("Fish_Pit_TruantSquid", "Fish_Pit_PrefectCuttle", "Fish_Pit_HeadmasterShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -374,6 +376,7 @@ namespace OpenSeas
             { "Planetarium", "Fish_Pit_CraterWhale" },
             { "Ballroom", "Fish_Pit_WallflowerWhale" },
             { "Launderette", "Fish_Pit_DryerSeal" },
+            { "School", "Fish_Pit_LollipopWhale" },
         };
 
         // The rare visitor of this place, or null.

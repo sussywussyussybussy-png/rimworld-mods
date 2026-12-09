@@ -1157,6 +1157,30 @@ def _feature(kind, rnd):
             d.ellipse([bx - 4, by - 4, bx + 4, by + 4], fill=(250, 252, 255, 255))
         d.arc([cx - 30, 80, cx + 10, 120], 200, 260, fill=(255, 255, 255, 255), width=3)                     # a shine
         d.rectangle([cx + 40, 104, cx + 48, 124], fill=(140, 140, 150, 255), outline=OUTLINE, width=2)         # the handle
+    elif kind == 'Blackboard':
+        # round 790: a school blackboard on a wooden easel, front-on: splayed legs, a pegged board gone grey-green,
+        # lines of chalk handwriting, a little drawing, a chalk ledge with a board rubber and a stub of chalk
+        cx = 100 + rnd.randint(-4, 4)
+        wood = rnd.choice([(150, 104, 60), (136, 94, 54), (160, 116, 70)])
+        for (x0, x1) in ((cx - 54, cx - 70), (cx + 54, cx + 70)):                                              # legs
+            d.line([(x0, 20), (x1, 190)], fill=OUTLINE, width=10); d.line([(x0, 20), (x1, 190)], fill=wood + (255,), width=6)
+        d.line([(cx, 30), (cx, 180)], fill=OUTLINE, width=9); d.line([(cx, 30), (cx, 180)], fill=wood + (255,), width=5)   # back leg
+        board = rnd.choice([(46, 66, 58), (40, 58, 54), (52, 70, 60)])
+        d.rectangle([cx - 76, 36, cx + 76, 136], fill=wood + (255,), outline=OUTLINE, width=4)                  # frame
+        d.rectangle([cx - 68, 44, cx + 68, 128], fill=board + (255,))                                          # the board
+        chalk = (236, 236, 228, 255)
+        for k in range(4):                                                                                     # writing
+            y = 54 + k * 14
+            x = cx - 60
+            while x < cx + 60 - (20 if k == 3 else 0):
+                w = min(rnd.randint(6, 16), cx + 60 - x)
+                d.line([(x, y), (x + w, y + rnd.randint(-1, 1))], fill=chalk, width=2)
+                x += w + 5
+        d.ellipse([cx + 34, 104, cx + 52, 122], outline=chalk, width=2)                                       # a drawing
+        d.line([(cx + 43, 104), (cx + 43, 96)], fill=chalk, width=2)
+        d.rectangle([cx - 76, 136, cx + 76, 144], fill=wood + (255,), outline=OUTLINE, width=3)                # the ledge
+        d.rectangle([cx - 50, 128, cx - 26, 137], fill=(70, 60, 50, 255), outline=OUTLINE, width=2)           # rubber
+        d.rectangle([cx + 10, 131, cx + 22, 136], fill=chalk)                                                  # chalk
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2883,7 +2907,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard']
 
 def features():
     import os

@@ -137,6 +137,9 @@ namespace OpenSeas
         public List<int> machinesOpened = new List<int>();                      // washing machines opened, this dive
         public int spinHour = -1;                                               // round 783: the hour of the last spin cycle
         public List<int> pressed = new List<int>();                             // round 782: divers an ironing ray has pressed, this dive
+        public int question = -1;                                               // round 790: the blackboard's question this dive
+        public Dictionary<int, int> boardNear = new Dictionary<int, int>();   // diver -> looks at a blackboard
+        public List<int> answered = new List<int>();                            // divers who have answered the question, this dive
         public List<int> washed = new List<int>();                              // round 787: divers who have had a service wash, this dive
         public Dictionary<int, int> washNear = new Dictionary<int, int>();    // diver -> looks at an opened machine, with coins
         public bool towelTaken;                                                 // round 786: a towel taken from under the dryer seal
@@ -393,6 +396,11 @@ namespace OpenSeas
             if (machinesOpened == null) machinesOpened = new List<int>();
             Scribe_Values.Look(ref sealWoken, "osSealWoken", false);
             Scribe_Values.Look(ref towelTaken, "osTowelTaken", false);
+            Scribe_Values.Look(ref question, "osQuestion", -1);
+            Scribe_Collections.Look(ref boardNear, "osBoardNear", LookMode.Value, LookMode.Value);
+            if (boardNear == null) boardNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref answered, "osAnswered", LookMode.Value);
+            if (answered == null) answered = new List<int>();
             Scribe_Collections.Look(ref washed, "osWashed", LookMode.Value);
             if (washed == null) washed = new List<int>();
             Scribe_Collections.Look(ref washNear, "osWashNear", LookMode.Value, LookMode.Value);
