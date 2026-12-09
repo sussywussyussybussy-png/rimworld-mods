@@ -16,6 +16,10 @@
 //  - Tightened up (round 1012). A spanner crab within TightenReach of a standing diver, once a dive each diver
 //    (tightenedBy), goes over their kit like a mechanic, a quarter-turn on every buckle and strap: OS_PitTightened for a
 //    while (a little armour against bites and blows, everything done up properly), and a mote. ErrorOnce 81224279.
+//  - Afloat (round 1013). Once a dive (floatedUp), an inner-tube jelly within FloatReach of a downed diver slips its
+//    ring under their arms and floats them up: OS_PitAfloat for FloatTicks (the ring takes the weight: pain much less,
+//    consciousness and moving held up), enough to get most divers back on their feet and to the rope before it lets
+//    go. When it lets go, anything not mended still is. ErrorOnce 81224280.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -33,6 +37,8 @@ namespace OpenSeas
         public const int SkidStun = 240, SkidCool = 1500;
         public const string SpannerDef = "Fish_Pit_SpannerCrab", TightDef = "OS_PitTightened";
         public const float TightenReach = 1.9f;
+        public const string TubeDef = "Fish_Pit_InnerTubeJelly", AfloatDef = "OS_PitAfloat";
+        public const float FloatReach = 1.9f;
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
         public static readonly string[] Jobs =
@@ -66,6 +72,7 @@ namespace OpenSeas
             if (mem == null) return;
             OilTrail(map, mem);
             Tighten(map, mem);
+            if (!mem.floatedUp) FloatUp(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
             List<Thing> pumps = map.listerThings.ThingsOfDef(def);
@@ -82,6 +89,29 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- afloat (round 1013)
+        static void FloatUp(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(AfloatDef);
+            if (hd == null) return;
+            List<Pawn> tubes = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Downed || p.Dead || p.health == null) continue;
+                if (tubes == null) { tubes = PitLido.Alive(map, TubeDef); if (tubes.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < tubes.Count; i++) if (tubes[i].Position.InHorDistOf(p.Position, FloatReach)) { j = tubes[i]; break; }
+                if (j == null) continue;
+                mem.floatedUp = true;
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.FloatUp: " + e, 81224280); } catch { } }
+                bool up = !p.Downed;
+                MoteMaker.ThrowText(j.DrawPos, map, "*whoomp*", 4f);
+                Messages.Message("An inner-tube jelly came down off the ceiling of the drowned motor garage to " + p.LabelShort + ", where they lay on the concrete, and slipped its fat black ring under their arms like a rubber ring at the baths, and floated them up." + (up ? " " + p.LabelShort + " is back on their feet, held up by it. It will not hold them for long: get them to the rope." : " It could not lift them all the way, but it is taking the weight. It will not hold them for long."), new LookTargets(p), up ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                return;
             }
         }
 

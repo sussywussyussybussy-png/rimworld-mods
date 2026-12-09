@@ -20955,6 +20955,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1010: the drowned motor garage (PitGarage) -->
   <HediffDef>
+    <defName>OS_PitAfloat</defName>
+    <label>afloat</label>
+    <description>An inner-tube jelly from the drowned motor garage has its fat rubber ring under this one's arms and is holding them up, like a rubber ring at the baths. It takes the weight and most of the hurt. It will let go in a while, and anything that is not mended by then still won't be.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.55, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.3</painFactor>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.3</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitTightened</defName>
     <label>tightened up</label>
     <description>A spanner crab in the drowned motor garage went over this one's kit like a mechanic, a quarter-turn on every buckle, strap and clasp. Everything is done up properly, and a bite or a blow finds less to get hold of. It will work loose in a while.</description>

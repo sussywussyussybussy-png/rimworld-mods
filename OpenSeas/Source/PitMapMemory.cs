@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public bool floatedUp;                                                  // round 1013: an inner-tube jelly has floated a downed diver up, this dive
         public List<int> tightenedBy = new List<int>();                         // round 1012: divers a spanner crab has tightened up, this dive
         public Dictionary<int, int> skidAt = new Dictionary<int, int>();        // round 1011: hunter -> the tick it last skidded on a sump snail's trail
         public bool oilSkid;                                                    // round 1011: a hunter has skidded on the oil this dive
@@ -857,6 +858,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Values.Look(ref floatedUp, "osFloatedUp", false);
             Scribe_Collections.Look(ref tightenedBy, "osTightenedBy", LookMode.Value);
             if (tightenedBy == null) tightenedBy = new List<int>();
             Scribe_Collections.Look(ref skidAt, "osSkidAt", LookMode.Value, LookMode.Value);
