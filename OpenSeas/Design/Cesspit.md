@@ -210,7 +210,7 @@ What it means for the build:
     finished in 989 with the last patient, the one with no name on her chart, who was the night sister herself and would not leave her ward, discharged at last, and her lamp for home, which goes round every night and looks in on whoever is asleep), and next
     the drowned weather station (990, built, `PitWeather.cs`; 990 read out: a diver at an instrument screen finds a page from the forecast book, written out and never read out, and reads it out at last; 991 it came true: the first forecast read out in a dive turns the weather at home to what it said; 992 the glass is falling: at nightfall every barometer falls before the squall shark, and for a while it is still out at sea and sees poorly, time to get to cover; 993 the windsock: a windsock jelly points a hunted diver the way out, straight away from what hunts them, and they go; 994 the cloud: a cloud cuttle leaves a little sea-fret where it drifts, and a diver who keeps close to it is hard to see; 995 the shipping forecast: twice a day the drowned wireless reads the forecast for the sea areas under the sea, and everyone listens, and if the squall shark is out it gives a gale warning for where it is; 996 the rainbow whale goes over in an arc, every diver reads a forecast, and at home it clears; 997 the chart: an isobar eel coils into a weather chart beside a diver who has read a forecast, and every hunter on the layer is on it, like a low; 998 the anemometer: every day at eleven the current runs strong and the divers near the instrument screens go with it, quick and light; 999 the last forecast;
     finished in 999 with the last forecast, the page with the ink run, which dried and said fair, set fair, for whoever comes after, and the station's barometer for home, which reads SET FAIR every morning and now and then clears the weather), and next
-    **the drowned town hall** (1000, to build, `PitTownHall.cs`, key "TownHall": the round of a thousand, a town hall sunk whole, a council chamber with a horseshoe of benches, the mayor's parlour, a register office, a noticeboard in the porch, and up the stairs a clock that stopped; sixteen notices on the noticeboard, every one put up and never read out, the last on the night the water came; a diver who reads one out in the porch makes it so; day creatures a stamp crab, a bunting jelly and a snail of some other kind (the inkwell snail is taken); at night a ribbon eel, a minute cuttle (taking minutes), and the mayor shark, which hunts; rarely the chain-of-office whale. Ideas: the council votes (a diver in the chamber casts a vote, and if the ayes have it the hunters are adjourned); the register office (a diver signs the register and it is remembered); the town clock struck at last; the freedom of the town as the finale at 1009, with something from the hall for home).
+    **the drowned town hall** (1000, being built, `PitTownHall.cs`; 1000 a notice read out: a diver at the noticeboard in the porch reads out a notice pinned up and never read, and the first time, the stopped town clock strikes once; still to come: the round of a thousand, a town hall sunk whole, a council chamber with a horseshoe of benches, the mayor's parlour, a register office, a noticeboard in the porch, and up the stairs a clock that stopped; sixteen notices on the noticeboard, every one put up and never read out, the last on the night the water came; a diver who reads one out in the porch makes it so; day creatures a stamp crab, a bunting jelly and a snail of some other kind (the inkwell snail is taken); at night a ribbon eel, a minute cuttle (taking minutes), and the mayor shark, which hunts; rarely the chain-of-office whale. Ideas: the council votes (a diver in the chamber casts a vote, and if the ayes have it the hunters are adjourned); the register office (a diver signs the register and it is remembered); the town clock struck at last; the freedom of the town as the finale at 1009, with something from the hall for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1286,6 +1286,9 @@ What it means for the build:
 - The drowned town hall (1000): the council votes; a diver in the chamber casts a vote, and if the ayes have it the hunters on the layer are adjourned for an hour.
 - The town clock struck at last: it has stopped at the hour the water came; a diver who winds it makes it strike, and every hunter stops to count the strokes.
 - The freedom of the town as the town hall's finale: a scroll for home that makes visitors to the colony a little friendlier.
+- The council votes: a diver in the chamber with a ballot snail near casts a vote, and if the ayes have it every hunter on the layer is adjourned.
+- The minute cuttle reads back the minutes of the dive: a summary of what the divers did on the layer, read out in a clerk's voice.
+- The register office: a diver who signs the register has their name kept, and a later dive finds it written in the oldest book there.
 
 ## Done
 
@@ -3614,4 +3617,19 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Every FairDays (10) days, if the home weather is not Clear, it turns Clear, with a message.
   - Its inspect string counts mornings and clearings. ErrorOnce 81224269.
 - Next, round 1000: the drowned town hall is named and planned in the backlog and in Part 8.
+- Not tested in the game.
+
+### Round 1000, the drowned town hall, a notice read out
+- A new stratum, **the drowned town hall** (`PitTownHall.cs`), at the thousandth round.
+- The layer:
+  - A new floor, OS_PitTownHallParquet, and a PitBiome with the chain-of-office whale as its rare.
+  - A feature, OS_PitFeature_Noticeboard (drawSize 2, 3 a layer, art 'Noticeboard' in three variants: an oak noticeboard with a glass front, a gable, a gold name board, green baize and notices pinned up).
+  - A GenStepDef and MapGeneratorDef, OS_CesspitLayer9_TownHall.
+  - A PitHunt tick hook (ErrorOnce 81224270).
+- Seven creatures, with art:
+  - By day: stamp crab, ballot snail, bunting jelly.
+  - By night: ribbon eel, minute cuttle, mayor shark (hunts, sight 3/7).
+  - Rare: chain-of-office whale.
+  - Descriptions were fixed to match the art. The inkwell snail was already taken, so the snail is a ballot snail.
+- A notice read out: a diver at a noticeboard for NoticeLooks (2) looks, once a dive each (mem.noticeNear and postedBy), reads out one of 16 Notices, preferring ones the colony has not read yet (PitLog.noticesRead). They get NoticeJoy (0.15) and OS_PitThought_NoticeRead (+3), and the count of 16 shows. The first notice the colony ever reads makes the stopped town clock strike once.
 - Not tested in the game.

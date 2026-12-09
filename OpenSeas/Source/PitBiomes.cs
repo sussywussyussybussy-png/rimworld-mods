@@ -241,6 +241,8 @@ namespace OpenSeas
                 A("Fish_Pit_BedpanCrab", "Fish_Pit_ThermometerSnail", "Fish_Pit_BandageJelly"), A("Fish_Pit_DripEel", "Fish_Pit_StarchCuttle", "Fish_Pit_NightSisterShark")),
             new PitBiome(9, -1, "Weather", "the drowned weather station", "A little coastal weather station, sunk whole: white louvred instrument screens on their legs in the yard, rain gauges, a wind vane on the roof and an anemometer still turning in the current, barometers on the wall inside, chart drawers, and on the desk the forecast book, open, every forecast in it written out and none of them ever read out. Somewhere, very faintly, the pips before the shipping forecast.",
                 A("Fish_Pit_BarometerCrab", "Fish_Pit_RainGaugeSnail", "Fish_Pit_WindsockJelly"), A("Fish_Pit_IsobarEel", "Fish_Pit_CloudCuttle", "Fish_Pit_SquallShark")),
+            new PitBiome(9, -1, "TownHall", "the drowned town hall", "A town hall, sunk whole: a council chamber with a horseshoe of benches round the mayor's chair, the mayor's parlour, a register office with its counter, a balcony hung with bunting for a celebration nobody had, and in the porch a glass-fronted noticeboard with every notice still pinned up and none of them read out. Up the stairs, the town clock, stopped. Somewhere, very faintly, a gavel.",
+                A("Fish_Pit_StampCrab", "Fish_Pit_BallotSnail", "Fish_Pit_BuntingJelly"), A("Fish_Pit_RibbonEel", "Fish_Pit_MinuteCuttle", "Fish_Pit_MayorShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -437,6 +439,7 @@ namespace OpenSeas
             { "Lanes", "Fish_Pit_PerfectGameWhale" },
             { "Hospital", "Fish_Pit_LinenWhale" },
             { "Weather", "Fish_Pit_RainbowWhale" },
+            { "TownHall", "Fish_Pit_ChainOfOfficeWhale" },
         };
 
         // The rare visitor of this place, or null.

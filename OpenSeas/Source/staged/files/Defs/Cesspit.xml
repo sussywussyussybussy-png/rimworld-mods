@@ -12187,6 +12187,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StampCrab</defName>
+    <label>stamp crab</label>
+    <description>A squat crab, red as a stamp pad, with a flat shell and broad, flat claws, that sits on the counters of the register office of the drowned town hall by day and brings its claws down on anything put in front of it, thump, like a rubber stamp.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StampCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BallotSnail</defName>
+    <label>ballot snail</label>
+    <description>A snail with a round brown shell with a pale line round it like the seal across a ballot box, that creeps along the benches of the council chamber of the drowned town hall by day, and things are sometimes found folded inside it.\n\nFound nowhere but the cesspit. Tender, a little earthy. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BallotSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BuntingJelly</defName>
+    <label>bunting jelly</label>
+    <description>A bright blue jelly that trails long loops of red like strings of bunting, that hangs from the balcony of the drowned town hall by day as if for a celebration nobody got to have.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BuntingJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RibbonEel</defName>
+    <label>ribbon eel</label>
+    <description>A long eel banded like a ceremonial ribbon, that lies across the doorways of the drowned town hall at night as if waiting for somebody important to come and cut it.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RibbonEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MinuteCuttle</defName>
+    <label>minute cuttle</label>
+    <description>A pale cuttlefish that writes on itself in fine dark lines as it goes, like a clerk taking the minutes, that comes out at night in the council chamber of the drowned town hall and keeps the record of everything.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MinuteCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MayorShark</defName>
+    <label>mayor shark</label>
+    <description>A heavy shark, dark purple as a mayor's robe, with a gold belly and gold-tipped fins like a chain of office, that hunts the drowned town hall at night as though it still owned the place.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MayorShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChainOfOfficeWhale</defName>
+    <label>chain-of-office whale</label>
+    <description>A vast dark whale spotted with gold like the links of a mayor's chain, very rarely in the drowned town hall, which goes slowly round the council chamber as if opening a meeting.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned town hall, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChainOfOfficeWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20783,6 +20867,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Weather</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1000: the drowned town hall (PitTownHall) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Noticeboard</defName>
+    <label>drowned noticeboard</label>
+    <description>A tall oak noticeboard with a glass front and a little gabled top, the kind that stands in a town hall porch, its glass clouded and its baize gone green, and behind it the notices still pinned up, curling: every one put up for somebody and never read out.\n\nA diver who stands at it a while can read a notice out at last, for whoever it was for. A different notice for every diver; the colony remembers every one it has read.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Noticeboard</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_NoticeRead</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read out a notice</label>
+        <description>I read out a notice in the porch of the drowned town hall that was pinned up for somebody and never read, and it felt as if the whole town heard it at last.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_TownHall</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitTownHallParquet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Noticeboard</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_TownHall</defName>
+    <label>the drowned town hall</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_TownHall</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 960: the drowned pawnshop (PitPawnshop) -->
