@@ -16185,6 +16185,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 812: a tub of ices at the interval in the drowned cinema (PitCinema) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitIcesTub</defName>
+    <label>tub of ices</label>
+    <description>A little cardboard tub of ice cream, half strawberry and half vanilla, with a flat wooden spoon, handed out at the interval in the drowned cinema by a shoal of ices jellies. It is still cold. It is always still cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitIcesTub</texPath>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.15</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Nutrition>0.1</Nutrition>
+      <Mass>0.1</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Interval</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the interval</label>
+        <description>The lights came up in the drowned cinema for the interval, and everything stopped, even the things that hunt, and sat and waited, the way you do. Half an hour of nobody trying to eat anybody. I had an ice.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_ShownToSeat</defName>
     <durationDays>2</durationDays>

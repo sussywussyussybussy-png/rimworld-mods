@@ -172,8 +172,8 @@ What it means for the build:
     play; finished in 799 with the last day of term and the leavers' book). Next, ~~**the drowned greenhouse**~~ (800, built, `PitGreenhouse.cs`: seed packets
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
-    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; still to come: rows of
-    velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices), and after it **the drowned toyshop** (820:
+    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; still to come: the
+    projection room, where the reel snail threads the projector, the late show, the silver screen whale), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
 
@@ -840,6 +840,9 @@ What it means for the build:
 - The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
 - The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
 - The projection room: a diver who climbs up finds the reel snail threading the projector, and can change the film.
+- The projection room: up a ladder by a wall, the reel snail threading the projector; a diver can change the reel and choose which film plays on the seats.
+- The late show at eleven at night: the late show shark takes a seat and watches, and does not hunt anyone sitting in its row.
+- The silver screen whale lies on its side and the film plays on its flank; watching it counts every film it shows as seen.
 
 ## Done
 
@@ -2314,3 +2317,8 @@ The drowned cinema (`PitCinema.cs`), a new stratum below the unbottom: red and g
 
 ### Round 811, the usherette's torch
 The usherette's torch: a diver who comes within three cells of an usherette cuttle is shown down the dark aisle to a seat, once a dive ("*this way, please*", "shown to my seat", +2). From then on, for the dive, while they are at a row of seats nothing hunts them (PitCinema.Seated, a per-pair skip in PitHunt). The usherette's description says so.
+
+### Round 812, the interval
+The interval (PitCinema.Interval_): at three in the afternoon, once a dive, the lights come up in the drowned cinema. Every creature in a hunt stops (RecoverFromState), and for 1250 ticks, about half an hour, nothing starts one (PitCinema.Interval, a map-wide hush in PitHunt beside InBloom).
+If any ices jellies live on the layer they come round, and every diver gets a tub of ices (OS_PitIcesTub: a Foods snack, 0.1 nutrition, Gluttonous joy, new icon), put in their inventory or dropped beside them.
+Every diver gets "the interval" (OS_PitThought_Interval, +2, a day). Memory: mem.interval, intervalUntil.

@@ -13,6 +13,10 @@
 //    once a dive (shownToSeat): "*this way, please*", "shown to my seat" (OS_PitThought_ShownToSeat, +2). From then on,
 //    for the dive, while they are at a row of seats (within Reach) nothing hunts them: they have a ticket and they are
 //    in their seat (PitCinema.Seated, a per-pair skip in PitHunt).
+//  - THE INTERVAL (round 812). At IntervalHour, once a dive (interval), the lights come up in the drowned cinema: any
+//    hunt stops and for IntervalTicks nothing starts one (PitCinema.Interval, a map-wide hush in PitHunt). If any ices
+//    jellies are about they come round, and every diver on the layer gets a tub of ices (OS_PitIcesTub, a snack). Every
+//    diver has "the interval" (OS_PitThought_Interval, +2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -28,6 +32,8 @@ namespace OpenSeas
         public const int SeatLooks = 2;
         public const string UsheretteDef = "Fish_Pit_UsheretteCuttle";
         public const float UsherReach = 3f;
+        public const int IntervalHour = 15, IntervalTicks = 1250;
+        public const string IcesDef = "Fish_Pit_IcesJelly", TubDef = "OS_PitIcesTub";
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -64,6 +70,7 @@ namespace OpenSeas
             List<Thing> seats = map.listerThings.ThingsOfDef(def);
             if (seats.Count == 0) return;
             Usherettes(map, mem);
+            Interval_(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -102,6 +109,41 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the interval (round 812)
+        static void Interval_(Map map, PitMapMemory mem)
+        {
+            if (mem.interval || GenLocalDate.HourOfDay(map) != IntervalHour) return;
+            List<Pawn> divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (divers.Count == 0) return;
+            mem.interval = true;
+            mem.intervalUntil = Find.TickManager.TicksGame + IntervalTicks;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            bool ices = PitLido.Alive(map, IcesDef).Count > 0;
+            ThingDef td = ices ? DefDatabase<ThingDef>.GetNamedSilentFail(TubDef) : null;
+            foreach (Pawn p in divers)
+            {
+                PitThoughts.Give(p, "OS_PitThought_Interval");
+                MoteMaker.ThrowText(p.DrawPos, map, ices ? "*an ice*" : "*INTERVAL*", 3f);
+                if (td == null) continue;
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            Messages.Message("The film stopped. The word INTERVAL came up on the screen, and the lights came up in the drowned cinema, dim and gold, and everything in the place stopped what it was doing and sat, waiting, as you do at the interval." + (ices ? " Down the aisles came the ices jellies, in a tray-shaped shoal, and every diver found a little tub of ices in their hand, with a wooden spoon." : "") + " For half an hour, nothing in here will hunt anybody.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Interval(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.interval && Find.TickManager.TicksGame < mem.intervalUntil;
         }
 
         // ---------------------------------------------------------------- the usherette's torch (round 811)
