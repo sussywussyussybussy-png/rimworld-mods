@@ -46,6 +46,14 @@
 //    (mirrorballDanced), it turns, and the whole floor fills with moving spots of light, and everything on it dances:
 //    every diver within BallReach has recreation filled and OS_PitThought_LastDance (+4); every hunter within
 //    BallReach * 1.5 is caught in the light and dances too, its hunt over (RecoverFromState). ErrorOnce 81224188.
+//  - THE LAST SKATE (round 869, the rink finished). When the colony has been handed all sixteen pairs of skates
+//    (PitLog.skatesHired), the next time a diver is on the layer the organ plays the last skate: every song it has
+//    ever played for the colony (PitLog.songsPlayed), one after another, and everyone goes round, and then the lights
+//    go down one by one. Every hunt on the layer ends; every colonist has OS_PitThought_LastSkate (+6 there, +3
+//    elsewhere); a letter; and a diver is given the rink's little mirrorball, OS_PitMirrorball (Building_PitMirrorball,
+//    new art): every evening at BallHour it turns by itself, and everyone awake in its room gains recreation (BallJoy)
+//    and OS_PitThought_UnderTheMirrorball (+2). From then on nothing hunts on the rink (PitRink.Closed, in PitHunt).
+//    PitLog.rinkClosed. ErrorOnce 81224189.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -75,6 +83,7 @@ namespace OpenSeas
         public const float CrabReach = 2f, RaceOdds = 0.6f, RaceMax = 0.85f;
         public const int WayStep = 2;
         public const float BallReach = 8f;
+        public const string HomeBallDef = "OS_PitMirrorball";
         // what the organ plays: "{0}" is the diver's childhood, with "a" or "an"
         public static readonly string[] Tunes =
         {
@@ -115,6 +124,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.rinkClosed && fin.skatesHired.Count >= Pairs.Length) { LastSkate(map, fin); return; }
             if (!mem.couplesSkated) CouplesSkate(map, mem);
             SkateKey(map, mem);
             TheirSong(map, mem);
@@ -208,6 +219,47 @@ namespace OpenSeas
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- the last skate (round 869)
+        static void LastSkate(Map map, PitLog log)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            log.rinkClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastSkate", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeBallDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var songs = new List<string>();
+            for (int i = log.songsPlayed.Count - 1; i >= 0 && songs.Count < 5; i--)
+            {
+                string s = log.songsPlayed[i];
+                int k = s.IndexOf('|');
+                songs.Add(k < 0 ? s : "for " + s.Substring(0, k) + ", " + s.Substring(k + 1));
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The last skate", "Every pair of skates the drowned roller rink had to hire, " + col + " has been handed now, all sixteen of them: Little Bea's, and Big Lenny's, and the pair with nobody's name in, and the pair made of mirrors that nobody could ever have worn.\n\nAnd the organ knew. The organist snail turned round on its stool, slowly, and looked at the floor, and began to play the last skate, which is every song at once, one after another, without stopping: " + (songs.Count > 0 ? string.Join("; ", songs.ToArray()) + (log.songsPlayed.Count > songs.Count ? "; and all the others" : "") : "every song anybody ever went round to") + ".\n\nEveryone went round. The roller crabs, and the jellies turning overhead, and the squid in their pairs, and the speed-skate shark on the outside, quite slowly for once, and the divers in the middle, holding hands with whoever was next to them. Round, and round.\n\nThen the lights went down, one by one, from the far end, and the organ stopped in the middle of a bar, and somebody, nobody, unhooked the little mirrorball from over the snack bar and put it in " + by.LabelShort + "'s hands.\n\nAt home, every evening, it turns by itself, and the room it is in is full of moving spots of light.\n\nThe rink is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.rinkClosed;
         }
 
         // ---------------------------------------------------------------- the mirrorball whale (round 868)
@@ -444,6 +496,55 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The rink's little mirrorball, at home (round 869): every evening at BallHour it turns, and its room dances.
+    public class Building_PitMirrorball : Building
+    {
+        public const int BallHour = 20;
+        public const float BallJoy = 0.25f;
+        int lastDay = -1, nights;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osMirrorballDay", -1);
+            Scribe_Values.Look(ref nights, "osMirrorballNights", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != BallHour) return;
+                lastDay = day;
+                nights++;
+                MoteMaker.ThrowText(DrawPos, Map, "*sparkle*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(BallJoy, JoyKindDefOf.Social);
+                    PitThoughts.Give(p, "OS_PitThought_UnderTheMirrorball");
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count > 0) Messages.Message("The little mirrorball from the drowned roller rink turned by itself, and the room filled with moving spots of light, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " was" : " were") + " dancing before they knew it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the rink's mirrorball: " + e, 81224189); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Skates from the drowned rink: " + (log != null ? log.skatesHired.Count : 0) + " of " + PitRink.Pairs.Length + "\nSongs the organ played: " + (log != null ? log.songsPlayed.Count : 0) + "\nRaces won against crabs: " + (log != null ? log.racesWon : 0) + "\nEvenings it has turned: " + nights;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -18255,4 +18255,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 869: the drowned roller rink's little mirrorball, given at the last skate (PitRink, Building_PitMirrorball); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMirrorball</defName>
+    <label>the rink's little mirrorball</label>
+    <description>A little mirrorball, the size of a head, covered all over in tiny square mirrors, hanging from a brass hook on a short stand. It hung over the snack bar of the drowned roller rink; when the colony had been handed every pair of skates and the organ had played the last skate, somebody, nobody, unhooked it and gave it to a diver.\n\nEvery evening it turns by itself, and the room it is in fills with moving spots of light, and everyone in it finds they are dancing.</description>
+    <thingClass>OpenSeas.Building_PitMirrorball</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMirrorball</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastSkate</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last skate</label>
+        <description>They say the organ in the drowned roller rink played every song it ever played for us, one after another, and everyone went round, even the shark, and then the lights went down. We have its little mirrorball now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last skate</label>
+        <description>The organ in the drowned roller rink played the last skate, every song at once, and we went round holding hands with whoever was next to us, crabs and squid and all, until the lights went down one by one. I will remember every one of those songs.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_UnderTheMirrorball</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>under the mirrorball</label>
+        <description>The little mirrorball from the drowned rink turned this evening and the whole room was full of moving spots of light, and I was dancing before I knew it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

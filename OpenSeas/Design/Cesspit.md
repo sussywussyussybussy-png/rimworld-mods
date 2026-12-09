@@ -989,6 +989,7 @@ What it means for the build:
 - - The speed-skate shark hunting in circles (it can only turn one way: a diver who goes the wrong way round is safe); the mirrorball whale sets everyone dancing; the finale at 869: the last pair hired, the organ plays every song, lights down, the rink's mirrorball for home.
 - - The mirrorball whale sets everyone dancing (868); the finale at 869: the last pair hired, the organ plays every song, the lights down, the mirrorball for home that turns over the colony's dining room.
 - - The finale at 869: the last pair hired, the organ plays every song it ever played, the lights go down, the rink closes, and the mirrorball for home (a building that turns over the colony's rec room each evening, recreation for all in its room).
+- - Next stratum, 870: the drowned ice-cream parlour: a scoop a dive from sixteen flavours nobody has tasted, brain freeze, the float, the sundae for four, the knickerbocker shark, the neapolitan whale.
 
 ## Done
 
@@ -2673,3 +2674,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 868, the mirrorball whale
 - 868: the mirrorball whale: a diver near it, once a dive, and the floor fills with light and everything dances: divers' recreation filled, +4, and anything hunting nearby forgets it.
+
+### Round 869, the last skate
+- 869: the last skate, the rink finished: with all 16 pairs hired the organ plays every song it ever played and everyone goes round, the lights go down, every hunt ends and the rink hunts no more; +6/+3; the rink's little mirrorball for home (new art), which turns every evening and fills its room with dancing.
