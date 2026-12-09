@@ -34,6 +34,10 @@
 //    forecast book comes loose and drifts down: every diver on the layer catches one and reads it out, one each, one
 //    the colony has not read yet if any (the quickest way through the sixteen). ReadJoy and OS_PitThought_ReadOut for
 //    each. And after the rainbow whale, they say, it always clears: the home map's weather turns Clear.
+//  - THE CHART (round 997). An isobar eel is a weather chart that swims. Once a dive (chartDrawn), when one comes within
+//    ChartReach of a diver who has read out a forecast this dive (readOutBy), it coils itself flat on the boards into
+//    the lines of a chart, and on it, like the lows on a weather map, is everything hunting on the layer: each gets an
+//    "*on the chart*" mote, and the message points at all of them, so the divers know where every one is.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -58,6 +62,8 @@ namespace OpenSeas
         public const float MistReach = 3f, MistSight = 0.5f;
         public static readonly int[] ShippingHours = { 5, 17 };
         public const float ShipJoy = 0.08f;
+        public const string IsobarDef = "Fish_Pit_IsobarEel";
+        public const float ChartReach = 2.5f;
         public static readonly string[] SeaAreas =
         {
             "Unbottom", "Bellfield", "Saltmarsh Deep", "Lanterns", "Gaslight", "Ledger Bank",
@@ -109,6 +115,7 @@ namespace OpenSeas
             if (screens.Count == 0) return;
             Windsock(map, mem);
             Cloud(map, mem);
+            if (!mem.chartDrawn && mem.readOutBy.Count > 0) Chart(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.readOutBy.Contains(p.thingIDNumber)) continue;
@@ -145,6 +152,33 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the chart (round 997)
+        static void Chart(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = PitLido.Alive(map, IsobarDef);
+            if (eels.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !mem.readOutBy.Contains(p.thingIDNumber)) continue;
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, ChartReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.chartDrawn = true;
+                var hunters = new List<Thing>();
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed) hunters.Add(a);
+                MoteMaker.ThrowText(e.DrawPos, map, "*a weather chart*", 5f);
+                if (hunters.Count == 0)
+                {
+                    Messages.Message("An isobar eel coiled itself flat on the boards of the drowned weather station beside " + p.LabelShort + ", who had read a forecast, into the curving lines of a weather chart; and the chart was clear, high pressure everywhere, not a low on it. Nothing on the layer is hunting anyone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                var names = new List<string>();
+                foreach (Thing h in hunters) { MoteMaker.ThrowText(h.DrawPos, map, "*on the chart*", 5f); names.Add(h.LabelShort); }
+                Messages.Message("An isobar eel coiled itself flat on the boards of the drowned weather station beside " + p.LabelShort + ", who had read a forecast, into the curving lines of a weather chart; and on it, like the lows on a weather map, the lines drawn tight round each, was everything hunting on the layer: " + names.ToCommaList(true) + ".", new LookTargets(hunters.ToArray()), MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- the rainbow whale (round 996)
