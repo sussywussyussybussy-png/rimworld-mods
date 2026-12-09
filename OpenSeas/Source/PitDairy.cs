@@ -47,6 +47,15 @@
 //    (PitLog.cheesesUnwrapped; each joins unwrappedBy so the press is done with them this dive), with UnwrapJoy
 //    recreation and OS_PitThought_Unwrapped, and every milkmaid shark stops hunting and stands with the herd.
 //    ErrorOnce 81224336.
+//  - The last cheese (round 1079, the finale). When every cheese is unwrapped (PitLog.cheesesUnwrapped reaches
+//    Cheeses.Length), the next time divers are on the layer the press has been unscrewed in the night by nobody, and
+//    the cheese that was still in it on the night the water came is out, wrapped, and its label written at last, in
+//    the dairymaid's hand, with the colony's name; and over it on the slate stands a glass cheese dome. Every hunter on
+//    the layer recovers, every diver there has their recreation filled and is remembered (PitLog.dairyCrew), every
+//    colonist has OS_PitThought_LastCheese (+6 there, +3 at home), and a letter tells it. The dome is given to one of
+//    them, minified, as OS_PitHomeCheeseDome (Building_PitHomeCheeseDome: every day at LunchHour, whoever is awake in
+//    its room lifts the dome and cuts a sliver and has OS_PitThought_CheeseDome, +3 for the dairy's crew and +2 for the
+//    rest). Then the dairy is closed (PitLog.dairyClosed; Closed, a hush in PitHunt). ErrorOnce 81224337.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -58,6 +67,7 @@ namespace OpenSeas
     {
         public const string Key = "Dairy", PressDef = "OS_PitFeature_CheesePress", Floor = "OS_PitDairyTiles", WhaleDef = "Fish_Pit_HerdWhale";
         public const float Reach = 2.5f, UnwrapJoy = 0.15f, WhaleReach = 6f;
+        public const string HomeDef = "OS_PitHomeCheeseDome";
         public const int UnwrapLooks = 2;
         public const string ChurnDef = "Fish_Pit_ChurnCrab";
         public const float ChurnReach = 1.9f, ChurnXp = 1500f;
@@ -104,6 +114,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.dairyClosed && fin.cheesesUnwrapped.Count >= Cheeses.Length) { LastCheese(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Churn(map, mem); }
@@ -312,6 +324,51 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the last cheese (round 1079, the finale)
+        static void LastCheese(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.dairyClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.LastCheese: " + e, 81224337); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+                if (!log.dairyCrew.Contains(p.LabelShort)) log.dairyCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastCheese", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*ripe to the rind*", 6f);
+            Find.LetterStack.ReceiveLetter("The last cheese", col + " has unwrapped every cheese on the slate shelf of the drowned dairy now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Cheeses.Length - 2) + "'s, and fetched every one of them at last, late as it was.\n\nAll but one, it seemed: the cheese that was still in the press on the night the water came, its label not yet written. When " + names.ToCommaList(true) + " came down, the press had been unscrewed in the night by nobody, and the cheese was out, wrapped in a clean cloth, and its paper label written at last in the dairymaid's round careful hand: " + col + ". Over it on the slate stood a glass cheese dome, polished.\n\nThe milkmaid shark lay down by the milking stool and did not hunt anyone. The churn crabs stopped turning. Somewhere far off the herd lowed once, the way it does when it has been milked and turned out, and the dairy went quiet for good, and " + by.LabelShort + " lifted the dome and brought it up, with the cheese under it.\n\nAt home, every day at one, the hour the dairymaid stopped for her bread and cheese, whoever is about lifts the dome and cuts a sliver.\n\nThe dairy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.dairyClosed;
+        }
+
         // ---------------------------------------------------------------- the herd whale (round 1078)
         static void HerdWhale(Map map, PitMapMemory mem)
         {
@@ -411,6 +468,52 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // the dairy's cheese dome, given at the last cheese (round 1079); not built, only given
+    public class Building_PitHomeCheeseDome : Building
+    {
+        public const int LunchHour = 13;
+        int lastDay = -1, lunches;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeCheeseDomeDay", -1);
+            Scribe_Values.Look(ref lunches, "osHomeCheeseDomeLunches", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != LunchHour) return;
+                lastDay = day;
+                lunches++;
+                MoteMaker.ThrowText(DrawPos, Map, "*ripe to the rind*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.dairyCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_CheeseDome", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's cheese dome: " + e, 81224337); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Lunchtimes it has been lifted: " + lunches + (log != null ? "\nThe dairy's crew: " + log.dairyCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

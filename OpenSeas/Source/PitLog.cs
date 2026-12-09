@@ -78,6 +78,8 @@ namespace OpenSeas
         public List<string> figuresNamed = new List<string>();                        // wax figures named at the drowned waxworks, ever (round 940)
         public List<string> headlinesPrinted = new List<string>();                    // headlines printed at the drowned printing works, ever (round 930)
         public List<string> callsPut = new List<string>();                            // calls put through at the drowned telephone exchange, ever (round 920)
+        public bool dairyClosed;                                                      // every cheese unwrapped: the last cheese (round 1079)
+        public List<string> dairyCrew = new List<string>();                           // who was there for the last cheese (round 1079)
         public bool breweryClosed;                                                    // every cask tapped: the last cask (round 1069)
         public List<string> breweryCrew = new List<string>();                         // who was there for the last cask (round 1069)
         public bool smithyClosed;                                                     // every slate done: the last job (round 1059)
@@ -270,6 +272,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref pawnshopClosed, "osPitLogPawnshopClosed", false);
             Scribe_Values.Look(ref lanesClosed, "osPitLogLanesClosed", false);
             Scribe_Values.Look(ref hospitalClosed, "osPitLogHospitalClosed", false);
+            Scribe_Values.Look(ref dairyClosed, "osPitLogDairyClosed", false);
+            Scribe_Collections.Look(ref dairyCrew, "osPitLogDairyCrew", LookMode.Value);
+            if (dairyCrew == null) dairyCrew = new List<string>();
             Scribe_Values.Look(ref breweryClosed, "osPitLogBreweryClosed", false);
             Scribe_Collections.Look(ref breweryCrew, "osPitLogBreweryCrew", LookMode.Value);
             if (breweryCrew == null) breweryCrew = new List<string>();

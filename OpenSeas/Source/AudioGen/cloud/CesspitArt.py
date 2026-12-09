@@ -3948,6 +3948,32 @@ def homekeys():
     im.save(OUT + 'PitHomeKeys.png')
 
 
+def homecheesedome():
+    # round 1079: the dairy cheese dome: a round oak board, a little pale farmhouse cheese in a cloth with a paper label,
+    # and over it a clear glass dome with a knob on top, a highlight down one side
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    oak = (150, 104, 60, 255); oakdark = (104, 70, 38, 255)
+    d.ellipse([10, 96, 118, 122], fill=oakdark, outline=OUTLINE)                                           # the board's edge
+    d.ellipse([10, 92, 118, 116], fill=oak, outline=OUTLINE)                                               # the board
+    d.rectangle([38, 70, 90, 104], fill=(236, 226, 196, 255))                                              # the cheese in its cloth
+    d.ellipse([38, 96, 90, 110], fill=(236, 226, 196, 255), outline=OUTLINE)
+    d.ellipse([38, 62, 90, 78], fill=(246, 238, 212, 255), outline=OUTLINE)
+    d.line([(38, 70), (38, 104)], fill=OUTLINE, width=2); d.line([(90, 70), (90, 104)], fill=OUTLINE, width=2)
+    d.line([(50, 72), (52, 102)], fill=(210, 198, 164, 255), width=2); d.line([(76, 72), (74, 102)], fill=(210, 198, 164, 255), width=2)  # cloth folds
+    d.rectangle([56, 82, 74, 92], fill=(252, 250, 240, 255), outline=(120, 110, 90, 255))                  # the paper label
+    d.line([(59, 86), (71, 86)], fill=(80, 70, 60, 255), width=1); d.line([(59, 89), (68, 89)], fill=(80, 70, 60, 255), width=1)
+    glass = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glass)
+    g.pieslice([18, 20, 110, 196], 180, 360, fill=(200, 226, 236, 70))                                     # the dome
+    g.rectangle([18, 106, 110, 108], fill=(200, 226, 236, 0))
+    im = Image.alpha_composite(im, glass); d = ImageDraw.Draw(im)
+    d.arc([18, 20, 110, 196], 180, 360, fill=(150, 180, 194, 255), width=3)                               # its rim
+    d.line([(18, 108), (18, 104)], fill=(150, 180, 194, 255), width=3); d.line([(110, 108), (110, 104)], fill=(150, 180, 194, 255), width=3)
+    d.arc([28, 30, 100, 186], 200, 240, fill=(250, 252, 255, 255), width=4)                               # highlight
+    d.ellipse([58, 12, 70, 24], fill=(190, 214, 224, 255), outline=OUTLINE)                                # the knob
+    im.save(OUT + 'PitHomeCheeseDome.png')
+
+
 def hometankard():
     # round 1069: the brewery tankard: a pewter pint pot with a curled handle, two incised bands, a little engraving, a
     # pale glass bottom showing as a sheen low down, and a creamy head brimming over the top
@@ -4861,5 +4887,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

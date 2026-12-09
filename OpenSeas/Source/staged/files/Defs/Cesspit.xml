@@ -22711,6 +22711,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1079: the dairy's cheese dome, given at the last cheese (PitDairy, Building_PitHomeCheeseDome); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeCheeseDome</defName>
+    <label>dairy cheese dome</label>
+    <description>A glass cheese dome with a knob on top, on a round oak board, over a little farmhouse cheese in a clean cloth with a paper label written in a round careful hand: the colony's name. The cheese was the one still in the press in the drowned dairy on the night the water came; it was found unwrapped and labelled at last, with the dome over it, on the day the dairy went quiet for good. It never seems to get any smaller.\n\nEvery day at one, the hour the dairymaid stopped for her bread and cheese, whoever is about in its room lifts the dome and cuts a sliver, and the dairy's own crew most gladly of all.</description>
+    <thingClass>OpenSeas.Building_PitHomeCheeseDome</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeCheeseDome</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>5</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>600</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastCheese</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last cheese</label>
+        <description>They say the last cheese in the drowned dairy, the one still in the press when the water came, was found out of the press in the night with our name on its label and a glass dome over it. The dome is here now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last cheese</label>
+        <description>The cheese that was still in the press when the water came had been taken out in the night and labelled at last, with our name, and a glass dome set over it. The herd lowed once, far off. Every cheese fetched.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CheeseDome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bread and cheese at one</label>
+        <description>At one we lifted the glass dome from the drowned dairy and cut a sliver of the cheese under it. It never gets any smaller.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>bread and cheese at one</label>
+        <description>At one we lifted the dome from the drowned dairy and cut a sliver. I was there when it was found, with our name on its label.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1059: the smithy's horseshoe, given at the last job (PitSmithy, Building_PitHomeHorseshoe); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeHorseshoe</defName>
