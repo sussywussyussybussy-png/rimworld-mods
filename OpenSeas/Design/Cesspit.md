@@ -175,7 +175,7 @@ What it means for the build:
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; still to come: the penny arcade, a dolls' house with lights on inside).
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; still to come: the penny arcade, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -886,6 +886,9 @@ What it means for the build:
 - The penny arcade at the back: a coin buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case who tells a colonist's fortune).
 - Marble jellies roll underfoot: a diver who steps among them slips, and loses their marbles (a little consciousness for a while), or wins one.
 - The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
+- Marble jellies roll underfoot: a diver who steps among them slips, or comes up with a marble for luck.
+- The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
+- A claw machine beside the fortune teller: a coin for a go; usually nothing, sometimes a toy from an earlier stratum.
 
 ## Done
 
@@ -2435,3 +2438,8 @@ Memory: mem.nutcracking (shark id -> until), nutFed. The shark's description now
 An escort (PitToyshop.Escort): by day, a diver who comes within 2 cells of a tin soldier crab, once a dive each, is saluted, and the tin soldiers nearby fall in behind them. For an hour (2500 ticks) no hunter starts after that diver (PitToyshop.Escorted, a per-pair skip in PitHunt); now and then "left, right, left" floats over them.
 "A tin soldier escort" (OS_PitThought_Escorted, +2, a day). The escort counts down at night too, but only day crabs give one. Memory: mem.escorted (diver -> until), escortGiven.
 The tin soldier crab's description now says it salutes divers and escorts them.
+
+### Round 827, the penny arcade
+The penny arcade (PitToyshop.Arcade): at the start of a toyshop dive a fortune machine (OS_PitFeature_FortuneTeller, new art in three cabinet colours: a brass octopus in a glass case holding a card, a lit sign, a coin slot and a card chute) is stood by a wall.
+A diver carrying silver who stands at it for two looks pays one coin, once a dive each, and the octopus deals a card: one of 16 Fortunes about a colonist at home (seven times in ten) or the diver. Ten are good ("a good fortune", +2); six are ominous ("an ominous fortune", -1). Without silver the machine only asks for a penny.
+The clockwork mouse toy (round 820) now really does bring back a coin: one silver into the diver's inventory. Memory: mem.fortunePlaced, fortuneNear, fortuneTold.

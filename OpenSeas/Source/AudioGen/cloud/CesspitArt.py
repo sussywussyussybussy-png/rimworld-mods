@@ -1386,6 +1386,28 @@ def _feature(kind, rnd):
         d.rectangle([dx - 2, 150, dx + 14, 180], fill=(90, 120, 170, 255), outline=OUTLINE, width=3)             # the door
         d.ellipse([dx + 8, 164, dx + 12, 168], fill=(220, 180, 80, 255))
         d.line([(cx - 72, 182), (cx + 72, 182)], fill=OUTLINE, width=4)
+    elif kind == 'FortuneTeller':
+        # round 827: a penny-arcade fortune machine front-on: a tall dark red cabinet with gilt trim, a glass case on top
+        # with a brass octopus in it holding a card, a coin slot and a card chute below, a lit sign across the top
+        cx = 100 + rnd.randint(-4, 4)
+        red = rnd.choice([(120, 28, 36), (90, 30, 60), (40, 70, 60)])
+        gilt, brass = (226, 186, 90, 255), (200, 160, 70, 255)
+        d.rectangle([cx - 50, 108, cx + 50, 186], fill=red + (255,), outline=OUTLINE, width=4)                 # cabinet
+        d.rectangle([cx - 42, 116, cx + 42, 178], outline=gilt, width=3)
+        d.rectangle([cx - 8, 126, cx + 8, 132], fill=OUTLINE)                                                   # coin slot
+        d.rectangle([cx - 20, 150, cx + 20, 162], fill=(40, 30, 30, 255), outline=gilt, width=2)                # card chute
+        d.rectangle([cx - 54, 30, cx + 54, 110], fill=(170, 210, 220, 90), outline=OUTLINE, width=4)            # glass case
+        d.line([(cx - 40, 38), (cx - 26, 64)], fill=(255, 255, 255, 140), width=4)
+        d.ellipse([cx - 22, 44, cx + 22, 80], fill=brass, outline=OUTLINE, width=3)                             # the octopus
+        d.ellipse([cx - 12, 56, cx - 4, 64], fill=(250, 240, 210, 255), outline=OUTLINE, width=1); d.ellipse([cx + 4, 56, cx + 12, 64], fill=(250, 240, 210, 255), outline=OUTLINE, width=1)
+        d.ellipse([cx - 10, 58, cx - 6, 62], fill=OUTLINE); d.ellipse([cx + 6, 58, cx + 10, 62], fill=OUTLINE)
+        for k in range(6):
+            x0 = cx - 18 + k * 7
+            d.arc([x0 - 8, 74, x0 + 8, 104], 90 if k % 2 else 270, 270 if k % 2 else 90, fill=brass, width=5)
+        d.rectangle([cx + 22, 78, cx + 36, 96], fill=(250, 244, 226, 255), outline=OUTLINE, width=2)            # a card
+        d.line([(cx + 14, 76), (cx + 24, 84)], fill=brass, width=5)
+        d.rectangle([cx - 58, 14, cx + 58, 32], fill=red + (255,), outline=OUTLINE, width=4)                    # sign
+        for k in range(9): d.ellipse([cx - 50 + k * 12, 19, cx - 44 + k * 12, 25], fill=(252, 226, 120, 255))
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -3355,7 +3377,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller']
 
 def features():
     import os

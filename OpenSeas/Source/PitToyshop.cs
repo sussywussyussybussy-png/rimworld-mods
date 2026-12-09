@@ -33,6 +33,11 @@
 //  - AN ESCORT (round 826). By day, a diver who comes within SoldierReach of a tin soldier crab, once a dive each
 //    (escortGiven), is saluted, and the tin soldiers fall in behind them for EscortTicks (escorted, diver -> until):
 //    while escorted no hunter starts after them (PitToyshop.Escorted, in PitHunt). OS_PitThought_Escorted (+2).
+//  - THE PENNY ARCADE (round 827). At the start of a dive a fortune machine (OS_PitFeature_FortuneTeller, new art: a
+//    brass octopus in a glass case) is stood by a wall (fortunePlaced). A diver carrying silver who stands at it
+//    FortuneLooks looks puts a coin in, once a dive each (fortuneTold): the octopus deals a card, one of Fortunes, about
+//    a colonist at home (or the diver). Good fortunes OS_PitThought_Fortune stage 0 (+2), ominous ones stage 1 (-1). No
+//    silver, no fortune. And the clockwork mouse (Toys[2]) now really does bring back a coin, one silver.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,6 +53,29 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string FortuneDef = "OS_PitFeature_FortuneTeller";
+        public const int FortuneLooks = 2, OminousFrom = 10;
+
+        // The cards the brass octopus deals: {0} is a colonist. The last six are ominous.
+        public static readonly string[] Fortunes =
+        {
+            "{0} WILL FIND A THING THEY LOST AND HAD STOPPED LOOKING FOR",
+            "{0} WILL BE LAUGHED WITH, NOT AT, BEFORE THE SEASON IS OUT",
+            "A LETTER IS COMING FOR {0}. IT IS GOOD NEWS",
+            "{0} HAS A FRIEND THEY DO NOT KNOW ABOUT YET",
+            "{0} WILL SLEEP WELL TONIGHT, AND DREAM OF THE SEA",
+            "WHAT {0} PLANTED WILL COME UP",
+            "{0} WILL BE BRAVE WHEN IT MATTERS",
+            "SOMEONE IS PROUD OF {0}. THEY HAVE NOT SAID SO",
+            "{0} WILL TASTE SOMETHING WONDERFUL, SOON",
+            "LUCK IS ON ITS WAY TO {0}, SLOWLY, BY SEA",
+            "{0} SHOULD NOT GO DOWN ALONE",
+            "SOMETHING HAS NOTICED {0}",
+            "{0} WILL LOSE A THING THEY WILL NOT MISS UNTIL LATER",
+            "THE NEXT DOOR {0} OPENS, THEY SHOULD OPEN SLOWLY",
+            "{0} IS BEING COUNTED, BY SOMETHING THAT COUNTS",
+            "THE CARD IS BLANK. THE OCTOPUS WILL NOT LOOK AT {0}",
+        };
         public const string SoldierDef = "Fish_Pit_TinSoldierCrab";
         public const float SoldierReach = 2f;
         public const int EscortTicks = 2500;
@@ -116,6 +144,7 @@ namespace OpenSeas
             JackInTheBox(map, mem);
             Nutcracker(map, mem);
             Escort(map, mem);
+            Arcade(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -150,6 +179,11 @@ namespace OpenSeas
             if (isNew) log.toysWound.Add(Toy(t));
             if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(ToyJoy, JoyKindDefOf.Meditative);
             PitThoughts.Give(p, "OS_PitThought_WoundAToy");
+            if (t == 2)
+            {
+                Thing coin = ThingMaker.MakeThing(ThingDefOf.Silver);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(coin)) GenPlace.TryPlaceThing(coin, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
             MoteMaker.ThrowText(shelf.DrawPos, map, "*whirr*", 4f);
             Messages.Message(p.LabelShort + " took down " + Toy(t) + " from a shelf in the drowned toyshop and wound it, the key stiff and then easy, and put it down, and it " + Does(t) + "." + (isNew ? " (" + log.toysWound.Count + " of " + Toys.Length + " toys wound.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -203,6 +237,62 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the penny arcade (round 827)
+        static void Arcade(Map map, PitMapMemory mem)
+        {
+            ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FortuneDef);
+            if (fd == null) return;
+            if (!mem.fortunePlaced)
+            {
+                mem.fortunePlaced = true;
+                for (int tries = 0; tries < 400; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || !ByWall(c, map)) continue;
+                    GenSpawn.Spawn(fd, c, map);
+                    break;
+                }
+                return;
+            }
+            List<Thing> machines = map.listerThings.ThingsOfDef(fd);
+            if (machines.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.fortuneTold.Contains(p.thingIDNumber)) continue;
+                Thing m = Near(machines, p.Position, Reach);
+                if (m == null) { mem.fortuneNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.fortuneNear.TryGetValue(p.thingIDNumber, out n);
+                mem.fortuneNear[p.thingIDNumber] = ++n;
+                if (n < FortuneLooks) continue;
+                mem.fortuneNear.Remove(p.thingIDNumber);
+                Thing coin = null;
+                if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (t.def == ThingDefOf.Silver) { coin = t; break; }
+                if (coin == null) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny, please*", 3f); continue; }
+                Thing one = coin.SplitOff(1);
+                if (one != null && !one.Destroyed) one.Destroy();
+                mem.fortuneTold.Add(p.thingIDNumber);
+                Tell(p, m, map);
+            }
+        }
+
+        static void Tell(Pawn p, Thing machine, Map map)
+        {
+            var home = new List<Pawn>();
+            foreach (Map m in Find.Maps)
+            {
+                if (m == map || !m.IsPlayerHome) continue;
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) home.Add(c);
+            }
+            Pawn who = home.Count > 0 && Rand.Chance(0.7f) ? home.RandomElement() : p;
+            int f = Rand.Range(0, Fortunes.Length);
+            bool ominous = f >= OminousFrom;
+            string card = string.Format(Fortunes[f], who.LabelShort.ToUpper());
+            PitThoughts.Give(p, "OS_PitThought_Fortune", ominous ? 1 : 0);
+            MoteMaker.ThrowText(machine.DrawPos, map, "*whirr, click*", 4f);
+            Messages.Message(p.LabelShort + " put a coin in the fortune machine at the back of the drowned toyshop, and the lights round the sign came on, and the brass octopus in the glass case woke, and turned its head to look at them, and shuffled its cards with all its arms, and dealt one into the chute. It said: " + card + ".", new LookTargets(p), ominous ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- an escort (round 826)
