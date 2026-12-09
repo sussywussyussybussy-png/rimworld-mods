@@ -32,6 +32,11 @@
 //    stays a pupil for the rest of the dive (mem.pupils): it never starts a hunt again (PitSchool.Pupil, a per-pair
 //    skip in PitHunt). A diver who has a go at a blackboard with a pupil within PupilReach cells is whispered the answer:
 //    PupilHelp more chance, and a word in the message.
+//  - PARENTS' EVENING (round 796). At ParentsHour, once a dive (parentsEvening), if the headmaster shark is on the
+//    layer it stops whatever it is doing and sits at a little desk until ParentsTicks have passed (parentsUntil); it
+//    hunts no one meanwhile (PitSchool.Interviewing, a per-pair skip in PitHunt). A diver who comes within ParentsReach
+//    of it has the colony's report read back to them, once (parentsMet): OS_PitThought_ParentsEvening, "a word with
+//    the headmaster" (-1, under ReportCredit gold stars) or "a glowing report" (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -97,6 +102,9 @@ namespace OpenSeas
         public const string ReportDef = "OS_PitSchoolReport";
         public const int ReportStars = 3;
         public const float PupilReach = 4f, PupilHelp = 0.2f;
+        public const string HeadDef = "Fish_Pit_HeadmasterShark";
+        public const int ParentsHour = 20, ParentsTicks = 5000;
+        public const float ParentsReach = 3f;
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -132,6 +140,7 @@ namespace OpenSeas
             if (def == null) return;
             Bell(map, mem);
             DetentionOver(map, mem);
+            ParentsEvening(map, mem);
             Register(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
@@ -253,6 +262,53 @@ namespace OpenSeas
         }
 
         // Hunters in detention do not hunt (round 791).
+        // ---------------------------------------------------------------- parents' evening (round 796)
+        static void ParentsEvening(Map map, PitMapMemory mem)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (!mem.parentsEvening)
+            {
+                if (GenLocalDate.HourOfDay(map) != ParentsHour) return;
+                List<Pawn> heads = PitLido.Alive(map, HeadDef);
+                if (heads.Count == 0) return;
+                mem.parentsEvening = true;
+                mem.parentsUntil = now + ParentsTicks;
+                foreach (Pawn h in heads)
+                {
+                    if (h.InMentalState && h.MentalState != null) h.MentalState.RecoverFromState();
+                    MoteMaker.ThrowText(h.DrawPos, map, "*sits down at a little desk*", 4f);
+                }
+                Messages.Message("Eight o'clock in the drowned school: parents' evening. The headmaster shark has stopped prowling the corridors and folded itself, gown and all, behind a little desk far too small for it, with a sheaf of papers, and is waiting. Anyone who goes and sits across from it will hear how the colony is getting on.", new LookTargets(heads[0]), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            if (now >= mem.parentsUntil) return;
+            List<Pawn> sharks = PitLido.Alive(map, HeadDef);
+            if (sharks.Count == 0) return;
+            PitLog log = PitLog.Get;
+            int stars = log != null ? log.goldStars : 0, lessons = log != null ? log.lessonsLearned.Count : 0;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.parentsMet.Contains(p.thingIDNumber)) continue;
+                Pawn h = null;
+                for (int i = 0; i < sharks.Count; i++) if (sharks[i].Position.InHorDistOf(p.Position, ParentsReach)) { h = sharks[i]; break; }
+                if (h == null) continue;
+                mem.parentsMet.Add(p.thingIDNumber);
+                bool good = stars >= Building_PitSchoolReport.ReportCredit;
+                PitThoughts.Give(p, "OS_PitThought_ParentsEvening", good ? 1 : 0);
+                MoteMaker.ThrowText(h.DrawPos, map, good ? "*nods*" : "*taps the papers*", 3f);
+                Messages.Message(p.LabelShort + " sat down across the little desk from the headmaster shark, knees up by their chin, and it shuffled its papers with a fin and read the colony's report aloud in a voice like a drain: " + stars + " gold star" + (stars == 1 ? "" : "s") + ", " + lessons + " lesson" + (lessons == 1 ? "" : "s") + " of " + Questions.Length + " learned. \"" + Remark(stars, lessons) + "\"" + (good ? " Then it showed every one of its teeth, which " + p.LabelShort + " has decided was a smile." : " Then it looked at " + p.LabelShort + " down its long nose for a long time."), new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        public static bool Interviewing(FishPawn f, Map map)
+        {
+            if (f == null || map == null || f.Fish == null || f.Fish.defName != HeadDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.parentsEvening && Find.TickManager.TicksGame < mem.parentsUntil;
+        }
+
         // ---------------------------------------------------------------- the new pupil (round 795)
         static void DetentionOver(Map map, PitMapMemory mem)
         {

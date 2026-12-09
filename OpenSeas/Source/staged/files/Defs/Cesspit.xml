@@ -1797,6 +1797,23 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ParentsEvening</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a word with the headmaster</label>
+        <description>Parents' evening in the drowned school. I sat on a chair made for a child across from a shark in a gown, and it read our report out, and looked at me down its long nose for a very long time. I felt about seven, and in trouble.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>a glowing report</label>
+        <description>Parents' evening in the drowned school. A shark in a gown read our report to me, all those gold stars, and then it smiled. I think it smiled. I've never been so proud of anything in my life.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SchoolReport</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

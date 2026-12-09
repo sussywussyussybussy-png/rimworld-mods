@@ -167,7 +167,7 @@ What it means for the build:
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
     **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; 795 a hunter turns pupil after detention; still to come, fish that sit the
+    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; 795 a hunter turns pupil after detention; 796 parents' evening; still to come, fish that sit the
     lessons in rows), and after it **the drowned greenhouse** (800:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it).
@@ -803,6 +803,8 @@ What it means for the build:
 - Sports day on the school's flooded field: an egg-and-spoon race with a pearl.
 - Parents' evening at night: the headmaster shark at a little desk, reading the colony's school report back to it.
 - A pupil that survives to the end of the dive comes home in the diver's wake as a tame fish.
+- Sports day on the flooded playing field: an egg-and-spoon race with a pearl, the hopscotch snail keeping score.
+- The school play: the truant squid in a cardboard crown, and the divers handed parts.
 
 ## Done
 
@@ -2230,6 +2232,9 @@ The colony's third gold star brings home a school report (`OS_PitSchoolReport`, 
 ### Round 795, the new pupil
 When detention ends (the hour after the bell; PitMapMemory.detentionOver), one hunter on the layer (any creature with a hunting sight, not the lollipop whale) stays at its little desk with its fin raised: it has learned its lesson, and for the rest of the dive it never starts a hunt (PitMapMemory.pupils; PitSchool.Pupil, a per-pair skip in PitHunt). A diver who has a go at a blackboard with a pupil within four cells is whispered the answer behind its fin: +20% chance of getting it right, and the message says so.
 
+### Round 796, parents' evening
+At eight at night, once a dive (PitMapMemory.parentsEvening), if the headmaster shark is on the layer it stops whatever it is doing and folds itself behind a little desk for two hours (parentsUntil), hunting no one (PitSchool.Interviewing, a per-pair skip in PitHunt). A diver who comes within three cells has the colony's report read back to them, once (parentsMet): gold stars, lessons learned, and the teacher's remark from the school report; "a word with the headmaster" (-1) under eight gold stars, "a glowing report" (+3) from eight.
+
 ### Round 792, the register
 The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).
 
@@ -2241,3 +2246,6 @@ The school report: the colony's third gold star gives a framed school report (OS
 
 ### Round 795, the new pupil
 The new pupil: when detention ends, one hunter on the school layer stays a pupil for the dive and never hunts again (PitSchool.Pupil in PitHunt); a pupil near a diver at a blackboard whispers the answer (+20% chance).
+
+### Round 796, parents' evening
+Parents' evening: at eight at night the headmaster shark sits at a little desk for two hours and hunts no one; a diver who sits across from it hears the colony's report read back (-1 a word with the headmaster, or +3 a glowing report from eight gold stars).
