@@ -300,7 +300,7 @@ namespace OpenSeas
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];
-                    float seen = PitBakery.Floured(d, f, map) ? sight * PitBakery.FlourSight : sight;   // white footprints for the rolling pin shark (round 834)
+                    float seen = PitBakery.Floured(d, f, map) ? sight * PitBakery.FlourSight : sight;   // white footprints for the rolling pin rhinoceros (round 834)
                     if (PitParlour.Sprinkled(d, f, map)) seen *= PitParlour.SprinkleSight;                // speckled with sprinkles on the chequered tiles (round 872)
                     if (PitChemist.Tinted(d, f, map)) seen *= PitChemist.TintSight;                       // green as a pool of the carboys' light (round 894)
                     if (PitTailor.Tripled(d, map)) seen *= PitTailor.MirrorSight;                         // three of them, out of the fitting-room mirror (round 905)
@@ -337,7 +337,7 @@ namespace OpenSeas
                     if (PitCinema.InTheirSeat(d, f, map)) continue;         // the late show tarpon lets the seated watch (round 814)
                     if (PitToyshop.Cracking(f, map)) continue;              // the nutcracker hyena is busy with a nut (round 825)
                     if (PitToyshop.Escorted(d, map)) continue;              // an escort of tin soldier ants (round 826)
-                    if (PitBakery.Lifted(d, map)) continue;                 // lifted out of reach by a dough jelly (round 837)
+                    if (PitBakery.Lifted(d, map)) continue;                 // lifted out of reach by a dough camel (round 837)
                     if (PitStudio.InNegative(d, f, map)) continue;          // a negative of themselves, a gap in the dark (round 847)
                     if (PitHotel.NotDisturbed(d, f, map)) continue;         // a do-not-disturb sign from the chambermaid (round 852)
                     if (PitHotel.Spun(f, map)) continue;                    // sent round the revolving door by the doorman (round 855)

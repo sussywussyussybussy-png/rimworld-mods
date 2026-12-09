@@ -10761,8 +10761,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CrustyCrab</defName>
-    <label>crusty crab</label>
-    <description>A small crab with a shell baked golden-brown and blistered like the top of a cob loaf, flecked paler like a dusting of flour, that scuttles along the drowned bakery's counters by day after the crumbs. Scatter some for them and they will show you an oven nobody had found.\n\nFound nowhere but the cesspit. Crisp outside, soft in the middle. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <label>crusty sparrow</label>
+    <description>A house sparrow, plump and quarrelsome, its back the brown of a baked crust streaked dark, a grey cap and a black bib, flecked all over with flour, that hops along the drowned bakery's counters by day after the crumbs and nests in the warm behind the ovens, where nobody has looked in years. Scatter some crumbs for them and they will show you an oven nobody had found. They are off into the rafters at once if you come at them.\n\nFound nowhere but the cesspit. Crisp outside, soft in the middle. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrustyCrab</texPath>
     </graphicData>
@@ -10773,8 +10773,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoughJelly</defName>
-    <label>dough jelly</label>
-    <description>A soft pale jelly the colour of risen dough, that drifts slowly about the drowned bakery by day and swells as it goes, rising, and sinks again, and rises. When something hunts a diver beside it, it rises under them and lifts them out of reach.\n\nFound nowhere but the cesspit. Soft and yeasty; best warm. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <label>dough camel</label>
+    <description>A dromedary the colour of risen dough, pale and soft, its one great hump swelling and settling like a loaf proving, that wanders the drowned bakery by day and kneels down wherever it likes, as camels do, and gets up again, and kneels. When something hunts a diver beside it, it gets up under them and lifts them high out of reach on its hump. Hurt one and it spits, and the smell is very bad.\n\nFound nowhere but the cesspit. Soft and yeasty; best warm. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoughJelly</texPath>
     </graphicData>
@@ -10785,8 +10785,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BunSnail</defName>
-    <label>bun snail</label>
-    <description>A snail with a round glossy shell the brown of a glazed bun, swirled like a cinnamon roll, that creeps along the drowned bakery's shelves by day leaving a sticky sweet trail. It will stop by a diver and let them take sticky buns off the end of its shelf.\n\nFound nowhere but the cesspit. Sweet and sticky; a little cinnamon. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <label>bun hedgehog</label>
+    <description>A hedgehog, brown and round and glossy as a glazed bun, that goes along the drowned bakery's shelves by day, snuffling, and curls up tight into a ball, swirled and shining, whenever anything comes near, so that it is hard to tell from the buns beside it. It will stop by a diver and let them take sticky buns off the end of its shelf. Mind its spines.\n\nFound nowhere but the cesspit. Sweet and sticky; a little cinnamon. Take the spines off first. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BunSnail</texPath>
     </graphicData>
@@ -10797,8 +10797,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_YeastSquid</defName>
-    <label>yeast squid</label>
-    <description>A pale beige squid, puffy and smooth all over like a proving dough, with dark little arms, that comes out at night in the drowned bakery and breathes on the loaves to make them rise. It will breathe on the bread in a diver's pack, too, and it rises, and there is twice as much of it.\n\nFound nowhere but the cesspit. Firm and sour, like a starter. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <label>yeast piglet</label>
+    <description>A piglet, round and soft and beige-pink as a proving dough, with floppy ears and a curly tail and a flat round snout that is never still, that comes snuffling out at night in the drowned bakery and breathes on the loaves, warm and sour, to make them rise. It will breathe on the bread in a diver's pack, too, and it rises, and there is twice as much of it. It comes up to anyone to see what they have.\n\nFound nowhere but the cesspit. Firm and sour, like a starter. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_YeastSquid</texPath>
     </graphicData>
@@ -10809,8 +10809,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FlourCuttle</defName>
-    <label>flour cuttle</label>
-    <description>A cuttlefish white all over, dusty white with faint grey bands like a sieve's, that leaves a little cloud behind it wherever it goes in the drowned bakery at night, as if somebody had just clapped their floury hands. It will clap them over a diver, too, and leave them white all over, and the rolling pin shark follows white footprints.\n\nFound nowhere but the cesspit. Sweet and very fine. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <label>flour rabbit</label>
+    <description>A rabbit, white all over and whiter still with flour, pink-eyed, that lives in the drowned bakery's flour sacks and comes thumping out at night in a cloud of it, and shakes itself over anyone it passes and leaves them white from head to foot, and the rolling pin rhinoceros follows white footprints. Startle one and it kicks a cloud of flour into your eyes.\n\nFound nowhere but the cesspit. Sweet and very fine. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlourCuttle</texPath>
     </graphicData>
@@ -10821,8 +10821,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RollingPinShark</defName>
-    <label>rolling pin shark</label>
-    <description>A long smooth shark the pale gold of an old wooden rolling pin, round and heavy all along its body, that rolls down the drowned bakery's aisles at night and flattens whatever it finds.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <label>rolling pin rhinoceros</label>
+    <description>A rhinoceros, long and heavy and round all along like a rolling pin, its hide the pale gold of old wood worn smooth by hands, that comes down the drowned bakery's aisles at night, nose to the floor, and flattens whatever it finds. It can hardly see, and it does not need to: it follows white footprints by the smell of the flour. Anything it hits goes numb.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RollingPinShark</texPath>
     </graphicData>
@@ -10833,8 +10833,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WeddingCakeWhale</defName>
-    <label>wedding cake whale</label>
-    <description>A vast white whale, iced all over, it seems, white and smooth with a little pink here and there like sugar roses, that very rarely comes into the drowned bakery and lies along the counter as if it were waiting to be cut. It is: two divers at it together, hands on the one knife, may cut it once a dive, and the icing closes over the cut behind them.\n\nFound nowhere but the cesspit. Rich and sweet; tastes of a celebration. Found nowhere but the drowned bakery, very rarely, below the unbottom.</description>
+    <label>wedding cake swan</label>
+    <description>A swan the size of a cart, white all over, its feathers laid in smooth tiers like the icing of a wedding cake with a little pink here and there like sugar roses, that very rarely comes into the drowned bakery and sits along the counter as if it were waiting to be cut. It is: two divers at it together, hands on the one knife, may cut it once a dive, and its feathers close over the cut behind them like icing. Swans keep one mate all their lives.\n\nFound nowhere but the cesspit. Rich and sweet; tastes of a celebration. You would have to be a monster. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeddingCakeWhale</texPath>
     </graphicData>
@@ -19398,11 +19398,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Bakery</li>
     </genSteps>
   </MapGeneratorDef>
-  <!-- round 833: cutting the wedding cake whale in the drowned bakery (PitBakery) -->
+  <!-- round 833: cutting the wedding cake swan in the drowned bakery (PitBakery) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitWeddingCakeSlice</defName>
     <label>slice of wedding cake</label>
-    <description>A slice of white wedding cake on a little paper doily, three tiers of sponge and jam and cream under a thick white icing with a pink sugar rose on top, cut from the wedding cake whale in the drowned bakery by two divers with their hands on the one knife. It is very sweet and very rich, and it tastes a little of the sea, and of a celebration nobody remembers whose it was.</description>
+    <description>A slice of white wedding cake on a little paper doily, three tiers of sponge and jam and cream under a thick white icing with a pink sugar rose on top, cut from the wedding cake swan in the drowned bakery by two divers with their hands on the one knife. It is very sweet and very rich, and it tastes a little of the sea, and of a celebration nobody remembers whose it was.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitWeddingCakeSlice</texPath>
     </graphicData>
@@ -19434,12 +19434,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>cut the cake</label>
-        <description>The wedding cake whale in the drowned bakery was waiting to be cut, and it took two, and I was one of them. Our hands on the one knife. I don't know whose wedding it was. It felt like it was a little bit ours.</description>
+        <description>The wedding cake swan in the drowned bakery was waiting to be cut, and it took two, and I was one of them. Our hands on the one knife. I don't know whose wedding it was. It felt like it was a little bit ours.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
       <li>
         <label>cut the cake together</label>
-        <description>We cut the wedding cake whale in the drowned bakery together, the two of us, my hand over theirs on the knife, and the crabs threw flour like confetti. It was ours. It was always going to be ours.</description>
+        <description>We cut the wedding cake swan in the drowned bakery together, the two of us, my hand over theirs on the knife, and the sparrows threw flour like confetti. It was ours. It was always going to be ours.</description>
         <baseMoodEffect>8</baseMoodEffect>
       </li>
     </stages>
@@ -19464,7 +19464,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>floured</label>
-        <description>A flour cuttle went past me in the drowned bakery and now I'm white all over. It's in my hair. It's in my ears. And everywhere I go I leave footprints, and something was rolling after them.</description>
+        <description>A flour rabbit thumped past me in the drowned bakery and shook itself, and now I'm white all over. It's in my hair. It's in my ears. And everywhere I go I leave footprints, and something was rolling after them.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
     </stages>
@@ -19476,16 +19476,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the bread rose</label>
-        <description>A yeast squid breathed on the bread in my pack in the drowned bakery, and it rose, and now there's twice as much of it. I didn't do anything. I think that's the best kind of baking.</description>
+        <description>A yeast piglet breathed on the bread in my pack in the drowned bakery, and it rose, and now there's twice as much of it. I didn't do anything. I think that's the best kind of baking.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 836: sticky buns from the bun snails in the drowned bakery (PitBakery) -->
+  <!-- round 836: sticky buns from the bun hedgehogs in the drowned bakery (PitBakery) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitStickyBun</defName>
     <label>sticky bun</label>
-    <description>A round sticky bun swirled with cinnamon and thick with a shining glaze, taken off the end of a shelf in the drowned bakery where a bun snail was creeping along. It is warm, though it came out of the water, and the glaze gets everywhere, and it takes the flour off your fingers.</description>
+    <description>A round sticky bun swirled with cinnamon and thick with a shining glaze, taken off the end of a shelf in the drowned bakery where a bun hedgehog was trundling along. It is warm, though it came out of the water, and the glaze gets everywhere, and it takes the flour off your fingers.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitStickyBun</texPath>
     </graphicData>
@@ -19517,7 +19517,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>sticky fingers</label>
-        <description>A bun snail in the drowned bakery let me take sticky buns off the end of its shelf. Cinnamon. My fingers are still sticky. I don't want to wash them.</description>
+        <description>A bun hedgehog in the drowned bakery let me take sticky buns off the end of its shelf. Cinnamon. My fingers are still sticky. I don't want to wash them.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -19529,7 +19529,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>lifted by the dough</label>
-        <description>Something was coming for me in the drowned bakery, and the dough jelly beside me rose up underneath me, soft and warm, and lifted me right out of its reach. It went away. I was held up by bread. I'm alive because of bread.</description>
+        <description>Something was coming for me in the drowned bakery, and the dough camel beside me got up underneath me, soft and warm, and lifted me right out of its reach on its hump. It went away. I was held up by bread. I'm alive because of bread.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -19541,7 +19541,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>followed the crumbs</label>
-        <description>I scattered crumbs for the crusty crabs in the drowned bakery, and they showed me an oven nobody had found, round the back of the counter. It was still warm. Little crabs, keeping a secret all this time, for whoever was kind first.</description>
+        <description>I scattered crumbs for the crusty sparrows in the drowned bakery, and they showed me an oven nobody had found, round the back of the counter. It was still warm. Little sparrows, keeping a secret all this time, for whoever was kind first.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

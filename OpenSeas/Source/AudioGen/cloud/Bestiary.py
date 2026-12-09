@@ -3885,3 +3885,172 @@ def teddy_koala(p, side):
         p.part(ell(0, 0.42, 0.07, 0.09), nose, rim=0.03)
         for s in (-1, 1): p.eye(s * 0.12, 0.38, 0.022, OL, False)
 make('Fish_Pit_TeddySeal', teddy_koala, 0.55)
+
+# ------------------------------------------------------------------ redesign 20 (9 Dec): the drowned bakery
+def crusty_sparrow(p, side):
+    # a house sparrow: a plump little bird, back crust-brown streaked dark, a grey cap, a chestnut nape, a black bib,
+    # a pale belly, a stout cone of a bill, flecked all over with flour; stub feet
+    brown, streak, cap, nape, bib, belly, bill = C('a87040'), C('5a3a20'), C('8a8a90'), C('8a4a28'), C('1e1a18'), C('e8dcc8'), C('3a3a3a')
+    rnd = __import__('random').Random(2001)
+    fl = [(rnd.uniform(-0.4, 0.3), rnd.uniform(-0.2, 0.1)) for i in range(14)]
+    if side:
+        p.part([(-0.36, -0.02), (-0.7, -0.1), (-0.72, -0.02), (-0.36, 0.06)], streak, rim=0.04)
+        stubs(p, [(0.0, 0.26)], [(0.08, 0.25)], C('8a6a50'), (0.04, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.38 - e, 0.22 - e, -0.1, 80), lambda e: ell(0.3, -0.12, 0.18 - e, 0.17 - e)], brown,
+               lambda d, p: [p.line([(-0.4, 0.16), (0.2, 0.2)], belly, 70, d)] + [p.line([(-0.36 + k * 0.1, -0.12), (-0.42 + k * 0.1, -0.02)], streak, 10, d) for k in range(6)]
+                            + [p.line([(0.22, -0.26), (0.42, -0.26)], cap, 40, d), p.line([(0.18, -0.14), (0.2, -0.02)], nape, 30, d), p.dot(0.4, 0.0, 0.07, bib, d)]
+                            + [p.dot(x, y, 0.015, C('fafaf4'), d) for x, y in fl])
+        p.part([(0.46, -0.16), (0.6, -0.11), (0.46, -0.06)], bill, rim=0.02)
+        p.eye(0.38, -0.14, 0.022, C('1a1a1a'))
+    else:
+        p.part([(-0.06, -0.36), (-0.1, -0.66), (0.1, -0.66), (0.06, -0.36)], streak, rim=0.04)
+        merged(p, [lambda e: ell(0, -0.06, 0.22 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.3, 0.16 - e, 0.16 - e)], brown,
+               lambda d, p: [p.line([(x, -0.36), (x * 1.2, 0.1)], streak, 10, d) for x in (-0.12, -0.04, 0.04, 0.12)] + [p.dot(0, 0.32, 0.1, cap, d), p.line([(-0.13, 0.22), (0.13, 0.22)], nape, 20, d)]
+                            + [p.dot(y * 0.5, x, 0.015, C('fafaf4'), d) for x, y in fl])
+        p.part([(-0.04, 0.44), (0, 0.56), (0.04, 0.44)], bill, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.1, 0.34, 0.02, C('1a1a1a'))
+make('Fish_Pit_CrustyCrab', crusty_sparrow, 0.6)
+
+def dough_camel(p, side):
+    # a dromedary the colour of risen dough: a long pale body with one great soft rounded hump like a loaf proving, a
+    # long curved neck, a heavy-lidded head with a soft drooping lip, a thin tufted tail; knobbly stub legs
+    dough, crust, lid, tuft = C('f0dcb0'), C('d8b880'), C('b89868'), C('a88858')
+    if side:
+        stubs(p, [(-0.36, 0.3), (0.12, 0.3)], [(-0.28, 0.28), (0.2, 0.28)], dough, (0.07, 0.1))
+        p.part(tube([(-0.44, 0.0), (-0.54, 0.16), (-0.52, 0.26)], [0.02, 0.018, 0.015]), crust, lambda d, p: p.dot(-0.52, 0.26, 0.03, tuft, d), rim=0.02)
+        merged(p, [lambda e: ell(-0.12, 0.08, 0.36 - e, 0.2 - e, 0.0, 80), lambda e: ell(-0.12, -0.12, 0.22 - e, 0.2 - e),
+                   lambda e: tube([(0.18, 0.04), (0.34, -0.1), (0.36, -0.3), (0.46, -0.38)], [0.08 - e, 0.07 - e, 0.06 - e, 0.07 - e]),
+                   lambda e: ell(0.54, -0.36, 0.12 - e, 0.07 - e, 0.2)], dough,
+               lambda d, p: [p.line(ell(-0.16, -0.18, 0.14, 0.1, 0, 14, 3.5, 4.6), C('fff4e0'), 20, d), p.line([(-0.44, 0.18), (0.2, 0.2)], crust, 20, d)])
+        p.part(ell(0.42, -0.44, 0.03, 0.04), dough, rim=0.02)
+        p.line([(0.5, -0.4), (0.56, -0.4)], lid, 6)
+        p.eye(0.53, -0.39, 0.012, OL, False)
+        p.line([(0.6, -0.32), (0.66, -0.31)], lid, 4)
+    else:
+        stubs(p, [(-0.2, -0.36), (0.2, -0.36), (-0.2, 0.14), (0.2, 0.14)], [], dough, (0.08, 0.07))
+        p.part(tube([(0, -0.46), (0.02, -0.66)], [0.02, 0.015]), crust, lambda d, p: p.dot(0.02, -0.66, 0.03, tuft, d), rim=0.02)
+        merged(p, [lambda e: ell(0, -0.12, 0.2 - e, 0.38 - e, 0, 80), lambda e: tube([(0, 0.2), (0, 0.5)], [0.08 - e, 0.06 - e]), lambda e: ell(0, 0.6, 0.07 - e, 0.12 - e)], dough,
+               lambda d, p: [p.dot(0, -0.14, 0.15, crust, d), p.dot(-0.03, -0.12, 0.11, dough, d), p.dot(-0.05, -0.16, 0.05, C('fff4e0'), d)])
+        for s in (-1, 1): p.eye(s * 0.05, 0.6, 0.012, OL, False)
+make('Fish_Pit_DoughJelly', dough_camel, 0.6)
+
+def bun_hedgehog(p, side):
+    # a hedgehog curled up tight into a ball like a sticky bun: brown spines swirled round like a cinnamon roll and
+    # glossed with glaze, the soft pale face and little black nose tucked in at the front, two stub feet showing
+    spine, swirl, glaze, face, nose = C('8a5a30'), C('5a3418'), C('f8e0a0', 200), C('e8d0b0'), C('1a1414')
+    rnd = __import__('random').Random(2003)
+    marks = [(rnd.uniform(-0.36, 0.36), rnd.uniform(-0.34, 0.34)) for i in range(70)]
+    def deco(d, p):
+        for x, y in marks:
+            if x * x + y * y < 0.13:
+                p.line([(x - 0.03, y + 0.04), (x, y - 0.03), (x + 0.03, y + 0.04)], swirl, 6, d)
+        p.line(ell(-0.12, -0.16, 0.2, 0.12, -0.3, 16, 3.4, 4.6), glaze, 20, d)
+    for k in range(56):
+        a = k * 2 * math.pi / 56
+        if side and -0.6 < a - math.pi * 0.08 < 0.6: continue
+        r0, r1 = 0.38, 0.47 + 0.02 * (k % 2)
+        p.line([(r0 * math.cos(a), r0 * math.sin(a) * (0.9 if side else 1.0)), (r1 * math.cos(a + 0.04), r1 * math.sin(a + 0.04) * (0.9 if side else 1.0))], spine, 8)
+    if side:
+        stubs(p, [(-0.1, 0.36), (0.16, 0.36)], [], face, (0.05, 0.04))
+        p.part(ell(0, 0, 0.42, 0.38, 0, 96), spine, deco, rim=0.04)
+        p.part(ell(0.38, 0.06, 0.12, 0.13), face, rim=0.03)
+        p.dot(0.5, 0.08, 0.03, nose)
+        p.eye(0.4, 0.02, 0.016, OL, False)
+    else:
+        p.part(ell(0, 0, 0.42, 0.42, 0, 96), spine, deco, rim=0.04)
+        p.part(ell(0, 0.38, 0.12, 0.1), face, rim=0.03)
+        p.dot(0, 0.47, 0.03, nose)
+        for s in (-1, 1): p.eye(s * 0.05, 0.4, 0.014, OL, False)
+make('Fish_Pit_BunSnail', bun_hedgehog, 0.6)
+
+def yeast_piglet(p, side):
+    # a piglet the colour of a proving dough, pale beige-pink and round, a flat round snout always going, floppy ears,
+    # a curly tail; stub trotters
+    skin, ear, snout, tail = C('f0c8b0'), C('e0a890'), C('e8a0a0'), C('e0a890')
+    if side:
+        p.line(path(lambda u: (-0.42 - 0.08 * math.cos(u * 7.0) * (1 - u * 0.5), -0.02 + 0.08 * math.sin(u * 7.0)), 24), tail, 8)
+        stubs(p, [(-0.24, 0.26), (0.18, 0.26)], [(-0.16, 0.24), (0.26, 0.24)], skin, (0.06, 0.08))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.4 - e, 0.25 - e, 0, 80), lambda e: ell(0.36, -0.04, 0.17 - e, 0.16 - e)], skin,
+               lambda d, p: p.line([(-0.36, -0.12), (0.1, -0.18)], lit(skin, 0.3), 24, d))
+        p.part(ell(0.54, 0.0, 0.05, 0.08), snout, lambda d, p: [p.dot(0.56, y, 0.012, dim(snout, 0.4), d) for y in (-0.02, 0.03)], rim=0.03)
+        p.part([(0.26, -0.16), (0.36, -0.32), (0.42, -0.14)], ear, rim=0.03)
+        p.eye(0.42, -0.08, 0.016, OL, False)
+    else:
+        p.line(path(lambda u: (0.06 * math.sin(u * 7.0), -0.44 - 0.1 * u), 20), tail, 8)
+        stubs(p, [(-0.2, -0.26), (0.2, -0.26), (-0.2, 0.14), (0.2, 0.14)], [], skin, (0.07, 0.06))
+        merged(p, [lambda e: ell(0, -0.06, 0.24 - e, 0.4 - e, 0, 80), lambda e: ell(0, 0.32, 0.16 - e, 0.15 - e)], skin)
+        p.part(ell(0, 0.48, 0.08, 0.05), snout, lambda d, p: [p.dot(x, 0.48, 0.014, dim(snout, 0.4), d) for x in (-0.03, 0.03)], rim=0.03)
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.36), (s * 0.24, 0.42), (s * 0.18, 0.28)], ear, rim=0.03)
+            p.eye(s * 0.07, 0.38, 0.016, OL, False)
+make('Fish_Pit_YeastSquid', yeast_piglet, 0.6)
+
+def flour_rabbit(p, side):
+    # a white rabbit dusted all over with flour, sitting up: a round body, long ears laid back, pink eyes, a twitching
+    # nose, a puff of a tail, and a little cloud of flour coming off it; stub feet
+    white, inner, eye, cloud = C('f6f4ee'), C('f0c0c8'), C('e04a60'), C('e4e0d4')
+    if side:
+        for x, y, r in ((-0.5, -0.1, 0.1), (-0.6, 0.06, 0.08), (-0.42, -0.24, 0.07), (-0.66, -0.16, 0.06)): p.dot(x, y, r, cloud)
+        stubs(p, [(-0.14, 0.3), (0.2, 0.3)], [(-0.06, 0.28)], white, (0.12, 0.05))
+        p.part(ell(-0.4, 0.06, 0.08, 0.08), white, rim=0.03)
+        merged(p, [lambda e: ell(-0.06, 0.06, 0.34 - e, 0.26 - e, -0.1, 80), lambda e: ell(0.3, -0.14, 0.15 - e, 0.13 - e)], white)
+        for k, a in enumerate((-0.25, -0.1)):
+            p.part(tube([(0.24, -0.24), (0.06, -0.4 - 0.04 * k), (-0.12, -0.42 - 0.06 * k)], [0.05, 0.06, 0.04]), white if k else dim(white, 0.08),
+                   lambda d, p: p.line([(0.2, -0.26), (0.0, -0.4)], inner, 14, d), rim=0.03)
+        p.eye(0.34, -0.16, 0.024, eye)
+        p.dot(0.45, -0.1, 0.018, inner)
+    else:
+        for x, y, r in ((-0.2, -0.5, 0.1), (0.18, -0.55, 0.08), (0.0, -0.62, 0.07)): p.dot(x, y, r, cloud)
+        stubs(p, [(-0.2, -0.24), (0.2, -0.24), (-0.14, 0.16), (0.14, 0.16)], [], white, (0.06, 0.1))
+        p.part(ell(0, -0.42, 0.08, 0.08), white, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.06, 0.24 - e, 0.34 - e, 0, 80), lambda e: ell(0, 0.3, 0.14 - e, 0.15 - e)], white)
+        for s in (-1, 1): p.part(tube([(s * 0.06, 0.24), (s * 0.12, 0.0), (s * 0.12, -0.18)], [0.05, 0.06, 0.04]), white, lambda d, p, s=s: p.line([(s * 0.07, 0.2), (s * 0.12, -0.1)], inner, 14, d), rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.08, 0.34, 0.022, eye)
+        p.dot(0, 0.44, 0.018, inner)
+make('Fish_Pit_FlourCuttle', flour_rabbit, 0.6)
+
+def rolling_pin_rhino(p, side):
+    # a rhinoceros the pale gold of an old wooden rolling pin, worn smooth: a long heavy barrel of a body in folds of
+    # plated hide, a great head carried low, two horns, small eyes, tufted ears; stub legs like turned wooden handles
+    wood, fold, horn, dark = C('d8b478'), C('a88450'), C('e8d8b0'), C('7a5a34')
+    if side:
+        stubs(p, [(-0.42, 0.3), (0.16, 0.3)], [(-0.34, 0.28), (0.24, 0.28)], wood, (0.09, 0.11))
+        p.part(tube([(-0.58, -0.04), (-0.68, 0.06)], [0.02, 0.02]), dark, rim=0.02)
+        merged(p, [lambda e: ell(-0.12, 0.04, 0.48 - e, 0.26 - e, 0, 96), lambda e: ell(0.44, 0.08, 0.2 - e, 0.15 - e, 0.25), lambda e: tube([(0.54, 0.12), (0.7, 0.2)], [0.09 - e, 0.07 - e])], wood,
+               lambda d, p: [p.line([(x, -0.2), (x - 0.03, 0.28)], fold, 10, d) for x in (-0.36, 0.16)])
+        p.part([(0.62, 0.08), (0.74, -0.18), (0.7, 0.1)], horn, rim=0.03)
+        p.part([(0.5, 0.0), (0.56, -0.1), (0.58, 0.02)], horn, rim=0.03)
+        p.part([(0.3, -0.06), (0.32, -0.2), (0.38, -0.08)], wood, rim=0.03)
+        p.eye(0.46, 0.04, 0.014, OL, False)
+    else:
+        stubs(p, [(-0.26, -0.42), (0.26, -0.42), (-0.26, 0.14), (0.26, 0.14)], [], wood, (0.1, 0.1))
+        p.part(tube([(0, -0.56), (0, -0.7)], [0.02, 0.02]), dark, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.14, 0.22 - e, 0.48 - e, 0, 96), lambda e: ell(0, 0.4, 0.13 - e, 0.2 - e), lambda e: tube([(0, 0.5), (0, 0.66)], [0.1 - e, 0.08 - e])], wood,
+               lambda d, p: [p.line([(-0.22, y), (0.22, y + 0.02)], fold, 10, d) for y in (-0.36, 0.12)])
+        p.part(ell(0, 0.68, 0.04, 0.1), horn, rim=0.03)
+        p.part(ell(0, 0.52, 0.03, 0.06), horn, rim=0.03)
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.26), (s * 0.22, 0.18), (s * 0.14, 0.32)], wood, lambda d, p, s=s: p.dot(s * 0.22, 0.18, 0.02, dark, d), rim=0.03)
+            p.eye(s * 0.11, 0.42, 0.014, OL, False)
+make('Fish_Pit_RollingPinShark', rolling_pin_rhino, 0.55)
+
+def wedding_cake_swan(p, side):
+    # a swan grown vast, sitting: smooth white feathers laid in tiers like icing, a few pink sugar roses among them, the
+    # wings raised a little over the back, a long S of a neck, an orange bill with a black knob
+    white, tier, rose, leaf, bill, knob = C('fafaf6'), C('dcdcd6'), C('f0a0b8'), C('a8d0a0'), C('f08a30'), C('1a1a1a')
+    if side:
+        merged(p, [lambda e: [(-0.6, -0.12)] + ell(-0.08, 0.04, 0.52 - e, 0.24 - e, 0.0, 60, 0.0, math.pi)[::-1] + [(0.44, 0.04), (0.2, -0.24), (-0.2, -0.3)],
+                   lambda e: tube(path(lambda u: (0.32 + 0.1 * math.sin(u * 3.0), 0.0 - 0.56 * u), 16), [0.08 - e] * 16)], white,
+               lambda d, p: [p.line(ell(-0.1, 0.0 - k * 0.1, 0.44 - k * 0.08, 0.06, 0, 30, 0.0, math.pi), tier, 8, d) for k in range(3)]
+                            + [p.dot(x, y, 0.035, rose, d) for x, y in ((-0.3, -0.12), (-0.05, -0.2), (0.12, -0.08), (-0.4, 0.04))] + [p.dot(x + 0.04, y + 0.03, 0.015, leaf, d) for x, y in ((-0.3, -0.12), (-0.05, -0.2), (0.12, -0.08))])
+        p.part(ell(0.34, -0.58, 0.09, 0.07), white, rim=0.03)
+        p.part([(0.4, -0.6), (0.58, -0.54), (0.42, -0.52)], bill, rim=0.02)
+        p.dot(0.41, -0.6, 0.03, knob)
+        p.eye(0.35, -0.6, 0.014, C('2a2a2a'))
+    else:
+        merged(p, [lambda e: ell(0, -0.1, 0.32 - e, 0.48 - e, 0, 96), lambda e: tube(path(lambda u: (0.06 * math.sin(u * 4), 0.34 + 0.24 * u), 10), [0.07 - e] * 10)], white,
+               lambda d, p: [p.line(ell(0, -0.1, 0.28 - k * 0.08, 0.42 - k * 0.1, 0, 40), tier, 8, d) for k in range(3)] + [p.dot(x, y, 0.035, rose, d) for x, y in ((-0.12, -0.2), (0.14, 0.0), (0.0, -0.4), (0.1, -0.24))])
+        p.part(ell(0.0, 0.62, 0.07, 0.08), white, rim=0.03)
+        p.part([(-0.04, 0.66), (0, 0.8), (0.04, 0.66)], bill, rim=0.02)
+        p.dot(0, 0.66, 0.025, knob)
+make('Fish_Pit_WeddingCakeWhale', wedding_cake_swan, 0.55)

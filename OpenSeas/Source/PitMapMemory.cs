@@ -142,12 +142,12 @@ namespace OpenSeas
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
         public Dictionary<int, int> floured = new Dictionary<int, int>();     // round 834: diver -> floured white until (tick)
-        public List<int> flourDusted = new List<int>();                         // divers a flour cuttle has dusted, this dive
-        public List<int> yeastBreathed = new List<int>();                       // round 835: divers whose bread a yeast squid made rise, this dive
-        public List<int> bunPicked = new List<int>();                           // round 836: divers a bun snail gave sticky buns, this dive
-        public List<int> doughRisen = new List<int>();                          // round 837: dough jellies that have risen, this dive
+        public List<int> flourDusted = new List<int>();                         // divers a flour rabbit has dusted, this dive
+        public List<int> yeastBreathed = new List<int>();                       // round 835: divers whose bread a yeast piglet made rise, this dive
+        public List<int> bunPicked = new List<int>();                           // round 836: divers a bun hedgehog gave sticky buns, this dive
+        public List<int> doughRisen = new List<int>();                          // round 837: dough camels that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
-        public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty crabs, this dive
+        public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty sparrows, this dive
         public List<int> turnedDown = new List<int>();                          // round 852: divers a chambermaid cuttle has turned down, this dive
         public Dictionary<int, int> dndHung = new Dictionary<int, int>();     // diver -> do-not-disturb until (tick)
         public List<int> sleepwalked = new List<int>();                         // round 853: divers a sleepwalker squid has led, this dive
@@ -460,7 +460,7 @@ namespace OpenSeas
         public List<int> flashGone = new List<int>();                           // round 841: flashbulb jellies that have gone off, this dive
         public Dictionary<int, int> cameraNear = new Dictionary<int, int>();  // round 840: diver -> looks at a portrait camera
         public List<int> satForPortrait = new List<int>();                      // divers who have sat for a portrait, this dive
-        public bool cakeCut;                                                    // round 833: the wedding cake whale has been cut, this dive
+        public bool cakeCut;                                                    // round 833: the wedding cake swan has been cut, this dive
         public Dictionary<int, int> ovenNear = new Dictionary<int, int>();    // round 830: diver -> looks at a bread oven
         public List<int> ovenOpened = new List<int>();                          // divers who have opened an oven, this dive
         public List<int> marbled = new List<int>();                             // round 828: divers who stepped among the marble volvoxes, this dive

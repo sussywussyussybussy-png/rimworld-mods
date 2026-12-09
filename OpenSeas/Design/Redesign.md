@@ -190,6 +190,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - chameleon: puppet chameleon (toyshop; the calliope iguana is the other lizard, a different body)
 - hyena: nutcracker hyena (toyshop)
 - koala: teddy koala (toyshop; no bears: the dryer bear is the one)
+- sparrow (house sparrow): crusty sparrow (bakery)
+- camel (dromedary): dough camel (bakery)
+- hedgehog: bun hedgehog (bakery)
+- pig (piglet): yeast piglet (bakery; the sea pig is a sea cucumber)
+- rabbit: flour rabbit (bakery; the moon hare is a sea hare)
+- rhinoceros: rolling pin rhinoceros (bakery)
+- swan: wedding cake swan (bakery)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -206,7 +213,7 @@ flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), o
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
 (eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
-gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike), oarfish, barracuda (scald barracuda), scorpion (bone scorpion).
+gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish, mite (lash mite), manta (golden manta), sea snake (tumble sea snake), dolphin (spin dolphin), newt (lava and maw newts), rays (a dozen: no more rays), pike (shard pike), oarfish, barracuda (scald barracuda), scorpion (bone scorpion), sea pig (a sea cucumber), moon hare (a sea hare).
 
 ## The floors
 
@@ -234,7 +241,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned greenhouse** (redesign 17, 9 Dec): potting gopher (a pocket gopher; the seed packet is in its cheek pouch now), greenfly water flea (a Daphnia; still outnumbers the ladybirds into blight), lucky ladybird (still lucky on the hand), hawkmoth bat (a nectar bat at the glass), nightshade loris (a slow loris; the poison bite), thorn shrike (the hunter; the butcher bird does the pruning), orchid armadillo (the rare one; a pink fairy armadillo, the pink light through its shell)
 - [x] **the drowned cinema** (redesign 18, 9 Dec): popcorn earwig (still pinches the hand that reaches for popcorn), ices cone worm (an ice-cream-cone worm; comes round at the interval), reel millipede (coils up like a reel; leads up to the projection room), newsreel parrot (an African grey; reads the colony's news), usherette lanternfly (its lit snout for a torch), late show tarpon (the hunter; takes the ones out of their seats), silver screen gorilla (the rare one; the films play on its silver back)
 - [x] **the drowned toyshop** (redesign 19, 9 Dec): tin soldier ant (the escort), marble volvox (the marbles you slip on, or keep), spinning top phalarope, jack-in-the-box meerkat (springs up and shrieks; hunters hear), puppet chameleon (walks in jerks as if on strings), nutcracker hyena (the hunter; feed it a nut), teddy koala (the rare one; pick it and a teddy is left)
-- [ ] **the drowned bakery** (Bakery): CrustyCrab (crusty crab), DoughJelly (dough jelly), BunSnail (bun snail), YeastSquid (yeast squid), FlourCuttle (flour cuttle), RollingPinShark (rolling pin shark), WeddingCakeWhale (wedding cake whale)
+- [x] **the drowned bakery** (redesign 20, 9 Dec): crusty sparrow (the crumbs; the hidden oven), dough camel (rises under a diver in danger), bun hedgehog (sticky buns), yeast piglet (breathes on the bread), flour rabbit (flours a diver), rolling pin rhinoceros (the hunter; follows white footprints by smell), wedding cake swan (the rare one; cut by two together)
 - [ ] **the drowned photographer's studio** (Studio): TripodCrab (tripod crab), FlashbulbJelly (flashbulb jelly), SepiaSnail (sepia snail), NegativeSquid (negative squid), DarkroomCuttle (darkroom cuttle), ShutterShark (shutter shark), SepiaWhale (sepia whale)
 - [ ] **the drowned grand hotel** (Hotel): BellhopCrab (bellhop crab), RoomServiceJelly (room-service jelly), DoormanSnail (doorman snail), SleepwalkerSquid (sleepwalker squid), ChambermaidCuttle (chambermaid cuttle), DoNotDisturbShark (do-not-disturb shark), HoneymoonWhale (honeymoon whale)
 - [ ] **the drowned roller rink** (Rink): RollerCrab (roller crab), DiscoBallJelly (disco-ball jelly), OrganistSnail (organist snail), CouplesSkateSquid (couples-skate squid), SkateKeyCuttle (skate-key cuttle), SpeedSkateShark (speed-skate shark), MirrorballWhale (mirrorball whale)

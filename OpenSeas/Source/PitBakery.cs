@@ -1,9 +1,10 @@
 // THE DROWNED BAKERY (round 830), a stratum below the unbottom. A bakery sunk whole: floury flagstones
 // (OS_PitBakeryFlags) between brick bread ovens (OS_PitFeature_BakersOven) whose fires have never gone out under the
-// water, glowing orange in their mouths, and loaves in them rising and rising and never stopping. By day crusty crabs
-// scuttle along the counters after crumbs, dough jellies rise and sink, and bun snails creep along the shelves; at night
-// yeast squid breathe on the loaves, flour cuttles leave clouds behind them, and the rolling pin shark rolls down the
-// aisles and flattens what it finds. Very rarely the wedding cake whale lies along the counter, waiting to be cut.
+// water, glowing orange in their mouths, and loaves in them rising and rising and never stopping. By day crusty sparrows
+// hop along the counters after crumbs, dough camels kneel and rise, and bun hedgehogs trundle along the shelves; at
+// night yeast piglets breathe on the loaves, flour rabbits leave clouds behind them, and the rolling pin rhinoceros comes
+// down the aisles and flattens what it finds. Very rarely the wedding cake swan sits along the counter, waiting to be cut.
+// Redesign 20 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - THE OVEN (round 830). A diver who stands at an oven (within Reach) OvenLooks looks opens its door, once a dive
 //    each (ovenOpened): inside is a loaf, one of Loaves, one the colony has not tasted if any (PitLog.loavesTasted), and
 //    they take it out: OS_PitDrownedLoaf, a good plain meal, and the loaf's name and what it tastes of in a message.
@@ -14,33 +15,33 @@
 //  - BREAD AT THE BAR (round 832). A loaf from the drowned oven or a bread roll within a sushi bar's stock radius
 //    puts a side of bread on every plate: BreadStars, and BreadPerLoaf more for every loaf the colony has tasted, at
 //    most BreadMax; the review names the loaf (one the colony has tasted). PitBakery.Bread, ErrorOnce 81224177.
-//  - CUTTING THE CAKE (round 833). The wedding cake whale lies along the counter waiting to be cut, and it takes two.
+//  - CUTTING THE CAKE (round 833). The wedding cake swan sits along the counter waiting to be cut, and it takes two.
 //    Once a dive (cakeCut), when two divers are both within CakeReach of it, they cut it together: a slice each
 //    (OS_PitWeddingCakeSlice, a sweet, new art), and the icing closes over the cut behind them. Each thinks the better of
 //    the other (OS_PitThought_CakeWithMe, an opinion memory, +12 for 20 days), and both are pleased: OS_PitThought_CutTheCake
-//    stage 0 (+4), or stage 1 (+8) if they are already lovers, engaged or married. Among several divers at the whale,
-//    a couple is chosen first. A lone diver at the whale only hears it waiting.
-//  - FLOUR FOOTPRINTS (round 834). At night a flour cuttle that comes within FlourReach of a diver, once a dive each
+//    stage 0 (+4), or stage 1 (+8) if they are already lovers, engaged or married. Among several divers at the swan,
+//    a couple is chosen first. A lone diver at the swan only hears it waiting.
+//  - FLOUR FOOTPRINTS (round 834). At night a flour rabbit that comes within FlourReach of a diver, once a dive each
 //    (flourDusted), puffs its cloud over them: they are floured white for FlourTicks (floured, diver -> until), and
 //    OS_PitThought_Floured (-1). While floured they leave white footprints on the dark flagstones, now and then a mote,
-//    and a rolling pin shark follows them: it sees a floured diver from FlourSight times as far (PitBakery.Floured, in
+//    and a rolling pin rhinoceros follows them: it sees a floured diver from FlourSight times as far (PitBakery.Floured, in
 //    PitHunt's sight check). Other hunters do not care.
-//  - THE YEAST SQUID'S BREATH (round 835). At night a yeast squid that comes within YeastReach of a diver carrying bread
+//  - THE YEAST PIGLET'S BREATH (round 835). At night a yeast piglet that comes within YeastReach of a diver carrying bread
 //    from the drowned bakery (a drowned loaf or bread rolls), once a dive each (yeastBreathed), breathes on it: the bread
 //    rises, and every stack of it they carry doubles (at most YeastMax more of each). OS_PitThought_TheBreadRose (+2).
 //    A diver with no bread on them is only sniffed at, and may be breathed on later.
-//  - STICKY BUNS (round 836). By day a bun snail that comes within BunReach of a diver, once a dive each (bunPicked),
+//  - STICKY BUNS (round 836). By day a bun hedgehog that comes within BunReach of a diver, once a dive each (bunPicked),
 //    lets them have a sticky bun off the shelf it is creeping along: OS_PitStickyBun (a sweet, new art: a glazed
 //    cinnamon swirl), BunsGiven of them, and OS_PitThought_StickyFingers (+2). If the diver is floured (round 834) the
 //    glaze takes the flour off their hands and face, and the white footprints stop: floured ends.
-//  - RISING DOUGH (round 837). By day a dough jelly is a rescue: when a hunter (a wild creature hunting, in the
-//    manhunter state) comes within DoughThreat cells of a diver who is within DoughReach of a dough jelly, the jelly swells
+//  - RISING DOUGH (round 837). By day a dough camel is a rescue: when a hunter (a wild creature hunting, in the
+//    manhunter state) comes within DoughThreat cells of a diver who is within DoughReach of a dough camel, the camel gets
 //    up under them and lifts them high out of reach. The hunter loses them and gives up the hunt (its state ends), and
 //    for DoughTicks no hunter starts after that diver (doughLifted, diver -> until; PitBakery.Lifted in PitHunt). Each
-//    jelly rises once a dive (doughRisen). OS_PitThought_LiftedByDough (+3).
+//    camel rises once a dive (doughRisen). OS_PitThought_LiftedByDough (+3).
 //  - CRUMBS (round 838). By day a diver carrying bread (a sticky bun, a bread roll or a drowned loaf, in that order)
-//    who comes within CrumbReach of a crusty crab, once a dive each (crumbsGiven), breaks one up and scatters the
-//    crumbs: the crusty crabs follow the crumbs, and then lead the diver along the counter to an oven hidden behind it
+//    who comes within CrumbReach of a crusty sparrow, once a dive each (crumbsGiven), breaks one up and scatters the
+//    crumbs: the crusty sparrows follow the crumbs, and then lead the diver along the counter to an oven hidden behind it
 //    that nobody had found, and they open it (OpenOven: a loaf, one not yet tasted if any; it counts towards the
 //    baker's dozen). OS_PitThought_Crumbs (+2). A diver with no bread is only looked at hopefully.
 //  - THE LAST LOAF (round 839, the bakery finished). When the colony has tasted all sixteen loaves (PitLog.loavesTasted),
@@ -230,7 +231,7 @@ namespace OpenSeas
                 if (od != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(od, other);
             }
             MoteMaker.ThrowText(whale.DrawPos, map, "*the cake is cut*", 5f);
-            Messages.Message(a.LabelShort + " and " + b.LabelShort + " stood together at the wedding cake whale where it lay along the counter of the drowned bakery, white and iced and waiting, and found a knife there that had been waiting too, and put their hands on it together, one over the other, and cut. The whale did not mind. It seemed to have been waiting a long time for exactly this. They each took a slice, and the icing closed over the cut behind them." + (couple ? " Somewhere in the dark of the bakery, something that might have been a crab threw flour like confetti." : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(a.LabelShort + " and " + b.LabelShort + " stood together at the wedding cake swan where it sat along the counter of the drowned bakery, white and iced and waiting, and found a knife there that had been waiting too, and put their hands on it together, one over the other, and cut. The swan did not mind. It seemed to have been waiting a long time for exactly this. They each took a slice, and its feathers closed over the cut behind them like icing." + (couple ? " Somewhere in the dark of the bakery, something that might have been a sparrow threw flour like confetti." : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- flour footprints (round 834)
@@ -256,11 +257,11 @@ namespace OpenSeas
                 mem.floured[p.thingIDNumber] = now + FlourTicks;
                 PitThoughts.Give(p, "OS_PitThought_Floured");
                 MoteMaker.ThrowText(c.DrawPos, map, "*poof*", 3f);
-                Messages.Message("A flour cuttle went past " + p.LabelShort + " in the dark of the drowned bakery and clapped its floury arms, and they are white all over, head to foot, like a baker at the end of a long night. Wherever they go now they leave white footprints on the dark flagstones, and something long and pale is rolling down the aisles after them.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("A flour rabbit thumped past " + p.LabelShort + " in the dark of the drowned bakery and shook itself, and a cloud of flour came off it, and they are white all over, head to foot, like a baker at the end of a long night. Wherever they go now they leave white footprints on the dark flagstones, and something heavy and pale is coming down the aisles after them, nose to the floor.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 
-        // a rolling pin shark follows a floured diver's footprints: it sees them from further off
+        // a rolling pin rhinoceros follows a floured diver's footprints: it sees them from further off
         public static bool Floured(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null) return false;
@@ -273,7 +274,7 @@ namespace OpenSeas
             return mem != null && mem.floured.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
-        // ---------------------------------------------------------------- the yeast squid's breath (round 835)
+        // ---------------------------------------------------------------- the yeast piglet's breath (round 835)
         static void Yeast(Map map, PitMapMemory mem)
         {
             if (!PitBiomes.NightNow()) return;
@@ -302,7 +303,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_TheBreadRose");
                 MoteMaker.ThrowText(p.DrawPos, map, "*rising*", 4f);
-                Messages.Message("A yeast squid came up out of the dark of the drowned bakery and put its soft beige face close to " + p.LabelShort + "'s pack and breathed on the bread in it, warm and sour, and went away again. The bread rose. And rose. " + p.LabelShort + " is carrying " + risen + " more than they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A yeast piglet came snuffling up out of the dark of the drowned bakery and put its soft beige snout close to " + p.LabelShort + "'s pack and breathed on the bread in it, warm and sour, and went away again. The bread rose. And rose. " + p.LabelShort + " is carrying " + risen + " more than they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -332,7 +333,7 @@ namespace OpenSeas
                 if (deflour) mem.floured.Remove(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_StickyFingers");
                 MoteMaker.ThrowText(s.DrawPos, map, "*sticky*", 3f);
-                Messages.Message("A bun snail creeping along a shelf in the drowned bakery stopped beside " + p.LabelShort + " and let them take " + BunsGiven + " sticky buns off the end of the shelf, glazed and swirled with cinnamon, still warm under the water. Their fingers are sticky now." + (deflour ? " The glaze took the flour off their hands and their face, too, and they have stopped leaving white footprints." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A bun hedgehog trundling along a shelf in the drowned bakery stopped beside " + p.LabelShort + " and let them take " + BunsGiven + " sticky buns off the end of the shelf, glazed and swirled with cinnamon, still warm under the water. Their fingers are sticky now." + (deflour ? " The glaze took the flour off their hands and their face, too, and they have stopped leaving white footprints." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -367,7 +368,7 @@ namespace OpenSeas
                 for (int i = 0; i < close.Count; i++) if (close[i].MentalState != null) close[i].MentalState.RecoverFromState();
                 PitThoughts.Give(p, "OS_PitThought_LiftedByDough");
                 MoteMaker.ThrowText(j.DrawPos, map, "*rising*", 5f);
-                Messages.Message("The " + close[0].LabelNoCount + " was nearly on " + p.LabelShort + " when the dough jelly beside them swelled, and swelled, soft and pale and warm, rising up under them, and lifted them high out of reach. The " + close[0].LabelNoCount + (close.Count > 1 ? " and the rest" : "") + " circled below and lost them and went away. It will be a while before anything starts after " + p.LabelShort + " again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The " + close[0].LabelNoCount + " was nearly on " + p.LabelShort + " when the dough camel kneeling beside them got up under them, and up, and up, soft and pale and warm, and lifted them high out of reach on its hump. The " + close[0].LabelNoCount + (close.Count > 1 ? " and the rest" : "") + " circled below and lost them and went away. It will be a while before anything starts after " + p.LabelShort + " again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -441,7 +442,7 @@ namespace OpenSeas
                 if (bread.stackCount > 1) bread.SplitOff(1).Destroy(); else bread.Destroy();
                 PitThoughts.Give(p, "OS_PitThought_Crumbs");
                 MoteMaker.ThrowText(c.DrawPos, map, "*crumbs*", 3f);
-                Messages.Message(p.LabelShort + " broke up a " + what + " and scattered the crumbs for the crusty crabs of the drowned bakery, and they came clicking out from under the counters after them, and when the crumbs were gone they did not go away. They went along the counter, and stopped, and waited, and went on, until " + p.LabelShort + " followed them, round the back, to an oven that nobody had found.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " broke up a " + what + " and scattered the crumbs for the crusty sparrows of the drowned bakery, and they came fluttering down from the rafters after them, and when the crumbs were gone they did not go away. They went along the counter, and stopped, and waited, and went on, until " + p.LabelShort + " followed them, round the back, to an oven that nobody had found.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 OpenOven(p, c, map);
             }
         }
