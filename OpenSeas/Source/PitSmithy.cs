@@ -28,6 +28,11 @@
 //    while a colonist is within TongsGuard of the shark, the way the smith's tongs take hold of hot iron, and holds it:
 //    a stun of TongsHold ticks. Each shark only every TongsCool ticks (tongsAt); the first hold of a dive has a message
 //    (tongsShown), the rest only a mote. ErrorOnce 81224313.
+//  - Quench (round 1055). By night a diver who comes within QuenchReach of a quench cuttle, once a dive each (quenchedBy),
+//    is quenched like hot iron in the trough: any scald (OS_PitScald) and heatstroke goes, and they are cold to the
+//    touch for a while (OS_PitQuenched). A farrier shark hunts by the heat of a thing, the way a farrier feels for the
+//    hot shoe, so while they are quenched it sees them at QuenchSight (Quenched, a seen multiplier in PitHunt, after
+//    the slip jelly's). ErrorOnce 81224314.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -49,6 +54,8 @@ namespace OpenSeas
         public const string TongsDef = "Fish_Pit_TongsEel";
         public const float TongsReach = 2.5f, TongsGuard = 8f;
         public const int TongsHold = 360, TongsCool = 3000;
+        public const string QuenchDef = "Fish_Pit_QuenchCuttle", QuenchedDef = "OS_PitQuenched";
+        public const float QuenchReach = 1.9f, QuenchSight = 0.4f;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -82,6 +89,8 @@ namespace OpenSeas
             if (!PitBiomes.NightNow()) Luck(map, mem);
             if (PitBiomes.NightNow())
             {
+                try { Quench(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Quench: " + e, 81224314); } catch { } }
                 try { Tongs(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81224313); } catch { } }
             }
@@ -214,6 +223,41 @@ namespace OpenSeas
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        // ---------------------------------------------------------------- the quench (round 1055)
+        static void Quench(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(QuenchedDef);
+            if (hd == null) return;
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.quenchedBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, QuenchDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, QuenchReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.quenchedBy.Add(p.thingIDNumber);
+                bool cooled = false;
+                HediffDef sc = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitScald");
+                Hediff h = sc == null ? null : p.health.hediffSet.GetFirstHediffOfDef(sc);
+                if (h != null) { p.health.RemoveHediff(h); cooled = true; }
+                h = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Heatstroke);
+                if (h != null) { p.health.RemoveHediff(h); cooled = true; }
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(c.DrawPos, map, "*hsssss*", 4f);
+                Messages.Message("A quench cuttle came up out of the trough of the drowned smithy and wrapped " + p.LabelShort + " in its cold, the way the smith plunged a hot shoe into the trough, and " + (cooled ? "the heat went out of them all at once in a hiss of bubbles, and " : "") + p.LabelShort + " has gone cold to the touch. The farrier sharks hunt by the heat of a thing, and for a while they will hardly be able to find " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static float Quenched(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.health == null || f.def.defName != SharkDef) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(QuenchedDef);
+            return hd != null && d.health.hediffSet.HasHediff(hd) ? QuenchSight : 1f;
+        }
 
         // ---------------------------------------------------------------- the tongs (round 1054)
         static void Tongs(Map map, PitMapMemory mem)

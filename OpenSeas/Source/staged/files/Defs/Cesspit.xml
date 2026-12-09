@@ -21290,6 +21290,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1050: the drowned smithy (PitSmithy) -->
+  <HediffDef>
+    <defName>OS_PitQuenched</defName>
+    <label>quenched</label>
+    <description>A quench cuttle in the drowned smithy wrapped this one in its cold, the way a hot shoe is plunged into the trough. They are cold to the touch, and the farrier sharks, which hunt by the heat of a thing, can hardly find them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.6, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>6000~6000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_Bellows</defName>
     <durationDays>2</durationDays>
