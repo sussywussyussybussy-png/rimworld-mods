@@ -4713,3 +4713,13 @@ of each kind, so nothing on them is remade; each creature gets ways of its own i
 leaves a silt cloud, the moon cuttlefish dazzles, the firefly squid come round a diver's lamp, the mimic octopus inks,
 the triggerfish locks its spine, the bobbit worm's jaws carry venom, the kelp seal comes to look, wolf eels tend each
 other, the horn shark's horns stab. No art changes.
+
+### Redesign 50 (9 Dec), the ice grotto and the glass forest
+
+The ice grotto is all first-of-their-kind and kept, with ways of their own: the frostshell turtle shuts up in its
+shell, the tusk whale's pod scatters, the harp seal goes back to its hole (and now has fore-claws, not the kelp seal's
+flippers), the frost krill cloud flashes, the dunkleosteus's blades grip, the snow crab's pinch chills. In the glass
+forest the ghost shrimp, a shrimp swarm like the frost krill, is now the ghost glass lizard: a legless lizard pale as
+frosted glass, alone or in twos, whose tail breaks off and wriggles while it gets away (Shed). The others are kept, with
+ways: the mirror gar comes to show a diver their face, the bellfish rings and the others go, the hollow cod drift off,
+the shard pike holds, the flashlightfish dazzle.

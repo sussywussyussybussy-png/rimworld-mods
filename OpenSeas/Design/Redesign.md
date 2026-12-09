@@ -393,6 +393,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - pika (a tailless rabbit cousin): basket pika (loft)
 - pine marten (a tree-climbing mustelid; the roller stoat is a weasel, a different body): peregrine pine marten (loft)
 - dodo (the great flightless pigeon of the old world): homing dodo (loft)
+- glass lizard (a legless lizard whose tail breaks off): ghost glass lizard (glass forest)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -474,7 +475,7 @@ keeps it; a later floor's copy of it (same body, attacks and behaviour) is remad
 a real animal of a different species is kept but given ways and attacks of its own. Kept creatures get ways
 (PitWays.cs) so that no two on a floor share them. The copies to remake, by the kind they copy:
 
-- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp, brimstone shrimp, brine shrimp are remade.
+- shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp, brine shrimp are remade.
 - starfish: aurora starfish keeps; mirror starfish, pearl starfish, rust star are remade.
 - sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid, glass squid are remade.
@@ -504,8 +505,8 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the drowned garden (redesign 49, 9 Dec; all kept, the first of their kinds): coral-eye snapper (Alarm), weed sprite (Shy), velvet ray (Ink: a silt cloud), sleepy grouper (Grip), moon cuttlefish (Dazzle), firefly squid (Curious)
 - [x] the blazing reef (redesign 49; all kept): coral-backed crab (ShellUp), mimic octopus (Ink), clown triggerfish (Spines), night moray (Grip), reef prowler (none: the hunt is its way), bobbit worm (Venom)
 - [x] the kelp cathedral (redesign 49; all kept): kelp seal (Curious), helicoprion (Grip), garibaldi (Alarm), kelp dragon (Shy), wolf eel (Mend: pairs for life), horn shark (Spines)
-- [ ] the ice grotto: frostshell turtle, tusk whale, harp seal, frost krill, dunkleosteus, snow crab
-- [ ] the glass forest: mirror gar, bellfish, hollow cod, shard pike, ghost shrimp, flashlightfish
+- [x] the ice grotto (redesign 50, 9 Dec; all kept): frostshell turtle (ShellUp), tusk whale (Alarm), harp seal (Shy; attacks now teeth and fore-claws, unlike the kelp seal), frost krill (Dazzle), dunkleosteus (Grip), snow crab (Chill)
+- [x] the glass forest (redesign 50): mirror gar (Curious), bellfish (Alarm), hollow cod (Shy), shard pike (Grip), ghost glass lizard (Shed; was the ghost shrimp, a copy of the frost krill), flashlightfish (Dazzle)
 - [ ] the sunken city: cobble crab, archelon, sergeant major, lamplighter octopus, gargoyle ray, spanish dancer
 - [ ] the whale fall: mourning whale, sleeper shark, squat lobster, grave hagfish, megalodon, rattail
 - [ ] the brinicle field: frostshell turtle, frost ray, crocodile icefish, rime serpent, leopard seal, giant sea spider

@@ -5638,8 +5638,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GhostShrimp</defName>
-    <label>ghost shrimp</label>
-    <description>A shrimp so clear that only its orange gut and black eyes show. By day it hides inside the glass spires; at night clouds of them come out.\n\nFound nowhere but the cesspit. Sweet and delicate; eaten whole.</description>
+    <label>ghost glass lizard</label>
+    <description>A long legless lizard, pale and frosted like the glass forest's spires, that a diver takes for a snake until they see its eyelids and its ear holes. By day it lies along the spires where it cannot be told from them; at night it comes down to hunt snails among their feet. Take hold of its tail and the tail breaks away in pieces that go on wriggling while the rest of it slips off, and in time it grows another, paler than the first.\n\nFound nowhere but the cesspit. Firm white meat, like a small eel's.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostShrimp</texPath>
     </graphicData>

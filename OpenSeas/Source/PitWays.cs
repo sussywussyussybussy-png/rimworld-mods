@@ -412,6 +412,20 @@ namespace OpenSeas
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins
+            // redesign 50 (9 Dec): the ice grotto (all kept) and the glass forest (the ghost shrimp, a copy of the frost
+            // krill, is now a ghost glass lizard; the rest kept)
+            { "Fish_Pit_FrostshellTurtle", ShellUp },        // head and flippers in under the old ice of its shell
+            { "Fish_Pit_Tuskwhale", Alarm },                 // one is hurt and the pod is gone under the ice
+            { "Fish_Pit_HarpSeal", Shy },                    // back to its hole in the ice
+            { "Fish_Pit_FrostKrill", Dazzle },               // the whole cloud flashes blue at once
+            { "Fish_Pit_Dunkleosteus", Grip },               // the bone blades shut like shears
+            { "Fish_Pit_SnowCrab", Chill },                  // a pinch from a claw as cold as the grotto floor
+            { "Fish_Pit_MirrorGar", Curious },               // it comes to show a diver their own face
+            { "Fish_Pit_Bellfish", Alarm },                  // it rings, and the others go
+            { "Fish_Pit_HollowCod", Shy },                   // the slow school drifts off between the spires
+            { "Fish_Pit_ShardPike", Grip },                  // a pike's fine teeth hold
+            { "Fish_Pit_GhostShrimp", Shed },                // a glass lizard: the tail breaks off and wriggles
+            { "Fish_Pit_Flashlightfish", Dazzle },           // the lids open on two lamps
         };
 
         public static int Of(Thing t)

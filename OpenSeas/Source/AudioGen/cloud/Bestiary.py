@@ -8822,3 +8822,33 @@ def homing_dodo(p, side):
         p.part([(-0.06, 0.36), (-0.05, 0.52), (0, 0.56), (0.05, 0.52), (0.06, 0.36)], beak, lambda d, p: p.dot(0, 0.54, 0.02, hook, d), rim=0.012)
         for s in (-1, 1): p.eye(s * 0.06, 0.32, 0.013, C('f0e060'))
 make('Fish_Pit_HomingWhale', homing_dodo, 0.6)
+
+# ------------------------------------------------------------------ redesign 50 (9 Dec): the glass forest
+def ghost_glass_lizard(p, side):
+    # a glass lizard: a legless lizard, long and stiff, frosted pale like the spires, faint grey-green bands, a groove
+    # along each side, a lizard's head (eyelid, ear hole), and a long tail ringed where it breaks
+    glass, band, fold, tip = C('c4d6da'), C('97aeb4'), C('6e868c'), C('dfeaec')
+    def bands(pts, ws):
+        return lambda d, p: [p.line([(x, y - w * 0.9), (x + 0.012, y + w * 0.9)], band, 3, d) for (x, y), w in zip(pts, ws)]
+    if side:
+        pts = [(-0.62, 0.06), (-0.44, 0.08), (-0.24, 0.05), (-0.04, 0.02), (0.14, 0.03), (0.3, 0.01)]
+        wid = [0.03, 0.055, 0.075, 0.09, 0.095, 0.085]
+        p.part(tube(pts, wid), glass,
+               lambda d, p: (p.line([(-0.3, 0.06), (-0.1, 0.035), (0.12, 0.04), (0.28, 0.025)], fold, 2, d),
+                             bands([(-0.5, 0.075), (-0.42, 0.078), (-0.34, 0.07), (-0.2, 0.045), (-0.06, 0.025), (0.08, 0.025), (0.2, 0.025)],
+                                   [0.04, 0.045, 0.055, 0.07, 0.08, 0.085, 0.085])(d, p),
+                             [p.line([(x, 0.035), (x, 0.11)], tip, 3, d) for x in (-0.56, -0.5)]), rim=0.014)
+        p.part([(0.24, -0.07), (0.36, -0.09), (0.48, -0.07), (0.54, -0.01), (0.48, 0.05), (0.36, 0.08), (0.24, 0.08)], glass,
+               lambda d, p: (p.line([(0.38, 0.03), (0.52, 0.0)], fold, 2, d), p.dot(0.33, 0.0, 0.012, fold, d)), rim=0.013)
+        p.eye(0.44, -0.03, 0.016, C('c89030'))
+        p.line([(0.41, -0.05), (0.47, -0.05)], fold, 2)
+    else:
+        pts = [(0.12, -0.6), (0.18, -0.46), (0.12, -0.3), (-0.02, -0.16), (-0.08, 0.0), (-0.02, 0.16), (0.04, 0.3)]
+        wid = [0.03, 0.05, 0.065, 0.08, 0.09, 0.095, 0.088]
+        p.part(tube(pts, wid), glass,
+               bands([(0.17, -0.5), (0.16, -0.4), (0.1, -0.3), (0.0, -0.18), (-0.07, -0.04), (-0.05, 0.1), (0.0, 0.22)],
+                     [0.04, 0.045, 0.055, 0.065, 0.075, 0.08, 0.08]), rim=0.014)
+        p.part([(-0.04, 0.26), (-0.08, 0.36), (-0.04, 0.48), (0.04, 0.53), (0.12, 0.48), (0.16, 0.36), (0.12, 0.26)], glass,
+               lambda d, p: p.line([(0.04, 0.32), (0.04, 0.46)], fold, 2, d), rim=0.013)
+        for s in (-1, 1): p.eye(0.04 + s * 0.07, 0.42, 0.015, C('c89030'))
+make('Fish_Pit_GhostShrimp', ghost_glass_lizard, 0.6)

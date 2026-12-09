@@ -71,6 +71,7 @@ namespace OpenSeas
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
                 A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale", "Fish_Pit_HarpSeal"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus", "Fish_Pit_SnowCrab")),
             // ---- layer 2
+            // Fish_Pit_GhostShrimp is a ghost glass lizard since redesign 50 (9 Dec): it was a shrimp swarm like the frost krill.
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
                 A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp", "Fish_Pit_Flashlightfish")),
             new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
