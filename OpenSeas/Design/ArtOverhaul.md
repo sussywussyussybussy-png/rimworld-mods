@@ -15,7 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 414 of 627.
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish.
+
+Done: 428 of 627.
 
 ### bonyfish (75)
 
@@ -25,21 +27,21 @@ Done: 414 of 627.
 - [x] Fish_Pit_GoliathGrouper
 - [x] Fish_Pit_Parrotfish
 - [x] Fish_Pit_Xiphactinus
-- [ ] Fish_Pit_Pilotfish
-- [ ] Fish_Pit_Moonfish
-- [ ] Fish_Pit_Viperfish
-- [ ] Fish_Pit_Featherfin
+- [x] Fish_Pit_Pilotfish
+- [x] Fish_Pit_Moonfish
+- [x] Fish_Pit_Viperfish
+- [x] Fish_Pit_Featherfin
 - [x] Fish_Pit_MosaicFish
-- [ ] Fish_Pit_Quillfish
-- [ ] Fish_Pit_BellRinger
-- [ ] Fish_Pit_Hatchetfish
-- [ ] Fish_Pit_Fangtooth
-- [ ] Fish_Pit_Dragonfish
-- [ ] Fish_Pit_Lookdown
-- [ ] Fish_Pit_Flashlightfish
-- [ ] Fish_Pit_ClownTrigger
-- [ ] Fish_Pit_SergeantMajor
-- [ ] Fish_Pit_PumiceFish
+- [x] Fish_Pit_Quillfish
+- [x] Fish_Pit_BellRinger
+- [x] Fish_Pit_Hatchetfish
+- [x] Fish_Pit_Fangtooth
+- [x] Fish_Pit_Dragonfish
+- [x] Fish_Pit_Lookdown
+- [x] Fish_Pit_Flashlightfish
+- [x] Fish_Pit_ClownTrigger
+- [x] Fish_Pit_SergeantMajor
+- [x] Fish_Pit_PumiceFish
 - [ ] Fish_Pit_Garibaldi
 - [ ] Fish_Pit_SpikeSalmon
 - [ ] Fish_Pit_Icefish
