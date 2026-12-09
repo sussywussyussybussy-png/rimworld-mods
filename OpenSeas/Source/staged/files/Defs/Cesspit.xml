@@ -23608,6 +23608,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1110: the drowned pigeon loft (PitLoft) -->
   <HediffDef>
+    <defName>OS_PitSoftAsDown</defName>
+    <label>soft as down</label>
+    <description>A down jelly in the drowned pigeon loft brushed this one all over, soft and warm as a bird sitting its eggs, and they sleep the way the birds do in the loft at night, heads under their wings: they wake rested sooner. It will wear off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.78, 0.82)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <RestRateMultiplier>0.2</RestRateMultiplier>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitPecking</defName>
     <label>quick at the corn</label>
     <description>This one watched a grit crab in the drowned pigeon loft sort the grit pan a piece at a time, quick and neat, the way the birds peck at the corn and never miss a grain, and has the knack of it: their meals are done quicker. It will wear off in a while.</description>

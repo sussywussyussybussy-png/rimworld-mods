@@ -15,6 +15,10 @@
 //    (grittedBy), watches it sort the grit pan, quick and neat, a piece at a time, the way the birds peck at the corn
 //    and never miss a grain, and goes away with the knack of it: OS_PitPecking for a good while (EatingSpeed +0.3, in
 //    the hediff), so their meals are done quicker and they are back to work. ErrorOnce 81224369.
+//  - Soft as down (round 1112). By day a diver who comes within DownReach of a down jelly, once a dive each
+//    (featheredBy), is brushed all over by it, soft and warm as the breast of a bird in its nest box, and the ache goes
+//    out of them; and for a good while they sleep the way the birds do in the loft at night, heads under their wings:
+//    OS_PitSoftAsDown (RestRateMultiplier +0.2, in the hediff). ErrorOnce 81224370.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -29,6 +33,8 @@ namespace OpenSeas
         public const int ClockLooks = 2;
         public const string GritDef = "Fish_Pit_GritCrab", PeckDef = "OS_PitPecking";
         public const float GritReach = 1.9f;
+        public const string DownDef = "Fish_Pit_DownJelly", SoftDef = "OS_PitSoftAsDown";
+        public const float DownReach = 1.9f;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -63,6 +69,8 @@ namespace OpenSeas
             {
                 try { Grit(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Grit: " + e, 81224369); } catch { } }
+                try { Down(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Down: " + e, 81224370); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
             if (def == null) return;
@@ -100,6 +108,26 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*peck, peck, peck*", 4f);
                 Messages.Message(p.LabelShort + " crouched by a grit crab at the grit pans of the drowned pigeon loft and watched it sort the grit, quick and neat, a piece at a time, the way the birds peck at the corn and never miss a grain. " + p.LabelShort + " has the knack of it now, and for a good while their meals will be done quicker: quick at the corn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- soft as down (round 1112)
+        static void Down(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(SoftDef);
+            if (hd == null) return;
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.featheredBy.Contains(p.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, DownDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, DownReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.featheredBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(j.DrawPos, map, "*soft as down*", 4f);
+                Messages.Message("A down jelly drifted against " + p.LabelShort + " by the nest boxes of the drowned pigeon loft and brushed them all over, soft and warm as the breast of a bird sitting its eggs, and the ache went out of their shoulders. For a good while " + p.LabelShort + " will sleep the way the birds do in the loft at night, heads under their wings, and wake rested sooner.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
