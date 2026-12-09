@@ -434,6 +434,27 @@ namespace OpenSeas
             { "Fish_Pit_LamplighterOctopus", Ink },          // ink, and the lights go out
             { "Fish_Pit_GargoyleRay", Dazzle },              // a flying dragon's yellow throat flag
             { "Fish_Pit_SpanishDancer", Shy },               // it dances off up the street
+            // redesign 52 (9 Dec): the whale fall, the brinicle field and the twilight shelf, all kept (the first of their
+            // kinds), with ways. The sixgill has none: hunting on sight is its way. The frostshell turtle is above.
+            // the whale fall
+            { "Fish_Pit_MourningWhale", Mend },              // it comes to the hurt ones, as it comes to the bones
+            { "Fish_Pit_SleeperShark", Chill },              // a bite from something as cold as the deep it came up from
+            { "Fish_Pit_SquatLobster", Shed },               // it lets go of a claw and is gone
+            { "Fish_Pit_GraveHag", Ink },                    // a hagfish's slime, a bucketful at once
+            { "Fish_Pit_Megalodon", Grip },                  // what those jaws close on stays closed on
+            { "Fish_Pit_Rattail", Shy },                     // back into the dark past the bones
+            // the brinicle field
+            { "Fish_Pit_FrostRay", Shy },                    // it lies flat, and is gone when looked for
+            { "Fish_Pit_Icefish", Chill },                   // clear blood, colder than the water
+            { "Fish_Pit_RimeSerpent", Venom },               // a sea serpent's bite
+            { "Fish_Pit_LeopardSeal", Grip },                // it holds, and shakes
+            { "Fish_Pit_GiantSeaSpider", Leech },            // it drinks through its proboscis
+            // the twilight shelf
+            { "Fish_Pit_FrostHake", Alarm },                 // the school goes
+            { "Fish_Pit_GhostSole", Ink },                   // a puff of silt, and the ghost is gone
+            { "Fish_Pit_Hatchetfish", Shy },                 // it hides behind its own belly lights
+            { "Fish_Pit_LampJaw", Grip },                    // the needle teeth point inward
+            { "Fish_Pit_Lumenfish", Dazzle },                // it flashes all its lights at once
         };
 
         public static int Of(Thing t)

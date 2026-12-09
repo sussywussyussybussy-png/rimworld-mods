@@ -360,7 +360,7 @@ namespace OpenSeas
                 case "Fish_Pit_GiantSeaSpider": return i == 0 ? "proboscis" : "legs";
                 case "Fish_Pit_Bowhead": return i == 0 ? "head" : "flukes";
                 case "Fish_Pit_GlimmerSquid": return i == 0 ? "beak" : "arms";
-                case "Fish_Pit_SquatLobster": return i == 0 ? "claw" : "small claw";
+                case "Fish_Pit_SquatLobster": return i == 0 ? "long claws" : "spines";
                 case "Fish_Pit_Rattail": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_VentOctopus": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_Eelpout": return i == 0 ? "mouth" : "tail";

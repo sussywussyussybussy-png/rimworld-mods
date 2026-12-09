@@ -510,9 +510,9 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the ice grotto (redesign 50, 9 Dec; all kept): frostshell turtle (ShellUp), tusk whale (Alarm), harp seal (Shy; attacks now teeth and fore-claws, unlike the kelp seal), frost krill (Dazzle), dunkleosteus (Grip), snow crab (Chill)
 - [x] the glass forest (redesign 50): mirror gar (Curious), bellfish (Alarm), hollow cod (Shy), shard pike (Grip), ghost glass lizard (Shed; was the ghost shrimp, a copy of the frost krill), flashlightfish (Dazzle)
 - [x] the sunken city (redesign 51, 9 Dec): cobble guineafowl (Alarm; was the cobble crab, a copy of the coral-backed crab), archelon (ShellUp), sergeant major (Curious), lamplighter octopus (Ink), gargoyle flying dragon (Dazzle: its throat flag; was the gargoyle ray), spanish dancer (Shy)
-- [ ] the whale fall: mourning whale, sleeper shark, squat lobster, grave hagfish, megalodon, rattail
-- [ ] the brinicle field: frostshell turtle, frost ray, crocodile icefish, rime serpent, leopard seal, giant sea spider
-- [ ] the twilight shelf: frost hake, ghost sole, hatchetfish, lamp-jaw, lumenfish, sixgill shark
+- [x] the whale fall (redesign 52, 9 Dec; all kept): mourning whale (Mend), sleeper shark (Chill), squat lobster (Shed; attacks now long claws and spines, unlike the crabs), grave hagfish (Ink: its slime), megalodon (Grip), rattail (Shy)
+- [x] the brinicle field (redesign 52; all kept): frostshell turtle (ShellUp, from the ice grotto), frost ray (Shy), crocodile icefish (Chill), rime serpent (Venom), leopard seal (Grip), giant sea spider (Leech)
+- [x] the twilight shelf (redesign 52; all kept): frost hake (Alarm), ghost sole (Ink: silt), hatchetfish (Shy), lamp-jaw (Grip), lumenfish (Dazzle), sixgill shark (none: the hunt is its way)
 - [ ] the jellyfish bloom: lantern jelly, ocean sunfish, man o' war, lion's mane jelly, box jelly, leatherback
 - [ ] the amber trench: amber ammonite, anomalocaris, orthocone, ironclaw sea scorpion, ichthyosaur, liopleurodon
 - [ ] the aurora shelf: aurora starfish, beluga, bowhead whale, aurora longneck, aurora orca, glimmer squid

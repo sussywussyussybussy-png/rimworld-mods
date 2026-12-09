@@ -4732,3 +4732,12 @@ and the street of them runs shrieking (Alarm). The gargoyle ray (one more ray) i
 stone-grey gliding lizard with horn scales over its eyes that sits on the roofs like a carving and glides the streets at
 night; frightened, it flicks out a yellow throat flag (Dazzle). The archelon (ShellUp), the sergeant major (Curious),
 the lamplighter octopus (Ink) and the spanish dancer (Shy) are kept, with ways.
+
+### Redesign 52 (9 Dec), the whale fall, the brinicle field and the twilight shelf
+
+All three floors hold the first of their kinds, so nothing is remade; each creature gets a way of its own. The whale
+fall: the mourning whale tends the hurt, the sleeper shark's bite chills, the squat lobster drops a claw and goes (and
+its attacks are now long claws and spines), the hagfish slimes, the megalodon grips, the rattails keep off. The
+brinicle field: the frost ray lies hidden, the icefish chills, the rime serpent's bite is venomous, the leopard seal
+grips and shakes, the giant sea spider drinks. The twilight shelf: the hake school scatters, the ghost sole puffs silt,
+the hatchetfish keep off, the lamp-jaw's teeth hold, the lumenfish flashes.
