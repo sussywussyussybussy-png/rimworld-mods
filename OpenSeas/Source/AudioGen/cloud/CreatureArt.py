@@ -1843,6 +1843,16 @@ SHUTTER_SHARK = dict(skin=C('1e2024'), belly=C('3a3e44'), tips=C('0c0c0e'))
 SEPIA_WHALE = dict(skin=C('9a7a56'), belly=C('e8d8bc'), mottle=C('c8aa84'))
 SCALE['Fish_Pit_SepiaWhale'] = 0.6
 
+# ---- the drowned grand hotel (round 850)
+BELLHOP_CRAB = dict(shell=C('c82828'), leg=C('8a1a1a'), knobbed=False, mottle=C('e8c050'))
+ROOM_SERVICE_JELLY = dict(bell=C('d8dce4', 200), thread=C('c0c6d0', 150), arm=C('e8ecf2', 170), canal=C('a8b0bc'), gonad=C('c8ccd4'), core=C('ffffff'))
+DOORMAN_SNAIL = dict(shell=C('1e4a32'), foot=C('d8c8a8'), band=C('d8b048'))
+SLEEPWALKER_SQUID = dict(mantle=C('b8bcc4'), arm=C('a0a4ac'), eye=C('6a6e76'))
+CHAMBERMAID_CUTTLE = dict(body=C('1a1a1e'), band=C('f4f4f4'), fin=C('ffffff', 220))
+DO_NOT_DISTURB_SHARK = dict(skin=C('6a7078'), belly=C('c8ccd2'), tips=C('b82020'))
+HONEYMOON_WHALE = dict(skin=C('f0c0c8'), belly=C('fff0f2'), mottle=C('e8a0b0'))
+SCALE['Fish_Pit_HoneymoonWhale'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2283,6 +2293,13 @@ ALL = {
     'Fish_Pit_DarkroomCuttle': (lambda p: cuttle_top(p, **DARKROOM_CUTTLE), lambda p: cuttle_side(p, **DARKROOM_CUTTLE)),
     'Fish_Pit_ShutterShark': (lambda p: shark_top(p, **SHUTTER_SHARK), lambda p: shark_side(p, **SHUTTER_SHARK)),
     'Fish_Pit_SepiaWhale': (lambda p: mourningwhale_top(p, **SEPIA_WHALE), lambda p: mourningwhale_side(p, **SEPIA_WHALE)),
+    'Fish_Pit_BellhopCrab': (lambda p: coralback_top(p, **BELLHOP_CRAB), None),
+    'Fish_Pit_RoomServiceJelly': (lambda p: lanternjelly_top(p, **ROOM_SERVICE_JELLY), lambda p: lanternjelly_side(p, **ROOM_SERVICE_JELLY)),
+    'Fish_Pit_DoormanSnail': (lambda p: snail_top(p, **DOORMAN_SNAIL), lambda p: snail_side(p, **DOORMAN_SNAIL)),
+    'Fish_Pit_SleepwalkerSquid': (lambda p: squid_top(p, **SLEEPWALKER_SQUID), lambda p: squid_side(p, **SLEEPWALKER_SQUID)),
+    'Fish_Pit_ChambermaidCuttle': (lambda p: cuttle_top(p, **CHAMBERMAID_CUTTLE), lambda p: cuttle_side(p, **CHAMBERMAID_CUTTLE)),
+    'Fish_Pit_DoNotDisturbShark': (lambda p: shark_top(p, **DO_NOT_DISTURB_SHARK), lambda p: shark_side(p, **DO_NOT_DISTURB_SHARK)),
+    'Fish_Pit_HoneymoonWhale': (lambda p: mourningwhale_top(p, **HONEYMOON_WHALE), lambda p: mourningwhale_side(p, **HONEYMOON_WHALE)),
 }
 
 def render(name):

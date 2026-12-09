@@ -139,6 +139,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned bakery: " + e, 81224176); }
             try { PitStudio.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned photographer's studio: " + e, 81224179); }
+            try { PitHotel.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned grand hotel: " + e, 81224182); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

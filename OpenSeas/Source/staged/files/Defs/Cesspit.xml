@@ -10927,6 +10927,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BellhopCrab</defName>
+    <label>bellhop crab</label>
+    <description>A small bright red crab with a neat round shell like a pillbox cap and big gold spots on its back like brass buttons, that scurries about the drowned grand hotel's lobby by day carrying things nobody asked it to carry.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellhopCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RoomServiceJelly</defName>
+    <label>room-service jelly</label>
+    <description>A wide silver-domed jelly like the cover on a room-service tray, that drifts up and down the drowned grand hotel's corridors by day, and stops at doors, and waits, as if somebody had ordered it.\n\nFound nowhere but the cesspit. Rich and delicate; tastes of a breakfast in bed. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoomServiceJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DoormanSnail</defName>
+    <label>doorman snail</label>
+    <description>A tall snail with a dark green shell banded in gold braid, like a doorman's greatcoat, that stands by the drowned grand hotel's revolving doors by day and very slowly lets people in.\n\nFound nowhere but the cesspit. Firm and formal; a little salty. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoormanSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SleepwalkerSquid</defName>
+    <label>sleepwalker squid</label>
+    <description>A pale grey squid with heavy, faraway eyes that never seem to see what is in front of them, that drifts along the drowned grand hotel's corridors at night with its arms held out in front of it, and goes into rooms that are not its own, and lies down.\n\nFound nowhere but the cesspit. Soft and mild; it makes you drowsy. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleepwalkerSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChambermaidCuttle</defName>
+    <label>chambermaid cuttle</label>
+    <description>A neat black-and-white cuttlefish, banded like an apron over a black dress, that comes out at night in the drowned grand hotel and turns down the beds, and leaves a little shell on every pillow.\n\nFound nowhere but the cesspit. Clean and crisp. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChambermaidCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DoNotDisturbShark</defName>
+    <label>do-not-disturb shark</label>
+    <description>A long grey shark with red tips to its fins, red as a sign hung on a door handle, that hunts the drowned grand hotel's corridors at night and goes for anyone who knocks on the wrong door.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoNotDisturbShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HoneymoonWhale</defName>
+    <label>honeymoon whale</label>
+    <description>A vast pale pink whale, soft as a satin pillow, very rarely in the drowned grand hotel, drifting slowly through the lobby with a look of great contentment, as if it had had the best week of its life and is in no hurry for it to end.\n\nFound nowhere but the cesspit. Sweet and very tender; it tastes of a holiday. Found nowhere but the drowned grand hotel, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoneymoonWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -17583,4 +17667,79 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 850: the drowned grand hotel (PitHotel) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrontDesk</defName>
+    <label>front desk</label>
+    <description>A mahogany front desk with a brass bell on it, a register open at a page of signatures that run into each other with the water, and behind it a board of room keys on brass hooks, some hooks empty.\n\nA diver who stands at it a moment rings the bell, and a key is left for them. A different room for every diver. The colony keeps the keys it has been given.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrontDesk</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitRoomKey</defName>
+    <label>room key from the drowned hotel</label>
+    <description>An old hotel room key on a heavy brass fob, worn smooth, with a room number stamped into it and the name of a grand hotel nobody has heard of. The room is not on the layer. If you put your eye to the keyhole stamped on the fob, which is not how keys work, you can see into it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRoomKey</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RangForService</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang for service</label>
+        <description>I rang the bell on the front desk of a drowned hotel and nobody came, and then there was a key. The room isn't there. I looked through the keyhole anyway. I wish I hadn't, a bit. I wish I could look again.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Hotel</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitHotelCarpet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_FrontDesk</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Hotel</defName>
+    <label>the drowned grand hotel</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Hotel</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

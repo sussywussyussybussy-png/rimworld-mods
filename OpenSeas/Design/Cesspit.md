@@ -180,7 +180,7 @@ What it means for the build:
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), the drowned photographer's studio
     (840, built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; 846 sepia snails fade clothes to vintage; 847 the negative squid turns a diver into a negative; 848 framed portraits watch the diners at the sushi bar;
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), and next **the drowned grand hotel**
-    (850: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
+    (850, being built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; still to come: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
     bellhop crabs, room-service jellies and doorman snails by day, sleepwalker squid, chambermaid cuttles and the do-not-disturb shark
     by night; the honeymoon whale, rare).
     Strike as built and add more.
@@ -960,6 +960,11 @@ What it means for the build:
 - - A new stratum at 850.
 - - A new stratum at 850: the drowned grand hotel. A lobby with a brass bell on the front desk; room keys on hooks, each opening a room on the layer.
 - - Creatures: bellhop crabs, room-service jellies, doorman snails by day; sleepwalker squid, chambermaid cuttles, the do-not-disturb shark by night; the honeymoon whale, rare.
+- - The chambermaid cuttle turns down a bed: a diver who sleeps on the layer sleeps well, with a shell on the pillow.
+- - Sleepwalker squid wander into a diver's path and walk them somewhere else.
+- - Room service: a room-service jelly lifts its dome and there is a meal under it.
+- - The do-not-disturb shark goes for anyone who rings the bell twice.
+- - The honeymoon whale: a couple on the layer together.
 
 ## Done
 
@@ -2587,3 +2592,6 @@ A face on the wall: framed portraits within a sushi bar's stock radius give +0.0
 
 ### Round 849, the photographer
 The photographer, the studio finished: when the colony has been given all sixteen portraits, the photographer comes out from under the black cloth, an old anglerfish whose lure is a flashbulb and whose one eye is a brass lens. It arranges the divers and takes one last photograph: every frame in the studio shows the whole colony, the living and the dead. Every hunt ends; a letter; OS_PitThought_ThePhotographer +6 there, +3 elsewhere. A diver is given its camera (OS_PitStudioCamera, Building_PitStudioCamera, new art). Every three days at six in the evening it goes off by itself: everyone awake in its room gets +2 (OS_PitThought_SatForTheCamera), and a photograph lies beside it unless three are there already, which a darkroom cuttle can frame on a later dive. Nothing hunts in the studio again (PitStudio.PackedUp in PitHunt; PitLog.studioPacked; ErrorOnce 81224181).
+
+### Round 850, the drowned grand hotel
+A new stratum, the drowned grand hotel (PitHotel.cs): red and gold lobby carpet (OS_PitHotelCarpet), marble, a revolving door, and mahogany front desks with a brass bell and a board of room keys (OS_PitFeature_FrontDesk, new art). A diver at a desk rings for service once a dive and is left a key on a brass fob: one of 16 rooms (Room 1, Room 13, Room 101, the Penthouse, ...), one the colony does not hold yet if any (PitLog.roomKeys; OS_PitRoomKey, new art). The room is not on the layer, but through the keyhole on the fob they see what is inside (OS_PitThought_RangForService, +2). Seven creatures: by day bellhop crab, room-service jelly, doorman snail; by night sleepwalker squid, chambermaid cuttle, do-not-disturb shark (hunter, sight 3/7); the honeymoon whale, rare. ErrorOnce 81224182.
