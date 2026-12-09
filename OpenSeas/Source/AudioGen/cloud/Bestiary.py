@@ -2383,3 +2383,165 @@ def night_mail(p, side):
     if side: p.dot(hx + 0.18, 0.04 * math.sin(n - 1), 0.04, lamp)
     else: p.dot(0.04 * math.sin(n - 1), hx + 0.18, 0.04, lamp)
 make('Fish_Pit_NightMail', night_mail, 0.55)
+
+# ------------------------------------------------------------------ redesign 12 (9 Dec): the drowned lido
+def bathing_cap_sea_pansy(p, side):
+    # a sea pansy: a round flat disc on a short stalk, pink, crowded with little white polyps like the rubber petals
+    # of a flowery bathing cap; a faint green ring of glow
+    pink, petal, stalk, glow, mid = C('e07aa8'), C('fbeef4'), C('c0628a'), C('8aff9a', 50), C('c85a8e')
+    def petals(d, p, cx, cy, sx, sy):
+        for ring, r, n, s in ((0, 0.8, 16, 0.085), (1, 0.55, 11, 0.075), (2, 0.29, 6, 0.065)):
+            for k in range(n):
+                a = k * 2 * math.pi / n + ring * 0.3
+                x, y = cx + sx * r * math.cos(a), cy + sy * r * math.sin(a)
+                p.dot(x, y, s + 0.012, lit(pink, -0.35), d)
+                p.dot(x, y, s, petal, d)
+                p.dot(x, y, s * 0.35, lit(pink, 0.15), d)
+        p.dot(cx, cy, 0.06, mid, d)
+    if side:
+        p.part(tube([(0.0, 0.25), (0.03, 0.6)], [0.11, 0.09]), stalk, rim=0.04)
+        p.part(ell(0.03, 0.6, 0.1, 0.05), lit(stalk, -0.1), rim=0.03)
+        p.part(ell(0, 0.0, 0.72, 0.36, 0, 96, bump=lambda a: 1 + 0.04 * math.cos(a * 16)), pink, lambda d, p: petals(d, p, 0, -0.02, 0.7, 0.33), rim=0.04)
+    else:
+        p.dot(0, 0, 0.78, glow)
+        p.part(ell(0, 0, 0.68, 0.66, 0, 96, bump=lambda a: 1 + 0.04 * math.cos(a * 16)), pink, lambda d, p: petals(d, p, 0, 0, 0.7, 0.7), rim=0.04)
+make('Fish_Pit_BathingCapJelly', bathing_cap_sea_pansy)
+
+def costume_humbug(p, side):
+    # a humbug damselfish: little, deep-bodied, in broad navy and white bands like an old bathing costume; a forked tail
+    white, navy, fin = C('f4f6fa'), C('1c2a5a'), C('e6eaf2', 235)
+    B = Body(-0.4, 0.42, lambda t: 0.04 + 0.34 * blob(t, 0.5, 0.7), lambda t: 0.04 + 0.28 * blob(t, 0.5, 0.7), lambda t: 0.03 + 0.12 * blob(t, 0.55))
+    caudal(p, side, B, 'fork', navy, 0.7)
+    dorsal(p, side, B, 0.2, 0.75, 0.12, navy, 'spiny')
+    dorsal(p, side, B, 0.15, 0.45, 0.1, navy, 'tri', where='bot')
+    side_fin(p, side, B, 0.62, 0.14, fin)
+    def bands(d, p):
+        for t, w in ((0.12, 0.13), (0.45, 0.17), (0.8, 0.12)):
+            a, b = B.M(side)(t, -1.2), B.M(side)(t, 1.2)
+            if side: p.line([(a[0] + 0.03, a[1]), (b[0] - 0.03, b[1])], navy, int(w * 300), d)
+            else: p.line([(-0.3, a[1]), (0.3, b[1])], navy, int(w * 300), d)
+    p.part(B.side_pts() if side else B.top_pts(), white, bands, rim=0.04)
+    if side: p.eye(0.3, -0.06, 0.04)
+    else:
+        for s in (-1, 1): p.eye(s * 0.09, 0.3, 0.035)
+make('Fish_Pit_CostumeMullet', costume_humbug, 0.6)
+
+def deckchair_plaice(p, side):
+    # a plaice lying flat: an oval disc fringed all round with a soft fin, cream, spotted bright red-orange like faded
+    # deckchair canvas, both eyes on top near the head, a little fan of a tail
+    cream, spot, fringe, tail = C('e8d8b4'), C('e0502a'), C('d4c49c', 240), C('d0c098')
+    def at(x, y): return (x, y) if side else (-y, -x) if False else (y, x)
+    def P(pts): return [at(x, y) for x, y in pts]
+    # in the side view the head is right (+x); in the top view the head is down (+y): map (x, y) -> (y, x) for top
+    p.part(P([(-0.6, 0.0), (-0.86, -0.24), (-0.82, 0.0), (-0.86, 0.24)]), tail, lambda d, p: [p.line(P([(-0.62, 0.0), (-0.84, k * 0.08)]), lit(tail, -0.12), 2, d) for k in (-2, -1, 0, 1, 2)], rim=0.04)
+    p.part(P(ell(-0.02, 0.0, 0.66, 0.42, 0, 96, bump=lambda a: 1 + 0.025 * math.cos(a * 30) - 0.12 * max(0.0, math.cos(a)) ** 6)), fringe, lambda d, p: [p.line(P([(math.cos(a) * 0.55, math.sin(a) * 0.32), (math.cos(a) * 0.7, math.sin(a) * 0.44)]), lit(fringe, -0.18), 3, d) for a in [i * 2 * math.pi / 60 for i in range(60)]], rim=0.04)
+    rnd = __import__('random').Random(1212)
+    spots = [(rnd.uniform(-0.45, 0.4), rnd.uniform(-0.25, 0.25)) for i in range(14)]
+    p.part(P(ell(0.0, 0.0, 0.55, 0.33, 0, 96, bump=lambda a: 1 - 0.12 * max(0.0, math.cos(a)) ** 6)), cream, lambda d, p: [[p.dot(at(x, y)[0], at(x, y)[1], 0.055, lit(spot, -0.3), d), p.dot(at(x, y)[0], at(x, y)[1], 0.045, spot, d)] for x, y in spots], rim=0.04)
+    p.line(P([(0.3, 0.06), (0.52, 0.02)]), lit(cream, -0.25), 4)
+    for e in ((0.4, -0.1), (0.48, -0.02)):
+        x, y = at(*e); p.eye(x, y, 0.035)
+make('Fish_Pit_DeckchairCrab', deckchair_plaice, 0.58)
+
+def turnstile_caecilian(p, side):
+    # a caecilian: a legless amphibian like a great earthworm with a face, steel grey, ringed close all along with
+    # brass-banded folds; a blunt rounded head, tiny sunken eyes, a little feeler by the nose; a blunt tail
+    steel, ring, belly = C('6a7482'), C('b8943a'), C('8a94a2')
+    if side: sp = path(lambda u: (-0.75 + 1.45 * u, 0.1 * math.sin(u * math.pi * 2.0 + 0.4)), 36)
+    else: sp = path(lambda u: (0.1 * math.sin(u * math.pi * 2.0 + 0.4), -0.75 + 1.45 * u), 36)
+    rr = [0.1 + 0.025 * math.sin(min(1.0, u * 1.6) * math.pi / 2) for u in [i / 35.0 for i in range(36)]]
+    def deco(d, p):
+        for i in range(1, 34):
+            x, y = sp[i]; x2, y2 = sp[i + 1]
+            dx, dy = x2 - x, y2 - y; L = math.hypot(dx, dy) or 1; nx, ny = -dy / L, dx / L
+            r = rr[i] * 1.1
+            p.line([(x - nx * r, y - ny * r), (x + nx * r, y + ny * r)], ring, 4, d)
+        if side: p.line([(sp[k][0], sp[k][1] + rr[k] * 0.75) for k in range(2, 34)], belly, 6, d)
+    p.part(tube(sp, rr), steel, deco, rim=0.04)
+    hx, hy = sp[-1]
+    if side:
+        p.part(ell(hx + 0.06, hy, 0.12, 0.11), steel, lambda d, p: p.line([(hx, hy + 0.07), (hx + 0.15, hy + 0.05)], lit(steel, -0.3), 3, d), rim=0.04)
+        p.dot(hx + 0.09, hy - 0.04, 0.016, OL)
+        p.line([(hx + 0.15, hy + 0.01), (hx + 0.2, hy + 0.03)], OL, 5); p.line([(hx + 0.15, hy + 0.01), (hx + 0.2, hy + 0.03)], C('d0b8a0'), 3)
+    else:
+        p.part(ell(hx, hy + 0.06, 0.11, 0.12), steel, rim=0.04)
+        for s in (-1, 1):
+            p.dot(hx + s * 0.06, hy + 0.08, 0.014, OL)
+            p.line([(hx + s * 0.06, hy + 0.15), (hx + s * 0.08, hy + 0.2)], OL, 5); p.line([(hx + s * 0.06, hy + 0.15), (hx + s * 0.08, hy + 0.2)], C('d0b8a0'), 3)
+make('Fish_Pit_TurnstileEel', turnstile_caecilian)
+
+def chlorine_goby(p, side):
+    # a neon goby: a little slim cleaner fish, pale, with a stripe of glowing chlorine green nose to tail, two little
+    # back fins, a round tail, big eyes set high
+    pale, stripe, glow, fin, dark = C('d8e4ec'), C('6aff9a'), C('6aff9a', 55), C('c0d0dc', 230), C('2a3440')
+    B = Body(-0.62, 0.62, lambda t: 0.03 + 0.12 * blob(t, 0.75, 0.5), lambda t: 0.03 + 0.11 * blob(t, 0.75, 0.5), lambda t: 0.03 + 0.11 * blob(t, 0.75, 0.5))
+    if side: p.line([(-0.7, -0.02), (0.6, -0.04)], glow, 40)
+    else:
+        for s in (-1, 1): p.line([(s * 0.1, -0.7), (s * 0.12, 0.55)], glow, 30)
+    caudal(p, side, B, 'round', fin, 0.5)
+    dorsal(p, side, B, 0.5, 0.68, 0.1, fin, 'tri')
+    dorsal(p, side, B, 0.15, 0.42, 0.08, fin, 'low')
+    dorsal(p, side, B, 0.15, 0.42, 0.07, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.68, 0.12, fin)
+    def deco(d, p):
+        if side:
+            p.line([B.M(True)(t / 20.0, -0.15) for t in range(21)], dark, 16, d)
+            p.line([B.M(True)(t / 20.0, -0.15) for t in range(21)], C('3aff6a'), 12, d)
+        else:
+            for s in (-1, 1): p.line([B.M(False)(t / 20.0, s * 0.75) for t in range(21)], stripe, 5, d)
+            p.line([B.M(False)(t / 20.0, 0) for t in range(21)], dark, 6, d)
+    p.part(B.side_pts() if side else B.top_pts(), pale, deco, rim=0.04)
+    if side: p.eye(0.46, -0.07, 0.04)
+    else:
+        for s in (-1, 1): p.eye(s * 0.06, 0.45, 0.035)
+make('Fish_Pit_ChlorineRay', chlorine_goby, 0.5)
+
+def drain_snakehead(p, side):
+    # a snakehead: long and round, a long low fin down the back and another under the belly, a rounded tail, a long
+    # flat snake's head with a wide toothed mouth; mottled olive and brown like a pipe gone green
+    olive, mot, fin, tooth = C('5e6a3a'), C('3a3a22'), C('4a5230'), C('f0ead8')
+    rnd = __import__('random').Random(1206)
+    B = Body(-0.72, 0.82, lambda t: 0.04 + 0.11 * blob(t, 0.55, 0.4), lambda t: 0.04 + 0.1 * blob(t, 0.55, 0.4), lambda t: 0.04 + 0.1 * blob(t, 0.6, 0.3))
+    caudal(p, side, B, 'round', fin, 0.65)
+    dorsal(p, side, B, 0.08, 0.72, 0.08, fin, 'low')
+    dorsal(p, side, B, 0.08, 0.5, 0.07, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.78, 0.13, fin)
+    mots = [(rnd.uniform(0.05, 0.95), rnd.uniform(-0.8, 0.6)) for i in range(22)]
+    def deco(d, p):
+        for t, v in mots: p.part(ell(*B.M(side)(t, v), rx=0.04, ry=0.028), mot, None, rim=0.0) if False else p.dot(*B.M(side)(t, v), r=0.035, col=mot, d=d)
+        if side: p.line([B.M(True)(t / 20.0 * 0.95, 0.8) for t in range(21)], lit(olive, 0.25), 8, d)
+    p.part(B.side_pts() if side else B.top_pts(), olive, deco, rim=0.04)
+    if side:
+        p.line([(0.62, 0.05), (0.82, 0.02)], OL, 5)
+        for k in range(4): p.line([(0.66 + k * 0.04, 0.035), (0.67 + k * 0.04, 0.065)], tooth, 4)
+        p.eye(0.7, -0.05, 0.03)
+    else:
+        for s in (-1, 1): p.eye(s * 0.07, 0.68, 0.028)
+make('Fish_Pit_DrainShark', drain_snakehead, 0.57)
+
+def lifeguard_capybara(p, side):
+    # a capybara: a heavy barrel of a body with no tail, a big blunt square-nosed head, small round ears and small eyes
+    # set high, coarse red-brown fur; no legs
+    fur, dark, nose, strand = C('9a5a32'), C('6e3e20'), C('4a2a18'), C('b07040')
+    if side:
+        merged(p, [
+            lambda e: ell(-0.18, 0.06, 0.56 - e, 0.32 - e, 0.05, 96),
+            lambda e: [(0.16, -0.24 + e), (0.4, -0.27 + e), (0.66, -0.17 + e), (0.84 - e, -0.04 + e), (0.85 - e, 0.14), (0.74, 0.24 - e), (0.42, 0.27 - e), (0.18, 0.28 - e)],
+        ], fur, lambda d, p: [[p.line(path(lambda u, k=k: (-0.68 + 1.0 * u, -0.18 + k * 0.1 + 0.03 * math.sin(u * 3 + k)), 10), strand if k % 2 else dark, 5, d) for k in range(5)],
+                             p.line([(-0.7, 0.3), (0.3, 0.28)], dark, 12, d)])
+        p.part(ell(0.3, -0.29, 0.055, 0.05), dark, rim=0.04)
+        p.eye(0.46, -0.15, 0.024, OL, False)
+        p.line([(0.36, -0.2), (0.56, -0.17)], dark, 5)
+        p.part(ell(0.8, 0.0, 0.045, 0.055), nose, rim=0.03)
+        p.line([(0.7, 0.18), (0.82, 0.16)], nose, 4)
+        for k in range(3): p.line([(0.76, 0.06 + k * 0.03), (0.92, 0.04 + k * 0.05)], C('2a1a10'), 2)
+    else:
+        merged(p, [
+            lambda e: ell(0, -0.16, 0.38 - e, 0.58 - e, 0.0, 96),
+            lambda e: [(-0.26 + e, 0.24), (0.26 - e, 0.24), (0.2 - e, 0.8 - e), (-0.2 + e, 0.8 - e)],
+        ], fur, lambda d, p: [p.line(path(lambda u, k=k: (-0.25 + k * 0.1 + 0.03 * math.sin(u * 3 + k), -0.7 + 1.0 * u), 10), strand if k % 2 else dark, 5, d) for k in range(6)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.25, 0.28, 0.055, 0.05), dark, rim=0.04)
+            p.eye(s * 0.17, 0.42, 0.022, OL, False)
+            p.dot(s * 0.07, 0.78, 0.02, OL)
+make('Fish_Pit_Lifeguard', lifeguard_capybara, 0.6)

@@ -1,10 +1,11 @@
 // THE DROWNED LIDO (round 740), a stratum below the unbottom. An open-air lido from a seaside town, sunk whole: white
 // terraces, striped changing huts, a café with its awning up, turnstiles, and diving boards (OS_PitFeature_DivingBoard)
 // on their high iron frames; and under each board a pool, tiled pale blue, full not of water but of AIR
-// (OS_PitLidoPool, which PitLandmarks.IsAir counts as air: a diver in it breathes). By day bathing-cap jellies bob,
-// costume mullets do lengths and deckchair crabs lounge; at night turnstile eels click, chlorine rays glide, and the
-// drain shark comes up out of the deep end and hunts. Very rarely the lifeguard, a great red sea lion, sits in the
-// high chair.
+// (OS_PitLidoPool, which PitLandmarks.IsAir counts as air: a diver in it breathes). By day bathing-cap sea pansies bob,
+// costume humbugs (damselfish) do lengths and deckchair plaice lounge; at night turnstile caecilians click, chlorine
+// gobies (cleaners) go over divers, and the drain snakehead comes up out of the deep end and hunts (it breathes air).
+// Very rarely the lifeguard, a great red-brown capybara, sits in the high chair and whistles.
+// Redesign 12 (9 Dec): these were a jelly, a mullet, a crab, an eel, a ray, a shark and a sea lion; the defNames stay.
 //  - THE POOLS OF AIR (round 740). The first look of a dive lays a pool of air (PoolW by PoolH) beside every diving
 //    board (poolsLaid), on open floor only.
 //  - DIVING IN. A diver who stands on a diving board (within Reach) BoardLooks looks dives off it into the pool of air,
@@ -14,19 +15,19 @@
 //    (Guarded, from PitHunt). Butchered, it leaves its whistle (OS_PitLifeguardWhistle, PitKeepsakes): a diver carrying
 //    it, on any layer, blows it once a dive (whistled) the first time something turns on them, and that hunter is
 //    stopped and stunned for WhistleStun ticks.
-//  - DECKCHAIRS (round 742). A deckchair crab, butchered, now and then (ChairOdds) leaves a folded deckchair
+//  - DECKCHAIRS (round 742). A deckchair plaice, butchered, now and then (ChairOdds) leaves a folded deckchair
 //    (OS_PitDeckchair, minified, PitKeepsakes): striped canvas on a wooden frame, a comfortable seat at home; a colonist
 //    sitting in it (on its cell, awake) is "a sit in a deckchair" (+3) (Building_PitDeckchair).
 //  - CLOSING TIME (round 743). The lido is open from OpenHour to CloseHour. At CloseHour, once a dive (lidoClosed),
-//    the closing bell rings: a message, and a drain shark comes up out of the deep end of a pool (spawned there). The
+//    the closing bell rings: a message, and a drain snakehead comes up out of the deep end of a pool (spawned there). The
 //    lifeguard keeps the pools only while the lido is open (Open): after closing, anyone still in is on their own.
 //  - THE CAFÉ (round 744). At IceHour, once a dive (iceUp), the café on the terrace opens: every diver on the layer has
-//    an ice ("an ice at the lido", +3). At home, a bathing-cap jelly in stock by the sushi bar makes jelly ices for
+//    an ice ("an ice at the lido", +3). At home, a bathing-cap sea pansy in stock by the sushi bar makes pansy ices for
 //    afters (Ices, a review hook): IceStars.
-//  - CHLORINE (round 745). A diver who keeps beside a chlorine ray (within Reach + 1) RayLooks looks has it glide
+//  - CHLORINE (round 745). A diver who keeps beside a chlorine goby (within Reach + 1) RayLooks looks has it go
 //    over them, once a dive each (chlorinated): every jelly sting and pitch lamprey on them is gone (Cleans), and they
 //    are "smell of swimming baths" (+2).
-//  - THE TURNSTILES (round 746). A turnstile eel lets nobody in without a ticket. The first time a diver comes within
+//  - THE TURNSTILES (round 746). A turnstile caecilian lets nobody in without a ticket. The first time a diver comes within
 //    Reach + 1 of one in a dive (turnstiled): with a ticket from the drowned station (PitStation.Board: a season
 //    ticket shown, a platform ticket used up) it clicks round and lets them through, and the coin box under it, rusted
 //    open, spills Change silver (a random amount) at their feet: "let in at the turnstile" (+2). Without one it winds
@@ -34,12 +35,12 @@
 //  - THE WAVE MACHINE (round 747). At WaveHour, once a dive (wavesOn), a siren whoops and the wave machine starts, in
 //    pools that hold no water: a swell of AIR rolls down every pool, and everything standing in one, diver or fish,
 //    is carried up to WaveShove cells towards the far end (staying in the pool). Divers carried are "rode the wave
-//    machine" (+4); a costume mullet carried surfs (a mote).
-//  - LOST PROPERTY (round 748). Everything ever dropped in a pool went down the drain, and the drain shark lives in
+//    machine" (+4); a costume humbug carried surfs (a mote).
+//  - LOST PROPERTY (round 748). Everything ever dropped in a pool went down the drain, and the drain snakehead lives in
 //    the drain. Butchered (PitKeepsakes), it gives up the lido's lost property: wedding rings (RingGold gold) and one
 //    thing a bather lost, from LostThings (a pocket watch, a rattle, a season ticket, a tank key or a wishing coin).
 //  - THE DIVING GALA (round 749, the end of the lido). Every dive off a board is counted, ever (PitLog.galaDives),
-//    and a costume mullet alive on the layer holds up a scorecard for it (Scores: three judges, a mean). At GalaDives
+//    and a costume humbug alive on the layer holds up a scorecard for it (Scores: three judges, a mean). At GalaDives
 //    dives, the next one is the gala: the stands fill with fish, the band plays, every colonist everywhere is "we won
 //    the diving gala" (+6), the diver is handed the gala cup (OS_PitGalaCup, minified: a silver trophy for a room),
 //    and from then on (PitLog.galaWon) the lifeguard keeps the pools for the colony after closing too.
@@ -105,9 +106,9 @@ namespace OpenSeas
                 if (had.Count > 0) Messages.Message("Eleven o'clock at the drowned lido: the shutters of the café on the terrace went up, rattling, and there was a freezer, humming, at the bottom of the sea, and ices in it. " + string.Join(", ", had.ToArray()) + (had.Count == 1 ? " had one" : " had one each") + ": a wafer, or a cone, or a lolly on a stick that tasted of strawberries and salt.", MessageTypeDefOf.PositiveEvent, false);
             }
             try { Turnstiles(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile eel: " + e, 81224131); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile caecilian: " + e, 81224131); }
             try { Chlorine(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine ray: " + e, 81224130); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine goby: " + e, 81224130); }
             if (!mem.wavesOn && GenLocalDate.HourOfDay(map) == WaveHour)
             {
                 mem.wavesOn = true;
@@ -179,7 +180,7 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- the diving gala (round 749)
-        // Three costume mullets hold up scorecards, if there are any about.
+        // Three costume humbugs hold up scorecards, if there are any about.
         static string Scores(Pawn p, Map map)
         {
             List<Pawn> judges = Alive(map, MulletDef);
@@ -194,7 +195,7 @@ namespace OpenSeas
                 Pawn j = judges[i % judges.Count];
                 MoteMaker.ThrowText(j.DrawPos + new UnityEngine.Vector3(i * 0.4f - 0.4f, 0f, 0.4f), map, cards[i], 4f);
             }
-            return " The costume mullets by the pool held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + (sum / 3f).ToString("0.0") + ".";
+            return " The costume humbugs by the pool, in their striped costumes, held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + (sum / 3f).ToString("0.0") + ".";
         }
 
         static void Gala(Pawn p, Map map, PitLog log)
@@ -210,7 +211,7 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
-            Find.LetterStack.ReceiveLetter("The diving gala", p.LabelShort + " came up out of the pool of air at the drowned lido and the terraces were full. Fish, hundreds of them, packed along the white steps in the dark water, mullets in their bathing costumes, crabs on deckchairs, jellies bobbing in caps; and a band of something playing on the café roof, all brass and bubbles; and a banner strung between two diving boards that had not been there before:\n\nGRAND DIVING GALA\n\nIt was the colony's " + log.galaDives + "th dive off those boards, and it seems somebody had been keeping count. The lifeguard came down from the high chair, slowly, and handed " + p.LabelShort + " a silver cup, dented and engraved: " + col.ToUpper() + ", CHAMPIONS. Then it went back up, and blew its whistle, once, very long.\n\nThe lido is the colony's now. The lifeguard keeps the pools for them even after closing.", LetterDefOf.PositiveEvent, new LookTargets(p));
+            Find.LetterStack.ReceiveLetter("The diving gala", p.LabelShort + " came up out of the pool of air at the drowned lido and the terraces were full. Fish, hundreds of them, packed along the white steps in the dark water, humbugs in their striped bathing costumes, plaice on deckchairs, sea pansies bobbing like caps; and a band of something playing on the café roof, all brass and bubbles; and a banner strung between two diving boards that had not been there before:\n\nGRAND DIVING GALA\n\nIt was the colony's " + log.galaDives + "th dive off those boards, and it seems somebody had been keeping count. The lifeguard capybara came down from the high chair, slowly, as capybaras do everything, and handed " + p.LabelShort + " a silver cup, dented and engraved: " + col.ToUpper() + ", CHAMPIONS. Then it went back up, and whistled, once, very long.\n\nThe lido is the colony's now. The lifeguard keeps the pools for them even after closing.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // ---------------------------------------------------------------- the lifeguard (round 741)
@@ -273,13 +274,13 @@ namespace OpenSeas
                     GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
                     PitThoughts.Give(p, "OS_PitThought_Turnstile");
                     MoteMaker.ThrowText(eel.DrawPos, map, "*click*", 3f);
-                    Messages.Message("A turnstile eel at the drowned lido looked at " + p.LabelShort + "'s ticket from the drowned station, and clicked round, and let them through. The coin box under it, rusted open these many years, spilled out " + n + " silver at their feet: everybody's change.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("A turnstile caecilian at the drowned lido put its little feelers to " + p.LabelShort + "'s ticket from the drowned station, and clicked round, and let them through. The coin box under it, rusted open these many years, spilled out " + n + " silver at their feet: everybody's change.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
                 else
                 {
                     if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(Held, eel, false, false);
                     MoteMaker.ThrowText(eel.DrawPos, map, "*CLUNK*", 3f);
-                    Messages.Message("A turnstile eel at the drowned lido wound round " + p.LabelShort + "'s ankle, CLUNK, and held on. No ticket, no entry. (A ticket from the drowned station would do.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("A turnstile caecilian at the drowned lido wound round " + p.LabelShort + "'s ankle, CLUNK, and held on. No ticket, no entry. (A ticket from the drowned station would do.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
             }
         }
@@ -311,7 +312,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_Chlorine");
                 MoteMaker.ThrowText(p.DrawPos, map, "*so clean*", 3f);
-                Messages.Message("A chlorine ray has glided over " + p.LabelShort + " in the drowned lido, slow, pale and green-glowing, smelling of swimming baths, and left them clean, very clean" + (gone > 0 ? ": every sting and lamprey on them is gone (" + gone + ")." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A chlorine goby has gone over " + p.LabelShort + " in the drowned lido, quick and thorough, its green stripe glowing, nose to toes, smelling of swimming baths, and left them clean, very clean" + (gone > 0 ? ": every sting and lamprey on them is gone (" + gone + ")." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -325,7 +326,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
-                why += ", and for afters there were jelly ices made from a bathing-cap jelly from the drowned lido, pink and white and frilled, that tasted of strawberries and the seaside";
+                why += ", and for afters there were pansy ices made from a bathing-cap sea pansy from the drowned lido, pink and white and petalled, that tasted of strawberries and the seaside";
                 return IceStars;
             }
             return 0f;
@@ -359,7 +360,7 @@ namespace OpenSeas
                     shark = pawn as FishPawn;
                 }
             }
-            Messages.Message("Six o'clock at the drowned lido: a bell on a pole by the turnstiles rang, DING DING DING, closing time, everybody out, and the lifeguard is off duty." + (shark != null ? " Down at the deep end of one of the pools of air, the drain cover lifted, and a drain shark slid out." : ""), shark != null ? new LookTargets(shark) : new LookTargets(board), MessageTypeDefOf.ThreatSmall, false);
+            Messages.Message("Six o'clock at the drowned lido: a bell on a pole by the turnstiles rang, DING DING DING, closing time, everybody out, and the lifeguard is off duty." + (shark != null ? " Down at the deep end of one of the pools of air, the drain cover lifted, and a drain snakehead slid out, gulping air." : ""), shark != null ? new LookTargets(shark) : new LookTargets(board), MessageTypeDefOf.ThreatSmall, false);
         }
 
         // ---------------------------------------------------------------- the wave machine (round 747)
@@ -427,7 +428,7 @@ namespace OpenSeas
                 Thing t = ThingMaker.MakeThing(lost, lost.MadeFromStuff ? GenStuff.DefaultStuffFor(lost) : null);
                 made.Add(t);
             }
-            Messages.Message("Opened up, the drain shark from the drowned lido held the lido's lost property: a hundred years of everything dropped in a pool and gone down the drain. Wedding rings" + (lost != null ? ", and " + Find.ActiveLanguageWorker.WithIndefiniteArticle(lost.label) + " somebody cried about once" : "") + ".", shark != null && shark.Spawned ? new LookTargets(shark) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Opened up, the drain snakehead from the drowned lido held the lido's lost property: a hundred years of everything dropped in a pool and gone down the drain. Wedding rings" + (lost != null ? ", and " + Find.ActiveLanguageWorker.WithIndefiniteArticle(lost.label) + " somebody cried about once" : "") + ".", shark != null && shark.Spawned ? new LookTargets(shark) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Pawn GuardOn(Map map)

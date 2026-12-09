@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 79 of 627.
+Done: 86 of 627.
 
 ### bonyfish (75)
 
@@ -88,7 +88,7 @@ Done: 79 of 627.
 - [ ] Fish_Pit_FoghornCod
 - [ ] Fish_Pit_WreckerAngler
 - [ ] Fish_Pit_Lightkeeper
-- [ ] Fish_Pit_CostumeMullet
+- [x] Fish_Pit_CostumeMullet (redesigned)
 - [ ] Fish_Pit_LiftAngler
 - [ ] Fish_Pit_OrreryFish
 - [ ] Fish_Pit_SequinFish
@@ -127,7 +127,7 @@ Done: 79 of 627.
 - [x] Fish_Pit_MobileJelly (redesigned)
 - [x] Fish_Pit_CandyflossJelly (redesigned)
 - [ ] Fish_Pit_LensJelly
-- [ ] Fish_Pit_BathingCapJelly
+- [x] Fish_Pit_BathingCapJelly (redesigned)
 - [ ] Fish_Pit_DomeJelly
 - [ ] Fish_Pit_ChandelierJelly
 - [x] Fish_Pit_SudsJelly (redesigned)
@@ -275,7 +275,7 @@ Done: 79 of 627.
 - [ ] Fish_Pit_BarsEel
 - [x] Fish_Pit_CoalEel (redesigned)
 - [ ] Fish_Pit_StairEel
-- [ ] Fish_Pit_TurnstileEel
+- [x] Fish_Pit_TurnstileEel (redesigned)
 - [ ] Fish_Pit_MeteorEel
 - [ ] Fish_Pit_GrilleEel
 - [ ] Fish_Pit_GutterEel
@@ -309,7 +309,7 @@ Done: 79 of 627.
 - [x] Fish_Pit_HooplaCrab (redesigned)
 - [ ] Fish_Pit_PeanutCrab
 - [x] Fish_Pit_PorterCrab (redesigned)
-- [ ] Fish_Pit_DeckchairCrab
+- [x] Fish_Pit_DeckchairCrab (redesigned)
 - [ ] Fish_Pit_UsherCrab
 - [ ] Fish_Pit_WaltzCrab
 - [x] Fish_Pit_OddSockCrab (redesigned)
@@ -497,7 +497,7 @@ Done: 79 of 627.
 - [ ] Fish_Pit_SawdustFlounder
 - [x] Fish_Pit_SignalRay (redesigned)
 - [ ] Fish_Pit_BeamRay
-- [ ] Fish_Pit_ChlorineRay
+- [x] Fish_Pit_ChlorineRay (redesigned)
 - [x] Fish_Pit_IroningRay (redesigned)
 
 ### kelpseal (13)
@@ -511,7 +511,7 @@ Done: 79 of 627.
 - [x] Fish_Pit_BathMatron (redesigned)
 - [x] Fish_Pit_Nursemaid (redesigned)
 - [ ] Fish_Pit_SeaElephant
-- [ ] Fish_Pit_Lifeguard
+- [x] Fish_Pit_Lifeguard (redesigned)
 - [ ] Fish_Pit_GrottoSeal
 - [x] Fish_Pit_DryerSeal (redesigned)
 - [ ] Fish_Pit_TeddySeal
@@ -637,7 +637,7 @@ Done: 79 of 627.
 - [x] Fish_Pit_BarkerShark (redesigned)
 - [ ] Fish_Pit_TigerShark
 - [x] Fish_Pit_GuardShark (redesigned)
-- [ ] Fish_Pit_DrainShark
+- [x] Fish_Pit_DrainShark (redesigned)
 - [ ] Fish_Pit_FloorwalkerShark
 - [ ] Fish_Pit_BlackoutShark
 - [ ] Fish_Pit_CutInShark

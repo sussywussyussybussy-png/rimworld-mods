@@ -129,6 +129,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - swordfish: guard swordfish (station)
 - railroad worm (glowworm): tail-lamp glowworm (station)
 - comb jelly chain: night mail (station)
+- sea pansy: bathing-cap sea pansy (lido)
+- damselfish (humbug): costume humbug (lido)
+- plaice: deckchair plaice (lido; flatfish are also the sawdust flounder and two soles)
+- caecilian: turnstile caecilian (lido)
+- goby (neon cleaner goby): chlorine goby (lido; the ember goby is the other)
+- snakehead: drain snakehead (lido)
+- capybara: lifeguard capybara (lido)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -145,7 +152,7 @@ flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), o
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
 (eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
-gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so).
+gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two).
 
 ## The floors
 
@@ -165,7 +172,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the sea's post office** (redesign 9, 9 Dec): stamp mudskipper, franking paddlefish, envelope mussel, sealing-wax fireworm, dead-letter ray (an electric ray, the one; the hunter), inkwell fanworm (a feather duster worm), postmaster (a pelican; the rare one)
 - [x] **the drowned fairground** (redesign 10, 9 Dec): candyfloss coral (a soft coral), hoopla penguin, dodgem porcupinefish, ghost-train olm, barker cormorant (the hunter), mirror sea moth, calliope iguana (a marine iguana; the rare one)
 - [x] **the drowned railway station** (redesign 11, 9 Dec): porter jawfish (carries the ticket in its jaws), signal gurnard (a flying gurnard), whistle razorfish (a shrimpfish, head down in shoals), coal tardigrade, guard swordfish (the hunter), tail-lamp glowworm (a railroad worm), night mail (a chain of comb jellies; the rare one)
-- [ ] **the drowned lido** (Lido): BathingCapJelly (bathing-cap jelly), CostumeMullet (costume mullet), DeckchairCrab (deckchair crab), TurnstileEel (turnstile eel), ChlorineRay (chlorine ray), DrainShark (drain shark), Lifeguard (lifeguard)
+- [x] **the drowned lido** (redesign 12, 9 Dec): bathing-cap sea pansy (the ices), costume humbug (a damselfish; the gala judges), deckchair plaice (lounges; the deckchair), turnstile caecilian (holds the ticketless), chlorine goby (a cleaner; comes up to divers), drain snakehead (the hunter; breathes air), lifeguard capybara (the rare one; whistles)
 - [ ] **the drowned department store** (Store): MannequinCrab (mannequin crab), HatboxSnail (hatbox snail), PriceTagSquid (price-tag squid), LiftAngler (lift-operator angler), FurCuttle (fur-coat cuttle), FloorwalkerShark (floorwalker shark), GrottoSeal (grotto seal)
 - [ ] **the drowned planetarium** (Planetarium): UsherCrab (usher crab), DomeJelly (dome jelly), OrreryFish (orrery fish), ProjectorOctopus (projector octopus), MeteorEel (meteor eel), BlackoutShark (blackout shark), CraterWhale (crater whale)
 - [ ] **the drowned ballroom** (Ballroom): WaltzCrab (waltz crab), ChandelierJelly (chandelier jelly), SequinFish (sequin fish), TangoSquid (tango squid), MaskCuttle (masquerade cuttle), CutInShark (cutting-in shark), WallflowerWhale (wallflower whale)

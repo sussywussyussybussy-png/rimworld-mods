@@ -130,6 +130,13 @@ namespace OpenSeas
             { "Fish_Pit_CoalEel", ShellUp },                 // a tardigrade pulls itself in
             { "Fish_Pit_GuardShark", Numb },                 // the flat of a swordfish's sword
             { "Fish_Pit_TailLampSnail", Venom },             // a glowworm's numbing, poisoning bite
+            // the drowned lido (redesign 12)
+            { "Fish_Pit_BathingCapJelly", Dazzle },          // a sea pansy lights up green when touched
+            { "Fish_Pit_CostumeMullet", Alarm },             // the humbug shoal scatters
+            { "Fish_Pit_DeckchairCrab", Shy },               // a plaice slides away, unhurried
+            { "Fish_Pit_TurnstileEel", Grip },               // a caecilian winds round the ankle
+            { "Fish_Pit_ChlorineRay", Curious },             // a cleaner goby comes up to be useful
+            { "Fish_Pit_DrainShark", Leech },                // a snakehead feeds as it bites
         };
 
         public static int Of(Thing t)
