@@ -219,6 +219,8 @@ namespace OpenSeas
                 A("Fish_Pit_SundaeCrab", "Fish_Pit_WaferJelly", "Fish_Pit_SprinkleSnail"), A("Fish_Pit_BrainFreezeSquid", "Fish_Pit_ScoopCuttle", "Fish_Pit_KnickerbockerShark")),
             new PitBiome(9, -1, "Barber", "the drowned barber's shop", "A barber's shop, sunk whole: green linoleum with drifts of cut hair in the corners, a row of cracked red leather chairs that still tip back, a striped pole outside the door that still turns, jars of blue disinfectant with combs standing in them, and mirrors on both walls facing each other, so that the shop goes on for ever in both directions, and somewhere far along it there is always somebody else in a chair. Now and then, somewhere, a pair of scissors snips twice, and stops.",
                 A("Fish_Pit_LatherCrab", "Fish_Pit_PoleJelly", "Fish_Pit_WaxSnail"), A("Fish_Pit_StropSquid", "Fish_Pit_QuiffCuttle", "Fish_Pit_CutThroatShark")),
+            new PitBiome(9, -1, "Chemist", "the drowned chemist's shop", "A chemist's shop, sunk whole: dark polished boards, little wooden drawers to the ceiling each with a porcelain label in faded gold, great glass carboys of coloured water in the window, green and red and blue, still throwing their coloured light across the floor, a brass weighing machine you stand on, and dispensing counters with a bell and a pestle and mortar and rows of stoppered jars of things nobody can name. It smells of menthol and of something sweet that nobody remembers.",
+                A("Fish_Pit_PillCrab", "Fish_Pit_CarboyJelly", "Fish_Pit_CoughDropSnail"), A("Fish_Pit_LeechSquid", "Fish_Pit_PestleCuttle", "Fish_Pit_PoisonShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -404,6 +406,7 @@ namespace OpenSeas
             { "Rink", "Fish_Pit_MirrorballWhale" },
             { "Parlour", "Fish_Pit_NeapolitanWhale" },
             { "Barber", "Fish_Pit_HotTowelWhale" },
+            { "Chemist", "Fish_Pit_ApothecaryWhale" },
         };
 
         // The rare visitor of this place, or null.

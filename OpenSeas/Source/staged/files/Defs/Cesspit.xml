@@ -11263,6 +11263,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PillCrab</defName>
+    <label>pill crab</label>
+    <description>A small round crab, white as a pill, its shell dotted with little round knobs in the colours of pills and lozenges, that potters about the drowned chemist's shop by day under the counter.\n\nFound nowhere but the cesspit. Clean and a little bitter. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PillCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CarboyJelly</defName>
+    <label>carboy jelly</label>
+    <description>A round jelly glowing green right through, like the coloured water in a chemist's carboy with the sun behind it, that hangs in the drowned chemist's shop's window by day and throws green light across the floor.\n\nFound nowhere but the cesspit. Light, and faintly minty. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CarboyJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CoughDropSnail</defName>
+    <label>cough-drop snail</label>
+    <description>A little snail with a glossy shell the colour of a cough drop, red-brown with an amber band, that creeps along the drowned chemist's shop's drawers by day, and smells strongly of menthol.\n\nFound nowhere but the cesspit. Sweet, and it clears the head. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoughDropSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LeechSquid</defName>
+    <label>leech squid</label>
+    <description>A dark olive squid, soft and glistening like a chemist's leech, that comes out at night in the drowned chemist's shop and goes from jar to jar.\n\nFound nowhere but the cesspit. Soft; cook it gently. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeechSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PestleCuttle</defName>
+    <label>pestle cuttle</label>
+    <description>A pale cuttlefish, white and smooth as a porcelain pestle, with grey bands, that comes out at night in the drowned chemist's shop and grinds at things in the mortars behind the counter.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PestleCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PoisonShark</defName>
+    <label>poison shark</label>
+    <description>A bottle-green shark with a pale belly and purple tips to its fins, the colours of a poison bottle, that hunts the drowned chemist's shop at night by the coloured light of the carboys.\n\nFound nowhere but the cesspit. Firm, and quite safe to eat, whatever it looks like; it keeps well. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PoisonShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ApothecaryWhale</defName>
+    <label>apothecary whale</label>
+    <description>A vast whale the deep blue of an apothecary's glass, speckled pale all over like a label gone foxed with age, very rarely in the drowned chemist's shop, drifting along the drawers as if looking for the right one.\n\nFound nowhere but the cesspit. Tender; very good for whatever ails you. Found nowhere but the drowned chemist's shop, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ApothecaryWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -18923,4 +19007,84 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 890: the drowned chemist's shop (PitChemist) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DispensingCounter</defName>
+    <label>dispensing counter</label>
+    <description>A dark wooden dispensing counter with a brass bell on it and a white pestle and mortar, and behind it a wall of little drawers to the ceiling, each with a porcelain label in faded gold, and a great glass carboy of coloured water at either end.\n\nA diver who rings the bell and waits is handed a remedy across it, for something nobody has ever had. A different remedy for every diver; the colony remembers every one it has been given.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DispensingCounter</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitRemedy</defName>
+    <label>drowned remedy</label>
+    <description>A little ribbed blue glass bottle with a cork in it and a paper label tied round its neck with string, from the drowned chemist's shop: a remedy for something nobody has ever had. It tastes of menthol and of something sweet that nobody remembers, and whoever takes it feels a little better about something.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRemedy</texPath>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.15</joy>
+      <joyKind>Chemical</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Ingest_Beer</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Nutrition>0.02</Nutrition>
+      <Mass>0.1</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Dispensed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a remedy</label>
+        <description>A drowned chemist's shop gave me a little blue bottle of something for a complaint I never knew I had, and I feel better about it already.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Chemist</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitChemistBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_DispensingCounter</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Chemist</defName>
+    <label>the drowned chemist's shop</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Chemist</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

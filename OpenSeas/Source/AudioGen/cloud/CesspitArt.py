@@ -1540,6 +1540,31 @@ def _feature(kind, rnd):
         d.rectangle([px - 10, 50, px + 10, 170], outline=OUTLINE, width=3)
         d.ellipse([px - 12, 38, px + 12, 56], fill=(214, 172, 80, 255), outline=OUTLINE, width=3)              # brass caps
         d.ellipse([px - 12, 164, px + 12, 180], fill=(214, 172, 80, 255), outline=OUTLINE, width=3)
+    elif kind == 'DispensingCounter':
+        # round 890: a dark wooden dispensing counter front-on, a brass bell and a white pestle and mortar on it, and
+        # behind it a wall of little drawers with porcelain labels, and two carboys of coloured water at the ends
+        cx = 100 + rnd.randint(-4, 4)
+        wood = (92, 58, 36); dark = (60, 36, 22)
+        d.rectangle([cx - 86, 20, cx + 86, 100], fill=dark + (255,), outline=OUTLINE, width=3)                 # the drawers
+        for r in range(4):
+            for c in range(7):
+                x = cx - 80 + c * 23; y = 26 + r * 18
+                d.rectangle([x, y, x + 20, y + 15], fill=wood + (255,), outline=OUTLINE, width=1)
+                d.rectangle([x + 5, y + 4, x + 15, y + 9], fill=(240, 236, 226, 255))                        # label
+                d.ellipse([x + 8, y + 10, x + 12, y + 14], fill=(214, 172, 80, 255))                          # knob
+        d.rectangle([cx - 92, 100, cx + 92, 182], fill=wood + (255,), outline=OUTLINE, width=4)                # the counter
+        d.rectangle([cx - 96, 94, cx + 96, 104], fill=dark + (255,), outline=OUTLINE, width=3)
+        for k in range(3): d.rectangle([cx - 80 + k * 56, 114, cx - 36 + k * 56, 170], outline=dark + (255,), width=3)   # panels
+        d.ellipse([cx - 60, 80, cx - 40, 96], fill=(214, 172, 80, 255), outline=OUTLINE, width=2)               # the bell
+        d.ellipse([cx - 53, 74, cx - 47, 80], fill=(214, 172, 80, 255), outline=OUTLINE)
+        d.chord([cx + 10, 74, cx + 44, 104], 0, 180, fill=(240, 238, 232, 255), outline=OUTLINE, width=2)      # mortar
+        d.line([(cx + 30, 86), (cx + 46, 66)], fill=(240, 238, 232, 255), width=6); d.line([(cx + 30, 86), (cx + 46, 66)], fill=OUTLINE, width=1)
+        cols = [(60, 200, 110), (210, 50, 60), (60, 100, 220)]
+        rnd.shuffle(cols)
+        for (bx, c) in ((cx - 92, cols[0]), (cx + 70, cols[1])):
+            d.ellipse([bx, 48, bx + 24, 92], fill=c + (200,), outline=OUTLINE, width=2)                         # carboys
+            d.rectangle([bx + 8, 38, bx + 16, 50], fill=c + (200,), outline=OUTLINE)
+            d.ellipse([bx + 5, 56, bx + 11, 66], fill=(255, 255, 255, 160))
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -3386,6 +3411,22 @@ def icecream():
     im.save(OUT + 'PitIceCream.png')
 
 
+def remedy():
+    # round 890: a little ribbed blue glass bottle with a cork, and a paper label tied round its neck with string
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    blue = (50, 90, 170, 230)
+    d.rounded_rectangle([40, 46, 88, 120], 10, fill=blue, outline=OUTLINE, width=3)                       # the bottle
+    for x in range(48, 84, 8): d.line([(x, 52), (x, 114)], fill=(30, 60, 130, 255), width=2)             # ribs
+    d.rectangle([54, 26, 74, 48], fill=blue, outline=OUTLINE, width=3)                                    # neck
+    d.rectangle([52, 10, 76, 28], fill=(190, 150, 100, 255), outline=OUTLINE, width=3)                   # cork
+    d.line([(54, 38), (34, 62)], fill=(200, 190, 170, 255), width=2)                                      # string
+    d.polygon([(14, 58), (40, 52), (46, 76), (20, 82)], fill=(240, 232, 210, 255), outline=OUTLINE)      # label
+    for k in range(3): d.line([(20, 62 + k * 6), (38, 58 + k * 6)], fill=(120, 100, 80, 255), width=1)
+    d.line([(46, 56), (46, 108)], fill=(255, 255, 255, 120), width=4)                                     # shine
+    im.save(OUT + 'PitRemedy.png')
+
+
 def barberpole():
     # round 889: a barber's pole on a little wall bracket turned stand: a glass cylinder striped red and white (and a thin
     # blue), with a brass ball on top and a brass cap below, on a short wooden plinth
@@ -3927,7 +3968,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter']
 
 def features():
     import os
@@ -3938,5 +3979,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
