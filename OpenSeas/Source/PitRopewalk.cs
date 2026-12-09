@@ -36,6 +36,11 @@
 //    handkerchief, the old way of making sure a thing is not forgotten, and for a good while they forget nothing they
 //    learn: OS_PitKnotToRemember (GlobalLearningFactor +0.3, in the hediff). Long enough to take home and use there.
 //    ErrorOnce 81224343.
+//  - Wound up (round 1086), the ropewalk's danger. The ropemaker shark, when it is hunting and not stunned, walks
+//    backwards past the nearest diver within WindReach paying out yarn the way the spinners did, and winds them up in
+//    it, round and round, like a spindle: OS_PitWoundUp for a short while (moving and manipulation well down), and it
+//    does not come back to them for WindCool ticks (woundUpAt, per shark). A diver who has a knot to remember by (the
+//    knot cuttle, round 1085) knows how the yarn is laid and slips straight out of it. ErrorOnce 81224344.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -58,6 +63,9 @@ namespace OpenSeas
         public const float HawserReach = 2.5f;
         public const string KnotDef = "Fish_Pit_KnotCuttle", RememberDef = "OS_PitKnotToRemember";
         public const float KnotReach = 1.9f;
+        public const string SharkDef = "Fish_Pit_RopemakerShark", WoundDef = "OS_PitWoundUp";
+        public const float WindReach = 2.5f;
+        public const int WindCool = 3000;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -104,6 +112,8 @@ namespace OpenSeas
                 try { Knot(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Knot: " + e, 81224343); } catch { } }
             }
+            try { Wind(map, mem); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Wind: " + e, 81224344); } catch { } }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
             if (def == null) return;
             List<Thing> pegs = map.listerThings.ThingsOfDef(def);
@@ -251,6 +261,47 @@ namespace OpenSeas
                 string k = Knots.RandomElement();
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + k + "*", 4f);
                 Messages.Message(p.LabelShort + " watched a knot cuttle by the knotting bench in the drowned ropewalk tie its arms in " + k + ", slowly, so it could be followed, and tied the same knot in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For a good while, " + p.LabelShort + " will forget nothing they learn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- wound up (round 1086, the ropemaker shark's danger)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void Wind(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef wound = DefDatabase<HediffDef>.GetNamedSilentFail(WoundDef);
+            if (wound == null) return;
+            HediffDef knot = DefDatabase<HediffDef>.GetNamedSilentFail(RememberDef);
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.woundUpAt.TryGetValue(s.thingIDNumber, out at) && now - at < WindCool) continue;
+                Pawn d = null; float best = WindReach * WindReach + 0.01f;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || p.health == null) continue;
+                    float dd = p.Position.DistanceToSquared(s.Position);
+                    if (dd <= best) { best = dd; d = p; }
+                }
+                if (d == null) continue;
+                mem.woundUpAt[s.thingIDNumber] = now;
+                if (knot != null && d.health.hediffSet.HasHediff(knot))
+                {
+                    MoteMaker.ThrowText(d.DrawPos, map, "*slipped the knot*", 4f);
+                    Messages.Message("The ropemaker shark walked backwards past " + d.LabelShort + " down the drowned ropewalk, paying out yarn, and wound it round them, and " + d.LabelShort + " slipped straight out of it: they have a knot in their handkerchief from the knot cuttle, and know how the yarn is laid. The shark walked on, winding nothing.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                Hediff old = d.health.hediffSet.GetFirstHediffOfDef(wound);
+                if (old != null) d.health.RemoveHediff(old);
+                d.health.AddHediff(wound);
+                MoteMaker.ThrowText(d.DrawPos, map, "*wound up*", 4f);
+                Messages.Message("The ropemaker shark walked backwards past " + d.LabelShort + " down the drowned ropewalk, paying out yarn the way the spinners did, and wound them up in it, round and round like a spindle, arms and all. " + d.LabelShort + " can hardly move until it works loose. (A diver with a knot to remember by, from the knot cuttle, would have slipped out of it.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 

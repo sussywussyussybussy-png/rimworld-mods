@@ -22797,6 +22797,35 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThoughtDef>
   <!-- round 1080: the drowned ropewalk (PitRopewalk) -->
   <HediffDef>
+    <defName>OS_PitWoundUp</defName>
+    <label>wound up in yarn</label>
+    <description>The ropemaker shark in the drowned ropewalk walked backwards past this one paying out yarn, and wound them up in it like a spindle, arms and all. They can hardly move until it works loose.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.62, 0.42)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1500~1500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.3</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitKnotToRemember</defName>
     <label>a knot to remember by</label>
     <description>A knot cuttle in the drowned ropewalk tied a knot this one had never seen, and they tied the same in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For now they forget nothing they learn. The knot will work loose in a while.</description>
