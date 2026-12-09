@@ -25,6 +25,10 @@
 //    OS_PitThought_Floured (-1). While floured they leave white footprints on the dark flagstones, now and then a mote,
 //    and a rolling pin shark follows them: it sees a floured diver from FlourSight times as far (PitBakery.Floured, in
 //    PitHunt's sight check). Other hunters do not care.
+//  - THE YEAST SQUID'S BREATH (round 835). At night a yeast squid that comes within YeastReach of a diver carrying bread
+//    from the drowned bakery (a drowned loaf or bread rolls), once a dive each (yeastBreathed), breathes on it: the bread
+//    rises, and every stack of it they carry doubles (at most YeastMax more of each). OS_PitThought_TheBreadRose (+2).
+//    A diver with no bread on them is only sniffed at, and may be breathed on later.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -46,6 +50,9 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_FlourCuttle", SharkDef = "Fish_Pit_RollingPinShark";
         public const float FlourReach = 2f, FlourSight = 2f;
         public const int FlourTicks = 3750;
+        public const string YeastDef = "Fish_Pit_YeastSquid";
+        public const float YeastReach = 2f;
+        public const int YeastMax = 13;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -78,6 +85,7 @@ namespace OpenSeas
             if (mem == null) return;
             if (!mem.cakeCut) Cake(map, mem);
             Flour(map, mem);
+            Yeast(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
@@ -228,6 +236,39 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             int until;
             return mem != null && mem.floured.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
+        // ---------------------------------------------------------------- the yeast squid's breath (round 835)
+        static void Yeast(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squid = PitLido.Alive(map, YeastDef);
+            if (squid.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || mem.yeastBreathed.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < squid.Count; i++) if (squid[i].Position.InHorDistOf(p.Position, YeastReach)) { s = squid[i]; break; }
+                if (s == null) continue;
+                var bread = new List<Thing>();
+                foreach (Thing t in p.inventory.innerContainer)
+                    if (t.def.defName == LoafDef || t.def.defName == RollDef) bread.Add(t);
+                if (bread.Count == 0) { if (Rand.Chance(0.25f)) MoteMaker.ThrowText(s.DrawPos, map, "*sniff*", 2f); continue; }
+                mem.yeastBreathed.Add(p.thingIDNumber);
+                int risen = 0;
+                for (int i = 0; i < bread.Count; i++)
+                {
+                    int more = Math.Min(YeastMax, Math.Min(bread[i].stackCount, bread[i].def.stackLimit - bread[i].stackCount));
+                    if (more <= 0) continue;
+                    Thing t = ThingMaker.MakeThing(bread[i].def);
+                    t.stackCount = more;
+                    if (!p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    risen += more;
+                }
+                PitThoughts.Give(p, "OS_PitThought_TheBreadRose");
+                MoteMaker.ThrowText(p.DrawPos, map, "*rising*", 4f);
+                Messages.Message("A yeast squid came up out of the dark of the drowned bakery and put its soft beige face close to " + p.LabelShort + "'s pack and breathed on the bread in it, warm and sour, and went away again. The bread rose. And rose. " + p.LabelShort + " is carrying " + risen + " more than they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- a baker's dozen (round 831)
