@@ -13391,3 +13391,251 @@ def pearlfish(p, side):
     else:
         for s in (-1, 1): p.dot(hx + s * 0.03, hy - 0.02, 0.014, eye)
 make('Fish_Pit_Pearlfish', pearlfish)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 11 (9 Dec): long bodies, crabs, snails
+def glass_eel(p, side):
+    # a glass eel: a young eel so clear only its black eyes and its spine show, a little shoal of them slipping past
+    clear, spine, eye = C('cfe0e6'), C('8aa0b0'), C('0a0a0a')
+    A = _ax(side)
+    for k, (da, do, L) in enumerate(((0.0, 0.0, 1.0), (-0.24, 0.24, 0.8), (0.14, -0.26, 0.75))):
+        n = 16
+        pts = [A(*q) for q in path(lambda u, k=k: (da - 0.55 * L + 1.0 * L * u, do + 0.05 * math.sin(u * 7 + k)), n)]
+        rad = taper(n, 0.008, 0.03 * L + 0.006)
+        p.part(tube(pts, rad), clear, ol=False, rim=0.0)
+        p.line(pts[1:-1], spine, 2)
+        x, y = pts[-1]; p.dot(x, y, 0.016 * L + 0.004, eye)
+make('Fish_Pit_GlassEel', glass_eel)
+
+def pearl_dragon(p, side):
+    # a pearl dragon: a slender little sea dragon with scales of mother-of-pearl, pink and blue and white, a long tube
+    # snout, a curled tail, little clear fins, and a round crop bulging with pearls
+    pearl, pink, blue, fin, crop = C('ece4ec'), C('f0b8cc'), C('a8c8f0'), C('dceef4'), C('f8f4f0')
+    A = _ax(side); n = 24
+    pts = [A(*q) for q in path(lambda u: (-0.2 + 0.62 * u if u > 0.3 else -0.2 - 0.16 * math.sin((0.3 - u) / 0.3 * math.pi * 1.2), (0.12 * (1 - math.cos((0.3 - u) / 0.3 * math.pi * 1.2)) if u < 0.3 else 0.0) + 0.06 * math.sin(u * 3)), n)]
+    rad = [0.015 + 0.05 * math.sin(min(1.0, i / float(n - 1)) * math.pi) ** 0.7 for i in range(n)]
+    for i in (12, 17): x, y = _off(pts, rad, i, -1.3); p.part(ell(x, y, 0.04, 0.03, 0.4), fin, ol=False, rim=0.0)
+    p.part(tube(pts, rad), pearl, lambda d, p: [p.dot(*(_off(pts, rad, i, f) + (0.014, (pink, blue)[(i + int(f * 4)) % 2], d))) for i in range(4, n - 2) for f in (-0.4, 0.4)], rim=0.03)
+    x, y = _off(pts, rad, 16, 0.9)
+    p.part(ell(x, y, 0.06, 0.06), crop, lambda d, p: [p.dot(x + dx, y + dy, 0.016, C('f4e8f0'), d, ol=C('c8b8c8')) for (dx, dy) in ((-0.02, -0.01), (0.02, 0.01), (0.0, 0.025))], rim=0.03)
+    hx, hy = pts[-1]
+    a = A(0.0, 0.0)
+    p.part(tube([(hx, hy), A(0.56, 0.0), A(0.66, 0.0)], [0.03, 0.022, 0.02]), pearl, ol=False, rim=0.0)
+    p.part(ell(hx, hy, 0.05, 0.045), pearl, rim=0.03)
+    if side: p.dot(hx + 0.01, hy - 0.015, 0.014, C('1a1a2a'))
+    else:
+        for s in (-1, 1): p.dot(hx + s * 0.035, hy, 0.012, C('1a1a2a'))
+make('Fish_Pit_PearlDragon', pearl_dragon)
+
+def leviathan_calf(p, side):
+    # a leviathan calf: a young leviathan only as long as a boat, chubbier than its mother, black banded in bright gold
+    # rings, a short round head with big bright eyes, and little fin-frills behind its head
+    skin, gold, eye, frill = C('22222c'), C('e8c050'), C('ffd860'), C('c8a040')
+    A = _ax(side); n = 26
+    pts = [A(*q) for q in path(lambda u: (-0.66 + 1.0 * u, 0.18 * math.sin(u * 5.0) * (1 - 0.6 * u)), n)]
+    rad = [0.03 + 0.07 * (i / float(n - 1)) ** 0.7 for i in range(n)]
+    for s in (-1, 1): x, y = _off(pts, rad, n - 3, s * 1.3); p.part(ell(x, y, 0.045, 0.03, 0.5 * s), frill, rim=0.02)
+    p.part(tube(pts, rad), skin, lambda d, p: _rings(p, pts, rad, gold, 3, 5, 0.95, d, 2), rim=0.03)
+    hx, hy = A(0.4, 0.0)
+    p.part(ell(hx, hy, 0.13, 0.12), skin, lambda d, p: p.line([A(0.34, 0.08 if side else -0.1), A(0.34, -0.08 if side else 0.1)], gold, 5, d), rim=0.03)
+    for s in ((1,) if side else (-1, 1)):
+        x, y = A(0.44, -0.04 if side else s * 0.06)
+        p.dot(x, y, 0.035, eye, ol=OL); p.dot(x + 0.006, y, 0.016, C('1a1a1a')); p.dot(x + 0.012, y - 0.012, 0.007, C('ffffff'))
+make('Fish_Pit_LeviathanCalf', leviathan_calf)
+
+def bookworm(p, side):
+    # a bookworm: a pale cream worm as long as a person, ringed, with lines of dark ink words showing through its skin,
+    # and a little round head with a mouth for paper
+    skin, ink, ring = C('f0e6cc'), C('3a3040'), C('d8ccb0')
+    A = _ax(side); n = 24
+    pts = [A(*q) for q in path(lambda u: (-0.64 + 1.06 * u, 0.16 * math.sin(u * 4.5 + 0.4)), n)]
+    rad = taper(n, 0.05, 0.08)
+    def words(d, p):
+        _rings(p, pts, rad, ring, 3, 2, 0.95, d, 2)
+        for f in (-0.45, 0.0, 0.45):
+            for i in range(2, n - 2):
+                if (i * 7 + int(f * 10)) % 5 == 0: continue
+                a, b = _off(pts, rad, i, f), _off(pts, rad, i + 1, f)
+                p.line([a, ((a[0] + b[0]) / 2.0 * 1.0 + 0.3 * (b[0] - a[0]) * 0, (a[1] + b[1]) / 2.0)], ink, 2, d)
+    p.part(tube(pts, rad), skin, words, rim=0.03)
+    hx, hy = A(0.46, 0.0)
+    p.part(ell(hx, hy, 0.07, 0.07), lit(skin, 0.1), lambda d, p: p.dot(*(A(0.51, 0.0) + (0.018, C('6a5040'), d))), rim=0.03)
+make('Fish_Pit_Bookworm', bookworm)
+
+def floater(p, side):
+    # a floater: a pale see-through thread of a thing, eel-long, with little clear knots along it, like the squiggles
+    # that drift across your sight against a bright sky
+    thread, knot, rim_ = C('d8e4ea'), C('eef4f8'), C('a8bcc8')
+    A = _ax(side); n = 30
+    pts = [A(*q) for q in path(lambda u: (-0.7 + 1.4 * u, 0.2 * math.sin(u * 6.0) + 0.06 * math.sin(u * 17)), n)]
+    p.line(pts, rim_, 7); p.line(pts, thread, 4)
+    for i in (4, 9, 13, 19, 24, 27):
+        x, y = pts[i]; r = 0.03 + 0.012 * (i % 3)
+        p.dot(x, y, r, knot, ol=rim_); p.dot(x - r * 0.3, y - r * 0.3, r * 0.3, C('ffffff'))
+make('Fish_Pit_Floater', floater)
+
+def bars_eel(p, side):
+    # a bars eel: a long thin straight eel banded black and dull silver like a cage bar, lying stiff and still, with
+    # a narrow head and a small pale eye
+    silver, black, eye = C('9aa0a8'), C('1e2026'), C('d8d8c8')
+    A = _ax(side); n = 22
+    pts = [A(*q) for q in path(lambda u: (-0.78 + 1.4 * u, 0.012 * math.sin(u * 3)), n)]
+    rad = [0.05 if i < n - 3 else 0.055 for i in range(n)]; rad[0] = 0.02; rad[1] = 0.04
+    p.part(tube(pts, rad), silver, rim=0.03)
+    for i in range(1, n - 3, 3): p.part(tube(pts[i:i + 2], [rad[i] * 0.85, rad[i + 1] * 0.85]), black, ol=False, rim=0.0)
+    hx, hy = A(0.64, 0.0)
+    p.part(ell(hx, hy, 0.08 if side else 0.055, 0.055 if side else 0.08), silver, rim=0.03)
+    for s in ((1,) if side else (-1, 1)): x, y = A(0.65, -0.015 if side else s * 0.02); p.dot(x, y, 0.012, eye, ol=OL)
+make('Fish_Pit_BarsEel', bars_eel)
+
+def lid_crab(p, side):
+    # a lid crab: an eyelid-pink crab blotched red like a sore eye, the front of its shell a curved lid with a fringe of
+    # dark lashes along its edge, drawn half-closed over its eyes; heavy pink claws
+    shell, blot, lash, claw = C('f0a8a0'), C('d84a4a'), C('2a1a1a'), C('e89088')
+    if side:
+        stubs(p, [(-0.18, 0.16), (0.0, 0.18), (0.16, 0.16)], [(-0.1, 0.15), (0.08, 0.16)], dim(shell, 0.1), (0.04, 0.05))
+        p.part(ell(0.0, 0.04, 0.32, 0.16), shell, lambda d, p: [p.dot(x, y, r, blot, d) for (x, y, r) in ((-0.16, -0.02, 0.04), (0.0, -0.06, 0.03), (-0.04, 0.06, 0.025))], rim=0.03)
+        p.part(ell(0.26, -0.02, 0.1, 0.09, 0.0, 32, -math.pi / 2, math.pi / 2), shell, rim=0.03)
+        for k in range(5): a = -1.3 + k * 0.6; x, y = 0.26 + 0.1 * math.cos(a), -0.02 + 0.09 * math.sin(a); p.line([(x, y), (x + 0.04 * math.cos(a), y + 0.04 * math.sin(a) + 0.02)], lash, 2)
+        p.part(ell(0.38, 0.1, 0.1, 0.07, 0.2), claw, rim=0.03)
+    else:
+        stubs(p, [(sx * 0.32, y) for sx in (-1, 1) for y in (-0.12, 0.0, 0.12)], [], dim(shell, 0.1), (0.06, 0.035))
+        p.part(ell(0, 0, 0.32, 0.26), shell, lambda d, p: [p.dot(x, y, r, blot, d) for (x, y, r) in ((-0.12, -0.06, 0.05), (0.1, -0.1, 0.04), (0.08, 0.04, 0.03), (-0.16, 0.08, 0.03))], rim=0.03)
+        p.part(ell(0, 0.2, 0.22, 0.1, 0.0, 40, 0.0, math.pi) + [(-0.22, 0.2)], lit(shell, 0.1), rim=0.03)
+        for k in range(9): a = 0.25 + k * 0.33; x, y = 0.22 * math.cos(a), 0.2 + 0.1 * math.sin(a); p.line([(x, y), (x * 1.12, y + 0.04)], lash, 2)
+        for s in (-1, 1): p.part(ell(s * 0.22, 0.38, 0.1, 0.08), claw, rim=0.03)
+make('Fish_Pit_LidCrab', lid_crab)
+
+def peanut_crab(p, side):
+    # a peanut crab: a little pale tan crab, its shell knobbly and pinched in the middle like a monkey nut, crusted
+    # with tiny bobbles of pink, yellow and blue like sugared peanuts
+    shell, net, bob = C('d8b888'), C('b89868'), [C('f0a0c0'), C('f0e070'), C('a0c8f0'), C('f8f0e8')]
+    def deco(d, p, pts):
+        import random
+        r = random.Random(77)
+        for i in range(14): x, y = r.choice(pts); p.dot(x * 0.75, y * 0.75 + (0.04 * 0.25 if side else 0.0), 0.016, bob[i % 4], d)
+    if side:
+        stubs(p, [(-0.16, 0.14), (0.0, 0.15), (0.14, 0.14)], [(-0.08, 0.13), (0.07, 0.14)], dim(shell, 0.1), (0.035, 0.045))
+        body = ell(-0.13, 0.02, 0.16, 0.12) ; body2 = ell(0.12, 0.02, 0.16, 0.12)
+        p.part(body, shell, lambda d, p: deco(d, p, body), rim=0.03); p.part(body2, shell, lambda d, p: deco(d, p, body2), rim=0.03)
+        p.part(ell(0.3, 0.08, 0.06, 0.05), shell, rim=0.03); p.dot(0.2, -0.08, 0.016, C('1a1a1a'), ol=OL)
+    else:
+        stubs(p, [(sx * 0.22, y) for sx in (-1, 1) for y in (-0.12, 0.0, 0.12)], [], dim(shell, 0.1), (0.05, 0.03))
+        b1 = ell(0, -0.12, 0.2, 0.15); b2 = ell(0, 0.12, 0.2, 0.15)
+        p.part(b1, shell, lambda d, p: deco(d, p, b1), rim=0.03); p.part(b2, shell, lambda d, p: deco(d, p, b2), rim=0.03)
+        for s in (-1, 1): p.part(ell(s * 0.12, 0.32, 0.06, 0.05), shell, rim=0.03); p.dot(s * 0.05, 0.26, 0.015, C('1a1a1a'), ol=OL)
+make('Fish_Pit_PeanutCrab', peanut_crab)
+
+def _snail(p, side, shell, foot, kind='coil', spiral=None, shell_deco=None, foot_deco=None, tent=None, size=1.0, foot_len=0.42):
+    # a sea snail: a foot along the floor with two feelers at the front, and the shell on top of it.
+    # kind: 'coil' (a round whorled shell), 'cone' (a tall spired conch), 'dome' (a smooth cowrie dome)
+    sp = spiral or dim(shell, 0.25); tc = tent or foot; s = size
+    if side:
+        p.part(ell(0.0, 0.14, foot_len, 0.06), foot, foot_deco, rim=0.03)
+        for a in (-0.5, -0.9): p.part(tube([(foot_len - 0.04, 0.1), (foot_len + 0.1 * math.cos(a), 0.1 + 0.16 * math.sin(a))], [0.016, 0.008]), tc, ol=False, rim=0.0)
+        if kind == 'coil':
+            pts = ell(-0.04, -0.06, 0.26 * s, 0.22 * s)
+            p.part(pts, shell, lambda d, p: (p.line(path(lambda u: (-0.04 + 0.22 * s * (1 - u) * math.cos(u * 12.5), -0.06 + 0.19 * s * (1 - u) * math.sin(u * 12.5)), 50), sp, 3, d), shell_deco and shell_deco(d, p)), rim=0.03)
+        elif kind == 'cone':
+            pts = [(0.24, 0.1), (0.2, -0.12), (0.0, -0.2), (-0.26, -0.24 * s), (-0.5 * s, -0.36 * s), (-0.3, -0.04), (-0.18, 0.1)]
+            p.part(pts, shell, lambda d, p: ([p.line([(x, -0.22 + 0.1 * k * 0), (x + 0.1, 0.08)], sp, 3, d) for k, x in enumerate((-0.4, -0.26, -0.1, 0.06))], shell_deco and shell_deco(d, p)), rim=0.03)
+        else:
+            p.part(ell(-0.02, 0.0, 0.32 * s, 0.18 * s, 0.0, 40, math.pi, 2 * math.pi) + [(0.3 * s, 0.1), (-0.34 * s, 0.1)], shell, lambda d, p: shell_deco and shell_deco(d, p), rim=0.03)
+    else:
+        p.part(ell(0, 0.0, 0.16, foot_len), foot, foot_deco, rim=0.03)
+        for k in (-1, 1): p.part(tube([(k * 0.04, foot_len - 0.04), (k * 0.1, foot_len + 0.1)], [0.016, 0.008]), tc, ol=False, rim=0.0)
+        if kind == 'coil':
+            p.part(ell(0, -0.04, 0.22 * s, 0.24 * s), shell, lambda d, p: (p.line(path(lambda u: (0.2 * s * (1 - u) * math.cos(u * 12.5), -0.04 + 0.22 * s * (1 - u) * math.sin(u * 12.5)), 50), sp, 3, d), shell_deco and shell_deco(d, p)), rim=0.03)
+        elif kind == 'cone':
+            p.part([(0.0, 0.28), (0.2, 0.08), (0.14, -0.2), (0.0, -0.5 * s), (-0.14, -0.2), (-0.2, 0.08)], shell, lambda d, p: ([p.line([(-0.16 + k * 0.02, y), (0.16 - k * 0.02, y)], sp, 3, d) for k, y in enumerate((0.1, -0.06, -0.2, -0.32))], shell_deco and shell_deco(d, p)), rim=0.03)
+        else:
+            p.part(ell(0, -0.02, 0.2 * s, 0.34 * s), shell, lambda d, p: shell_deco and shell_deco(d, p), rim=0.03)
+
+def pitch_conch(p, side):
+    # a pitch conch: a sea snail with a tall spired shell as black and glossy as tar, a white gloss along it, and a
+    # bright orange foot that slides over the tar without sticking
+    shell, gloss, foot = C('1a1a1e'), C('6a6a78'), C('f08a2a')
+    _snail(p, side, shell, foot, 'cone', spiral=C('3a3a44'), shell_deco=lambda d, p: p.line([(-0.36, -0.22), (0.1, -0.14)] if side else [(-0.08, -0.36), (-0.1, 0.16)], gloss, 5, d))
+make('Fish_Pit_PitchConch', pitch_conch)
+
+def scaly_foot(p, side):
+    # a scaly-foot snail: a round shell plated in dark iron, rusty at its seams, and a red foot armoured all over with
+    # overlapping black iron scales
+    shell, rust, foot, scale = C('3a3c42'), C('a8582a'), C('c82a2a'), C('2a2a30')
+    def scales(d, p):
+        for k in range(14):
+            x, y = ((-0.36 + k * 0.055, 0.15) if side else ((-0.08 if k % 2 else 0.08), -0.36 + k * 0.055))
+            p.part(ell(x, y, 0.03, 0.025), scale, lambda dd, pp: None, rim=0.015)
+    _snail(p, side, shell, foot, 'coil', spiral=rust, foot_deco=scales, shell_deco=lambda d, p: [p.dot(x, y, 0.012, C('8a8c94'), d) for (x, y) in (((-0.2, -0.14), (0.08, -0.16), (-0.1, 0.04), (0.1, 0.0)) if side else ((-0.12, -0.12), (0.1, -0.14), (0.12, 0.08), (-0.1, 0.1)))])
+make('Fish_Pit_ScalyFoot', scaly_foot)
+
+def money_cowrie(p, side):
+    # a money cowrie: a smooth glossy shell the pale cream of old ivory, with its soft brown mantle spreading up over the
+    # sides of it from below, dotted with little feelers; from above, the shell's slit shows down the middle
+    shell, mantle, gloss, foot = C('f0e4c4'), C('8a5a3a'), C('fffaf0'), C('a87050')
+    def deco(d, p):
+        if side:
+            p.part([(-0.32, 0.06), (-0.2, -0.04), (0.0, -0.02), (0.2, -0.06), (0.3, 0.06)], mantle, ol=False, rim=0.0)
+            for x in (-0.22, -0.1, 0.04, 0.16): p.dot(x, 0.0, 0.01, C('d8b890'), d)
+            p.line([(-0.16, -0.12), (0.1, -0.14)], gloss, 4, d)
+        else:
+            for s in (-1, 1): p.part(ell(s * 0.18, -0.02, 0.06, 0.3), mantle, ol=False, rim=0.0)
+            p.line([(0.0, -0.3), (0.0, 0.28)], C('a89070'), 3, d)
+            for k in range(9): p.line([(-0.025, -0.24 + k * 0.06), (0.025, -0.24 + k * 0.06)], C('a89070'), 2, d)
+            p.line([(-0.1, -0.16), (-0.08, 0.14)], gloss, 4, d)
+    _snail(p, side, shell, foot, 'dome', shell_deco=deco, foot_len=0.36)
+make('Fish_Pit_Cowrie', money_cowrie)
+
+def paper_argonaut(p, side):
+    # a paper argonaut: a small soft octopus riding in the round white shell she makes herself, ribbed and fine as paper,
+    # with a keel of little knobs along its edge, her eggs inside it and her arms folded out over the rim
+    paper, rib, knob, skin, egg = C('f8f4ec'), C('d8d0c0'), C('e8dcc8'), C('d88a8a'), C('f4e8b8')
+    if side:
+        for k in range(4): p.part(tube(path(lambda u, k=k: (0.18 + 0.28 * u, -0.08 + k * 0.05 + 0.04 * math.sin(u * 4 + k)), 10), taper(10, 0.03, 0.008)), skin, ol=False, rim=0.0)
+        p.part(ell(-0.06, 0.0, 0.3, 0.26), paper, lambda d, p: ([p.line(path(lambda u, a=a: (-0.06 + 0.28 * math.cos(a) * (1 - 0.6 * u), 0.24 * math.sin(a) * (1 - 0.6 * u)), 8), rib, 3, d) for a in [k * math.pi / 7 + 0.2 for k in range(14)]],
+                                                       p.part(ell(-0.12, 0.02, 0.09, 0.08), C('ece4d4'), ol=False, rim=0.0)), rim=0.03)
+        for k in range(9): a = math.pi * (1.1 + k * 0.1); p.dot(-0.06 + 0.3 * math.cos(a), 0.26 * math.sin(a), 0.016, knob, ol=OL)
+        p.part(ell(0.18, -0.04, 0.1, 0.09), skin, rim=0.03)
+        p.dot(0.2, -0.06, 0.018, C('1a1a1a'), ol=C('f0d8a0'))
+    else:
+        for s in (-1, 1): p.part(tube([(s * 0.06, 0.24), (s * 0.18, 0.42)], [0.03, 0.01]), skin, ol=False, rim=0.0)
+        p.part(ell(0, -0.04, 0.16, 0.34), paper, lambda d, p: [p.line([(-0.15, y), (0.15, y)], rib, 2, d) for y in [-0.3 + k * 0.06 for k in range(10)]], rim=0.03)
+        for y in [-0.32 + k * 0.06 for k in range(10)]: p.dot(0.0, y, 0.014, knob, ol=OL)
+        for (x, y) in ((-0.06, 0.1), (0.05, 0.12), (0.0, 0.06)): p.dot(x, y, 0.02, egg)
+        p.part(ell(0, 0.24, 0.1, 0.08), skin, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.06, 0.26, 0.016, C('1a1a1a'), ol=C('f0d8a0'))
+make('Fish_Pit_PaperArgonaut', paper_argonaut)
+
+def clockwork_snail(p, side):
+    # a clockwork snail: a big sea snail whose round shell has turned to polished brass, ringed with clock marks like a
+    # dial, with a toothed gear edge and two hands; a grey-green foot
+    brass, dark, hi, foot = C('d8a840'), C('8a6420'), C('fff0b0'), C('8a9a88')
+    def dial(d, p, cx, cy, r):
+        for k in range(12):
+            a = k * math.pi / 6
+            p.line([(cx + r * 0.78 * math.cos(a), cy + r * 0.78 * math.sin(a)), (cx + r * 0.92 * math.cos(a), cy + r * 0.92 * math.sin(a))], dark, 3, d)
+        p.line([(cx, cy), (cx, cy - r * 0.55)], dark, 4, d); p.line([(cx, cy), (cx + r * 0.4, cy + r * 0.12)], dark, 4, d)
+        p.dot(cx - r * 0.35, cy - r * 0.35, r * 0.12, hi, d)
+    cx, cy, r = (-0.04, -0.06, 0.24) if side else (0.0, -0.04, 0.24)
+    for k in range(16):
+        a = k * math.pi / 8
+        p.part(ell(cx + (r + 0.02) * math.cos(a), cy + (r + 0.02) * math.sin(a), 0.03, 0.03), dark, rim=0.015)
+    _snail(p, side, brass, foot, 'coil', spiral=brass, shell_deco=lambda d, p: dial(d, p, cx, cy, r))
+make('Fish_Pit_ClockworkSnail', clockwork_snail)
+
+def flamboyant_cuttle(p, side):
+    # a flamboyant cuttlefish: a small dark cuttlefish that walks on its arms, flashing in waves of purple, yellow and
+    # white, with bright yellow-tipped arms and frilled fin edges
+    skin, purple, yellow, white, arm = C('4a2a3a'), C('b048c8'), C('f8d040'), C('f8f0f0'), C('e86a5a')
+    if side:
+        for k in range(3): p.part(tube([(0.2 + k * 0.04, 0.06), (0.28 + k * 0.05, 0.22), (0.3 + k * 0.06, 0.26)], [0.03, 0.02, 0.014]), arm, ol=False, rim=0.0); p.dot(0.3 + k * 0.06, 0.26, 0.014, yellow)
+        p.part(ell(-0.04, 0.0, 0.32, 0.15), yellow, rim=0.02)
+        p.part(ell(-0.04, 0.0, 0.28, 0.12), skin, lambda d, p: ([p.line(path(lambda u, x=x: (x + 0.03 * math.sin(u * 6), -0.11 + 0.22 * u), 8), c, 6, d) for x, c in ((-0.22, purple), (-0.12, white), (-0.02, purple), (0.08, white))]), rim=0.03)
+        p.dot(0.18, -0.04, 0.03, C('f8e8a0'), ol=OL); p.dot(0.185, -0.04, 0.012, C('1a1a1a'))
+    else:
+        for k in range(6):
+            x = -0.1 + k * 0.04
+            p.part(tube([(x, 0.28), (x * 1.5, 0.46)], [0.025, 0.012]), arm, ol=False, rim=0.0); p.dot(x * 1.5, 0.46, 0.014, yellow)
+        p.part(ell(0, 0, 0.17, 0.33), yellow, rim=0.02)
+        p.part(ell(0, 0, 0.14, 0.3), skin, lambda d, p: [p.line(path(lambda u, y=y: (-0.13 + 0.26 * u, y + 0.03 * math.sin(u * 6)), 8), c, 6, d) for y, c in ((-0.2, purple), (-0.08, white), (0.04, purple), (0.16, white))], rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.11, 0.22, 0.026, C('f8e8a0'), ol=OL)
+make('Fish_Pit_FlamboyantCuttle', flamboyant_cuttle)

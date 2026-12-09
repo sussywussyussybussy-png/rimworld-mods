@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish). Round 11: fourteen more (glass eel to flamboyant cuttlefish; snails share a new snail body).
 
-Done: 538 of 627.
+Done: 552 of 627.
 
 ### bonyfish (75)
 
@@ -258,12 +258,12 @@ Done: 538 of 627.
 - [x] Fish_Pit_Eelpout
 - [x] Fish_Pit_Shipworm
 - [x] Fish_Pit_Pearlfish
-- [ ] Fish_Pit_GlassEel
-- [ ] Fish_Pit_PearlDragon
-- [ ] Fish_Pit_LeviathanCalf
-- [ ] Fish_Pit_Bookworm
+- [x] Fish_Pit_GlassEel
+- [x] Fish_Pit_PearlDragon
+- [x] Fish_Pit_LeviathanCalf
+- [x] Fish_Pit_Bookworm
 - [x] Fish_Pit_BroodEel
-- [ ] Fish_Pit_Floater
+- [x] Fish_Pit_Floater
 - [x] Fish_Pit_LadleEel
 - [x] Fish_Pit_PillarEel (redesigned)
 - [x] Fish_Pit_RopeEel
@@ -274,7 +274,7 @@ Done: 538 of 627.
 - [x] Fish_Pit_LullabyEel (redesigned)
 - [x] Fish_Pit_SealingWaxEel (redesigned)
 - [x] Fish_Pit_GhostTrainEel (redesigned)
-- [ ] Fish_Pit_BarsEel
+- [x] Fish_Pit_BarsEel
 - [x] Fish_Pit_CoalEel (redesigned)
 - [x] Fish_Pit_StairEel
 - [x] Fish_Pit_TurnstileEel (redesigned)
@@ -298,7 +298,7 @@ Done: 538 of 627.
 
 ### coralback (50)
 
-- [ ] Fish_Pit_LidCrab
+- [x] Fish_Pit_LidCrab
 - [x] Fish_Pit_PotHermit
 - [x] Fish_Pit_BucketCrab
 - [x] Fish_Pit_ClerkCrab (redesigned)
@@ -309,7 +309,7 @@ Done: 538 of 627.
 - [x] Fish_Pit_RattleCrab (redesigned)
 - [x] Fish_Pit_FrankingCrab (redesigned)
 - [x] Fish_Pit_HooplaCrab (redesigned)
-- [ ] Fish_Pit_PeanutCrab
+- [x] Fish_Pit_PeanutCrab
 - [x] Fish_Pit_PorterCrab (redesigned)
 - [x] Fish_Pit_DeckchairCrab (redesigned)
 - [x] Fish_Pit_UsherCrab (redesigned)
@@ -351,13 +351,13 @@ Done: 538 of 627.
 
 ### snail (49)
 
-- [ ] Fish_Pit_PitchConch
-- [ ] Fish_Pit_ScalyFoot
+- [x] Fish_Pit_PitchConch
+- [x] Fish_Pit_ScalyFoot
 - [x] Fish_Pit_GlassSnail
-- [ ] Fish_Pit_Cowrie
+- [x] Fish_Pit_Cowrie
 - [x] Fish_Pit_MeteorSnail (redesigned)
-- [ ] Fish_Pit_PaperArgonaut
-- [ ] Fish_Pit_ClockworkSnail
+- [x] Fish_Pit_PaperArgonaut
+- [x] Fish_Pit_ClockworkSnail
 - [x] Fish_Pit_WatchSnail (redesigned)
 - [x] Fish_Pit_PlugSnail (redesigned)
 - [x] Fish_Pit_FootlightSnail
@@ -404,7 +404,7 @@ Done: 538 of 627.
 ### cuttle (38)
 
 - [x] Fish_Pit_CloakSquid
-- [ ] Fish_Pit_FlamboyantCuttle
+- [x] Fish_Pit_FlamboyantCuttle
 - [ ] Fish_Pit_PrismCuttle
 - [x] Fish_Pit_FurCuttle (redesigned)
 - [x] Fish_Pit_MaskCuttle (redesigned)
