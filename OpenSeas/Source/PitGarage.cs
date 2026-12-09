@@ -13,6 +13,9 @@
 //    comes within SlickReach of a sump snail skids on it and goes down in a heap: stunned SkidStun ticks, and not again
 //    for SkidCool ticks (skidAt, by hunter). The first skid of a dive gets a message (oilSkid); after that, a mote.
 //    The divers know where the snails are and step round. ErrorOnce 81224278.
+//  - Tightened up (round 1012). A spanner crab within TightenReach of a standing diver, once a dive each diver
+//    (tightenedBy), goes over their kit like a mechanic, a quarter-turn on every buckle and strap: OS_PitTightened for a
+//    while (a little armour against bites and blows, everything done up properly), and a mote. ErrorOnce 81224279.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -28,6 +31,8 @@ namespace OpenSeas
         public const string SumpDef = "Fish_Pit_SumpSnail";
         public const float SlickReach = 1.9f;
         public const int SkidStun = 240, SkidCool = 1500;
+        public const string SpannerDef = "Fish_Pit_SpannerCrab", TightDef = "OS_PitTightened";
+        public const float TightenReach = 1.9f;
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
         public static readonly string[] Jobs =
@@ -60,6 +65,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             OilTrail(map, mem);
+            Tighten(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
             List<Thing> pumps = map.listerThings.ThingsOfDef(def);
@@ -76,6 +82,27 @@ namespace OpenSeas
                 mem.pumpNear.Remove(p.thingIDNumber);
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- tightened up (round 1012)
+        static void Tighten(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TightDef);
+            if (hd == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.tightenedBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, SpannerDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, TightenReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.tightenedBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.Tighten: " + e, 81224279); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*click, click, click*", 4f);
+                Messages.Message("A spanner crab climbed up " + p.LabelShort + "'s leg in the drowned motor garage as if " + p.LabelShort + " were up on the ramp, and went over their kit like a mechanic, a quarter-turn on every buckle, strap and clasp, click, click, click, and climbed down again. Everything is done up properly now; a bite or a blow will find less to get hold of, for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
