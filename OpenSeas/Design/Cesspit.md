@@ -186,7 +186,7 @@ What it means for the build:
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home),
     the drowned ice-cream parlour (870, built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach;
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home), and next **the drowned barber's shop**
-    (880, being built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; still to come: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
+    (880, being built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; still to come: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
     so that the shop goes on for ever, hot towels that never cool, jars of blue disinfectant with combs standing in them;
     by day lather crabs, a pole jelly striped red and white, and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark,
     which hunts by the mirrors; very rarely the hot-towel whale. Ideas: a haircut a dive from a chair, sixteen styles nobody asks for by name, a hot
@@ -1009,6 +1009,7 @@ What it means for the build:
 - Next stratum, 880: the drowned barber's shop. Cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors, hot towels that never cool. By day lather crabs, a pole jelly and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark, which hunts by the mirrors; very rarely the hot-towel whale. A haircut a dive from sixteen styles nobody asks for by name, a hot towel that ends a hunt, the mirrors that show where the shark is, a shave so close nothing can catch hold, and a finale at 889 with the striped pole for home.
 - A hot towel that ends a hunt. The mirrors that show a diver where the cut-throat shark is. The barber's chair that turns a diver round to face the other way. A shave so close nothing can catch hold. The quiff cuttle teaching a diver to admire themselves. The hot-towel whale. A finale at 889 when every style has been cut, with the striped pole for home.
 - A hot towel from the hot-towel whale that ends a hunt. The barber's chair that turns a diver round to face the other way. A shave so close nothing can catch hold. The quiff cuttle teaching a diver to admire themselves. The strop squid sharpening a diver's blade. A finale at 889 when every style has been cut, with the striped pole for home.
+- A hot towel from the hot-towel whale that ends a hunt. The barber's chair that turns a diver round to face the other way. A shave so close nothing can catch hold. The quiff cuttle teaching a diver to admire themselves. The lather crab. A finale at 889 when every style has been cut, with the striped pole for home.
 
 ## Done
 
@@ -2733,3 +2734,6 @@ A diver who sits by a barber's chair a while has their hair cut, once a dive, by
 
 ### Round 881, In the mirror
 When a hunting cut-throat shark comes within nine cells of a diver, once a dive for each diver, the diver sees it coming in the mirrors facing mirrors, a hundred of it, and turns round. The shark, seen, loses its nerve: its hunt ends and it lies still for a moment. The diver gets a +1 mood thought. The shark's description now says it only ever comes from behind.
+
+### Round 882, The strop
+At night, a diver carrying a melee weapon who comes within two cells of a strop squid has it stropped, once a dive. The squid hangs itself flat from the arm of a chair, the diver draws the blade up and down it like a barber stropping a razor, and the weapon comes back one quality level better. A legendary weapon, or one with no quality, comes back fully repaired instead. The squid's description now mentions it.

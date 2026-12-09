@@ -11218,7 +11218,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StropSquid</defName>
     <label>strop squid</label>
-    <description>A long brown squid the colour of an old leather razor strop, that comes out at night in the drowned barber's shop and hangs itself from the chairs, quite flat.\n\nFound nowhere but the cesspit. Tough; beat it well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <description>A long brown squid the colour of an old leather razor strop, that comes out at night in the drowned barber's shop and hangs itself from the chairs, quite flat. Draw a blade up and down it and it comes back keener.\n\nFound nowhere but the cesspit. Tough; beat it well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StropSquid</texPath>
     </graphicData>
