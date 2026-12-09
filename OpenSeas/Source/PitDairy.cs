@@ -9,6 +9,10 @@
 //    (PitLog.cheesesUnwrapped), and unwraps it at last, for whoever it was made for, and it is perfect, ripe to the
 //    rind. UnwrapJoy recreation and OS_PitThought_Unwrapped (+3). The first cheese the colony ever unwraps, every milk
 //    pan on the slate shelves turns to cream at once. ErrorOnce 81224328 (the tick hook in PitHunt).
+//  - The butter comes (round 1071). By day a diver who comes within ChurnReach of a churn crab, once a dive each
+//    (churnedBy), takes a turn at the churn with it, round and round the way the crab turns, until the butter comes
+//    with the slap and thud a dairymaid listens for: ChurnXp Cooking experience (the knack of knowing when it is done)
+//    and OS_PitThought_ButterCame (+2). ErrorOnce 81224329.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +25,8 @@ namespace OpenSeas
         public const string Key = "Dairy", PressDef = "OS_PitFeature_CheesePress", Floor = "OS_PitDairyTiles", WhaleDef = "Fish_Pit_HerdWhale";
         public const float Reach = 2.5f, UnwrapJoy = 0.15f;
         public const int UnwrapLooks = 2;
+        public const string ChurnDef = "Fish_Pit_ChurnCrab";
+        public const float ChurnReach = 1.9f, ChurnXp = 1500f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -51,6 +57,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Churn(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Churn: " + e, 81224329); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -67,6 +78,25 @@ namespace OpenSeas
                 mem.cheesePressNear.Remove(p.thingIDNumber);
                 mem.unwrappedBy.Add(p.thingIDNumber);
                 Unwrap(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the butter comes (round 1071)
+        static void Churn(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.churnedBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, ChurnDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, ChurnReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.churnedBy.Add(p.thingIDNumber);
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Cooking, ChurnXp, false);
+                PitThoughts.Give(p, "OS_PitThought_ButterCame");
+                MoteMaker.ThrowText(c.DrawPos, map, "*slap, thud*", 4f);
+                Messages.Message(p.LabelShort + " found a churn crab turning round and round on the floor of the drowned dairy, and took a turn at the old churn beside it, round and round in time with it, the way the dairymaid did of a morning, until the butter came, with the slap and thud she used to listen for. " + p.LabelShort + " has the knack of it now, knowing when a thing is done.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public List<int> churnedBy = new List<int>();                           // round 1071: divers who have turned the churn with a churn crab, this dive
         public Dictionary<int, int> cheesePressNear = new Dictionary<int, int>();  // round 1070: diver -> looks at a cheese press
         public List<int> unwrappedBy = new List<int>();                         // round 1070: divers who have unwrapped a cheese, this dive
         public bool vatSeen;                                                    // round 1068: the vat whale has been, this dive
@@ -918,6 +919,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref churnedBy, "osChurnedBy", LookMode.Value);
+            if (churnedBy == null) churnedBy = new List<int>();
             Scribe_Collections.Look(ref cheesePressNear, "osCheesePressNear", LookMode.Value, LookMode.Value);
             if (cheesePressNear == null) cheesePressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref unwrappedBy, "osUnwrappedBy", LookMode.Value);
