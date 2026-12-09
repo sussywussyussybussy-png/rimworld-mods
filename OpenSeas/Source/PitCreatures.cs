@@ -507,12 +507,12 @@ namespace OpenSeas
                 case "Fish_Pit_Understudy": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_FootlightSnail": return i == 0 ? "foot" : "shell";
                 case "Fish_Pit_Diva": return i == 0 ? "jaws" : "flukes";
-                case "Fish_Pit_Cogfish": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_TickCrab": return i == 0 ? "claws" : "legs";
-                case "Fish_Pit_PendulumRay": return i == 0 ? "barb" : "wings";
-                case "Fish_Pit_CuckooEel": return i == 0 ? "mouth" : "tail";
-                case "Fish_Pit_RatchetShark": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_HourglassSnail": return i == 0 ? "foot" : "shell";
+                case "Fish_Pit_Cogfish": return i == 0 ? "radula" : "shell";
+                case "Fish_Pit_TickCrab": return i == 0 ? "mouthparts" : "shell";
+                case "Fish_Pit_PendulumRay": return i == 0 ? "arms" : "stalk";
+                case "Fish_Pit_CuckooEel": return i == 0 ? "jaws" : "spines";
+                case "Fish_Pit_RatchetShark": return i == 0 ? "club" : "tail fan";
+                case "Fish_Pit_HourglassSnail": return i == 0 ? "proboscis" : "body";
                 case "Fish_Pit_Grandfather": return i == 0 ? "jaws" : "flippers";
                 case "Fish_Pit_Lensfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_OrreryCrab": return i == 0 ? "claws" : "legs";

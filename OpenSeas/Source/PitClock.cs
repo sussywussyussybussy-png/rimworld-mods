@@ -1,7 +1,7 @@
 // THE DROWNED CLOCKWORKS (round 660), a stratum below the unbottom. The inside of a clock the size of a cathedral:
 // brass wheels turning overhead, escapements, mainsprings in rows (OS_PitFeature_Mainspring), a pendulum somewhere in
-// the dark. By day cogfish circle the wheels, tick crabs click in time and a pendulum ray swings; at night cuckoo eels
-// come out on the hour, hourglass snails crawl, and the ratchet shark hunts (the night roster). Every 250 ticks on a
+// the dark. By day cog limpets circle the wheels, tick fireflies click in time and a pendulum sea lily swings; at night cuckoo toadfish
+// come out on the hour, hourglass peanut worms crawl, and the ratchet mantis hunts (the night roster). Every 250 ticks on a
 // cesspit layer, from PitHunt:
 //  - WINDING THE CLOCK. A diver standing at a mainspring (within a step and a half) winds it, a look at a time, and
 //    learns a little Crafting doing it. The winding adds up for the whole layer (PitMapMemory.wound); at sixteen looks
@@ -9,7 +9,7 @@
 //    strikes time stops: every creature on the layer, hunters included, is held where it is for an hour (stunned), and
 //    the divers, who are not, feel it ("the clock struck and time stopped", +3 for a day). A letter the first time,
 //    a message after. Three strikes a dive (PitMapMemory.strikes), and then the spring will take no more.
-//  - THE CUCKOOS. At night, on the hour, every cuckoo eel on the layer pops out and calls (PitMapMemory.cuckooHour).
+//  - THE CUCKOOS. At night, on the hour, every cuckoo toadfish on the layer pops out and calls (PitMapMemory.cuckooHour).
 //  - THE GRANDFATHER'S WATCH (round 661, CompUseEffect_PitPocketWatch). Inside the grandfather, butchered, is a gold
 //    pocket watch he swallowed long ago, still going (OS_PitPocketWatch, PitKeepsakes; and a little gold). Wound and
 //    clicked shut at home, once, it stops time on that map: everything hostile there is held where it stands for about
@@ -20,7 +20,7 @@
 //    turns something inside with one claw, and hands it back going again (it will stop time once more); otherwise, if
 //    the clock has struck this dive (somebody wound it: he approves), he gives them his own watch, once a dive
 //    (PitMapMemory.grandfatherGave): the watch without the butchering.
-//  - HOURGLASS SAND (round 663, CompUseEffect_PitHourglassSand). The hourglass snail's shell, butchered, holds a pinch
+//  - HOURGLASS SAND (round 663, CompUseEffect_PitHourglassSand). The hourglass peanut worm's shell, butchered, holds a pinch
 //    of pale sand, two pinches a snail (OS_PitHourglassSand, PitKeepsakes). A wounded colonist, anywhere (at home or
 //    down a dive), can pour one out and the last hour unhappens for them: every injury less than an hour old is gone
 //    (Hediff.ageTicks under 2500), scars and older wounds untouched. It can be used only by someone with such a wound.
@@ -28,23 +28,23 @@
 //    hourglass at home (OS_PitHourglass, Misc, once the cesspit is known), brass-framed, taller than a colonist. Its
 //    command turns it over: the last hour unhappens for every colonist on the map (wounds under an hour old gone), and
 //    then the sand must run through, fifteen days, before it can be turned again (Building_PitHourglass.turned).
-//  - UNDER THE PENDULUM (round 665, Pendulum). By day, a diver who stands within two and a half steps of a pendulum ray
+//  - UNDER THE PENDULUM (round 665, Pendulum). By day, a diver who stands within two and a half steps of a pendulum sea lily
 //    as it swings, three looks running, is mesmerised: they sleep on their feet for what feels like a second, and
 //    wake fully rested ("slept under the pendulum", +3), and a message says they lost an hour somewhere. Once a dive
 //    (PitMapMemory.mesmerised; the count, swung, resets if they step away).
-//  - CLICK, CLICK, CLICK. At night a ratchet shark that is hunting clicks as it comes (a mote now and then), so a diver
+//  - CLICK, CLICK, CLICK. At night a ratchet mantis that is hunting clicks as it comes (a mote now and then), so a diver
 //    can hear it coming.
-//  - A TICK CRAB TIMER (round 666, OnTime). A tick crab's shell, butchered, goes on clicking once a second, exactly
+//  - A TICK FIREFLY TIMER (round 666, OnTime). A tick firefly's shell, butchered, goes on clicking once a second, exactly
 //    (OS_PitTickTimer, PitKeepsakes): a kitchen timer. One in reach of a sushi bar (its stock radius) and every dish
 //    comes out exactly on time: a little better review. And if the grandfather's watch is there too, still going, the
 //    bar keeps the drowned clockworks' own time: better still.
 //  - WINDING BACKWARDS (round 667, Unwind). By night the ratchet will not hold: a diver at a mainspring winds the
-//    clockworks backwards instead (PitMapMemory.unwound, its own count), and the cuckoo eels call backwards while it
+//    clockworks backwards instead (PitMapMemory.unwound, its own count), and the cuckoo toadfishs call backwards while it
 //    is being done ("!ookcuc"). At eight looks the night runs back to before anything noticed the divers: every creature
 //    on the layer that was hunting forgets it was, and goes about its business (its hunt given up), and the winding
 //    forward is lost too (wound back to nothing). Twice a dive (unwinds). A message.
-//  - THE MUSIC BOX (round 668, Building_PitMusicBox). A cogfish, butchered, leaves two brass cogs (OS_PitCog,
-//    PitKeepsakes). Six cogs, a tick crab timer and some wood build a music box at home (OS_PitMusicBox, Joy, once the
+//  - THE MUSIC BOX (round 668, Building_PitMusicBox). A cog limpet, butchered, leaves two brass cogs (OS_PitCog,
+//    PitKeepsakes). Six cogs, a tick firefly timer and some wood build a music box at home (OS_PitMusicBox, Joy, once the
 //    cesspit is known). Its command winds it: it plays for a day (it says how long is left), and every colonist awake
 //    within seven steps hears it ("a music box playing", +2), and if anyone in the colony has sung with the diva
 //    (PitLog.duet), it plays her song instead ("heard the diva's song", +3).
@@ -64,7 +64,7 @@ namespace OpenSeas
         public const string TimerDef = "OS_PitTickTimer";
         public const string CogDef = "OS_PitCog", MusicBoxDef = "OS_PitMusicBox";
 
-        // a tick crab timer, and perhaps the grandfather's watch, at the sushi bar (round 666)
+        // a tick firefly timer, and perhaps the grandfather's watch, at the sushi bar (round 666)
         public static float OnTime(Building_SushiBar bar, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
@@ -220,7 +220,7 @@ namespace OpenSeas
 
         public const string PendulumDef = "Fish_Pit_PendulumRay", RatchetDef = "Fish_Pit_RatchetShark";
 
-        // by day the pendulum ray swings and a diver under it is mesmerised; at night the ratchet shark clicks (round 665)
+        // by day the pendulum sea lily swings and a diver under it is mesmerised; at night the ratchet mantis clicks (round 665)
         static void Pendulum(Map map, PitMapMemory mem)
         {
             bool night = PitBiomes.NightNow();
@@ -249,11 +249,11 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = 1f;
                 PitThoughts.Give(p, "OS_PitThought_Pendulum");
                 MoteMaker.ThrowText(p.DrawPos, map, "*wakes with a start*", 3f);
-                Messages.Message(p.LabelShort + " has been standing under a pendulum ray, watching it swing, side to side, side to side, and has slept on their feet for what felt like a second. They are wide awake and fully rested. They are not sure where the hour went.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has been standing under a pendulum sea lily, watching it swing, side to side, side to side, and has slept on their feet for what felt like a second. They are wide awake and fully rested. They are not sure where the hour went.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // on the hour at night, the cuckoo eels
+        // on the hour at night, the cuckoo toadfish
         static void Cuckoos(Map map, PitMapMemory mem)
         {
             if (!PitBiomes.NightNow()) return;
@@ -383,7 +383,7 @@ namespace OpenSeas
         }
     }
 
-    // a music box of cogs and a tick crab's shell, wound to play for a day (round 668)
+    // a music box of cogs and a tick firefly's shell, wound to play for a day (round 668)
     public class Building_PitMusicBox : Building
     {
         public const int Plays = 60000;

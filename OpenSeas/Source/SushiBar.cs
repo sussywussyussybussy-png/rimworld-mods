@@ -13135,8 +13135,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the star at the bar: " + e, 81224047); }
             try { stars += PitStage.Footlit(this, ref why); }        // FOOTLIGHTS AT THE BAR (PitStage.cs, round 658)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] footlights at the bar: " + e, 81224051); }
-            try { stars += PitClock.OnTime(this, ref why); }        // A TICK CRAB TIMER AT THE BAR (PitClock.cs, round 666)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a tick crab timer at the bar: " + e, 81224059); }
+            try { stars += PitClock.OnTime(this, ref why); }        // A TICK FIREFLY TIMER AT THE BAR (PitClock.cs, round 666)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a tick firefly timer at the bar: " + e, 81224059); }
             try { stars += PitStars.Dining(this, ref why); }        // DINING UNDER THE DROWNED STARS (PitStars.cs, round 675)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned stars at the bar: " + e, 81224066); }
             try { stars += PitNursery.Nightlit(this, ref why); }        // NIGHTLIGHTS AT THE BAR (PitNursery.cs, round 684)

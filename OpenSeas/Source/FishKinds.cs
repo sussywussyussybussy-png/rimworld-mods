@@ -462,12 +462,12 @@ namespace OpenSeas
                 case "Fish_Pit_Understudy": return T(1.1f, 1.9f, 3.3f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A greasepainted grey shark that hunts divers on the drowned theatre's stage by night.");
                 case "Fish_Pit_FootlightSnail": return T(0.1f, 0.4f, 0.3f, 1, 4, false, 0f, 1f, FishGrade.Blade, "A snail with a glowing amber shell that lights the drowned theatre's stage from below at night.");
                 case "Fish_Pit_Diva": return T(2.4f, 3.6f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great powder-pale whale that very rarely sings in the drowned theatre.");
-                case "Fish_Pit_Cogfish": return T(0.1f, 0.45f, 1.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A rivet-spotted brass fish that circles the drowned clockworks' wheels by day.");
-                case "Fish_Pit_TickCrab": return T(0.1f, 0.4f, 1.0f, 2, 5, false, 0.1f, 2f, FishGrade.Blade, "A brass crab that clicks its claws once a second in the drowned clockworks by day.");
-                case "Fish_Pit_PendulumRay": return T(0.8f, 1.6f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A bronze ray that swings under the drowned clockworks' pendulum by day.");
-                case "Fish_Pit_CuckooEel": return T(0.3f, 0.9f, 1.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A red-striped pale eel that pops out of the drowned clockworks' little doors on the hour at night.");
-                case "Fish_Pit_RatchetShark": return T(1.1f, 1.9f, 3.3f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A steel-blue shark that hunts divers in the drowned clockworks at night.");
-                case "Fish_Pit_HourglassSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A pale sand-shelled snail, in the drowned clockworks at night.");
+                case "Fish_Pit_Cogfish": return T(0.1f, 0.45f, 0.4f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A cog-toothed brass limpet that grazes the drowned clockworks' wheels in circles by day.");
+                case "Fish_Pit_TickCrab": return T(0.1f, 0.4f, 1.0f, 2, 5, false, 0f, 1f, FishGrade.Blade, "A seed-sized sea firefly in a brass shell that snaps shut once a second, in the drowned clockworks.");
+                case "Fish_Pit_PendulumRay": return T(0.8f, 1.6f, 0.4f, 1, 2, false, 0f, 2f, FishGrade.Harpoon, "A great bronze sea lily that hangs from the drowned clockworks' pendulum and swings with it.");
+                case "Fish_Pit_CuckooEel": return T(0.3f, 0.9f, 0.9f, 1, 3, false, 0.2f, 3f, FishGrade.Blade, "A squat red-barred toadfish that pops out of the drowned clockworks' little doors on the hour and hoots.");
+                case "Fish_Pit_RatchetShark": return T(1.1f, 1.9f, 2.8f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A diver-long mantis shrimp, steel-blue, that hunts divers in the drowned clockworks at night.");
+                case "Fish_Pit_HourglassSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A pale peanut worm pinched like an hourglass and full of sand, in the drowned clockworks at night.");
                 case "Fish_Pit_Grandfather": return T(2.2f, 3.4f, 0.4f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A vast wood-shelled turtle marked like a clock face, very rarely in the drowned clockworks.");
                 case "Fish_Pit_Lensfish": return T(0.1f, 0.45f, 1.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A pale, nearly clear fish that looks through the drowned observatory's lenses by day.");
                 case "Fish_Pit_OrreryCrab": return T(0.2f, 0.6f, 1.0f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A dark blue crab with little coloured planets set in its back, in the drowned observatory by day.");

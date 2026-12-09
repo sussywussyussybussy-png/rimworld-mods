@@ -1230,7 +1230,7 @@
     <stages>
       <li>
         <label>slept under the pendulum</label>
-        <description>I was watching a ray swing under the big pendulum, side to side, side to side, and then I was waking up, and I felt like I had slept for a week. Somebody tells me it was an hour. I feel marvellous.</description>
+        <description>I was watching a sea lily swing under the big pendulum, side to side, side to side, and then I was waking up, and I felt like I had slept for a week. Somebody tells me it was an hour. I feel marvellous.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -4614,7 +4614,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHourglass</defName>
     <label>great hourglass</label>
-    <description>An hourglass taller than a colonist, in a frame of brass, filled with the pale sand from inside the drowned clockworks' hourglass snails. The sand runs through it far too slowly.\n\nTurn it over and the last hour unhappens for every colonist on the map: every wound less than an hour old is gone. Then the sand must run through for fifteen days before it can be turned again.</description>
+    <description>An hourglass taller than a colonist, in a frame of brass, filled with the pale sand from inside the drowned clockworks' hourglass peanut worms. The sand runs through it far too slowly.\n\nTurn it over and the last hour unhappens for every colonist on the map: every wound less than an hour old is gone. Then the sand must run through for fifteen days before it can be turned again.</description>
     <thingClass>OpenSeas.Building_PitHourglass</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHourglass</texPath>
@@ -4649,7 +4649,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitMusicBox</defName>
     <label>cog music box</label>
-    <description>A little wooden box with its lid up, and inside, a brass cylinder pricked all over, turned by cogs from the drowned clockworks' cogfish and kept in time by a tick crab's shell. On top, a tiny brass fish turns round and round.\n\nWound, it plays for a day, and everyone awake nearby hears it. If anyone in the colony has sung with the diva, it plays her song.</description>
+    <description>A little wooden box with its lid up, and inside, a brass cylinder pricked all over, turned by cogs from the drowned clockworks' cog limpets and kept in time by a tick firefly's shell. On top, a tiny brass limpet goes round and round.\n\nWound, it plays for a day, and everyone awake nearby hears it. If anyone in the colony has sung with the diva, it plays her song.</description>
     <thingClass>OpenSeas.Building_PitMusicBox</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitMusicBox</texPath>
@@ -9333,8 +9333,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Cogfish</defName>
-    <label>cogfish</label>
-    <description>A flat brass-coloured fish dotted all over with dark spots like rivet-heads, that swims in slow circles about the drowned clockworks' wheels by day, always the same way, always at the same speed.\n\nFound nowhere but the cesspit. Firm and faintly metallic; it keeps very good time in the pan. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <label>cog limpet</label>
+    <description>A brass-coloured limpet whose ribbed shell is toothed all round its rim like a cog, that grazes the drowned clockworks' great wheels by day in slow circles, always the same way, always at the same speed, and is back on its own scar on the wheel on the hour, every hour. Touch it and it clamps down flat and is part of the wheel.\n\nFound nowhere but the cesspit. Firm and faintly metallic; it keeps very good time in the pan. Found nowhere but the drowned clockworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cogfish</texPath>
     </graphicData>
@@ -9345,8 +9345,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TickCrab</defName>
-    <label>tick crab</label>
-    <description>A small brass-shelled crab that clicks its claws together once a second, exactly, all day, in the drowned clockworks. Hundreds of them, all in time.\n\nFound nowhere but the cesspit. Sweet, with a little bite; it goes on clicking a while. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <label>tick firefly</label>
+    <description>A sea firefly no bigger than a seed, in a two-halved brass shell that it snaps shut once a second, exactly, with a click and a blink of blue light, all day, in the drowned clockworks. Hundreds of them, all in time. Frighten one and it lets go all its light at once, in your eyes.\n\nFound nowhere but the cesspit. Sweet, with a little bite; it goes on blinking a while. Found nowhere but the drowned clockworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TickCrab</texPath>
     </graphicData>
@@ -9357,8 +9357,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PendulumRay</defName>
-    <label>pendulum ray</label>
-    <description>A broad bronze ray that hangs under the drowned clockworks' great pendulum by day and swings with it, side to side, side to side, never a moment out.\n\nFound nowhere but the cesspit. Rich and even; cook it for exactly as long as it says. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <label>pendulum sea lily</label>
+    <description>A great bronze sea lily that grows upside down from the drowned clockworks' great pendulum by day, its long jointed stalk swinging with it, side to side, side to side, its feathered arms streaming out behind, never a moment out. Take hold of it and it lets an arm go and rows away slowly on the rest.\n\nFound nowhere but the cesspit. Rich and even; cook it for exactly as long as it says. Found nowhere but the drowned clockworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PendulumRay</texPath>
     </graphicData>
@@ -9369,8 +9369,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CuckooEel</defName>
-    <label>cuckoo eel</label>
-    <description>A small pale eel with red stripes down its length that lives behind the little doors in the drowned clockworks' walls at night, and pops out of them on the hour, every hour, and calls.\n\nFound nowhere but the cesspit. Light and sweet; it is surprised to be cooked. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <label>cuckoo toadfish</label>
+    <description>A squat, broad-headed toadfish, barred red on pale, its chin hung with little fleshy tassels, that lives behind the little doors in the drowned clockworks' walls and at night pops out of them on the hour, every hour, and calls: a hollow two-note hoot from somewhere inside it. Its back fin is three hollow spines; take hold of it and they go in.\n\nFound nowhere but the cesspit. Light and sweet; it is surprised to be cooked. Found nowhere but the drowned clockworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CuckooEel</texPath>
     </graphicData>
@@ -9381,8 +9381,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RatchetShark</defName>
-    <label>ratchet shark</label>
-    <description>A steel-blue shark, tightly wound, that hunts the drowned clockworks at night, moving in jerks, click, click, click, never back. It hunts divers.\n\nFound nowhere but the cesspit. Tight, springy meat; slice it thin. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <label>ratchet mantis</label>
+    <description>A mantis shrimp the length of a diver, steel-blue and banded, its two clubbed forelimbs folded under it and cocked like springs, that hunts the drowned clockworks at night, moving in jerks, click, click, click, winding itself tighter at every step, never back. It hunts divers, and when it lets go the blow is faster than the eye, and leaves them numb.\n\nFound nowhere but the cesspit. Tight, springy meat; slice it thin. Found nowhere but the drowned clockworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RatchetShark</texPath>
     </graphicData>
@@ -9393,8 +9393,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HourglassSnail</defName>
-    <label>hourglass snail</label>
-    <description>A snail with a pale sand-coloured shell, the colour of the sand in an hourglass, that crawls the drowned clockworks' floor at night so slowly that it seems not to move at all, and then is somewhere else.\n\nFound nowhere but the cesspit. Rich and slow; it takes its time going down. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <label>hourglass peanut worm</label>
+    <description>A fat, pale, sand-coloured peanut worm, pinched in at the middle like an hourglass, that crawls the drowned clockworks' floor at night so slowly that it seems not to move at all, and then is somewhere else. It is full of fine pale sand, and you can see it running from one half to the other. Cut it, and the cut closes, as if the hour had never happened.\n\nFound nowhere but the cesspit. Rich and slow; it takes its time going down. Found nowhere but the drowned clockworks, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HourglassSnail</texPath>
     </graphicData>
@@ -14806,7 +14806,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitHourglassSand</defName>
     <label>hourglass sand</label>
-    <description>A pinch of fine pale sand from inside an hourglass snail's shell, from the drowned clockworks, wrapped in a twist of waxed paper. It runs through the fingers far too slowly.\n\nA wounded colonist can pour it out, anywhere, and the last hour unhappens for them: every wound less than an hour old is simply gone. Older wounds and scars stay.</description>
+    <description>A pinch of fine pale sand from inside an hourglass peanut worm, from the drowned clockworks, wrapped in a twist of waxed paper. It runs through the fingers far too slowly.\n\nA wounded colonist can pour it out, anywhere, and the last hour unhappens for them: every wound less than an hour old is simply gone. Older wounds and scars stay.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHourglassSand</texPath>
@@ -14836,11 +14836,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
-  <!-- round 666: a tick crab's shell, a kitchen timer (PitKeepsakes, PitClock) -->
+  <!-- round 666: a tick firefly's shell, a kitchen timer (PitKeepsakes, PitClock) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitTickTimer</defName>
-    <label>tick crab timer</label>
-    <description>The empty brass-coloured shell of a tick crab from the drowned clockworks, which goes on clicking, once a second, exactly, with nothing inside it at all. Cooks love them.\n\nOne in reach of a sushi bar and every dish comes out exactly on time. With the grandfather's watch there too, still going, better still.</description>
+    <label>tick firefly timer</label>
+    <description>The empty two-halved brass shell of a tick firefly from the drowned clockworks, which goes on snapping shut, once a second, exactly, with a click and a faint blue blink, with nothing inside it at all. Cooks love them.\n\nOne in reach of a sushi bar and every dish comes out exactly on time. With the grandfather's watch there too, still going, better still.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitTickTimer</texPath>
@@ -14859,11 +14859,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
-  <!-- round 668: a cogfish's brass cogs (PitKeepsakes, PitClock) -->
+  <!-- round 668: a cog limpet's brass cogs (PitKeepsakes, PitClock) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitCog</defName>
     <label>brass cog</label>
-    <description>A little brass cog, its teeth worn bright, that came away from a cogfish from the drowned clockworks when it was cleaned. Nobody can say whether it grew there or the fish swallowed it.\n\nSix of them, a tick crab timer and some wood make a music box.</description>
+    <description>A little brass cog, its teeth worn bright, that came away from the toothed rim of a cog limpet's shell from the drowned clockworks when it was cleaned. Nobody can say whether it grew there or the limpet grew round it.\n\nSix of them, a tick firefly timer and some wood make a music box.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitCog</texPath>

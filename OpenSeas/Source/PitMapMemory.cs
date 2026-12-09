@@ -47,7 +47,7 @@ namespace OpenSeas
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
         public int wound, strikes, cuckooHour = -1, unwound, unwinds;                        // the drowned clockworks (round 660)
         public bool toldWinding, grandfatherGave;
-        public Dictionary<int, int> swung = new Dictionary<int, int>();      // diver -> looks under a pendulum ray (round 665)
+        public Dictionary<int, int> swung = new Dictionary<int, int>();      // diver -> looks under a pendulum sea lily (round 665)
         public List<int> mesmerised = new List<int>();
         public Dictionary<int, int> gazing = new Dictionary<int, int>();     // the drowned observatory (round 670): diver -> looks at a telescope
         public List<int> charting = new List<int>();

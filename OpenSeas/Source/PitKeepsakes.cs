@@ -40,11 +40,11 @@ namespace OpenSeas
                 // round 642: the soapfish's lather and the loofah star's skin, dried: bath salts
                 case "Fish_Pit_Soapfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 3); break;
                 case "Fish_Pit_LoofahCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 2); break;
-                // round 668: the cogfish's brass teeth, which come away as cogs
+                // round 668: the cog limpet's brass shell-teeth, which come away as cogs
                 case "Fish_Pit_Cogfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.CogDef), 2); break;
-                // round 666: the tick crab's shell, still clicking once a second
+                // round 666: the tick firefly's shell, still clicking once a second
                 case "Fish_Pit_TickCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.TimerDef), 1); break;
-                // round 663: the pale sand in the hourglass snail's shell
+                // round 663: the pale sand inside the hourglass peanut worm
                 case "Fish_Pit_HourglassSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.SandDef), 2); break;
                 // round 661: the gold pocket watch the grandfather swallowed long ago, still going
                 // round 673: the astronomer's eye, a great grey lens; with steel, a star lamp

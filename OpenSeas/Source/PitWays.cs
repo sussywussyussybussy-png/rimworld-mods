@@ -85,6 +85,13 @@ namespace OpenSeas
             { "Fish_Pit_SteamEel", Shy },                    // a lungfish that slips back into the pipes
             { "Fish_Pit_ScaldShark", Scald },                // a barracuda whose bite scalds
             { "Fish_Pit_PlugSnail", ShellUp },               // a sea squirt that clenches tight
+            // the drowned clockworks (redesign 6)
+            { "Fish_Pit_Cogfish", ShellUp },                 // a limpet clamps flat to the wheel
+            { "Fish_Pit_TickCrab", Dazzle },                 // a sea firefly lets go all its light
+            { "Fish_Pit_PendulumRay", Shed },                // a sea lily lets an arm go
+            { "Fish_Pit_CuckooEel", Spines },                // a toadfish's hollow back spines
+            { "Fish_Pit_RatchetShark", Numb },               // a mantis shrimp's blow
+            { "Fish_Pit_HourglassSnail", Mend },             // a peanut worm's cut closes
         };
 
         public static int Of(Thing t)

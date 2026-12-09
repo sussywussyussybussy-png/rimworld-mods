@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 37 of 627.
+Done: 44 of 627.
 
 ### bonyfish (75)
 
@@ -78,7 +78,7 @@ Done: 37 of 627.
 - [x] Fish_Pit_Tagfish (redesigned)
 - [ ] Fish_Pit_Soapfish
 - [ ] Fish_Pit_Usherfish
-- [ ] Fish_Pit_Cogfish
+- [x] Fish_Pit_Cogfish (redesigned)
 - [ ] Fish_Pit_Lensfish
 - [ ] Fish_Pit_CradleFry
 - [ ] Fish_Pit_Stampfish
@@ -267,7 +267,7 @@ Done: 37 of 627.
 - [ ] Fish_Pit_RopeEel
 - [x] Fish_Pit_SockEel (redesigned)
 - [x] Fish_Pit_SteamEel (redesigned)
-- [ ] Fish_Pit_CuckooEel
+- [x] Fish_Pit_CuckooEel (redesigned)
 - [ ] Fish_Pit_CometEel
 - [ ] Fish_Pit_LullabyEel
 - [ ] Fish_Pit_SealingWaxEel
@@ -302,7 +302,7 @@ Done: 37 of 627.
 - [x] Fish_Pit_ClerkCrab (redesigned)
 - [x] Fish_Pit_LoofahCrab (redesigned)
 - [ ] Fish_Pit_PromptCrab
-- [ ] Fish_Pit_TickCrab
+- [x] Fish_Pit_TickCrab (redesigned)
 - [ ] Fish_Pit_OrreryCrab
 - [ ] Fish_Pit_RattleCrab
 - [ ] Fish_Pit_FrankingCrab
@@ -359,7 +359,7 @@ Done: 37 of 627.
 - [x] Fish_Pit_WatchSnail (redesigned)
 - [x] Fish_Pit_PlugSnail (redesigned)
 - [ ] Fish_Pit_FootlightSnail
-- [ ] Fish_Pit_HourglassSnail
+- [x] Fish_Pit_HourglassSnail (redesigned)
 - [ ] Fish_Pit_MoonSnail
 - [ ] Fish_Pit_NightlightSnail
 - [ ] Fish_Pit_InkwellSnail
@@ -490,7 +490,7 @@ Done: 37 of 627.
 - [x] Fish_Pit_RoseRay (redesigned)
 - [ ] Fish_Pit_CuratorRay
 - [x] Fish_Pit_TowelRay (redesigned)
-- [ ] Fish_Pit_PendulumRay
+- [x] Fish_Pit_PendulumRay (redesigned)
 - [ ] Fish_Pit_ChartRay
 - [ ] Fish_Pit_EnvelopeRay
 - [ ] Fish_Pit_DodgemRay
@@ -551,7 +551,7 @@ Done: 37 of 627.
 - [ ] Fish_Pit_Archelon
 - [ ] Fish_Pit_StockpotTurtle
 - [ ] Fish_Pit_PennyTurtle
-- [ ] Fish_Pit_Grandfather
+- [x] Fish_Pit_Grandfather
 - [ ] Fish_Pit_Postmaster
 
 ### mola (5)
@@ -630,7 +630,7 @@ Done: 37 of 627.
 - [x] Fish_Pit_NightPorter (redesigned)
 - [x] Fish_Pit_ScaldShark (redesigned)
 - [ ] Fish_Pit_Understudy
-- [ ] Fish_Pit_RatchetShark
+- [x] Fish_Pit_RatchetShark (redesigned)
 - [ ] Fish_Pit_EclipseShark
 - [ ] Fish_Pit_BogeyShark
 - [ ] Fish_Pit_DeadLetterShark

@@ -1235,3 +1235,224 @@ def bath_hippo(p, side):
             p.dot(s * 0.08, 0.74, 0.02, OL)
             for k in range(3): p.dot(s * (0.12 + k * 0.03), 0.66, 0.008, whisk)
 make('Fish_Pit_BathMatron', bath_hippo, 0.5)
+
+# ------------------------------------------------------------------ redesign 6 (9 Dec): the drowned clockworks
+def cog_limpet(p, side):
+    # a limpet: a low brass cone, ribbed from the point to the rim, the rim cut into square teeth like a cog
+    brass, rib, rim_c = C('c8a04a'), C('a07c30'), C('e0c070')
+    cog = lambda a: 1.0 + (0.09 if math.sin(14 * a) > 0 else 0.0)
+    if side:
+        cone = [(-0.58, 0.12)] + path(lambda u: (-0.58 + 1.16 * u, 0.12 - 0.42 * math.sin(u * math.pi) ** 0.8 * (1 - 0.25 * u)), 40)[1:-1] + [(0.58, 0.12)]
+        def deco(d, p):
+            for k in range(-4, 5): p.line([(-0.12, -0.27), (k * 0.13, 0.1)], rib, 6, d)
+        p.part(cone, brass, deco, rim=0.04)
+        band = [(-0.62, 0.1), (0.62, 0.1), (0.62, 0.19), (-0.62, 0.19)]
+        p.part(band, rim_c, lambda d, p: [p.line([(x, 0.1), (x, 0.19)], rib, 6, d) for x in [-0.55 + i * 0.1 for i in range(12)]], rim=0.04)
+        p.dot(-0.12, -0.28, 0.035, lit(brass, 0.3))
+    else:
+        def deco(d, p):
+            for k in range(18):
+                a = k * 2 * math.pi / 18
+                p.line([(-0.05, -0.08), (-0.05 + 0.5 * math.cos(a), -0.08 + 0.5 * math.sin(a))], rib, 6, d)
+            p.line(ell(-0.03, -0.05, 0.32, 0.32, 0, 48) + [(0.29, -0.05)], rib, 4, d)
+        p.part(ell(0, 0, 0.62, 0.62, 0, 140, bump=cog), rim_c, rim=0.04)
+        p.part(ell(0, 0, 0.53, 0.53, 0, 80), brass, deco, rim=0.04)
+        p.dot(-0.05, -0.08, 0.05, lit(brass, 0.3))
+make('Fish_Pit_Cogfish', cog_limpet)
+
+def tick_firefly(p, side):
+    # a sea firefly (an ostracod): a bean of a two-halved brass shell, the hinge along the top, a notch at the front
+    # where two feathery antennae row out; one dark eye inside; a blink of blue light
+    shell, seam, ant, glow = C('d4ac58'), C('9c7a34'), C('8a6a3a'), C('6ad8ff', 110)
+    if side:
+        for r, a in ((0.42, 50), (0.3, 80)): p.dot(-0.05, 0.02, r, C('6ad8ff', a))
+        for a in (-0.5, -0.2):
+            sp = path(lambda u: (0.42 + 0.3 * u, 0.04 + a * 0.5 * u + 0.08 * u * u), 10)
+            p.line(sp, ant, 5)
+            for x, y in sp[3::2]: p.line([(x, y), (x + 0.03, y + 0.07)], ant, 3)
+        shape = ell(0, 0, 0.48, 0.32, 0, 90, bump=lambda a: 1 - (0.25 * math.exp(-((a - 0.15) ** 2) / 0.02)))
+        def deco(d, p):
+            p.line(path(lambda u: (-0.42 + 0.8 * u, -0.25 + 0.06 * math.sin(u * math.pi)), 20), seam, 5, d)
+            p.line(ell(-0.05, 0.02, 0.3, 0.2, 0, 40, 2.4, 4.0), lit(shell, 0.35), 7, d)
+        p.part(shape, shell, deco, rim=0.04)
+        p.dot(0.3, -0.06, 0.05, C('1a2030'))
+        p.dot(0.31, -0.07, 0.015, C('bff4ff'))
+    else:
+        for r, a in ((0.4, 50), (0.28, 80)): p.dot(0, -0.03, r, C('6ad8ff', a))
+        for s in (-1, 1):
+            sp = path(lambda u: (s * (0.06 + 0.3 * u), 0.4 + 0.25 * u - 0.1 * u * u), 10)
+            p.line(sp, ant, 5)
+            for x, y in sp[3::2]: p.line([(x, y), (x + s * 0.06, y + 0.02)], ant, 3)
+        p.part(ell(0, 0, 0.28, 0.46, 0, 80), shell, lambda d, p: p.line([(0, -0.46), (0, 0.46)], seam, 5, d), rim=0.04)
+        p.dot(0, 0.3, 0.05, C('1a2030'))
+make('Fish_Pit_TickCrab', tick_firefly)
+
+def pendulum_sea_lily(p, side):
+    # a sea lily (a crinoid): a small bronze cup, a long jointed stalk trailing behind it, and ten feathered arms
+    # streaming out round it as it swings
+    stalk, cup, arm, pin = C('8a5c30'), C('b07840'), C('c88c50'), C('e0b078')
+    def feather(sp, w=5):
+        # the arm as one soft feather: a pale fringe drawn as a wide tapered band, the arm down its middle
+        p.part(tube(sp, taper(len(sp), 0.06, 0.02)), pin, lambda d, p: [p.line([sp[i], sp[i + 1]], lit(pin, 0.2), 2, d) for i in range(0, len(sp) - 1, 2)], rim=0.03)
+        p.part(tube(sp, taper(len(sp), 0.022, 0.008)), arm, ol=False, rim=0.03)
+    if side:
+        st = path(lambda u: (0.25 - 1.05 * u, 0.06 * math.sin(u * math.pi * 1.5)), 30)
+        p.part(tube(st, taper(30, 0.035, 0.025)), stalk, lambda d, p: [p.line([(x, y - 0.035), (x, y + 0.035)], dim(stalk, 0.3), 3, d) for x, y in st[1::2]], rim=0.04)
+        for k, a in enumerate([-1.3, -0.75, -0.2, 0.35, 0.9, 1.4]):
+            feather(path(lambda u: (0.32 + 0.55 * u * math.cos(a * 0.8) - 0.12 * u * u, 0.55 * u * math.sin(a * 0.8) + 0.1 * u * u * (1 if a > 0 else -0.5)), 12))
+        p.part(ell(0.3, 0.0, 0.1, 0.12), cup, lambda d, p: [p.line([(0.22 + 0.04 * i, -0.1), (0.22 + 0.04 * i, 0.1)], dim(cup, 0.25), 3, d) for i in range(4)], rim=0.04)
+    else:
+        st = path(lambda u: (0.05 * math.sin(u * math.pi * 1.5), 0.25 - 1.05 * u), 30)
+        p.part(tube(st, taper(30, 0.035, 0.025)), stalk, lambda d, p: [p.line([(x - 0.035, y), (x + 0.035, y)], dim(stalk, 0.3), 3, d) for x, y in st[1::2]], rim=0.04)
+        for k in range(10):
+            a = math.pi / 2 + (k - 4.5) * 0.62
+            feather(path(lambda u: (0.6 * u * math.cos(a) + 0.08 * u * u * math.sin(a), 0.3 + 0.55 * u * math.sin(a) - 0.08 * u * u * math.cos(a)), 12))
+        p.part(ell(0, 0.3, 0.12, 0.12, bump=lambda a: 1 + 0.12 * math.cos(5 * a)), cup, rim=0.04)
+        p.dot(0, 0.3, 0.04, dim(cup, 0.3))
+make('Fish_Pit_PendulumRay', pendulum_sea_lily, 0.6)
+
+def cuckoo_toadfish(p, side):
+    # a toadfish: a broad flat head with a wide frowning mouth and eyes on top, fleshy tassels round the chin, a short
+    # first dorsal of three hollow spines, a long soft second dorsal and anal fin, big round pectorals, a round tail;
+    # pale, barred red
+    skin, bar, fin, tassel = C('ecdcc4'), C('c04838'), C('d8a088'), C('e8c0a8')
+    B = Body(-0.68, 0.72, lambda t: 0.03 + 0.2 * blob(t, 0.8, 0.45, 1.3), lambda t: 0.03 + 0.17 * blob(t, 0.78, 0.45, 1.3),
+             lambda t: 0.03 + 0.24 * blob(t, 0.82, 0.5, 0.9))
+    caudal(p, side, B, 'round', fin, 0.75)
+    dorsal(p, side, B, 0.12, 0.6, 0.11, fin, 'low', spines=dim(fin, 0.3))
+    dorsal(p, side, B, 0.12, 0.5, 0.1, fin, 'low', where='bot')
+    if side:
+        M = B.M(True)
+        for k in range(3):
+            x, y = M(0.66 + k * 0.05, -1)
+            p.part(tube([(x, y + 0.02), (x - 0.03, y - 0.13 + k * 0.02)], [0.02, 0.008]), C('9a3a2e'), rim=0.03)
+    side_fin(p, side, B, 0.72, 0.2, fin)
+    def deco(d, p):
+        M = B.M(side)
+        for t in (0.15, 0.32, 0.5, 0.68):
+            if side: p.line([M(t, -0.95), M(t - 0.04, 0.4)], bar, 12, d)
+            else:
+                for s in (-1, 1): p.line([M(t, s * 0.95), M(t - 0.03, s * 0.25)], bar, 10, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco, rim=0.04)
+    if side:
+        p.line(path(lambda u: (0.56 + 0.17 * u, 0.04 - 0.03 * math.sin(u * math.pi)), 10), C('6a2a22'), 5)
+        for k in range(4): p.part(tube([(0.5 + k * 0.06, 0.1), (0.48 + k * 0.06, 0.17)], [0.018, 0.01]), tassel, rim=0.03)
+        p.eye(0.6, -0.1, 0.03)
+    else:
+        for s in (-1, 1):
+            p.eye(s * 0.08, 0.56, 0.028)
+            for k in range(3): p.part(tube([(s * (0.18 + k * 0.03), 0.6 - k * 0.07), (s * (0.26 + k * 0.03), 0.62 - k * 0.07)], [0.015, 0.008]), tassel, rim=0.03)
+make('Fish_Pit_CuckooEel', cuckoo_toadfish)
+
+class Shrunk(object):
+    # draws through another picture, every point scaled toward the middle
+    def __init__(self, p, k): self.p, self.k = p, k
+    def _s(self, pts): return [(x * self.k, y * self.k) for x, y in pts]
+    def part(self, pts, col, deco=None, **kw): return self.p.part(self._s(pts), col, deco and (lambda d, q: deco(d, Shrunk(q, self.k))), **kw)
+    def line(self, pts, col, w, d=None): return self.p.line(self._s(pts), col, w, d)
+    def dot(self, x, y, r, col, d=None, ol=None): return self.p.dot(x * self.k, y * self.k, r * self.k, col, d, ol)
+    def eye(self, x, y, r, *a): return self.p.eye(x * self.k, y * self.k, r * self.k, *a)
+    def shine(self, x, y, r, col): return self.p.shine(x * self.k, y * self.k, r * self.k, col)
+
+def ratchet_mantis(p, side):
+    # a mantis shrimp: a long banded body of overlapping plates ending in a spread tail fan, a hinged head with two eyes
+    # on stalks, two clubbed forelimbs folded under the front like cocked springs; no walking legs; steel-blue
+    steel, band, club, eye = C('4a6c94'), C('2e4664'), C('8ab0d8'), C('3ac0a0')
+    p = Shrunk(p, 0.86)
+    if side:
+        sp = path(lambda u: (-0.62 + 1.2 * u, 0.03 * math.sin(u * math.pi)), 30)
+        rr = [0.1 + 0.03 * math.sin(u * math.pi * 0.9) for u in [i / 29.0 for i in range(30)]]
+        p.part([(-0.6, -0.02), (-0.9, -0.2), (-0.95, -0.05), (-0.95, 0.08), (-0.9, 0.2), (-0.6, 0.04)], club, lambda d, p: [p.line([(-0.62, 0.01), (-0.92, y)], dim(club, 0.25), 3, d) for y in (-0.15, -0.05, 0.05, 0.15)], rim=0.04)
+        p.part(tube(sp, rr), steel, lambda d, p: [p.line([(x, y - 0.14), (x + 0.02, y + 0.14)], band, 8, d) for x, y in sp[2:-6:3]], rim=0.04)
+        p.part(ell(0.6, -0.01, 0.12, 0.1), steel, rim=0.04)
+        for k, dx in enumerate((0.0, 0.05)):
+            p.part(tube([(0.62 + dx, -0.08), (0.66 + dx, -0.22)], [0.018, 0.015]), steel, rim=0.03)
+            p.part(ell(0.66 + dx, -0.25, 0.04, 0.03, 0.3), eye, rim=0.03)
+            p.line([(0.65 + dx, -0.25), (0.68 + dx, -0.25)], OL, 3)
+        p.part([(0.68, 0.0), (0.84, -0.05), (0.82, 0.03)], club, rim=0.03)
+        p.part(tube([(0.5, 0.1), (0.36, 0.2), (0.56, 0.22)], [0.04, 0.035, 0.03]), club, rim=0.04)
+        p.part(ell(0.6, 0.21, 0.05, 0.04), lit(club, 0.2), rim=0.04)
+    else:
+        sp = path(lambda u: (0.0, -0.62 + 1.2 * u), 30)
+        rr = [0.12 + 0.03 * math.sin(u * math.pi * 0.9) for u in [i / 29.0 for i in range(30)]]
+        p.part([(-0.04, -0.6), (-0.24, -0.88), (-0.08, -0.94), (0.08, -0.94), (0.24, -0.88), (0.04, -0.6)], club, lambda d, p: [p.line([(0, -0.62), (x, -0.92)], dim(club, 0.25), 3, d) for x in (-0.15, -0.05, 0.05, 0.15)], rim=0.04)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.1, 0.42), (s * 0.22, 0.3), (s * 0.2, 0.5)], [0.04, 0.035, 0.03]), club, rim=0.04)
+            p.part(ell(s * 0.2, 0.52, 0.04, 0.05), lit(club, 0.2), rim=0.04)
+        p.part(tube(sp, rr), steel, lambda d, p: [p.line([(x - 0.14, y), (x + 0.14, y + 0.02)], band, 8, d) for x, y in sp[2:-6:3]], rim=0.04)
+        p.part(ell(0, 0.6, 0.12, 0.12), steel, rim=0.04)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.05, 0.66), (s * 0.12, 0.78)], [0.018, 0.015]), steel, rim=0.03)
+            p.part(ell(s * 0.13, 0.81, 0.035, 0.045, s * 0.3), eye, rim=0.03)
+        p.part([(-0.06, 0.7), (0, 0.86), (0.06, 0.7)], club, rim=0.03)
+make('Fish_Pit_RatchetShark', ratchet_mantis, 0.6)
+
+def hourglass_peanut_worm(p, side):
+    # a peanut worm: a fat pale body pinched in the middle like an hourglass, sand showing through it, a thin
+    # proboscis out in front with a little crown of tentacles at its tip
+    skin, sand, prob, crown = C('eadcb8', 225), C('c8a864'), C('dcc8a0'), C('f0e0c0')
+    rnd = __import__('random').Random(181)
+    def body(ax):
+        f = (lambda x, y: (x, y)) if ax else (lambda x, y: (y, x))
+        prb = [f(0.38 + 0.4 * u, 0.02 * math.sin(u * 6)) for u in [i / 11.0 for i in range(12)]]
+        p.part(tube(prb, taper(12, 0.05, 0.03)), prob, lambda d, p: [p.line([(x - 0.03, y), (x + 0.03, y)] if not ax else [(x, y - 0.03), (x, y + 0.03)], dim(prob, 0.15), 3, d) for x, y in prb[1::2]], rim=0.04)
+        tx, ty = prb[-1]
+        for k in range(7):
+            a = -1.2 + k * 0.4
+            dx, dy = 0.08 * math.cos(a), 0.08 * math.sin(a)
+            p.part(tube([(tx, ty), (tx + (dx if ax else dy), ty + (dy if ax else dx))], [0.012, 0.008]), crown, rim=0.025)
+        grains = [f(rnd.uniform(-0.55, -0.15), rnd.uniform(-0.12, 0.16)) for i in range(40)] + [f(rnd.uniform(0.05, 0.35), rnd.uniform(0.05, 0.16)) for i in range(16)] + [f(rnd.uniform(-0.12, 0.02), rnd.uniform(-0.02, 0.05)) for i in range(5)]
+        def deco(d, p):
+            for x, y in grains: p.dot(x, y, 0.018, sand, d)
+            for k in range(-5, 5):
+                x = k * 0.09
+                p.line([f(x, -0.2), f(x + 0.02, 0.2)], dim(skin, 0.08), 3, d)
+        merged(p, [
+            lambda e: [f(x, y) for x, y in ell(-0.35, 0.0, 0.3 - e, 0.24 - e, 0, 64)],
+            lambda e: [f(x, y) for x, y in ell(0.2, 0.0, 0.22 - e, 0.19 - e, 0, 64)],
+            lambda e: [f(x, y) for x, y in tube([(-0.2, 0.0), (0.05, 0.0)], [0.12 - e, 0.12 - e], False)],
+        ], skin, deco)
+    body(side)
+make('Fish_Pit_HourglassSnail', hourglass_peanut_worm)
+
+def grandfather_turtle(p, side):
+    # a vast old turtle, the shell dark varnished wood seamed in gold like a clock face: twelve pale hour dots round
+    # the rim, two gold hands from the middle; a wrinkled old head; four flippers like fins
+    wood, grain, gold, hour, skin = C('5a3420'), C('46281a'), C('e0b848'), C('f4ead0'), C('8a8470')
+    if side:
+        p.part([(-0.3, 0.1), (-0.62, 0.22), (-0.5, 0.12)], skin, rim=0.04)
+        p.part(ell(0.3, 0.18, 0.28, 0.07, 0.5), skin, rim=0.04)
+        merged(p, [
+            lambda e: tube([(0.45, 0.02), (0.62, -0.02), (0.72, -0.04)], [0.08 - e, 0.07 - e, 0.07 - e]),
+            lambda e: ell(0.76, -0.05, 0.1 - e, 0.075 - e, 0.1),
+        ], skin, lambda d, p: [p.line([(0.5 + k * 0.05, -0.04), (0.52 + k * 0.05, 0.06)], dim(skin, 0.2), 3, d) for k in range(3)])
+        p.eye(0.8, -0.07, 0.018)
+        p.line([(0.79, -0.01), (0.86, -0.02)], OL, 3)
+        dome = [(-0.58, 0.1)] + path(lambda u: (-0.58 + 1.12 * u, 0.1 - 0.42 * math.sin(u * math.pi) ** 0.7), 40)[1:-1] + [(0.54, 0.1)]
+        def deco(d, p):
+            for k in range(1, 4): p.line(path(lambda u: (-0.55 + 1.06 * u, 0.1 - 0.42 * k / 4.0 * math.sin(u * math.pi) ** 0.7), 30), grain, 3, d)
+            for x in (-0.3, 0.0, 0.28): p.line([(x, 0.1), (x * 0.9, -0.3)], gold, 4, d)
+            for x in (-0.42, -0.15, 0.14, 0.4): p.dot(x, 0.03 - 0.22 * math.sin((x + 0.58) / 1.12 * math.pi) ** 0.7, 0.022, hour, d)
+        p.part(dome, wood, deco, rim=0.04)
+        p.part([(-0.6, 0.08), (0.56, 0.08), (0.56, 0.14), (-0.6, 0.14)], dim(wood, 0.2), lambda d, p: p.line([(-0.58, 0.11), (0.54, 0.11)], gold, 3, d), rim=0.04)
+    else:
+        for sx in (-1, 1):
+            p.part(ell(sx * 0.44, 0.24, 0.26, 0.08, sx * 0.5), skin, rim=0.04)
+            p.part(ell(sx * 0.36, -0.36, 0.16, 0.06, -sx * 0.6), skin, rim=0.04)
+        p.part([(-0.05, -0.5), (0, -0.68), (0.05, -0.5)], skin, rim=0.04)
+        merged(p, [
+            lambda e: tube([(0, 0.4), (0, 0.6)], [0.08 - e, 0.07 - e]),
+            lambda e: ell(0, 0.66, 0.085 - e, 0.1 - e),
+        ], skin)
+        for s in (-1, 1): p.eye(s * 0.05, 0.7, 0.016)
+        def deco(d, p):
+            for r in (0.36, 0.2): p.line(ell(0, 0, r, r * 1.15, 0, 60) + [(r, 0)], grain, 3, d)
+            for k in range(12):
+                a = k * math.pi / 6
+                p.line([(0.13 * math.cos(a), 0.15 * math.sin(a)), (0.36 * math.cos(a), 0.41 * math.sin(a))], gold, 3, d)
+                p.dot(0.42 * math.cos(a), 0.48 * math.sin(a), 0.028, hour, d)
+            p.line([(0, 0), (0.0, -0.3)], gold, 9, d)
+            p.line([(0, 0), (0.17, 0.08)], gold, 11, d)
+            p.dot(0, 0, 0.04, gold, d)
+        p.part(ell(0, 0, 0.5, 0.56, 0, 90), wood, deco, rim=0.04)
+make('Fish_Pit_Grandfather', grandfather_turtle, 0.44)
