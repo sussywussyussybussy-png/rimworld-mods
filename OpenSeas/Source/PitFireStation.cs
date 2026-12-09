@@ -31,6 +31,11 @@
 //    (hydrantOpened), turns the crab's cap like a hydrant's, and the water comes: the floor within FloodRadius of where
 //    the crab stood floods for FloodTicks (floodAt, floodUntil). Anything hunting that wades into it is slowed
 //    (OS_PitWading, MoveSpeed x0.6, put on again every tick it is still in the water, gone soon after it gets out).
+//  - THE HELMET AND THE BUCKETS (round 957). A helmet jelly that drifts within HelmetReach of a diver settles on their head
+//    like a fireman's brass helmet, once a dive each diver (helmeted): OS_PitHelmeted, brave as the watch, a mental break
+//    threshold lower by a tenth, for a while. And when BucketDivers or more divers are within BucketReach of a bucket
+//    snail together, once a dive each snail (bucketPassed), they pass it hand to hand down the line as the watch passed
+//    the buckets, and each of them gets OS_PitThought_BucketChain (+3), part of something.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -57,6 +62,9 @@ namespace OpenSeas
         public const string HydrantDef = "Fish_Pit_HydrantCrab", WadingDef = "OS_PitWading";
         public const float HydrantReach = 1.5f, FloodRadius = 6f;
         public const int FloodTicks = 5000;
+        public const string HelmetJellyDef = "Fish_Pit_HelmetJelly", HelmetedDef = "OS_PitHelmeted", BucketDef = "Fish_Pit_BucketSnail";
+        public const float HelmetReach = 1.5f, BucketReach = 4f;
+        public const int BucketDivers = 2;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -97,6 +105,8 @@ namespace OpenSeas
             Embers(map, mem);
             Ladders(map, mem, engines);
             Hydrants(map, mem);
+            Helmets(map, mem);
+            Buckets(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -325,6 +335,44 @@ namespace OpenSeas
                     a.health.AddHediff(hd);
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Hydrants: " + e, 81224239); } catch { } }
+            }
+        }
+
+        // ---------------------------------------------------------------- the helmet and the buckets (round 957)
+        static void Helmets(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, HelmetJellyDef);
+            if (jellies.Count == 0) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(HelmetedDef);
+            if (hd == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.helmeted.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, HelmetReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.helmeted.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Helmets: " + e, 81224240); } catch { } }
+                MoteMaker.ThrowText(p.DrawPos, map, "*a helmet*", 4f);
+                Messages.Message("A helmet jelly in the drowned fire station drifted down and settled on " + p.LabelShort + "'s head, brass and dented, like the helmets on the pegs, and sat there as a helmet sits. " + p.LabelShort + " feels as brave as the watch, for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        static void Buckets(Map map, PitMapMemory mem)
+        {
+            List<Pawn> snails = PitLido.Alive(map, BucketDef);
+            foreach (Pawn s in snails)
+            {
+                if (mem.bucketPassed.Contains(s.thingIDNumber)) continue;
+                List<Pawn> line = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(s.Position, BucketReach)) line.Add(p);
+                if (line.Count < BucketDivers) continue;
+                mem.bucketPassed.Add(s.thingIDNumber);
+                var names = new List<string>();
+                foreach (Pawn p in line) { PitThoughts.Give(p, "OS_PitThought_BucketChain"); names.Add(p.LabelShort); }
+                MoteMaker.ThrowText(s.DrawPos, map, "*hand to hand*", 4f);
+                Messages.Message(names.ToCommaList(true) + " stood in a line in the drowned fire station and passed a bucket snail along it, hand to hand, the way the watch passed the buckets down to a fire, and none of them could have said why, but each of them felt part of something.", new LookTargets(line[0]), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

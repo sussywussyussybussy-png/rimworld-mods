@@ -239,6 +239,8 @@ namespace OpenSeas
         public List<int> hydrantOpened = new List<int>();                       // round 956: hydrant crabs a diver has turned on, this dive
         public List<IntVec3> floodAt = new List<IntVec3>();                     // where the floor is flooded from a hydrant crab
         public List<int> floodUntil = new List<int>();                          // and until when
+        public List<int> helmeted = new List<int>();                            // round 957: divers a helmet jelly has settled on, this dive
+        public List<int> bucketPassed = new List<int>();                        // bucket snails passed down a line of divers, this dive
         public bool alarmRung;                                                  // round 952: the alarm shark has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
@@ -780,6 +782,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref floodUntil, "osFloodUntil", LookMode.Value);
             if (floodUntil == null) floodUntil = new List<int>();
             if (floodUntil.Count != floodAt.Count) { floodAt.Clear(); floodUntil.Clear(); }
+            Scribe_Collections.Look(ref helmeted, "osHelmeted", LookMode.Value);
+            if (helmeted == null) helmeted = new List<int>();
+            Scribe_Collections.Look(ref bucketPassed, "osBucketPassed", LookMode.Value);
+            if (bucketPassed == null) bucketPassed = new List<int>();
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);
