@@ -263,6 +263,8 @@ namespace OpenSeas
                 A("Fish_Pit_CombCrab", "Fish_Pit_SmokeJelly", "Fish_Pit_PropolisSnail"), A("Fish_Pit_DroneEel", "Fish_Pit_SwarmCuttle", "Fish_Pit_QueenShark")),
             new PitBiome(9, -1, "Canal", "the drowned canal lock", "A lock-keeper's cottage and a flight of locks sunk whole: the stone chambers with their heavy oak gates, the balance beams worn smooth by a hundred years of backs, the paddle gear and the windlass on its hook, the ledger on the sill, and in the pound above the top gate a row of painted narrowboats that were never let through, each with its name on the cabin side and its load under a sheet. Somewhere, very faintly, water is running through a paddle.",
                 A("Fish_Pit_WindlassCrab", "Fish_Pit_SluiceJelly", "Fish_Pit_PuddleSnail"), A("Fish_Pit_LeggerEel", "Fish_Pit_TillerCuttle", "Fish_Pit_PaddleShark")),
+            new PitBiome(9, -1, "Loft", "the drowned pigeon loft", "A racing pigeon loft on a back-yard roof sunk whole: the painted shed on its legs, the nest boxes, the corn bin and the grit pans, the wicker basket for the train, the race book on its nail and the racing clock in its wooden case on the shelf, still set, for sixteen birds that were sent off to a race and never came home. Somewhere, very faintly, a pigeon is cooing.",
+                A("Fish_Pit_GritCrab", "Fish_Pit_DownJelly", "Fish_Pit_RingSnail"), A("Fish_Pit_CooingEel", "Fish_Pit_BasketCuttle", "Fish_Pit_PeregrineShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -470,6 +472,7 @@ namespace OpenSeas
             { "Ropewalk", "Fish_Pit_BellWhale" },
             { "Apiary", "Fish_Pit_HiveWhale" },
             { "Canal", "Fish_Pit_PaintedWhale" },
+            { "Loft", "Fish_Pit_HomingWhale" },
         };
 
         // The rare visitor of this place, or null.

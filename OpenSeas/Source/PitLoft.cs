@@ -1,0 +1,102 @@
+// THE DROWNED PIGEON LOFT (round 1110), a stratum below the unbottom. A racing pigeon loft on a back-yard roof sunk
+// whole: the painted shed on its legs with the felt roof, the nest boxes, the corn bin and the grit pans, the basket
+// for the train, the race book on its nail, the racing clock in its wooden case on the shelf, a floor of scraped loft
+// boards (OS_PitLoftBoards), and at the loft (OS_PitFeature_Dovecote) sixteen racing pigeons that were sent off to a
+// race and never came home, each with its ring number and its fancier's name in the race book, and the clock still
+// set for them. By day grit crabs, down jellies and ring snails; at night cooing eels, basket cuttles, and the
+// peregrine shark, which hunts. Very rarely the homing whale.
+//  - CLOCKED IN (round 1110). A diver who stands at the loft (within Reach) ClockLooks looks, once a dive each
+//    (birdClockedBy), finds one of Birds in the race book, one the colony has not clocked in yet if any
+//    (PitLog.birdsHome), and the bird is on the landing board at last, come home: they take the rubber off its leg and
+//    put it in the racing clock and turn the key, and the clock strikes the time, late as it is. ClockJoy recreation
+//    and OS_PitThought_ClockedIn (+3). The first bird the colony ever clocks in, every bird in the loft coos at once, as
+//    if the whole loft had come home. ErrorOnce 81224368 (the tick hook in PitHunt).
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitLoft
+    {
+        public const string Key = "Loft", LoftDef = "OS_PitFeature_Dovecote", Floor = "OS_PitLoftBoards", WhaleDef = "Fish_Pit_HomingWhale";
+        public const float Reach = 2.5f, ClockJoy = 0.15f;
+        public const int ClockLooks = 2;
+
+        // "whose|what": the bird as the race book has it, and what became of it
+        public static readonly string[] Birds = {
+            "Old Blue, a blue bar cock|sent to a race from five hundred miles off, and the clock kept waiting for him all night",
+            "Bella, a red chequer hen|her first race, and the fancier's daughter had named her",
+            "Lucky Jim, a dark chequer cock|who had come home from every race but the last",
+            "the Duchess, a mealy hen|bred from a famous line, and bought for more than the loft was worth",
+            "Smoky, a grizzle cock|who would always sit on the chimney pot first, before he came in to be clocked",
+            "Pearl, a white hen|sent with a message tied to her leg, a proposal of marriage",
+            "Captain, a blue chequer cock|the old fancier's favourite, the year before the old fancier died",
+            "Little Nell, a silver hen|the smallest bird in the basket, and the one everyone bet on",
+            "Thunder, a black cock|who flew home through a storm once, and was sent again",
+            "Rosie, a red hen|whose squabs were left in the nest box, waiting",
+            "the Professor, a pied cock|who could find his way home from anywhere, they said",
+            "Dolly, a blue hen|lent to a neighbour's loft for the race, and never given back",
+            "Ace, a chequer cock|entered in the big race with all the street's money on him",
+            "Gracie, a mealy hen|sent off on the morning of a wedding, to bring the news home",
+            "Boy, a blue bar squeaker|his first time out of the loft, only six weeks old",
+            "the night the water came|the clock set and the trap open and the light left on, for a bird that was still out over the sea"
+        };
+
+        public static string Whose(int i) { string s = Birds[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string ForWhat(int i) { string s = Birds[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
+            if (def == null) return;
+            List<Thing> lofts = map.listerThings.ThingsOfDef(def);
+            if (lofts.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.birdClockedBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(lofts, p.Position, Reach);
+                if (t == null) { mem.loftNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.loftNear.TryGetValue(p.thingIDNumber, out n);
+                mem.loftNear[p.thingIDNumber] = ++n;
+                if (n < ClockLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a name in the race book*", 3f); continue; }
+                mem.loftNear.Remove(p.thingIDNumber);
+                mem.birdClockedBy.Add(p.thingIDNumber);
+                ClockIn(p, t, map);
+            }
+        }
+
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Birds.Length; i++) if (log == null || !log.birdsHome.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Birds.Length);
+        }
+
+        static void ClockIn(Pawn p, Thing loft, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.birdsHome.Count == 0;
+            bool isNew = log != null && !log.birdsHome.Contains(Whose(i));
+            if (isNew) log.birdsHome.Add(Whose(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ClockJoy;
+            PitThoughts.Give(p, "OS_PitThought_ClockedIn");
+            MoteMaker.ThrowText(loft.DrawPos, map, "*the clock strikes*", 5f);
+            Messages.Message(p.LabelShort + " found a name in the race book on its nail in the drowned pigeon loft, sent off and never clocked in: " + Whose(i) + ", " + ForWhat(i) + ". And there on the landing board, as if it had only just dropped out of the sky, was the bird, come home at last. " + p.LabelShort + " took the rubber ring off its leg and put it in the racing clock and turned the key, and the clock struck the time, late as it was, and the bird went in through the trap to its own nest box. Home at last." + (first ? " And as the first bird came home, every bird in the loft cooed at once, soft and low, as if the whole loft had come home together." : "") + (isNew ? " (" + log.birdsHome.Count + " of " + Birds.Length + " birds.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

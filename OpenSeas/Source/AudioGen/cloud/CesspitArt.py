@@ -1838,6 +1838,36 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 60 + rnd.randint(0, 120); y = 20 + rnd.randint(0, 170)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                   # weed
+    elif kind == 'Dovecote':
+        # round 1110: a racing pigeon loft: a little wooden shed on legs with a sloping felt roof, painted, with a row of
+        # nest-box openings, a landing board along the front with the trap's swinging wires above it, a couple of pigeons
+        # on the board, and the racing clock in its wooden case on a shelf beside
+        paint = rnd.choice([(196, 208, 196), (220, 214, 190), (180, 200, 214)])
+        pd = tuple(max(0, c - 50) for c in paint)
+        for x in (36, 160):
+            d.rectangle([x, 150, x + 8, 190], fill=(96, 70, 48, 255), outline=OUTLINE)                          # legs
+        d.rectangle([28, 70, 176, 152], fill=paint + (255,), outline=OUTLINE, width=3)                          # the loft
+        for x in range(34, 176, 12):
+            d.line([(x, 72), (x, 150)], fill=pd + (255,), width=1)                                              # boarding
+        d.polygon([(18, 74), (100, 30), (186, 74)], fill=(54, 50, 48, 255), outline=OUTLINE)                   # felt roof
+        for k in range(4):
+            x = 44 + k * 34
+            d.rectangle([x, 86, x + 20, 108], fill=(30, 26, 22, 255), outline=OUTLINE)                          # nest-box openings
+        d.rectangle([20, 126, 184, 134], fill=(130, 96, 60, 255), outline=OUTLINE, width=2)                     # landing board
+        for x in range(60, 140, 6):
+            d.line([(x, 112), (x, 126)], fill=(170, 170, 176, 255), width=1)                                    # the trap's wires
+        d.line([(58, 112), (142, 112)], fill=(110, 110, 116, 255), width=2)
+        for k in range(rnd.randint(2, 3)):
+            x = 30 + k * 52 + rnd.randint(0, 10)
+            body = rnd.choice([(120, 132, 150), (90, 96, 110), (160, 120, 90), (200, 200, 204)])
+            d.ellipse([x, 112, x + 18, 126], fill=body + (255,), outline=OUTLINE)                               # a pigeon
+            d.ellipse([x + 13, 106, x + 22, 115], fill=body + (255,), outline=OUTLINE)                          # its head
+            d.line([(x + 14, 114), (x + 18, 118)], fill=(120, 170, 130, 255), width=2)                          # neck sheen
+            d.line([(x + 22, 110), (x + 26, 111)], fill=(220, 180, 120, 255), width=2)                          # beak
+        d.rectangle([150, 160, 196, 166], fill=(130, 96, 60, 255), outline=OUTLINE)                             # shelf
+        d.rectangle([158, 138, 190, 160], fill=(110, 70, 40, 255), outline=OUTLINE)                             # the racing clock's case
+        d.ellipse([164, 142, 184, 158], fill=(236, 230, 210, 255), outline=OUTLINE)                             # its dial
+        d.line([(174, 150), (174, 144)], fill=OUTLINE, width=1); d.line([(174, 150), (179, 151)], fill=OUTLINE, width=1)
     elif kind == 'LockGate':
         # round 1100: a canal lock gate seen from the towpath: two stone walls with coping, a pair of heavy timber gates
         # meeting in a shallow V in the dark water, each with a long balance beam reaching back over the towpath, painted
@@ -5030,7 +5060,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote']
 
 def features():
     import os

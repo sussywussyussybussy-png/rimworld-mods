@@ -13111,6 +13111,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GritCrab</defName>
+    <label>grit crab</label>
+    <description>A small round crab the speckled grey and rust of pigeon grit, the crushed shell and stone the birds are given to grind their corn, that sits in the grit pans of the drowned pigeon loft by day, sorting it, piece by piece.\n\nFound nowhere but the cesspit. Sweet and nutty. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GritCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DownJelly</defName>
+    <label>down jelly</label>
+    <description>A soft pale grey jelly, the colour of a pigeon's breast, with a faint pink glow at its heart like the sheen on a pigeon's neck, that drifts about the nest boxes of the drowned pigeon loft by day as light as a feather on the wind.\n\nFound nowhere but the cesspit. Light and delicate. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DownJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RingSnail</defName>
+    <label>ring snail</label>
+    <description>A snail with a smooth glossy shell the soft blue-grey of a pigeon's back, pale and shining like the aluminium ring a racing pigeon wears on its leg with its number on it, that creeps along the landing board of the drowned pigeon loft by day.\n\nFound nowhere but the cesspit. Tender and mild. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RingSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CooingEel</defName>
+    <label>cooing eel</label>
+    <description>A long eel the slate-blue of a pigeon's wing, barred twice across with black like a blue bar cock, with a low soft call like a pigeon cooing that carries the length of the drowned loft at night.\n\nFound nowhere but the cesspit. Firm and sweet. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CooingEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BasketCuttle</defName>
+    <label>basket cuttle</label>
+    <description>A cuttlefish the colour of a wicker pigeon basket, straw-brown banded darker like the weave, that hangs by the loft door of the drowned pigeon loft at night, quite still, as if waiting to be carried to the train.\n\nFound nowhere but the cesspit. Mild and clean. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BasketCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PeregrineShark</defName>
+    <label>peregrine shark</label>
+    <description>A long fast shark the dark slate of a peregrine falcon's back, with a pale belly, that hunts the drowned pigeon loft at night and stoops on whoever is out in the open, the way the falcons stooped on the racing birds coming home.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PeregrineShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HomingWhale</defName>
+    <label>homing whale</label>
+    <description>A vast whale the soft blue-grey of a racing pigeon, paler underneath and flecked darker all over like a chequer cock, very rarely in the drowned pigeon loft, and when it passes overhead every bird in the loft turns its head to watch it, as if it knew the way home.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned pigeon loft, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HomingWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -23520,6 +23604,57 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Canal</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1110: the drowned pigeon loft (PitLoft) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dovecote</defName>
+    <label>drowned pigeon loft</label>
+    <description>A racing pigeon loft on its legs in a drowned back yard, painted, with a felt roof and a row of nest boxes, a landing board along the front with the trap's swinging wires above it, and on a shelf beside it the racing clock in its wooden case, still set for sixteen birds that were sent off to a race and never came home.\n\nA diver who stands at it a while can clock one of the birds in at last. A different bird for every diver; the colony remembers every one it has clocked in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dovecote</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ClockedIn</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>clocked a bird in</label>
+        <description>In the drowned pigeon loft a racing pigeon that never came home was on the landing board at last, and I took the ring off its leg and clocked it in, and the old clock struck the time. Home at last.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Loft</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitLoftBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Dovecote</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Loft</defName>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Loft</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1109: the lock-keeper's horn, given at the last boat (PitCanal, Building_PitHomeLockHorn); not built, only given -->
