@@ -202,12 +202,10 @@ What it means for the build:
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
     the drowned fire station (950, built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; 953 the hose: a hose squid near a diver with something hunting close washes the hunter back the length of an engine, stunned; 954 the ember: a diver who stays by an ember cuttle warms their hands at it; 955 up the ladder: a diver at an engine when something hunts them climbs out of reach; 956 the hydrant: a diver turns a hydrant crab on and the floor round it floods, and what hunts wades slow through it; 957 the helmet and the buckets: a helmet jelly settles on a diver's head (brave as the watch), and divers round a bucket snail pass it down the line; 958 the engine whale goes out through the station as an engine to a call, and every diver thanks a rescue from a page in its wake;
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
-    **the drowned pawnshop** (960, to build, `PitPawnshop.cs`: three brass balls over the door gone green, a counter with a brass grille,
+    **the drowned pawnshop** (960, being built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; still to come: three brass balls over the door gone green, a counter with a brass grille,
     shelves to the ceiling of things pledged and never redeemed, each with a pledge ticket tied on with string, and the broker's ledger
     open on the counter; by day ticket crabs, a ledger snail, and a three-ball jelly like the sign over the door; by night a grille eel,
-    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: sixteen pledges on the
-    shelves (who pawned what, and why: a wedding ring to pay the doctor, a fiddle for the rent, a medal to bury a brother), redeemed at
-    the counter one a dive; the grille, which nothing reaches through; the broker shark, which values whatever it hunts and leaves a diver
+    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: the grille, which nothing reaches through; the broker shark, which values whatever it hunts and leaves a diver
     who is worth too little to bother with; the ledger snail, which shows what became of the one who pawned a thing; the back room; the
     three-ball jelly, which juggles; the pledge whale; finished at 969 when all sixteen are redeemed, and something redeemed for home).
     Strike as built and add more.
@@ -1203,6 +1201,8 @@ What it means for the build:
 - The call-out board: a slate with the last call chalked on it; at the finale it rubs itself clean.
 - The pawnshop's window: things on show to tempt a buyer; a diver who looks long enough at one wants it, and the wanting is a mood.
 - Redeemed for home: whatever the last pledge was, a thing that belonged to somebody and is going home at last.
+- The unredeemed: a diver who redeems a pledge sometimes hears, very faintly, the shop bell over the door, as if someone has come back for it.
+- The broker's scales: weighing a diver's catch on the counter scales gives its true worth, and the broker shark leaves anyone who knows it.
 
 ## Done
 
@@ -3246,4 +3246,19 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Whenever a fire is burning in the home area it rings the alarm by itself, a ThreatSmall message that points at the fire, no more often than every AlarmGap (7500) ticks.
   - Its inspect string counts mornings and alarms. ErrorOnce 81224241.
 - Next, round 960: the drowned pawnshop is named and planned in the backlog and in Part 8.
+- Not tested in the game.
+
+### Round 960, the drowned pawnshop, a pledge redeemed
+- A new stratum, **the drowned pawnshop** (`PitPawnshop.cs`).
+- The layer:
+  - A new floor, OS_PitPawnshopBoards, and a PitBiome with the pledge whale as its rare.
+  - A feature, OS_PitFeature_PawnCounter (drawSize 2, 3 a layer, art 'PawnCounter' in three variants: counter, grille, ledger, three brass balls, shelves of ticketed pledges).
+  - A GenStepDef and MapGeneratorDef, OS_CesspitLayer9_Pawnshop.
+  - A PitHunt tick hook (ErrorOnce 81224242).
+- Seven creatures, with art:
+  - By day: ticket crab, ledger snail, three-ball jelly.
+  - By night: grille eel, tallow cuttle, broker shark (hunts, sight 3/7).
+  - Rare: pledge whale.
+  - Descriptions were fixed to match the art.
+- A pledge redeemed: a diver at the counter for CounterLooks (2) looks, once a dive each (mem.pawnNear and redeemedBy), redeems one of 16 Pledges, preferring ones the colony has not redeemed yet (PitLog.pledgesRedeemed). They get RedeemJoy and OS_PitThought_Redeemed (+3), and the count of 16 shows.
 - Not tested in the game.

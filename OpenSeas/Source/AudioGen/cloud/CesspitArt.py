@@ -1739,6 +1739,43 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx + 74 + rnd.randint(0, 16); y = 100 + rnd.randint(0, 40)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(140, 200, 170, 220))                                     # verdigris
+    elif kind == 'PawnCounter':
+        # round 960: a pawnbroker's counter side-on: a dark wooden counter with a brass grille along its top and a little
+        # arched window in the grille, the broker's ledger open on it, the three brass balls hanging over it on a bracket,
+        # and behind, shelves of pledged things each with a ticket tied on
+        cx = 100 + rnd.randint(-3, 3)
+        wood = rnd.choice([(92, 58, 36), (80, 50, 32), (100, 64, 40)])
+        brass = (200, 164, 80); green = (110, 150, 120)
+        d.rectangle([cx - 86, 28, cx + 86, 112], fill=(60, 40, 28, 255), outline=OUTLINE, width=3)                # shelves behind
+        for y in (54, 82):
+            d.rectangle([cx - 86, y, cx + 86, y + 4], fill=(110, 76, 48, 255))
+        for k in range(10):
+            x = cx - 78 + k * 17 + rnd.randint(-2, 2); y = 54 if k % 2 == 0 else 82
+            h = rnd.randint(10, 20); col = rnd.choice([(170, 160, 140), (140, 90, 60), (200, 170, 90), (90, 100, 120), (160, 60, 50)])
+            d.rectangle([x - 6, y - h, x + 6, y], fill=col + (255,), outline=OUTLINE)                             # a pledge
+            d.line([(x, y - h), (x + 5, y - h - 6)], fill=(220, 210, 190, 255), width=1)
+            d.rectangle([x + 3, y - h - 10, x + 9, y - h - 4], fill=(236, 226, 196, 255), outline=OUTLINE)        # its ticket
+        d.rectangle([cx - 90, 110, cx + 90, 186], fill=wood + (255,), outline=OUTLINE, width=4)                   # the counter
+        d.rectangle([cx - 90, 106, cx + 90, 116], fill=(120, 82, 54, 255), outline=OUTLINE, width=2)              # its top
+        for k in range(7):
+            x = cx - 80 + k * 26
+            d.rectangle([x - 8, 128, x + 8, 176], outline=(60, 38, 24, 255), width=2)                             # panels
+        for k in range(13):
+            x = cx - 84 + k * 14
+            d.line([(x, 60), (x, 106)], fill=brass + (255,), width=3)                                             # the grille
+        d.line([(cx - 86, 62), (cx + 86, 62)], fill=brass + (255,), width=4)
+        d.rectangle([cx - 16, 84, cx + 16, 106], fill=(40, 30, 22, 255), outline=brass + (255,), width=3)         # the window
+        d.polygon([(cx - 30, 104), (cx + 6, 104), (cx + 2, 110), (cx - 34, 110)], fill=(236, 230, 210, 255), outline=OUTLINE)  # ledger
+        d.line([(cx - 14, 104), (cx - 16, 110)], fill=OUTLINE, width=1)
+        d.line([(cx + 60, 10), (cx + 60, 22)], fill=(60, 50, 40, 255), width=4)                                   # bracket
+        d.line([(cx + 44, 22), (cx + 76, 22)], fill=(60, 50, 40, 255), width=4)
+        for bx, by in ((cx + 46, 34), (cx + 74, 34), (cx + 60, 48)):
+            d.line([(bx, 22), (bx, by - 8)], fill=(60, 50, 40, 255), width=2)
+            d.ellipse([bx - 9, by - 9, bx + 9, by + 9], fill=brass + (255,), outline=OUTLINE, width=2)           # three brass balls
+            d.ellipse([bx - 5, by - 6, bx - 1, by - 2], fill=(250, 230, 160, 255))
+        for k in range(rnd.randint(3, 6)):
+            x = cx - 84 + rnd.randint(0, 168); y = 60 + rnd.randint(0, 44)
+            d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=green + (220,))                                           # verdigris
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -4239,7 +4276,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter']
 
 def features():
     import os

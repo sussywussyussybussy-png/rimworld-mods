@@ -11851,6 +11851,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TicketCrab</defName>
+    <label>ticket crab</label>
+    <description>A small buff-coloured crab, flat as a pawn ticket, that scuttles along the shelves of the drowned pawnshop by day and tucks itself under the string of whatever it finds, as if it had been tied on.\n\nFound nowhere but the cesspit. Sweet and a little papery. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TicketCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LedgerSnail</defName>
+    <label>ledger snail</label>
+    <description>A snail with a shell the deep green of a ledger binding, with a fine pale line along it like a ruled margin, that creeps along the counter of the drowned pawnshop by day and leaves a trail like a column of figures.\n\nFound nowhere but the cesspit. Tender and earthy. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LedgerSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThreeBallJelly</defName>
+    <label>three-ball jelly</label>
+    <description>A round golden jelly, dented and faceted like one of the three brass balls over a pawnbroker's door, that drifts about the drowned pawnshop by day, mostly in threes, so that they hang together like the sign.\n\nFound nowhere but the cesspit. Light, with a faint brassy note. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThreeBallJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GrilleEel</defName>
+    <label>grille eel</label>
+    <description>A long eel the colour of old brass, barred dark across its back like the grille over a pawnbroker's counter, that comes out at night in the drowned pawnshop and lies along the counter.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrilleEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TallowCuttle</defName>
+    <label>tallow cuttle</label>
+    <description>A pale waxy-yellow cuttlefish banded with soft orange light like a candle-flame seen through the wax, that comes out at night in the drowned pawnshop and lights the shelves for whoever is looking.\n\nFound nowhere but the cesspit. Mild and soft. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TallowCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrokerShark</defName>
+    <label>broker shark</label>
+    <description>A sleek grey shark with a pale belly and gold-tipped fins, that hunts the drowned pawnshop at night, and looks everything over with a cold eye, as if pricing it.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrokerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PledgeWhale</defName>
+    <label>pledge whale</label>
+    <description>A vast whale, dark green as a ledger, pale-bellied and spotted with gold like scattered coins, very rarely in the drowned pawnshop, which goes slowly past the shelves as if counting them.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned pawnshop, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PledgeWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20158,6 +20242,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 960: the drowned pawnshop (PitPawnshop) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PawnCounter</defName>
+    <label>drowned pawnbroker's counter</label>
+    <description>A long pawnbroker's counter of dark wood with a brass grille along the top and a little window in it, the broker's ledger open on it, three brass balls hanging over it on a bracket, and behind it shelves of things pledged and never redeemed, each with a ticket tied on with string.\n\nA diver who stands at it a while can find one of the tickets in the ledger and redeem it, for nothing, since nobody is there to pay. A different pledge for every diver; the colony remembers every one it has redeemed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PawnCounter</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Redeemed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>redeemed a pledge</label>
+        <description>I found a pledge in the ledger of the drowned pawnshop that nobody ever came back for, and I wrote REDEEMED across its ticket and put it back on the shelf for them, in case they come.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Pawnshop</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitPawnshopBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_PawnCounter</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Pawnshop</defName>
+    <label>the drowned pawnshop</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Pawnshop</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 950: the drowned fire station (PitFireStation) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_FireEngine</defName>

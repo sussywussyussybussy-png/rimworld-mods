@@ -233,6 +233,8 @@ namespace OpenSeas
                 A("Fish_Pit_WickCrab", "Fish_Pit_DripJelly", "Fish_Pit_SealSnail"), A("Fish_Pit_MouldSquid", "Fish_Pit_LikenessCuttle", "Fish_Pit_CurtainShark")),
             new PitBiome(9, -1, "FireStation", "the drowned fire station", "A fire station, sunk whole: red quarry tiles with a drain in every bay, fire engines with their ladders up and their brass gone green, hoses in coils, buckets on hooks, helmets on pegs, a brass pole coming down through a hole in the ceiling from the dormitory above, a great alarm bell on the wall, and the station's day book left open on a running board. The doors are open, as if they all went out in a hurry.",
                 A("Fish_Pit_HydrantCrab", "Fish_Pit_HelmetJelly", "Fish_Pit_BucketSnail"), A("Fish_Pit_HoseSquid", "Fish_Pit_EmberCuttle", "Fish_Pit_AlarmShark")),
+            new PitBiome(9, -1, "Pawnshop", "the drowned pawnshop", "A pawnbroker's shop, sunk whole: three brass balls over the door gone green, a long counter with a brass grille and a little window in it, the broker's ledger open on the counter, and shelves to the ceiling of things that were pledged and never redeemed, rings and fiddles and Sunday coats and a doll with a china face, each with its ticket tied on with string. The sign on the door says back soon.",
+                A("Fish_Pit_TicketCrab", "Fish_Pit_LedgerSnail", "Fish_Pit_ThreeBallJelly"), A("Fish_Pit_GrilleEel", "Fish_Pit_TallowCuttle", "Fish_Pit_BrokerShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -425,6 +427,7 @@ namespace OpenSeas
             { "Printworks", "Fish_Pit_BroadsheetWhale" },
             { "Waxworks", "Fish_Pit_EffigyWhale" },
             { "FireStation", "Fish_Pit_EngineWhale" },
+            { "Pawnshop", "Fish_Pit_PledgeWhale" },
         };
 
         // The rare visitor of this place, or null.
