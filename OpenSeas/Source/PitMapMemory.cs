@@ -162,17 +162,17 @@ namespace OpenSeas
         public Dictionary<int, int> counterNear = new Dictionary<int, int>(); // round 860: diver -> looks at a skate-hire counter
         public List<int> skatesFor = new List<int>();                           // divers who have hired skates, this dive
         public bool couplesSkated;                                              // round 861: the couples' skate has been, this dive
-        public List<int> outskated = new List<int>();                           // round 862: divers who have outskated the speed-skate shark, this dive
-        public Dictionary<int, int> lapUntil = new Dictionary<int, int>();    // diver -> left alone by the speed-skate shark until (tick)
-        public List<int> keyTightened = new List<int>();                        // round 863: divers a skate-key cuttle has gone over, this dive
-        public List<int> songPlayed = new List<int>();                          // round 864: divers the organist snail has played their song for, this dive
+        public List<int> outskated = new List<int>();                           // round 862: divers who have outskated the speed-skate wolf, this dive
+        public Dictionary<int, int> lapUntil = new Dictionary<int, int>();    // diver -> left alone by the speed-skate wolf until (tick)
+        public List<int> keyTightened = new List<int>();                        // round 863: divers a skate-key cricket has gone over, this dive
+        public List<int> songPlayed = new List<int>();                          // round 864: divers the organist lyrebird has played their song for, this dive
         public bool hokeyDone;                                                  // round 865: the hokey-cokey has been, this dive
         public int hokeyUntil;                                                  // the hunters are dazzled until (tick)
-        public List<int> raced = new List<int>();                               // round 866: divers who have raced a roller crab, this dive
+        public List<int> raced = new List<int>();                               // round 866: divers who have raced a roller stoat, this dive
         public Dictionary<int, int> rinkLast = new Dictionary<int, int>();    // round 867: diver -> where they were (cell index)
         public Dictionary<int, int> rinkWay = new Dictionary<int, int>();     // diver -> which way round they went (-1 the wrong way)
         public List<int> wrongWay = new List<int>();                            // divers the wrong way round has saved, this dive
-        public bool mirrorballDanced;                                           // round 868: the mirrorball whale has turned, this dive
+        public bool mirrorballDanced;                                           // round 868: the mirrorball arapaima has turned, this dive
         public Dictionary<int, int> tubNear = new Dictionary<int, int>();     // round 870: diver -> looks at an ice-cream counter
         public List<int> scoopFor = new List<int>();                            // divers who have been given a scoop, this dive
         public List<int> frozen = new List<int>();                              // round 871: divers a brain-freeze squid has frozen, this dive

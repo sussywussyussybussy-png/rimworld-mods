@@ -119,7 +119,7 @@ namespace OpenSeas
         public List<string> stylesCut = new List<string>();                           // styles cut at the drowned barber's shop, ever (round 880)
         public bool parlourClosed;                                                    // every flavour tasted: the last flavour (round 879)
         public bool rinkClosed;                                                       // every pair of skates hired: the last skate (round 869)
-        public int racesWon;                                                          // races won against roller crabs (round 866)
+        public int racesWon;                                                          // races won against roller stoats (round 866)
         public List<string> songsPlayed = new List<string>();                         // divers' songs on the drowned rink's organ, "name|tune", ever (round 864)
         public bool hotelCheckedOut;                                                  // every room key held: checked out of the drowned hotel (round 859)
         public int groupPhotos;                                                       // group photographs taken by tripod giraffes (round 844)

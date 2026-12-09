@@ -1,48 +1,49 @@
 // THE DROWNED ROLLER RINK (round 860), a stratum below the unbottom. A roller rink sunk whole: an oval of pale maple
 // boards gone soft and silvery (OS_PitRinkMaple), a rail worn smooth by hands, a mirrorball hanging dark from the
 // roof, a rink organ with its pipes full of sea, and here and there a skate-hire counter with pairs of old skates in
-// pigeonholes behind it (OS_PitFeature_SkateHire). By day roller crabs go about on their leg-tips as if on wheels,
-// disco-ball jellies turn overhead and organist snails play the organ, very slowly; at night couples-skate squid go
-// round arm in arm, skate-key cuttles tighten what is loose, and the speed-skate shark hunts the floor in circles.
-// Very rarely the mirrorball whale turns over the rink, and everything on the floor is dancing.
+// pigeonholes behind it (OS_PitFeature_SkateHire). By day roller stoats go about so low and smooth they seem on wheels,
+// disco-ball dragonflies hover and turn overhead and organist lyrebirds play the organ; at night couples-skate sugar
+// gliders go round hand in hand, skate-key crickets tighten what is loose, and the speed-skate wolf hunts the floor in
+// circles. Very rarely the mirrorball arapaima turns over the rink, and everything on the floor is dancing.
+// Redesign 23 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - SKATE HIRE (round 860). A diver who waits at a skate-hire counter (within Reach) CounterLooks looks is handed
 //    a pair of skates across it, once a dive each (skatesFor): one of Pairs, one the colony has not been handed yet if
 //    any (PitLog.skatesHired), with the name of whoever wore them last inked inside the tongue (OS_PitRinkSkates, new
 //    art). They lace up and go once round the rink. OS_PitThought_LacedUp (+2). ErrorOnce 81224187 (PitHunt).
-//  - THE COUPLES' SKATE (round 861). At night two divers within CoupleReach of a couples-skate squid, both carrying
+//  - THE COUPLES' SKATE (round 861). At night two divers within CoupleReach of a couples-skate sugar glider, both carrying
 //    skates (OS_PitRinkSkates), once a dive (couplesSkated), are taken arm in arm round the rink while the lights go
 //    down to one pink spot: OS_PitThought_CouplesSkate stage 0 (+3), stage 1 (+6) for two lovers, and
 //    OS_PitThought_SkatedWithMe for each other (+8 opinion). Lovers are preferred if there are any. A diver there
 //    without skates is shown the counter (*no skates?*).
-//  - OUTSKATED (round 862). The first time in a dive that the speed-skate shark would start after a diver carrying
+//  - OUTSKATED (round 862). The first time in a dive that the speed-skate wolf would start after a diver carrying
 //    skates, it does not: the diver laces up and the two of them go a lap of the rink flat out, and the diver wins, by
-//    a nose (outskated). For LapTicks after (lapUntil, diver -> until) the shark does not start after them
+//    a nose (outskated). For LapTicks after (lapUntil, diver -> until) the wolf does not start after them
 //    (PitRink.Outskated, in PitHunt). OS_PitThought_Outskated (+3). A diver without skates is fair game.
-//  - THE SKATE KEY (round 863). At night a skate-key cuttle that comes within KeyReach of a diver, once a dive each
+//  - THE SKATE KEY (round 863). At night a skate-key cricket that comes within KeyReach of a diver, once a dive each
 //    (keyTightened), finds the loosest thing about them, the worn apparel or the weapon in hand with the least of its
 //    hit points left (below KeyBelow), and tightens it, a turn of the key, back to whole. OS_PitThought_Tightened (+1).
 //    Nothing loose: it tightens their laces and goes.
-//  - THEIR SONG (round 864). By day an organist snail that comes within OrganReach of a diver, once a dive each
+//  - THEIR SONG (round 864). By day an organist lyrebird that comes within OrganReach of a diver, once a dive each
 //    (songPlayed), plays their song on the rink organ: one of Tunes, named for their childhood (their backstory's
 //    title, or "a child" if none), the one they went round to as a child; they go round to it once more. Recreation
 //    +SongJoy; OS_PitThought_TheirSong (+3). Each diver's song goes in PitLog.songsPlayed ("name|tune"), for the end.
-//  - THE HOKEY-COKEY (round 865). By day, when HokeyDivers divers or more are within HokeyReach of a disco-ball jelly,
+//  - THE HOKEY-COKEY (round 865). By day, when HokeyDivers divers or more are within HokeyReach of a disco-ball dragonfly,
 //    once a dive (hokeyDone), the organ strikes up the hokey-cokey and the whole floor joins in: in, out, in, out, shake
 //    it all about, and turn around. For HokeyTicks (hokeyUntil) every hunter on the layer, dazzled by the spinning
 //    spots, sees HokeySight as far (PitRink.Dazzled, in PitHunt's sight). Every diver within HokeyReach * 2 has
 //    OS_PitThought_HokeyCokey (+3).
-//  - THE RACE (round 866). By day a roller crab that comes within CrabReach of a diver carrying skates, once a dive
+//  - THE RACE (round 866). By day a roller stoat that comes within CrabReach of a diver carrying skates, once a dive
 //    each (raced), lines up beside them and they race a lap of the rink. The diver wins with a chance of their moving
 //    capacity times RaceOdds (at most RaceMax): an enamel speed-skating badge pins itself to them (OS_PitSpeedBadge,
-//    new art; PitLog.racesWon), OS_PitThought_RollerRace stage 1 (+3); else beaten by a crab, fair and square, stage 0
-//    (+1). A diver without skates is looked at, and the crab rolls off.
+//    new art; PitLog.racesWon), OS_PitThought_RollerRace stage 1 (+3); else beaten by a stoat, fair and square, stage 0
+//    (+1). A diver without skates is looked at, and the stoat rolls off.
 //  - THE WRONG WAY ROUND (round 867). Everything on a rink goes round the same way, anticlockwise, and so does the
-//    speed-skate shark, which cannot turn the other way at speed. Every tick the rink notes where each diver is
+//    speed-skate wolf, which cannot turn the other way at speed. Every tick the rink notes where each diver is
 //    (rinkLast) and which way round the middle of the layer they went since (rinkWay: -1 clockwise, the wrong way,
-//    moved at least WayStep). The speed-skate shark does not start after a diver going the wrong way round
+//    moved at least WayStep). The speed-skate wolf does not start after a diver going the wrong way round
 //    (PitRink.WrongWayRound, in PitHunt); the first time a dive it saves someone (wrongWay), OS_PitThought_WrongWay
 //    (+2) and a message.
-//  - THE MIRRORBALL WHALE (round 868). When a diver comes within BallReach of the mirrorball whale, once a dive
+//  - THE MIRRORBALL ARAPAIMA (round 868). When a diver comes within BallReach of the mirrorball arapaima, once a dive
 //    (mirrorballDanced), it turns, and the whole floor fills with moving spots of light, and everything on it dances:
 //    every diver within BallReach has recreation filled and OS_PitThought_LastDance (+4); every hunter within
 //    BallReach * 1.5 is caught in the light and dances too, its hunt over (RecoverFromState). ErrorOnce 81224188.
@@ -216,7 +217,7 @@ namespace OpenSeas
                     if (od != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(od, other);
                 }
                 MoteMaker.ThrowText(s.DrawPos, map, "*couples only*", 5f);
-                Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and a pair of couples-skate sugar gliders came gliding up to " + a.LabelShort + " and " + b.LabelShort + " hand in hand and parted, and took one each, and the four of them went round the rink together, slowly, the gliders on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -250,7 +251,7 @@ namespace OpenSeas
                 songs.Add(k < 0 ? s : "for " + s.Substring(0, k) + ", " + s.Substring(k + 1));
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
-            Find.LetterStack.ReceiveLetter("The last skate", "Every pair of skates the drowned roller rink had to hire, " + col + " has been handed now, all sixteen of them: Little Bea's, and Big Lenny's, and the pair with nobody's name in, and the pair made of mirrors that nobody could ever have worn.\n\nAnd the organ knew. The organist snail turned round on its stool, slowly, and looked at the floor, and began to play the last skate, which is every song at once, one after another, without stopping: " + (songs.Count > 0 ? string.Join("; ", songs.ToArray()) + (log.songsPlayed.Count > songs.Count ? "; and all the others" : "") : "every song anybody ever went round to") + ".\n\nEveryone went round. The roller crabs, and the jellies turning overhead, and the squid in their pairs, and the speed-skate shark on the outside, quite slowly for once, and the divers in the middle, holding hands with whoever was next to them. Round, and round.\n\nThen the lights went down, one by one, from the far end, and the organ stopped in the middle of a bar, and somebody, nobody, unhooked the little mirrorball from over the snack bar and put it in " + by.LabelShort + "'s hands.\n\nAt home, every evening, it turns by itself, and the room it is in is full of moving spots of light.\n\nThe rink is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last skate", "Every pair of skates the drowned roller rink had to hire, " + col + " has been handed now, all sixteen of them: Little Bea's, and Big Lenny's, and the pair with nobody's name in, and the pair made of mirrors that nobody could ever have worn.\n\nAnd the organ knew. The organist lyrebird turned round on its stool, its great tail spread, and looked at the floor, and began to play the last skate, which is every song at once, one after another, without stopping: " + (songs.Count > 0 ? string.Join("; ", songs.ToArray()) + (log.songsPlayed.Count > songs.Count ? "; and all the others" : "") : "every song anybody ever went round to") + ".\n\nEveryone went round. The roller stoats, and the dragonflies turning overhead, and the sugar gliders in their pairs, and the speed-skate wolf on the outside, quite slowly for once, and the divers in the middle, holding hands with whoever was next to them. Round, and round.\n\nThen the lights went down, one by one, from the far end, and the organ stopped in the middle of a bar, and somebody, nobody, unhooked the little mirrorball from over the snack bar and put it in " + by.LabelShort + "'s hands.\n\nAt home, every evening, it turns by itself, and the room it is in is full of moving spots of light.\n\nThe rink is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -262,7 +263,7 @@ namespace OpenSeas
             return log != null && log.rinkClosed;
         }
 
-        // ---------------------------------------------------------------- the mirrorball whale (round 868)
+        // ---------------------------------------------------------------- the mirrorball arapaima (round 868)
         static void Mirrorball(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -287,7 +288,7 @@ namespace OpenSeas
                 var names = new List<string>();
                 foreach (Pawn p in near) names.Add(p.LabelShort);
                 MoteMaker.ThrowText(w.DrawPos, map, "*the last dance*", 6f);
-                Messages.Message("The mirrorball whale turned over the drowned roller rink, slowly, and the whole floor filled with moving spots of light, and everything on it was dancing whether it meant to or not: " + string.Join(", ", names.ToArray()) + ", the crabs, the jellies, the squid in their pairs" + (calmed > 0 ? ", and " + (calmed == 1 ? "the thing that had been hunting them" : calmed + " things that had been hunting them") + ", which forgot all about it" : "") + ". The last dance. Nobody wanted it to end.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The mirrorball arapaima turned over the drowned roller rink, slowly, and the whole floor filled with moving spots of light, and everything on it was dancing whether it meant to or not: " + string.Join(", ", names.ToArray()) + ", the stoats, the dragonflies, the sugar gliders in their pairs" + (calmed > 0 ? ", and " + (calmed == 1 ? "the thing that had been hunting them" : calmed + " things that had been hunting them") + ", which forgot all about it" : "") + ". The last dance. Nobody wanted it to end.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -331,7 +332,7 @@ namespace OpenSeas
                 mem.wrongWay.Add(d.thingIDNumber);
                 PitThoughts.Give(d, "OS_PitThought_WrongWay");
                 MoteMaker.ThrowText(f.DrawPos, map, "*wrong way round!*", 4f);
-                Messages.Message("The speed-skate shark came round the drowned roller rink and saw " + d.LabelShort + ", and came for them, and could not: " + d.LabelShort + " was going the wrong way round, and at that speed the shark cannot turn against the floor. It went by them on the outside, close enough to touch, glaring.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The speed-skate wolf came round the drowned roller rink and saw " + d.LabelShort + ", and came for them, and could not: " + d.LabelShort + " was going the wrong way round, and at that speed the wolf cannot turn against the floor. It went by them on the outside, close enough to touch, its yellow eyes glaring.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
             return true;
         }
@@ -364,8 +365,8 @@ namespace OpenSeas
                     if (log != null) log.racesWon++;
                 }
                 PitThoughts.Give(p, "OS_PitThought_RollerRace", won ? 1 : 0);
-                MoteMaker.ThrowText(c.DrawPos, map, won ? "*photo finish*" : "*crab by a claw*", 4f);
-                Messages.Message("A roller crab in the drowned roller rink rolled up beside " + p.LabelShort + " and looked at their skates and then at them, and they understood each other, and raced a lap of the rink, leaning into the turns, the organ going faster and faster. " + (won ? p.LabelShort + " won, just, and a little enamel badge, a winged wheel, was pinned to them by nobody." : "The crab won, by a claw, fair and square, and rolled off without a word."), new LookTargets(p), won ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                MoteMaker.ThrowText(c.DrawPos, map, won ? "*photo finish*" : "*stoat by a whisker*", 4f);
+                Messages.Message("A roller stoat in the drowned roller rink came rolling up beside " + p.LabelShort + " and looked at their skates and then at them, and they understood each other, and raced a lap of the rink, leaning into the turns, the organ going faster and faster. " + (won ? p.LabelShort + " won, just, and a little enamel badge, a winged wheel, was pinned to them by nobody." : "The stoat won, by a whisker, fair and square, and did a little war dance, round and round, and rolled off."), new LookTargets(p), won ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -388,7 +389,7 @@ namespace OpenSeas
                     danced.Add(p.LabelShort);
                 }
                 MoteMaker.ThrowText(j.DrawPos, map, "*knees bend, arms stretch*", 5f);
-                Messages.Message("The organ in the drowned roller rink struck up the hokey-cokey, and the disco-ball jelly over the floor began to turn, and " + string.Join(", ", danced.ToArray()) + " found they were doing it: in, out, in, out, shake it all about, and turn around, roller crabs and all. The spots of light went whirling round the walls, and for an hour nothing on the layer that hunts can see straight.", new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The organ in the drowned roller rink struck up the hokey-cokey, and the disco-ball dragonfly over the floor began to turn, and " + string.Join(", ", danced.ToArray()) + " found they were doing it: in, out, in, out, shake it all about, and turn around, roller stoats and all. The spots of light went whirling round the walls, and for an hour nothing on the layer that hunts can see straight.", new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -425,7 +426,7 @@ namespace OpenSeas
                 if (log != null) log.songsPlayed.Add(p.LabelShort + "|" + tune);
                 PitThoughts.Give(p, "OS_PitThought_TheirSong");
                 MoteMaker.ThrowText(s.DrawPos, map, "*their song*", 4f);
-                Messages.Message("The organist snail at the drowned roller rink's organ saw " + p.LabelShort + " come onto the floor and, very slowly, began to play their song: " + tune + ". " + p.LabelShort + " went round to it once more, all the way, without holding on.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The organist lyrebird at the drowned roller rink's organ saw " + p.LabelShort + " come onto the floor and spread its tail and began to play their song, exactly as they remembered it: " + tune + ". " + p.LabelShort + " went round to it once more, all the way, without holding on.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -462,12 +463,12 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*click, click*", 4f);
                 if (t == null)
                 {
-                    Messages.Message("A skate-key cuttle in the drowned roller rink went all over " + p.LabelShort + " in the dark looking for something loose, and found nothing, and tightened their laces instead, and went.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("A skate-key cricket in the drowned roller rink went all over " + p.LabelShort + " in the dark looking for something loose, feelers going, and found nothing, and tightened their laces instead, and went.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 t.HitPoints = t.MaxHitPoints;
                 PitThoughts.Give(p, "OS_PitThought_Tightened");
-                Messages.Message("A skate-key cuttle in the drowned roller rink went all over " + p.LabelShort + " in the dark, the way you go over a skate before a race, and found the loosest thing about them, their " + t.LabelNoCount + ", and gave it a turn of the key, click, click, and it was whole again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A skate-key cricket in the drowned roller rink went all over " + p.LabelShort + " in the dark, feelers going, the way you go over a skate before a race, and found the loosest thing about them, their " + t.LabelNoCount + ", and gave it a turn of the key, click, click, and it was whole again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -488,7 +489,7 @@ namespace OpenSeas
             mem.lapUntil[d.thingIDNumber] = now + LapTicks;
             PitThoughts.Give(d, "OS_PitThought_Outskated");
             MoteMaker.ThrowText(f.DrawPos, map, "*by a nose*", 5f);
-            Messages.Message("The speed-skate shark came round the turn of the drowned roller rink and saw " + d.LabelShort + ", and " + d.LabelShort + " had their skates on before it was halfway across the floor. They went a lap of the rink together, flat out, the shark on the outside, leaning into the turns, and " + d.LabelShort + " won, by a nose. The shark went on round, and round, and did not come back for them.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The speed-skate wolf came round the turn of the drowned roller rink and saw " + d.LabelShort + ", and " + d.LabelShort + " had their skates on before it was halfway across the floor. They went a lap of the rink together, flat out, the wolf on the outside, leaning into the turns, and " + d.LabelShort + " won, by a nose. The wolf went on round, and round, and did not come back for them.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             return true;
         }
 
@@ -543,7 +544,7 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             PitLog log = PitLog.Get;
-            string mine = "Skates from the drowned rink: " + (log != null ? log.skatesHired.Count : 0) + " of " + PitRink.Pairs.Length + "\nSongs the organ played: " + (log != null ? log.songsPlayed.Count : 0) + "\nRaces won against crabs: " + (log != null ? log.racesWon : 0) + "\nEvenings it has turned: " + nights;
+            string mine = "Skates from the drowned rink: " + (log != null ? log.skatesHired.Count : 0) + " of " + PitRink.Pairs.Length + "\nSongs the organ played: " + (log != null ? log.songsPlayed.Count : 0) + "\nRaces won against stoats: " + (log != null ? log.racesWon : 0) + "\nEvenings it has turned: " + nights;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }

@@ -4431,3 +4431,205 @@ def honeymoon_axolotl(p, side):
         p.line(path(lambda u: (-0.12 + 0.24 * u, 0.48 + 0.03 * math.sin(u * math.pi)), 8), C('8a4050'), 4)
         for s in (-1, 1): p.eye(s * 0.12, 0.4, 0.016, OL, False)
 make('Fish_Pit_HoneymoonWhale', honeymoon_axolotl, 0.55)
+
+# ------------------------------------------------------------------ redesign 23 (9 Dec): the drowned roller rink
+def roller_stoat(p, side):
+    # a stoat: long, low and slinky, cherry red with a white front like a skating dress, a black tip to its tail like
+    # a pompom, small round ears, a quick bright eye; little stub legs, so low it seems on wheels
+    red, white, black = C('c42a34'), C('f6f2ee'), C('1a1a1e')
+    if side:
+        p.part(tube([(-0.44, 0.06), (-0.62, 0.0), (-0.74, -0.06)], [0.05, 0.045, 0.04]), red, rim=0.03)
+        p.part(ell(-0.78, -0.08, 0.07, 0.06), black, rim=0.03)
+        stubs(p, [(-0.32, 0.16), (0.22, 0.16)], [(-0.24, 0.15), (0.3, 0.15)], red, (0.05, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.06, 0.42 - e, 0.11 - e, 0, 80), lambda e: ell(0.4, -0.02, 0.13 - e, 0.1 - e), lambda e: tube([(0.48, 0.0), (0.6, 0.03)], [0.06 - e, 0.03 - e])], red)
+        p.part(ell(0.12, 0.12, 0.3, 0.05, 0.03), white, rim=0.01)
+        p.part(ell(0.46, 0.06, 0.1, 0.04, 0.1), white, rim=0.01)
+        p.part(ell(0.34, -0.12, 0.045, 0.045), red, lambda d, p: p.dot(0.34, -0.12, 0.02, white, d), rim=0.03)
+        p.eye(0.44, -0.04, 0.018, C('1a1a1a'))
+        p.dot(0.61, 0.03, 0.018, black)
+    else:
+        p.part(tube([(0, -0.46), (0.06, -0.64), (0.02, -0.76)], [0.05, 0.045, 0.04]), red, rim=0.03)
+        p.part(ell(0.02, -0.8, 0.06, 0.07), black, rim=0.03)
+        stubs(p, [(-0.12, -0.3), (0.12, -0.3), (-0.12, 0.2), (0.12, 0.2)], [], red, (0.06, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.12 - e, 0.44 - e, 0, 80), lambda e: ell(0, 0.42, 0.1 - e, 0.12 - e), lambda e: tube([(0, 0.5), (0, 0.6)], [0.06 - e, 0.03 - e])], red)
+        for s in (-1, 1):
+            p.part(ell(s * 0.09, 0.36, 0.04, 0.04), red, lambda d, p, s=s: p.dot(s * 0.09, 0.36, 0.018, white, d), rim=0.03)
+            p.eye(s * 0.05, 0.46, 0.014, C('1a1a1a'))
+        p.dot(0, 0.61, 0.016, black)
+make('Fish_Pit_RollerCrab', roller_stoat, 0.55)
+
+def disco_ball_dragonfly(p, side):
+    # a dragonfly: four long wings scaled in tiny silver mirrors, a body like a string of glass beads in blue and
+    # silver, big round shining eyes; seen hovering
+    wing, mirror, bead, bead2, eyec = C('c8d4e0', 215), C('ffffff'), C('3a8ad8'), C('d0dce8'), C('2a5ab0')
+    rnd = __import__('random').Random(2302)
+    def wingdeco(cx, cy, rx, ry, a):
+        def d_(d, p):
+            for i in range(14):
+                u, v = rnd.uniform(-0.8, 0.8), rnd.uniform(-0.6, 0.6)
+                x, y = cx + rx * u * math.cos(a) - ry * v * math.sin(a), cy + rx * u * math.sin(a) + ry * v * math.cos(a)
+                p.dot(x, y, 0.018, mirror, d)
+        return d_
+    if side:
+        for k, (dx, a) in enumerate(((0.06, -0.5), (-0.1, -0.35))):
+            cx, cy = dx - 0.02, -0.24
+            p.part(ell(cx, cy, 0.34, 0.08, a + 1.2), wing, wingdeco(cx, cy, 0.34, 0.08, a + 1.2), rim=0.03)
+        pts = [(0.3 - i * 0.1, 0.02 + i * 0.012) for i in range(10)]
+        for i, (x, y) in enumerate(pts):
+            p.part(ell(x, y, 0.055 if i < 2 else 0.04, 0.05 if i < 2 else 0.035), bead if i % 2 else bead2, rim=0.02)
+        p.part(ell(0.4, 0.0, 0.08, 0.08), eyec, lambda d, p: p.dot(0.38, -0.03, 0.025, mirror, d), rim=0.03)
+        stubs(p, [(0.26, 0.08)], [(0.2, 0.08)], C('2a2a3a'), (0.025, 0.04))
+    else:
+        for s in (-1, 1):
+            for k, (y, a) in enumerate(((0.12, 0.15), (-0.06, -0.15))):
+                cx, cy = s * 0.4, y
+                p.part(ell(cx, cy, 0.38, 0.08, s * a), wing, wingdeco(cx, cy, 0.38, 0.08, s * a), rim=0.03)
+        for i in range(10):
+            y = 0.18 - i * 0.09
+            p.part(ell(0, y, 0.055 if i < 2 else 0.04, 0.05 if i < 2 else 0.04), bead if i % 2 else bead2, rim=0.02)
+        for s in (-1, 1): p.part(ell(s * 0.06, 0.3, 0.06, 0.06), eyec, lambda d, p, s=s: p.dot(s * 0.05, 0.32, 0.02, mirror, d), rim=0.03)
+make('Fish_Pit_DiscoBallJelly', disco_ball_dragonfly, 0.6)
+
+def organist_lyrebird(p, side):
+    # a lyrebird: a plain brown hen-sized bird with a tail that is not plain at all, two long curved outer plumes
+    # banded rust and a fan of lacy silver-white plumes between them spread over its back like organ pipes; stub feet
+    brown, pale, lyre, band, lace = C('7a5a3e'), C('c8b090'), C('a0602e'), C('e8d8b8'), C('f0f0ec')
+    if side:
+        for k in range(7):
+            x = -0.36 + k * 0.06
+            p.line([(-0.18, 0.06), (x, -0.62 + abs(k - 3) * 0.05)], lace, 14)
+        for s in (-1, 1):
+            pts = path(lambda u: (-0.2 + s * 0.06 - 0.24 * math.sin(u * 2.4) * (1 if s < 0 else 0.5), 0.06 - 0.74 * u), 14)
+            p.part(tube(pts, taper(14, 0.04, 0.03)), lyre, lambda d, p, pts=pts: [p.dot(x, y, 0.02, band, d) for x, y in pts[2::3]], rim=0.03)
+        stubs(p, [(0.02, 0.36)], [(0.1, 0.35)], C('5a4a3a'), (0.04, 0.06))
+        merged(p, [lambda e: ell(0.0, 0.12, 0.24 - e, 0.2 - e, 0.2, 80), lambda e: ell(0.24, -0.1, 0.1 - e, 0.1 - e)], brown,
+               lambda d, p: p.line([(-0.12, 0.2), (0.14, 0.22)], pale, 30, d))
+        p.part([(0.32, -0.12), (0.44, -0.08), (0.32, -0.06)], C('3a2a20'), rim=0.015)
+        p.eye(0.27, -0.12, 0.016, C('1a1a1a'))
+    else:
+        for k in range(9):
+            a = math.pi / 2 + (k - 4) * 0.16
+            p.line([(0, -0.1), (0.62 * math.cos(a), -0.1 - 0.62 * math.sin(a))], lace, 14)
+        for s in (-1, 1):
+            pts = path(lambda u: (s * (0.06 + 0.3 * math.sin(u * 2.6)), -0.1 - 0.72 * u), 14)
+            p.part(tube(pts, taper(14, 0.04, 0.03)), lyre, lambda d, p, pts=pts: [p.dot(x, y, 0.02, band, d) for x, y in pts[2::3]], rim=0.03)
+        merged(p, [lambda e: ell(0, 0.04, 0.17 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.3, 0.1 - e, 0.1 - e)], brown)
+        p.part([(-0.03, 0.38), (0, 0.48), (0.03, 0.38)], C('3a2a20'), rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.05, 0.32, 0.014, C('1a1a1a'))
+make('Fish_Pit_OrganistSnail', organist_lyrebird, 0.55)
+
+def couples_skate_sugar_glider(p, side):
+    # a sugar glider: a little lilac-grey marsupial, a dark stripe from nose to tail, huge round dark eyes, round pink
+    # ears, a pale belly, the gliding skin spread between wrist and ankle like a skating skirt, a long bushy tail with a
+    # dark end; stub feet at the corners of the skin
+    grey, skin, stripe, belly, ear = C('a49ab4'), C('b8aec8'), C('3a3448'), C('f0ece8'), C('e8b8c4')
+    if side:
+        p.part(tube([(-0.3, 0.04), (-0.56, 0.1), (-0.8, 0.06)], [0.06, 0.07, 0.05]), grey, lambda d, p: p.line([(-0.68, 0.08), (-0.8, 0.06)], stripe, 50, d), rim=0.03)
+        p.part([(-0.32, 0.06), (0.24, 0.02), (0.22, 0.16), (-0.3, 0.22)], skin, rim=0.03)
+        stubs(p, [(-0.3, 0.22), (0.22, 0.16)], [], grey, (0.04, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.28 - e, 0.12 - e, 0, 80), lambda e: ell(0.3, -0.04, 0.13 - e, 0.11 - e)], grey,
+               lambda d, p: [p.line([(-0.3, -0.06), (0.38, -0.12)], stripe, 24, d), p.line([(-0.2, 0.12), (0.12, 0.12)], belly, 24, d)])
+        p.part(ell(0.24, -0.16, 0.05, 0.07, -0.3), ear, rim=0.03)
+        p.part(ell(0.34, -0.06, 0.05, 0.05), C('101014'), lambda d, p: p.dot(0.33, -0.08, 0.015, C('ffffff'), d), rim=0.02)
+        p.dot(0.43, -0.01, 0.016, C('e08090'))
+    else:
+        p.part(tube([(0, -0.24), (0.06, -0.5), (0.0, -0.8)], [0.06, 0.07, 0.05]), grey, lambda d, p: p.line([(0.03, -0.66), (0, -0.8)], stripe, 50, d), rim=0.03)
+        p.part([(-0.14, 0.2), (-0.5, 0.18), (-0.46, -0.24), (-0.14, -0.2), (0.14, -0.2), (0.46, -0.24), (0.5, 0.18), (0.14, 0.2)], skin, rim=0.03)
+        stubs(p, [(-0.5, 0.18), (0.5, 0.18), (-0.46, -0.24), (0.46, -0.24)], [], grey, (0.045, 0.045))
+        merged(p, [lambda e: ell(0, -0.02, 0.15 - e, 0.28 - e, 0, 80), lambda e: ell(0, 0.3, 0.13 - e, 0.12 - e)], grey,
+               lambda d, p: p.line([(0, -0.28), (0, 0.4)], stripe, 24, d))
+        for s in (-1, 1):
+            p.part(ell(s * 0.13, 0.34, 0.06, 0.05), ear, rim=0.03)
+            p.part(ell(s * 0.06, 0.36, 0.045, 0.045), C('101014'), lambda d, p, s=s: p.dot(s * 0.055, 0.375, 0.014, C('ffffff'), d), rim=0.02)
+        p.dot(0, 0.42, 0.016, C('e08090'))
+make('Fish_Pit_CouplesSkateSquid', couples_skate_sugar_glider, 0.55)
+
+def skate_key_cricket(p, side):
+    # a cricket: steel grey banded in silver like an old skate key, folded wings over the back, two long thin feelers,
+    # a round head with shining eyes, two tail prongs, a key-bow shape on its back; stub legs
+    steel, silver, dark = C('6a7480'), C('c8d0d8'), C('9aa4b0')
+    if side:
+        p.line(path(lambda u: (0.36 + 0.4 * u, -0.06 - 0.36 * math.sin(u * 1.6)), 10), dark, 14)
+        p.line(path(lambda u: (0.36 + 0.3 * u, -0.04 - 0.24 * math.sin(u * 1.8)), 10), dark, 14)
+        for x in (-0.46, -0.44): p.line([(x + 0.04, 0.02), (x - 0.18, -0.02 + (x + 0.46) * 3)], dark, 16)
+        stubs(p, [(-0.14, 0.16), (0.08, 0.16), (0.24, 0.14)], [(-0.06, 0.15), (0.16, 0.15)], steel, (0.04, 0.05))
+        p.part(ell(-0.22, 0.12, 0.16, 0.06, 0.4), steel, rim=0.03)
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.4 - e, 0.12 - e, 0, 80), lambda e: ell(0.32, -0.02, 0.1 - e, 0.11 - e)], steel,
+               lambda d, p: [p.line([(x, -0.1), (x + 0.02, 0.12)], silver, 18, d) for x in (-0.3, -0.16, -0.02, 0.12)])
+        p.part(ell(-0.08, -0.06, 0.36, 0.06, -0.02), dim(steel, 0.12), lambda d, p: p.line([(-0.4, -0.06), (0.24, -0.08)], silver, 6, d), rim=0.03)
+        p.part(ell(-0.04, 0.12, 0.2, 0.07, 0.25), steel, lambda d, p: p.line([(-0.2, 0.08), (0.12, 0.16)], silver, 14, d), rim=0.03)
+        p.eye(0.36, -0.04, 0.026, C('d8e0e8'))
+    else:
+        for s in (-1, 1):
+            p.line(path(lambda u: (s * (0.06 + 0.3 * u), 0.46 + 0.36 * math.sin(u * 1.4)), 10), dark, 14)
+            p.line([(s * 0.04, -0.4), (s * 0.12, -0.66)], dark, 16)
+        stubs(p, [(-0.14, -0.2), (0.14, -0.2), (-0.14, 0.0), (0.14, 0.0), (-0.14, 0.2), (0.14, 0.2)], [], steel, (0.06, 0.04))
+        merged(p, [lambda e: ell(0, -0.04, 0.13 - e, 0.38 - e, 0, 80), lambda e: ell(0, 0.38, 0.11 - e, 0.1 - e)], steel)
+        p.part([(-0.13, 0.22), (0.13, 0.22), (0.06, -0.42), (-0.06, -0.42)], dim(steel, 0.12),
+               lambda d, p: [p.line([(-0.12, y), (0.12, y)], silver, 18, d) for y in (0.12, -0.02, -0.16, -0.3)] + [p.line([(0, 0.2), (0, -0.4)], silver, 5, d)], rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.07, 0.42, 0.02, C('d8e0e8'))
+make('Fish_Pit_SkateKeyCuttle', skate_key_cricket, 0.55)
+
+def speed_skate_wolf(p, side):
+    # a wolf, long and lean and low, black all over, yellow eyes, yellow tips to its pointed ears and its long tail like
+    # the trim on a racing suit, a yellow stripe down its flank; stub legs stretched as it runs
+    black, yellow, sheen = C('16161c'), C('f0c818'), C('3a3a48')
+    if side:
+        p.part(tube([(-0.46, -0.04), (-0.68, -0.02), (-0.86, 0.02)], [0.07, 0.06, 0.035]), black, lambda d, p: p.line([(-0.76, 0.0), (-0.86, 0.02)], yellow, 40, d), rim=0.03)
+        stubs(p, [(-0.36, 0.2), (0.2, 0.2)], [(-0.26, 0.19), (0.3, 0.18)], black, (0.06, 0.06), [0.5, -0.5, 0.5, -0.5])
+        merged(p, [lambda e: ell(-0.1, 0.02, 0.42 - e, 0.15 - e, 0, 80), lambda e: ell(0.38, -0.06, 0.13 - e, 0.11 - e), lambda e: tube([(0.46, -0.04), (0.68, 0.0)], [0.08 - e, 0.04 - e])], black,
+               lambda d, p: [p.line([(-0.4, -0.06), (0.24, -0.1)], sheen, 30, d)])
+        p.line([(-0.44, 0.06), (0.22, 0.02)], yellow, 10)
+        p.part([(0.28, -0.12), (0.32, -0.3), (0.4, -0.14)], sheen, rim=0.02)
+        p.dot(0.33, -0.24, 0.022, yellow)
+        p.eye(0.44, -0.09, 0.02, yellow)
+        p.dot(0.69, 0.0, 0.02, C('000000'))
+    else:
+        p.part(tube([(0, -0.46), (0.04, -0.66), (0, -0.86)], [0.07, 0.06, 0.035]), black, rim=0.03)
+        p.dot(0, -0.84, 0.035, yellow)
+        stubs(p, [(-0.14, -0.3), (0.14, -0.3), (-0.14, 0.18), (0.14, 0.18)], [], black, (0.06, 0.06))
+        merged(p, [lambda e: ell(0, -0.06, 0.15 - e, 0.44 - e, 0, 80), lambda e: ell(0, 0.4, 0.12 - e, 0.13 - e), lambda e: tube([(0, 0.48), (0, 0.68)], [0.08 - e, 0.04 - e])], black,
+               lambda d, p: p.line([(0, -0.44), (0, 0.3)], sheen, 30, d))
+        for s in (-1, 1):
+            p.line([(s * 0.12, -0.4), (s * 0.13, 0.26)], yellow, 8)
+            p.part([(s * 0.05, 0.36), (s * 0.13, 0.24), (s * 0.12, 0.4)], sheen, rim=0.02)
+            p.dot(s * 0.125, 0.27, 0.022, yellow)
+            p.eye(s * 0.055, 0.46, 0.016, yellow)
+        p.dot(0, 0.69, 0.018, C('000000'))
+make('Fish_Pit_SpeedSkateShark', speed_skate_wolf, 0.55)
+
+def mirrorball_arapaima(p, side):
+    # an arapaima: a long heavy river giant, olive-silver in front, great round scales each a little mirror rimmed in
+    # red toward the tail, a flat bony head with an upturned mouth, dorsal and anal fins set far back by the tail
+    silver, rim_, red, mirror, olive = C('a8b4b8'), C('c83a30'), C('b83028'), C('ffffff'), C('6a7a60')
+    if side:
+        p.part([(-0.38, -0.16), (-0.6, -0.22), (-0.66, -0.12)], olive, rim=0.03)
+        p.part([(-0.38, 0.16), (-0.6, 0.22), (-0.66, 0.12)], olive, rim=0.03)
+        p.part([(-0.62, 0.0), (-0.86, -0.18), (-0.86, 0.18)], red, rim=0.03)
+        def deco(d, p):
+            for i in range(9):
+                for j in range(3):
+                    x, y = 0.24 - i * 0.1, -0.1 + j * 0.1
+                    if abs(y) > 0.16 - max(0, -x - 0.3) * 0.3: continue
+                    p.dot(x, y, 0.04, red if x < -0.3 else C('d8dee0'), d)
+                    p.dot(x + 0.01, y - 0.01, 0.022, mirror, d)
+            p.line([(0.3, 0.12), (0.58, 0.06)], C('e8ecee'), 20, d)
+        p.part(ell(0.0, 0.0, 0.64, 0.17, 0, 100), silver, deco, rim=0.04)
+        p.part(ell(0.5, -0.01, 0.15, 0.11), C('8a9a88'), lambda d, p: p.line([(0.4, 0.06), (0.62, 0.02)], C('c8d0cc'), 20, d), rim=0.03)
+        p.line([(0.58, 0.02), (0.66, -0.04)], OL, 5)
+        p.eye(0.54, -0.06, 0.02, C('e8e0b0'))
+    else:
+        p.part([(0, -0.6), (-0.18, -0.86), (0.18, -0.86)], red, rim=0.03)
+        def deco(d, p):
+            for i in range(10):
+                for s in (-1, 0, 1):
+                    y = 0.3 - i * 0.1
+                    x = s * 0.09
+                    p.dot(x, y, 0.04, red if y < -0.3 else C('d8dee0'), d)
+                    p.dot(x, y + 0.01, 0.022, mirror, d)
+        p.part(ell(0, -0.02, 0.16, 0.64, 0, 100), silver, deco, rim=0.04)
+        p.part(ell(0, 0.52, 0.12, 0.14), C('8a9a88'), rim=0.03)
+        for s in (-1, 1):
+            p.part([(s * 0.14, 0.24), (s * 0.3, 0.12), (s * 0.14, 0.14)], olive, rim=0.03)
+            p.eye(s * 0.08, 0.54, 0.016, C('e8e0b0'))
+make('Fish_Pit_MirrorballWhale', mirrorball_arapaima, 0.55)

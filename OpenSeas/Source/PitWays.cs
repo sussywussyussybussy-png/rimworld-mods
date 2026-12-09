@@ -207,6 +207,13 @@ namespace OpenSeas
             { "Fish_Pit_SleepwalkerSquid", Curious },        // a sifaka comes to look at anyone awake
             { "Fish_Pit_ChambermaidCuttle", Shy },           // a magpie is off in a flutter
             { "Fish_Pit_DoNotDisturbShark", Numb },          // a cassowary's kick
+            // the drowned roller rink (redesign 23)
+            { "Fish_Pit_RollerCrab", Curious },              // a stoat comes to look at anybody new
+            { "Fish_Pit_DiscoBallJelly", Dazzle },           // mirror wings flare
+            { "Fish_Pit_OrganistSnail", Alarm },             // a lyrebird sings everything being frightened
+            { "Fish_Pit_CouplesSkateSquid", Mend },          // sugar gliders groom each other
+            { "Fish_Pit_SkateKeyCuttle", Shed },             // a cricket leaves you a leg
+            { "Fish_Pit_SpeedSkateShark", Grip },            // a wolf does not let go
         };
 
         public static int Of(Thing t)

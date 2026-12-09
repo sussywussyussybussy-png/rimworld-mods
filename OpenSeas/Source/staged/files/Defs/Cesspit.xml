@@ -11013,8 +11013,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RollerCrab</defName>
-    <label>roller crab</label>
-    <description>A small round crab, cherry red and spotted all over in white like a skating dress, that goes about the drowned roller rink by day on its leg-tips so fast and so smoothly that it looks as if it is on wheels. It will race any diver in skates a lap of the rink, and usually win.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <label>roller stoat</label>
+    <description>A stoat, small and long and quick, its coat gone cherry red with a white front like a skating dress and a black tip to its tail like a pompom, that goes about the drowned roller rink by day so low and so smooth on its little stub legs that it looks as if it is on wheels. It will race any diver in skates a lap of the rink, and usually win; and when it wins it does a little war dance, round and round, which is what stoats do. It comes up to look at anybody new.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RollerCrab</texPath>
     </graphicData>
@@ -11025,8 +11025,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DiscoBallJelly</defName>
-    <label>disco-ball jelly</label>
-    <description>A round silver jelly, silver as a mirrorball, with a bright light at its heart, that drifts high over the drowned roller rink by day, turning, slowly, throwing spots of light across the floor. Gather under one with company and the organ strikes up the hokey-cokey, and the spots go round so fast that nothing that hunts can see straight.\n\nFound nowhere but the cesspit. Light and fizzy; it tastes of a Saturday night. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <label>disco-ball dragonfly</label>
+    <description>A dragonfly as long as your forearm, its four wings scaled all over in tiny silver mirrors and its body a string of bright glass beads, that hovers high over the drowned roller rink by day, turning slowly on the spot, so that spots of light go round and round the walls. Gather under one with company and the organ strikes up the hokey-cokey, and the spots go round so fast that nothing that hunts can see straight. Swat at one and it flares, and you see nothing but spots.\n\nFound nowhere but the cesspit. Light and fizzy; it tastes of a Saturday night. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DiscoBallJelly</texPath>
     </graphicData>
@@ -11037,8 +11037,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrganistSnail</defName>
-    <label>organist snail</label>
-    <description>A broad cream snail with a round polished shell the colour of bronze organ pipes, that sits by the drowned roller rink's organ by day and, very slowly, plays it. Come near it and it plays your song, the one you went round to as a child.\n\nFound nowhere but the cesspit. Rich and steady; a little sweet. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <label>organist lyrebird</label>
+    <description>A lyrebird, a plain brown bird the size of a hen with a tail that is not plain at all: two long curved plumes and a fan of lacy silver-white ones between them, spread over its back like the pipes of an organ. It sits at the drowned roller rink's organ by day and plays, slowly, with its feet on the pedals; and it can play anything it has ever heard, because lyrebirds can sing anything they have ever heard. Come near it and it plays your song, the one you went round to as a child. Frighten it and it sings the sound of everything else on the floor being frightened.\n\nFound nowhere but the cesspit. Rich and steady; a little sweet. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrganistSnail</texPath>
     </graphicData>
@@ -11049,8 +11049,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CouplesSkateSquid</defName>
-    <label>couples-skate squid</label>
-    <description>A pale lilac squid that comes out at night in the drowned roller rink, always in pairs, arm in arm, gliding round the floor the same way as everyone else, forever. Two divers in skates near a pair of them, at night, are taken round for the couples' skate.\n\nFound nowhere but the cesspit. Soft and mild; best shared. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <label>couples-skate sugar glider</label>
+    <description>A sugar glider, a little lilac-grey thing with a dark stripe down its back, huge round dark eyes and a skin between its wrists and ankles that it spreads like a skating skirt to glide, that comes out at night in the drowned roller rink, always two by two, holding hands, gliding round the floor the same way as everyone else, forever. Two divers in skates near a pair of them, at night, are taken round for the couples' skate. They groom each other's hurts.\n\nFound nowhere but the cesspit. Soft and mild; best shared. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CouplesSkateSquid</texPath>
     </graphicData>
@@ -11061,8 +11061,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SkateKeyCuttle</defName>
-    <label>skate-key cuttle</label>
-    <description>A small steel-grey cuttlefish banded in silver, the colour of an old skate key, that comes out at night in the drowned roller rink and tightens what is loose: on a diver, the most worn thing they have on, or the weapon in their hand, a turn of the key and it is whole.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <label>skate-key cricket</label>
+    <description>A cricket as big as a mouse, steel grey banded in silver, the colour of an old skate key, with long feelers and a chirp like a key turning, click, click, that comes out at night in the drowned roller rink and tightens what is loose: on a diver, the most worn thing they have on, or the weapon in their hand, a turn of the key and it is whole. Grab one and it leaves you a leg and goes; it has another.\n\nFound nowhere but the cesspit. Clean and crunchy. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SkateKeyCuttle</texPath>
     </graphicData>
@@ -11073,8 +11073,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpeedSkateShark</defName>
-    <label>speed-skate shark</label>
-    <description>A long low shark, black, with bright yellow tips to its fins like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in. A diver with skates on can race it once, and win. And it only goes round one way: at that speed it cannot turn against the floor, and a diver going the wrong way round is safe from it.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <label>speed-skate wolf</label>
+    <description>A wolf, long and lean and low, black all over, with yellow eyes and the tips of its ears and tail yellow like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in. A diver with skates on can race it once, and win. And it only goes round one way: at that speed it cannot turn against the floor, and a diver going the wrong way round is safe from it. What it gets hold of it does not let go.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpeedSkateShark</texPath>
     </graphicData>
@@ -11085,8 +11085,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MirrorballWhale</defName>
-    <label>mirrorball whale</label>
-    <description>A vast silver whale spotted all over with little points of white light, as if it were covered in mirrors, very rarely in the drowned roller rink, turning slowly as it goes, so that the whole floor is full of moving spots of light, and everything on it is dancing whether it means to or not, divers and crabs and whatever was hunting them.\n\nFound nowhere but the cesspit. Bright and very tender; it tastes of the last dance. Found nowhere but the drowned roller rink, very rarely, below the unbottom.</description>
+    <label>mirrorball arapaima</label>
+    <description>An arapaima, a river giant longer than a boat, its great broad scales each a little round mirror rimmed in red, very rarely in the drowned roller rink, turning slowly as it goes, so that the whole floor is full of moving spots of light, and everything on it is dancing whether it means to or not, divers and stoats and whatever was hunting them.\n\nFound nowhere but the cesspit. Bright and very tender; it tastes of the last dance. Found nowhere but the drowned roller rink, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorballWhale</texPath>
     </graphicData>
@@ -20220,12 +20220,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the couples' skate</label>
-        <description>The lights in the drowned rink went down to one pink spot and a pair of squid took us round for the couples' skate, holding hands. I did not mean to hold hands. I did not let go.</description>
+        <description>The lights in the drowned rink went down to one pink spot and a pair of sugar gliders took us round for the couples' skate, holding hands. I did not mean to hold hands. I did not let go.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
       <li>
         <label>the couples' skate</label>
-        <description>We went round the drowned rink for the couples' skate in one pink spot of light, holding hands, a squid on either side of us. Like the first time. Better than the first time; I did not fall over.</description>
+        <description>We went round the drowned rink for the couples' skate in one pink spot of light, holding hands, a sugar glider on either side of us. Like the first time. Better than the first time; I did not fall over.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
@@ -20249,8 +20249,8 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>outskated a shark</label>
-        <description>A shark came for me across the floor of the drowned roller rink and I put my skates on and raced it a lap, flat out, and I won. By a nose. I beat a shark at roller skating.</description>
+        <label>outskated a wolf</label>
+        <description>A wolf came for me across the floor of the drowned roller rink and I put my skates on and raced it a lap, flat out, and I won. By a nose. I beat a wolf at roller skating.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -20262,7 +20262,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>tightened up</label>
-        <description>A little grey cuttlefish went over me in the dark of the drowned roller rink like a skate before a race and found the loosest thing I had and gave it a turn of the key. Click, click. Good as new.</description>
+        <description>A little grey cricket went over me in the dark of the drowned roller rink like a skate before a race and found the loosest thing I had and gave it a turn of the key. Click, click. Good as new.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -20274,7 +20274,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>they played my song</label>
-        <description>A snail at the organ of a drowned roller rink played the song I went round to when I was small. I went round to it again. All the way. Without holding on.</description>
+        <description>A lyrebird at the organ of a drowned roller rink played the song I went round to when I was small. I went round to it again. All the way. Without holding on.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -20286,7 +20286,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>did the hokey-cokey</label>
-        <description>We did the hokey-cokey on the floor of a drowned roller rink with the crabs, under a jelly like a mirrorball. In, out, shake it all about. I am a grown adult. It was wonderful.</description>
+        <description>We did the hokey-cokey on the floor of a drowned roller rink with the stoats, under a dragonfly like a mirrorball. In, out, shake it all about. I am a grown adult. It was wonderful.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -20294,7 +20294,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitSpeedBadge</defName>
     <label>speed-skating badge</label>
-    <description>A little enamel badge, a skate wheel with silver wings, red and white, on a pin. It pinned itself to a diver who beat a roller crab in a lap of the drowned roller rink. Nobody else has one; nobody else has ever beaten a crab.</description>
+    <description>A little enamel badge, a skate wheel with silver wings, red and white, on a pin. It pinned itself to a diver who beat a roller stoat in a lap of the drowned roller rink. Nobody else has one; nobody else has ever beaten a stoat.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSpeedBadge</texPath>
@@ -20321,12 +20321,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>beaten by a crab</label>
-        <description>I raced a crab a lap of a drowned roller rink and it beat me by a claw, fair and square. It did not gloat. I would have gloated.</description>
+        <description>I raced a stoat a lap of a drowned roller rink and it beat me by a whisker, fair and square. Then it did a little dance. I would have danced too.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
       <li>
         <label>beat a crab</label>
-        <description>I raced a crab a lap of a drowned roller rink, leaning into the turns, and I won, just, and somebody pinned a badge on me. Nobody else has beaten a crab.</description>
+        <description>I raced a stoat a lap of a drowned roller rink, leaning into the turns, and I won, just, and somebody pinned a badge on me. Nobody else has beaten a stoat.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -20338,7 +20338,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the wrong way round</label>
-        <description>I was going the wrong way round the drowned roller rink and a shark came for me and could not turn. Everybody always told me off for going the wrong way round. Ha.</description>
+        <description>I was going the wrong way round the drowned roller rink and a wolf came for me and could not turn. Everybody always told me off for going the wrong way round. Ha.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -20350,7 +20350,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the last dance</label>
-        <description>A whale made of mirrors turned over the drowned roller rink and the whole floor filled with spots of light and everything danced, me and the crabs and anything that was hunting. The last dance. I did not want it to end.</description>
+        <description>A great fish made of mirrors turned over the drowned roller rink and the whole floor filled with spots of light and everything danced, me and the stoats and anything that was hunting. The last dance. I did not want it to end.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -20392,12 +20392,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the last skate</label>
-        <description>They say the organ in the drowned roller rink played every song it ever played for us, one after another, and everyone went round, even the shark, and then the lights went down. We have its little mirrorball now.</description>
+        <description>They say the organ in the drowned roller rink played every song it ever played for us, one after another, and everyone went round, even the wolf, and then the lights went down. We have its little mirrorball now.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
       <li>
         <label>the last skate</label>
-        <description>The organ in the drowned roller rink played the last skate, every song at once, and we went round holding hands with whoever was next to us, crabs and squid and all, until the lights went down one by one. I will remember every one of those songs.</description>
+        <description>The organ in the drowned roller rink played the last skate, every song at once, and we went round holding hands with whoever was next to us, stoats and sugar gliders and all, until the lights went down one by one. I will remember every one of those songs.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
