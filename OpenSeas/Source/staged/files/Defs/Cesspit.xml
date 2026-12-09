@@ -22255,6 +22255,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <!-- round 1060: the drowned brewery (PitBrewery) -->
+  <HediffDef>
+    <defName>OS_PitGoodCheer</defName>
+    <label>in good cheer</label>
+    <description>A froth jelly in the drowned brewery rose up through the water beside this one like the head on a pint drawn properly, and their spirits rose with it. It takes more than usual to get them down. It will settle in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.7, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Cask</defName>
     <label>drowned cask</label>

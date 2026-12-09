@@ -13,6 +13,10 @@
 //    little firkin rolled up to their feet by it, the way it rolls itself along the cellar floor, one that was never
 //    broached and is sound, and they bring it up: RollBeer bottles of beer into their inventory (or at their feet if
 //    it will not take them). ErrorOnce 81224320.
+//  - A good head (round 1062). By day a diver who comes within FrothReach of a froth jelly, once a dive each (frothedBy),
+//    watches it rise through the water the way the head rises on a pint drawn properly, and their spirits rise with it:
+//    OS_PitGoodCheer for a long while (MentalBreakThreshold -0.06, so it takes more to break them), and a mote and a
+//    message. ErrorOnce 81224321.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -28,6 +32,8 @@ namespace OpenSeas
         public const string RollDef = "Fish_Pit_CaskCrab";
         public const float RollReach = 1.9f;
         public const int RollBeer = 3;
+        public const string FrothDef = "Fish_Pit_FrothJelly", CheerDef = "OS_PitGoodCheer";
+        public const float FrothReach = 1.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -62,6 +68,8 @@ namespace OpenSeas
             {
                 try { Roll(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81224320); } catch { } }
+                try { Froth(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Froth: " + e, 81224321); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CaskDef);
             if (def == null) return;
@@ -101,6 +109,26 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- a good head (round 1062)
+        static void Froth(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CheerDef);
+            if (hd == null) return;
+            List<Pawn> jellies = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.frothedBy.Contains(p.thingIDNumber)) continue;
+                if (jellies == null) { jellies = PitLido.Alive(map, FrothDef); if (jellies.Count == 0) return; }
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, FrothReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.frothedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(j.DrawPos, map, "*a good head on it*", 4f);
+                Messages.Message("A froth jelly rose slowly up through the water beside " + p.LabelShort + " in the drowned brewery, creamy white over its amber heart, the way the head rises on a pint drawn properly, and settled, and " + p.LabelShort + "'s spirits rose with it. They are in good cheer, and it will take more than usual to get them down for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
