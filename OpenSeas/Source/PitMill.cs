@@ -48,6 +48,16 @@
 //    after all, long ago, and the tag left behind. It counts for the log like a sack ground (PitLog.sacksGround), and the
 //    diver has OS_PitThought_Collected (+2). If every sack is in the log already, the tag is one they know. No new
 //    ErrorOnce.
+//  - The last sack (round 1039, the finale). When every sack has been ground (PitLog.sacksGround reaches Sacks.Length),
+//    the next time divers are on the layer the last sack, the one brought in on the night the water came, still warm,
+//    has been ground in the night by nobody, and there is a loaf on the stones, and the wheel turns once more and stops:
+//    every hunter on the layer recovers, every diver there has their food and recreation filled, every colonist has
+//    OS_PitThought_LastSack (+6 there, +3 at home), and a letter tells it. Those there are remembered
+//    (PitLog.millCrew). A corn dolly plaited from the straw of the last sack hangs from the hopper, and is given to one
+//    of them, minified, as OS_PitHomeCornDolly (Building_PitHomeCornDolly: every day at DinnerHour it rustles as if
+//    the stones had stopped for dinner, and every awake colonist in its room has OS_PitThought_HarvestHome, +3 for
+//    the mill's crew and +2 for the rest). Then the mill is closed (PitLog.millClosed; Closed, a hush in PitHunt).
+//    ErrorOnce 81224299.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -59,6 +69,7 @@ namespace OpenSeas
     {
         public const string Key = "Mill", StonesDef = "OS_PitFeature_Millstones", Floor = "OS_PitMillFlagstones", WhaleDef = "Fish_Pit_WaterwheelWhale";
         public const float Reach = 2.5f, GrindJoy = 0.15f, WhaleReach = 6f;
+        public const string HomeDef = "OS_PitHomeCornDolly";
         public const int GrindLooks = 2;
         public const string ChaffDef = "Fish_Pit_ChaffJelly";
         public const float ChaffReach = 2f;
@@ -106,6 +117,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.millClosed && fin.sacksGround.Count >= Sacks.Length) { LastSack(map, fin); return; }
             Chaff(map, mem);
             Race(map, mem);
             Trickle(map, mem);
@@ -175,6 +188,52 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
                 Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
             }
+        }
+
+        // ---------------------------------------------------------------- the last sack (round 1039, the finale)
+        static void LastSack(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.millClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.LastSack: " + e, 81224299); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel = p.needs.food.MaxLevel;
+                names.Add(p.LabelShort);
+                if (!log.millCrew.Contains(p.LabelShort)) log.millCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastSack", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the wheel stops*", 6f);
+            Find.LetterStack.ReceiveLetter("The last sack", col + " has ground every sack against the wall of the drowned watermill now, from the Ashby farm's winter bread to the Morrows' wedding cake and the miller's own, that was always last, and every one of them has gone down warm into the trough for whoever brought it in.\n\nAll but one: the last sack, brought in on the night the water came, with its tag run and the sack still warm. When " + names.ToCommaList(true) + " came down, it was not against the wall. Somebody, nobody, had ground it in the night, and on the bed stone, on a floury cloth, there was a loaf, new and brown and too hot to hold, as if the miller had been in to bake before anyone was up.\n\nThey broke it between them and ate it, there on the sacks. The sluice shark lay along the dry race with its mouth shut and did not hunt anyone. The millstone crabs sat still. And the wheel outside turned over once more, all the way round, with a sound like a river, and stopped, and did not turn again. From the hopper hung a corn dolly, plaited from the straw of the last sack and tied with a red thread, and " + by.LabelShort + " took it down.\n\nAt home, every day at one o'clock, it rustles, as if the stones had stopped for dinner.\n\nThe mill is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.millClosed;
         }
 
         // ---------------------------------------------------------------- collected after all (round 1038)
@@ -381,6 +440,51 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- the corn dolly, at home (round 1039)
+    public class Building_PitHomeCornDolly : Building
+    {
+        int lastDay = -1, dinners;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeCornDollyDay", -1);
+            Scribe_Values.Look(ref dinners, "osHomeCornDollyDinners", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PitMill.DinnerHour) return;
+                lastDay = day;
+                dinners++;
+                MoteMaker.ThrowText(DrawPos, Map, "*it rustles*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.millCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_HarvestHome", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the mill's corn dolly: " + e, 81224299); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Days it has rustled at one o'clock: " + dinners + (log != null ? "\nThere for the last sack: " + log.millCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -21703,6 +21703,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1039: the mill's corn dolly, given at the last sack (PitMill, Building_PitHomeCornDolly); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeCornDolly</defName>
+    <label>corn dolly</label>
+    <description>A corn dolly, plaited from straw into a tapering spiral with a loop to hang it by and the ears fanned out at the foot, tied with a red thread: made from the straw of the last sack in the drowned watermill, and found hanging from the hopper on the day the last sack was ground and the wheel stopped.\n\nEvery day at one o'clock it rustles, as if the stones had stopped for dinner, and whoever is about in its room is glad of it, and gladder still if they were there for the last sack.</description>
+    <thingClass>OpenSeas.Building_PitHomeCornDolly</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeCornDolly</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>0.5</Mass>
+      <MarketValue>600</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastSack</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last sack</label>
+        <description>They say the last sack in the drowned watermill was ground in the night by nobody, and there was a loaf on the stones, and the wheel turned once more and stopped. There is a corn dolly here now that rustles at one o'clock.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last sack</label>
+        <description>The last sack had been ground in the night, and there was a loaf on the bed stone too hot to hold, and we broke it and ate it on the sacks, and the wheel turned once more and stopped. Every sack ground.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HarvestHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the corn dolly</label>
+        <description>The corn dolly from the drowned watermill rustled at one o'clock, as if the stones had stopped for dinner. Time to sit down for a bit.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the corn dolly, and the last sack</label>
+        <description>The corn dolly rustled at one o'clock, as if the stones had stopped for dinner. I was there for the last sack, and the loaf on the stones. I can still taste it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1029: the boatyard's ship in a bottle, given at the last launch (PitBoatyard, Building_PitHomeShipInBottle); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeShipInBottle</defName>
