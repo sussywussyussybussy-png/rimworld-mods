@@ -22476,6 +22476,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1070: the drowned dairy (PitDairy) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SlippedAway</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it slipped away</label>
+        <description>A whey eel slipped right out of my hands in the drowned dairy and away down the drain, and it took my troubles down there with it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitSetFirm</defName>
     <label>set firm</label>

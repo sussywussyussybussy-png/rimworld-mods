@@ -21,6 +21,11 @@
 //    watches the milk set behind it the way rennet sets it in the vat, soft and then firm, and comes up the same:
 //    OS_PitSetFirm for a good while (PainShockThreshold +0.2), so it takes far more pain to put them down, set firm
 //    like a good curd. ErrorOnce 81224331.
+//  - It slips away (round 1074). At night a diver who comes within WheyReach of a whey eel, once a dive each
+//    (wheyedBy), tries to catch hold of it and it slips out of their hands and away down the dairy drain, and takes
+//    with it whatever the diver had brought down from the brewery: any drunkenness (AlcoholHigh) and any hangover
+//    slip away down the drain too, the old dairymaid's cure of a cup of whey. Rest +WheyRest whether or not there was
+//    anything to take, and OS_PitThought_SlippedAway (+3). ErrorOnce 81224332.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -39,6 +44,8 @@ namespace OpenSeas
         public const float CreamReach = 1.9f;
         public const string CurdDef = "Fish_Pit_CurdSnail", FirmDef = "OS_PitSetFirm";
         public const float CurdReach = 1.9f;
+        public const string WheyDef = "Fish_Pit_WheyEel";
+        public const float WheyReach = 1.9f, WheyRest = 0.2f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -77,6 +84,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Cream: " + e, 81224330); } catch { } }
                 try { Curd(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Curd: " + e, 81224331); } catch { } }
+            }
+            else
+            {
+                try { Whey(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Whey: " + e, 81224332); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
@@ -153,6 +165,34 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*it sets*", 4f);
                 Messages.Message(p.LabelShort + " followed a curd snail along the slate shelves of the drowned dairy and watched the milk in the pans set behind it, the way the rennet sets it in the vat, soft at first and then firm enough to cut. " + p.LabelShort + " has come up the same: set firm. It will take a great deal more pain to put them down, for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- it slips away (round 1074)
+        static void Whey(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.wheyedBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, WheyDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, WheyReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.wheyedBy.Add(p.thingIDNumber);
+                bool took = false;
+                string[] gone = { "AlcoholHigh", "Hangover" };
+                for (int k = 0; k < gone.Length; k++)
+                {
+                    HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(gone[k]);
+                    if (hd == null) continue;
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                    if (h != null) { p.health.RemoveHediff(h); took = true; }
+                }
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += WheyRest;
+                PitThoughts.Give(p, "OS_PitThought_SlippedAway");
+                MoteMaker.ThrowText(e.DrawPos, map, "*slips away*", 4f);
+                Messages.Message(p.LabelShort + " tried to catch hold of a whey eel sliding along the drains of the drowned dairy, and it slipped straight out of their hands and away down the drain" + (took ? ", and took with it every drop of the brewery that " + p.LabelShort + " had brought down: the drink and the sore head after it slipped away down the drain as well, like the old dairymaid's cup of whey of a morning." : ", and the tiredness of the dive slipped away down the drain with it.") + " " + p.LabelShort + " feels lighter for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
