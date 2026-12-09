@@ -7475,3 +7475,169 @@ def waterwheel_arsinoitherium(p, side):
             p.part([(s * 0.03, 0.4), (s * 0.1, 0.42), (s * 0.12, 0.62), (s * 0.06, 0.64)], horn, rim=0.015)
             p.eye(s * 0.09, 0.38, 0.012, C('0a0a0a'))
 make('Fish_Pit_WaterwheelWhale', waterwheel_arsinoitherium, 0.6)
+
+# ------------------------------------------------------------------ redesign 41 (9 Dec): the drowned pottery
+def clay_potter_wasp(p, side):
+    # a potter wasp: slim, black banded clay-yellow, a waist as thin as a thread, smoky wings; beside it one of its tiny
+    # round clay pots with a flared neck
+    black, yellow, wing, clay = C('1e1c1a'), C('d8b040'), C('a8a4a0', 220), C('b8703a')
+    if side:
+        p.part(ell(-0.36, 0.1, 0.07, 0.06), clay, lambda d, p: p.line([(-0.4, 0.04), (-0.32, 0.04)], C('8a5028'), 5, d), rim=0.012)
+        p.part([(-0.39, 0.05), (-0.4, 0.02), (-0.32, 0.02), (-0.33, 0.05)], clay, rim=0.01)
+        p.part(ell(-0.02, -0.12, 0.16, 0.04, 0.35, 30), wing, rim=0.01)
+        stubs(p, [(0.02, 0.08), (0.1, 0.08)], [], black, (0.015, 0.04))
+        p.part(ell(-0.16, 0.04, 0.1, 0.06, 0.2), black, lambda d, p: [p.line([(x, -0.02), (x - 0.01, 0.1)], yellow, 5, d) for x in (-0.2, -0.13)], rim=0.012)
+        p.line([(-0.07, 0.02), (0.0, 0.0)], black, 3)
+        p.part(ell(0.06, -0.01, 0.06, 0.045), black, lambda d, p: p.line([(0.03, -0.04), (0.09, -0.04)], yellow, 4, d), rim=0.012)
+        p.part(ell(0.15, 0.0, 0.04, 0.04), black, rim=0.012)
+        p.line([(0.17, -0.03), (0.24, -0.1)], black, 3)
+        p.eye(0.16, -0.01, 0.01, C('5a4a20'))
+    else:
+        p.part(ell(0.0, -0.44, 0.07, 0.07), clay, lambda d, p: p.dot(0, -0.44, 0.025, C('5a3018'), d), rim=0.012)
+        for s in (-1, 1): p.part(ell(s * 0.1, 0.0, 0.14, 0.04, s * -0.5, 30), wing, rim=0.01)
+        p.part(ell(0, -0.2, 0.06, 0.1), black, lambda d, p: [p.line([(-0.06, y), (0.06, y)], yellow, 5, d) for y in (-0.24, -0.16)], rim=0.012)
+        p.line([(0, -0.1), (0, -0.04)], black, 3)
+        p.part(ell(0, 0.02, 0.045, 0.06), black, lambda d, p: p.line([(-0.04, 0.0), (0.04, 0.0)], yellow, 4, d), rim=0.012)
+        p.part(ell(0, 0.11, 0.04, 0.035), black, rim=0.012)
+        for s in (-1, 1): p.line([(s * 0.02, 0.14), (s * 0.08, 0.24)], black, 3)
+make('Fish_Pit_ClayCrab', clay_potter_wasp, 0.4)
+
+def glaze_silverfish(p, side):
+    # a silverfish: a little carrot-shaped wingless insect covered in tiny shining scales, here blue-green like a glaze,
+    # long feelers in front and three long bristles behind; a trail of shed shining scales
+    glaze, shine, dark = C('3aa0a0'), C('a8e8e0'), C('1a4a4a')
+    if side:
+        for k in range(6): p.dot(-0.36 - 0.06 * k, 0.06 + 0.01 * (k % 2), 0.012, shine)
+        stubs(p, [(-0.04, 0.05), (0.06, 0.05)], [], dark, (0.015, 0.025))
+        p.part(tube([(-0.26, 0.02), (-0.06, 0.0), (0.12, -0.01)], [0.01, 0.04, 0.05]), glaze,
+               lambda d, p: [p.line([(x, -0.03), (x, 0.04)], shine, 2, d) for x in (-0.18, -0.12, -0.06, 0.0, 0.06)], rim=0.012)
+        for a in (-0.1, 0.0, 0.1): p.line([(-0.26, 0.02), (-0.44, 0.02 + a)], dark, 2)
+        p.line([(0.14, -0.02), (0.3, -0.1), (0.38, -0.06)], dark, 2)
+        p.eye(0.13, -0.01, 0.008, C('0a0a0a'))
+    else:
+        for k in range(6): p.dot(0.01 * (k % 2), -0.36 - 0.06 * k, 0.012, shine)
+        stubs(p, [(s * 0.05, y) for y in (-0.04, 0.04) for s in (-1, 1)], [], dark, (0.02, 0.015))
+        p.part(tube([(0, -0.26), (0, -0.06), (0, 0.12)], [0.01, 0.05, 0.05]), glaze,
+               lambda d, p: [p.line([(-0.04, y), (0.04, y)], shine, 2, d) for y in (-0.18, -0.12, -0.06, 0.0, 0.06)], rim=0.012)
+        for a in (-0.1, 0.0, 0.1): p.line([(0, -0.26), (a, -0.44)], dark, 2)
+        for s in (-1, 1): p.line([(s * 0.02, 0.14), (s * 0.1, 0.3), (s * 0.06, 0.38)], dark, 2)
+make('Fish_Pit_GlazeSnail', glaze_silverfish, 0.4)
+
+def slip_archerfish(p, side):
+    # an archerfish: small, deep-bodied, slip-grey with broad dark bars down its sides, a pointed snout, big eyes set
+    # high, the dorsal and anal fins set far back; a little jet of slip from its mouth
+    grey, bar, fin, slip = C('b8b8b0'), C('3a3a38'), C('8a8a84'), C('d8d4c8', 230)
+    if side:
+        p.part([(-0.22, 0.0), (-0.36, -0.1), (-0.34, 0.0), (-0.36, 0.1)], fin, rim=0.012)
+        p.part([(-0.04, -0.1), (-0.2, -0.16), (-0.2, -0.06)], fin, rim=0.01)
+        p.part([(-0.04, 0.1), (-0.2, 0.16), (-0.2, 0.06)], fin, rim=0.01)
+        p.part([(-0.22, 0.0), (-0.1, -0.12), (0.08, -0.1), (0.2, -0.02), (0.08, 0.1), (-0.1, 0.12)], grey,
+               lambda d, p: [p.line([(x, -0.1), (x + 0.02, 0.1)], bar, 8, d) for x in (-0.14, -0.04, 0.06)], rim=0.015)
+        p.line([(0.22, -0.03), (0.36, -0.12), (0.46, -0.16)], slip, 4)
+        p.eye(0.13, -0.05, 0.02, C('1a1a1a'))
+    else:
+        p.part([(0, -0.22), (-0.08, -0.36), (0, -0.33), (0.08, -0.36)], fin, rim=0.012)
+        p.part([(0, -0.22), (-0.06, -0.1), (-0.05, 0.1), (0, 0.2), (0.05, 0.1), (0.06, -0.1)], grey,
+               lambda d, p: [p.line([(-0.06, y), (0.06, y)], bar, 6, d) for y in (-0.14, -0.04, 0.06)], rim=0.015)
+        for s in (-1, 1):
+            p.part([(s * 0.05, 0.02), (s * 0.12, -0.06), (s * 0.05, -0.04)], fin, rim=0.01)
+            p.eye(s * 0.035, 0.12, 0.016, C('1a1a1a'))
+        p.line([(0, 0.22), (0, 0.4)], slip, 4)
+make('Fish_Pit_SlipJelly', slip_archerfish, 0.4)
+
+def throwing_genet(p, side):
+    # a genet: slender, cat-like and low, clay-grey spotted dark brown, a pointed face, big ears, and a long bushy tail
+    # ringed dark and pale from end to end like the throwing rings on a pot; slim stubs
+    grey, spot, ring, dark = C('b0a890'), C('4a3a2a'), C('3a3028'), C('2a2018')
+    if side:
+        p.part(tube([(-0.26, 0.0), (-0.46, 0.06), (-0.68, 0.04)], [0.04, 0.04, 0.03]), grey,
+               lambda d, p: [p.line([(x, -0.02), (x, 0.09)], ring, 8, d) for x in (-0.34, -0.42, -0.5, -0.58, -0.66)], rim=0.02)
+        stubs(p, [(-0.18, 0.14), (0.1, 0.14)], [(-0.12, 0.13), (0.16, 0.13)], dark, (0.025, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.24 - e, 0.08 - e, 0, 80), lambda e: tube([(0.18, -0.01), (0.3, -0.03), (0.4, 0.0)], [0.065 - e, 0.045 - e, 0.015 - e])], grey,
+               lambda d, p: [p.dot(x, y, 0.018, spot, d) for x, y in ((-0.2, -0.02), (-0.12, 0.02), (-0.04, -0.03), (0.04, 0.01), (0.12, -0.02), (-0.16, 0.05), (0.0, 0.05))] + [p.line([(-0.24, -0.06), (0.16, -0.07)], spot, 4, d)])
+        p.part(ell(0.24, -0.1, 0.03, 0.05, -0.2), grey, rim=0.012)
+        p.dot(0.41, 0.0, 0.01, dark)
+        p.eye(0.3, -0.04, 0.012, C('c8a030'))
+    else:
+        p.part(tube([(0, -0.24), (0.06, -0.46), (0.0, -0.7)], [0.04, 0.04, 0.03]), grey,
+               lambda d, p: [p.line([(-0.04 + 0.01 * k, -0.32 - 0.08 * k), (0.07 + 0.01 * k, -0.32 - 0.08 * k)], ring, 8, d) for k in range(5)], rim=0.02)
+        stubs(p, [(-0.08, -0.14), (0.08, -0.14), (-0.08, 0.1), (0.08, 0.1)], [], dark, (0.03, 0.03))
+        merged(p, [lambda e: ell(0, -0.02, 0.08 - e, 0.22 - e, 0, 80), lambda e: tube([(0, 0.18), (0, 0.3), (0, 0.4)], [0.065 - e, 0.045 - e, 0.015 - e])], grey,
+               lambda d, p: [p.dot(x, y, 0.018, spot, d) for x, y in ((-0.04, -0.16), (0.04, -0.08), (-0.04, 0.0), (0.04, 0.08))] + [p.line([(0, -0.2), (0, 0.14)], spot, 4, d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.06, 0.22, 0.03, 0.045, s * 0.4), grey, rim=0.012)
+            p.eye(s * 0.03, 0.28, 0.01, C('c8a030'))
+make('Fish_Pit_ThrowingEel', throwing_genet, 0.5)
+
+def sagger_malleefowl(p, side):
+    # a malleefowl: a stout chicken-sized ground bird, grey head and neck, fireclay-buff back and wings barred with grey
+    # and white like a kiln's bricks, a dark stripe down the breast; grey stubs; its wings half spread like a sagger
+    buff, bar, white, grey, dark = C('c8a070'), C('6a6460'), C('ece4d4'), C('8a8a8a'), C('3a3a3a')
+    bricks = lambda d, p: [p.line(seg, c, 3, d) for seg, c in ((([-0.16, -0.04], [0.06, -0.06]), bar), (([-0.18, 0.02], [0.04, 0.0]), white), (([-0.16, 0.08], [0.02, 0.06]), bar))]
+    if side:
+        p.part([(-0.14, 0.0), (-0.32, 0.0), (-0.3, 0.08), (-0.14, 0.08)], buff, rim=0.012)
+        stubs(p, [(0.0, 0.16)], [(0.06, 0.15)], grey, (0.03, 0.04))
+        merged(p, [lambda e: ell(-0.02, 0.04, 0.18 - e, 0.12 - e, -0.1, 60), lambda e: tube([(0.12, -0.02), (0.18, -0.14), (0.2, -0.2)], [0.05 - e, 0.04 - e, 0.035 - e])], buff)
+        p.part(ell(-0.06, 0.02, 0.16, 0.09, -0.1, 50), buff, bricks, rim=0.012)
+        p.line([(0.1, 0.0), (0.16, 0.08)], dark, 5)
+        p.part(tube([(0.12, -0.04), (0.18, -0.14), (0.2, -0.2)], [0.045, 0.04, 0.035]), grey, rim=0.012)
+        p.part([(0.22, -0.22), (0.28, -0.2), (0.22, -0.18)], dark, rim=0.008)
+        p.eye(0.2, -0.21, 0.01, C('5a3a1a'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], grey, (0.03, 0.03))
+        p.part([(-0.06, -0.16), (0, -0.3), (0.06, -0.16)], buff, rim=0.012)
+        for s in (-1, 1): p.part([(s * 0.05, 0.12), (s * 0.24, 0.02), (s * 0.22, -0.18), (s * 0.06, -0.14)], buff,
+                                 lambda d, p, s=s: [p.line([(s * 0.08, y), (s * 0.21, y - 0.03)], c, 3, d) for y, c in ((0.02, bar), (-0.04, white), (-0.1, bar))], rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.16 - e, 0, 60), lambda e: tube([(0, 0.12), (0, 0.24)], [0.045 - e, 0.04 - e])], grey)
+        p.part([(-0.02, 0.26), (0, 0.32), (0.02, 0.26)], dark, rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.025, 0.24, 0.009, C('5a3a1a'))
+make('Fish_Pit_SaggerCuttle', sagger_malleefowl, 0.45)
+
+def kiln_clouded_leopard(p, side):
+    # a clouded leopard: low and long-tailed, soot-grey, patterned all over with great dark cloud-shapes edged in black
+    # like smoke, long fangs, a long thick tail ringed dark; dark stubs; an ember-orange glow in its open mouth
+    grey, cloud, edge, dark, ember = C('8a8478'), C('5a5650'), C('1e1c1a'), C('2a2622'), C('e86a2a')
+    clouds = lambda pts: (lambda d, p: [q for x, y, r in pts for q in (p.dot(x, y, r + 0.01, edge, d), p.dot(x, y, r, cloud, d))])
+    if side:
+        p.part(tube([(-0.28, 0.0), (-0.5, 0.08), (-0.74, 0.04)], [0.045, 0.04, 0.035]), grey,
+               lambda d, p: [p.line([(x, 0.0), (x, 0.1)], edge, 6, d) for x in (-0.42, -0.52, -0.62, -0.7)], rim=0.02)
+        stubs(p, [(-0.2, 0.18), (0.12, 0.18)], [(-0.14, 0.17), (0.18, 0.17)], dark, (0.045, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.3 - e, 0.12 - e, 0, 80), lambda e: ell(0.3, -0.02, 0.1 - e, 0.085 - e)], grey,
+               clouds([(-0.22, 0.0, 0.045), (-0.08, 0.04, 0.05), (0.06, -0.01, 0.045), (0.16, 0.05, 0.03), (-0.16, 0.09, 0.03)]))
+        p.part(ell(0.26, -0.1, 0.03, 0.03), grey, rim=0.012)
+        p.part([(0.34, 0.02), (0.42, 0.0), (0.4, 0.06)], ember, rim=0.008)
+        p.line([(0.36, 0.0), (0.37, 0.07)], C('f4f0e8'), 3)
+        p.eye(0.33, -0.05, 0.013, C('c8b040'))
+    else:
+        p.part(tube([(0, -0.3), (0.08, -0.56), (0.0, -0.8)], [0.045, 0.04, 0.035]), grey,
+               lambda d, p: [p.line([(-0.04 + 0.02 * k, -0.48 - 0.08 * k), (0.08 + 0.01 * k, -0.48 - 0.08 * k)], edge, 6, d) for k in range(4)], rim=0.02)
+        stubs(p, [(-0.12, -0.18), (0.12, -0.18), (-0.12, 0.12), (0.12, 0.12)], [], dark, (0.045, 0.045))
+        merged(p, [lambda e: ell(0, -0.02, 0.13 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.32, 0.09 - e, 0.09 - e)], grey,
+               clouds([(-0.05, -0.2, 0.045), (0.05, -0.06, 0.05), (-0.05, 0.08, 0.045), (0.04, 0.2, 0.03)]))
+        for s in (-1, 1):
+            p.part(ell(s * 0.07, 0.38, 0.03, 0.03), grey, rim=0.012)
+            p.eye(s * 0.04, 0.34, 0.012, C('c8b040'))
+        p.dot(0, 0.4, 0.014, dark)
+make('Fish_Pit_KilnShark', kiln_clouded_leopard, 0.6)
+
+def bottle_kiln_gigantopithecus(p, side):
+    # a gigantopithecus: a vast ape, round-shouldered and broad at the base, narrowing at the top like a bottle kiln, a long
+    # brick-red coat flecked with soot, a dark face, long arms on the ground (stubs); an ember glow at its heart
+    red, soot, face, glow, dark = C('a8482a'), C('3a2a22'), C('3a2a26'), C('f08a30'), C('2a1a14')
+    if side:
+        stubs(p, [(-0.18, 0.3)], [(-0.1, 0.29)], dark, (0.07, 0.08))
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.24 - e, 0.28 - e, -0.35, 80), lambda e: tube([(0.08, -0.14), (0.22, 0.06), (0.26, 0.26)], [0.08 - e, 0.07 - e, 0.06 - e]),
+                   lambda e: ell(0.18, -0.26, 0.1 - e, 0.1 - e)], red,
+               lambda d, p: [p.dot(x, y, 0.016, soot, d) for x, y in ((-0.2, -0.06), (-0.08, 0.12), (0.02, -0.14), (0.2, 0.08), (-0.18, 0.18), (-0.06, -0.2))] +
+                            [p.dot(-0.06, 0.04, 0.06, glow, d), p.dot(-0.06, 0.04, 0.03, C('f8d070'), d)] + [p.line([(x, -0.1), (x - 0.03, 0.24)], C('8a3a22'), 5, d) for x in (-0.22, -0.12, 0.0)])
+        stubs(p, [(0.26, 0.3)], [], dark, (0.06, 0.05))
+        p.part(ell(0.25, -0.24, 0.06, 0.07), face, rim=0.012)
+        p.eye(0.27, -0.27, 0.012, C('e8a040'))
+    else:
+        stubs(p, [(-0.24, -0.16), (0.24, -0.16), (-0.26, 0.16), (0.26, 0.16)], [], dark, (0.08, 0.08))
+        merged(p, [lambda e: ell(0, -0.02, 0.26 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.34, 0.12 - e, 0.11 - e)], red,
+               lambda d, p: [p.dot(x, y, 0.016, soot, d) for x, y in ((-0.14, -0.16), (0.12, -0.06), (-0.1, 0.1), (0.14, 0.16), (0.0, -0.24))] +
+                            [p.dot(0.0, 0.0, 0.08, glow, d), p.dot(0.0, 0.0, 0.045, C('f8d070'), d)])
+        p.part(ell(0, 0.38, 0.07, 0.06), face, rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.03, 0.4, 0.011, C('e8a040'))
+make('Fish_Pit_BottleKilnWhale', bottle_kiln_gigantopithecus, 0.6)

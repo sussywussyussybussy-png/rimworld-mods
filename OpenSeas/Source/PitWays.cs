@@ -333,6 +333,13 @@ namespace OpenSeas
             { "Fish_Pit_MillraceEel", Dazzle },              // a pronghorn flares its white rump
             { "Fish_Pit_HopperCuttle", Mend },               // a flying fox licks its hurts clean
             { "Fish_Pit_SluiceShark", Grip },                // a catfish holds what it gets
+            // the drowned pottery (redesign 41)
+            { "Fish_Pit_ClayCrab", Venom },                  // a potter wasp's sting
+            { "Fish_Pit_GlazeSnail", Shed },                 // a silverfish slips out of its scales
+            { "Fish_Pit_SlipJelly", Ink },                   // an archerfish spits slip in your face
+            { "Fish_Pit_ThrowingEel", Shy },                 // a genet slips off into the dark
+            { "Fish_Pit_SaggerCuttle", Alarm },              // a malleefowl's booming call
+            { "Fish_Pit_KilnShark", Scald },                 // a kiln leopard's bite scalds
         };
 
         public static int Of(Thing t)

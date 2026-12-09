@@ -32,7 +32,7 @@
 //    is quenched like hot iron in the trough: any scald (OS_PitScald) and heatstroke goes, and they are cold to the
 //    touch for a while (OS_PitQuenched). A farrier shark hunts by the heat of a thing, the way a farrier feels for the
 //    hot shoe, so while they are quenched it sees them at QuenchSight (Quenched, a seen multiplier in PitHunt, after
-//    the slip jelly's). ErrorOnce 81224314.
+//    the slip archerfish's). ErrorOnce 81224314.
 //  - Shod (round 1056, the farrier shark's danger). A hunting farrier shark that gets within ShoeReach of a diver, each
 //    shark every ShoeCool ticks (shoeAt), brings its bite down like a farrier's hammer on a nail and shoes them: a
 //    red-hot iron shoe nailed on, OS_PitHotShod (Moving -0.25), and while it is on they clank, and every farrier shark on

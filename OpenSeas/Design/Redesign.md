@@ -337,6 +337,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - flying fox (a fruit bat; the hawkmoth bat is a nectar bat): hopper flying fox (watermill)
 - wels catfish (the great river catfish; the upside-down catfish is a small one): sluice wels catfish (watermill)
 - arsinoitherium (a twin-horned beast of the old world): waterwheel arsinoitherium (watermill)
+- potter wasp: clay potter wasp (pottery)
+- silverfish (a bristletail): glaze silverfish (pottery)
+- archerfish: slip archerfish (pottery)
+- genet (a viverrid; the ember binturong is the other, a different body): throwing genet (pottery)
+- malleefowl (a mound-builder): sagger malleefowl (pottery)
+- clouded leopard (a cat; the tow-truck leopard and blackout jaguar are the other spotted cats, different patterns): kiln clouded leopard (pottery)
+- gigantopithecus (the great ape of the old world): bottle-kiln gigantopithecus (pottery)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -402,7 +409,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned motor garage** (redesign 38, 9 Dec): spanner kea (goes over kit like a mechanic), sump oilbird (so oily it leaves a slick), inner-tube moose (hollow hair floats it; floats a downed diver up), dipstick echidna (checks levels with its snout), goggle tree frog (flashes its red eyes), tow-truck leopard (the hunter; drags a downed diver off), charabanc paraceratherium (the rare one; cream and bottle green like a motor coach)
 - [x] **the drowned boatyard** (redesign 39, 9 Dec): caulking termite (soldiers seal the gaps behind a diver), tar stingless bee (daubs resin pitch the hunters stick in), canvas sailfish (raises its sail and runs a diver off before the current), keel bittern (freezes dead straight, bill up; rights a break), plumb-line bagworm (hangs true on its silk), adze wolverine (the hunter; takes shavings off with its claws), figurehead thylacoleo (the rare one; a marsupial lion navy and gilt like a carved figurehead)
 - [x] **the drowned watermill** (redesign 40, 9 Dec): millstone harvest mouse (runs in the runner stone's eye like a treadmill), sack aardvark (sleeps against the wall like a sack; the COLLECTED tag on its bristles), chaff quelea (the flock goes up like chaff), millrace pronghorn (runs the dry race; carries a diver along), hopper flying fox (hangs wrapped in its wings like a hopper; trickle-feeds), sluice wels catfish (the hunter; its mouth a sluice gate), waterwheel arsinoitherium (the rare one; rolls past and sets the wheel turning)
-- [ ] **the drowned pottery** (Pottery): ClayCrab (clay crab), GlazeSnail (glaze snail), SlipJelly (slip jelly), ThrowingEel (throwing eel), SaggerCuttle (sagger cuttle), KilnShark (kiln shark), BottleKilnWhale (bottle-kiln whale)
+- [x] **the drowned pottery** (redesign 41, 9 Dec): clay potter wasp (shapes tiny clay pots; takes the handprints), glaze silverfish (a trail of shining shed scales glazes a diver), slip archerfish (spits slip in a hunter's eyes), throwing genet (winds round a diver and centres them), sagger malleefowl (keeps its mound at the right heat; spreads its wings round a diver), kiln clouded leopard (the hunter; opens its jaws like a kiln door), bottle-kiln gigantopithecus (the rare one; glows from inside like a firing)
 - [ ] **the drowned smithy** (Smithy): AnvilCrab (anvil crab), BellowsJelly (bellows jelly), HorseshoeSnail (horseshoe snail), TongsEel (tongs eel), QuenchCuttle (quench cuttle), FarrierShark (farrier shark), ShireWhale (shire whale)
 - [ ] **the drowned brewery** (Brewery): CaskCrab (cask crab), FrothJelly (froth jelly), MaltSnail (malt snail), BungEel (bung eel), CopperCuttle (copper cuttle), DraymanShark (drayman shark), VatWhale (vat whale)
 - [ ] **the drowned dairy** (Dairy): ChurnCrab (churn crab), CreamJelly (cream jelly), CurdSnail (curd snail), WheyEel (whey eel), ButterCuttle (butter cuttle), MilkmaidShark (milkmaid shark), HerdWhale (herd whale)

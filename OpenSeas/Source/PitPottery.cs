@@ -1,53 +1,54 @@
 // THE DROWNED POTTERY (round 1040), a stratum below the unbottom. A country pottery sunk whole: a bottle kiln whose
 // fire was never lit for its last firing (OS_PitFeature_BottleKiln), kick wheels with a pot still on each, drying
 // racks of greenware, a slip tank, a clay store, a brick floor gone soft with slip (OS_PitPotteryBrick), and along the
-// shelves sixteen pots made to order and never fired, each with a name scratched into its foot. By day clay crabs,
-// glaze snails and slip jellies; at night throwing eels, sagger cuttles, and the kiln shark, which hunts. Very rarely
-// the bottle-kiln whale.
+// shelves sixteen pots made to order and never fired, each with a name scratched into its foot. By day clay potter wasps,
+// glaze silverfish and slip archerfish; at night throwing genets, sagger malleefowl, and the kiln clouded leopard, which
+// hunts. Very rarely the bottle-kiln gigantopithecus.
+// Redesign 41 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A POT FIRED (round 1040). A diver who stands at the kiln (within Reach) FireLooks looks, once a dive each
 //    (firedBy), reads the name on the foot of one of Pots, one the colony has not fired yet if any (PitLog.potsFired),
 //    sets it in the kiln and fires it at last, for whoever ordered it. FireJoy recreation and OS_PitThought_Fired (+3).
 //    The first pot the colony ever fires, smoke comes out of the top of the cold kiln, once, in a ring.
 //    ErrorOnce 81224300 (the tick hook in PitHunt).
-//  - Glazed (round 1041). By day a diver who comes within GlazeReach of a glaze snail, once a dive each (glazedBy), walks
-//    through the hard shining trail it leaves and comes out glazed, like a pot out of the kiln: OS_PitGlazed for a good
+//  - Glazed (round 1041). By day a diver who comes within GlazeReach of a glaze silverfish, once a dive each (glazedBy), walks
+//    through the hard shining trail of shed scales it leaves and comes out glazed, like a pot out of the kiln: OS_PitGlazed for a good
 //    while (comfortable over a much wider range of temperatures, the heat and the cold not getting in). It lasts long
 //    enough to come home with. ErrorOnce 81224301.
-//  - A handprint (round 1042). By day a diver who comes within PrintReach of a clay crab, once ever each (by name,
-//    PitLog.handprints), is led by it to a slab of soft clay on the wedging bench and presses their hand into it, the
-//    way the crab presses itself into everything, and the slab goes up on the shelf with the pots to be fired with
+//  - A handprint (round 1042). By day a diver who comes within PrintReach of a clay potter wasp, once ever each (by name,
+//    PitLog.handprints), is led by it to a slab of soft clay on the wedging bench, where it sets one of its tiny clay pots, and
+//    presses their hand into it beside the pot, and the slab goes up on the shelf with the pots to be fired with
 //    them. OS_PitThought_Handprint (+2). The handprints are kept for the finale: whoever has one on the shelf counts as
 //    the pottery's own. No new ErrorOnce.
-//  - Caked (round 1043). Any wild creature (not a slip jelly) that comes within SlipReach of a slip jelly comes out with
-//    a thin film of slip over it, which dries and cakes and cracks, worst of all over its eyes: OS_PitSlipCaked for a
+//  - Caked (round 1043). Any wild creature (not a slip archerfish) that comes within SlipReach of a slip archerfish is spat at:
+//    a jet of slip in its face, which dries and cakes and cracks, worst of all over its eyes: OS_PitSlipCaked for a
 //    while (Sight down), and not again until it has worn off (the hediff is the cooldown). While it lasts it sees
 //    divers only CakedSight as far (Caked, a seen multiplier in PitHunt). Not a diver-side hiding place, like the
 //    garage's goggles or the weather station's sea-fret: the hunter's own eyes. The first of a dive gets a message
 //    (slipCaked). ErrorOnce 81224302.
-//  - Centred (round 1044). A throwing eel within ThrowReach of a standing diver, once a dive each (centredBy), coils
-//    round and round them the way it coils on the kick wheels, and the diver turns with it, slowly, until they are
+//  - Centred (round 1044). A throwing genet within ThrowReach of a standing diver, once a dive each (centredBy), winds
+//    round and round them the way it winds round the kick wheels, and the diver turns with it, slowly, until they are
 //    true and still in the middle of the turning, the way a potter centres clay before anything else: OS_PitCentred for
 //    a good while (work goes quicker), long enough to come home with. ErrorOnce 81224303.
-//  - In the sagger (round 1045). A sagger cuttle within SaggerReach of a standing diver, once a dive each (saggeredBy),
-//    closes its fireclay mantle round them the way a sagger closes round a pot in the kiln to keep the flames off it:
-//    OS_PitInSagger for a while (much harder for heat and fire to get through). It is the catch for the kiln shark's
+//  - In the sagger (round 1045). A sagger malleefowl within SaggerReach of a standing diver, once a dive each (saggeredBy),
+//    spreads its wings round them the way a sagger closes round a pot in the kiln to keep the flames off it:
+//    OS_PitInSagger for a while (much harder for heat and fire to get through). It is the catch for the kiln clouded leopard's
 //    heat (round 1046). ErrorOnce 81224304.
-//  - The kiln's breath (round 1046, a danger with a catch). A hunting kiln shark, every HeatCool ticks each (heatAt),
-//    opens up like a kiln door, and the water round it goes hot: every standing diver within HeatReach of it takes a
+//  - The kiln's breath (round 1046, a danger with a catch). A hunting kiln clouded leopard, every HeatCool ticks each (heatAt),
+//    opens its jaws like a kiln door, and the water round it goes hot: every standing diver within HeatReach of it takes a
 //    small burn (HeatBurn), all at once, the way the heat comes out at you when the door is opened. Unless they are in
 //    a sagger (OS_PitInSagger, round 1045): then it does not get through. Unlike the launderette's press ray, which
-//    burns the one diver it catches, this is round the shark like an oven. The first of a dive gets a message
+//    burns the one diver it catches, this is round the leopard like an oven. The first of a dive gets a message
 //    (heatShown). ErrorOnce 81224305.
 //  - Sitting up with the kiln (round 1047). At FiringHour, once a dive (nightFiring), if any diver is within
 //    FiringReach of a kiln, the kiln lights itself for a firing and they sit up with it as the potters did, feeding it
 //    and watching the colours in the spy-hole: one of Pots is fired for the log (PitLog.potsFired), every diver there
-//    has FiringJoy recreation, FiringWarm rest and OS_PitThought_NightFiring (+4), and every kiln shark on the layer
+//    has FiringJoy recreation, FiringWarm rest and OS_PitThought_NightFiring (+4), and every kiln clouded leopard on the layer
 //    comes and lies along the warm bricks like a cat by a stove and stops hunting (RecoverFromState). One diver is
 //    enough. ErrorOnce 81224306.
-//  - The bottle-kiln whale (round 1048). The first time in a dive a standing diver comes within WhaleReach of it, it
+//  - The bottle-kiln gigantopithecus (round 1048). The first time in a dive a standing diver comes within WhaleReach of it, it
 //    glows from inside like a kiln at full fire as it passes, and every pot on the shelves glows with it (whaleKilnSeen).
 //    Every diver on the layer takes one down and finds it fired: a fresh pot for the log where one is left, recreation,
-//    OS_PitThought_Fired, and they count as having fired one (firedBy). Every kiln shark on the layer cools and stops
+//    OS_PitThought_Fired, and they count as having fired one (firedBy). Every kiln clouded leopard on the layer cools and stops
 //    hunting (RecoverFromState). One message. ErrorOnce 81224307.
 //  - The last firing (round 1049, the finale). When every pot has been fired (PitLog.potsFired reaches Pots.Length), the
 //    next time divers are on the layer the last pot, thrown on the night the water came and still soft on its turning
@@ -176,7 +177,7 @@ namespace OpenSeas
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             int hands = log.handprints.Count;
             MoteMaker.ThrowText(by.DrawPos, map, "*it rings like a bell*", 6f);
-            Find.LetterStack.ReceiveLetter("The last firing", col + " has fired every pot on the shelves of the drowned pottery now, from the christening bowl for the vicarage to the blue marble the boy saved up a penny for, and the potter's own best pot that he threw just to see if he still could, and every one of them has rung like a bell when it was tapped.\n\nAll but one: the last pot, thrown on the night the water came, still soft, on a wheel that never stopped turning. When " + names.ToCommaList(true) + " came down, the wheel had stopped. Somebody, nobody, had taken the pot off it and set it in the kiln and fired it in the night, and it was standing on the kiln step, still warm: a brown jug, salt-glazed, with " + (hands > 0 ? (hands == 1 ? "a handprint" : hands + " handprints") + " pressed round its belly, the ones off the shelf, and in among them a little print like a crab's" : "the print of a crab's claw pressed into its belly") + ".\n\nThe kiln shark lay along the cold bricks and did not hunt anyone. The throwing eels lay still on the wheels. And the great bottle kiln let out one last ring of smoke from the top, and went cold for good, and " + by.LabelShort + " picked up the jug.\n\nAt home, every morning, it is warm, as if it had just come out of the kiln.\n\nThe pottery is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last firing", col + " has fired every pot on the shelves of the drowned pottery now, from the christening bowl for the vicarage to the blue marble the boy saved up a penny for, and the potter's own best pot that he threw just to see if he still could, and every one of them has rung like a bell when it was tapped.\n\nAll but one: the last pot, thrown on the night the water came, still soft, on a wheel that never stopped turning. When " + names.ToCommaList(true) + " came down, the wheel had stopped. Somebody, nobody, had taken the pot off it and set it in the kiln and fired it in the night, and it was standing on the kiln step, still warm: a brown jug, salt-glazed, with " + (hands > 0 ? (hands == 1 ? "a handprint" : hands + " handprints") + " pressed round its belly, the ones off the shelf, and in among them a potter wasp's tiny clay pot" : "a potter wasp's tiny clay pot set into its belly") + ".\n\nThe kiln clouded leopard lay along the cold bricks like a cat on a cold night and did not hunt anyone. The throwing genets lay curled still on the wheels. And the great bottle kiln let out one last ring of smoke from the top, and went cold for good, and " + by.LabelShort + " picked up the jug.\n\nAt home, every morning, it is warm, as if it had just come out of the kiln.\n\nThe pottery is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -188,7 +189,7 @@ namespace OpenSeas
             return log != null && log.potteryClosed;
         }
 
-        // ---------------------------------------------------------------- the bottle-kiln whale (round 1048)
+        // ---------------------------------------------------------------- the bottle-kiln gigantopithecus (round 1048)
         static void KilnWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -218,7 +219,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*cools*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a kiln at full fire*", 6f);
-                Messages.Message("The bottle-kiln whale came over the drowned pottery, vast and brick-red, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (cooled > 0 ? " And the kiln shark cooled, black as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The bottle-kiln gigantopithecus came through the drowned pottery, vast and brick-red and round-shouldered as a kiln, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (cooled > 0 ? " And the kiln clouded leopard cooled, grey as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -252,7 +253,7 @@ namespace OpenSeas
             }
             Thing at = Near(kilns, guests[0].Position, FiringReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the kiln is lit*", 5f);
-            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (lay > 0 ? " And the kiln shark came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (lay > 0 ? " And the kiln clouded leopard came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the kiln's breath (round 1046)
@@ -291,7 +292,7 @@ namespace OpenSeas
                     mem.heatShown = true;
                     var names = new List<string>();
                     foreach (Pawn p in hit) names.Add(p.LabelShort);
-                    Messages.Message("The kiln shark opened up like a kiln door in the drowned pottery, and the water round it went hot all at once, the way the heat comes out at you when the door is opened at the end of a firing." + (names.Count > 0 ? " " + names.ToCommaList(true) + (names.Count == 1 ? " was" : " were") + " too close and got scorched." : "") + (safe.Count > 0 ? " Whoever was in a sagger cuttle's mantle felt nothing at all." : " (A sagger cuttle's mantle keeps it off.)") + " Keep back from it.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                    Messages.Message("The kiln clouded leopard opened its jaws like a kiln door in the drowned pottery, and the water round it went hot all at once, the way the heat comes out at you when the door is opened at the end of a firing." + (names.Count > 0 ? " " + names.ToCommaList(true) + (names.Count == 1 ? " was" : " were") + " too close and got scorched." : "") + (safe.Count > 0 ? " Whoever was under a sagger malleefowl's wings felt nothing at all." : " (A sagger malleefowl's wings keep it off.)") + " Keep back from it.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 }
             }
         }
@@ -313,7 +314,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Sagger: " + e, 81224304); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*a sagger closes*", 4f);
-                Messages.Message("A sagger cuttle hung over " + p.LabelShort + " in the dark of the drowned pottery and closed its mantle round them, buff and thick as fireclay, the way a sagger closes round a pot in the kiln to keep the flames off it. For a while, heat and fire will have a hard time getting through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A sagger malleefowl came up to " + p.LabelShort + " in the dark of the drowned pottery and spread its wings round them, buff and thick as fireclay, the way a sagger closes round a pot in the kiln to keep the flames off it. For a while, heat and fire will have a hard time getting through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -334,7 +335,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Centre: " + e, 81224303); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
-                Messages.Message("A throwing eel coiled round " + p.LabelShort + " in the dark of the drowned pottery, round and round, the way it coils on the kick wheels, and " + p.LabelShort + " turned with it, slowly, until they were true and still in the middle of the turning, the way a potter centres the clay before anything else. Whatever they turn their hand to will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A throwing genet wound round " + p.LabelShort + " in the dark of the drowned pottery, round and round, its ringed tail going round like the throwing rings on a pot, the way it winds round the kick wheels, and " + p.LabelShort + " turned with it, slowly, until they were true and still in the middle of the turning, the way a potter centres the clay before anything else. Whatever they turn their hand to will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -360,7 +361,7 @@ namespace OpenSeas
                 if (!mem.slipCaked && f.def.defName == "Fish_Pit_KilnShark")
                 {
                     mem.slipCaked = true;
-                    Messages.Message("The " + f.LabelShort + " went through a slip jelly in the drowned pottery and came out with a thin film of slip all over it, and the slip dried and caked and cracked, worst of all over its eyes. For a while it will see a diver only half as far.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("The " + f.LabelShort + " came past the slip archerfish in the drowned pottery and they spat slip at it, a jet of it in its face, and the slip dried and caked and cracked, worst of all over its eyes. For a while it will see a diver only half as far.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
@@ -390,7 +391,7 @@ namespace OpenSeas
                 log.handprints.Add(p.LabelShort);
                 PitThoughts.Give(p, "OS_PitThought_Handprint");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a print in the clay*", 4f);
-                Messages.Message("A clay crab sidled up to " + p.LabelShort + " in the drowned pottery and led them to the wedging bench, where there was a slab of clay still soft, and pressed itself into the corner of it, the way it presses itself into everything, and waited. So " + p.LabelShort + " pressed their hand in beside it, and the slab went up on the shelf with the pots, to be fired with them. (" + log.handprints.Count + (log.handprints.Count == 1 ? " handprint" : " handprints") + " on the shelf.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A clay potter wasp buzzed up to " + p.LabelShort + " in the drowned pottery and led them to the wedging bench, where there was a slab of clay still soft, and set one of its tiny clay pots in the corner of it, round, with a flared neck, and waited. So " + p.LabelShort + " pressed their hand in beside it, and the slab went up on the shelf with the pots, to be fired with them. (" + log.handprints.Count + (log.handprints.Count == 1 ? " handprint" : " handprints") + " on the shelf.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -411,7 +412,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Glaze: " + e, 81224301); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*glazed*", 4f);
-                Messages.Message(p.LabelShort + " walked through the trail a glaze snail had left across the brick floor of the drowned pottery, hard and shining and blue-green, and came out the other side glazed all over, thin as an eggshell, like a pot out of the kiln. For a good while the heat and the cold will not get in.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " walked through the trail of shed scales a glaze silverfish had left across the brick floor of the drowned pottery, hard and shining and blue-green, and came out the other side glazed all over, thin as an eggshell, like a pot out of the kiln. For a good while the heat and the cold will not get in.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -65,7 +65,7 @@ namespace OpenSeas
         public List<string> cheesesUnwrapped = new List<string>();                    // cheeses unwrapped at the drowned dairy, ever (round 1070)
         public List<string> casksTapped = new List<string>();                         // casks tapped at the drowned brewery, ever (round 1060)
         public List<string> slatesDone = new List<string>();                          // jobs done at the drowned smithy, ever (round 1050)
-        public List<string> handprints = new List<string>();                          // colonists whose handprint a clay crab took at the drowned pottery (round 1042)
+        public List<string> handprints = new List<string>();                          // colonists whose handprint a clay potter wasp took at the drowned pottery (round 1042)
         public List<string> potsFired = new List<string>();                           // pots fired at the drowned pottery, ever (round 1040)
         public List<string> sacksGround = new List<string>();                         // sacks ground at the drowned watermill, ever (round 1030)
         public List<string> boatsLaunched = new List<string>();                       // boats launched at the drowned boatyard, ever (round 1020)

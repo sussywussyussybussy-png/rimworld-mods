@@ -313,7 +313,7 @@ namespace OpenSeas
                     seen *= PitHospital.Screened(d, f, map);                                              // screens drawn round a hurt diver at a ward bed (round 981)
                     seen *= PitWeather.InTheMist(d, f, map);                                              // in a cloud alpaca's sea-fret (round 994)
                     seen *= PitGarage.Goggles(d, f, map);                                                 // a goggle tree frog flashes its eyes at the hunters, at night (round 1015)
-                    seen *= PitPottery.Caked(d, f, map);                                                  // slip caked over its eyes by a slip jelly (round 1043)
+                    seen *= PitPottery.Caked(d, f, map);                                                  // slip caked over its eyes by a slip archerfish (round 1043)
                     seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench cuttle (round 1055)
                     seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier shark, clanking (round 1056)
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in a smoke jelly's smoke (round 1092)

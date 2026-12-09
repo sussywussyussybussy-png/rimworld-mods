@@ -12525,8 +12525,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ClayCrab</defName>
-    <label>clay crab</label>
-    <description>A squat crab the red-brown of wet clay, its shell blotched paler where it has dried, that presses itself into the soft clay of the drowned pottery by day and leaves a perfect print of itself behind wherever it has sat.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <label>clay potter wasp</label>
+    <description>A potter wasp, slim and black banded with clay-yellow, with a waist as thin as a thread and smoky wings, that makes its nest as a row of tiny round clay pots with flared necks, each shaped mouthful by mouthful from wet clay as neatly as anything on the shelves of the drowned pottery, where it works by day; one that finds a diver leads them to a slab of soft clay on the wedging bench and sets a tiny pot in the corner of it, and waits for them to leave their mark beside it. Its sting is sharp.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned pottery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClayCrab</texPath>
     </graphicData>
@@ -12537,8 +12537,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlazeSnail</defName>
-    <label>glaze snail</label>
-    <description>A snail with a round shell as glossy as a glazed pot, deep blue-green and streaked paler where the glaze ran, that creeps along the drying racks of the drowned pottery by day and leaves a hard, shining trail behind it.\n\nFound nowhere but the cesspit. Tender and clean. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <label>glaze silverfish</label>
+    <description>A silverfish, a little wingless carrot-shaped insect covered in tiny overlapping scales, here not silver but blue-green and shining like a glaze fresh out of the kiln, with long feelers in front and three long bristles behind, that darts about the brick floor of the drowned pottery by day shedding its shining scales wherever it goes, so that it leaves a hard, glassy trail; a diver who walks through it comes out glazed all over, thin as an eggshell. Catch hold of one and it slips out of its scales and away.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned pottery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlazeSnail</texPath>
     </graphicData>
@@ -12549,8 +12549,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SlipJelly</defName>
-    <label>slip jelly</label>
-    <description>A pale grey jelly the colour of liquid slip, with ochre spots at its heart like grog in the clay, that drifts over the slip tank of the drowned pottery by day and leaves a thin film of clay on whatever it touches.\n\nFound nowhere but the cesspit. Light and smooth. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <label>slip archerfish</label>
+    <description>An archerfish, a small deep-bodied fish, slip-grey with broad dark bars down its sides, a pointed snout and big eyes set high for looking up out of the water, that hangs by day under the slip tank of the drowned pottery in little schools; an archerfish knocks insects off leaves by spitting a jet of water at them, and these spit slip, wet and grey, into the eyes of any wild thing that comes by, where it dries and cakes and cracks. Hurt one and it spits a cloud of slip in your face and is gone.\n\nFound nowhere but the cesspit. Small and bony. Found nowhere but the drowned pottery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SlipJelly</texPath>
     </graphicData>
@@ -12561,8 +12561,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThrowingEel</defName>
-    <label>throwing eel</label>
-    <description>A long eel the grey-brown of worked clay, ringed with paler bands like the throwing lines on a pot, that coils round and round on the kick wheels of the drowned pottery at night as if it were being thrown.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <label>throwing genet</label>
+    <description>A genet, a slender cat-like animal low to the ground, clay-grey spotted with dark brown, with a pointed face, big ears and a long bushy tail ringed dark and pale from end to end like the throwing rings round a pot on the wheel, that comes out at night in the drowned pottery and winds itself round the kick wheels, round and round, as if it were the clay; one that finds a diver winds round and round them the same, and the diver turns with it, slowly, until they are true and still in the middle of the turning. It is shy, and slips off into the dark if anything comes at it.\n\nFound nowhere but the cesspit. Lean and gamey. Found nowhere but the drowned pottery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThrowingEel</texPath>
     </graphicData>
@@ -12573,8 +12573,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SaggerCuttle</defName>
-    <label>sagger cuttle</label>
-    <description>A cuttlefish the buff of fireclay, banded darker, that hangs in the dark of the drowned pottery at night and closes its mantle round whatever it finds, the way a sagger closes round a pot in the kiln to keep the flames off it.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <label>sagger malleefowl</label>
+    <description>A malleefowl, a stout ground bird the size of a chicken, grey on the head and neck and fireclay-buff on the back barred with grey and white like a kiln's bricks, that lays its eggs in a great mound of earth and keeps the mound at just the right heat all year, opening it and closing it by the hour; it comes out at night in the drowned pottery and spreads its wings round a diver the way a sagger closes round a pot in the kiln, and the heat does not get through to them. Startle one and it calls, a booming call that carries all over the pottery.\n\nFound nowhere but the cesspit. Like a big, lean chicken. Found nowhere but the drowned pottery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaggerCuttle</texPath>
     </graphicData>
@@ -12585,8 +12585,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KilnShark</defName>
-    <label>kiln shark</label>
-    <description>A soot-dark shark with a pale belly and fins tipped ember-orange like the fire showing through a kiln's spy-hole, that hunts the drowned pottery at night, and the water round it is warm.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned pottery, below the unbottom.</description>
+    <label>kiln clouded leopard</label>
+    <description>A clouded leopard, low and long-tailed, soot-grey patterned all over with great dark cloud-shapes edged in black like smoke coming out of a kiln, with the longest fangs of any cat alive, that hunts the drowned pottery at night; when it opens its jaws the water round it goes hot all at once, the way the heat comes out at you when a kiln door is opened at the end of a firing. But it is a cat, and on a firing night it comes and lies along the warm bricks like a cat by a stove. Its bite scalds.\n\nFound nowhere but the cesspit. Dark and strong. Found nowhere but the drowned pottery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KilnShark</texPath>
     </graphicData>
@@ -12597,8 +12597,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BottleKilnWhale</defName>
-    <label>bottle-kiln whale</label>
-    <description>A vast round whale the brick-red of an old bottle kiln, flecked with soot black, very rarely in the drowned pottery, which glows faintly from inside as it passes, like a kiln at full fire seen through the dark.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned pottery, very rarely, below the unbottom.</description>
+    <label>bottle-kiln gigantopithecus</label>
+    <description>A gigantopithecus, the greatest ape there ever was, long gone, taller than a man twice over and as broad as a bottle kiln, round-shouldered and narrowing at the top like a kiln's chimney, its long coat brick-red and flecked with soot; very rarely it comes through the drowned pottery glowing from inside like a kiln at full fire seen through the dark, red and then orange and then white, and every pot on the shelves glows with it.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned pottery, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BottleKilnWhale</texPath>
     </graphicData>
@@ -21928,7 +21928,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitInSagger</defName>
     <label>in a sagger</label>
-    <description>A sagger cuttle in the drowned pottery closed its mantle round this one, buff and thick as fireclay, the way a sagger closes round a pot in the kiln to keep the flames off it. Heat and fire have a hard time getting through. It will open again in a while.</description>
+    <description>A sagger malleefowl in the drowned pottery spread its wings round this one, buff and thick as fireclay, the way a sagger closes round a pot in the kiln to keep the flames off it. Heat and fire have a hard time getting through. It will open again in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.78, 0.66, 0.47)</defaultLabelColor>
     <isBad>false</isBad>
@@ -21950,7 +21950,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitCentred</defName>
     <label>centred</label>
-    <description>A throwing eel in the drowned pottery coiled round and round this one until they were true and still in the middle of the turning, the way a potter centres clay before anything else. Whatever they turn their hand to goes quicker. It will wobble off true in a while.</description>
+    <description>A throwing genet in the drowned pottery wound round and round this one until they were true and still in the middle of the turning, the way a potter centres clay before anything else. Whatever they turn their hand to goes quicker. It will wobble off true in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.55, 0.5, 0.45)</defaultLabelColor>
     <isBad>false</isBad>
@@ -21972,7 +21972,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitSlipCaked</defName>
     <label>caked in slip</label>
-    <description>A slip jelly in the drowned pottery left a thin film of slip over this one, and it has dried and caked and cracked, worst of all over its eyes. It cannot see far. It will flake off in a while.</description>
+    <description>A slip archerfish in the drowned pottery spat slip in this one's face, and it has dried and caked and cracked, worst of all over its eyes. It cannot see far. It will flake off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.75, 0.7, 0.6)</defaultLabelColor>
     <isBad>true</isBad>
@@ -21997,7 +21997,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitGlazed</defName>
     <label>glazed</label>
-    <description>This one walked through a glaze snail's trail in the drowned pottery and came out glazed all over, thin as an eggshell and shining blue-green, like a pot out of the kiln. The heat and the cold do not get in. It will craze and flake off in a while.</description>
+    <description>This one walked through a glaze silverfish's trail of shed scales in the drowned pottery and came out glazed all over, thin as an eggshell and shining blue-green, like a pot out of the kiln. The heat and the cold do not get in. It will craze and flake off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.3, 0.6, 0.6)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22034,7 +22034,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>sat up with the kiln</label>
-        <description>The bottle kiln in the drowned pottery lit itself at night, and we sat up with it the way the potters did, feeding it and watching the colours in the spy-hole, telling stories. The kiln shark lay by the warm bricks like a cat. In the morning there was a pot fired.</description>
+        <description>The bottle kiln in the drowned pottery lit itself at night, and we sat up with it the way the potters did, feeding it and watching the colours in the spy-hole, telling stories. The kiln clouded leopard lay by the warm bricks like a cat. In the morning there was a pot fired.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -22046,7 +22046,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>my handprint</label>
-        <description>A clay crab in the drowned pottery led me to a slab of soft clay and pressed itself in at the corner, and I pressed my hand in beside it. It is up on the shelf with the pots now, waiting to be fired. Something of me is down there for good.</description>
+        <description>A clay potter wasp in the drowned pottery led me to a slab of soft clay and set one of its tiny clay pots in the corner, and I pressed my hand in beside it. It is up on the shelf with the pots now, waiting to be fired. Something of me is down there for good.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

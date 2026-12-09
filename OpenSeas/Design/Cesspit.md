@@ -4666,3 +4666,13 @@ hunters, a millrace pronghorn that runs the dry race and carries a diver along, 
 their wings over a diver and trickling sweet mash, a sluice wels catfish whose mouth opens like a sluice gate (the
 hunter), and, very rarely, a waterwheel arsinoitherium that rolls past and sets the dry wheel turning. Every feature
 works as before; the defNames stay. Ways: Brood, Shy, Ink, Dazzle, Mend, Grip.
+
+### Redesign 41 (9 Dec), the drowned pottery made over
+
+The pottery's crab, snail, jelly, eel, cuttle, shark and whale are now clay potter wasps that shape tiny clay pots and
+set one beside each diver's handprint, glaze silverfish whose trail of shining shed scales glazes whoever walks through
+it, slip archerfish that spit slip into a hunter's eyes, a throwing genet that winds round a diver with its ringed tail
+until they are centred, a sagger malleefowl that keeps its mound at the right heat and spreads its wings round a diver
+against the kiln's breath, a kiln clouded leopard that opens its jaws like a kiln door and lies by the warm bricks like a
+cat on a firing night (the hunter), and, very rarely, a bottle-kiln gigantopithecus glowing from inside like a kiln at
+full fire. Every feature works as before; the defNames stay. Ways: Venom, Shed, Ink, Shy, Alarm, Scald.
