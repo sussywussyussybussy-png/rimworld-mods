@@ -14,6 +14,10 @@
 //    loses whoever it was after (RecoverFromState) and cannot start on anyone again for ChaffHold ticks (chaffUntil;
 //    InTheChaff, a per-hunter skip in PitHunt). The jelly comes back together after. The first of a dive gets a message
 //    (chaffShown). ErrorOnce 81224294.
+//  - With the race (round 1032). A millrace eel within RaceReach of a standing diver, once a dive each diver (racedBy),
+//    turns and runs the length of the dry millrace beside them as if the water were still in it, and the diver goes
+//    with it, carried along the way a leaf is in a race: OS_PitInTheRace for a while (moving quicker). Not a jump, like
+//    the boatyard's sail jelly, but a pace kept up. ErrorOnce 81224295.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -29,6 +33,8 @@ namespace OpenSeas
         public const string ChaffDef = "Fish_Pit_ChaffJelly";
         public const float ChaffReach = 2f;
         public const int ChaffHold = 1500;
+        public const string RaceDef = "Fish_Pit_MillraceEel", RacedDef = "OS_PitInTheRace";
+        public const float RaceReach = 1.9f;
 
         // "whose grain|what it was for"
         public static readonly string[] Sacks = {
@@ -60,6 +66,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             Chaff(map, mem);
+            Race(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StonesDef);
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
@@ -76,6 +83,27 @@ namespace OpenSeas
                 mem.stonesNear.Remove(p.thingIDNumber);
                 mem.groundBy.Add(p.thingIDNumber);
                 Grind(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- with the race (round 1032)
+        static void Race(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(RacedDef);
+            if (hd == null) return;
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.racedBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, RaceDef); if (eels.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, RaceReach)) { c = eels[i]; break; }
+                if (c == null) continue;
+                mem.racedBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Race: " + e, 81224295); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*rushing*", 4f);
+                Messages.Message("A millrace eel turned beside " + p.LabelShort + " in the dark of the drowned watermill and ran off down the dry millrace as if the water were still in it, and " + p.LabelShort + " found themselves going with it, carried along like a leaf in the race. They will keep the pace up for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

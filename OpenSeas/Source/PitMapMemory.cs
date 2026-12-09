@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public List<int> racedBy = new List<int>();                             // round 1032: divers a millrace eel has carried along, this dive
         public Dictionary<int, int> chaffUntil = new Dictionary<int, int>();    // round 1031: hunter -> tick it is lost in a chaff jelly's chaff until, this dive
         public bool chaffShown;                                                 // round 1031: the first chaff of a dive has had its message
         public Dictionary<int, int> stonesNear = new Dictionary<int, int>();    // round 1030: diver -> looks at the millstones
@@ -878,6 +879,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref racedBy, "osRacedBy", LookMode.Value);
+            if (racedBy == null) racedBy = new List<int>();
             Scribe_Collections.Look(ref chaffUntil, "osChaffUntil", LookMode.Value, LookMode.Value);
             if (chaffUntil == null) chaffUntil = new Dictionary<int, int>();
             Scribe_Values.Look(ref chaffShown, "osChaffShown", false);

@@ -21212,6 +21212,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </HediffDef>
   <HediffDef>
+    <defName>OS_PitInTheRace</defName>
+    <label>in the race</label>
+    <description>A millrace eel in the drowned watermill ran off down the dry millrace as if the water were still in it, and this one went with it, carried along like a leaf in the race. They keep the pace up. It will ease off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.5, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.35</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitTarred</defName>
     <label>stuck in pitch</label>
     <description>Warm pitch from a tar snail in the drowned boatyard has got onto this one's fins and belly and holds on. It drags itself along, slow and sticky. It will wear off in a while.</description>
