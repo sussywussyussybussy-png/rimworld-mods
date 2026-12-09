@@ -285,7 +285,7 @@ namespace OpenSeas
             PitThoughts.Give(giver, "OS_PitThought_GaveSocks");
             string pair = log.socksPaired[Rand.Range(0, log.socksPaired.Count)];
             MoteMaker.ThrowText(DrawPos, Map, "*a pair for you*", 3f);
-            Messages.Message(giver.LabelShort + " has taken a pair of socks out of the sock drawer, " + pair.Replace("a ", "").Replace("an ", "") + ", both of them, found a sock at a time in the drowned launderette, and given them to " + to.LabelShort + ".", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(giver.LabelShort + " has taken a pair of socks out of the sock drawer (" + pair + ", and its other one, found dives apart in the drowned launderette) and given them to " + to.LabelShort + ".", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public override string GetInspectString()
