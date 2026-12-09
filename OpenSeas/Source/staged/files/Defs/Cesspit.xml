@@ -1797,6 +1797,23 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_LastWaltz</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last waltz</label>
+        <description>Our divers danced every dance in the drowned ballroom, and the band played one more that nobody wrote, and everyone down there danced it, fish and all. They brought back a gramophone. I keep humming something I've never heard.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>danced the last waltz</label>
+        <description>We danced every dance in the drowned ballroom, and then the band played one more, the Last Waltz, that nobody wrote, and we all knew the steps, every one of us, the crabs and the squid and the shark in its tailcoat and the wallflowers too. I'll be able to dance it till I die.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_MirrorDance</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -4767,6 +4784,38 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 779: the band's gramophone, from the last waltz (PitBallroom, Building_PitGramophone); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGramophone</defName>
+    <label>the band's gramophone</label>
+    <description>A gramophone in a walnut box, with a brass horn opening like a lily and a crank in the side, from the drowned ballroom, where the band left it at the edge of the floor after the Last Waltz with a card on it: WITH THE BAND'S COMPLIMENTS. There are no records with it. It plays anyway.\n\nOf an evening it plays the dances the colony learned in the ballroom, and everyone in the room has a little recreation.</description>
+    <thingClass>OpenSeas.Building_PitGramophone</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGramophone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>16</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
 

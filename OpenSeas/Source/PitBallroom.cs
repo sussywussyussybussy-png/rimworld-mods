@@ -44,6 +44,11 @@
 //  - THE DINNER DANCE (round 778). A drowned chandelier at home within a sushi bar's stock radius is a dinner dance:
 //    DinnerStars, and DancePerStep more for every dance on the colony's dance card, and after dinner somebody hums one
 //    of them and somebody else gets up (Dinner, from the bar's stars).
+//  - THE LAST WALTZ (round 779), the end of the ballroom. When the dance card holds all of Dances (PitLog.lastWaltz,
+//    once ever), every chandelier blazes at once and the band plays a seventeenth dance nobody wrote, the Last Waltz;
+//    every colonist is "the last waltz" (+6, those on the dive more), and the band's gramophone comes up with the
+//    divers (OS_PitGramophone, Building_PitGramophone): at home, of an evening (EveningFrom to EveningTo), it plays a
+//    dance off the colony's card, and everyone awake in its room has some recreation (GramophoneJoy) and moves a little.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -73,6 +78,7 @@ namespace OpenSeas
         public const int MirrorCount = 4, MirrorLooks = 2;
         public const string HomeChandelierDef = "OS_PitHomeChandelier";
         public const float DinnerStars = 0.04f, DancePerStep = 0.004f;
+        public const string GramophoneDef = "OS_PitGramophone";
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -159,6 +165,7 @@ namespace OpenSeas
             string d = fresh.Count > 0 ? fresh.RandomElement() : Dances[Rand.Range(0, Dances.Length)];
             bool isNew = log != null && !log.danceCard.Contains(Name(d));
             if (isNew) log.danceCard.Add(Name(d));
+            if (isNew && log.danceCard.Count >= Dances.Length && !log.lastWaltz) LastWaltz(p, map, log);
             string partner;
             Pawn shark = with != null && PitBiomes.NightNow() ? Shark(map) : null;
             if (shark != null)
@@ -241,6 +248,25 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
+        }
+
+        // ---------------------------------------------------------------- the last waltz (round 779)
+        static void LastWaltz(Pawn by, Map map, PitLog log)
+        {
+            log.lastWaltz = true;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastWaltz", c.Map == map ? 1 : 0);
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ChandelierDef);
+            if (cd != null) foreach (Thing ch in map.listerThings.ThingsOfDef(cd)) MoteMaker.ThrowText(ch.DrawPos, map, "*the Last Waltz*", 6f);
+            ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(GramophoneDef);
+            if (gd != null)
+            {
+                Thing g = ThingMaker.MakeThing(gd, gd.MadeFromStuff ? GenStuff.DefaultStuffFor(gd) : null);
+                Thing mini = gd.Minifiable ? MinifyUtility.MakeMinified(g) : g;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The last waltz", "Every dance of the drowned ballroom is on " + col + "'s dance card now, all sixteen, and when " + by.LabelShort + " finished the last of them the chandeliers blazed, all of them at once, brighter than they have been since the water came in. Every crab and squid and fish on the floor stopped where it was.\n\nThen the band played a seventeenth dance. Nobody wrote it. Nobody has ever heard it. It was slow, and very simple, and everyone in the ballroom found they knew the steps, divers and fish alike, and danced it, all together, and the wallflowers too, every one, round and round under the chandeliers until it ended.\n\nIt was the Last Waltz. Afterwards, at the edge of the floor, there was a gramophone that had not been there before, with a brass horn like a lily, and a card on it: FOR " + col.ToUpper() + ", WITH THE BAND'S COMPLIMENTS. " + by.LabelShort + " has it. At home it plays, of an evening, the dances the colony learned down there.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         // ---------------------------------------------------------------- the dinner dance (round 778)
@@ -500,4 +526,43 @@ namespace OpenSeas
         }
     }
 
+
+    // The band's gramophone, from the last waltz (round 779): of an evening it plays a dance off the colony's card.
+    public class Building_PitGramophone : Building
+    {
+        public const float GramophoneJoy = 0.02f;
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < Building_PitHomeChandelier.EveningFrom || hour > Building_PitHomeChandelier.EveningTo) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                bool anyone = false;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room || p.needs == null || p.needs.joy == null) continue;
+                    p.needs.joy.GainJoy(GramophoneJoy, JoyKindDefOf.Social);
+                    anyone = true;
+                }
+                if (!anyone || !Rand.Chance(0.2f)) return;
+                PitLog log = PitLog.Get;
+                string tune = log != null && log.danceCard.Count > 0 ? log.danceCard[Rand.Range(0, log.danceCard.Count)] : "the Last Waltz";
+                MoteMaker.ThrowText(DrawPos, Map, "*" + tune + "*", 4f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the band's gramophone: " + e, 81224156); }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Records: " + (log != null ? log.danceCard.Count : 0) + " dances, and the Last Waltz";
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
 }

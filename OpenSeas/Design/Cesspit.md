@@ -159,10 +159,12 @@ What it means for the build:
     calling the floors, the lift, the grotto seal's presents; finished in 759 with the closing-down sale and the till).
     ~~**The drowned planetarium**~~ (760, built, `PitPlanetarium.cs`: the projectors throw the constellations of a
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
-    **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
-    has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home; 776 the wallflower asked to dance; 777 the gilt mirrors; 778 the dinner dance at the bar). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
-    something living in the dryer).
+    ~~**The drowned ballroom**~~ (770, built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
+    has a dance, and the colony's dance card fills; the cutting-in shark, the band, masquerade masks, a chandelier down
+    at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
+    the last waltz and the band's gramophone). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    something living in the dryer), and after it **the drowned school** (790: rows of little desks, a blackboard that
+    writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -767,6 +769,9 @@ What it means for the build:
 - For the ballroom: break a gilt mirror (seven bad dives) or carry one home (it shows the room fuller than it is)
 - For the ballroom: sequin fish served at a dinner dance scatter sequins on the plates (beauty for the dining room)
 - For the launderette: a spin cycle that sends every diver on the floor round the room once an hour, and a lost sock keepsake that pairs with another from a different dive
+- For the launderette: a dryer that is warm all night, and something curled up in it that should not be woken
+- For the launderette: wash a diver's clothes in a drowned machine and they come out better quality, or come out someone else's
+- For the school: a blackboard that sets the colony a question each dive, and a right answer brings a gold star
 
 ## Done
 
@@ -2131,3 +2136,8 @@ A diver who stands at one a moment ("*a shape behind you*") sees themselves danc
 
 ### Round 778, the dinner dance
 The dinner dance: a drowned chandelier (the home building from round 775) within a sushi bar's stock radius makes dinner a dinner dance: +0.04, and +0.004 more for every dance on the colony's dance card (up to +0.104 with all sixteen). The bar's line says they dined under the chandelier with the little rainbows going round, and after dinner somebody hummed one of the colony's dances and everyone got up (PitBallroom.Dinner, a new hook in SushiBar.cs before the never-globe, ErrorOnce 81224155). The chandelier's description says so.
+
+### Round 779, the last waltz
+The last waltz, the end of the drowned ballroom: when the colony's dance card holds all sixteen dances (checked when a new one is danced), once ever (PitLog.lastWaltz), every chandelier blazes, the band plays a seventeenth dance nobody wrote, and everyone on the floor, divers and fish and wallflowers, dances it (a letter).
+Every colonist gets "the last waltz" (+4 for six days), or "danced the last waltz" (+8) if they were on the dive. The band's gramophone (`OS_PitGramophone`, `Building_PitGramophone`, new icon; Beauty 16, given minified to the diver) plays a dance off the colony's card at home from six to eleven in the evening: everyone awake in its room gains a little recreation (social) each rare tick, and its inspection lists the records. ErrorOnce 81224156.
+The ballroom is struck as built in Cesspit.md. Next is the drowned launderette at 780, and the drowned school is planned for 790.

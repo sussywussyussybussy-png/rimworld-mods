@@ -2711,6 +2711,24 @@ def projectorlens():
     im.save(OUT + 'PitProjectorLens.png')
 
 
+def gramophone():
+    # round 779: a gramophone a little from the side: a walnut box with a crank, a turntable with a dark record, a
+    # brass tone arm going up into a big brass horn opening like a lily
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    walnut, brass, dark = (120, 74, 40, 255), (214, 170, 70, 255), (34, 30, 34, 255)
+    d.rectangle([20, 78, 96, 116], fill=walnut, outline=OUTLINE, width=4)                                 # the box
+    d.line([(24, 96), (92, 96)], fill=(96, 58, 30, 255), width=2)
+    d.line([(96, 96), (110, 96)], fill=OUTLINE, width=4); d.ellipse([106, 90, 118, 102], fill=brass, outline=OUTLINE, width=2)  # crank
+    d.ellipse([26, 66, 90, 86], fill=dark, outline=OUTLINE, width=3)                                      # the record
+    d.ellipse([52, 72, 64, 80], fill=(180, 40, 50, 255))
+    d.line([(78, 76), (70, 44)], fill=brass, width=6)                                                     # the tone arm
+    d.polygon([(66, 48), (74, 40), (118, 6), (124, 40)], fill=brass, outline=OUTLINE)                    # the horn
+    d.ellipse([108, 4, 126, 42], fill=(240, 206, 110, 255), outline=OUTLINE, width=3)                     # its mouth
+    d.ellipse([113, 12, 121, 34], fill=(150, 110, 40, 255))
+    im.save(OUT + 'PitGramophone.png')
+
+
 def wallflowercard():
     # round 776: a little folded lilac dance card, open, lines down both halves, one line filled in, a tiny pencil on
     # a cord hanging from the fold
@@ -2794,5 +2812,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
