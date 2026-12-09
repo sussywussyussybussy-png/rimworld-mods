@@ -12,6 +12,11 @@
 //    health) and comes within ScreenReach of a ward bed has the screens drawn round them, as round a patient, and
 //    anything hunting on the layer sees them only ScreenSight as well while they stay there (Screened, a seen
 //    multiplier in PitHunt). The first time each dive for each diver (screenedFor), "*screens drawn*" and a message.
+//  - THE NIGHT SISTER LOOKS IN (round 982). The night-sister shark hunts the wards, but she keeps them too: while one is
+//    alive on the layer, a diver lying downed within BedSide of a ward bed is a patient, and nothing on the layer starts
+//    to hunt them (LooksIn, a per-pair skip in PitHunt). The first time each dive a downed diver lies by a bed with a
+//    night sister about (tuckedIn), she looks in, and everything already hunting within ShooReach of them is shooed off,
+//    stunned for ShooStun ticks, and the diver is tucked in (OS_PitThought_TuckedIn, +2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -26,6 +31,9 @@ namespace OpenSeas
         public const float Reach = 2f, DischargeJoy = 0.15f, WhaleReach = 6f;
         public const int BedLooks = 2;
         public const float ScreenReach = 1.9f, ScreenSight = 0.25f;
+        public const string SisterDef = "Fish_Pit_NightSisterShark";
+        public const float BedSide = 2.5f, ShooReach = 10f;
+        public const int ShooStun = 360;
 
         // "who was in the bed|what they were in for": sixteen patients the water kept.
         public static readonly string[] Patients =
@@ -62,6 +70,7 @@ namespace OpenSeas
             List<Thing> beds = map.listerThings.ThingsOfDef(def);
             if (beds.Count == 0) return;
             Screens(map, mem, beds);
+            LooksInOnThem(map, mem, beds);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.dischargedBy.Contains(p.thingIDNumber)) continue;
@@ -126,6 +135,44 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- the night sister looks in (round 982)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void LooksInOnThem(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            List<Pawn> sisters = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Downed || mem.tuckedIn.Contains(p.thingIDNumber)) continue;
+                if (Near(beds, p.Position, BedSide) == null) continue;
+                if (sisters == null) { sisters = PitLido.Alive(map, SisterDef); if (sisters.Count == 0) return; }
+                mem.tuckedIn.Add(p.thingIDNumber);
+                int shooed = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!Hunting(a) || !a.Position.InHorDistOf(p.Position, ShooReach)) continue;
+                    try { if (a.stances != null) { a.stances.stunner.StunFor(ShooStun, p, false, false); shooed++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.LooksIn: " + e, 81224257); } catch { } }
+                }
+                PitThoughts.Give(p, "OS_PitThought_TuckedIn");
+                MoteMaker.ThrowText(p.DrawPos, map, "*shh*", 4f);
+                Messages.Message(p.LabelShort + " went down beside a bed in the drowned cottage hospital, and somewhere down the dark ward the night sister turned, and came, and looked in on them, as she looks in on every patient, and tucked the drowned sheet round them with hospital corners" + (shooed > 0 ? "; and " + (shooed == 1 ? "the thing that was hunting there" : "the " + shooed + " things that were hunting there") + " she shooed off down the ward, shh, as a night sister shoos off anybody who has no business there after hours" : "") + ". While she is about, nothing will start on a patient in a bed.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool LooksIn(Pawn d, Map map)
+        {
+            if (d == null || map == null || !d.Downed) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
+            if (def == null || Near(map.listerThings.ThingsOfDef(def), d.Position, BedSide) == null) return false;
+            return PitLido.Alive(map, SisterDef).Count > 0;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

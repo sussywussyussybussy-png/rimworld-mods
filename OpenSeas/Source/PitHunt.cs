@@ -304,6 +304,7 @@ namespace OpenSeas
                     if (PitWaxworks.Still(d, f, map)) continue;             // taken for a wax figure (round 941)
                     if (PitWaxworks.Candlelit(d, f, map)) continue;         // the curtain shark will not come near a wick crab's glow (round 943)
                     if (PitFireStation.UpTheLadder(d, map)) continue;       // up an engine's ladder, out of reach (round 955)
+                    if (PitHospital.LooksIn(d, map)) continue;              // a patient in a bed, and the night sister about (round 982)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

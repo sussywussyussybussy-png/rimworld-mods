@@ -20530,6 +20530,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_TuckedIn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tucked in</label>
+        <description>I went down by a bed in the drowned cottage hospital, and the night sister looked in on me and tucked the sheet round me with hospital corners, and nothing came near me after that.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Discharged</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
