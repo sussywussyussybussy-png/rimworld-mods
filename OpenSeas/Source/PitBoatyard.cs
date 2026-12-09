@@ -17,6 +17,11 @@
 //    PitchReach of a tar snail gets it on its fins and belly and is stuck in it: OS_PitTarred for a while (moving much
 //    slower), and not again until it has worn off (the hediff is the cooldown). Unlike the garage's oil, which knocks a
 //    hunter down for a moment, the pitch holds on. The first of a dive gets a message (pitchStuck). ErrorOnce 81224286.
+//  - A shaving (round 1023, a danger with a catch). A hunting adze shark within ShaveReach of a diver takes a shaving
+//    off them with its blade-edged fins, like an adze off a plank: one piece of their worn apparel, chosen at random,
+//    loses ShaveFrac of its hit points (never below 1). Then the shark stops to look at the shaving curling away, a
+//    short stun (ShaveStun), and it will not shave that diver again for ShaveCool ticks (shavedAt, by diver).
+//    ErrorOnce 81224287.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -34,6 +39,9 @@ namespace OpenSeas
         public const int SailMin = 6, SailMax = 10;
         public const string TarDef = "Fish_Pit_TarSnail", TarredDef = "OS_PitTarred";
         public const float PitchReach = 1.9f;
+        public const string AdzeDef = "Fish_Pit_AdzeShark";
+        public const float ShaveReach = 1.5f, ShaveFrac = 0.2f;
+        public const int ShaveStun = 120, ShaveCool = 2500;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -67,6 +75,7 @@ namespace OpenSeas
             if (mem == null) return;
             UnderSail(map, mem);
             Pitch(map, mem);
+            Shaving(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SlipDef);
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
@@ -83,6 +92,37 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a shaving (round 1023)
+        static void Shaving(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, AdzeDef);
+            if (sharks.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.apparel == null || !p.Position.InHorDistOf(s.Position, ShaveReach)) continue;
+                    int at;
+                    if (mem.shavedAt.TryGetValue(p.thingIDNumber, out at) && now - at < ShaveCool) continue;
+                    var worn = new List<Apparel>();
+                    foreach (Apparel a in p.apparel.WornApparel) if (a.def.useHitPoints && a.HitPoints > 1) worn.Add(a);
+                    if (worn.Count == 0) continue;
+                    mem.shavedAt[p.thingIDNumber] = now;
+                    Apparel hit = worn.RandomElement();
+                    int cut = Math.Max(1, (int)(hit.MaxHitPoints * ShaveFrac));
+                    hit.HitPoints = Math.Max(1, hit.HitPoints - cut);
+                    try { if (s.stances != null && s.stances.stunner != null) s.stances.stunner.StunFor(ShaveStun, p, false, false); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Shaving: " + e, 81224287); } catch { } }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*a shaving curls off*", 4f);
+                    Messages.Message("The adze shark came past " + p.LabelShort + " in the drowned boatyard close enough to take a shaving off them with the blade-edged fin on its back, the way an adze takes a shaving off a plank: off their " + hit.LabelShort + ", a long thin curl of it. Then it stopped to watch the shaving drift away, as a shipwright does.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                    break;
+                }
             }
         }
 
