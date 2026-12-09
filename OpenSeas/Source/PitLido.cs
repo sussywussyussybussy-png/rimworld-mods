@@ -242,7 +242,7 @@ namespace OpenSeas
             return false;
         }
 
-        static List<Pawn> Alive(Map map, string defName)
+        public static List<Pawn> Alive(Map map, string defName)
         {
             var found = new List<Pawn>();
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)

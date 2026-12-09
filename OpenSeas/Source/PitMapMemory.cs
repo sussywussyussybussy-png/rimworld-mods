@@ -130,6 +130,8 @@ namespace OpenSeas
         public bool moonRose;                                                   // round 764: the crater whale seen as the moon, this dive
         public List<int> wished = new List<int>();                              // round 761: divers who have wished on a meteor eel, this dive
         public List<int> skyRead = new List<int>();                             // divers who have read the dome, this dive
+        public Dictionary<int, int> danceNear = new Dictionary<int, int>();   // round 770: diver -> looks under a chandelier
+        public List<int> danced = new List<int>();                              // divers who have had their dance, this dive
         public bool liftMusic;                                                  // round 758: the tannoy's tune at eleven, this dive
         public bool bargained;                                                  // round 754: the bargain bin found, this dive
         public bool roofTea;                                                    // round 751: tea in the roof garden, this dive
@@ -355,6 +357,10 @@ namespace OpenSeas
             if (skyNear == null) skyNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref skyRead, "osSkyRead", LookMode.Value);
             if (skyRead == null) skyRead = new List<int>();
+            Scribe_Collections.Look(ref danceNear, "osDanceNear", LookMode.Value, LookMode.Value);
+            if (danceNear == null) danceNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref danced, "osDanced", LookMode.Value);
+            if (danced == null) danced = new List<int>();
             Scribe_Collections.Look(ref wished, "osWished", LookMode.Value);
             if (wished == null) wished = new List<int>();
             Scribe_Values.Look(ref moonRose, "osMoonRose", false);

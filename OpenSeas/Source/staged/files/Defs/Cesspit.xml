@@ -1797,6 +1797,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_HadADance</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>had a dance</label>
+        <description>There was a band somewhere in that drowned ballroom, and the chandeliers were swaying, and I had a dance. My feet still think they're on the parquet.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_DancedTogether</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>danced together</label>
+        <description>We danced under the chandeliers in a drowned ballroom, the two of us, in diving gear, to a band nobody could see. We were terrible. It was wonderful.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SmallSun</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9523,6 +9547,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WaltzCrab</defName>
+    <label>waltz crab</label>
+    <description>A crimson crab with big gold spots like polka dots on a party dress, that waltzes on the drowned ballroom's parquet by day in threes, one-two-three, one-two-three, sideways, as a crab would, and never treads on anyone's toes because it has so many of its own.\n\nFound nowhere but the cesspit. Sweet and light on its feet. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaltzCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChandelierJelly</defName>
+    <label>chandelier jelly</label>
+    <description>A clear jelly hung with bright trailing threads like the drops of cut glass on a chandelier, that hangs quite still under the drowned ballroom's chandeliers by day, so that nobody is quite sure which drops are glass and which are jelly.\n\nFound nowhere but the cesspit. Cool and clear; tastes like the tinkle of glass. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChandelierJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SequinFish</defName>
+    <label>sequin fish</label>
+    <description>A little silver fish spotted all over with bright round scales that catch the light like sequins on a gown, that swims in sparkling turns about the drowned ballroom by day, always in time to music nobody else can hear.\n\nFound nowhere but the cesspit. Bright and mild; mind the sequins. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SequinFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TangoSquid</defName>
+    <label>tango squid</label>
+    <description>A deep red squid with dark arms, that comes out onto the drowned ballroom's floor at night and dances the tango with whoever is there, very close, very serious, with a rose it does not have.\n\nFound nowhere but the cesspit. Rich and smoky; very serious. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TangoSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MaskCuttle</defName>
+    <label>masquerade cuttle</label>
+    <description>A gold cuttlefish with dark bands across it like a masquerade mask, that drifts about the drowned ballroom at night and is never the same cuttle twice, or always the same one; nobody can say, and that is rather the point.\n\nFound nowhere but the cesspit. Sweet, with a hint of something hidden. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MaskCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CutInShark</defName>
+    <label>cutting-in shark</label>
+    <description>A shark black above and white below like a tailcoat and shirtfront, that glides across the drowned ballroom at night and cuts in on any pair that is dancing, and takes one of them away, and the other is left standing alone on the floor.\n\nFound nowhere but the cesspit. Dark and strong; may I cut in? Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CutInShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WallflowerWhale</defName>
+    <label>wallflower whale</label>
+    <description>A vast pale lilac whale, freckled all over, that very rarely comes to the drowned ballroom and sits by the wall all night, quite still, looking at the dancing, and nobody ever asks it to dance.\n\nFound nowhere but the cesspit. Soft and rich; tastes of the last dance. Found nowhere but the drowned ballroom, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WallflowerWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -13649,6 +13757,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 770: the drowned ballroom's chandelier (PitBallroom) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Chandelier</defName>
+    <label>chandelier</label>
+    <description>A great chandelier come down from the drowned ballroom's ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.\n\nA diver who stands under it a moment has a dance.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Chandelier</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,230,180,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
   <!-- round 760: the drowned planetarium's star projector (PitPlanetarium) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_StarProjector</defName>
@@ -14574,4 +14699,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
 
+  <!-- round 770: the drowned ballroom, a stratum below the unbottom (PitBallroom) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Ballroom</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitParquet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Chandelier</feature>
+      <features>7</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Ballroom</defName>
+    <label>the drowned ballroom</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>11</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Ballroom</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

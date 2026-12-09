@@ -1081,6 +1081,33 @@ def _feature(kind, rnd):
         for k in range(10):                                                                                      # stars thrown
             sx, sy = rnd.randint(10, 190), rnd.randint(6, 50)
             d.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(240, 240, 255, 220))
+    elif kind == 'Chandelier':
+        # round 770: a ballroom chandelier from the side: a chain coming down from the top, a brass stem, two tiers of
+        # curved brass arms each with a little flame, and cut-glass drops hanging from every arm, with a glow about it
+        cx = 100 + rnd.randint(-6, 6)
+        brass = rnd.choice([(196, 156, 70), (182, 140, 60), (210, 170, 84)])
+        glow = Image.new('RGBA', (200, 200), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+        for r in range(70, 10, -6):
+            gd.ellipse([cx - r, 96 - r, cx + r, 96 + r], fill=(255, 230, 170, 10))
+        im.alpha_composite(glow); d = ImageDraw.Draw(im)
+        for y in range(0, 40, 8):                                                                          # the chain
+            d.ellipse([cx - 4, y, cx + 4, y + 10], outline=OUTLINE, width=3)
+        d.rectangle([cx - 5, 38, cx + 5, 150], fill=brass + (255,), outline=OUTLINE, width=3)                 # the stem
+        d.ellipse([cx - 14, 140, cx + 14, 162], fill=brass + (255,), outline=OUTLINE, width=3)                # the boss
+        for (ty, span) in ((76, 46), (118, 74)):                                                          # two tiers
+            d.arc([cx - span, ty - 22, cx + span, ty + 22], 0, 180, fill=OUTLINE, width=9)
+            d.arc([cx - span, ty - 22, cx + span, ty + 22], 0, 180, fill=brass + (255,), width=5)
+            for k in range(-2, 3):
+                ax = cx + k * span // 2
+                ay = ty + (22 if k == 0 else (19 if abs(k) == 1 else 0))
+                d.rectangle([ax - 4, ay - 14, ax + 4, ay - 2], fill=(250, 246, 232, 255), outline=OUTLINE, width=2)   # candle
+                d.ellipse([ax - 4, ay - 24, ax + 4, ay - 12], fill=(255, 214, 110, 255))                      # flame
+                for j in range(rnd.randint(2, 3)):                                                        # drops
+                    dx = ax + rnd.randint(-6, 6); dy = ay + 4 + j * 2
+                    ln = rnd.randint(10, 22)
+                    d.line([(dx, dy), (dx, dy + ln)], fill=(230, 236, 244, 200), width=1)
+                    d.polygon([(dx, dy + ln), (dx - 4, dy + ln + 6), (dx, dy + ln + 13), (dx + 4, dy + ln + 6)], fill=(236, 244, 255, 235), outline=(120, 140, 170, 255))
+        d.polygon([(cx, 162), (cx - 7, 172), (cx, 188), (cx + 7, 172)], fill=(236, 244, 255, 240), outline=OUTLINE)    # the last drop
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2676,7 +2703,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier']
 
 def features():
     import os

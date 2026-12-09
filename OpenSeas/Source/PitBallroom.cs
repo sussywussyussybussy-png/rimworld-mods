@@ -1,0 +1,132 @@
+// THE DROWNED BALLROOM (round 770), a stratum below the unbottom. A great sprung floor of herringbone parquet gone dark
+// and swollen (OS_PitParquet), gilt mirrors and little gold chairs down the walls, and the chandeliers
+// (OS_PitFeature_Chandelier), still lit somehow, swaying in the slow water as if the room were still turning under them.
+// By day waltz crabs go one-two-three across the floor, chandelier jellies hang among the drops and sequin fish turn in
+// time to music nobody else can hear; at night tango squid come out, masquerade cuttles drift about never the same
+// twice, and the cutting-in shark, in tailcoat black and shirtfront white, hunts. Very rarely the wallflower whale sits
+// by the wall all night and nobody asks it to dance.
+//  - THE DANCE CARD (round 770). A diver who stands under a chandelier (within Reach) StepLooks looks has their dance,
+//    once a dive each (danced). The band strikes up one of Dances (one not yet on the colony's dance card, if there is
+//    one; PitLog.danceCard keeps those danced, ever). Their partner is another diver under a chandelier who has not
+//    danced yet, if there is one: they dance it together, and both are "danced together" (+5). Otherwise it is one of
+//    the ballroom's dancers that is about (a waltz crab, a sequin fish, a tango squid, a masquerade cuttle), or, with
+//    nobody, they dance it alone, which is allowed in a drowned ballroom; "had a dance" (+3) either way.
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitBallroom
+    {
+        public const string Key = "Ballroom", ChandelierDef = "OS_PitFeature_Chandelier", Parquet = "OS_PitParquet", WhaleDef = "Fish_Pit_WallflowerWhale";
+        public const float Reach = 1.9f;
+        public const int StepLooks = 2;
+
+        // The dances of the drowned ballroom: a name, and how it goes.
+        public static readonly string[] Dances =
+        {
+            "the Drowned Waltz|one-two-three, very slowly, round and round, the way the water goes",
+            "the Slow Barnacle|you find a spot and you stay on it, swaying, for as long as the tune lasts",
+            "the Lobster Quadrille|four couples, all sideways, and nobody is ever sure who is leading",
+            "the Sinking Foxtrot|slow, slow, quick-quick, down; each bar a little lower than the last",
+            "the Undertow|it pulls you out to the middle of the floor and will not let you back to the wall",
+            "the Lantern Gavotte|a stately one, holding a light up between you, that must not go out",
+            "the Last Bell Polka|very fast, all the way round the room, before the bell for the last boat",
+            "the Kelp Reel|lines facing lines, and everyone tangled by the end of it, laughing",
+            "the Pearl Minuet|tiny steps and deep bows, as if the floor might crack",
+            "the Tidewater Two-Step|two steps in, two steps out, and nobody knows which is which",
+            "the Mirror Tango|you dance with your own reflection in the gilt mirrors, and it leads",
+            "the Lost Glove Galop|a gallop up the room and back, looking for a glove dropped in the first figure",
+            "the Ninth Hour Mazurka|played only once, when the chandeliers dim, and nobody remembers learning it",
+            "the Whalesong Schottische|hop, hop, and a long low turn, slow as a whale",
+            "the Grand March of the Drowned|everyone, two by two, round the whole floor, under every chandelier",
+            "the Wallflower's Waltz|for the ones by the wall; the band plays it very softly, and nobody watches",
+        };
+
+        public static string Name(string d) { int i = d.IndexOf('|'); return i < 0 ? d : d.Substring(0, i); }
+        public static string How(string d) { int i = d.IndexOf('|'); return i < 0 ? "" : d.Substring(i + 1); }
+
+        static readonly string[] Partners = { "Fish_Pit_WaltzCrab", "Fish_Pit_SequinFish", "Fish_Pit_TangoSquid", "Fish_Pit_MaskCuttle" };
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChandelierDef);
+            if (def == null) return;
+            List<Thing> chandeliers = map.listerThings.ThingsOfDef(def);
+            if (chandeliers.Count == 0) return;
+            var ready = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.danced.Contains(p.thingIDNumber)) continue;
+                Thing ch = Near(chandeliers, p.Position, Reach);
+                if (ch == null) { mem.danceNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.danceNear.TryGetValue(p.thingIDNumber, out n);
+                mem.danceNear[p.thingIDNumber] = ++n;
+                if (n < StepLooks) { MoteMaker.ThrowText(ch.DrawPos, map, "*tinkle*", 2f); continue; }
+                ready.Add(p);
+            }
+            while (ready.Count > 0)
+            {
+                Pawn p = ready[0];
+                ready.RemoveAt(0);
+                Pawn with = null;
+                for (int i = 0; i < ready.Count; i++)
+                    if (ready[i] != p) { with = ready[i]; ready.RemoveAt(i); break; }
+                Dance(p, with, map, mem);
+            }
+        }
+
+        static void Dance(Pawn p, Pawn with, Map map, PitMapMemory mem)
+        {
+            mem.danceNear.Remove(p.thingIDNumber);
+            mem.danced.Add(p.thingIDNumber);
+            if (with != null) { mem.danceNear.Remove(with.thingIDNumber); mem.danced.Add(with.thingIDNumber); }
+            PitLog log = PitLog.Get;
+            var fresh = new List<string>();
+            for (int i = 0; i < Dances.Length; i++)
+                if (log == null || !log.danceCard.Contains(Name(Dances[i]))) fresh.Add(Dances[i]);
+            string d = fresh.Count > 0 ? fresh.RandomElement() : Dances[Rand.Range(0, Dances.Length)];
+            bool isNew = log != null && !log.danceCard.Contains(Name(d));
+            if (isNew) log.danceCard.Add(Name(d));
+            string partner;
+            if (with != null)
+            {
+                partner = with.LabelShort;
+                PitThoughts.Give(p, "OS_PitThought_DancedTogether");
+                PitThoughts.Give(with, "OS_PitThought_DancedTogether");
+                MoteMaker.ThrowText(with.DrawPos, map, "*" + Name(d) + "*", 4f);
+            }
+            else
+            {
+                Pawn fish = null;
+                var order = new List<string>(Partners);
+                order.Shuffle();
+                foreach (string k in order)
+                {
+                    List<Pawn> found = PitLido.Alive(map, k);
+                    if (found.Count > 0) { fish = found.RandomElement(); break; }
+                }
+                partner = fish != null ? Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.def.label) : null;
+                PitThoughts.Give(p, "OS_PitThought_HadADance");
+            }
+            MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(d) + "*", 4f);
+            int n = log != null ? log.danceCard.Count : 0;
+            string who = with != null ? p.LabelShort + " and " + partner + " have danced" : partner != null ? p.LabelShort + " has danced with " + partner : p.LabelShort + " has danced, alone, which is allowed in a drowned ballroom,";
+            Messages.Message(who + " under the chandeliers of the drowned ballroom, and the band, wherever it is, played " + Name(d) + ": " + How(d) + "." + (isNew ? " The colony's dance card has " + n + " of the ballroom's " + Dances.Length + " dances on it." : " It is on the colony's dance card already."), new LookTargets(p), isNew ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

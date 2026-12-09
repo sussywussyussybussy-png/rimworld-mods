@@ -1763,6 +1763,16 @@ BLACKOUT_SHARK = dict(skin=C('0c0c10'), belly=C('1a1a22'), tips=C('e8ecff'))
 CRATER_WHALE = dict(skin=C('d8d8d4'), belly=C('ecece8'), mottle=C('9a9a96'))
 SCALE['Fish_Pit_CraterWhale'] = 0.6
 
+# ---- the drowned ballroom (round 770)
+WALTZ_CRAB = dict(shell=C('9a1a2a'), leg=C('7a1420'), knobbed=False, mottle=C('e0b850'))
+CHANDELIER_JELLY = dict(bell=C('e8f0f8', 150), thread=C('fffef0', 230), arm=C('d8e4f0', 160), canal=C('ffffff', 220), gonad=C('f8f0c8', 200), core=C('ffffff', 240))
+SEQUIN_FISH = dict(skin=C('a8b0bc'), belly=C('e8ecf0'), fin=C('c8ccd8'), spots=C('fff8d8'))
+TANGO_SQUID = dict(mantle=C('8a1020'), arm=C('3a0a12'), eye=C('f0e0a0'))
+MASK_CUTTLE = dict(body=C('c8a040'), band=C('1e1a24'), fin=C('e8d090', 220))
+CUT_IN_SHARK = dict(skin=C('121216'), belly=C('f4f4f0'), tips=C('f4f4f0'))
+WALLFLOWER_WHALE = dict(skin=C('c8b4d8'), belly=C('ece4f4'), mottle=C('a890c0'))
+SCALE['Fish_Pit_WallflowerWhale'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2147,6 +2157,13 @@ ALL = {
     'Fish_Pit_MeteorEel': (lambda p: rimeserpent(p, False, **METEOR_EEL), lambda p: rimeserpent(p, True, **METEOR_EEL)),
     'Fish_Pit_BlackoutShark': (lambda p: shark_top(p, **BLACKOUT_SHARK), lambda p: shark_side(p, **BLACKOUT_SHARK)),
     'Fish_Pit_CraterWhale': (lambda p: mourningwhale_top(p, **CRATER_WHALE), lambda p: mourningwhale_side(p, **CRATER_WHALE)),
+    'Fish_Pit_WaltzCrab': (lambda p: coralback_top(p, **WALTZ_CRAB), None),
+    'Fish_Pit_ChandelierJelly': (lambda p: lanternjelly_top(p, **CHANDELIER_JELLY), lambda p: lanternjelly_side(p, **CHANDELIER_JELLY)),
+    'Fish_Pit_SequinFish': (lambda p: bonyfish_top(p, **SEQUIN_FISH), lambda p: bonyfish_side(p, **SEQUIN_FISH)),
+    'Fish_Pit_TangoSquid': (lambda p: squid_top(p, **TANGO_SQUID), lambda p: squid_side(p, **TANGO_SQUID)),
+    'Fish_Pit_MaskCuttle': (lambda p: cuttle_top(p, **MASK_CUTTLE), lambda p: cuttle_side(p, **MASK_CUTTLE)),
+    'Fish_Pit_CutInShark': (lambda p: shark_top(p, **CUT_IN_SHARK), lambda p: shark_side(p, **CUT_IN_SHARK)),
+    'Fish_Pit_WallflowerWhale': (lambda p: mourningwhale_top(p, **WALLFLOWER_WHALE), lambda p: mourningwhale_side(p, **WALLFLOWER_WHALE)),
 }
 
 def render(name):

@@ -158,9 +158,10 @@ What it means for the build:
     ~~**The drowned department store**~~ (750, built, `PitStore.cs`: escalators that still run, down only, a voice
     calling the floors, the lift, the grotto seal's presents; finished in 759 with the closing-down sale and the till).
     ~~**The drowned planetarium**~~ (760, built, `PitPlanetarium.cs`: the projectors throw the constellations of a
-    sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). Next, in this order: **the drowned ballroom** (770: chandeliers
-    swaying in the current, a band of fish on a stage, pairs of fish dancing, a dance card filled in by whoever a diver
-    dances with), and **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
+    **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
+    has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
+    to dance, the cutting-in shark, a finale). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -748,6 +749,10 @@ What it means for the build:
 - For the ballroom: a dance card item that fills with the names of the creatures a diver has danced with, and a waltzing ray that will only dance with a diver who has a card
 - For the ballroom: chandeliers that fall at midnight, one a dive, and a diver under one has to be quick
 - For the ballroom: a band of fish whose tune changes with the season, and the hunters only hunt during the fast numbers
+- For the ballroom: the cutting-in shark cuts in on two divers who are dancing and carries one off to the far side of the floor
+- For the ballroom: asking the wallflower whale to dance, and what it gives a diver who does
+- For the ballroom: masquerade masks from masquerade cuttles, and a masked diver is not known to the hunters
+- For the ballroom: the last waltz, when all sixteen dances are on the card
 
 ## Done
 
@@ -2076,3 +2081,8 @@ The sun: a diver who stands still in the drowned planetarium with two or more or
 The twenty-fifth constellation, the end of the drowned planetarium: every look up at the dome is now counted for the colonist who looked. When the colony has seen all 24 constellations of the sky that never was (by the projectors or the seven o'clock show), the dome goes dark and the projectors draw a new one, in the shape of the colonist who looked up most, and the voice names it after them (a letter).
 Every colonist is "a constellation of our own" (+5 for six days), and that colonist "I am in the sky" (+10 for ten days). The celestial globe's inspection shows the twenty-fifth, and a sushi bar by the globe gets +0.05 more and a line about finding them on it.
 The planetarium is struck as built in Cesspit.md. Next is the drowned ballroom at 770.
+
+### Round 770, the drowned ballroom and the dance card
+The drowned ballroom (`PitBallroom.cs`), a new stratum below the unbottom: herringbone parquet (`OS_PitParquet`), gilt mirrors in the description, and chandeliers (`OS_PitFeature_Chandelier`, glowing warm, new art) swaying in the water.
+The dance card: a diver who stands under a chandelier a moment has their dance, once a dive. Two divers under chandeliers at once dance together ("danced together", +5 for two days); otherwise the partner is a waltz crab, sequin fish, tango squid or masquerade cuttle that is about, or nobody, which is allowed ("had a dance", +3). One of 16 dances is played (one not yet danced, if there is one), and PitLog.danceCard keeps the colony's dance card.
+Seven creatures: waltz crab, chandelier jelly, sequin fish by day; tango squid, masquerade cuttle, cutting-in shark (hunter) by night; the wallflower whale, rare. ErrorOnce 81224153 for the ballroom's tick.
