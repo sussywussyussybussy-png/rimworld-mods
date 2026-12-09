@@ -21133,6 +21133,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_MillDinner</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the miller's dinner</label>
+        <description>At one o'clock the stones in the drowned watermill stopped, and there was bread and cheese in a cloth on a sack, and an onion, left out for whoever was working. We sat on the sacks and ate it. The best dinner there is is the one somebody left out for you.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Ground</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

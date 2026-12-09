@@ -32,6 +32,11 @@
 //    near it goes in like water through a sluice: the diver is dragged in to SluiceTo cells from it. Unless they are in
 //    the race (OS_PitInTheRace, from a millrace eel, round 1032): then they swim against it and stay where they were.
 //    sluicedAt. ErrorOnce 81224297.
+//  - The miller's dinner hour (round 1036). At DinnerHour, once a dive (millDinner), if any diver is within DinnerReach
+//    of the millstones, the stones stop, and every diver there sits down on a sack to bread and cheese the miller left
+//    in a cloth: DinnerFood food, DinnerRest rest, and OS_PitThought_MillDinner (+3). One diver is enough, unlike the
+//    boatyard's launching party. For the hour, the sluice is shut: every sluice shark on the layer counts as having just
+//    opened (sluicedAt), so none can pull for SluiceCool. No new ErrorOnce.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -56,6 +61,8 @@ namespace OpenSeas
         public const string SluiceDef = "Fish_Pit_SluiceShark";
         public const float SluiceMin = 3f, SluicePull = 7f, SluiceTo = 2f;
         public const int SluiceCool = 2500;
+        public const int DinnerHour = 13;
+        public const float DinnerReach = 6f, DinnerFood = 0.3f, DinnerRest = 0.1f;
 
         // "whose grain|what it was for"
         public static readonly string[] Sacks = {
@@ -95,6 +102,7 @@ namespace OpenSeas
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
             if (stones.Count == 0) return;
             CrabTurns(map, mem, stones);
+            if (!mem.millDinner && GenLocalDate.HourOfDay(map) == DinnerHour) Dinner(map, mem, stones);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.groundBy.Contains(p.thingIDNumber)) continue;
@@ -108,6 +116,31 @@ namespace OpenSeas
                 mem.groundBy.Add(p.thingIDNumber);
                 Grind(p, t, map, null);
             }
+        }
+
+        // ---------------------------------------------------------------- the miller's dinner hour (round 1036)
+        static void Dinner(Map map, PitMapMemory mem, List<Thing> stones)
+        {
+            var guests = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(stones, p.Position, DinnerReach) != null) guests.Add(p);
+            if (guests.Count == 0) return;
+            mem.millDinner = true;
+            var names = new List<string>();
+            foreach (Pawn p in guests)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += p.needs.food.MaxLevel * DinnerFood;
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += DinnerRest;
+                PitThoughts.Give(p, "OS_PitThought_MillDinner");
+                MoteMaker.ThrowText(p.DrawPos, map, "*bread and cheese*", 3f);
+            }
+            int now = Find.TickManager.TicksGame;
+            List<Pawn> sharks = PitLido.Alive(map, SluiceDef);
+            for (int k = 0; k < sharks.Count; k++) mem.sluicedAt[sharks[k].thingIDNumber] = now;
+            Thing at = Near(stones, guests[0].Position, DinnerReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*the stones stop*", 5f);
+            Messages.Message("One o'clock at the drowned watermill, the miller's dinner hour, and the stones slowed and stopped. " + names.ToCommaList(true) + (guests.Count == 1 ? " was" : " were") + " by them, and on a sack by the hopper there was a cloth with bread and cheese in it, and an onion, left out for whoever was working, so they sat down on the sacks and had their dinner. And for the hour, the sluice was shut: no sluice shark can pull anyone in until it has gone round again.", new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the crab turns the stone (round 1033)
