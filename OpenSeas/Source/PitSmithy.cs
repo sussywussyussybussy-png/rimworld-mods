@@ -14,6 +14,11 @@
 //    OS_PitLucky for a long while. The first time anything would start hunting them on any layer of the cesspit while
 //    they have it, it does not, and the luck is used up (Lucky, a per-pair skip in PitHunt that removes the hediff).
 //    Unlike the ballroom's mask, which works once on each hunter, this is one escape, carried. ErrorOnce 81224310.
+//  - Ring (round 1052). By day a diver who comes within RingReach of an anvil crab, once a dive each (rungBy), taps it,
+//    and it rings, and things answer. Every anvil on the layer rings back (a mote on each), so they can hear where the
+//    work is; and every farrier shark alive on the layer answers too, with a clang from wherever it is lying up, so they
+//    can hear where the danger is. The message looks at the nearest anvil they have not yet worked at if there is one,
+//    else at the nearest farrier shark. It tells, it does not move anything. ErrorOnce 81224311.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -28,6 +33,8 @@ namespace OpenSeas
         public const int JobLooks = 2;
         public const string LuckDef = "Fish_Pit_HorseshoeSnail", LuckyDef = "OS_PitLucky";
         public const float LuckReach = 1.9f;
+        public const string RingDef = "Fish_Pit_AnvilCrab", SharkDef = "Fish_Pit_FarrierShark";
+        public const float RingReach = 1.9f;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -59,6 +66,11 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             if (!PitBiomes.NightNow()) Luck(map, mem);
+            if (!PitBiomes.NightNow())
+            {
+                try { Ring(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Ring: " + e, 81224311); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(AnvilDef);
             if (def == null) return;
             List<Thing> anvils = map.listerThings.ThingsOfDef(def);
@@ -96,6 +108,50 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Luck: " + e, 81224310); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*the right way up*", 4f);
                 Messages.Message(p.LabelShort + " found a horseshoe snail climbing the door of the drowned smithy the right way up, the way a horseshoe is hung so the luck does not run out of it, and touched its shell for luck, the way the smith's customers touched the shoe over the door. The next time something down here goes to hunt them, it will not.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the ring (round 1052)
+        static void Ring(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.rungBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, RingDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, RingReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.rungBy.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(c.DrawPos, map, "*tinggg*", 5f);
+                Thing look = null; float best = 999999f; int rang = 0;
+                ThingDef ad = DefDatabase<ThingDef>.GetNamedSilentFail(AnvilDef);
+                if (ad != null)
+                {
+                    List<Thing> anvils = map.listerThings.ThingsOfDef(ad);
+                    bool worked = mem.smithedBy.Contains(p.thingIDNumber);
+                    for (int i = 0; i < anvils.Count; i++)
+                    {
+                        rang++;
+                        MoteMaker.ThrowText(anvils[i].DrawPos, map, "*ting*", 5f);
+                        float dd = anvils[i].Position.DistanceToSquared(p.Position);
+                        if (!worked && dd < best) { best = dd; look = anvils[i]; }
+                    }
+                }
+                List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+                Pawn near = null; float bs = 999999f;
+                for (int i = 0; i < sharks.Count; i++)
+                {
+                    MoteMaker.ThrowText(sharks[i].DrawPos, map, "*clang*", 5f);
+                    float dd = sharks[i].Position.DistanceToSquared(p.Position);
+                    if (dd < bs) { bs = dd; near = sharks[i]; }
+                }
+                if (look == null) look = near;
+                string s = p.LabelShort + " tapped the shell of an anvil crab in the drowned smithy, and it rang, a long clear note like a hammer on a cold anvil, and things answered it.";
+                if (rang > 0) s += " " + (rang == 1 ? "The anvil rang back" : "Every anvil on the layer rang back, " + rang + " of them,") + " where the work is waiting" + (mem.smithedBy.Contains(p.thingIDNumber) ? "." : ", and " + p.LabelShort + " can go and find a job there.");
+                if (sharks.Count > 0) s += " And from somewhere out in the dark " + (sharks.Count == 1 ? "a farrier shark" : sharks.Count + " farrier sharks") + " answered too, with a clang like a shoe going on, from where " + (sharks.Count == 1 ? "it is" : "they are") + " lying up.";
+                else s += " Nothing with teeth answered. The smithy is quiet.";
+                Messages.Message(s, look != null ? new LookTargets(look) : new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
