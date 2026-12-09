@@ -21038,6 +21038,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1020: the drowned boatyard (PitBoatyard) -->
+  <HediffDef>
+    <defName>OS_PitTarred</defName>
+    <label>stuck in pitch</label>
+    <description>Warm pitch from a tar snail in the drowned boatyard has got onto this one's fins and belly and holds on. It drags itself along, slow and sticky. It will wear off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.25, 0.2)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1500~1500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Slipway</defName>
     <label>drowned slipway</label>

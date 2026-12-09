@@ -13,6 +13,10 @@
 //    SailThreat, once a dive each diver (sailedBy): the jelly fills like a sail and carries them off before the
 //    current, SailMin to SailMax cells, to the standable cell (of those sampled) furthest from the hunter. The opposite
 //    of the motor garage's tow. ErrorOnce 81224285.
+//  - Pitch (round 1022). A tar snail leaves warm pitch wherever it creeps. Anything hunting that comes within
+//    PitchReach of a tar snail gets it on its fins and belly and is stuck in it: OS_PitTarred for a while (moving much
+//    slower), and not again until it has worn off (the hediff is the cooldown). Unlike the garage's oil, which knocks a
+//    hunter down for a moment, the pitch holds on. The first of a dive gets a message (pitchStuck). ErrorOnce 81224286.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -28,6 +32,8 @@ namespace OpenSeas
         public const string SailDef = "Fish_Pit_SailJelly";
         public const float SailReach = 2f, SailThreat = 8f;
         public const int SailMin = 6, SailMax = 10;
+        public const string TarDef = "Fish_Pit_TarSnail", TarredDef = "OS_PitTarred";
+        public const float PitchReach = 1.9f;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -60,6 +66,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             UnderSail(map, mem);
+            Pitch(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SlipDef);
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
@@ -76,6 +83,30 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- pitch (round 1022)
+        static void Pitch(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TarredDef);
+            if (hd == null) return;
+            List<Pawn> snails = PitLido.Alive(map, TarDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn h in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(h) || h.Downed || h.health == null || h.health.hediffSet.HasHediff(hd)) continue;
+                bool near = false;
+                for (int i = 0; i < snails.Count; i++) if (snails[i] != h && snails[i].Position.InHorDistOf(h.Position, PitchReach)) { near = true; break; }
+                if (!near) continue;
+                try { h.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Pitch: " + e, 81224286); } catch { } }
+                MoteMaker.ThrowText(h.DrawPos, map, "*stuck in the pitch*", 3f);
+                if (!mem.pitchStuck)
+                {
+                    mem.pitchStuck = true;
+                    Messages.Message("The " + h.LabelShort + " went over the planking of the drowned boatyard where a tar snail had been, and the warm pitch it leaves took hold of its fins and its belly, and it is dragging itself along now, slow and sticky, like a boat on a dry slip.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                }
             }
         }
 
