@@ -28,6 +28,9 @@
 //  - A CONE FOR THE SHARK (round 875). When the knickerbocker shark would turn on a diver carrying a cone
 //    (OS_PitIceCream), it takes the cone instead, the whole of it, and leaves that diver be for ConeTicks
 //    (sharkFedUntil); PitParlour.ConedOff, per pair, in PitHunt. A diver with no cone left is fair game.
+//  - THE WAFER'S CHOICE (round 876). By day a diver who has had their scoop from the counter this dive and comes
+//    within WaferReach of a wafer jelly, once a dive (wafered), is shown a second: the jelly stands itself up in a
+//    tub, a flavour nobody has tasted if there is one, and the scoop follows it (Scoop with byWafer).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,6 +57,8 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_ScoopCuttle";
         public const float SmoothReach = 2f, SmoothHeal = 6f;
         public const int ConeTicks = 15000;
+        public const string JellyDef = "Fish_Pit_WaferJelly";
+        public const float WaferReach = 2f;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -88,6 +93,7 @@ namespace OpenSeas
             Sprinkles(map, mem);
             if (!mem.sundaeShared) Sundae(map, mem);
             SmoothOver(map, mem);
+            Wafer(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -103,7 +109,24 @@ namespace OpenSeas
                 if (n < CounterLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*which one?*", 3f); continue; }
                 mem.tubNear.Remove(p.thingIDNumber);
                 mem.scoopFor.Add(p.thingIDNumber);
-                Scoop(p, c, map);
+                Scoop(p, c, map, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the wafer's choice (round 876)
+        static void Wafer(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !mem.scoopFor.Contains(p.thingIDNumber) || mem.wafered.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, WaferReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.wafered.Add(p.thingIDNumber);
+                Scoop(p, j, map, true);
             }
         }
 
@@ -116,7 +139,7 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Flavours.Length);
         }
 
-        static void Scoop(Pawn p, Thing counter, Map map)
+        static void Scoop(Pawn p, Thing counter, Map map, bool byWafer)
         {
             int i = Pick();
             PitLog log = PitLog.Get;
@@ -130,7 +153,10 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_NewFlavour");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Flavour(i) + "*", 4f);
-            Messages.Message(p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for. The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            string how = byWafer
+                ? "A wafer jelly drifted down beside " + p.LabelShort + " in the drowned ice-cream parlour and stood itself up in one of the tubs, like a wafer in a cone, and stayed there, glowing, until the scoop lifted itself out of its jug and followed it, and a second cone came across the counter."
+                : p.LabelShort + " waited at the counter of the drowned ice-cream parlour, and after a while the scoop lifted itself out of its jug and went into a tub, and a cone came across the counter, a colour nobody has a name for.";
+            Messages.Message(how + " The little card in the tub said " + Flavour(i) + ". It tasted of " + Taste(i) + ". It did not melt." + (isNew ? " (" + log.flavoursTasted.Count + " of " + Flavours.Length + " flavours.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- smoothed over (round 874)

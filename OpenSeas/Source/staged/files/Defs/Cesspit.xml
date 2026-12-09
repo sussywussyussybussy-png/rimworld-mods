@@ -11110,7 +11110,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaferJelly</defName>
     <label>wafer jelly</label>
-    <description>A round pale gold jelly the colour of a wafer cone, with a soft light at its heart, that drifts about the drowned ice-cream parlour's counter by day and stands itself up in the tubs.\n\nFound nowhere but the cesspit. Light and crisp; it tastes faintly of vanilla. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <description>A round pale gold jelly the colour of a wafer cone, with a soft light at its heart, that drifts about the drowned ice-cream parlour's counter by day and stands itself up in the tubs. A diver who has had a scoop already may be shown a second by it: the scoop follows the wafer.\n\nFound nowhere but the cesspit. Light and crisp; it tastes faintly of vanilla. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaferJelly</texPath>
     </graphicData>
