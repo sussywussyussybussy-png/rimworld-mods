@@ -53,6 +53,7 @@ namespace OpenSeas
         public int stairSteps;
         public List<string> socksOdd = new List<string>();                          // odd socks from the drowned launderette, waiting for their pair (round 780)
         public List<string> socksPaired = new List<string>();                       // socks paired at last
+        public bool schoolReport;                                                    // the school report has come home (round 794)
         public int goldStars;                                                        // right answers on the drowned school's blackboards (round 790)
         public List<string> lessonsLearned = new List<string>();                     // questions the colony has answered right, ever
         public bool allPaired;                                                       // every sock of the launderette paired: the last basket (round 789)
@@ -146,6 +147,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref sockDrawer, "osPitLogSockDrawer", false);
             Scribe_Values.Look(ref allPaired, "osPitLogAllPaired", false);
             Scribe_Values.Look(ref goldStars, "osPitLogGoldStars", 0);
+            Scribe_Values.Look(ref schoolReport, "osPitLogSchoolReport", false);
             Scribe_Collections.Look(ref lessonsLearned, "osPitLogLessonsLearned", LookMode.Value);
             if (lessonsLearned == null) lessonsLearned = new List<string>();
             Scribe_Collections.Look(ref socksOdd, "osPitLogSocksOdd", LookMode.Value);

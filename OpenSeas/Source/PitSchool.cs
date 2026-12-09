@@ -23,6 +23,11 @@
 //    layer, a hunter that sees a diver within Crossing cells of the whale does not start after them (PitSchool.SeenAcross,
 //    a per-pair skip in PitHunt): the whale holds up its fin like a lollipop sign ("*STOP*"). The first time each diver
 //    is seen across (crossed), they have "seen across" (OS_PitThought_SeenAcross, +2).
+//  - THE SCHOOL REPORT (round 794). The colony's ReportStars-th gold star brings a school report home (PitLog.
+//    schoolReport; OS_PitSchoolReport, Building_PitSchoolReport, given minified to the diver, with a letter). Its
+//    inspect string reads the colony's gold stars, lessons learned out of sixteen, and a teacher's remark. Every
+//    morning at ReportHour everyone in its room reads it: OS_PitThought_SchoolReport, "could do better" (+1), "a credit
+//    to the colony" (+2, from ReportCredit stars) or "top of the class" (+4, every lesson learned). ErrorOnce 81224163.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -31,6 +36,50 @@ using Verse;
 
 namespace OpenSeas
 {
+    // The school report at home (round 794).
+    public class Building_PitSchoolReport : Building
+    {
+        public const int ReportHour = 8, ReportCredit = 8;
+        int lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osReportDay", -1);
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            if (log == null) return s;
+            string add = "Gold stars: " + log.goldStars + "\nLessons learned: " + log.lessonsLearned.Count + " of " + PitSchool.Questions.Length + "\nTeacher's remark: \"" + PitSchool.Remark(log.goldStars, log.lessonsLearned.Count) + "\"";
+            return s.NullOrEmpty() ? add : s + "\n" + add;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != ReportHour) return;
+                lastDay = day;
+                PitLog log = PitLog.Get;
+                if (log == null) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                int stage = log.lessonsLearned.Count >= PitSchool.Questions.Length ? 2 : log.goldStars >= ReportCredit ? 1 : 0;
+                int read = 0;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    if (p.GetRoom() == room) { PitThoughts.Give(p, "OS_PitThought_SchoolReport", stage); read++; }
+                if (read > 0) MoteMaker.ThrowText(DrawPos, Map, "*" + PitSchool.Remark(log.goldStars, log.lessonsLearned.Count) + "*", 4f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the school report: " + e, 81224163); }
+        }
+    }
+
     public static class PitSchool
     {
         public const string Key = "School", BoardDef = "OS_PitFeature_Blackboard", Boards = "OS_PitSchoolBoards", WhaleDef = "Fish_Pit_LollipopWhale";
@@ -41,6 +90,8 @@ namespace OpenSeas
         public const int RegisterHour = 9, RegisterDead = 3;
         public const string PencilDef = "Fish_Pit_PencilFish";
         public const float Crossing = 6f;
+        public const string ReportDef = "OS_PitSchoolReport";
+        public const int ReportStars = 3;
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -236,6 +287,7 @@ namespace OpenSeas
                     log.goldStars++;
                     if (!log.lessonsLearned.Contains(Q(q))) log.lessonsLearned.Add(Q(q));
                 }
+                if (log != null && !log.schoolReport && log.goldStars >= ReportStars) GiveReport(p, map, log);
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, RightXp, false);
                 PitThoughts.Give(p, "OS_PitThought_GoldStar");
                 MoteMaker.ThrowText(p.DrawPos, map, "*a gold star*", 4f);
@@ -248,6 +300,27 @@ namespace OpenSeas
                 MoteMaker.ThrowText(board.DrawPos, map, "*squeak, squeak*", 3f);
                 Messages.Message("On the blackboard in the drowned school, in neat round chalk: " + Q(q) + " " + p.LabelShort + " had a go, and got it wrong, and the board rubber rubbed it out by itself and the chalk wrote underneath, very neatly: " + A(q) + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the school report (round 794)
+        static void GiveReport(Pawn p, Map map, PitLog log)
+        {
+            log.schoolReport = true;
+            ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(ReportDef);
+            if (rd == null) return;
+            Thing r = ThingMaker.MakeThing(rd);
+            Thing mini = rd.Minifiable ? MinifyUtility.MakeMinified(r) : r;
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("A school report", "The colony's " + Find.ActiveLanguageWorker.OrdinalNumber(log.goldStars) + " gold star, on the blackboard in the drowned school. And when " + p.LabelShort + " turned round, one of the little desks had its lid up, and inside was a long cream card in a thin black frame, a crest at the top, ruled lines of round handwriting, and the colony's name on it: a school report.\n\n" + p.LabelShort + " has it. At home it reads out how the colony is getting on: its gold stars, the lessons it has learned, and what the teacher thinks. Everyone in its room reads it in the morning.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public static string Remark(int stars, int lessons)
+        {
+            if (lessons >= Questions.Length) return "Top of the class. There is nothing more we can teach you down here. Go home.";
+            if (stars >= 12) return "A pleasure to teach. Must stop answering questions that have not been asked yet.";
+            if (stars >= 8) return "A credit to the colony. Works hard, swims well, rarely late for the register.";
+            if (stars >= 5) return "Shows promise. Must stop looking out of the window at the whale.";
+            return "Could do better. Is easily distracted by things trying to eat them.";
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

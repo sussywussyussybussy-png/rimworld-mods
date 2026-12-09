@@ -1797,6 +1797,28 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SchoolReport</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>could do better</label>
+        <description>I read the school report this morning. "Could do better." Well. At least they think we can.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>a credit to the colony</label>
+        <description>I read the school report this morning. A whole column of gold stars, and the teacher says we're a credit. I don't know who the teacher is. I don't want to know. But I'm pleased.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>top of the class</label>
+        <description>I read the school report this morning. Every lesson learned. Top of the class. "There is nothing more we can teach you down here. Go home." We are home.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SeenAcross</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
@@ -4997,6 +5019,38 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 794: the school report, given with the colony's third gold star (PitSchool, Building_PitSchoolReport); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSchoolReport</defName>
+    <label>school report</label>
+    <description>A long cream card in a thin black frame: a crest at the top, ruled lines of neat round handwriting in blue-black ink, a column of gold stars down one side and a red tick at the bottom. It was inside a desk in the drowned school, with the colony's name on it.\n\nIt keeps count of the colony's gold stars and the lessons it has learned on the blackboards, and what the teacher thinks of it. Every morning everyone in its room reads it, and feels a little better, or much better, depending on the remark.</description>
+    <thingClass>OpenSeas.Building_PitSchoolReport</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSchoolReport</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
 
