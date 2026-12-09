@@ -1719,7 +1719,7 @@
     <stages>
       <li>
         <label>counted the lighthouse steps</label>
-        <description>I followed a stair eel down the drowned lighthouse and counted every step to the lamp. One more than last time. It's always one more. I counted twice.</description>
+        <description>I followed a stair wallcreeper down the drowned lighthouse and counted every step to the lamp. One more than last time. It's always one more. I counted twice.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -9945,8 +9945,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StairEel</defName>
-    <label>stair eel</label>
-    <description>A long white eel banded in red, red and white the whole length of it like the tower of a lighthouse, that winds down the drowned lighthouse's spiral stair by day, round and round, always down. Follow one down and count: there is always one more step than last time.\n\nFound nowhere but the cesspit. Sweet and firm; it unwinds on the plate. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <label>stair wallcreeper</label>
+    <description>A bird the size of a sparrow, soft grey with a black throat and a short dark tail, a long fine bill curved a little down, and broad round wings that are crimson, with black tips spotted white, which it flicks half open at every hop, so that it goes like a little red flame along a wall. Its kind live on cliffs, and climb them, and come down them a flutter at a time; this one goes down the drowned lighthouse's spiral stair by day, step by step, round and round, always down. Follow one down and count: there is always one more step than last time.\n\nFound nowhere but the cesspit. Small and sweet; mostly wing. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StairEel</texPath>
     </graphicData>
@@ -9969,8 +9969,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Wickfish</defName>
-    <label>wick octopus</label>
-    <description>A small dark octopus with two bright eyes and tiny flames of light all along its curling arms, like the wicks of oil lamps, that goes round the drowned lighthouse at night in twos and threes as if lighting the lamps. In fog, a stair with one by it is lit and can be found; butchered, it leaves a wick-light.\n\nFound nowhere but the cesspit. Smoky and sweet, like lamp oil, but nice. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <label>wick firehawk</label>
+    <description>A long-winged hawk, dark brown streaked darker, with a pale grey-brown head, a yellow base to its hooked bill, yellow feet and a long forked tail it twists to steer. Its kind gather where there is a fire, and pick up sticks from it still burning, and carry them off and drop them where the fire has not got to yet, to drive out what they hunt. These go round the drowned lighthouse at night in twos and threes, each with a lit stick in its talons whose tip never burns down, and perch by the stairs, as if lighting the lamps. In fog, a stair with one by it is lit and can be found; butchered, it leaves a wick-light.\n\nFound nowhere but the cesspit. Smoky and lean, like something done over a fire. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wickfish</texPath>
     </graphicData>
@@ -15805,11 +15805,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </comps>
   </ThingDef>
-  <!-- round 737: a wick-light, from a wick octopus (PitKeepsakes, PitLighthouse) -->
+  <!-- round 737: a wick-light, from a wick firehawk (a wick octopus until redesign 83; PitKeepsakes, PitLighthouse) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitWickLight</defName>
     <label>wick-light</label>
-    <description>One of a wick octopus's little lights, the size of a thumb, a flame of warm light on a short curl of dark wick, that does not go out in water and does not burn down. The wick octopuses go round the drowned lighthouse at night lighting the lamps with them.\n\nA diver carrying one can always find the spiral stairs in the lighthouse's fog.</description>
+    <description>The end of a wick firehawk's stick, the length of a thumb, a short curl of charred wood with a flame of warm light at its tip, that does not go out in water and does not burn down. The wick firehawks go round the drowned lighthouse at night lighting the lamps with them.\n\nA diver carrying one can always find the spiral stairs in the lighthouse's fog.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitWickLight</texPath>

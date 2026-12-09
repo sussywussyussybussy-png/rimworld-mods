@@ -1,8 +1,9 @@
 // THE DROWNED LIGHTHOUSE (round 730), a stratum below the unbottom. A lighthouse drowned whole on its rock, red and
 // white bands gone pink and grey, and upside down: its door is at the top, and inside, the spiral stairs
 // (OS_PitFeature_SpiralStair) go down, not up, round and round into the dark, and at the bottom the great lamp is
-// still lit, still turning. By day lens jellies drift in the stairwells, foghorn cods low, and stair eels wind down
-// the steps; at night wick octopuses go round lighting the lamps, beam rays glide over the rocks, and the wrecker
+// still lit, still turning. By day lens jellies drift in the stairwells, foghorn cods low, and stair wallcreepers
+// (stair eels until redesign 83) go down the steps; at night wick firehawks (wick octopuses until redesign 83) go
+// round lighting the lamps, beam rays glide over the rocks, and the wrecker
 // angler swings its false light and hunts. Very rarely the lightkeeper comes up the stair at dusk, an enormous old
 // grouper.
 //  - DOWN TO THE LAMP (round 730). A diver who stands on a spiral stair (within Reach) DownLooks looks goes down to
@@ -33,10 +34,10 @@
 //  - A LIGHTHOUSE AT HOME (round 736). Built from a piece of lens glass, a wrecker's false light and steel: a little
 //    red-and-white lighthouse lamp (OS_PitLighthouseLamp, Building_PitLighthouseLamp). It lights its corner, and at
 //    night, once an hour, its beam goes round: every hostile within Sweep is dazzled for HomeDazzle ticks.
-//  - WICK-LIGHTS (round 737). The wick octopuses go round at night lighting the lamps: in fog, a stair with a wick
-//    octopus by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
-//    octopus leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
-//  - COUNTING THE STEPS (round 738). By day, a diver who keeps beside a stair eel (within Reach + 1) EelLooks looks
+//  - WICK-LIGHTS (round 737). The wick firehawks go round at night lighting the lamps: in fog, a stair with a wick
+//    firehawk by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
+//    firehawk leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
+//  - COUNTING THE STEPS (round 738). By day, a diver who keeps beside a stair wallcreeper (within Reach + 1) EelLooks looks
 //    goes down with it, counting, once a dive (stepsCounted): there are BaseSteps + PitLog.stairSteps steps, one more
 //    than the last time anyone counted, every time. "counted the lighthouse steps" (+2), and the keeper's log notes it.
 //  - RELIEVED OF DUTY (round 739, the finale). When the keeper's log reaches ReliefEntries entries, once ever
@@ -213,7 +214,7 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- wick-lights (round 737)
-        // The wick octopuses light the stairs at night.
+        // The wick firehawks light the stairs at night.
         static List<Pawn> Wicks(Map map)
         {
             var wicks = new List<Pawn>();
@@ -253,7 +254,7 @@ namespace OpenSeas
                 int n;
                 mem.eelNear.TryGetValue(p.thingIDNumber, out n);
                 mem.eelNear[p.thingIDNumber] = ++n;
-                if (n < EelLooks) { MoteMaker.ThrowText(eel.DrawPos, map, "*round and down*", 2f); continue; }
+                if (n < EelLooks) { MoteMaker.ThrowText(eel.DrawPos, map, "*flick*", 2f); continue; }
                 mem.eelNear.Clear();
                 mem.stepsCounted = true;
                 PitLog log = PitLog.Get;
@@ -267,7 +268,7 @@ namespace OpenSeas
                     int h = GenLocalDate.HourOfDay(map);
                     log.keeperLog.Add("Same day, " + (h < 10 ? "0" : "") + h + ":00. " + p.LabelShort + " counted the stair: " + steps + ". I make it " + steps + " too. It was " + (steps - 1) + ".");
                 }
-                Messages.Message(p.LabelShort + " has gone down a spiral stair of the drowned lighthouse behind a stair eel, red and white, round and round, counting: " + steps + " steps to the lamp." + (before > 0 ? " Last time anybody counted, it was " + (steps - 1) + ". It is always one more." : " Somebody should count again next time."), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " has gone down a spiral stair of the drowned lighthouse behind a stair wallcreeper, flicking its red wings at every step, round and round, counting: " + steps + " steps to the lamp." + (before > 0 ? " Last time anybody counted, it was " + (steps - 1) + ". It is always one more." : " Somebody should count again next time."), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
         }

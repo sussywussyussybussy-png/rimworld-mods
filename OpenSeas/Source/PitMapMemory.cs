@@ -103,7 +103,7 @@ namespace OpenSeas
         public int beamHour = -1;
         public int fogHour = -1;                                              // round 735: the hour the fog comes in on the drowned lighthouse
         public int fogState;
-        public Dictionary<int, int> eelNear = new Dictionary<int, int>();    // round 738: diver -> looks beside a stair eel
+        public Dictionary<int, int> eelNear = new Dictionary<int, int>();    // round 738: diver -> looks beside a stair wallcreeper (a stair eel until redesign 83)
         public bool stepsCounted;
         public bool poolsLaid;                                                // the drowned lido (round 740): the pools of air are laid
         public Dictionary<int, int> boardStand = new Dictionary<int, int>(); // diver -> looks on a diving board

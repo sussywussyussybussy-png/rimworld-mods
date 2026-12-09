@@ -10697,3 +10697,59 @@ def maneater_dhole(p, side):
             p.part(ell(sd * 0.075, 0.26, 0.035, 0.035), rust, lambda d, p, sd=sd: p.dot(sd * 0.075, 0.26, 0.018, pale, d), rim=0.006)
             p.dot(sd * 0.035, 0.31, 0.014, eye)
 make('Fish_Pit_TigerShark', maneater_dhole, 1.0)
+
+# ------------------------------------------------------------------ redesign 83 (9 Dec): the drowned lighthouse
+def stair_wallcreeper(p, side):
+    # a wallcreeper: a small soft-grey bird with a black throat, a long fine down-curved bill, a short dark tail, and
+    # broad rounded wings of crimson with white spots on the black tips, always flicking open as it goes; stubs
+    grey, black, crimson, spot, eye, bill = C('a8b0b4'), C('22242a'), C('d83a48'), C('f4f0ec'), C('101010'), C('9a9aa4')
+    if side:
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.095)], C('3a3a3a'), (0.02, 0.03))
+        p.part([(-0.16, 0.0), (-0.3, 0.02), (-0.3, 0.06), (-0.14, 0.05)], black, rim=0.006)
+        p.part(ell(-0.02, 0.02, 0.17, 0.08), grey, rim=0.01)
+        p.part(ell(-0.04, -0.01, 0.13, 0.065, a=-0.15), crimson,
+               lambda d, p: (p.part(ell(-0.15, 0.01, 0.05, 0.04), black, rim=0.0), [p.dot(x, y, 0.012, spot, d) for (x, y) in ((-0.15, 0.0), (-0.12, 0.025))]), rim=0.008)
+        p.part(ell(0.15, -0.03, 0.065, 0.06), grey, lambda d, p: p.part(ell(0.17, 0.0, 0.04, 0.03), black, rim=0.0), rim=0.008)
+        p.line([(0.2, -0.03), (0.3, -0.01), (0.38, 0.04)], bill, 4)
+        p.dot(0.17, -0.045, 0.014, eye)
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], C('3a3a3a'), (0.02, 0.02))
+        p.part([(-0.04, -0.14), (-0.06, -0.28), (0.06, -0.28), (0.04, -0.14)], black, rim=0.006)
+        for sd in (-1, 1):
+            p.part(ell(sd * 0.17, -0.02, 0.15, 0.09, a=sd * 0.25), crimson,
+                   lambda d, p, sd=sd: (p.part(ell(sd * 0.28, -0.05, 0.05, 0.05), black, rim=0.0), [p.dot(sd * x, y, 0.012, spot, d) for (x, y) in ((0.27, -0.05), (0.3, -0.03), (0.25, -0.07))]), rim=0.008)
+        p.part(ell(0, 0.0, 0.075, 0.15), grey, rim=0.01)
+        p.part(ell(0, 0.17, 0.055, 0.06), grey, rim=0.008)
+        p.line([(0, 0.22), (0.01, 0.32), (0.03, 0.4)], bill, 4)
+        for sd in (-1, 1): p.dot(sd * 0.035, 0.18, 0.012, eye)
+make('Fish_Pit_StairEel', stair_wallcreeper, 0.9)
+
+def wick_firehawk(p, side):
+    # a black kite, a firehawk: a dark brown hawk with a pale streaked head, a yellow-based bill and a forked tail, that
+    # carries a stick from a fire in its talons, its tip still alight, and drops it where it means a fire to start; stubs
+    brown, dark, head, cere, eye, stick, ember, glow = C('6a4a32'), C('3a2a20'), C('b8a088'), C('f0c840'), C('f4d860'), C('b08a60'), C('f08030'), C('f8d070')
+    if side:
+        p.part([(-0.2, 0.0), (-0.42, -0.02), (-0.36, 0.02), (-0.44, 0.06), (-0.2, 0.05)], dark, rim=0.008)
+        p.part(ell(-0.02, 0.02, 0.2, 0.08), brown, rim=0.01)
+        p.part(ell(-0.08, -0.01, 0.2, 0.06, a=-0.1), dark, lambda d, p: [p.line([(x, -0.03), (x - 0.04, 0.03)], brown, 2, d) for x in (-0.2, -0.12, -0.04, 0.04)], rim=0.008)
+        p.part(ell(0.19, -0.04, 0.07, 0.06), head, lambda d, p: [p.line([(x, -0.07), (x + 0.02, -0.02)], brown, 2, d) for x in (0.15, 0.19)], rim=0.008)
+        p.part([(0.25, -0.06), (0.31, -0.04), (0.3, -0.01), (0.26, -0.02)], cere, rim=0.006)
+        p.dot(0.21, -0.055, 0.016, eye)
+        p.dot(0.21, -0.055, 0.008, dark)
+        stubs(p, [(0.06, 0.1)], [(0.1, 0.095)], cere, (0.02, 0.03))
+        p.line([(-0.04, 0.13), (0.24, 0.12)], stick, 5)
+        p.dot(0.26, 0.12, 0.03, ember)
+        p.dot(0.26, 0.12, 0.016, glow)
+    else:
+        p.part([(-0.05, -0.16), (-0.1, -0.38), (0.0, -0.32), (0.1, -0.38), (0.05, -0.16)], dark, rim=0.008)
+        for sd in (-1, 1):
+            p.part([(sd * 0.05, 0.06), (sd * 0.3, 0.1), (sd * 0.5, 0.02), (sd * 0.44, -0.04), (sd * 0.2, -0.06), (sd * 0.05, -0.08)], brown,
+                   lambda d, p, sd=sd: [p.line([(sd * x, 0.04), (sd * (x + 0.02), -0.04)], dark, 2, d) for x in (0.16, 0.26, 0.36)], rim=0.008)
+        p.part(ell(0, -0.02, 0.07, 0.17), brown, rim=0.01)
+        p.part(ell(0, 0.17, 0.055, 0.06), head, rim=0.008)
+        p.part([(-0.02, 0.22), (0.0, 0.28), (0.02, 0.22)], cere, rim=0.006)
+        for sd in (-1, 1): p.dot(sd * 0.035, 0.18, 0.014, eye)
+        p.line([(-0.1, -0.02), (0.14, -0.02)], stick, 5)
+        p.dot(0.16, -0.02, 0.03, ember)
+        p.dot(0.16, -0.02, 0.016, glow)
+make('Fish_Pit_Wickfish', wick_firehawk, 0.9)

@@ -747,6 +747,16 @@ namespace OpenSeas
             { "Fish_Pit_SawdustFlounder", Ink },             // it kicks up a cloud of sawdust and is gone in it
             { "Fish_Pit_Escapologist", Shed },               // its skin tears away and it runs off without it
             { "Fish_Pit_BarsEel", Grip },                    // the bar takes hold back
+            // redesign 83 (9 Dec): the drowned lighthouse (the stair eel and the wick octopus, copies of the coiling eels and
+            // the octopuses, are now a stair wallcreeper (still leads divers down the stair, counting) and a wick firehawk
+            // (still lights a stair in fog, still leaves a wick-light); the lens jelly, the foghorn cod, the beam ray, the
+            // wrecker angler (the night hunter; no way) and the lightkeeper (the rare visitor; no way, so divers can keep
+            // beside it) kept; PitLighthouse)
+            { "Fish_Pit_LensJelly", Dazzle },                // the lamp at its middle flares
+            { "Fish_Pit_FoghornCod", Alarm },                // it lows, and every cod about goes
+            { "Fish_Pit_StairEel", Curious },                // it waits on the next step for whoever follows
+            { "Fish_Pit_Wickfish", Scald },                  // the lit stick in its talons
+            { "Fish_Pit_BeamRay", Numb },                    // a numbing sting
         };
 
         public static int Of(Thing t)

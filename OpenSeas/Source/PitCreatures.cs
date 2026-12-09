@@ -558,9 +558,9 @@ namespace OpenSeas
                 case "Fish_Pit_NightMail": return i == 0 ? "mouth" : "combs";
                 case "Fish_Pit_LensJelly": return i == 0 ? "bell" : "threads";
                 case "Fish_Pit_FoghornCod": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_StairEel": return i == 0 ? "mouth" : "tail";
+                case "Fish_Pit_StairEel": return i == 0 ? "beak" : "wings";
                 case "Fish_Pit_WreckerAngler": return i == 0 ? "jaws" : "lure";
-                case "Fish_Pit_Wickfish": return i == 0 ? "snout" : "fins";
+                case "Fish_Pit_Wickfish": return i == 0 ? "talons" : "beak";
                 case "Fish_Pit_BeamRay": return i == 0 ? "barb" : "wings";
                 case "Fish_Pit_Lightkeeper": return i == 0 ? "jaws" : "fins";
                 case "Fish_Pit_BathingCapJelly": return i == 0 ? "polyps" : "stalk";

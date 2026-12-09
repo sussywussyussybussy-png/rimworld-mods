@@ -5050,3 +5050,12 @@ dhole, a rust-red whistling wild dog with a black-tipped tail, still the night h
 seven from a diver's pack, still cowed by old jumbo, and still the man-eater behind a cage door. The keeper wrasse (Mend;
 not Shy, as divers follow it), the peanut crab (ShellUp), the sawdust flounder (Ink: a cloud of sawdust), the bars eel
 (Grip) and old jumbo (the rare visitor; none) are kept.
+
+### Redesign 83 (9 Dec), the drowned lighthouse
+The stair eel (a copy of the coiling eels) is a stair wallcreeper, a small grey cliff bird with a black throat and crimson
+wings spotted white, which it flicks open at every step; it still goes down the spiral stair by day, and a diver who keeps
+beside it still counts the steps to the lamp (the mote is now "*flick*"). It waits on the next step for whoever follows
+(Curious). The wick octopus (a copy of the octopuses) is a wick firehawk, a black kite that carries a stick from a fire with
+its tip alight; it still lights a stair in fog, and the wick-light it leaves is now the burning end of its stick. Its stick
+burns (Scald). The lens jelly (Dazzle), the foghorn cod (Alarm), the beam ray (Numb), the wrecker angler (the night hunter;
+none) and the lightkeeper (the rare visitor; none) are kept.

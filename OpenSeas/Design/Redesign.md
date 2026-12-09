@@ -466,6 +466,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - firefly (a glowing beetle; the tick firefly is a sea firefly, an ostracod): footlight firefly (drowned theatre)
 - spiny mouse (a mouse with a spiny back whose skin tears away to escape; the harvest mouse, dormouse and pill hamster are the other small rodents, plain-backed): escapologist spiny mouse (drowned menagerie)
 - dhole (a rust-red whistling wild dog; the speed-skate wolf is the tall grey one, the egg warden bush dog the low short-legged one): man-eater dhole (drowned menagerie)
+- wallcreeper (a small grey cliff bird with crimson wings): stair wallcreeper (drowned lighthouse)
+- black kite (a firehawk, a forked-tailed hawk that carries burning sticks; the guillotine falcon, squall harpy eagle and queen honey buzzard are the other hawks, different bodies): wick firehawk (drowned lighthouse)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -562,8 +564,8 @@ a real animal of a different species is kept but given ways and attacks of its o
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
   keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam (done, redesign 78), wish (done, redesign 79), tank (done, redesign 80), curtain (done, redesign 81), ghost-light (done, redesign 81) and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet (done, redesign 75), shelf moray (done, redesign 73), ladle (done, redesign 78), rope (done, redesign 79), brood (done, redesign 76),
-  vein (done, redesign 71), storm (done, redesign 70), stair, marrow, vent, starless eel are remade where they copy one of those.
-- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole (done, redesign 75), wick octopus and the
+  vein (done, redesign 71), storm (done, redesign 70), stair (done, redesign 83), marrow, vent, starless eel are remade where they copy one of those.
+- octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole (done, redesign 75), wick octopus (done, redesign 83) and the
   escapologist (done, redesign 82) are remade; the krakenling stays (the kraken's young).
 - whales: cloud whale (a mourning whale in white) is remade (done, redesign 70).
 - sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
@@ -618,6 +620,6 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the upturned aquarium (redesign 80, 9 Dec): gawper (Curious), glass-licker (ShellUp: an armoured catfish), docent (Mend), tank barn owl (Shy; was the tank jelly, a copy of the jellies), turnkey dimetrodon (none; still the night hunter the tanks do not stop, still gives up the key; was the turnkey crab, a copy of the crabs), snorer (Spines), curator ray (the rare visitor; none; still inspects and labels divers)
 - [x] the drowned theatre (redesign 81, 9 Dec): usherfish (Mend), curtain golden pheasant (Alarm; still comes down at noon for the interval with the ice creams; was the curtain jelly, a copy of the jellies), prompt mockingbird (Curious; still prompts; was the prompt crab, a copy of the crabs), ghost-light fennec (none, so it stays by the stage; still shows the ghosts; was the ghost-light jelly, a copy of the jellies), understudy margay (none; still the night hunter that performs alone and can be applauded; was the understudy, a copy of the hunting sharks), footlight firefly (Dazzle; still leaves its lantern for a footlight at home; was the footlight snail, a copy of the conches), diva (the rare visitor; none)
 - [x] the drowned menagerie (redesign 82, 9 Dec): keeper wrasse (Mend; no Shy, as divers follow it to the keys), peanut crab (ShellUp), sawdust flounder (Ink: a cloud of sawdust), escapologist spiny mouse (Shed: its skin tears away; still picks the cage locks at night; was the escapologist octopus, a copy of the octopuses), man-eater dhole (none; still the night hunter, fed at seven, cowed by old jumbo, and the man-eater in the cage; was the menagerie tiger shark, a copy of the hunting sharks), bars eel (Grip: the bar takes hold back), old jumbo (the rare visitor; none, so divers can pat him)
-- [ ] the drowned lighthouse: lens jelly, foghorn cod, stair eel, wrecker angler, wick octopus, beam ray, lightkeeper
+- [x] the drowned lighthouse (redesign 83, 9 Dec): lens jelly (Dazzle), foghorn cod (Alarm), stair wallcreeper (Curious: it waits on the next step; still leads divers down the stair, counting; was the stair eel, a copy of the coiling eels), wrecker angler (none; the night hunter), wick firehawk (Scald: the lit stick; still lights a stair in fog and leaves a wick-light, now the burning end of its stick; was the wick octopus, a copy of the octopuses), beam ray (Numb), lightkeeper (the rare visitor; none, so divers can keep beside it)
 - [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear
 - [ ] the open eye: lash mite, tearfish, floater, cataract jelly, lid crab, sandmonger
