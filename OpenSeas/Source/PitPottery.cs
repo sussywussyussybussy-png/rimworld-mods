@@ -32,6 +32,12 @@
 //    closes its fireclay mantle round them the way a sagger closes round a pot in the kiln to keep the flames off it:
 //    OS_PitInSagger for a while (much harder for heat and fire to get through). It is the catch for the kiln shark's
 //    heat (round 1046). ErrorOnce 81224304.
+//  - The kiln's breath (round 1046, a danger with a catch). A hunting kiln shark, every HeatCool ticks each (heatAt),
+//    opens up like a kiln door, and the water round it goes hot: every standing diver within HeatReach of it takes a
+//    small burn (HeatBurn), all at once, the way the heat comes out at you when the door is opened. Unless they are in
+//    a sagger (OS_PitInSagger, round 1045): then it does not get through. Unlike the launderette's press ray, which
+//    burns the one diver it catches, this is round the shark like an oven. The first of a dive gets a message
+//    (heatShown). ErrorOnce 81224305.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -54,6 +60,9 @@ namespace OpenSeas
         public const float ThrowReach = 1.9f;
         public const string SaggerDef = "Fish_Pit_SaggerCuttle", InSaggerDef = "OS_PitInSagger";
         public const float SaggerReach = 1.9f;
+        public const string KilnSharkDef = "Fish_Pit_KilnShark";
+        public const float HeatReach = 3f, HeatBurn = 3f;
+        public const int HeatCool = 1200;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -88,6 +97,7 @@ namespace OpenSeas
             Cake(map, mem);
             Centre(map, mem);
             Sagger(map, mem);
+            Heat(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -104,6 +114,47 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the kiln's breath (round 1046)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void Heat(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, KilnSharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef sag = DefDatabase<HediffDef>.GetNamedSilentFail(InSaggerDef);
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                int at;
+                if (mem.heatAt.TryGetValue(s.thingIDNumber, out at) && now - at < HeatCool) continue;
+                var hit = new List<Pawn>();
+                var safe = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || p.Dead || !p.Position.InHorDistOf(s.Position, HeatReach)) continue;
+                    if (sag != null && p.health != null && p.health.hediffSet.HasHediff(sag)) safe.Add(p); else hit.Add(p);
+                }
+                if (hit.Count == 0 && safe.Count == 0) continue;
+                mem.heatAt[s.thingIDNumber] = now;
+                MoteMaker.ThrowText(s.DrawPos, map, "*a breath of heat*", 4f);
+                foreach (Pawn p in hit)
+                {
+                    try { p.TakeDamage(new DamageInfo(DamageDefOf.Burn, HeatBurn, 0f, -1f, s)); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Heat: " + e, 81224305); } catch { } }
+                }
+                foreach (Pawn p in safe) MoteMaker.ThrowText(p.DrawPos, map, "*safe in the sagger*", 3f);
+                if (!mem.heatShown)
+                {
+                    mem.heatShown = true;
+                    var names = new List<string>();
+                    foreach (Pawn p in hit) names.Add(p.LabelShort);
+                    Messages.Message("The kiln shark opened up like a kiln door in the drowned pottery, and the water round it went hot all at once, the way the heat comes out at you when the door is opened at the end of a firing." + (names.Count > 0 ? " " + names.ToCommaList(true) + (names.Count == 1 ? " was" : " were") + " too close and got scorched." : "") + (safe.Count > 0 ? " Whoever was in a sagger cuttle's mantle felt nothing at all." : " (A sagger cuttle's mantle keeps it off.)") + " Keep back from it.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                }
             }
         }
 
