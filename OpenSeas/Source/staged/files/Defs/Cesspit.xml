@@ -10942,7 +10942,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RoomServiceJelly</defName>
     <label>room-service jelly</label>
-    <description>A wide silver-domed jelly like the cover on a room-service tray, that drifts up and down the drowned grand hotel's corridors by day, and stops at doors, and waits, as if somebody had ordered it.\n\nFound nowhere but the cesspit. Rich and delicate; tastes of a breakfast in bed. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <description>A wide silver-domed jelly like the cover on a room-service tray, that drifts up and down the drowned grand hotel's corridors by day, and stops at doors, and waits, as if somebody had ordered it. Carry a room key and it will stop for you, and lift its dome.\n\nFound nowhere but the cesspit. Rich and delicate; tastes of a breakfast in bed. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoomServiceJelly</texPath>
     </graphicData>
@@ -17742,4 +17742,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Hotel</li>
     </genSteps>
   </MapGeneratorDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RoomService</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>room service</label>
+        <description>A jelly with a silver dome stopped in front of me in the drowned hotel like I was a door, and lifted the dome, and there was dinner under it, hot, with a card. I didn't order it. I'm not complaining.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

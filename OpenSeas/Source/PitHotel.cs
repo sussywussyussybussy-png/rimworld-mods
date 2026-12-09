@@ -10,6 +10,10 @@
 //    Rooms, one the colony does not hold yet if any (PitLog.roomKeys), on a heavy brass fob with the number on it
 //    (OS_PitRoomKey, new art). Through the keyhole of that room, which is not on the layer, they see what is inside.
 //    OS_PitThought_RangForService (+2). ErrorOnce 81224182.
+//  - ROOM SERVICE (round 851). By day a room-service jelly that comes within ServiceReach of a diver carrying a room key,
+//    once a dive each (roomServed), stops, as if at a door, and lifts its silver dome: under it is a meal, MealFine, or
+//    MealLavish for a diver carrying LavishKeys keys or more (a regular), with a card for the room on their key.
+//    OS_PitThought_RoomService (+2). A diver without a key is looked over and passed by.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -24,6 +28,9 @@ namespace OpenSeas
         public const string KeyDef = "OS_PitRoomKey";
         public const float Reach = 1.5f;
         public const int DeskLooks = 2;
+        public const string ServiceDef = "Fish_Pit_RoomServiceJelly";
+        public const float ServiceReach = 2f;
+        public const int LavishKeys = 3;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -56,6 +63,7 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(DeskDef);
             if (def == null) return;
+            Service(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -97,6 +105,35 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RangForService");
             MoteMaker.ThrowText(desk.DrawPos, map, "*ding*", 4f);
             Messages.Message(p.LabelShort + " rang the brass bell on the front desk of the drowned grand hotel. Ding. Nobody came, for a long time, and then a key was lying on the desk that had not been there: " + Room(i) + ", on a heavy brass fob. There is no " + Room(i) + " on the layer. But when they put their eye to the keyhole on the fob, which is not how keys work, they saw " + Inside(i) + "." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- room service (round 851)
+        static void Service(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, ServiceDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || mem.roomServed.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, ServiceReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                int keys = 0;
+                foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == KeyDef) keys += t.stackCount;
+                if (keys == 0) { if (Rand.Chance(0.25f)) MoteMaker.ThrowText(j.DrawPos, map, "*wrong room*", 2f); continue; }
+                mem.roomServed.Add(p.thingIDNumber);
+                bool lavish = keys >= LavishKeys;
+                ThingDef md = lavish ? DefDatabase<ThingDef>.GetNamedSilentFail("MealLavish") : ThingDefOf.MealFine;
+                if (md == null) md = ThingDefOf.MealFine;
+                Thing meal = ThingMaker.MakeThing(md);
+                if (!p.inventory.innerContainer.TryAdd(meal)) GenPlace.TryPlaceThing(meal, p.PositionHeld, map, ThingPlaceMode.Near);
+                PitLog log = PitLog.Get;
+                string room = log != null && log.roomKeys.Count > 0 ? log.roomKeys[Rand.Range(0, log.roomKeys.Count)] : "your room";
+                PitThoughts.Give(p, "OS_PitThought_RoomService");
+                MoteMaker.ThrowText(j.DrawPos, map, "*room service*", 4f);
+                Messages.Message("A room-service jelly came drifting along the drowned grand hotel and stopped in front of " + p.LabelShort + " exactly as if they were a door, and waited, and then lifted its silver dome. Under it was " + md.label + ", hot, with a folded card: " + room + "." + (lavish ? " With " + keys + " keys on them, " + p.LabelShort + " is evidently a regular." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

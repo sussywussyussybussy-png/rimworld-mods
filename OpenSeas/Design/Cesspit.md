@@ -180,7 +180,7 @@ What it means for the build:
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), the drowned photographer's studio
     (840, built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; 846 sepia snails fade clothes to vintage; 847 the negative squid turns a diver into a negative; 848 framed portraits watch the diners at the sushi bar;
     finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), and next **the drowned grand hotel**
-    (850, being built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; still to come: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
+    (850, being built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; still to come: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
     bellhop crabs, room-service jellies and doorman snails by day, sleepwalker squid, chambermaid cuttles and the do-not-disturb shark
     by night; the honeymoon whale, rare).
     Strike as built and add more.
@@ -964,6 +964,10 @@ What it means for the build:
 - - Sleepwalker squid wander into a diver's path and walk them somewhere else.
 - - Room service: a room-service jelly lifts its dome and there is a meal under it.
 - - The do-not-disturb shark goes for anyone who rings the bell twice.
+- - The honeymoon whale: a couple on the layer together.
+- - The chambermaid cuttle turns down a bed at night: a shell on the pillow, and a diver who rests on the layer sleeps well.
+- - Sleepwalker squid lead a diver somewhere else on the layer, or to the stairs.
+- - The do-not-disturb shark goes for anyone who rings a bell twice.
 - - The honeymoon whale: a couple on the layer together.
 
 ## Done
@@ -2595,3 +2599,6 @@ The photographer, the studio finished: when the colony has been given all sixtee
 
 ### Round 850, the drowned grand hotel
 A new stratum, the drowned grand hotel (PitHotel.cs): red and gold lobby carpet (OS_PitHotelCarpet), marble, a revolving door, and mahogany front desks with a brass bell and a board of room keys (OS_PitFeature_FrontDesk, new art). A diver at a desk rings for service once a dive and is left a key on a brass fob: one of 16 rooms (Room 1, Room 13, Room 101, the Penthouse, ...), one the colony does not hold yet if any (PitLog.roomKeys; OS_PitRoomKey, new art). The room is not on the layer, but through the keyhole on the fob they see what is inside (OS_PitThought_RangForService, +2). Seven creatures: by day bellhop crab, room-service jelly, doorman snail; by night sleepwalker squid, chambermaid cuttle, do-not-disturb shark (hunter, sight 3/7); the honeymoon whale, rare. ErrorOnce 81224182.
+
+### Round 851, room service
+Room service: by day a room-service jelly that comes within 2 cells of a diver carrying a room key, once a dive each, stops as if at a door and lifts its silver dome. Under it is a fine meal, or a lavish one for a diver carrying three keys or more (a regular), with a card naming one of the colony's rooms (OS_PitThought_RoomService, +2). A diver without a key gets only "*wrong room*" (mem.roomServed).
