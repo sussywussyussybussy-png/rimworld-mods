@@ -33,6 +33,10 @@
 //    (waxed), has the snail climb up and wax their moustache (or, failing a moustache, their eyebrows) out into two
 //    fine curled points. They get OS_PitThought_Waxed (+2), and every other colonist on the layer who sees it within
 //    WaxSeen has OS_PitThought_FineMoustache of them (+5 opinion) and a laugh (WaxJoy recreation).
+//  - UP THE POLE (round 887). A pole jelly that has a hunter within PoleReach of it while a diver is within PoleWatch,
+//    once a dive for each jelly (poleUsed), wraps the hunter in its stripes and takes it up the pole with it, round and
+//    round and up for ever, never getting anywhere: its hunt is over (RecoverFromState) and it is stunned PoleStun.
+//    ErrorOnce 81224198.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -62,6 +66,9 @@ namespace OpenSeas
         public const int QuiffStyle = 12;
         public const string SnailDef = "Fish_Pit_WaxSnail";
         public const float WaxReach = 1.5f, WaxSeen = 12f, WaxJoy = 0.1f;
+        public const string JellyDef = "Fish_Pit_PoleJelly";
+        public const float PoleReach = 3f, PoleWatch = 12f;
+        public const int PoleStun = 2500;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -98,6 +105,7 @@ namespace OpenSeas
             if (!mem.towelled) HotTowel(map, mem);
             Quiff(map, mem);
             Wax(map, mem);
+            UpThePole(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
@@ -114,6 +122,40 @@ namespace OpenSeas
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
                 Haircut(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- up the pole (round 887)
+        static void UpThePole(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn j in jellies)
+            {
+                if (mem.poleUsed.Contains(j.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn f = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(j.Position, PoleReach)) { f = hunters[i]; break; }
+                if (f == null) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(j.Position, PoleWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.poleUsed.Add(j.thingIDNumber);
+                try
+                {
+                    f.MentalState.RecoverFromState();
+                    if (f.stances != null) f.stances.stunner.StunFor(PoleStun, j, false, false);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.UpThePole: " + e, 81224198); } catch { } }
+                hunters.Remove(f);
+                MoteMaker.ThrowText(j.DrawPos, map, "*round and round*", 5f);
+                Messages.Message("A pole jelly drifted down over " + f.LabelShort + " as it came for " + d.LabelShort + " in the drowned barber's shop, and wrapped it round in red and white, and took it up with it, round and round and up, the way the stripes go up a barber's pole, for ever, and never getting anywhere at all. It will be a long while coming down.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

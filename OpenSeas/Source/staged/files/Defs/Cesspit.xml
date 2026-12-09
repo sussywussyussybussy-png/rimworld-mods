@@ -11194,7 +11194,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PoleJelly</defName>
     <label>pole jelly</label>
-    <description>A round red jelly with white threads trailing from it, red and white like a barber's pole, that drifts up and down in front of the drowned barber's shop's mirrors by day, turning slowly as it goes.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <description>A round red jelly with white threads trailing from it, red and white like a barber's pole, that drifts up and down in front of the drowned barber's shop's mirrors by day, turning slowly as it goes. Once, it will wrap a hunter in its stripes and take it up with it, for ever, never getting anywhere.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PoleJelly</texPath>
     </graphicData>
