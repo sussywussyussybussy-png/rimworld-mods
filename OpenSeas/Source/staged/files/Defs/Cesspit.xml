@@ -12693,8 +12693,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CaskCrab</defName>
-    <label>cask crab</label>
-    <description>A round-backed crab the colour of old oak staves, its shell knotted with dark spots like the knots in a cask's staves, that rolls itself along the cellar floor of the drowned brewery by day the way a cellarman rolls a barrel.\n\nFound nowhere but the cesspit. Sweet and nutty. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <label>cask bowerbird</label>
+    <description>A bowerbird, a thrush-sized bird, oak-brown all over and speckled with gold like the grain of a new stave, with a little bright lilac crest on its nape it only shows when it is showing off, that keeps a bower in the cellar of the drowned brewery and spends its days rolling treasures along the floor to it with its beak, bottle tops and bungs and hoops, laid out in rows; now and then it rolls something to a diver instead, a little firkin never broached, the way it would bring a gift to its bower. Hurt one and it flares its crest and flashes it at you.\n\nFound nowhere but the cesspit. Lean and small. Found nowhere but the drowned brewery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CaskCrab</texPath>
     </graphicData>
@@ -12705,8 +12705,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FrothJelly</defName>
-    <label>froth jelly</label>
-    <description>A creamy white jelly with a heart the deep amber of a pint of best, that rises slowly through the water of the drowned brewery by day like the head on a glass, and settles again.\n\nFound nowhere but the cesspit. Light and malty. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <label>froth cockatoo</label>
+    <description>A cockatoo, a big parrot, creamy white all over like the froth on a pint, with a long crest of amber feathers that lies flat along its head and that it raises slowly, feather by feather, until it stands up full and curled like the head rising on a pint drawn properly; they sit in flocks along the rafters of the drowned brewery by day, and a diver who watches one raise its crest feels their spirits rise with it. Startle one and it screams, and the whole flock screams with it.\n\nFound nowhere but the cesspit. Tough and dry. Found nowhere but the drowned brewery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrothJelly</texPath>
     </graphicData>
@@ -12717,8 +12717,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MaltSnail</defName>
-    <label>malt snail</label>
-    <description>A snail with a glossy shell the warm brown of roasted malt, ringed paler like a grain of barley, that creeps over the malting floor of the drowned brewery by day, and everything it passes smells sweetly of the mash.\n\nFound nowhere but the cesspit. Tender and sweet. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <label>malt aphid</label>
+    <description>An aphid, a greenfly, but malt-brown and as big as a fist, soft and round and pear-shaped with two little tubes standing up off its back and a beak it pushes into the malt on the floor of the drowned brewery to suck the sweet out of it; what it does not need it leaves behind as honeydew, which dries over the malting floor into a thin sweet brown crust like toffee, and the brewery children used to break it off and eat it. They are born already carrying the next ones inside them; kill one and little ones come out of it.\n\nFound nowhere but the cesspit. Sweet and soft. Found nowhere but the drowned brewery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MaltSnail</texPath>
     </graphicData>
@@ -12729,8 +12729,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BungEel</defName>
-    <label>bung eel</label>
-    <description>A long eel the pale tan of a wooden bung, banded darker like the grain of the wood, that lies in the cellar of the drowned brewery at night with its head stuck fast in a cask's bung hole, and pulls free with a pop.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <label>bung nuthatch</label>
+    <description>A nuthatch, a small stout bird with a short tail, blue-grey above and warm buff below, a black stripe through its eye like a mask and a long straight beak like a bung-starter, that roosts at night inside the empty casks in the cellar of the drowned brewery and pokes its head out of the bung holes; a nuthatch plasters mud round any hole it lives in until it fits it exactly, and one that comes nosing round a diver's gear will stop up every little leak in it the same way, tight as a cask. It is nosy, and comes to look at anything new.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned brewery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BungEel</texPath>
     </graphicData>
@@ -12741,8 +12741,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CopperCuttle</defName>
-    <label>copper cuttle</label>
-    <description>A cuttlefish the bright reddish brown of a brewer's copper, banded with a darker green like verdigris, that hangs over the cold copper of the drowned brewery at night and is warm to the touch, as if the copper were still on the boil.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <label>copper snub-nosed monkey</label>
+    <description>A snub-nosed monkey, a stocky mountain monkey with long thick fur of copper and gold like the brewery copper polished, a pale blue bare face and a little upturned nose, that lives in the cold of the drowned brewery at night the way it lived in the snows, by huddling; one that finds a diver curls itself round them and keeps them as warm as the copper on brewing day with the wort at a rolling boil, and they carry the warmth with them a long while. Its bite is as hot as copper.\n\nFound nowhere but the cesspit. Lean, dark meat. Found nowhere but the drowned brewery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CopperCuttle</texPath>
     </graphicData>
@@ -12753,8 +12753,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DraymanShark</defName>
-    <label>drayman shark</label>
-    <description>A broad dark-brown shark with a pale belly and fins tipped the tan of a drayman's leather apron, that hunts the brewery yard of the drowned brewery at night, and whatever it catches it hauls off like a barrel onto a dray.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned brewery, below the unbottom.</description>
+    <label>drayman lammergeier</label>
+    <description>A lammergeier, a bearded vulture, the biggest of the old mountain birds, slate-grey and black above with a breast and neck of rust-orange like a drayman's leather apron, a black beard of bristles under its beak, and a red ring round each pale eye; it hunts the drowned brewery at night and takes hold of a diver the way a drayman takes hold of a barrel, and swings them up and carries them off across the yard, away from everyone, the way it carries bones up to drop. A drayman only lifts the empties; what is full is too heavy for it.\n\nFound nowhere but the cesspit. Lean, tough and dark. Found nowhere but the drowned brewery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DraymanShark</texPath>
     </graphicData>
@@ -12765,8 +12765,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_VatWhale</defName>
-    <label>vat whale</label>
-    <description>A vast round whale the dark brown of a brewing vat, speckled pale like the scale inside an old vat, with a pale belly, very rarely in the drowned brewery, which comes slowly through the vat house as if to be filled.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned brewery, very rarely, below the unbottom.</description>
+    <label>vat glyptodon</label>
+    <description>A glyptodon, a great armoured beast of the old world long gone, a cousin of the armadillo as big as a small cart, with a single high domed shell of bony plates as round and dark as the great vat, every plate speckled with paler rosettes like old oak, a little armoured cap on its head and a ringed tail ending in a club; very rarely it comes through the vat house of the drowned brewery, and as it passes every cask in the cellar answers it.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned brewery, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VatWhale</texPath>
     </graphicData>
@@ -22690,7 +22690,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitOnTheBoil</defName>
     <label>on the boil</label>
-    <description>A copper cuttle in the drowned brewery wrapped itself round this one, warm as the copper on brewing day, and they carry the warmth with them. The cold of the deep water does not bite until it fades.</description>
+    <description>A copper snub-nosed monkey in the drowned brewery curled itself round this one, warm as the copper on brewing day, and they carry the warmth with them. The cold of the deep water does not bite until it fades.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.5, 0.3)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22710,7 +22710,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitBunged</defName>
     <label>stopped up</label>
-    <description>A bung eel in the drowned brewery nosed round this one's diving gear and stopped up every little leak, tight as a cask. Their air goes further while it holds. It will work loose in a while.</description>
+    <description>A bung nuthatch in the drowned brewery nosed round this one's diving gear and stopped up every little leak with mud, tight as a cask. Their air goes further while it holds. It will work loose in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.75, 0.62, 0.45)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22734,7 +22734,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>malt crust</label>
-        <description>I broke a bit off the sweet brown crust a malt snail left on the floor of the drowned brewery and ate it like toffee. I don't care where it came from. It was lovely.</description>
+        <description>I broke a bit off the sweet brown crust of honeydew a malt aphid left on the floor of the drowned brewery and ate it like toffee. I don't care where it came from. It was lovely.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -22742,7 +22742,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitGoodCheer</defName>
     <label>in good cheer</label>
-    <description>A froth jelly in the drowned brewery rose up through the water beside this one like the head on a pint drawn properly, and their spirits rose with it. It takes more than usual to get them down. It will settle in a while.</description>
+    <description>A froth cockatoo in the drowned brewery raised its amber crest beside this one like the head rising on a pint drawn properly, and their spirits rose with it. It takes more than usual to get them down. It will settle in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.7, 0.4)</defaultLabelColor>
     <isBad>false</isBad>

@@ -347,6 +347,13 @@ namespace OpenSeas
             { "Fish_Pit_TongsEel", Grip },                   // a dobsonfly's tong jaws hold
             { "Fish_Pit_QuenchCuttle", Chill },              // a desman's bite is trough-cold
             { "Fish_Pit_FarrierShark", Venom },              // a rattlesnake's venom
+            // the drowned brewery (redesign 43)
+            { "Fish_Pit_CaskCrab", Dazzle },                 // a bowerbird flashes its lilac crest
+            { "Fish_Pit_FrothJelly", Alarm },                // a cockatoo screams and the flock screams
+            { "Fish_Pit_MaltSnail", Brood },                 // an aphid is born carrying the next ones
+            { "Fish_Pit_BungEel", Curious },                 // a nuthatch noses round anything new
+            { "Fish_Pit_CopperCuttle", Scald },              // a copper monkey's bite is hot as copper
+            { "Fish_Pit_DraymanShark", Grip },               // a lammergeier's talons hold
         };
 
         public static int Of(Thing t)

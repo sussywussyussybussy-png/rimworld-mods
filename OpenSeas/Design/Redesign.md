@@ -351,6 +351,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - desman: quench desman (smithy)
 - rattlesnake: farrier rattlesnake (smithy)
 - brontotherium (the thunder beast of the old world): shire brontotherium (smithy)
+- bowerbird (spotted bowerbird): cask bowerbird (brewery)
+- cockatoo: froth cockatoo (brewery)
+- aphid: malt aphid (brewery)
+- nuthatch: bung nuthatch (brewery)
+- snub-nosed monkey (golden; the mandrill and the tamarin are the other monkeys, different bodies): copper snub-nosed monkey (brewery)
+- lammergeier (bearded vulture): drayman lammergeier (brewery)
+- glyptodon (the great armoured beast of the old world; the orchid armadillo is its small cousin, a different body): vat glyptodon (brewery)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -418,7 +425,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned watermill** (redesign 40, 9 Dec): millstone harvest mouse (runs in the runner stone's eye like a treadmill), sack aardvark (sleeps against the wall like a sack; the COLLECTED tag on its bristles), chaff quelea (the flock goes up like chaff), millrace pronghorn (runs the dry race; carries a diver along), hopper flying fox (hangs wrapped in its wings like a hopper; trickle-feeds), sluice wels catfish (the hunter; its mouth a sluice gate), waterwheel arsinoitherium (the rare one; rolls past and sets the wheel turning)
 - [x] **the drowned pottery** (redesign 41, 9 Dec): clay potter wasp (shapes tiny clay pots; takes the handprints), glaze silverfish (a trail of shining shed scales glazes a diver), slip archerfish (spits slip in a hunter's eyes), throwing genet (winds round a diver and centres them), sagger malleefowl (keeps its mound at the right heat; spreads its wings round a diver), kiln clouded leopard (the hunter; opens its jaws like a kiln door), bottle-kiln gigantopithecus (the rare one; glows from inside like a firing)
 - [x] **the drowned smithy** (redesign 42): anvil bellbird (Alarm), bellows prairie chicken (Dazzle), horseshoe gecko (Shed), tongs dobsonfly (Grip), quench desman (Chill), farrier rattlesnake (Venom), shire brontotherium (rare)
-- [ ] **the drowned brewery** (Brewery): CaskCrab (cask crab), FrothJelly (froth jelly), MaltSnail (malt snail), BungEel (bung eel), CopperCuttle (copper cuttle), DraymanShark (drayman shark), VatWhale (vat whale)
+- [x] **the drowned brewery** (redesign 43): cask bowerbird (Dazzle), froth cockatoo (Alarm), malt aphid (Brood), bung nuthatch (Curious), copper snub-nosed monkey (Scald), drayman lammergeier (Grip), vat glyptodon (rare)
 - [ ] **the drowned dairy** (Dairy): ChurnCrab (churn crab), CreamJelly (cream jelly), CurdSnail (curd snail), WheyEel (whey eel), ButterCuttle (butter cuttle), MilkmaidShark (milkmaid shark), HerdWhale (herd whale)
 - [ ] **the drowned ropewalk** (Ropewalk): HempCrab (hemp crab), TwineJelly (twine jelly), OakumSnail (oakum snail), HawserEel (hawser eel), KnotCuttle (knot cuttle), RopemakerShark (ropemaker shark), BellWhale (bell whale)
 - [ ] **the drowned apiary** (Apiary): CombCrab (comb crab), SmokeJelly (smoke jelly), PropolisSnail (propolis snail), DroneEel (drone eel), SwarmCuttle (swarm cuttle), QueenShark (queen shark), HiveWhale (hive whale)

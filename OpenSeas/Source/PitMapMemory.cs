@@ -296,14 +296,14 @@ namespace OpenSeas
         public List<int> laidOutBy = new List<int>();                           // round 1080: divers who have laid out a coil, this dive
         public Dictionary<int, int> cheesePressNear = new Dictionary<int, int>();  // round 1070: diver -> looks at a cheese press
         public List<int> unwrappedBy = new List<int>();                         // round 1070: divers who have unwrapped a cheese, this dive
-        public bool vatSeen;                                                    // round 1068: the vat whale has been, this dive
+        public bool vatSeen;                                                    // round 1068: the vat glyptodon has been, this dive
         public bool beanfeast;                                                  // round 1067: the brewery's beanfeast has been, this dive
-        public Dictionary<int, int> haulAt = new Dictionary<int, int>();        // round 1066: drayman shark -> tick it last hauled a diver off
-        public List<int> copperedBy = new List<int>();                          // round 1065: divers a copper cuttle has warmed, this dive
-        public List<int> bungedBy = new List<int>();                            // round 1064: divers a bung eel has stopped up, this dive
-        public List<int> maltedBy = new List<int>();                            // round 1063: divers who have eaten a malt snail's crust, this dive
-        public List<int> frothedBy = new List<int>();                           // round 1062: divers who have watched a froth jelly rise, this dive
-        public List<int> rolledBy = new List<int>();                            // round 1061: divers a cask crab has rolled a firkin to, this dive
+        public Dictionary<int, int> haulAt = new Dictionary<int, int>();        // round 1066: drayman lammergeier -> tick it last hauled a diver off
+        public List<int> copperedBy = new List<int>();                          // round 1065: divers a copper monkey has warmed, this dive
+        public List<int> bungedBy = new List<int>();                            // round 1064: divers a bung nuthatch has stopped up, this dive
+        public List<int> maltedBy = new List<int>();                            // round 1063: divers who have eaten a malt aphid's crust, this dive
+        public List<int> frothedBy = new List<int>();                           // round 1062: divers who have watched a froth cockatoo's crest rise, this dive
+        public List<int> rolledBy = new List<int>();                            // round 1061: divers a cask bowerbird has rolled a firkin to, this dive
         public Dictionary<int, int> caskNear = new Dictionary<int, int>();      // round 1060: diver -> looks at a cask
         public List<int> tappedBy = new List<int>();                            // round 1060: divers who have tapped a cask, this dive
         public bool shireSeen;                                                  // round 1058: the shire brontotherium has been, this dive

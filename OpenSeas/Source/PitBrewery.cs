@@ -1,48 +1,49 @@
 // THE DROWNED BREWERY (round 1060), a stratum below the unbottom. A country brewery sunk whole: the copper cold, the
 // mash tun still full, the cooling trays, a dray in the yard with no horse, flagstones sticky with spilt wort
 // (OS_PitBreweryFlags), and down in the cellar sixteen casks laid down on their stillages for an occasion and never
-// tapped (OS_PitFeature_Cask), each chalked on its head with whose it was and what it was for. By day cask crabs, froth
-// jellies and malt snails; at night bung eels, copper cuttles, and the drayman shark, which hunts. Very rarely the vat
-// whale.
+// tapped (OS_PitFeature_Cask), each chalked on its head with whose it was and what it was for. By day cask bowerbirds, froth
+// cockatoos and malt aphids; at night bung nuthatches, copper snub-nosed monkeys, and the drayman lammergeier, which
+// hunts. Very rarely the vat glyptodon.
+// Redesign 43 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A CASK TAPPED (round 1060). A diver who stands at a cask (within Reach) TapLooks looks, once a dive each
 //    (tappedBy), reads the chalk on one of Casks, one the colony has not tapped yet if any (PitLog.casksTapped), and taps
 //    it at last, for the occasion it was laid down for. TapJoy recreation and OS_PitThought_Tapped (+3). The first cask
 //    the colony ever taps, the smell of malt comes up through the whole brewery and the copper ticks as if it were
 //    warming. ErrorOnce 81224319 (the tick hook in PitHunt).
-//  - Rolled up (round 1061). By day a diver who comes within RollReach of a cask crab, once a dive each (rolledBy), has a
-//    little firkin rolled up to their feet by it, the way it rolls itself along the cellar floor, one that was never
+//  - Rolled up (round 1061). By day a diver who comes within RollReach of a cask bowerbird, once a dive each (rolledBy), has a
+//    little firkin rolled up to their feet by it, the way it rolls treasures along the cellar floor to its bower, one that was never
 //    broached and is sound, and they bring it up: RollBeer bottles of beer into their inventory (or at their feet if
 //    it will not take them). ErrorOnce 81224320.
-//  - A good head (round 1062). By day a diver who comes within FrothReach of a froth jelly, once a dive each (frothedBy),
-//    watches it rise through the water the way the head rises on a pint drawn properly, and their spirits rise with it:
+//  - A good head (round 1062). By day a diver who comes within FrothReach of a froth cockatoo, once a dive each (frothedBy),
+//    watches it raise its crest the way the head rises on a pint drawn properly, and their spirits rise with it:
 //    OS_PitGoodCheer for a long while (MentalBreakThreshold -0.06, so it takes more to break them), and a mote and a
 //    message. ErrorOnce 81224321.
-//  - Malt (round 1063). By day a diver who comes within MaltReach of a malt snail, once a dive each (maltedBy), breaks
-//    off a little of the sweet crust it leaves on the malting floor and eats it like toffee, the way the brewery
+//  - Malt (round 1063). By day a diver who comes within MaltReach of a malt aphid, once a dive each (maltedBy), breaks
+//    off a little of the sweet crust of honeydew it leaves on the malting floor and eats it like toffee, the way the brewery
 //    children used to: MaltFood food, MaltJoy recreation and OS_PitThought_Malt (+2). No new ErrorOnce.
-//  - Bunged (round 1064). By night a diver who comes within BungReach of a bung eel, once a dive each (bungedBy), has it
-//    nose round their diving gear the way it noses into a cask's bung hole and stop up every little leak, so their air
+//  - Bunged (round 1064). By night a diver who comes within BungReach of a bung nuthatch, once a dive each (bungedBy), has it
+//    nose round their diving gear the way it noses out of a cask's bung hole and stop up every little leak with mud, so their air
 //    goes further: OS_PitBunged for a while, which carries PitGear air (CesspitBody.Gear reads hediffs), so the diver's
 //    air lasts longer while it is on. When it works loose the extra goes. ErrorOnce 81224322.
-//  - On the boil (round 1065). By night a diver who comes within CopperReach of a copper cuttle, once a dive each
-//    (copperedBy), is wrapped in its warmth, warm as a copper on the boil: any of the pit's own chill (OS_PitChill)
+//  - On the boil (round 1065). By night a diver who comes within CopperReach of a copper snub-nosed monkey, once a dive each
+//    (copperedBy), has it curl round them, warm as a copper on the boil: any of the pit's own chill (OS_PitChill)
 //    goes, and they carry the warmth for a while (OS_PitOnTheBoil, PitGear warm +CopperWarm, read by CesspitBody, so
 //    colder layers do not bite until it fades). Unlike the hot springs and the fire station, which take away cold the
 //    diver has already caught, this keeps it off ahead. ErrorOnce 81224323.
-//  - Hauled off (round 1066, the drayman shark's danger). A hunting drayman shark within HaulReach of a diver, each shark
+//  - Hauled off (round 1066, the drayman lammergeier's danger). A hunting drayman lammergeier within HaulReach of a diver, each bird
 //    every HaulCool ticks (haulAt), takes hold of them the way a drayman takes a barrel and hauls them off, away from
 //    the others: the diver is moved HaulDist cells further from the nearest other colonist (or any way, if alone),
-//    and the shark comes with them, alongside. The catch: a drayman only lifts empties, and a diver who has tapped a
+//    and the lammergeier comes with them, alongside. The catch: a drayman only lifts empties, and a diver who has tapped a
 //    cask this dive (tappedBy) is a full cask, too heavy to shift. ErrorOnce 81224324.
 //  - The beanfeast (round 1067). At FeastHour, once a dive (beanfeast), if any awake diver is within FeastReach of a
 //    cask, it is the brewery's beanfeast, the works outing and supper the brewer stood his men once a year: trestles in
 //    the yard, a cask on the end of every table. One more cask is tapped for the log (PitLog.casksTapped), every diver
-//    there has FeastFood food, FeastJoy recreation and OS_PitThought_Beanfeast (+4), and every drayman shark on the layer
+//    there has FeastFood food, FeastJoy recreation and OS_PitThought_Beanfeast (+4), and every drayman lammergeier on the layer
 //    has the evening off (RecoverFromState). One diver is enough. ErrorOnce 81224325.
-//  - The vat whale (round 1068). The first time in a dive a standing diver comes within WhaleReach of it (vatSeen), it
+//  - The vat glyptodon (round 1068). The first time in a dive a standing diver comes within WhaleReach of it (vatSeen), it
 //    comes through the vat house vast and round as the great vat, and every cask in the cellar answers it, every tap
 //    running at once: every colonist on the layer taps a cask (a cask each into casksTapped; tappedBy, so the drayman
-//    cannot lift them; TapJoy and OS_PitThought_Tapped), and every drayman shark on the layer leaves off hunting.
+//    cannot lift them; TapJoy and OS_PitThought_Tapped), and every drayman lammergeier on the layer leaves off hunting.
 //    One message. ErrorOnce 81224326.
 //  - The last cask (round 1069, the finale). When every cask is tapped (PitLog.casksTapped reaches Casks.Length), the
 //    next time divers are on the layer the last cask, chalked only with the date of the morning the water came, has been
@@ -177,7 +178,7 @@ namespace OpenSeas
                 t.stackCount = RollBeer;
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
-                Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cask bowerbird came hopping across the cellar floor of the drowned brewery, rolling something along with its beak the way it rolls treasures to its bower, and rolled it up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -214,7 +215,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*your very good health*", 6f);
-            Find.LetterStack.ReceiveLetter("The last cask", col + " has tapped every cask in the cellar of the drowned brewery now, from " + Whose(0) + "'s, laid down for " + ForWhat(0) + ", to " + Whose(Casks.Length - 2) + "'s, and drunk to every one of them, late as it was.\n\nAll but one: the last cask, at the end of the row, with no name chalked on its head at all, only a date, the date of the morning the water came. When " + names.ToCommaList(true) + " came down, it had been tapped. Somebody, nobody, had knocked the tap in during the night, and on its head stood a pewter tankard, full to the brim with a good head on it, and round the tankard, engraved in a careful hand, " + col + ".\n\nThe drayman shark lay by the empty dray and did not hunt anyone. The bung eels lay still in their casks. And somewhere above, the cold copper ticked once more, as if it were cooling after the last brew of all, and the brewery went quiet for good, and " + by.LabelShort + " drank what was in the tankard and brought it up.\n\nAt home, every evening at seven, the hour of the beanfeast, whoever is about raises it.\n\nThe brewery is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last cask", col + " has tapped every cask in the cellar of the drowned brewery now, from " + Whose(0) + "'s, laid down for " + ForWhat(0) + ", to " + Whose(Casks.Length - 2) + "'s, and drunk to every one of them, late as it was.\n\nAll but one: the last cask, at the end of the row, with no name chalked on its head at all, only a date, the date of the morning the water came. When " + names.ToCommaList(true) + " came down, it had been tapped. Somebody, nobody, had knocked the tap in during the night, and on its head stood a pewter tankard, full to the brim with a good head on it, and round the tankard, engraved in a careful hand, " + col + ".\n\nThe drayman lammergeier lay by the empty dray and did not hunt anyone. The bung nuthatches lay still in their casks. And somewhere above, the cold copper ticked once more, as if it were cooling after the last brew of all, and the brewery went quiet for good, and " + by.LabelShort + " drank what was in the tankard and brought it up.\n\nAt home, every evening at seven, the hour of the beanfeast, whoever is about raises it.\n\nThe brewery is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -226,7 +227,7 @@ namespace OpenSeas
             return log != null && log.breweryClosed;
         }
 
-        // ---------------------------------------------------------------- the vat whale (round 1068)
+        // ---------------------------------------------------------------- the vat glyptodon (round 1068)
         static void VatWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -256,7 +257,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*stands and stares*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*vast and round as the great vat*", 6f);
-                Messages.Message("The vat whale came through the vat house of the drowned brewery, vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman shark stood and stared after it and forgot what it was hauling." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The vat glyptodon came through the vat house of the drowned brewery, its domed shell vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier sat and stared after it and forgot what it was carrying." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -289,10 +290,10 @@ namespace OpenSeas
             }
             Thing at = Near(casks, guests[0].Position, FeastReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the beanfeast*", 5f);
-            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman shark had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // ---------------------------------------------------------------- hauled off (round 1066, the drayman shark's danger)
+        // ---------------------------------------------------------------- hauled off (round 1066, the drayman lammergeier's danger)
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
 
         static void Haul(Map map, PitMapMemory mem)
@@ -315,7 +316,7 @@ namespace OpenSeas
                 if (mem.tappedBy.Contains(d.thingIDNumber))
                 {
                     MoteMaker.ThrowText(d.DrawPos, map, "*a full cask*", 4f);
-                    Messages.Message("The drayman shark took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and heaved, and could not shift them: " + d.LabelShort + " has tapped a cask today and drunk to it, and a full cask is too heavy to lift. A drayman only takes the empties.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The drayman lammergeier took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and beat its great wings, and could not lift them: " + d.LabelShort + " has tapped a cask today and drunk to it, and a full cask is too heavy to lift. A drayman only takes the empties.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 try
@@ -339,7 +340,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Haul: " + e, 81224324); } catch { } continue; }
                 MoteMaker.ThrowText(d.DrawPos, map, "*hauled off*", 5f);
-                Messages.Message("The drayman shark took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and swung them up and hauled them off across the yard, away from everyone, the way the empties go out to the dray. Get to them. (A diver who has tapped a cask today is a full cask, and too heavy for it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The drayman lammergeier took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and swung them up and carried them off across the yard, away from everyone, the way the empties go out to the dray. Get to them. (A diver who has tapped a cask today is a full cask, and too heavy for it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
@@ -363,7 +364,7 @@ namespace OpenSeas
                 if (h != null) { p.health.RemoveHediff(h); thawed = true; }
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*on the boil*", 4f);
-                Messages.Message("A copper cuttle came down off the cold copper of the drowned brewery and wrapped itself round " + p.LabelShort + ", warm as the copper on brewing day with the wort at a rolling boil" + (thawed ? ", and the chill the water had put into them went out all at once" : "") + ". " + p.LabelShort + " will carry the warmth with them for a while, and the cold of the deeper water will not bite until it fades.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A copper snub-nosed monkey came down off the cold copper of the drowned brewery and curled itself round " + p.LabelShort + ", warm as the copper on brewing day with the wort at a rolling boil" + (thawed ? ", and the chill the water had put into them went out all at once" : "") + ". " + p.LabelShort + " will carry the warmth with them for a while, and the cold of the deeper water will not bite until it fades.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -384,7 +385,7 @@ namespace OpenSeas
                 mem.bungedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(e.DrawPos, map, "*pop*", 4f);
-                Messages.Message("A bung eel in the cellar of the drowned brewery pulled its head out of a cask with a pop and came nosing round " + p.LabelShort + "'s diving gear, the way it noses into a bung hole, and stopped up every little leak there was, tight as a cask. " + p.LabelShort + "'s air will go further until the stopping works loose.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A bung nuthatch in the cellar of the drowned brewery popped its head out of a cask's bung hole and came nosing round " + p.LabelShort + "'s diving gear, the way it plasters round the hole it lives in, and stopped up every little leak there was with mud, tight as a cask. " + p.LabelShort + "'s air will go further until the stopping works loose.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -404,7 +405,7 @@ namespace OpenSeas
                 if (p.needs.joy != null) p.needs.joy.CurLevel += MaltJoy;
                 PitThoughts.Give(p, "OS_PitThought_Malt");
                 MoteMaker.ThrowText(s.DrawPos, map, "*sweet as toffee*", 4f);
-                Messages.Message(p.LabelShort + " found the trail a malt snail had left over the malting floor of the drowned brewery, a thin brown crust, sweet-smelling, and broke a little off and ate it, the way the brewery children used to when nobody was looking. Sweet as toffee, and warm in the belly.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " found the honeydew a malt aphid had left over the malting floor of the drowned brewery, dried to a thin brown crust, sweet-smelling, and broke a little off and ate it, the way the brewery children used to when nobody was looking. Sweet as toffee, and warm in the belly.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -424,7 +425,7 @@ namespace OpenSeas
                 mem.frothedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(j.DrawPos, map, "*a good head on it*", 4f);
-                Messages.Message("A froth jelly rose slowly up through the water beside " + p.LabelShort + " in the drowned brewery, creamy white over its amber heart, the way the head rises on a pint drawn properly, and settled, and " + p.LabelShort + "'s spirits rose with it. They are in good cheer, and it will take more than usual to get them down for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A froth cockatoo came down beside " + p.LabelShort + " in the drowned brewery, creamy white, and slowly raised its amber crest, the way the head rises on a pint drawn properly, and settled it, and " + p.LabelShort + "'s spirits rose with it. They are in good cheer, and it will take more than usual to get them down for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
