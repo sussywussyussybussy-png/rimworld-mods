@@ -1,6 +1,6 @@
 // EATING THE PIT'S RARE ONES (round 591). A dish made from one of the cesspit's rare visitors (its sea specialty,
 // Specialties.cs, or one of Bank's imagined dishes, PitImagine) does to whoever eats it what its tasting note says:
-//   the immortal jelly: felt young again (+10)           the wishing star: a wish (an inspiration, PitKeepsakes.Wish)
+//   the immortal jelly: felt young again (+10)           the wishing tanuki: a wish (an inspiration, PitKeepsakes.Wish)
 //   the aurora siren: humming all day (+4)               the drifting eye: it looked back from the plate (-5)
 //   the phoenix fish: fire in the belly (+4)             the pacemaker jelly: a steady heart (+4)
 //   the ghost whale: a cold meal (-2)                    the leviathan calf: ate the calf (-4, the guilt of it)

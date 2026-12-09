@@ -6969,8 +6969,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PetalAngel</defName>
-    <label>petal angel</label>
-    <description>A little clear creature with pink wings like petals and a gold heart, that drinks from the glass garden's flowers by day the way a bee does.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>petal hoverfly</label>
+    <description>A hoverfly as big as a sparrow, its body banded rose-pink and gold so that it looks like a bee to anything that does not look closely, with big red eyes, two clear humming wings, and no sting at all. By day they hang in the air in front of the glass garden's flowers, perfectly still and then gone, and drink from them as a bee does; and what they drink heals them.\n\nFound nowhere but the cesspit, below the unbottom. Hardly a mouthful, and sweet as the flowers.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PetalAngel</texPath>
     </graphicData>
@@ -8301,8 +8301,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PickledPlesiosaur</defName>
-    <label>pickled plesiosaur</label>
-    <description>A long-necked reptile from before the dinosaurs died, kept in the brine lake for so long that it is pale, wrinkled and salted through like a pickle, and still swimming. Now and then it comes up out of the heavy brine and looks around, blinking, as if it had just woken.\n\nFound nowhere but the cesspit. Already cured: salty, sour and very good, sliced thin, with bread.</description>
+    <label>pickled great auk</label>
+    <description>A great auk: a big upright diving bird with short wings it swims with, a heavy grooved bill and a white patch before each eye, once black and white and now, after however long in the brine lake, pale and wrinkled and salted through like a pickle. The last of its kind in the world above were killed a long time ago, standing on a rock. This one is still swimming. Now and then it comes up out of the heavy brine and looks around, blinking, as if it had just woken and is not sure what year it is.\n\nFound nowhere but the cesspit. Salty, of course, and tender; a dish of it is the end of a story.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PickledPlesiosaur</texPath>
     </graphicData>
@@ -8385,8 +8385,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WishingStar</defName>
-    <label>wishing star</label>
-    <description>A sea star that is not a sea star: it is warm, it glows like a coal from inside, and where it crawls over the silver dust of the fallen stars it leaves a faint shining track. Divers who touch one say they made a wish without meaning to, and whoever cuts one up makes one too.\n\nFound nowhere but the cesspit. Hardly food at all; but whoever eats a piece is very lucky, or so they all say.</description>
+    <label>wishing tanuki</label>
+    <description>A tanuki, a raccoon dog: a little round soft animal with a black mask, short legs and a fat bushy tail, warm all through and glowing faintly from inside like a coal, as if it had swallowed one of the fallen stars, which some say it did. Now and then one comes padding over the fallen stars' silver dust, and leaves a faint shining track behind it. In the old stories it brings luck to whoever keeps it. Divers who touch one say they made a wish without meaning to, and whoever cuts one up makes one too.\n\nFound nowhere but the cesspit. Warm meat that stays warm; nobody quite likes to eat it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishingStar</texPath>
     </graphicData>

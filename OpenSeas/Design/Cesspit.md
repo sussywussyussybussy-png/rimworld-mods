@@ -5111,3 +5111,13 @@ round slow sunfish after the mola (the snowball sunfish, the egg mother). Same d
   the donkey), still Scald, still full of meals (teeth, hooves);
 - the penny warthog: coin-caked from the wishing pools, coins falling off it; Spines (the tusks) in place of ShellUp;
   still silver and blank coins in it (tusks, hooves).
+
+## Redesign 89: two more rare visitors
+
+- The wishing star was a second sea star after the aurora starfish. It is the wishing tanuki: a little round raccoon
+  dog, warm all through and glowing like a coal, as if it had swallowed a fallen star; it leaves a shining track on
+  the silver dust, still glows, and whoever cuts it up (or eats it) still makes a wish (teeth, claws).
+- The pickled plesiosaur was a second plesiosaur after the aurora longneck. It is the pickled great auk: the big
+  extinct diving auk, pickled pale in the brine lake and still swimming, blinking as if it had just woken (bill, wings).
+- The petal angel (glass garden) was a copy of the sea angel; it is the petal hoverfly, a sparrow-sized hoverfly banded
+  rose-pink and gold, hanging still before the glass flowers and drinking from them (mouth, legs; Mend, as before).

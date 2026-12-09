@@ -165,7 +165,7 @@ namespace OpenSeas
                 A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly")),
             // Fish_Pit_GlassSnail is a glass kakapo, Fish_Pit_Jewelfish a jewel treehopper and Fish_Pit_Lighteater a light-eater aye-aye since redesign 74 (9 Dec).
             new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
-                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),   // ShardMantis: a shard lancetfish since redesign 87
+                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),   // PetalAngel: a petal hoverfly since redesign 89; ShardMantis: a shard lancetfish since redesign 87
             // Fish_Pit_BrassCrab is a brass ostrich, Fish_Pit_RustStar a rust okapi, Fish_Pit_Clapper a clapper oropendola, Fish_Pit_HelmetEel a helmet giant water bug and Fish_Pit_PortholeOctopus a porthole jumping spider since redesign 75 (9 Dec).
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
                 A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus")),
@@ -433,7 +433,7 @@ namespace OpenSeas
             { "Mirror", "Fish_Pit_LookingGlassRay" },   // a looking-glass arowana since redesign 86 (was a ray, one of four rare great rays)
             { "Unbottom", "Fish_Pit_DriftingEye" },
             { "Curtain", "Fish_Pit_LanternWhaleShark" },
-            { "BrineLake", "Fish_Pit_PickledPlesiosaur" },
+            { "BrineLake", "Fish_Pit_PickledPlesiosaur" },   // a pickled great auk since redesign 89 (was a plesiosaur, a copy of the aurora longneck)
             { "Sponges", "Fish_Pit_SpongeHermit" },
             { "Graveyard", "Fish_Pit_BarnacleShark" },
             // round 581: every layer place has one now
@@ -441,7 +441,7 @@ namespace OpenSeas
             { "Pearl", "Fish_Pit_PearlDragon" },
             { "Prism", "Fish_Pit_PrismCuttle" },   // a prism kingfisher since redesign 86 (was a cuttlefish, a copy of the moon and flamboyant cuttles)
             { "Fossil", "Fish_Pit_Hallucigenia" },
-            { "Starfall", "Fish_Pit_WishingStar" },
+            { "Starfall", "Fish_Pit_WishingStar" },   // a wishing tanuki since redesign 89 (was a sea star, a copy of the aurora starfish)
             { "Leviathan", "Fish_Pit_LeviathanCalf" },
             { "Hollow", "Fish_Pit_MoonHare" },
             { "Maw", "Fish_Pit_ToothFairy" },

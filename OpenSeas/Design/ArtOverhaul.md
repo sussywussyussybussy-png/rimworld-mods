@@ -17,7 +17,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish). Round 11: fourteen more (glass eel to flamboyant cuttlefish; snails share a new snail body). Round 12: squids and rays (prism cuttlefish to evening ray; four of them remade in redesign 86: the prism kingfisher, the looking-glass arowana, the thunder teratorn and the evening gourami). Round 13: seals, sea cows and shrimps (curator ray to basket shrimp; three remade in redesign 87: the curator ibis, the prism electric catfish and the shard lancetfish). Round 14: shrimps, sea slugs and four rare visitors (nursemaid shrimp to egg mother; the nursemaid shrimp art fix is done; four remade in redesign 88: the snowball manul, the egg mother cichlid, the stockpot donkey and the penny warthog).
 
-Done: 594 of 627.
+Round 15 (9 Dec): the mosasaur, liopleurodon, pearl nautilus, ember isopod, feather star, brimstone hellbender, hallucigenia, and the first sharks drawn with a new shark body (a tall back fin and a tail whose upper lobe is longer): the reef prowler, the helicoprion with its tooth whorl, the armoured dunkleosteus and the slow sleeper shark. Three were look-alikes and were remade first (redesign 89): the wishing star is now the wishing tanuki, the pickled plesiosaur the pickled great auk, and the petal angel the petal hoverfly.
+
+Done: 608 of 627.
 
 ### bonyfish (75)
 
@@ -566,9 +568,9 @@ Done: 594 of 627.
 
 ### croc (3)
 
-- [ ] Fish_Pit_Mosasaur
+- [x] Fish_Pit_Mosasaur
 - [x] Fish_Pit_HallWarden
-- [ ] Fish_Pit_Liopleurodon
+- [x] Fish_Pit_Liopleurodon
 
 ### lamplighter (3)
 
@@ -579,42 +581,42 @@ Done: 594 of 627.
 ### star (2)
 
 - [x] Fish_Pit_RustStar
-- [ ] Fish_Pit_WishingStar
+- [x] Fish_Pit_WishingStar
 
 ### ammonite (1)
 
-- [ ] Fish_Pit_Nautilus
+- [x] Fish_Pit_Nautilus
 
 ### isopod (1)
 
-- [ ] Fish_Pit_EmberIsopod
+- [x] Fish_Pit_EmberIsopod
 
 ### featherstar (1)
 
-- [ ] Fish_Pit_FeatherStar
+- [x] Fish_Pit_FeatherStar
 
 ### seaangel_side (1)
 
-- [ ] Fish_Pit_PetalAngel
+- [x] Fish_Pit_PetalAngel
 
 ### newt (1)
 
-- [ ] Fish_Pit_BrimstoneHellbender
+- [x] Fish_Pit_BrimstoneHellbender
 
 ### longneck (1)
 
-- [ ] Fish_Pit_PickledPlesiosaur
+- [x] Fish_Pit_PickledPlesiosaur
 
 ### seaspider (1)
 
-- [ ] Fish_Pit_Hallucigenia
+- [x] Fish_Pit_Hallucigenia
 
 ### shark (66, AI showpieces)
 
-- [ ] Fish_Pit_ReefProwler
-- [ ] Fish_Pit_Helicoprion
-- [ ] Fish_Pit_Dunkleosteus
-- [ ] Fish_Pit_SleeperShark
+- [x] Fish_Pit_ReefProwler
+- [x] Fish_Pit_Helicoprion
+- [x] Fish_Pit_Dunkleosteus
+- [x] Fish_Pit_SleeperShark
 - [ ] Fish_Pit_Megalodon
 - [ ] Fish_Pit_Ichthyosaur
 - [ ] Fish_Pit_GoblinShark

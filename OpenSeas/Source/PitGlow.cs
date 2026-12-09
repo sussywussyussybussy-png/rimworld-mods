@@ -60,7 +60,7 @@ namespace OpenSeas
             { "Fish_Pit_Jewelfish", new ColorInt(170, 230, 90, 0) },      // a jewel treehopper since redesign 74: its green-gold helmet
             { "Fish_Pit_GoldenManta", new ColorInt(255, 220, 120, 0) },
             { "Fish_Pit_LanternWhaleShark", new ColorInt(255, 220, 140, 0) },
-            { "Fish_Pit_WishingStar", new ColorInt(255, 240, 170, 0) },
+            { "Fish_Pit_WishingStar", new ColorInt(255, 240, 170, 0) },   // the wishing tanuki's coal-glow (redesign 89)
             { "Fish_Pit_CenserJelly", new ColorInt(255, 110, 60, 0) },
         };
 

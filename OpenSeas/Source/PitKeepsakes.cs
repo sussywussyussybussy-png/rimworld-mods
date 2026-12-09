@@ -4,7 +4,7 @@
 //  - the tooth fairy: the little silver coin there always is in its belly (a few silver);
 //  - the pearl dragon: the pearls it took from the pearl beds, still in its crop;
 //  - the barnacle shark: one of the old harpoon guns' shafts still in its back, and the gun, rusted, on its line;
-//  - the wishing star: no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
+//  - the wishing star (a wishing tanuki since redesign 89): no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
 //    (an inspiration, if one is to be had).
 // Round 586, three that are not rare: the meteor chiton's iron plates (steel), the money cowrie's shell (a little
 // silver) and the brass ostrich's swallowed brass (steel; it was the brass crab's helmet scrap before redesign 75).
@@ -128,9 +128,9 @@ namespace OpenSeas
         {
             if (butcher == null || butcher.Dead || butcher.mindState == null || butcher.mindState.inspirationHandler == null) return;
             InspirationDef d = butcher.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
-            if (d != null && butcher.mindState.inspirationHandler.TryStartInspiration(d, butcher.LabelShort + " cut up the wishing star, and made a wish without meaning to."))
+            if (d != null && butcher.mindState.inspirationHandler.TryStartInspiration(d, butcher.LabelShort + " cut up the wishing tanuki, and made a wish without meaning to."))
                 return;
-            Messages.Message(butcher.LabelShort + " cut up the wishing star and made a wish; nothing came of it, this time.", butcher, MessageTypeDefOf.NeutralEvent, false);
+            Messages.Message(butcher.LabelShort + " cut up the wishing tanuki and made a wish; nothing came of it, this time.", butcher, MessageTypeDefOf.NeutralEvent, false);
         }
     }
 }

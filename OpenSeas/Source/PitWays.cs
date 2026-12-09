@@ -663,7 +663,7 @@ namespace OpenSeas
             // the shoaling fish and the sea slugs, are now a glass kakapo, a jewel treehopper (still glows, PitGlow, now
             // green-gold) and a light-eater aye-aye (still drinks the light, and its dish does, PitGlow); the petal angel,
             // the shard mantis and the glass eel kept; the shard mantis hunts, and has no way; a shard lancetfish since redesign 87)
-            { "Fish_Pit_PetalAngel", Mend },                 // it drinks from the flowers, and they heal it
+            { "Fish_Pit_PetalAngel", Mend },                 // it drinks from the flowers, and they heal it (a petal hoverfly since redesign 89)
             { "Fish_Pit_GlassSnail", Curious },              // it walks up to divers to look at them
             { "Fish_Pit_Jewelfish", Dazzle },                // they jump all at once, and the helmets flash
             { "Fish_Pit_Lighteater", Shy },                  // it goes off into the dark if a lamp comes near
