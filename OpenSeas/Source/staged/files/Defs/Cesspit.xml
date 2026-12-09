@@ -19352,4 +19352,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Tailor</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 901: a chalk cuttle's line (PitTailor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ChalkLine</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>inside the chalk line</label>
+        <description>A cuttlefish drew a tailor's chalk line round me on the floor of a drowned shop, and the thing that was hunting me stopped at it as if it were a wall. I have never felt so safe standing still.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

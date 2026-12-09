@@ -263,6 +263,7 @@ namespace OpenSeas
                     if (PitParlour.Floating(d, map)) continue;              // floating on the fizz of a float (round 878)
                     if (PitBarber.Slippery(d, f, map)) continue;            // too slippery with lather to catch hold of (round 883)
                     if (PitChemist.Blunted(f, map)) continue;               // its teeth ground down by a pestle cuttle (round 892)
+                    if (PitTailor.Chalked(d, map)) continue;                // inside a chalk cuttle's line (round 901)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

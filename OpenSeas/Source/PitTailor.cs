@@ -12,6 +12,12 @@
 //    (PitLog.suitsMeasured); it is let out and taken in until it fits them. They cannot carry it up, so the shop does
 //    the next best thing: the worst-worn thing they have on is mended to its full hit points along every seam, and if
 //    it is below MendUpTo it is made one quality better. OS_PitThought_Fitted (+3).
+//  - A CHALK LINE (round 901). At night a diver who comes within ChalkReach of a chalk cuttle, while not inside a line
+//    already, has the cuttle go round them on the floor dragging its fins, once a dive each cuttle (chalkUsed), and
+//    leave a clean chalk circle ChalkRadius across with them in the middle of it (chalkAt, chalkUntil, ChalkTicks).
+//    Hunters will not cross a tailor's chalk line: anything already hunting within ChalkStop of it stops at the line
+//    (RecoverFromState), and while the diver stays inside it nothing starts hunting them (PitTailor.Chalked, per pair,
+//    in PitHunt). OS_PitThought_ChalkLine (+2). ErrorOnce 81224204.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -26,6 +32,9 @@ namespace OpenSeas
         public const float Reach = 1.5f;
         public const int FittingLooks = 2;
         public const QualityCategory MendUpTo = QualityCategory.Masterwork;
+        public const string CuttleDef = "Fish_Pit_ChalkCuttle";
+        public const float ChalkReach = 3f, ChalkRadius = 4f, ChalkStop = 8f;
+        public const int ChalkTicks = 15000;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -56,6 +65,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            ChalkLine(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -121,6 +131,61 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Fitted");
             MoteMaker.ThrowText(table.DrawPos, map, "*" + Suit(i) + "*", 4f);
             Messages.Message(p.LabelShort + " stood at the cutting table in the drowned tailor's shop, and the tape measure on it uncurled by itself and went round them, chest and waist and inside leg, and the chalk wrote it down, and from the rail at the back came " + Suit(i) + ", made to measure " + For(i) + ", who never came back to collect it. It was let out and taken in, there and then, until it fitted " + p.LabelShort + " exactly; they could not carry it up, so it went back on the rail" + (mended.Length > 0 ? ";" + mended : ".") + (isNew ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a chalk line (round 901)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void ChalkLine(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.chalkUsed.Contains(c.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || !p.Position.InHorDistOf(c.Position, ChalkReach)) continue;
+                    int until;
+                    if (mem.chalkUntil.TryGetValue(p.thingIDNumber, out until) && now < until) continue;
+                    d = p; break;
+                }
+                if (d == null) continue;
+                mem.chalkUsed.Add(c.thingIDNumber);
+                mem.chalkAt[d.thingIDNumber] = map.cellIndices.CellToIndex(d.Position);
+                mem.chalkUntil[d.thingIDNumber] = now + ChalkTicks;
+                foreach (IntVec3 cell in GenRadial.RadialCellsAround(d.Position, ChalkRadius, true))
+                    if (cell.InBounds(map) && !cell.InHorDistOf(d.Position, ChalkRadius - 1f)) FleckMaker.ThrowDustPuff(cell, map, 0.6f);
+                int stopped = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!Hunting(a) || !a.Position.InHorDistOf(d.Position, ChalkStop)) continue;
+                    try { a.MentalState.RecoverFromState(); stopped++; }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.ChalkLine: " + e, 81224204); } catch { } }
+                }
+                PitThoughts.Give(d, "OS_PitThought_ChalkLine");
+                MoteMaker.ThrowText(c.DrawPos, map, "*a chalk line*", 4f);
+                Messages.Message("A chalk cuttle came out of the dark of the drowned tailor's shop and went round " + d.LabelShort + " on the floor, once, dragging its fins, and left a clean chalk circle with them in the middle of it, the kind a tailor draws round a pattern before he cuts. Nothing that hunts will cross a tailor's line" + (stopped > 0 ? (stopped == 1 ? "; the thing that was coming for them stopped at it, and turned away." : "; the " + stopped + " things that were coming stopped at it, and turned away.") : ".") + " It will not last the night, and it is only good while they stand inside it.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Chalked(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            int until, at;
+            if (!mem.chalkUntil.TryGetValue(d.thingIDNumber, out until) || Find.TickManager.TicksGame >= until) return false;
+            if (!mem.chalkAt.TryGetValue(d.thingIDNumber, out at)) return false;
+            return d.Position.InHorDistOf(map.cellIndices.IndexToCell(at), ChalkRadius);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
