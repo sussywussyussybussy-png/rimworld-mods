@@ -43,6 +43,15 @@
 //    strings and drift down in its wake, and every diver on the layer catches one and redeems the pledge it is tied to,
 //    one each, one the colony has not redeemed yet if any (the quickest way through the sixteen). RedeemJoy and
 //    OS_PitThought_Redeemed for each, and each remembers which (redeemedWhat), for the ledger snails.
+//  - THE LAST PLEDGE (round 969, the pawnshop finished). When the colony has redeemed all sixteen pledges
+//    (PitLog.pledgesRedeemed), the next time a diver is on the layer the bell over the shop door rings sixteen times, once
+//    for each one who came back, and the last ticket in the ledger, the broker's own keys, is written REDEEMED in the
+//    other hand. Every hunt on the layer ends; every diver there has their recreation filled; every colonist has
+//    OS_PitThought_LastPledge (+6 there, +3 elsewhere); a letter; and the diver who came in first is given the broker's
+//    keys, OS_PitHomeKeys (Building_PitHomeKeys, new art): every evening at LockHour it locks up, and everyone awake in
+//    its room gets OS_PitThought_LockedUp (+2); and every GiftDays days somebody, nobody, comes back for something, and
+//    leaves the money on the hook: GiftMin to GiftMax silver beside it. From then on nothing hunts in the pawnshop
+//    (PitPawnshop.Closed, in PitHunt). PitLog.pawnshopClosed. ErrorOnce 81224248.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,6 +63,7 @@ namespace OpenSeas
 {
     public static class PitPawnshop
     {
+        public const string HomeDef = "OS_PitHomeKeys";
         public const string Key = "Pawnshop", CounterDef = "OS_PitFeature_PawnCounter", Floor = "OS_PitPawnshopBoards", WhaleDef = "Fish_Pit_PledgeWhale";
         public const float Reach = 2f, RedeemJoy = 0.15f, WhaleReach = 6f;
         public const int CounterLooks = 2;
@@ -124,6 +134,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.pawnshopClosed && fin.pledgesRedeemed.Count >= Pledges.Length) { LastPledge(map, fin); return; }
             if (!mem.pledgeWhaleSeen) PledgeWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
@@ -223,6 +235,47 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
                 Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the last pledge (round 969)
+        static void LastPledge(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.pawnshopClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.LastPledge: " + e, 81224248); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastPledge", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last pledge*", 6f);
+            Find.LetterStack.ReceiveLetter("The last pledge", col + " has redeemed every pledge on the shelves of the drowned pawnshop now, from the wedding ring that paid the doctor to the doll the little girl pawned for her mother, and written REDEEMED across every ticket, and put every one of them back for whoever pawned it, in case they come.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the bell over the shop door rang, sixteen times, as if sixteen people had come in one after another out of the rain, and nobody was there. And in the ledger, under the last entry of all, the broker's own keys, left on the counter on the night the water came with a note that said back soon, somebody had written in the other hand: REDEEMED. Back now.\n\nThe brown-paper parcels in the back room were gone from their shelf. The broker shark lay along the bottom of the counter like a cat on a shop step and did not price anyone. And on the hook by the door the keys were hanging, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, they lock up; and now and then somebody comes back for something, and leaves the money on the hook.\n\nThe pawnshop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.pawnshopClosed;
         }
 
         // ---------------------------------------------------------------- the pledge whale (round 968)
@@ -408,6 +461,67 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The broker's keys from the drowned pawnshop, at home (round 969): every evening at LockHour they lock up, and
+    // everyone awake in their room is glad of it; and every GiftDays days somebody, nobody, comes back for something and
+    // leaves the money on the hook, GiftMin to GiftMax silver.
+    public class Building_PitHomeKeys : Building
+    {
+        public const int LockHour = 22, GiftDays = 15, GiftMin = 20, GiftMax = 60;
+        int lastDay = -1, evenings, lastGiftDay = -1, gifts;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeKeysDay", -1);
+            Scribe_Values.Look(ref evenings, "osHomeKeysEvenings", 0);
+            Scribe_Values.Look(ref lastGiftDay, "osHomeKeysGiftDay", -1);
+            Scribe_Values.Look(ref gifts, "osHomeKeysGifts", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != LockHour) return;
+                lastDay = day;
+                evenings++;
+                if (lastGiftDay < 0) lastGiftDay = day;
+                if (day - lastGiftDay >= GiftDays)
+                {
+                    lastGiftDay = day;
+                    gifts++;
+                    int n = Rand.RangeInclusive(GiftMin, GiftMax);
+                    Thing coins = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    coins.stackCount = n;
+                    GenPlace.TryPlaceThing(coins, Position, Map, ThingPlaceMode.Near);
+                    Messages.Message("Somebody, nobody, came back for something in the night, and left the money on the hook by the broker's keys from the drowned pawnshop: " + n + " silver, and a pledge ticket marked REDEEMED.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_LockedUp");
+                    there.Add(p.LabelShort);
+                }
+                MoteMaker.ThrowText(DrawPos, Map, "*click*", 4f);
+                if (there.Count > 0) Messages.Message("The broker's keys from the drowned pawnshop locked up for the night, as they do, click, and " + string.Join(", ", there.ToArray()) + " heard them, and felt that everything was where it should be.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the broker's keys: " + e, 81224248); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Evenings they have locked up: " + evenings + "\nTimes somebody has come back for something: " + gifts;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

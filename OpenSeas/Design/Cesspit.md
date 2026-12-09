@@ -202,10 +202,15 @@ What it means for the build:
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
     the drowned fire station (950, built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; 953 the hose: a hose squid near a diver with something hunting close washes the hunter back the length of an engine, stunned; 954 the ember: a diver who stays by an ember cuttle warms their hands at it; 955 up the ladder: a diver at an engine when something hunts them climbs out of reach; 956 the hydrant: a diver turns a hydrant crab on and the floor round it floods, and what hunts wades slow through it; 957 the helmet and the buckets: a helmet jelly settles on a diver's head (brave as the watch), and divers round a bucket snail pass it down the line; 958 the engine whale goes out through the station as an engine to a call, and every diver thanks a rescue from a page in its wake;
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
-    **the drowned pawnshop** (960, being built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille: a diver at the counter is behind the brass grille, and what hunts them bites the brass instead and hangs off it, stunned, though not more than once in a while; 962 the broker's eye: the broker shark prices a diver by what they have on and about them, hardly looks at one worth too little and watches for one worth a lot; 963 the ledger snail: a diver who has redeemed a pledge reads in a ledger snail's trail what became of the one who pawned it, always kinder than the pawning; 964 by candle-end: a tallow cuttle holds its light down to the boards by a diver's feet and shows the coins nobody ever stooped for; 965 the back room: once the colony has redeemed eight pledges, the door behind the counter stands open once a dive on the things the broker redeemed himself and kept for their owners, and the diver comes away inspired; 966 the three balls: three of the jellies hang together like the sign over the door and juggle, and every diver near watches, and so does anything hunting, stock still; 967 in pawn: a ticket crab tucks itself under something hunting a diver like the ticket on a pledge, and it leaves off the hunt and goes to wait at the counter; 968 the pledge whale goes along the shelves counting them, and the tickets drift down in its wake, and every diver redeems a pledge; still to come: three brass balls over the door gone green, a counter with a brass grille,
-    shelves to the ceiling of things pledged and never redeemed, each with a pledge ticket tied on with string, and the broker's ledger
-    open on the counter; by day ticket crabs, a ledger snail, and a three-ball jelly like the sign over the door; by night a grille eel,
-    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: finished at 969 when all sixteen are redeemed, and something redeemed for home).
+    the drowned pawnshop (960, built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille, which what hunts a diver at the counter bites instead; 962 the broker's eye, the broker shark pricing a diver by what they have on them and hardly looking at one worth too little; 963 the ledger snail, which shows what became of the one who pawned a thing; 964 by candle-end, a tallow cuttle showing the coins nobody ever stooped for; 965 the back room, where the broker kept what he redeemed himself for its owners; 966 the three balls, three jellies juggling and everything stopping to watch; 967 in pawn, a ticket crab sending a hunter off to wait at the counter; 968 the pledge whale, in whose wake every diver redeems a pledge;
+    finished in 969 with the last pledge, the broker's own keys, redeemed, and the bell over the door ringing sixteen times, and the keys for home, which lock up every night and now and then find money left on the hook), and next
+    **the drowned bowling alley** (970, to build, `PitLanes.cs`: long polished lanes gone dull under the water, pins still standing at
+    the far ends, a ball return, racks of balls, shoes in pigeonholes, and over every lane a scoreboard with an unfinished game chalked
+    on it; by day pin crabs, ball snails and shoe jellies; by night gutter eels, chalk cuttles, and the strike shark, which hunts; very
+    rarely the perfect-game whale. Ideas: sixteen unfinished games, the last frame bowled at last; the gutter, which a hunter knocked
+    into slides away down; a strike that scatters everything near the pins; the ball return that brings back what was lost; the
+    scoreboard, which chalks up the colony; the shoe jellies; the strike shark; the perfect-game whale; finished at 979 when all sixteen
+    games are finished, with something from the lanes for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1216,6 +1221,8 @@ What it means for the build:
 - Redeeming a hunter: a diver who goes to the counter where a pledged hunter waits can redeem it, and it is tame for the rest of the dive.
 - The unclaimed sale: once a season the shelves are cleared, and everything unredeemed is sold off at the colony's door by a travelling crab.
 - The whale's own pledge: a ticket tied round the pledge whale's flipper; whoever reads it learns the whale itself was pawned once, by the sea, and never redeemed.
+- Bowling at home: the keys, the fire bell and the little figures could one day be set out together in a little museum room, with a mood for the whole collection.
+- The alley's lost-and-found: one odd bowling shoe from every stratum above, each with a story.
 
 ## Done
 
@@ -3316,4 +3323,20 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
 - `PitPawnshop.PledgeWhale`, the pattern of the engine whale at 958: the first time a diver comes within WhaleReach (6) of the pledge whale in a dive (mem.pledgeWhaleSeen, saved as osPledgeWhaleSeen), every diver on the layer catches a pledge ticket in its wake. Each redeems a pledge, preferring ones the colony has not redeemed yet, and gets RedeemJoy and OS_PitThought_Redeemed.
 - Each diver's pledge goes into mem.redeemedWhat, so a ledger snail (963) can then tell them what became of its owner.
 - One message lists who redeemed what, with the count of 16.
+- Not tested in the game.
+
+### Round 969, the last pledge, the pawnshop finished
+- The pawnshop is finished. When the colony has redeemed all sixteen pledges (PitLog.pledgesRedeemed), the next time a diver is on the layer `PitPawnshop.LastPledge` runs. The shop bell rings sixteen times, and the broker's own keys are written REDEEMED in the other hand.
+- What the finale does:
+  - Every hunt on the layer ends (RecoverFromState).
+  - Every diver there has their recreation filled.
+  - Every colonist gets OS_PitThought_LastPledge (+6 there, +3 elsewhere).
+  - A letter.
+  - The first diver is given the broker's keys (OS_PitHomeKeys, minified, into their inventory).
+- `PitPawnshop.Closed`, a hush in PitHunt before PitFireStation.Closed: nothing hunts in the pawnshop again. PitLog.pawnshopClosed, saved.
+- `Building_PitHomeKeys` (new art, homekeys()):
+  - Every evening at LockHour (22) they lock up, and everyone awake in their room gets OS_PitThought_LockedUp (+2).
+  - Every GiftDays (15) days, GiftMin to GiftMax (20 to 60) silver is left beside them.
+  - Its inspect string counts both. ErrorOnce 81224248.
+- Next, round 970: the drowned bowling alley is named and planned in the backlog and in Part 8.
 - Not tested in the game.

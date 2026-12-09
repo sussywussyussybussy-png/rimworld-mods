@@ -20289,6 +20289,65 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 969: the broker's keys, given at the last pledge (PitPawnshop, Building_PitHomeKeys); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeKeys</defName>
+    <label>broker's keys</label>
+    <description>A ring of old brass keys on a hook on a little dark board, with a pawn ticket tied on with string and REDEEMED written across it in two hands: the keys of the drowned pawnshop, left on the counter on the night the water came with a note that said back soon, given on the night the last pledge was redeemed.\n\nEvery evening they lock up, and everyone in their room feels that everything is where it should be. And now and then somebody, nobody, comes back for something in the night, and leaves the money on the hook.</description>
+    <thingClass>OpenSeas.Building_PitHomeKeys</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeKeys</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastPledge</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last pledge</label>
+        <description>They say the bell over the door of the drowned pawnshop rang sixteen times, once for each one who came back, and the broker's own keys are redeemed. They are hanging at home now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last pledge</label>
+        <description>The shop bell rang sixteen times and nobody came in, and under the last entry in the ledger somebody had written REDEEMED, back now. I heard the bell. Every time.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LockedUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>locked up for the night</label>
+        <description>The broker's keys locked up for the night, click. Everything is where it should be.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_Juggled</defName>
     <durationDays>1</durationDays>
