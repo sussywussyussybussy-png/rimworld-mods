@@ -39,11 +39,17 @@
 //    diagonal of the floor, within LineSlack cells), and along those lines it sees StraightSight as far
 //    (PitPrinter.OnTheLine, per pair, in PitHunt). A diver who keeps off its lines cannot be hunted by it. The first
 //    time one is hunting on the layer in a dive (lineWarned), the divers are told: keep off its lines.
+//  - STOP PRESS (round 937). Once a dive (stopPressed), at StopHour, if a diver is on the layer, somebody, nobody,
+//    shouts STOP THE PRESSES down the length of the works, and every press stops at once with a crash, and in the
+//    silence after it every hunter on the layer stops its hunt (RecoverFromState) and goes to look at the nearest press,
+//    to see what the news is (a Goto job). And there is news: a late headline set in the stop-press column, one the
+//    colony has not printed yet if any (PitLog.headlinesPrinted). ErrorOnce 81224225.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -67,6 +73,7 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_GuillotineShark";
         public const float StraightSight = 1.4f;
         public const int LineSlack = 1;
+        public const int StopHour = 23;
 
         // What a diver makes of a headline read back to front, when they make the wrong thing of it.
         static readonly string[] Misreads =
@@ -107,6 +114,7 @@ namespace OpenSeas
             if (mem == null) return;
             LookOut(map, mem);
             if (!mem.lineWarned) LineWarn(map, mem);
+            if (!mem.stopPressed && GenLocalDate.HourOfDay(map) == StopHour) StopPress(map, mem);
             Ink(map, mem);
             if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
             if (!PitBiomes.NightNow()) Galley(map, mem);
@@ -318,6 +326,40 @@ namespace OpenSeas
             int dx = Math.Abs(d.Position.x - f.Position.x), dz = Math.Abs(d.Position.z - f.Position.z);
             bool square = dx <= LineSlack || dz <= LineSlack || Math.Abs(dx - dz) <= LineSlack;
             return square ? StraightSight : 0f;
+        }
+
+        // ---------------------------------------------------------------- stop press (round 937)
+        static void StopPress(Map map, PitMapMemory mem)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            mem.stopPressed = true;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
+            List<Thing> presses = def != null ? map.listerThings.ThingsOfDef(def) : new List<Thing>();
+            int stopped = 0;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(a)) continue;
+                try
+                {
+                    a.MentalState.RecoverFromState();
+                    stopped++;
+                    Thing best = null;
+                    float bd = float.MaxValue;
+                    foreach (Thing t in presses) { float dd = t.Position.DistanceToSquared(a.Position); if (dd < bd) { bd = dd; best = t; } }
+                    IntVec3 go;
+                    if (best != null && a.jobs != null && CellFinder.TryFindRandomCellNear(best.Position, map, 3, c => c.Standable(map), out go))
+                        a.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, go), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.StopPress: " + e, 81224225); } catch { } }
+            }
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.headlinesPrinted.Contains(Headline(i));
+            if (isNew) log.headlinesPrinted.Add(Headline(i));
+            MoteMaker.ThrowText(by.DrawPos, map, "*STOP PRESS*", 6f);
+            Messages.Message("Late at night, somebody, nobody, shouted STOP THE PRESSES down the length of the drowned printing works, and every press stopped at once with a crash" + (stopped > 0 ? ", and in the silence after it " + (stopped == 1 ? "the one thing that was hunting stopped too, and went" : "the " + stopped + " things that were hunting stopped too, and went") + " to look at the nearest press to see what the news was" : "") + ". There was news, set late in the stop-press column: " + Headline(i) + ", " + Under(i) + "." + (isNew ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
