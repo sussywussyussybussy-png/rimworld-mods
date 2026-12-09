@@ -49,6 +49,14 @@
 //    Every diver on the layer takes one down and finds it fired: a fresh pot for the log where one is left, recreation,
 //    OS_PitThought_Fired, and they count as having fired one (firedBy). Every kiln shark on the layer cools and stops
 //    hunting (RecoverFromState). One message. ErrorOnce 81224307.
+//  - The last firing (round 1049, the finale). When every pot has been fired (PitLog.potsFired reaches Pots.Length), the
+//    next time divers are on the layer the last pot, thrown on the night the water came and still soft on its turning
+//    wheel, has been fired in the night by nobody, with the handprints off the shelf (PitLog.handprints) pressed round its
+//    belly: every hunter on the layer recovers, every diver there has their recreation filled, every colonist has
+//    OS_PitThought_LastFiring (+6 there, +3 at home), and a letter tells it. The jug is given to one of them, minified,
+//    as OS_PitHomeHandprintJug (Building_PitHomeHandprintJug: every morning at WarmHour it is warm as if fresh from the
+//    kiln, and every awake colonist in its room has OS_PitThought_WarmJug, +3 for those whose handprint is on it and +2
+//    for the rest). Then the pottery is closed (PitLog.potteryClosed; Closed, a hush in PitHunt). ErrorOnce 81224308.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -60,6 +68,7 @@ namespace OpenSeas
     {
         public const string Key = "Pottery", KilnDef = "OS_PitFeature_BottleKiln", Floor = "OS_PitPotteryBrick", WhaleDef = "Fish_Pit_BottleKilnWhale";
         public const float Reach = 2.5f, FireJoy = 0.15f, WhaleReach = 6f;
+        public const string HomeDef = "OS_PitHomeHandprintJug";
         public const int FireLooks = 2;
         public const string GlazeDef = "Fish_Pit_GlazeSnail", GlazedDef = "OS_PitGlazed";
         public const float GlazeReach = 1.5f;
@@ -106,6 +115,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.potteryClosed && fin.potsFired.Count >= Pots.Length) { LastFiring(map, fin); return; }
             if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
             Cake(map, mem);
             Centre(map, mem);
@@ -130,6 +141,51 @@ namespace OpenSeas
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last firing (round 1049, the finale)
+        static void LastFiring(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.potteryClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.LastFiring: " + e, 81224308); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastFiring", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            int hands = log.handprints.Count;
+            MoteMaker.ThrowText(by.DrawPos, map, "*it rings like a bell*", 6f);
+            Find.LetterStack.ReceiveLetter("The last firing", col + " has fired every pot on the shelves of the drowned pottery now, from the christening bowl for the vicarage to the blue marble the boy saved up a penny for, and the potter's own best pot that he threw just to see if he still could, and every one of them has rung like a bell when it was tapped.\n\nAll but one: the last pot, thrown on the night the water came, still soft, on a wheel that never stopped turning. When " + names.ToCommaList(true) + " came down, the wheel had stopped. Somebody, nobody, had taken the pot off it and set it in the kiln and fired it in the night, and it was standing on the kiln step, still warm: a brown jug, salt-glazed, with " + (hands > 0 ? (hands == 1 ? "a handprint" : hands + " handprints") + " pressed round its belly, the ones off the shelf, and in among them a little print like a crab's" : "the print of a crab's claw pressed into its belly") + ".\n\nThe kiln shark lay along the cold bricks and did not hunt anyone. The throwing eels lay still on the wheels. And the great bottle kiln let out one last ring of smoke from the top, and went cold for good, and " + by.LabelShort + " picked up the jug.\n\nAt home, every morning, it is warm, as if it had just come out of the kiln.\n\nThe pottery is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.potteryClosed;
         }
 
         // ---------------------------------------------------------------- the bottle-kiln whale (round 1048)
@@ -384,6 +440,52 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- the handprint jug, at home (round 1049)
+    public class Building_PitHomeHandprintJug : Building
+    {
+        public const int WarmHour = 7;
+        int lastDay = -1, mornings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeHandprintJugDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeHandprintJugMornings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != WarmHour) return;
+                lastDay = day;
+                mornings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*warm from the kiln*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool hand = log != null && log.handprints.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_WarmJug", hand ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's handprint jug: " + e, 81224308); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Mornings it has been warm: " + mornings + (log != null ? "\nHandprints round its belly: " + log.handprints.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

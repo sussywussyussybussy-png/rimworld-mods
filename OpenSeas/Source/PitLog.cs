@@ -75,6 +75,7 @@ namespace OpenSeas
         public List<string> figuresNamed = new List<string>();                        // wax figures named at the drowned waxworks, ever (round 940)
         public List<string> headlinesPrinted = new List<string>();                    // headlines printed at the drowned printing works, ever (round 930)
         public List<string> callsPut = new List<string>();                            // calls put through at the drowned telephone exchange, ever (round 920)
+        public bool potteryClosed;                                                    // every pot fired: the last firing (round 1049)
         public bool millClosed;                                                       // every sack ground: the last sack (round 1039)
         public List<string> millCrew = new List<string>();                            // who was there for the last sack (round 1039)
         public bool boatyardClosed;                                                   // every boat launched: the last launch (round 1029)
@@ -262,6 +263,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref pawnshopClosed, "osPitLogPawnshopClosed", false);
             Scribe_Values.Look(ref lanesClosed, "osPitLogLanesClosed", false);
             Scribe_Values.Look(ref hospitalClosed, "osPitLogHospitalClosed", false);
+            Scribe_Values.Look(ref potteryClosed, "osPitLogPotteryClosed", false);
             Scribe_Values.Look(ref millClosed, "osPitLogMillClosed", false);
             Scribe_Collections.Look(ref millCrew, "osPitLogMillCrew", LookMode.Value);
             if (millCrew == null) millCrew = new List<string>();

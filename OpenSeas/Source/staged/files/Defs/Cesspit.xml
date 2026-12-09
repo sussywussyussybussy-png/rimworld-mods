@@ -21955,6 +21955,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1049: the pottery's handprint jug, given at the last firing (PitPottery, Building_PitHomeHandprintJug); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeHandprintJug</defName>
+    <label>handprint jug</label>
+    <description>A brown salt-glazed jug, round-bellied, with handprints pressed all round its belly and a little print like a crab's claw in among them: the last pot thrown in the drowned pottery, on the night the water came, found fired on the kiln step on the day the kiln went cold for good.\n\nEvery morning it is warm, as if it had just come out of the kiln, and whoever is about in its room is glad of it, and gladder still if it is their own handprint on it.</description>
+    <thingClass>OpenSeas.Building_PitHomeHandprintJug</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeHandprintJug</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>650</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastFiring</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last firing</label>
+        <description>They say the last pot in the drowned pottery was fired in the night by nobody, a jug with handprints round it, and the kiln went cold for good. The jug is here now, and it is warm in the mornings.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last firing</label>
+        <description>The last pot, thrown on the night the water came, had been fired in the night and stood on the kiln step still warm, a jug with our handprints round its belly. The kiln let out one last ring of smoke. Every pot fired.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WarmJug</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the warm jug</label>
+        <description>The jug from the drowned pottery was warm this morning, as if it had just come out of the kiln. Nice to put your hands round.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the warm jug, and my handprint</label>
+        <description>The jug from the drowned pottery was warm this morning, as if it had just come out of the kiln, and my own handprint is on it, fired for good.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1039: the mill's corn dolly, given at the last sack (PitMill, Building_PitHomeCornDolly); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeCornDolly</defName>
