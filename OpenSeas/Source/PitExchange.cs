@@ -35,6 +35,11 @@
 //    as far as they would be seen; a diver who keeps quiet (drafted: on business, saying nothing) is heard only
 //    ListenQuiet as far (PitExchange.Listening, per pair, in PitHunt's seen; only the party-line shark). The first time
 //    one is hunting on the layer in a dive (listenWarned), the divers are told: it is listening; keep quiet.
+//  - PUT THROUGH TO SOMEWHERE BETTER (round 926). A diver who comes within JackReach of a jack crab while something is
+//    hunting within JackDanger of them, once a dive each crab (jackUsed), has the crab reach up and plug its claw into
+//    the nearest jack, click: and the diver is put through, as a call is, to somewhere better. They are moved, at once,
+//    to a cell they can reach within JackHop of where they stood and at least JackClear from every hunter on the layer.
+//    If there is nowhere better, the crab unplugs and nothing happens. ErrorOnce 81224220.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +65,9 @@ namespace OpenSeas
         public const float SnailReach = 1.5f;
         public const string SharkDef = "Fish_Pit_PartyLineShark";
         public const float ListenLoud = 1.5f, ListenQuiet = 0.5f;
+        public const string CrabDef = "Fish_Pit_JackCrab";
+        public const float JackReach = 1.5f, JackDanger = 12f, JackClear = 20f;
+        public const int JackHop = 30;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -95,6 +103,7 @@ namespace OpenSeas
             Lamps(map, mem);
             CallHome(map, mem);
             if (!mem.listenWarned) ListenWarn(map, mem);
+            JackCrabs(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -275,6 +284,55 @@ namespace OpenSeas
                 PitThoughts.Give(home, "OS_PitThought_CallHome", 1);
                 MoteMaker.ThrowText(home.DrawPos, home.Map, "*hello? hello?*", 4f);
                 Messages.Message(p.LabelShort + " picked up a bakelite snail in the drowned telephone exchange, as you would a receiver, and held it to their ear, and heard it ringing at home, a long way up; and " + home.LabelShort + " picked up. They talked for a minute about nothing much, the weather up there and the weather down here, and then the line went, and " + p.LabelShort + " put the snail down again, gently.", new LookTargets(p, home), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- somewhere better (round 926)
+        static void JackCrabs(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in crabs)
+            {
+                if (mem.jackUsed.Contains(c.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, JackReach)) { d = p; break; }
+                if (d == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                bool danger = false;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(d.Position, JackDanger)) { danger = true; break; }
+                if (!danger) continue;
+                mem.jackUsed.Add(c.thingIDNumber);
+                Pawn diver = d;
+                List<Pawn> hs = hunters;
+                IntVec3 to = IntVec3.Invalid;
+                try
+                {
+                    IntVec3 found;
+                    if (CellFinder.TryFindRandomCellNear(diver.Position, map, JackHop, x =>
+                        {
+                            if (!x.Standable(map) || x.Fogged(map)) return false;
+                            for (int i = 0; i < hs.Count; i++) if (hs[i].Position.InHorDistOf(x, JackClear)) return false;
+                            return diver.CanReach(x, PathEndMode.OnCell, Danger.Deadly);
+                        }, out found))
+                    {
+                        to = found;
+                        FleckMaker.ThrowDustPuff(diver.Position, map, 1f);
+                        diver.Position = to;
+                        diver.Notify_Teleported(true, true);
+                        FleckMaker.ThrowDustPuff(to, map, 1f);
+                    }
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.JackCrabs: " + e, 81224220); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, to.IsValid ? "*click*" : "*no line*", 4f);
+                if (to.IsValid)
+                    Messages.Message("A jack crab under the switchboards of the drowned telephone exchange saw what was coming for " + diver.LabelShort + ", and reached up and plugged its claw into the nearest jack, click: and " + diver.LabelShort + " was put through, as a call is, to somewhere better, a long way down the exchange from anything hunting.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
