@@ -144,6 +144,13 @@ namespace OpenSeas
             { "Fish_Pit_LiftAngler", Venom },                // a diving bell spider's bite
             { "Fish_Pit_FurCuttle", Curious },               // a sloth comes slowly to see what kind of coat you are
             { "Fish_Pit_FloorwalkerShark", Grip },           // what a crocodile seizes it holds
+            // the drowned planetarium (redesign 14)
+            { "Fish_Pit_UsherCrab", Curious },               // a pineconefish comes to show you to a seat
+            { "Fish_Pit_DomeJelly", Shed },                  // a larvacean leaves its house behind
+            { "Fish_Pit_OrreryFish", Alarm },                // the whirligigs' little system scatters
+            { "Fish_Pit_ProjectorOctopus", Shock },          // a stargazer's battery behind the eyes
+            { "Fish_Pit_MeteorEel", Numb },                  // an arrow worm's numbing bite
+            { "Fish_Pit_BlackoutShark", Chill },             // a bite cold as the space between stars
         };
 
         public static int Of(Thing t)

@@ -2234,7 +2234,7 @@
     <stages>
       <li>
         <label>the sun of a small system</label>
-        <description>I stood still in a drowned planetarium and the little spotted fish started going round me like planets. Near ones fast, far ones slow. For about ten minutes I was the sun.</description>
+        <description>I stood still in a drowned planetarium and the little gold-spotted beetles started going round me like planets. Near ones fast, far ones slow. For about ten minutes I was the sun.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -2270,7 +2270,7 @@
     <stages>
       <li>
         <label>a moon under the sea</label>
-        <description>A whale came up under the dome of a drowned planetarium and hung there, round and pale and pocked, and it was the moon. I sat in the moonlight at the bottom of the sea. It was very quiet.</description>
+        <description>A pufferfish came up under the dome of a drowned planetarium and blew itself up, round and pale and pocked, and it was the moon. I sat in the moonlight at the bottom of the sea. It was very quiet.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -2282,7 +2282,7 @@
     <stages>
       <li>
         <label>a nap under the stars</label>
-        <description>A crab showed me to my seat in a drowned planetarium and the seat tipped back and I fell asleep under stars that don't exist. Best sleep I've had in years.</description>
+        <description>A fish with a torch on its chin showed me to my seat in a drowned planetarium and the seat tipped back and I fell asleep under stars that don't exist. Best sleep I've had in years.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -5042,7 +5042,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitProjectorLens</defName>
     <label>star projector lens</label>
-    <description>One of the little lenses off the drowned planetarium's star projector, set in a black iron collar on a squat stand, that a projector octopus sat over, night after night, until its own stars were in it. Set down, it throws the sky that never was up onto the ceiling, faint and blue and slowly turning.\n\nAnyone asleep in the same room sleeps under those stars.</description>
+    <description>One of the little lenses off the drowned planetarium's star projector, set in a black iron collar on a squat stand, that a projector stargazer sat on, face up, night after night, until its own stars were in it. Set down, it throws the sky that never was up onto the ceiling, faint and blue and slowly turning.\n\nAnyone asleep in the same room sleeps under those stars.</description>
     <thingClass>OpenSeas.Building_PitProjectorLens</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitProjectorLens</texPath>
@@ -10173,8 +10173,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UsherCrab</defName>
-    <label>usher crab</label>
-    <description>A neat little crab in navy blue with gold flecks like buttons, that shows divers along the drowned planetarium's rows of tip-up seats by day, waving one claw like a torch, and is very particular about where you sit. Follow one and it shows you to a seat, which tips back, and you sleep.\n\nFound nowhere but the cesspit. Sweet and neat; please keep to the aisles. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <label>usher pineconefish</label>
+    <description>A pineconefish, round and armoured in big gold scales edged dark like the braid on a uniform, with a little light on each side of its jaw that it blinks on and off like a torch, that shows divers to their seats in the drowned planetarium by day, along the rows, very particular about which seat. It comes up to anyone standing about as if they had a ticket.\n\nFound nowhere but the cesspit. Mostly armour; a little sweet meat inside. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UsherCrab</texPath>
     </graphicData>
@@ -10185,8 +10185,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DomeJelly</defName>
-    <label>dome jelly</label>
-    <description>A deep blue jelly, round as the dome it lives under, with white threads trailing like the lines that join stars on a chart, that drifts under the drowned planetarium's ceiling by day. In stock by a sushi bar, it hangs over the dining room like a night sky.\n\nFound nowhere but the cesspit. Cool and faintly fizzy, like night air. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <label>dome larvacean</label>
+    <description>A larvacean, a little tadpole-like thing no longer than a finger, that spins about itself a house of clear blue mucus as big as a dome, and lives in the middle of it beating its tail, under the drowned planetarium's ceiling by day; the fine threads of the house's filter run across it like the lines on a star chart. Hurt one and it leaves its house behind and is gone.\n\nFound nowhere but the cesspit. Hardly anything to eat; but the sushi bar hangs a house over the dining room like a night sky. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DomeJelly</texPath>
     </graphicData>
@@ -10197,8 +10197,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrreryFish</defName>
-    <label>orrery fish</label>
-    <description>A round little fish in dark blue, spotted all over with little pale gold dots like planets, that swims in slow circles round the drowned planetarium's projector by day, as if it were what goes round. Stand still among a few and they go round you instead.\n\nFound nowhere but the cesspit. Mild and round; it goes round and round. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <label>orrery whirligig</label>
+    <description>A whirligig beetle, oval and glossy blue-black and spotted gold like a little planet, that goes round and round the drowned planetarium's projectors by day in circles, a dozen of them, each in its own orbit, near ones fast and far ones slow. Stand still among them and they go round you instead. Hurt one and the whole system scatters.\n\nFound nowhere but the cesspit. Crunchy. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrreryFish</texPath>
     </graphicData>
@@ -10209,8 +10209,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ProjectorOctopus</defName>
-    <label>projector octopus</label>
-    <description>A dark octopus speckled all over with points of light like stars, that sits on the drowned planetarium's projector at night with its arms over the lenses, and the light comes through it and the stars it throws on the dome are the ones on its skin. Cut up, it sometimes leaves the lens it sat on.\n\nFound nowhere but the cesspit. Smoky and sweet; tastes of the dark. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <label>projector stargazer</label>
+    <description>A stargazer, a heavy fish with a broad flat head and its eyes on top of it, always looking up, its great mouth turned up too, dark and speckled all over with points of light like stars, that sits on the drowned planetarium's projector at night with its face to the lenses, and the light comes through it onto the dome. Touch one and it shocks you: stargazers carry a battery behind their eyes.\n\nFound nowhere but the cesspit. Firm and white, if you can face it. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ProjectorOctopus</texPath>
     </graphicData>
@@ -10221,8 +10221,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MeteorEel</defName>
-    <label>meteor eel</label>
-    <description>A slim dark eel banded along its length with bright white dashes like the trail of a shooting star, that shoots across the drowned planetarium at night, very fast, from one side of the dome to the other, and is gone almost before anyone can make a wish. A diver who sees one go makes a wish, and sometimes it comes true.\n\nFound nowhere but the cesspit. Quick and clean; make a wish. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <label>meteor arrow worm</label>
+    <description>An arrow worm as long as an arm, glass-clear but for a streak of white down its middle, with a crown of grasping spines at its head and little fins like flights, that shoots across the drowned planetarium's dome at night, so fast it leaves a white trail in the dark like a falling star; divers wish on them. Its bite numbs.\n\nFound nowhere but the cesspit. Too fast to catch, mostly; almost nothing to eat. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MeteorEel</texPath>
     </graphicData>
@@ -10233,8 +10233,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BlackoutShark</defName>
-    <label>blackout shark</label>
-    <description>A shark so black it can only be seen by the stars it covers and its fin tips, pale like the rim of an eclipse, that moves across the drowned planetarium's dome at night like a hole in the sky going by, and hunts whatever is under it. While the crater whale hangs under the dome, it does not hunt.\n\nFound nowhere but the cesspit. Dark and strong; the stars went out. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <label>blackout jaguar</label>
+    <description>A jaguar, black all over, its rosettes showing only when starlight falls across it, that swims the drowned planetarium's dark at night as jaguars swim rivers, so black it can only be seen by the stars it covers and its eyes, pale like the rim of an eclipse, and hunts divers. Its bite is cold, like the space between stars. It is no use at all with the moon up.\n\nFound nowhere but the cesspit. Lean and dark. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlackoutShark</texPath>
     </graphicData>
@@ -10245,8 +10245,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CraterWhale</defName>
-    <label>crater whale</label>
-    <description>A vast pale whale, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely hangs under the drowned planetarium's dome, quite still, and is the moon, for as long as it stays. While it is there, the blackout sharks do not hunt. Cut open, there is a piece of the moon in it.\n\nFound nowhere but the cesspit. Pale and rich; tastes of a cold night. Found nowhere but the drowned planetarium, very rarely, below the unbottom.</description>
+    <label>crater puffer</label>
+    <description>A pufferfish as big as a room, blown up round as a full moon, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely rises under the drowned planetarium's dome and hangs there, quite still, and is the moon for as long as it stays. There is a piece of the moon inside it.\n\nFound nowhere but the cesspit. Poisonous, like every puffer; the piece of the moon is the thing. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CraterWhale</texPath>
     </graphicData>
@@ -15646,11 +15646,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </comps>
   </ThingDef>
-  <!-- round 765: a piece of the moon, from the crater whale (PitKeepsakes, PitPlanetarium) -->
+  <!-- round 765: a piece of the moon, from the crater puffer (PitKeepsakes, PitPlanetarium) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitMoonPiece</defName>
     <label>piece of the moon</label>
-    <description>A round pale stone, grey-white and pocked with little craters, cool to the touch, that was inside the crater whale from the drowned planetarium, which was the moon for as long as it stayed. It gives off a soft white light, like moonlight, all the time, and it is very beautiful to look at.\n\nSet down, it lights the room like a full moon through a window.</description>
+    <description>A round pale stone, grey-white and pocked with little craters, cool to the touch, that was inside the crater puffer from the drowned planetarium, which was the moon for as long as it stayed. It gives off a soft white light, like moonlight, all the time, and it is very beautiful to look at.\n\nSet down, it lights the room like a full moon through a window.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitMoonPiece</texPath>

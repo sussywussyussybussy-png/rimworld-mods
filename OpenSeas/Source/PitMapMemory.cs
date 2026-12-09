@@ -122,13 +122,13 @@ namespace OpenSeas
         public List<int> coated = new List<int>();                              // divers told they passed for a coat
         public List<int> deepFinds = new List<int>();                           // round 757: deep floors searched, this dive
         public Dictionary<int, int> skyNear = new Dictionary<int, int>();     // round 760: diver -> looks at a star projector
-        public Dictionary<int, int> usherNear = new Dictionary<int, int>();   // round 762: diver -> looks beside an usher crab
+        public Dictionary<int, int> usherNear = new Dictionary<int, int>();   // round 762: diver -> looks beside an usher pineconefish
         public List<int> seated = new List<int>();
-        public Dictionary<int, int> orbitNear = new Dictionary<int, int>();   // round 768: diver -> looks orbited by orrery fish
+        public Dictionary<int, int> orbitNear = new Dictionary<int, int>();   // round 768: diver -> looks orbited by orrery whirligigs
         public List<int> sunned = new List<int>();
         public bool showOn;                                                     // round 766: the planetarium show at seven, this dive
-        public bool moonRose;                                                   // round 764: the crater whale seen as the moon, this dive
-        public List<int> wished = new List<int>();                              // round 761: divers who have wished on a meteor eel, this dive
+        public bool moonRose;                                                   // round 764: the crater puffer seen as the moon, this dive
+        public List<int> wished = new List<int>();                              // round 761: divers who have wished on a meteor arrow worm, this dive
         public List<int> skyRead = new List<int>();                             // divers who have read the dome, this dive
         public Dictionary<int, int> danceNear = new Dictionary<int, int>();   // round 770: diver -> looks under a chandelier
         public List<int> danced = new List<int>();                              // divers who have had their dance, this dive

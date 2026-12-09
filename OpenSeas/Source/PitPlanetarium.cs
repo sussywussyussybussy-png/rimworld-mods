@@ -1,39 +1,40 @@
 // THE DROWNED PLANETARIUM (round 760), a stratum below the unbottom, the drowned observatory's twin. A great dark dome
 // over rows of tip-up seats in a ring (OS_PitDomeCarpet), and in the middle the star projectors
 // (OS_PitFeature_StarProjector), black iron, two globes on a stalk studded with lenses, still turning and throwing stars
-// onto the dome: not our stars, the stars of a sky that never was. By day usher crabs show divers to their seats, dome
-// jellies drift under the ceiling and orrery fish circle the projectors; at night projector octopuses sit on the
-// lenses, meteor eels shoot across the dome, and the blackout shark, a hole in the sky going by, hunts. Very rarely the
-// crater whale hangs under the dome and is the moon.
+// onto the dome: not our stars, the stars of a sky that never was. By day usher pineconefish (torches on their jaws) show
+// divers to their seats, dome larvaceans drift in their houses under the ceiling and orrery whirligigs (beetles) circle
+// the projectors; at night projector stargazers sit on the lenses, meteor arrow worms shoot across the dome, and the
+// blackout jaguar, a hole in the sky going by, hunts. Very rarely the crater puffer hangs under the dome and is the moon.
+// Redesign 14 (9 Dec): these were a crab, a jelly, a fish, an octopus, an eel, a shark and a whale; the defNames stay.
 //  - THE SKY THAT NEVER WAS (round 760). A diver who stands by a projector (within Reach) LookLooks looks looks up,
 //    once a dive each (skyRead), and sees one of Constellations on the dome (one they have not seen first, if there is
 //    one; PitLog.skySeen keeps those seen, ever). A new one: "a sky that never was" (+2), and a message with how many
 //    of the sky's constellations the colony has seen so far.
-//  - WISHING (round 761). The first time in a dive (wished) a diver sees a meteor eel go across (within WishSight, in
+//  - WISHING (round 761). The first time in a dive (wished) a diver sees a meteor arrow worm go across (within WishSight, in
 //    the line of sight), they make a wish: an inspiration, if one is to be had ("wished on a shooting star"), and if
 //    not, "wished on a shooting star" (+3) anyway, because it might still come true.
-//  - THE TIP-UP SEATS (round 762). A diver who keeps beside an usher crab (within Reach + 1) UsherLooks looks is shown
+//  - THE TIP-UP SEATS (round 762). A diver who keeps beside an usher pineconefish (within Reach + 1) UsherLooks looks is shown
 //    to a seat, once a dive each (seated): they tip back, look up, and doze under the stars of the sky that never was
-//    (rest + SeatRest), "a nap under the stars" (+2). At home, a dome jelly in stock by the sushi bar hangs over the
+//    (rest + SeatRest), "a nap under the stars" (+2). At home, a dome larvacean in stock by the sushi bar hangs over the
 //    dining room like a night sky (Dome, a review hook): DomeStars.
 //  - THE CELESTIAL GLOBE (round 763). When the colony has seen GlobeAt of the constellations, the next diver to look
 //    up is given, once ever (PitLog.neverGlobe), the planetarium's celestial globe of the sky that never was
 //    (OS_PitNeverGlobe, minified, Building_PitNeverGlobe): dark blue, gold stars, on a brass stand. At home it shows the
 //    constellations the colony has seen, gold, and the rest are blank; set near a sushi bar it adds GlobeStarEach stars
 //    a constellation seen (Globe, a review hook), up to GlobeStarMax.
-//  - THE MOON (round 764). While the crater whale (the rare visitor) is alive on the layer it is the moon: the first
-//    time in a dive (moonRose) every diver is "a moon under the sea" (+3), and while it hangs there no blackout shark
+//  - THE MOON (round 764). While the crater puffer (the rare visitor) is alive on the layer it is the moon: the first
+//    time in a dive (moonRose) every diver is "a moon under the sea" (+3), and while it hangs there no blackout jaguar
 //    hunts anyone (Moonlit, from PitHunt): a hole in the sky is no use with the moon up.
-//  - A PIECE OF THE MOON (round 765). The crater whale, butchered (PitKeepsakes), leaves a piece of the moon
+//  - A PIECE OF THE MOON (round 765). The crater puffer, butchered (PitKeepsakes), leaves a piece of the moon
 //    (OS_PitMoonPiece): a pale pocked stone that gives off moonlight, wherever it is set down, and is beautiful.
 //  - THE SHOW (round 766). At ShowHour, once a dive (showOn), the projectors dim and a voice from the dome tells the
 //    story of a constellation the colony has not seen (Endings close it), while it is drawn across the dome: every
 //    diver on the layer sees it (it counts as seen) and is "the planetarium show" (+2).
-//  - STARS ON THE CEILING (round 767). A projector octopus, butchered, now and then (LensOdds) leaves the lens it sat
+//  - STARS ON THE CEILING (round 767). A projector stargazer, butchered, now and then (LensOdds) leaves the lens it sat
 //    on (OS_PitProjectorLens, minified, Building_PitProjectorLens): set down in a room at home it throws the sky that
 //    never was onto the ceiling, a faint blue light, and every colonist asleep in that room is "stars on the ceiling"
 //    (+3).
-//  - THE SUN (round 768). A diver who stands still with OrbitFish or more orrery fish about them (within OrbitReach)
+//  - THE SUN (round 768). A diver who stands still with OrbitFish or more orrery whirligigs about them (within OrbitReach)
 //    OrbitLooks looks is taken for the projector: the fish go round them instead, and for a while they are the sun of a
 //    small system, once a dive each (sunned): "the sun of a small system" (+2), and recreation (+OrbitJoy).
 //  - THE TWENTY-FIFTH CONSTELLATION (round 769, the end of the planetarium). Every look up is counted for whoever
@@ -131,14 +132,14 @@ namespace OpenSeas
                 foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(d, "OS_PitThought_SeaMoon");
                 Pawn w = Whale(map);
                 MoteMaker.ThrowText(w.DrawPos, map, "*the moon*", 4f);
-                Messages.Message("Something vast and pale has come up under the dome of the drowned planetarium and hung there, quite still, round and grey-white and pocked all over: the crater whale. It is the moon, for as long as it stays. Its light lies over all the tip-up seats, and the blackout sharks, which are holes in the sky, are no use at all with the moon up.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("Something vast and pale has come up under the dome of the drowned planetarium and hung there, quite still, round and grey-white and pocked all over: the crater puffer, blown up round. It is the moon, for as long as it stays. Its light lies over all the tip-up seats, and the blackout jaguars, which are holes in the sky, are no use at all with the moon up.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
             }
             try { Orbits(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the orrery fish: " + e, 81224151); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the orrery whirligigs: " + e, 81224151); }
             try { Seats(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] an usher crab: " + e, 81224146); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] an usher pineconefish: " + e, 81224146); }
             try { Wishes(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] wishing on a meteor eel: " + e, 81224145); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] wishing on a meteor arrow worm: " + e, 81224145); }
             List<Thing> projectors = map.listerThings.ThingsOfDef(def);
             if (projectors.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -191,7 +192,7 @@ namespace OpenSeas
             return null;
         }
 
-        // From PitHunt: true if this hunter is a blackout shark and the moon is up.
+        // From PitHunt: true if this hunter is a blackout jaguar and the moon is up.
         public static bool Moonlit(FishPawn f, Map map)
         {
             if (f == null || f.Fish == null || f.Fish.defName != BlackoutDef || map == null) return false;
@@ -225,7 +226,7 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + OrbitJoy);
                 PitThoughts.Give(p, "OS_PitThought_SmallSun");
                 MoteMaker.ThrowText(p.DrawPos, map, "*round and round*", 3f);
-                Messages.Message(p.LabelShort + " stood still in the drowned planetarium, and the orrery fish, which go round the projector, went round " + p.LabelShort + " instead, " + round + " of them, slowly, each in its own circle, near ones fast and far ones slow, as if " + p.LabelShort + " were the sun, and for a while they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " stood still in the drowned planetarium, and the orrery whirligigs, which go round the projector, went round " + p.LabelShort + " instead, " + round + " of them, slowly, each in its own circle, near ones fast and far ones slow, as if " + p.LabelShort + " were the sun, and for a while they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -254,7 +255,7 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + SeatRest);
                 PitThoughts.Give(p, "OS_PitThought_StarNap");
                 MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 3f);
-                Messages.Message("An usher crab in the drowned planetarium waved its claw at " + p.LabelShort + " like a little torch and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("An usher pineconefish in the drowned planetarium blinked the little torch on its jaw at " + p.LabelShort + ", and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -284,7 +285,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
-                why += ", and a dome jelly from the drowned planetarium was hung over the dining room, deep blue, its white threads joining up the lamps like stars on a chart, so that they ate under a night sky";
+                why += ", and the house of a dome larvacean from the drowned planetarium was hung over the dining room, clear and deep blue, its fine threads joining up the lamps like stars on a chart, so that they ate under a night sky";
                 return DomeStars;
             }
             return 0f;
@@ -314,9 +315,9 @@ namespace OpenSeas
                 if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
                 {
                     InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
-                    if (d != null) came = p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " saw a meteor eel shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
+                    if (d != null) came = p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
                 }
-                if (!came) Messages.Message(p.LabelShort + " saw a meteor eel shoot across the dome of the drowned planetarium, white and fast, from one side to the other, and made a wish before it was gone. Nothing has happened yet. It might still.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (!came) Messages.Message(p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, white and fast, from one side to the other, and made a wish before it was gone. Nothing has happened yet. It might still.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -386,7 +387,7 @@ namespace OpenSeas
                 Thing g = ThingMaker.MakeThing(gd, gd.MadeFromStuff ? GenStuff.DefaultStuffFor(gd) : null);
                 Thing mini = gd.Minifiable ? MinifyUtility.MakeMinified(g) : g;
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
-                Find.LetterStack.ReceiveLetter("The celestial globe", "When " + p.LabelShort + " looked down again from the dome of the drowned planetarium there was an usher crab at their feet, and behind it, on a little trolley, a globe: dark blue, on a brass stand, a globe not of a world but of a sky, the sky that never was, with its constellations drawn on it in gold. Some of them. The ones the colony has seen. The rest are blank, waiting.\n\n" + p.LabelShort + " has it. At home, it fills in as the colony sees more of the sky; and near a sushi bar it is a thing to dine by.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                Find.LetterStack.ReceiveLetter("The celestial globe", "When " + p.LabelShort + " looked down again from the dome of the drowned planetarium there was an usher pineconefish at their feet, and behind it, on a little trolley, a globe: dark blue, on a brass stand, a globe not of a world but of a sky, the sky that never was, with its constellations drawn on it in gold. Some of them. The ones the colony has seen. The rest are blank, waiting.\n\n" + p.LabelShort + " has it. At home, it fills in as the colony sees more of the sky; and near a sushi bar it is a thing to dine by.", LetterDefOf.PositiveEvent, new LookTargets(p));
             }
         }
 

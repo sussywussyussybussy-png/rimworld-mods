@@ -2802,3 +2802,184 @@ def grotto_reindeer(p, side):
             p.eye(s * 0.06, 0.58, 0.018, OL, False)
         p.dot(0, 0.76, 0.03, C('2a2220'))
 make('Fish_Pit_GrottoSeal', grotto_reindeer, 0.55)
+
+# ------------------------------------------------------------------ redesign 14 (9 Dec): the drowned planetarium
+def usher_pineconefish(p, side):
+    # a pineconefish: round and armoured in big gold scales edged dark like braid, a spiny back fin, a big eye, and a
+    # little light on its jaw like a torch
+    gold, edge, fin, lamp, glow = C('e0b040'), C('7a5418'), C('c89830', 235), C('f8f0a0'), C('f8f0a0', 70)
+    B = Body(-0.5, 0.5, lambda t: 0.04 + 0.3 * blob(t, 0.55, 0.6), lambda t: 0.04 + 0.28 * blob(t, 0.55, 0.6), lambda t: 0.04 + 0.2 * blob(t, 0.55, 0.6))
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.4, 0.8, 0.16, fin, 'spiny')
+    dorsal(p, side, B, 0.15, 0.4, 0.08, fin, 'low')
+    side_fin(p, side, B, 0.7, 0.13, fin)
+    def deco(d, p):
+        for r in range(-4, 5):
+            for c in range(-5, 7):
+                x, y = (c * 0.11 + (0.055 if r % 2 else 0), r * 0.1) if side else (r * 0.08, c * 0.11 + (0.055 if r % 2 else 0))
+                p.line(ell(x, y, 0.06, 0.055, 0, 12, 0.2, math.pi - 0.2) if side else ell(x, y, 0.05, 0.06, 0, 12, 0.2, math.pi - 0.2), edge, 3, d)
+    p.part(B.side_pts() if side else B.top_pts(), gold, deco, rim=0.04)
+    if side:
+        p.part(ell(0.44, 0.1, 0.05, 0.03), lamp, rim=0.02)
+        for k in range(3): p.line([(0.5, 0.1), (0.62 + k * 0.02, 0.04 + k * 0.06)], C('f8f0a0'), 2)
+        p.eye(0.34, -0.06, 0.06)
+    else:
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.44, 0.03, 0.05), lamp, rim=0.02)
+            p.eye(s * 0.14, 0.32, 0.05)
+make('Fish_Pit_UsherCrab', usher_pineconefish, 0.65)
+
+def dome_larvacean(p, side):
+    # a larvacean in its house: a vast clear blue dome of mucus with fine filter threads across it like the lines of a
+    # star chart, and in the middle the little animal itself, a pale trunk and a beating tail
+    house, thread, star, trunk, tail = C('5a8ad8', 95), C('a8c8f8', 160), C('f4f8ff'), C('f0e0d0'), C('e8d8c8', 220)
+    pts = [(-0.4, -0.2), (-0.15, -0.38), (0.2, -0.3), (0.42, -0.05), (0.3, 0.25), (-0.05, 0.3), (-0.35, 0.15), (0.0, -0.05)]
+    links = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 0), (1, 7), (7, 4), (7, 6)]
+    if side:
+        out = ell(0, 0.0, 0.72, 0.5, 0, 96, bump=lambda a: 1 + 0.03 * math.sin(a * 7))
+        sy = lambda x, y: (x, y * 0.8)
+    else:
+        out = ell(0, 0, 0.66, 0.66, 0, 96, bump=lambda a: 1 + 0.03 * math.sin(a * 7))
+        sy = lambda x, y: (x * 1.0, y * 1.2)
+    def deco(d, p):
+        for a, b in links: p.line([sy(*pts[a]), sy(*pts[b])], thread, 3, d)
+        for x, y in pts: p.dot(sy(x, y)[0], sy(x, y)[1], 0.025, star, d)
+        for k in range(8):
+            a = k * math.pi / 4
+            p.line([(0.1 * math.cos(a), 0.1 * math.sin(a)), (0.6 * math.cos(a), 0.42 * math.sin(a) if side else 0.6 * math.sin(a))], C('a8c8f8', 70), 2, d)
+    p.part(out, house, deco, rim=0.03)
+    p.part(ell(0.06, 0.04, 0.07, 0.06), trunk, rim=0.025)
+    tl = path(lambda u: (0.0 - 0.28 * u, 0.06 + 0.06 * math.sin(u * 6)), 10) if side else path(lambda u: (0.04 * math.sin(u * 6), 0.0 - 0.28 * u), 10)
+    p.line(tl, OL, 9); p.line(tl, tail, 5)
+make('Fish_Pit_DomeJelly', dome_larvacean, 0.65)
+
+def orrery_whirligig(p, side):
+    # a whirligig beetle: a glossy oval blue-black shell, the wing cases split down the middle, spotted gold like
+    # little planets, a short blunt head with its eyes split in two (one pair for above the water, one for below);
+    # stub paddle legs
+    black, sheen, gold, leg = C('1c2440'), C('4a6ab0'), C('e8c040'), C('2a2e3a')
+    if side:
+        stubs(p, [(-0.2, 0.16), (0.05, 0.16), (0.28, 0.15)], [(-0.12, 0.13), (0.13, 0.13), (0.34, 0.12)], leg, (0.05, 0.06), 0.4)
+        dome = path(lambda u: (-0.6 + 1.2 * u, 0.12 - 0.36 * math.sin(u * math.pi) ** 0.8), 40) + [(0.6, 0.16), (-0.6, 0.16)]
+        p.part(dome, black, lambda d, p: [p.line(path(lambda u: (-0.45 + 0.8 * u, -0.12 - 0.08 * math.sin(u * math.pi)), 10), sheen, 8, d),
+                                         [p.dot(x, y, 0.035, gold, d) for x, y in ((-0.35, -0.02), (-0.1, -0.12), (0.18, -0.08), (0.05, 0.04), (0.35, 0.0))]], rim=0.04)
+        p.part(ell(0.6, 0.04, 0.1, 0.09), black, rim=0.04)
+        p.dot(0.64, -0.01, 0.022, C('8aa0c8')); p.dot(0.64, 0.09, 0.022, C('8aa0c8'))
+    else:
+        stubs(p, [(s * 0.38, y) for y in (-0.15, 0.05, 0.25) for s in (-1, 1)], [], leg, (0.08, 0.04))
+        p.part(ell(0, -0.05, 0.38, 0.56), black, lambda d, p: [p.line([(0, -0.6), (0, 0.4)], OL, 4, d), p.line([(-0.2, -0.4), (-0.15, 0.2)], sheen, 8, d),
+                                                            [p.dot(x, y, 0.04, gold, d) for x, y in ((-0.18, -0.3), (0.2, -0.2), (-0.15, 0.1), (0.18, 0.18), (0.08, -0.45))]], rim=0.04)
+        p.part(ell(0, 0.55, 0.2, 0.1), black, rim=0.04)
+        for s in (-1, 1): p.dot(s * 0.16, 0.56, 0.03, C('8aa0c8'))
+make('Fish_Pit_OrreryFish', orrery_whirligig, 0.55)
+
+def projector_stargazer(p, side):
+    # a stargazer: a heavy fish with a great broad flat head, its eyes on top looking up and its big mouth turned up
+    # too, a body tapering back to a square tail, dark blue-grey speckled with points of light like stars
+    skin, belly, star, fin = C('2e3a4e'), C('8a94a6'), C('f4f8ff'), C('3e4a60', 235)
+    rnd = __import__('random').Random(1414)
+    B = Body(-0.72, 0.55, lambda t: 0.05 + 0.2 * min(1.0, t * 1.6) ** 0.8, lambda t: 0.05 + 0.16 * min(1.0, t * 1.5), lambda t: 0.05 + 0.3 * min(1.0, t * 1.4) ** 1.2)
+    caudal(p, side, B, 'trunc', fin, 0.55)
+    side_fin(p, side, B, 0.62, 0.26, fin, kind='wing')
+    dorsal(p, side, B, 0.25, 0.55, 0.08, fin, 'low')
+    sp = [(rnd.uniform(0.05, 0.98), rnd.uniform(-0.9, 0.7)) for i in range(30)]
+    def deco(d, p):
+        if side: p.line([B.M(True)(t / 20.0, 0.85) for t in range(21)], belly, 10, d)
+        for t, v in sp: p.dot(*B.M(side)(t, v), r=0.012 + 0.01 * (int(t * 97) % 2), col=star, d=d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco, rim=0.04)
+    if side:
+        p.part([(0.5, -0.2), (0.6, -0.22), (0.6, 0.02), (0.5, -0.02)], C('1a2030'), lambda d, p: [p.line([(0.52 + k * 0.025, -0.19), (0.52 + k * 0.025, -0.05)], C('d8d0c0'), 2, d) for k in range(4)], rim=0.03)
+        p.eye(0.4, -0.25, 0.05, C('c8d8f8'))
+    else:
+        p.part(ell(0, 0.53, 0.26, 0.05), C('1a2030'), rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.09, 0.4, 0.05, C('c8d8f8'))
+make('Fish_Pit_ProjectorOctopus', projector_stargazer, 0.6)
+
+def meteor_arrow_worm(p, side):
+    # an arrow worm: a slender glass-clear torpedo with a streak of white down the middle, a crown of curved grasping
+    # spines at the head, little side fins and a flat tail fin like the flights of an arrow; a faint trail behind
+    glass, streak, spine, trail = C('d8ecf4', 150), C('ffffff'), C('f0e8c8'), C('ffffff', 50)
+    if side: sp = path(lambda u: (-0.6 + 1.3 * u, 0.0), 20)
+    else: sp = path(lambda u: (0.0, -0.6 + 1.3 * u), 20)
+    for k in range(4):
+        if side: p.line([(-1.0, 0.0), (-0.6, 0.0)], C('ffffff', 30 + k * 15), 24 - k * 5)
+        else: p.line([(0.0, -1.0), (0.0, -0.6)], C('ffffff', 30 + k * 15), 24 - k * 5)
+    rr = [0.02 + 0.05 * math.sin(min(1.0, u * 1.1) * math.pi) ** 0.6 for u in [i / 19.0 for i in range(20)]]
+    def fins(x, y, L, W):
+        if side: return [(x, y), (x - L, y - W), (x - L * 1.4, y), (x - L, y + W)]
+        return [(x, y), (x - W, y - L), (x, y - L * 1.4), (x + W, y - L)]
+    p.part(fins(*(sp[2] if side else sp[2]), L=0.14, W=0.1), glass, rim=0.03)
+    if side: p.part([(-0.05, -0.04), (-0.25, -0.1), (-0.3, 0.0), (-0.25, 0.1), (-0.05, 0.04)], glass, rim=0.03)
+    else: p.part([(-0.04, -0.05), (-0.1, -0.25), (0.0, -0.3), (0.1, -0.25), (0.04, -0.05)], glass, rim=0.03)
+    p.part(tube(sp, rr), glass, lambda d, p: p.line(sp[1:-2], streak, 6, d), rim=0.03)
+    hx, hy = sp[-1]
+    for k in range(-3, 4):
+        if side: pts = path(lambda u: (hx + 0.12 * u, hy + k * 0.012 + k * 0.03 * u - 0.02 * u * u * k), 5)
+        else: pts = path(lambda u: (hx + k * 0.012 + k * 0.03 * u, hy + 0.12 * u), 5)
+        p.line(pts, OL, 5); p.line(pts, spine, 3)
+    if side: p.dot(hx - 0.02, hy - 0.02, 0.012, OL)
+    else:
+        for s in (-1, 1): p.dot(hx + s * 0.02, hy - 0.02, 0.012, OL)
+make('Fish_Pit_MeteorEel', meteor_arrow_worm, 0.65)
+
+def blackout_jaguar(p, side):
+    # a black jaguar swimming: a long heavy black body, the rosettes showing faintly where starlight falls, a broad
+    # head with a short muzzle and small round ears, pale eyes like the rim of an eclipse, a long thick tail; stub legs
+    black, ros, pale, whisk = C('16181e'), C('343a4a'), C('d8e4f0'), C('8a90a0')
+    rnd = __import__('random').Random(1415)
+    if side:
+        stubs(p, [(-0.46, 0.2), (0.22, 0.19)], [(-0.38, 0.17), (0.3, 0.16)], black, (0.08, 0.1))
+        tl = path(lambda u: (-0.6 - 0.35 * u, -0.02 + 0.1 * math.sin(u * 3.0) - 0.05 * u), 12)
+        p.part(tube(tl, taper(12, 0.07, 0.045)), black, rim=0.04)
+        ros_pts = [(rnd.uniform(-0.6, 0.2), rnd.uniform(-0.12, 0.1)) for i in range(18)]
+        merged(p, [lambda e: ell(-0.18, 0.02, 0.5 - e, 0.18 - e, 0.0, 96),
+                   lambda e: ell(0.2, -0.04, 0.16 - e, 0.17 - e),
+                   lambda e: ell(0.44, -0.06, 0.15 - e, 0.13 - e),
+                   lambda e: ell(0.6, -0.01, 0.08 - e, 0.07 - e)], black,
+               lambda d, p: [p.line(ell(x, y, 0.045, 0.035, 0, 14, 0.3, 2 * math.pi - 0.3), ros, 4, d) for x, y in ros_pts])
+        p.part([(0.36, -0.14), (0.38, -0.25), (0.45, -0.17)], black, rim=0.03)
+        p.eye(0.52, -0.1, 0.028, pale)
+        p.dot(0.67, -0.03, 0.022, C('3a3a40'))
+        for k in range(3): p.line([(0.6, 0.02 + k * 0.015), (0.76, -0.01 + k * 0.04)], whisk, 2)
+    else:
+        stubs(p, [(-0.2, -0.42), (0.2, -0.42), (-0.2, 0.15), (0.2, 0.15)], [], black, (0.09, 0.08))
+        tl = path(lambda u: (0.08 * math.sin(u * 3.0), -0.6 - 0.35 * u), 12)
+        p.part(tube(tl, taper(12, 0.07, 0.045)), black, rim=0.04)
+        ros_pts = [(rnd.uniform(-0.12, 0.12), rnd.uniform(-0.55, 0.2)) for i in range(18)]
+        merged(p, [lambda e: ell(0, -0.15, 0.18 - e, 0.48 - e, 0.0, 96), lambda e: ell(0, 0.38, 0.15 - e, 0.14 - e), lambda e: ell(0, 0.52, 0.08 - e, 0.08 - e)], black,
+               lambda d, p: [p.line(ell(x, y, 0.035, 0.045, 0, 14, 0.3, 2 * math.pi - 0.3), ros, 4, d) for x, y in ros_pts])
+        for s2 in (-1, 1):
+            p.part([(s2 * 0.08, 0.32), (s2 * 0.17, 0.27), (s2 * 0.14, 0.38)], black, rim=0.03)
+            p.eye(s2 * 0.07, 0.44, 0.026, pale)
+            for k in range(3): p.line([(s2 * 0.05, 0.55), (s2 * 0.2, 0.52 + k * 0.04)], whisk, 2)
+make('Fish_Pit_BlackoutShark', blackout_jaguar, 0.6)
+
+def crater_puffer(p, side):
+    # a vast pufferfish blown up round as a full moon: grey-white, pocked all over with round grey craters, short
+    # spines all over, little fins and tail, a small beak of a mouth, a round eye
+    moon, crater, rimc, spine, fin = C('e8e6de'), C('b8b6ae'), C('f6f4ee'), C('c8c6be'), C('d8d6ce', 230)
+    rnd = __import__('random').Random(1416)
+    cx = -0.05 if side else 0.0
+    if side: p.part([(-0.62, 0.0), (-0.86, -0.16), (-0.82, 0.0), (-0.86, 0.16)], fin, rim=0.04)
+    else: p.part([(0.0, -0.62), (-0.16, -0.86), (0.0, -0.82), (0.16, -0.86)], fin, rim=0.04)
+    for k in range(40):
+        a = k * 2 * math.pi / 40
+        x0, y0 = cx + 0.62 * math.cos(a), 0.62 * math.sin(a)
+        p.line([(x0, y0), (cx + 0.7 * math.cos(a), 0.7 * math.sin(a))], OL, 5)
+        p.line([(x0, y0), (cx + 0.69 * math.cos(a), 0.69 * math.sin(a))], spine, 3)
+    cr = [(rnd.uniform(-0.45, 0.4), rnd.uniform(-0.45, 0.45), rnd.uniform(0.04, 0.1)) for i in range(16)]
+    def deco(d, p):
+        for x, y, r in cr:
+            if (x) ** 2 + y ** 2 > 0.3: continue
+            p.dot(cx + x, y, r + 0.012, rimc, d); p.dot(cx + x + 0.008, y + 0.008, r, crater, d)
+    p.part(ell(cx, 0, 0.64, 0.64, 0, 120), moon, deco, rim=0.04)
+    if side:
+        p.part(ell(0.25, 0.18, 0.1, 0.06, 0.6), fin, rim=0.03)
+        p.part(ell(0.6, 0.04, 0.05, 0.045), C('a8a296'), rim=0.03)
+        p.eye(0.4, -0.12, 0.05)
+    else:
+        for s in (-1, 1):
+            p.part(ell(s * 0.6, 0.12, 0.08, 0.05, s * 0.6), fin, rim=0.03)
+            p.eye(s * 0.22, 0.42, 0.05)
+        p.part(ell(0, 0.63, 0.06, 0.04), C('a8a296'), rim=0.03)
+make('Fish_Pit_CraterWhale', crater_puffer, 0.7)

@@ -326,7 +326,7 @@ namespace OpenSeas
                     if (PitLido.Guarded(d, f, map)) continue;               // the lifeguard, and the lifeguard's whistle (round 741)
                     if (PitStore.AmongCoats(d, f, map)) continue;           // standing still among the fur coats (round 753)
                     if (PitStore.Staff(d, f, map)) continue;                // the floorwalker's badge (round 755)
-                    if (PitPlanetarium.Moonlit(f, map)) continue;           // the crater whale is the moon (round 764)
+                    if (PitPlanetarium.Moonlit(f, map)) continue;           // the crater puffer is the moon (round 764)
                     if (PitBallroom.Partnered(d, f, map)) continue;         // the cutting-in shark has danced with them (round 771)
                     if (PitBallroom.Masked(d, f, map)) continue;            // a masquerade mask: not known the first time (round 773)
                     if (PitSchool.SeenAcross(d, f, map)) continue;          // the lollipop whale sees them across (round 793)

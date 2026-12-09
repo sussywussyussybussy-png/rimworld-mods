@@ -149,12 +149,19 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - sloth: fur-coat sloth (store)
 - crocodile (salt-water): floorwalker crocodile (store; the tar crocodile is the other)
 - reindeer: grotto reindeer (store)
+- pineconefish: usher pineconefish (planetarium)
+- larvacean: dome larvacean (planetarium)
+- whirligig beetle: orrery whirligig (planetarium; the tar diving beetle is the other beetle)
+- stargazer: projector stargazer (planetarium)
+- arrow worm: meteor arrow worm (planetarium)
+- jaguar: blackout jaguar (planetarium)
+- pufferfish: crater puffer (planetarium; the pumice puffer is the other)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
 crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, 
-arrow worm, hagfish, sturgeon, 
-batfish, pufferfish, guitarfish,
+hagfish, sturgeon, 
+batfish, guitarfish,
 stingray (one), porpoise, 
 sea krait, axolotl, giant isopod, sea spider (sparingly),
 velvet worm, water beetle, caddis larva.
@@ -165,7 +172,7 @@ flounder), hermit crab (tooth, sponge and pot hermits), isopod (ember isopod), o
 giant clam, leech (brine leech), diving beetle (tar diving beetle), remora, puffer (pumice puffer), hagfish (grave hagfish),
 sturgeon (asphalt sturgeon), batfish (red-lipped batfish), sponge (glass sponge), sea spider (three), sea otter, turtle
 (eight or more, many of them the rare visitors: no more turtles), parrotfish (prism parrotfish), gar (mirror
-gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two).
+gar), hatchetfish, lookdown, carp (several), loosejaw, dragonfish, trilobite, wolf eel, shrimps (seven or so), sunfish (ocean and snowball), wrasse (keeper wrasse), catfish (upside-down catfish), goby (ember goby), sole (two), flashlightfish, black swallower, moonfish, fangtooth, viperfish, lanternfish.
 
 ## The floors
 
@@ -187,7 +194,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned railway station** (redesign 11, 9 Dec): porter jawfish (carries the ticket in its jaws), signal gurnard (a flying gurnard), whistle razorfish (a shrimpfish, head down in shoals), coal tardigrade, guard swordfish (the hunter), tail-lamp glowworm (a railroad worm), night mail (a chain of comb jellies; the rare one)
 - [x] **the drowned lido** (redesign 12, 9 Dec): bathing-cap sea pansy (the ices), costume humbug (a damselfish; the gala judges), deckchair plaice (lounges; the deckchair), turnstile caecilian (holds the ticketless), chlorine goby (a cleaner; comes up to divers), drain snakehead (the hunter; breathes air), lifeguard capybara (the rare one; whistles)
 - [x] **the drowned department store** (redesign 13, 9 Dec): mannequin egret (poses), hatbox lamp shell (a brachiopod; the hatbox), price-tag butterflyfish (the specials), lift-operator spider (a diving bell spider, its bell the lift), fur-coat sloth (hangs among the coats), floorwalker crocodile (the hunter; the badge), grotto reindeer (the rare one; the presents)
-- [ ] **the drowned planetarium** (Planetarium): UsherCrab (usher crab), DomeJelly (dome jelly), OrreryFish (orrery fish), ProjectorOctopus (projector octopus), MeteorEel (meteor eel), BlackoutShark (blackout shark), CraterWhale (crater whale)
+- [x] **the drowned planetarium** (redesign 14, 9 Dec): usher pineconefish (a torch on its jaw; the seats), dome larvacean (its house hung over the bar), orrery whirligig (beetles that orbit; the sun), projector stargazer (eyes up; the lens), meteor arrow worm (the wishes), blackout jaguar (the hunter; no use with the moon up), crater puffer (the rare one; the moon)
 - [ ] **the drowned ballroom** (Ballroom): WaltzCrab (waltz crab), ChandelierJelly (chandelier jelly), SequinFish (sequin fish), TangoSquid (tango squid), MaskCuttle (masquerade cuttle), CutInShark (cutting-in shark), WallflowerWhale (wallflower whale)
 - [ ] **the drowned school** (School): ChalkCrab (chalk crab), PencilFish (pencil fish), HopscotchSnail (hopscotch snail), TruantSquid (truant squid), PrefectCuttle (prefect cuttle), HeadmasterShark (headmaster shark), LollipopWhale (lollipop whale)
 - [ ] **the drowned greenhouse** (Greenhouse): PottingCrab (potting crab), GreenflyJelly (greenfly jelly), LadybirdSnail (ladybird snail), HawkmothSquid (hawkmoth squid), NightshadeCuttle (nightshade cuttle), ThornShark (thorn shark), OrchidWhale (orchid whale)

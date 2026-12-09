@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 93 of 627.
+Done: 100 of 627.
 
 ### bonyfish (75)
 
@@ -90,7 +90,7 @@ Done: 93 of 627.
 - [ ] Fish_Pit_Lightkeeper
 - [x] Fish_Pit_CostumeMullet (redesigned)
 - [x] Fish_Pit_LiftAngler (redesigned)
-- [ ] Fish_Pit_OrreryFish
+- [x] Fish_Pit_OrreryFish (redesigned)
 - [ ] Fish_Pit_SequinFish
 - [x] Fish_Pit_LintFish (redesigned)
 - [ ] Fish_Pit_PencilFish
@@ -128,7 +128,7 @@ Done: 93 of 627.
 - [x] Fish_Pit_CandyflossJelly (redesigned)
 - [ ] Fish_Pit_LensJelly
 - [x] Fish_Pit_BathingCapJelly (redesigned)
-- [ ] Fish_Pit_DomeJelly
+- [x] Fish_Pit_DomeJelly (redesigned)
 - [ ] Fish_Pit_ChandelierJelly
 - [x] Fish_Pit_SudsJelly (redesigned)
 - [ ] Fish_Pit_GreenflyJelly
@@ -276,7 +276,7 @@ Done: 93 of 627.
 - [x] Fish_Pit_CoalEel (redesigned)
 - [ ] Fish_Pit_StairEel
 - [x] Fish_Pit_TurnstileEel (redesigned)
-- [ ] Fish_Pit_MeteorEel
+- [x] Fish_Pit_MeteorEel (redesigned)
 - [ ] Fish_Pit_GrilleEel
 - [ ] Fish_Pit_GutterEel
 - [ ] Fish_Pit_DripEel
@@ -310,7 +310,7 @@ Done: 93 of 627.
 - [ ] Fish_Pit_PeanutCrab
 - [x] Fish_Pit_PorterCrab (redesigned)
 - [x] Fish_Pit_DeckchairCrab (redesigned)
-- [ ] Fish_Pit_UsherCrab
+- [x] Fish_Pit_UsherCrab (redesigned)
 - [ ] Fish_Pit_WaltzCrab
 - [x] Fish_Pit_OddSockCrab (redesigned)
 - [ ] Fish_Pit_ChalkCrab
@@ -572,7 +572,7 @@ Done: 93 of 627.
 
 - [ ] Fish_Pit_Escapologist
 - [ ] Fish_Pit_Wickfish
-- [ ] Fish_Pit_ProjectorOctopus
+- [x] Fish_Pit_ProjectorOctopus (redesigned)
 
 ### star (2)
 
@@ -639,7 +639,7 @@ Done: 93 of 627.
 - [x] Fish_Pit_GuardShark (redesigned)
 - [x] Fish_Pit_DrainShark (redesigned)
 - [x] Fish_Pit_FloorwalkerShark (redesigned)
-- [ ] Fish_Pit_BlackoutShark
+- [x] Fish_Pit_BlackoutShark (redesigned)
 - [ ] Fish_Pit_CutInShark
 - [x] Fish_Pit_TumbleShark (redesigned)
 - [ ] Fish_Pit_HeadmasterShark
@@ -690,7 +690,7 @@ Done: 93 of 627.
 - [ ] Fish_Pit_Diva
 - [x] Fish_Pit_CalliopeWhale (redesigned)
 - [x] Fish_Pit_NightMail (redesigned)
-- [ ] Fish_Pit_CraterWhale
+- [x] Fish_Pit_CraterWhale (redesigned)
 - [ ] Fish_Pit_WallflowerWhale
 - [ ] Fish_Pit_LollipopWhale
 - [ ] Fish_Pit_OrchidWhale
