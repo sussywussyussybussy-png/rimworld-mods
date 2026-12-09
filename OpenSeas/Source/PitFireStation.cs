@@ -12,6 +12,10 @@
 //    once a dive (poleSlid), when something hunting comes within PoleDanger of them, the watch's way out is theirs: they
 //    are down the brass pole and standing by the fire engine farthest from every hunter, as firemen are at their engines
 //    the moment the bell goes, so long as that engine is at least PoleClear from every hunter and they can get there.
+//  - THE BELL GOES (round 952). The first time in a dive (alarmRung) that the alarm shark turns on a diver, it brushes the
+//    great alarm bell on the wall and the bell goes, all through the station. Every other hunter on the layer turns
+//    towards the bell and goes to it, to the engine farthest from the diver, where the bell would send an engine out:
+//    they are still hunting when they get there, but they are a long way off. Called from PitHunt when a hunt starts.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -27,6 +31,7 @@ namespace OpenSeas
         public const float Reach = 2f, ThankJoy = 0.15f;
         public const int EngineLooks = 2;
         public const float PoleDanger = 8f, PoleClear = 15f;
+        public const string AlarmDef = "Fish_Pit_AlarmShark";
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -146,6 +151,35 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.DownThePole: " + e, 81224234); } catch { } }
             }
+        }
+
+        // ---------------------------------------------------------------- the bell goes (round 952)
+        public static void BellGoes(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || f.def.defName != AlarmDef) return;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null || mem.alarmRung) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(EngineDef);
+            if (def == null) return;
+            List<Thing> engines = map.listerThings.ThingsOfDef(def);
+            if (engines.Count == 0) return;
+            mem.alarmRung = true;
+            Thing far = null;
+            float fd = -1f;
+            foreach (Thing e in engines) { float dd = e.Position.DistanceToSquared(d.Position); if (dd > fd) { fd = dd; far = e; } }
+            int turned = 0;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                if (a == f || !Hunting(a) || a.jobs == null) continue;
+                IntVec3 go;
+                if (!CellFinder.TryFindRandomCellNear(far.Position, map, 3, c => c.Standable(map) && !far.OccupiedRect().Contains(c), out go)) continue;
+                a.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, go), JobCondition.InterruptForced);
+                turned++;
+            }
+            MoteMaker.ThrowText(f.DrawPos, map, "*CLANG CLANG CLANG*", 6f);
+            Messages.Message("The alarm shark came for " + d.LabelShort + " through the drowned fire station, and on its way it brushed the great alarm bell on the wall, and the bell went, all through the station, as it used to go for a call-out" + (turned > 0 ? ": and " + (turned == 1 ? "the one other thing hunting turned towards it and went" : "the " + turned + " other things hunting turned towards it and went") + ", as an engine would, to the far end of the station, a long way from " + d.LabelShort : "") + ".", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

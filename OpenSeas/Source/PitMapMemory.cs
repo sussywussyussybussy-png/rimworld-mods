@@ -231,6 +231,7 @@ namespace OpenSeas
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
         public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
         public List<int> thankedBy = new List<int>();                           // divers who have thanked a rescue, this dive
+        public bool alarmRung;                                                  // round 952: the alarm shark has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive
@@ -753,6 +754,7 @@ namespace OpenSeas
             if (thankedBy == null) thankedBy = new List<int>();
             Scribe_Collections.Look(ref poleSlid, "osPoleSlid", LookMode.Value);
             if (poleSlid == null) poleSlid = new List<int>();
+            Scribe_Values.Look(ref alarmRung, "osAlarmRung", false);
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);

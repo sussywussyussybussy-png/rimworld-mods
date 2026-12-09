@@ -200,12 +200,12 @@ What it means for the build:
     finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home),
     the drowned waxworks (940, built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; 945 a mould squid setting a hunter fast in a plaster cast; 946 the figures' glass eyes, which all turn to look at whatever starts a hunt, and forewarn the diver; 947 a seal snail pressed to a figure's faded card, which comes up clear; 948 the effigy whale going by, which every figure turns to watch, so that every diver reads a card;
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
-    **the drowned fire station** (950, being built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; still to come: a fire station sunk whole, red quarry tiles, a brass pole coming down
+    **the drowned fire station** (950, being built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; still to come: a fire station sunk whole, red quarry tiles, a brass pole coming down
     through a hole in the ceiling from the dormitory above, a fire engine with its ladder up and its brass all gone green, hoses in coils,
     buckets on hooks, helmets on pegs, a great alarm bell on the wall and the day book open on the watch-room desk; by day hydrant crabs,
     a helmet jelly like a brass fireman's helmet, and a bucket snail; by night a hose squid, an ember cuttle that glows like a coal, and
     the alarm shark, which hunts; very rarely the engine whale, red and brass. Ideas: sixteen rescues in the day book;
-    the alarm bell, which every hunter turns towards; the hoses, which wash a hunter back; the ember cuttle warming a cold diver; the
+    the hoses, which wash a hunter back; the ember cuttle warming a cold diver; the
     ladder up out of reach; finished at 959 with the last rescue, and a little brass fire bell for home).
     Strike as built and add more.
 
@@ -1184,6 +1184,8 @@ What it means for the build:
 - Polishing the brass: a diver who polishes the green off an engine's bell makes it ring true, and every hunter on the layer stops to listen.
 - The dormitory above: a hole in the ceiling where the pole comes down; a diver who climbs the pole finds the firemen's bunks still made, and sleeps a little better.
 - The turnout coat: a coat on a peg that a diver can put on, which keeps out the cold of the deep for the rest of the dive.
+- The station clock: stopped at the minute the water came in; a diver who winds it hears it strike, and every hunter loses count of where it was.
+- The fire bucket chain: three divers standing in a line near the buckets pass one along, and each feels part of something.
 
 ## Done
 
@@ -3179,3 +3181,8 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
 ### Round 951, the drowned fire station, down the brass pole
 - `PitFireStation.DownThePole`: the station counts a diver who has thanked a rescue (mem.thankedBy) as one of the watch. Once a dive (mem.poleSlid, saved as osPoleSlid), when something hunting comes within PoleDanger (8) of them, they are down the brass pole and standing by the fire engine farthest from every hunter, if that engine is at least PoleClear (15) from all of them and they can reach a cell beside it. Dust puffs, "*down the pole*", a message. ErrorOnce 81224234.
 - Not tested in the game: the teleport (Position and Notify_Teleported, as at 926).
+
+### Round 952, the drowned fire station, the bell goes
+- `PitFireStation.BellGoes`, called from PitHunt right after a hunter turns (ErrorOnce 81224235): the first time in a dive (mem.alarmRung, saved as osAlarmRung) that the alarm shark turns on a diver, it sets the great alarm bell going. Every other hunter on the layer gets a forced Goto to a cell beside the fire engine farthest from that diver. They are still hunting when they arrive, but a long way off. "*CLANG CLANG CLANG*" and a message.
+- A field named bellRung already existed (the school bell, round 791), so this one is alarmRung.
+- Not tested in the game: the Goto jobs on manhunting fish (as at 921, 937 and 942).
