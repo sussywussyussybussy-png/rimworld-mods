@@ -164,7 +164,7 @@ What it means for the build:
     at midnight and one at home, the wallflower asked to dance, the gilt mirrors, a dinner dance; finished in 779 with
     the last waltz and the band's gramophone). 
     **The drowned launderette** (780, being built, `PitLaunderette.cs`: machines turning forever, warm, a lost sock in
-    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle). After it **the drowned school** (790: rows of little desks, a blackboard that
+    every one, and odd socks that pair up across dives; 781 the dryer seal, warm, not to be woken; 782 pressed by an ironing ray; 783 the spin cycle; 784 the sock drawer). After it **the drowned school** (790: rows of little desks, a blackboard that
     writes itself, a bell that rings for lessons nobody comes to, and fish that sit the lessons in rows).
     Strike as built and add more.
 
@@ -779,6 +779,7 @@ What it means for the build:
 - For the launderette: tiptoe past the dryer seal and take a warm towel from under it, a towel that dries a wet diver at once at home
 - For the launderette: a hot-iron ray keepsake for home, that mends a little of whatever a colonist wears when they stand at it in the morning
 - For the launderette: a coin in a machine stops its spin cycle, or sets one off early
+- For the launderette: give a pair of socks to a colonist as a gift (a good opinion of the giver)
 
 ## Done
 
@@ -2162,3 +2163,7 @@ Pressed: an ironing ray that comes within 1.5 cells of a diver in the drowned la
 
 ### Round 783, the spin cycle
 The spin cycle: every three hours (at 0, 3, 6...) every machine in the drowned launderette goes into its spin cycle at once ("*RRRRRRR*"), and every pawn within 2.5 cells of a machine, diver or fish, hunter or not, is thrown off its feet (stunned 180 ticks, "*whoa*"); a message counts who. The hour before, the machines "*gurgle*" as they fill, as a warning, so a diver can lure a hunter to the machines and step away. PitMapMemory.spinHour. The machine's description says so.
+
+### Round 784, the sock drawer
+The sock drawer: the colony's first pair of socks comes up with a sock drawer (`OS_PitSockDrawer`, `Building_PitSockDrawer`, new icon: a white chest of drawers with a striped sock hanging out; given minified to the diver, with a letter; PitLog.sockDrawer). Its inspection counts the pairs and the odd socks waiting and lists every pair.
+On a cold morning (six to nine, outdoors below freezing) everyone awake in its room puts on a pair: "warm socks", +2, and a stage higher for every four pairs, up to +5 ("a drawer full"). ErrorOnce 81224158.

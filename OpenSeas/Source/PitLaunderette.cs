@@ -19,6 +19,10 @@
 //    cycle at once: the floor shakes, and everything within SpinReach of a machine, diver or fish, hunter or not, is
 //    thrown off its feet for SpinStun ticks. Divers who know it is coming lure the hunters to the machines; the
 //    machines start filling the hour before ("*gurgle*"), as a warning.
+//  - THE SOCK DRAWER (round 784). The first pair the colony ever makes comes up with a sock drawer for it
+//    (OS_PitSockDrawer, Building_PitSockDrawer; PitLog.sockDrawer): its inspection lists every pair and how many odd
+//    socks are waiting. On a cold morning (outdoors below freezing, ColdFrom to ColdTo) everyone awake in its room puts
+//    on a pair and has "warm socks" (+2, +1 more for every PairsPerStep pairs, up to +5).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +42,7 @@ namespace OpenSeas
         public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
         public const int SpinEvery = 3, SpinStun = 180;
         public const float SpinReach = 2.5f;
+        public const string DrawerDef = "OS_PitSockDrawer";
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -103,6 +108,7 @@ namespace OpenSeas
             if (pair)
             {
                 PitThoughts.Give(p, "OS_PitThought_PairAtLast");
+                if (log != null && !log.sockDrawer) Drawer(p, map, log);
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". And the colony has its other one, found dives ago, still waiting. They match. A pair at last. (" + pairs + " pairs; " + odd + " odd socks still waiting.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             else
@@ -110,6 +116,18 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_OddSock");
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". Only the one. The colony keeps it, with the other odd socks (" + odd + "), in case the other turns up.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the sock drawer (round 784)
+        static void Drawer(Pawn p, Map map, PitLog log)
+        {
+            log.sockDrawer = true;
+            ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DrawerDef);
+            if (dd == null) return;
+            Thing d = ThingMaker.MakeThing(dd, dd.MadeFromStuff ? GenStuff.DefaultStuffFor(dd) : null);
+            Thing mini = dd.Minifiable ? MinifyUtility.MakeMinified(d) : d;
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("A sock drawer", "The colony's first pair of socks, found one sock at a time, dives apart, in the drowned launderette. And when " + p.LabelShort + " shut the machine there was a little chest of drawers on the folding table that had not been there before, painted white, with a paper label on the top drawer in careful handwriting: PAIRS.\n\n" + p.LabelShort + " has it. At home it keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // ---------------------------------------------------------------- the spin cycle (round 783)
@@ -206,6 +224,41 @@ namespace OpenSeas
             for (int i = 0; i < machines.Count; i++)
                 if (!mem.machinesOpened.Contains(machines[i].thingIDNumber) && machines[i].Position.InHorDistOf(at, Reach)) return machines[i];
             return null;
+        }
+    }
+
+    // The sock drawer, from the colony's first pair (round 784): keeps the pairs, and warm socks on a cold morning.
+    public class Building_PitSockDrawer : Building
+    {
+        public const int ColdFrom = 6, ColdTo = 9, PairsPerStep = 4;
+        public const float Freezing = 0f;
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                PitLog log = PitLog.Get;
+                if (log == null || log.socksPaired.Count == 0) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < ColdFrom || hour > ColdTo || Map.mapTemperature.OutdoorTemp >= Freezing) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                int stage = Math.Min(3, log.socksPaired.Count / PairsPerStep);
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    if (p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_WarmSocks", stage);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sock drawer: " + e, 81224158); }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Pairs: " + (log != null ? log.socksPaired.Count : 0) + "; odd socks waiting: " + (log != null ? log.socksOdd.Count : 0);
+            if (log != null && log.socksPaired.Count > 0) mine += "\n" + string.Join("; ", log.socksPaired.ToArray());
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

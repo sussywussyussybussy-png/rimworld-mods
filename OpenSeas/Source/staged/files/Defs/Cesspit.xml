@@ -1797,6 +1797,33 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WarmSocks</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warm socks</label>
+        <description>Cold this morning, but I put on a pair of socks out of the drawer from the drowned launderette, and my feet are warm. It's the little things.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>warm socks, a good pair</label>
+        <description>Cold this morning, but there's a good choice in the sock drawer now, and I picked the thick ones. Warm all the way up.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>warm socks, the best pair</label>
+        <description>Cold out, but the sock drawer from the drowned launderette is full of pairs now, every one found a sock at a time. I wore the bed socks. Bliss.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>warm socks, a drawer full</label>
+        <description>Freezing out, and the sock drawer is stuffed with pairs from the drowned launderette, every one a little miracle. I wore two pairs at once. I could walk on ice.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Pressed</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -4844,6 +4871,38 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 784: the sock drawer, given with the colony's first pair of socks (PitLaunderette, Building_PitSockDrawer); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSockDrawer</defName>
+    <label>sock drawer</label>
+    <description>A little chest of three drawers painted white, a bit swollen with damp so the drawers stick, with a paper label on the top one in careful handwriting: PAIRS. It turned up on a folding table in the drowned launderette when the colony made its first pair of socks.\n\nIt keeps every pair the colony finds, and on a cold morning everyone in its room puts a pair on, the warmer the more pairs there are.</description>
+    <thingClass>OpenSeas.Building_PitSockDrawer</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSockDrawer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>250</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
 
