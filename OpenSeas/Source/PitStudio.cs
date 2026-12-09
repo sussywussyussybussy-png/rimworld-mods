@@ -44,6 +44,9 @@
 //    pale and pale where they were dark (inverted, diver -> until), and in the dark of the studio hunters take them for a
 //    gap in the dark and do not start after them (PitStudio.InNegative, in PitHunt), all but the shutter shark, which
 //    reads negatives. OS_PitThought_InNegative (-1).
+//  - A FACE ON THE WALL (round 848). Framed portraits (round 842) within a sushi bar's stock radius are a face on the
+//    wall for the diners: FaceStars, and FacePerFrame more for every frame there, at most FaceMax; the review names one
+//    of the portraits the colony has been given. PitStudio.Faces, ErrorOnce 81224180.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -75,6 +78,7 @@ namespace OpenSeas
         public const string SquidDef = "Fish_Pit_NegativeSquid";
         public const float NegativeReach = 2f;
         public const int NegativeTicks = 2500;
+        public const float FaceStars = 0.03f, FacePerFrame = 0.02f, FaceMax = 0.1f;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -358,6 +362,22 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             int until;
             return mem != null && mem.inverted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
+        // ---------------------------------------------------------------- a face on the wall (round 848)
+        public static float Faces(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FrameDef);
+            if (fd == null) return 0f;
+            int n = 0;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(fd);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) n++;
+            if (n == 0) return 0f;
+            PitLog log = PitLog.Get;
+            string which = log != null && log.portraitsTaken.Count > 0 ? log.portraitsTaken[Rand.Range(0, log.portraitsTaken.Count)] : "a portrait";
+            why += ", eaten under " + (n == 1 ? "a framed photograph" : n + " framed photographs") + " from the drowned studio, " + which + ", whose eyes follow you round the room in a way the diners found they liked";
+            return Math.Min(FaceMax, FaceStars + FacePerFrame * (n - 1));
         }
 
         // ---------------------------------------------------------------- in the flash (round 845)

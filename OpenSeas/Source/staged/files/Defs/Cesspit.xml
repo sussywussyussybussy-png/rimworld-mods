@@ -17421,7 +17421,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitFramedPortrait</defName>
     <label>framed portrait</label>
-    <description>A photograph from the drowned studio, fixed in the red light of a darkroom cuttle: deeper and sharper than it was, brown and cream and gold, in a heavy dark wooden frame with a gilt slip that was not there before. It is of a colonist, as they never were, and it looks out at the room as if it knows something about the colonist that the colonist does not.\n\nVery beautiful. Stand it in a room.</description>
+    <description>A photograph from the drowned studio, fixed in the red light of a darkroom cuttle: deeper and sharper than it was, brown and cream and gold, in a heavy dark wooden frame with a gilt slip that was not there before. It is of a colonist, as they never were, and it looks out at the room as if it knows something about the colonist that the colonist does not.\n\nVery beautiful. Stand it in a room. Diners at a sushi bar like eating under it.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFramedPortrait</texPath>
