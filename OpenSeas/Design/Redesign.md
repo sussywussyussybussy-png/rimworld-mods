@@ -131,7 +131,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - jawfish: porter jawfish (station)
 - flying gurnard: signal gurnard (station)
 - razorfish (shrimpfish): whistle razorfish (station)
-- tardigrade: coal tardigrade (station)
+- tardigrade: coal tardigrade (station; the dust bear at the hollow moon is one too, kept as its day creature)
+- rotifer: brinicle rotifer (brinicle field rare visitor; redesign 85, was the white water bear, a third tardigrade)
 - swordfish: guard swordfish (station)
 - railroad worm (glowworm): tail-lamp glowworm (station)
 - comb jelly chain: night mail (station)
@@ -624,3 +625,4 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the drowned lighthouse (redesign 83, 9 Dec): lens jelly (Dazzle), foghorn cod (Alarm), stair wallcreeper (Curious: it waits on the next step; still leads divers down the stair, counting; was the stair eel, a copy of the coiling eels), wrecker angler (none; the night hunter), wick firehawk (Scald: the lit stick; still lights a stair in fog and leaves a wick-light, now the burning end of its stick; was the wick octopus, a copy of the octopuses), beam ray (Numb), lightkeeper (the rare visitor; none, so divers can keep beside it)
 - [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear
 - [x] the open eye (redesign 84, 9 Dec): lash mite (Alarm), tearfish (Mend), floater (Shy: always off to one side), cataract slime mould (Leech: it spreads over what it touches; still clouds the eye at night; was the cataract jelly, a copy of the jellies), lid crab (ShellUp: its shell shuts over its face; still the night hunter), sandmonger (Ink: a puff of grit)
+- [x] the brinicle field rare visitor (redesign 85, 9 Dec): the white water bear was a third giant tardigrade, after the coal tardigrade and the dust bear; it is now the brinicle rotifer, a dog-sized bdelloid rotifer with a ringed telescoping body, a forked toe and a double wheel-crown of beating hairs, that still thaws out of the brinicles now and then and inches away (no way: rare visitors get none). Found during art overhaul 9.

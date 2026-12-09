@@ -410,7 +410,7 @@ namespace OpenSeas
                 case "Fish_Pit_PhantomJelly": return i == 0 ? "arms" : "bell";
                 case "Fish_Pit_StellerSeaCow": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_GlassStag": return i == 0 ? "claws" : "antlers";
-                case "Fish_Pit_WhiteWaterBear": return i == 0 ? "mouth" : "claws";
+                case "Fish_Pit_WhiteWaterBear": return i == 0 ? "crown" : "toe";
                 case "Fish_Pit_BlueWhale": return i == 0 ? "baleen" : "flukes";
                 case "Fish_Pit_Titanichthys": return i == 0 ? "jaw plates" : "tail";
                 case "Fish_Pit_AuroraSiren": return i == 0 ? "mouth" : "flippers";

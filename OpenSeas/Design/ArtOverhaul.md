@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85).
 
-Done: 510 of 627.
+Done: 524 of 627.
 
 ### bonyfish (75)
 
@@ -214,30 +214,30 @@ Done: 510 of 627.
 - [x] Fish_Pit_BrassCrab
 - [x] Fish_Pit_PulseCrab
 - [x] Fish_Pit_PlinthOctopus
-- [ ] Fish_Pit_YetiCrab
-- [ ] Fish_Pit_Leatherback
-- [ ] Fish_Pit_SnowCrab
-- [ ] Fish_Pit_GiantSeaSpider
-- [ ] Fish_Pit_SquatLobster
-- [ ] Fish_Pit_VentOctopus
+- [x] Fish_Pit_YetiCrab
+- [x] Fish_Pit_Leatherback
+- [x] Fish_Pit_SnowCrab
+- [x] Fish_Pit_GiantSeaSpider
+- [x] Fish_Pit_SquatLobster
+- [x] Fish_Pit_VentOctopus
 - [x] Fish_Pit_BrineCrab
 - [x] Fish_Pit_CraterCrab
-- [ ] Fish_Pit_TongueBiter
+- [x] Fish_Pit_TongueBiter
 - [x] Fish_Pit_ToothHermit
 - [x] Fish_Pit_Sexton
 - [x] Fish_Pit_Archivist
 - [x] Fish_Pit_PortholeOctopus
-- [ ] Fish_Pit_CrownedCrab
-- [ ] Fish_Pit_GlassStag
-- [ ] Fish_Pit_WhiteWaterBear
-- [ ] Fish_Pit_KettleOctopus
-- [ ] Fish_Pit_SpongeHermit
+- [x] Fish_Pit_CrownedCrab
+- [x] Fish_Pit_GlassStag
+- [x] Fish_Pit_WhiteWaterBear
+- [x] Fish_Pit_KettleOctopus
+- [x] Fish_Pit_SpongeHermit
 
 ### rimeserpent (60)
 
 - [x] Fish_Pit_UnbottomWyrm
-- [ ] Fish_Pit_NightMoray
-- [ ] Fish_Pit_GraveHag
+- [x] Fish_Pit_NightMoray
+- [x] Fish_Pit_GraveHag
 - [ ] Fish_Pit_BrineLeech
 - [ ] Fish_Pit_WreckConger
 - [ ] Fish_Pit_Leviathan

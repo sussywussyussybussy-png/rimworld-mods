@@ -5065,3 +5065,11 @@ The cataract jelly (a copy of the jellies) is a cataract slime mould, one great 
 eye's floor at night as a fan of branching veins and clouds it white, and draws back at morning; it spreads over what it
 touches and feeds on it (Leech). The lash mite (Alarm), the tearfish (Mend), the floater (Shy), the lid crab (ShellUp;
 still the night hunter) and the sandmonger (Ink) are kept. This was the last mixed floor in Redesign.md.
+
+## Redesign 85: the brinicle rotifer
+
+Three creatures were giant tardigrades: the coal tardigrade (station), the dust bear (hollow moon) and the white
+water bear (brinicle field rare visitor). The white water bear is now the brinicle rotifer: a dog-sized pale blue
+rotifer, ringed and telescoping, with a forked toe and a double crown of beating hairs like two wheels turning. It
+still lies frozen in the brinicles for thousands of years and now and then thaws and inches away like a leech.
+Attacks: crown and toe. Same defName, stats and place; no way, as rare visitors get none.

@@ -421,7 +421,7 @@ namespace OpenSeas
             // round 579
             { "Kelp", "Fish_Pit_StellerSeaCow" },
             { "Glass", "Fish_Pit_GlassStag" },
-            { "Brinicle", "Fish_Pit_WhiteWaterBear" },
+            { "Brinicle", "Fish_Pit_WhiteWaterBear" },   // a brinicle rotifer since redesign 85 (it was a white water bear, the third tardigrade)
             { "Twilight", "Fish_Pit_BlueWhale" },
             { "Amber", "Fish_Pit_Titanichthys" },
             { "Aurora", "Fish_Pit_AuroraSiren" },

@@ -8169,8 +8169,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WhiteWaterBear</defName>
-    <label>white water bear</label>
-    <description>A water bear as big as a dog, fat, eight-legged and soft, pale blue as the brinicles. It lies frozen solid in the ice for years at a time, and now and then it thaws, climbs out and wanders the brinicle field as if nothing had happened.\n\nFound nowhere but the cesspit. Chewy and mild; it can be frozen and thawed again any number of times without spoiling, like the creature itself.</description>
+    <label>brinicle rotifer</label>
+    <description>A rotifer, a wheel animal, grown as big as a dog: a soft pale blue body in rings that slide into one another like a telescope, a forked toe at the back end that it grips with, and at the front a double crown of fine beating hairs that looks like two little wheels spinning, which sweeps food into its mouth. Its kind are mostly too small to see, and there have never been males among them, not for millions of years. It lies frozen solid in the brinicles for thousands of years at a time, and now and then one thaws, and looks about, and goes inching off over the salt flat like a leech, toe and crown, toe and crown, as if nothing had happened.\n\nFound nowhere but the cesspit. Soft and cold and faintly sweet. Found nowhere but the brinicle field.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhiteWaterBear</texPath>
     </graphicData>
