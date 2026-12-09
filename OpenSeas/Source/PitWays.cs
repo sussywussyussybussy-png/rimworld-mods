@@ -100,6 +100,14 @@ namespace OpenSeas
             { "Fish_Pit_EclipseShark", Chill },              // a bite as cold as the dark
             { "Fish_Pit_MoonSnail", ShellUp },               // an abalone clamps to the floor
             { "Fish_Pit_Astronomer", Curious },              // a narwhal looks over a diver's shoulder
+            // the drowned nursery (redesign 8)
+            { "Fish_Pit_CradleFry", Alarm },                 // a cloud of lancelets scatters
+            { "Fish_Pit_RattleCrab", Ink },                  // a boxfish's bitter cloud
+            { "Fish_Pit_MobileJelly", Brood },               // the barnacles' young drift off
+            { "Fish_Pit_LullabyEel", Shy },                  // a pipefish slips away
+            { "Fish_Pit_BogeyShark", Grip },                 // a frogfish's mouth does not let go
+            { "Fish_Pit_NightlightSnail", ShellUp },         // an oyster shuts tight
+            { "Fish_Pit_Nursemaid", Curious },               // a manatee minds a diver
         };
 
         public static int Of(Thing t)

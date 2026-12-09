@@ -1,35 +1,35 @@
 // THE DROWNED NURSERY (round 680), a stratum below the unbottom. A long low room with a painted ceiling of ducks and
 // boats, and cradles everywhere (OS_PitFeature_Cradle), wooden, on rockers, each with a faded blanket and a mobile of
-// painted wooden fish, all empty; some of them rock by themselves. By day cradle fry hang over them in clouds, rattle
-// crabs rattle across the floorboards and mobile jellies turn slowly overhead; at night lullaby eels hum between them,
-// nightlight snails glow along their rails, and the bogey shark comes out from under them and hunts (the night roster).
-// The rare visitor is the nursemaid, a vast old grey seal who rocks every cradle. Every 250 ticks, from PitHunt:
+// painted wooden fish, all empty; some of them rock by themselves. By day cradle lancelets hang over them in clouds,
+// rattle boxfish rattle across the floorboards and barnacle mobiles turn slowly overhead; at night lullaby pipefish hum between them,
+// nightlight oysters glow along their rails, and the bogey frogfish comes out from under them and hunts (the night roster).
+// The rare visitor is the nursemaid, a vast old grey manatee who rocks every cradle. Every 250 ticks, from PitHunt:
 //  - THE LULLABY. At night, a diver who stays by a cradle (within a step and a half) three looks running
 //    (PitMapMemory.rocking) rocks it, and sings the nursery's lullaby without meaning to: every creature within
-//    LullabyRange of the cradle falls asleep where it swims for an hour (stunned; the bogey shark too), "sang a drowned
+//    LullabyRange of the cradle falls asleep where it swims for an hour (stunned; the bogey frogfish too), "sang a drowned
 //    lullaby" (+3 for a day), and a message. Each cradle once a dive (rocked). Stepping away loses the count. By day
 //    the cradles only rock a little on their own: a message the first time (toldNursery).
 //  - A DROWNED BLANKET (round 681). By day, a diver by a cradle now and then (one look in four) lifts its blanket out,
 //    once a dive (blanketTaken): OS_PitDrownedBlanket, still warm. Laid down at home indoors, everyone asleep in its
 //    room at night sleeps soundly (CompPitBlanket; "slept under a drowned blanket", +3).
-//  - THE NURSEMAID, ALIVE (round 682). At night, while she is on the layer and up, the bogey sharks stay asleep
+//  - THE NURSEMAID, ALIVE (round 682). At night, while she is on the layer and up, the bogey frogfish stay asleep
 //    (kept stunned) and a cradle rocks in one look, not three. A letter the first time (toldNursemaid).
 //  - THE NURSEMAID, DEAD (round 683). Butchered, she leaves her whiskers (OS_PitNursemaidWhiskers, PitKeepsakes),
 //    bound into a brush: used, it hums her tune, and every manhunting animal within eighteen cells of the user stops
 //    (CompUseEffect_PitWhiskers); once a day (CompPitWhiskers). Works anywhere, not used up.
-//  - NIGHTLIGHT SHELLS (round 684). A butchered nightlight snail leaves its shell (OS_PitNightlightShell, PitKeepsakes),
+//  - NIGHTLIGHT SHELLS (round 684). A butchered nightlight oyster leaves its shell (OS_PitNightlightShell, PitKeepsakes),
 //    which goes on glowing, soft and orange, wherever it lies (a glower). At night, three or more within a sushi bar's
 //    reach add to its stars, six or more more so (Nightlit, from SushiBar's review).
-//  - AFRAID OF THE LIGHT (round 685, Nightlights). At night a bogey shark that comes within five cells of a lit diver
-//    (within four of a living nightlight snail, or carrying a nightlight shell) shies away and does not bite (stunned a
+//  - AFRAID OF THE LIGHT (round 685, Nightlights). At night a bogey frogfish that comes within five cells of a lit diver
+//    (within four of a living nightlight oyster, or carrying a nightlight shell) shies away and does not bite (stunned a
 //    moment, "*shies from the light*"); a message the first time (toldShy). Bring a shell down.
-//  - A RATTLE (round 686). A butchered rattle crab leaves its shell, pebbles and all (OS_PitRattle, PitKeepsakes).
+//  - A RATTLE (round 686). A butchered rattle boxfish leaves its box, pebbles and all (OS_PitRattle, PitKeepsakes).
 //    Shaken (CompUseEffect_PitRattle), every colonist within fourteen cells in a mental break that is not violent
 //    snaps out of it. Used up: the pebbles fall out.
 //  - A NAP UNDER THE MOBILE (round 687, Mobiles). By day a tired diver (rest below 90%) within two and a half cells of
-//    a mobile jelly watches it turn and rests as if dozing, a little each look ("*watches it turn*"); a message the
+//    a barnacle mobile watches it turn and rests as if dozing, a little each look ("*watches it turn*"); a message the
 //    first time (toldMobile).
-//  - ROCKED TO SLEEP (round 688, Settle). By day, a diver rocking a cradle (two looks) with three or more cradle fry
+//  - ROCKED TO SLEEP (round 688, Settle). By day, a diver rocking a cradle (two looks) with three or more cradle lancelets
 //    within five cells lulls them down into it, asleep, and lifts the whole catch out at once: two fish for each fry
 //    (the fry are gone from the water). The cradle is spent for the dive.
 //  - THE NURSERY SLEEPS (round 689, Sleeps). Once ever (PitLog.nurseryAsleep), when twelve cradles (or all there are)
@@ -124,7 +124,7 @@ namespace OpenSeas
         }
     }
 
-    // a rattle crab's shell, a rattle (round 686): shaken, every colonist within Earshot who is in a mental break that is
+    // a rattle boxfish's box, a rattle (round 686): shaken, every colonist within Earshot who is in a mental break that is
     // not violent (sad wandering, hiding in their room, binges, and the rest) snaps out of it, the way a crying grown
     // person stops for a baby's rattle; the pebbles fall out and it is spent
     public class CompUseEffect_PitRattle : CompUseEffect
@@ -156,9 +156,9 @@ namespace OpenSeas
                 for (int i = 0; i < broken.Count; i++) if (broken[i].MentalState != null) broken[i].MentalState.RecoverFromState();
                 if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*rattle rattle*", 3.5f);
                 string who = broken.Count == 1 ? broken[0].LabelShort : broken.Count + " colonists";
-                Messages.Message(usedBy.LabelShort + " has shaken a rattle crab's shell, and " + who + (broken.Count == 1 ? " has" : " have") + " stopped what they were doing and looked round, and laughed, a little, despite themselves, and come back to themselves. The pebbles have fallen out of the shell.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(usedBy.LabelShort + " has shaken a rattle boxfish's box, and " + who + (broken.Count == 1 ? " has" : " have") + " stopped what they were doing and looked round, and laughed, a little, despite themselves, and come back to themselves. The pebbles have fallen out of the shell.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a rattle crab's rattle: " + e, 81224075); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a rattle boxfish's rattle: " + e, 81224075); }
         }
     }
 
@@ -230,7 +230,7 @@ namespace OpenSeas
             if (!PitBiomes.NightNow())
             {
                 try { Mobiles(map, mem); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] a nap under a mobile jelly: " + e, 81224076); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a nap under a barnacle mobile: " + e, 81224076); }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CradleDef);
             if (def == null) return;
@@ -242,7 +242,7 @@ namespace OpenSeas
             if (night)
             {
                 try { Nightlights(map, mem); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey shark and the light: " + e, 81224074); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey frogfish and the light: " + e, 81224074); }
             }
             int looks = maid != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -293,7 +293,7 @@ namespace OpenSeas
         }
 
         // THE NURSEMAID, ALIVE (round 682): at night, while she is on the layer, she goes from cradle to cradle nudging
-        // them so they rock, and the bogey sharks stay asleep under them (kept stunned, a little at a time, while she is
+        // them so they rock, and the bogey frogfish stay asleep under them (kept stunned, a little at a time, while she is
         // there), and a diver rocking a cradle needs only one look, she is humming the tune already. A letter the first
         // time (toldNursemaid).
         public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark", WhiskersDef = "OS_PitNursemaidWhiskers", RattleDef = "OS_PitRattle";
@@ -322,11 +322,11 @@ namespace OpenSeas
             if (Rand.Chance(0.2f)) MoteMaker.ThrowText(maid.DrawPos, map, "*hmm, hmm-hmm*", 2.5f);
             if (mem.toldNursemaid) return;
             mem.toldNursemaid = true;
-            Find.LetterStack.ReceiveLetter("The nursemaid", "The nursemaid has come to the drowned nursery: a vast old grey seal, whiskered and slow, going from cradle to cradle in the dark and nudging each one with her nose, so that it rocks, and humming, very low, the lullaby the eels hum.\n\nWhile she is here at night, " + (hushed > 0 ? "the bogey sharks stay asleep under the cradles, " : "nothing that hunts will wake, ") + "and a diver who puts a hand to a cradle need only rock it once: she is humming the tune already.", LetterDefOf.PositiveEvent, new LookTargets(maid));
+            Find.LetterStack.ReceiveLetter("The nursemaid", "The nursemaid has come to the drowned nursery: a vast old grey manatee, whiskered and slow, going from cradle to cradle in the dark and nudging each one with her nose, so that it rocks, and humming, very low, the lullaby the pipefish hum.\n\nWhile she is here at night, " + (hushed > 0 ? "the bogey frogfish stay asleep under the cradles, " : "nothing that hunts will wake, ") + "and a diver who puts a hand to a cradle need only rock it once: she is humming the tune already.", LetterDefOf.PositiveEvent, new LookTargets(maid));
         }
 
-        // THE THING UNDER THE BED IS AFRAID OF THE LIGHT (round 685): at night a bogey shark that comes within ShyRange of a
-        // diver who is lit, standing within LitRange of a living nightlight snail or carrying a nightlight shell, shies
+        // THE THING UNDER THE BED IS AFRAID OF THE LIGHT (round 685): at night a bogey frogfish that comes within ShyRange of a
+        // diver who is lit, standing within LitRange of a living nightlight oyster or carrying a nightlight shell, shies
         // from the light: it stops short (stunned a moment) and does not bite. A message the first time (toldShy).
         public const float ShyRange = 5f, LitRange = 4f;
         public const int Shy = 300;
@@ -363,13 +363,13 @@ namespace OpenSeas
                     if (!mem.toldShy)
                     {
                         mem.toldShy = true;
-                        Messages.Message("A bogey shark came out of the dark at " + p.LabelShort + " in the drowned nursery, and stopped short, and turned its head away: " + p.LabelShort + " was in the light of a nightlight. The thing under the bed is afraid of the light. A diver who keeps near a nightlight snail, or carries a nightlight shell, is safe from it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                        Messages.Message("A bogey frogfish came out of the dark at " + p.LabelShort + " in the drowned nursery, and stopped short, and turned its head away: " + p.LabelShort + " was in the light of a nightlight. The thing under the bed is afraid of the light. A diver who keeps near a nightlight oyster, or carries a nightlight shell, is safe from it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
                 }
             }
         }
 
-        // A NAP UNDER THE MOBILE (round 687): by day a tired diver (rest below Tired) who stays under a mobile jelly,
+        // A NAP UNDER THE MOBILE (round 687): by day a tired diver (rest below Tired) who stays under a barnacle mobile,
         // within MobileReach, watches it turn and rests as if dozing: Doze rest each look, until they are rested. A
         // message the first time (toldMobile).
         public const string MobileDef = "Fish_Pit_MobileJelly";
@@ -395,7 +395,7 @@ namespace OpenSeas
                 if (!mem.toldMobile)
                 {
                     mem.toldMobile = true;
-                    Messages.Message(p.LabelShort + " has stopped under a mobile jelly in the drowned nursery, and is watching it turn, slowly, over the cradles, the way you watch the toy over a cot when you are very small. Their eyes are heavy. A tired diver who stays under one rests as if dozing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message(p.LabelShort + " has stopped under a barnacle mobile in the drowned nursery, and is watching it turn, slowly, over the cradles, the way you watch the toy over a cot when you are very small. Their eyes are heavy. A tired diver who stays under one rests as if dozing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
@@ -423,7 +423,7 @@ namespace OpenSeas
             return 0.1f;
         }
 
-        // ROCKED TO SLEEP (round 688): by day, a diver who rocks a cradle (two looks) with a cloud of cradle fry over it
+        // ROCKED TO SLEEP (round 688): by day, a diver who rocks a cradle (two looks) with a cloud of cradle lancelets over it
         // (FryCloud or more within FryReach) lulls them: they settle into the cradle, asleep, and the diver lifts the
         // whole sleeping catch out at once, two for each fish. The cradle is spent for the dive (rocked).
         public const string FryDef = "Fish_Pit_CradleFry";
@@ -455,11 +455,11 @@ namespace OpenSeas
                 GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
             }
             MoteMaker.ThrowText(cradle.DrawPos, map, "*shh*", 3f);
-            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, and the cloud of cradle fry over it came down into it, all " + n + " of them, and settled on the faded blanket, and went to sleep. " + p.LabelShort + " has lifted the whole sleeping catch out at once: " + (n * 2) + " cradle fry.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, and the cloud of cradle lancelets over it came down into it, all " + n + " of them, and settled on the faded blanket, and went to sleep. " + p.LabelShort + " has lifted the whole sleeping catch out at once: " + (n * 2) + " cradle lancelets.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // THE NURSERY SLEEPS (round 689): once, when twelve cradles (or all there are) have been rocked in one dive, the
-        // whole nursery goes still: every cradle stops, the eels stop humming, and the painted ducks and boats on the
+        // whole nursery goes still: every cradle stops, the pipefish stop humming, and the painted ducks and boats on the
         // ceiling come loose and sail away up into the dark. A letter; every colonist "the drowned nursery sleeps" (+3,
         // three days); and in the last cradle, under the blanket, a painted wooden boat (OS_PitToyBoat) to bring home.
         public const int AllCradles = 12;
@@ -473,7 +473,7 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) { by = p; break; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoatDef);
             if (def != null && by != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), by.Position, map, ThingPlaceMode.Near);
-            Find.LetterStack.ReceiveLetter("The nursery sleeps", "Every cradle in the drowned nursery has been rocked, and now they have all stopped, at once, and the lullaby eels have stopped humming, and there is no sound at all down there.\n\nThen the painted ducks and boats on the ceiling came loose, one by one, and sailed away up into the dark, very slowly, the ducks in a line, the boats after them, until the ceiling was bare board.\n\nIn the last cradle, under the blanket, there was something after all: a little painted wooden boat, to bring home." + (by != null ? " " + by.LabelShort + " has it." : ""), LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
+            Find.LetterStack.ReceiveLetter("The nursery sleeps", "Every cradle in the drowned nursery has been rocked, and now they have all stopped, at once, and the lullaby pipefish have stopped humming, and there is no sound at all down there.\n\nThen the painted ducks and boats on the ceiling came loose, one by one, and sailed away up into the dark, very slowly, the ducks in a line, the boats after them, until the ceiling was bare board.\n\nIn the last cradle, under the blanket, there was something after all: a little painted wooden boat, to bring home." + (by != null ? " " + by.LabelShort + " has it." : ""), LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
         }
 
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
@@ -502,7 +502,7 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_Lullaby");
             MoteMaker.ThrowText(p.DrawPos, map, "*hush now*", 4f);
-            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey shark too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 }

@@ -51,9 +51,9 @@ namespace OpenSeas
                 // round 677: the moon abalone's shell, which goes on waxing and waning
                 // round 683: the nursemaid's whiskers, a brush that hums her lullaby
                 case "Fish_Pit_Nursemaid": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.WhiskersDef), 1); break;
-                // round 684: the nightlight snail's shell, still glowing
+                // round 684: the nightlight oyster's shell, still glowing
                 case "Fish_Pit_NightlightSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.NightlightDef), 1); break;
-                // round 686: the rattle crab's shell, a rattle
+                // round 686: the rattle boxfish's box, a rattle
                 case "Fish_Pit_RattleCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.RattleDef), 1); break;
                 // round 693: the postmaster's shell, which makes a post box
                 // round 704: the calliope whale's blowhole, which still plays one note

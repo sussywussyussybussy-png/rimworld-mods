@@ -1670,3 +1670,188 @@ def astronomer_narwhal(p, side):
     else:
         for s in (-1, 1): p.eye(s * 0.12, 0.3, 0.022, C('a8b8c8'))
 make('Fish_Pit_Astronomer', astronomer_narwhal, 0.46)
+
+# ------------------------------------------------------------------ redesign 8 (9 Dec): the drowned nursery
+def cradle_lancelet(p, side):
+    # a lancelet: a sliver of glass pointed at both ends, no eyes, no proper fins, only a low fold along the back that
+    # runs round the tail; the muscle blocks show through it as a row of chevrons; a little hood of bristles at the mouth
+    glass, fold, chev, hood = C('e4f0f0', 170), C('d0e4e8', 120), C('7a98a8'), C('c8dce0')
+    if side:
+        p.part(spindle(-0.8, 0.72, lambda t: 0.02 + 0.13 * blob(t, 0.45, 0.8, 0.7), lambda t: 0.02 + 0.1 * blob(t, 0.4, 0.8, 0.7)), fold, rim=0.03)
+        def deco(d, p):
+            for k in range(14):
+                x = -0.55 + k * 0.085
+                p.line([(x + 0.03, -0.06), (x, 0.0), (x + 0.03, 0.06)], chev, 3, d)
+            p.line([(-0.7, 0.0), (0.66, 0.0)], lit(glass, 0.3), 3, d)
+        p.part(spindle(-0.74, 0.8, lambda t: 0.01 + 0.08 * blob(t, 0.5, 0.7, 0.8), lambda t: 0.01 + 0.07 * blob(t, 0.5, 0.7, 0.8)), glass, deco, rim=0.03)
+        for k in range(5): p.line([(0.66, 0.03), (0.72 + k * 0.012, 0.09 + k * 0.006)], hood, 2)
+    else:
+        p.part(tube(path(lambda u: (0.0, -0.8 + 1.6 * u), 30), [0.015 + 0.07 * blob(u, 0.45, 0.8, 0.7) for u in [i / 29.0 for i in range(30)]]), fold, rim=0.03)
+        def deco(d, p):
+            for k in range(14):
+                y = -0.55 + k * 0.085
+                p.line([(-0.04, y + 0.03), (0, y), (0.04, y + 0.03)], chev, 3, d)
+        p.part(tube(path(lambda u: (0.0, -0.74 + 1.54 * u), 30), [0.01 + 0.05 * blob(u, 0.5, 0.7, 0.8) for u in [i / 29.0 for i in range(30)]]), glass, deco, rim=0.03)
+        for s in (-1, 0, 1): p.line([(0.0, 0.76), (s * 0.04, 0.84)], hood, 2)
+make('Fish_Pit_CradleFry', cradle_lancelet)
+
+def rattle_boxfish(p, side):
+    # a boxfish: a hard little box of six-sided plates with only its fins, tail and pouting mouth sticking out; pink,
+    # mottled paler; big round eyes
+    skin, plate, fin, mot = C('f0a0b0'), C('d07888'), C('f8c8d0', 230), C('fad4dc')
+    rnd = __import__('random').Random(211)
+    def hexes(d, p, x0, x1, y0, y1):
+        for i in range(7):
+            for j in range(5):
+                x = x0 + (x1 - x0) * (i + 0.5 * (j % 2)) / 6.5
+                y = y0 + (y1 - y0) * j / 4.0
+                p.line(ell(x, y, 0.055, 0.055, 0, 7) + [(x + 0.055, y)], plate, 3, d)
+        for k in range(14): p.dot(rnd.uniform(x0, x1), rnd.uniform(y0, y1), 0.025, mot, d)
+    if side:
+        p.part([(-0.42, -0.04), (-0.72, -0.2), (-0.78, 0.0), (-0.72, 0.2), (-0.42, 0.04)], fin, rim=0.04)
+        p.part([(-0.2, -0.26), (-0.3, -0.38), (-0.1, -0.3)], fin, rim=0.04)
+        p.part([(-0.2, 0.26), (-0.3, 0.38), (-0.1, 0.3)], fin, rim=0.04)
+        box = [(-0.45, -0.12), (-0.3, -0.27), (0.35, -0.28), (0.52, -0.1), (0.54, 0.1), (0.38, 0.27), (-0.3, 0.27), (-0.45, 0.12)]
+        p.part(box, skin, lambda d, p: hexes(d, p, -0.35, 0.4, -0.2, 0.2), rim=0.04)
+        p.part(ell(0.15, 0.1, 0.1, 0.05, 0.6), fin, rim=0.03)
+        p.part(ell(0.57, 0.04, 0.04, 0.035), lit(skin, 0.1), rim=0.03)
+        p.eye(0.38, -0.08, 0.06)
+    else:
+        p.part([(-0.04, -0.42), (-0.16, -0.72), (0, -0.66), (0.16, -0.72), (0.04, -0.42)], fin, rim=0.04)
+        box = [(-0.16, -0.46), (0.16, -0.46), (0.26, -0.3), (0.26, 0.36), (0.16, 0.52), (-0.16, 0.52), (-0.26, 0.36), (-0.26, -0.3)]
+        p.part(box, skin, lambda d, p: hexes(d, p, -0.2, 0.2, -0.36, 0.42), rim=0.04)
+        for s in (-1, 1):
+            p.part(ell(s * 0.33, 0.12, 0.1, 0.05, s * 0.6), fin, rim=0.03)
+            p.eye(s * 0.2, 0.36, 0.055)
+        p.part(ell(0, 0.56, 0.04, 0.035), lit(skin, 0.1), rim=0.03)
+make('Fish_Pit_RattleCrab', rattle_boxfish)
+
+def barnacle_mobile(p, side):
+    # a scrap of driftwood hung with goose barnacles: each a pale pink almond of plates on a long dusky stalk, a little
+    # feathered fan combing out of the top; they hang and sway like the toy over a cot
+    wood, grain, stalk, shell, seam, fan = C('8a6a48'), C('6a4e34'), C('5a4650'), C('f4d8d8'), C('c8a0a8'), C('e8d0b8')
+    def barnacle(x0, y0, x1, y1):
+        p.part(tube(path(lambda u: (x0 + (x1 - x0) * u + 0.03 * math.sin(u * 3), y0 + (y1 - y0) * u), 10), taper(10, 0.04, 0.03)), stalk, rim=0.035)
+        a = math.atan2(y1 - y0, x1 - x0)
+        cx, cy = x1 + 0.1 * math.cos(a), y1 + 0.1 * math.sin(a)
+        tx, ty = x1 + 0.2 * math.cos(a), y1 + 0.2 * math.sin(a)
+        for k in range(5):
+            b = a + (k - 2) * 0.28
+            p.line(path(lambda u: (tx + 0.12 * u * math.cos(b) - 0.04 * u * u * math.sin(b), ty + 0.12 * u * math.sin(b) + 0.04 * u * u * math.cos(b)), 5), fan, 3)
+        p.part(ell(cx, cy, 0.11, 0.065, a), shell, lambda d, p: [p.line([(cx - 0.09 * math.cos(a), cy - 0.09 * math.sin(a)), (cx + 0.1 * math.cos(a), cy + 0.1 * math.sin(a))], seam, 3, d), p.line([(cx + 0.02 * math.sin(a), cy - 0.02 * math.cos(a)), (cx - 0.05 * math.sin(a), cy + 0.05 * math.cos(a))], seam, 3, d)], rim=0.035)
+    if side:
+        for x0, x1, y1 in ((-0.45, -0.55, 0.35), (-0.25, -0.22, 0.5), (-0.02, 0.05, 0.3), (0.2, 0.18, 0.55), (0.42, 0.55, 0.38)):
+            barnacle(x0, -0.32, x1, y1)
+        p.part(tube(path(lambda u: (-0.66 + 1.32 * u, -0.38 + 0.03 * math.sin(u * 5)), 20), [0.07] * 20), wood,
+               lambda d, p: [p.line(path(lambda u, k=k: (-0.6 + 1.2 * u, -0.4 + k * 0.025 + 0.01 * math.sin(u * 9 + k)), 12), grain, 3, d) for k in (0, 1)], rim=0.04)
+    else:
+        for k in range(7):
+            a = k * 2 * math.pi / 7 + 0.3
+            barnacle(0.25 * math.cos(a) * (1.6 if abs(math.cos(a)) > 0.5 else 0.5), 0.0 + 0.1 * math.sin(a), 0.45 * math.cos(a), 0.4 * math.sin(a))
+        p.part(tube(path(lambda u: (-0.55 + 1.1 * u, 0.02 * math.sin(u * 5)), 20), [0.08] * 20), wood,
+               lambda d, p: [p.line(path(lambda u, k=k: (-0.5 + 1.0 * u, -0.03 + k * 0.03 + 0.01 * math.sin(u * 9 + k)), 12), grain, 3, d) for k in (0, 1, 2)], rim=0.04)
+make('Fish_Pit_MobileJelly', barnacle_mobile)
+
+def lullaby_pipefish(p, side):
+    # a pipefish: long and thin as a pencil, ringed all along like a jointed reed, soft lilac with darker rings, a long
+    # tube of a snout, a little fan tail and one small soft back fin
+    skin, ring, fin = C('d0b8e8'), C('9a80c0'), C('e8dcf4', 220)
+    if side: sp = path(lambda u: (-0.82 + 1.5 * u, 0.12 * math.sin(u * math.pi * 1.3 + 0.4)), 40)
+    else: sp = path(lambda u: (0.12 * math.sin(u * math.pi * 1.3 + 0.4), -0.82 + 1.5 * u), 40)
+    rr = [0.02 + 0.045 * blob(u, 0.72, 0.5, 0.6) for u in [i / 39.0 for i in range(40)]]
+    tx, ty = sp[0]
+    if side: p.part(ell(tx - 0.06, ty, 0.07, 0.06), fin, lambda d, p: [p.line([(tx, ty), (tx - 0.12, ty + k * 0.03)], ring, 2, d) for k in (-1, 0, 1)], rim=0.03)
+    else: p.part(ell(tx, ty - 0.06, 0.05, 0.07), fin, rim=0.03)
+    if side:
+        x, y = sp[20]
+        p.part([(x - 0.12, y - 0.03), (x - 0.06, y - 0.12), (x + 0.08, y - 0.1), (x + 0.1, y - 0.03)], fin, rim=0.03)
+    p.part(tube(sp, rr), skin, lambda d, p: [p.line([(sp[i][0], sp[i][1] - rr[i]), (sp[i][0], sp[i][1] + rr[i])] if side else [(sp[i][0] - rr[i], sp[i][1]), (sp[i][0] + rr[i], sp[i][1])], ring, 4, d) for i in range(2, 33, 2)], rim=0.035)
+    hx, hy = sp[-1]
+    if side:
+        p.part(tube([(hx - 0.02, hy), (hx + 0.2, hy + 0.01)], [0.025, 0.016]), skin, rim=0.03)
+        p.eye(hx - 0.03, hy - 0.015, 0.02)
+    else:
+        p.part(tube([(hx, hy - 0.02), (hx + 0.01, hy + 0.2)], [0.025, 0.016]), skin, rim=0.03)
+        for s in (-1, 1): p.eye(hx + s * 0.035, hy - 0.04, 0.016)
+make('Fish_Pit_LullabyEel', lullaby_pipefish)
+
+def bogey_frogfish(p, side):
+    # a frogfish: a lumpy round body all warts and fringes, dark green-grey with a pale belly, a huge upturned mouth,
+    # a little lure on a rod over the snout, small eyes, fan fins tucked at its sides; it creeps, it does not swim
+    skin, wart, belly, fin, mouth = C('3a4a3e'), C('2a362c'), C('8e9a82'), C('4a5a4c'), C('1a1412')
+    rnd = __import__('random').Random(221)
+    lumpy = lambda a: 1 + 0.04 * math.sin(a * 11) + 0.025 * math.sin(a * 23 + 1)
+    if side:
+        p.part([(-0.45, -0.05), (-0.75, -0.22), (-0.8, 0.0), (-0.72, 0.2), (-0.45, 0.08)], fin, rim=0.04)
+        p.part(path(lambda u: (-0.35 + 0.5 * u, -0.38 - 0.1 * math.sin(u * math.pi) * (1 + 0.3 * math.sin(u * 20))), 16) + [(0.15, -0.3), (-0.35, -0.3)], fin, rim=0.04)
+        warts = [(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.3, 0.1)) for i in range(26)]
+        def deco(d, p):
+            p.part(ell(0.0, 0.22, 0.4, 0.14), belly, ol=False)
+            for x, y in warts: p.dot(x, y, 0.025, wart, d)
+        p.part(ell(0, 0, 0.5, 0.4, 0, 120, bump=lumpy), skin, deco, rim=0.04)
+        p.part(ell(0.42, -0.06, 0.15, 0.06, -0.45), mouth, rim=0.04)
+        p.line(ell(0.42, -0.06, 0.15, 0.06, -0.45, 20, 0.3, math.pi - 0.3), belly, 5)
+        p.part(ell(0.05, 0.3, 0.16, 0.08, -0.4, bump=lambda a: 1 + 0.15 * math.sin(a * 6)), fin, rim=0.04)
+        p.line(path(lambda u: (0.32 + 0.12 * u, -0.34 - 0.12 * u + 0.08 * u * u), 6), C('8e7a62'), 4)
+        p.dot(0.44, -0.38, 0.03, C('d8c070'))
+        p.eye(0.26, -0.26, 0.03)
+    else:
+        p.part([(-0.04, -0.42), (-0.22, -0.74), (0, -0.66), (0.22, -0.74), (0.04, -0.42)], fin, rim=0.04)
+        for s in (-1, 1): p.part(ell(s * 0.48, 0.1, 0.14, 0.09, s * -0.4, bump=lambda a: 1 + 0.15 * math.sin(a * 6)), fin, rim=0.04)
+        warts = [(rnd.uniform(-0.35, 0.35), rnd.uniform(-0.4, 0.35)) for i in range(34)]
+        p.part(ell(0, 0, 0.42, 0.5, 0, 120, bump=lumpy), skin, lambda d, p: [p.dot(x, y, 0.025, wart, d) for x, y in warts], rim=0.04)
+        p.part(ell(0, 0.46, 0.28, 0.1, 0, 40, 0, math.pi), mouth, rim=0.04)
+        p.line(path(lambda u: (0.0, 0.3 + 0.2 * u), 6), C('8e7a62'), 4)
+        p.dot(0, 0.52, 0.03, C('d8c070'))
+        for s in (-1, 1): p.eye(s * 0.15, 0.26, 0.03)
+make('Fish_Pit_BogeyShark', bogey_frogfish, 0.58)
+
+def nightlight_oyster(p, side):
+    # an oyster: a rough frilly lump of a shell in uneven layers, warm orange, glowing softly from the gap between its
+    # valves like the little lamp left on by a bed
+    shell, layer, glow, halo = C('d8804a'), C('b0603a'), C('ffd890'), C('ffb060', 55)
+    frill = lambda a: 1 + 0.06 * math.sin(a * 9) + 0.04 * math.sin(a * 17 + 2)
+    if side:
+        p.dot(0, 0, 0.6, halo)
+        p.part(ell(0.0, 0.08, 0.55, 0.16, 0.05, 90, bump=frill), dim(shell, 0.1), rim=0.04)
+        p.part([(-0.5, 0.02), (0.55, 0.0), (0.55, 0.06), (-0.5, 0.08)], glow, rim=0.02)
+        p.part(ell(0.0, -0.06, 0.55, 0.18, -0.05, 90, math.pi, 2 * math.pi, bump=frill) + [(0.55, 0.0), (-0.55, 0.02)], shell,
+               lambda d, p: [p.line(ell(-0.05, 0.0, 0.5 - k * 0.1, 0.16 - k * 0.03, 0, 30, math.pi + 0.2, 2 * math.pi - 0.2), layer, 3, d) for k in range(4)], rim=0.04)
+    else:
+        p.dot(0, 0, 0.62, halo)
+        p.part(ell(0.02, 0.0, 0.42, 0.58, 0.2, 100, bump=frill), glow, rim=0.03)
+        def deco(d, p):
+            for k in range(1, 5): p.line(ell(-0.04 + k * 0.01, -0.12 + k * 0.03, 0.36 - k * 0.07, 0.5 - k * 0.1, 0.2, 50, bump=frill), layer, 3, d)
+        p.part(ell(0.0, 0.0, 0.38, 0.54, 0.2, 100, bump=frill), shell, deco, rim=0.04)
+make('Fish_Pit_NightlightSnail', nightlight_oyster)
+
+def nursemaid_manatee(p, side):
+    # a vast old manatee: a great grey wrinkled body, a round paddle of a tail, two small flippers, a round blunt muzzle
+    # whiskered all over, little eyes; pale old scars across her back
+    skin, fold, scar, whisk = C('8a8a84'), C('6e6e68'), C('c8c8c0'), C('e8e4d8')
+    if side:
+        merged(p, [
+            lambda e: ell(-0.08, 0.0, 0.55 - e, 0.27 - e, 0.0, 96),
+            lambda e: ell(0.46, 0.02, 0.2 - e, 0.17 - e, 0.0, 64),
+            lambda e: tube([(-0.55, 0.02), (-0.7, 0.04)], [0.14 - e, 0.08 - e]),
+        ], skin, lambda d, p: [[p.line(path(lambda u, x=x: (x + 0.02 * math.sin(u * 3), -0.22 + 0.44 * u), 6), fold, 3, d) for x in (-0.4, -0.25, -0.1, 0.05, 0.2)],
+                                p.line([(-0.3, -0.2), (0.0, -0.24)], scar, 4, d), p.line([(-0.15, -0.14), (0.1, -0.22)], scar, 4, d)])
+        p.part(ell(-0.84, 0.06, 0.18, 0.06, 0.05), fold, rim=0.04)
+        p.part(ell(0.3, 0.22, 0.14, 0.05, 0.6), fold, rim=0.04)
+        p.part(ell(0.64, 0.06, 0.08, 0.1), lit(skin, 0.1), lambda d, p: [p.dot(0.62 + (k % 3) * 0.03, 0.02 + (k // 3) * 0.035, 0.008, OL, d) for k in range(9)], rim=0.04)
+        for k in range(4): p.line([(0.68, 0.02 + k * 0.03), (0.78, -0.02 + k * 0.05)], whisk, 2)
+        p.eye(0.5, -0.06, 0.016, OL, False)
+    else:
+        merged(p, [
+            lambda e: ell(0, -0.08, 0.3 - e, 0.55 - e, 0.0, 96),
+            lambda e: ell(0, 0.46, 0.17 - e, 0.2 - e, 0.0, 64),
+            lambda e: tube([(0, -0.55), (0, -0.7)], [0.14 - e, 0.08 - e]),
+        ], skin, lambda d, p: [[p.line(path(lambda u, y=y: (-0.26 + 0.52 * u, y + 0.02 * math.sin(u * 3)), 6), fold, 3, d) for y in (-0.4, -0.25, -0.1, 0.05, 0.2)],
+                                p.line([(-0.12, -0.3), (0.1, -0.05)], scar, 4, d), p.line([(0.02, -0.38), (0.16, -0.2)], scar, 4, d)])
+        p.part(ell(0, -0.84, 0.2, 0.15), fold, rim=0.04)
+        for s in (-1, 1):
+            p.part(ell(s * 0.36, 0.22, 0.14, 0.05, s * -0.5), fold, rim=0.04)
+            p.eye(s * 0.1, 0.5, 0.016, OL, False)
+            for k in range(3): p.line([(s * 0.06, 0.66 + k * 0.02), (s * 0.18, 0.66 + k * 0.05)], whisk, 2)
+        p.part(ell(0, 0.64, 0.1, 0.07), lit(skin, 0.1), rim=0.04)
+make('Fish_Pit_Nursemaid', nursemaid_manatee, 0.5)

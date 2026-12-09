@@ -521,12 +521,12 @@ namespace OpenSeas
                 case "Fish_Pit_EclipseShark": return i == 0 ? "teeth" : "flippers";
                 case "Fish_Pit_MoonSnail": return i == 0 ? "radula" : "shell";
                 case "Fish_Pit_Astronomer": return i == 0 ? "tusk" : "flukes";
-                case "Fish_Pit_CradleFry": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_RattleCrab": return i == 0 ? "claws" : "legs";
-                case "Fish_Pit_MobileJelly": return i == 0 ? "bell" : "threads";
-                case "Fish_Pit_LullabyEel": return i == 0 ? "mouth" : "tail";
-                case "Fish_Pit_BogeyShark": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_NightlightSnail": return i == 0 ? "foot" : "shell";
+                case "Fish_Pit_CradleFry": return i == 0 ? "mouth" : "fin fold";
+                case "Fish_Pit_RattleCrab": return i == 0 ? "mouth" : "box";
+                case "Fish_Pit_MobileJelly": return i == 0 ? "cirri" : "stalks";
+                case "Fish_Pit_LullabyEel": return i == 0 ? "snout" : "tail";
+                case "Fish_Pit_BogeyShark": return i == 0 ? "gape" : "fins";
+                case "Fish_Pit_NightlightSnail": return i == 0 ? "mantle" : "shell";
                 case "Fish_Pit_Nursemaid": return i == 0 ? "muzzle" : "flippers";
                 case "Fish_Pit_Stampfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_FrankingCrab": return i == 0 ? "claws" : "legs";

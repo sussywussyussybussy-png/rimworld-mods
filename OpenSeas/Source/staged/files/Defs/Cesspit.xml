@@ -9501,8 +9501,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CradleFry</defName>
-    <label>cradle fry</label>
-    <description>A little pale silver fish, no longer than a finger, with a big dark eye, that hangs over the drowned nursery's cradles by day in a slow cloud of hundreds, as if it were waiting to be rocked to sleep.\n\nFound nowhere but the cesspit. Tiny and sweet; a handful makes a mouthful. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <label>cradle lancelet</label>
+    <description>A little lancelet, no longer than a finger and clear as a sliver of glass, pointed at both ends, with no eyes and no fins to speak of, only a fold along its back, that hangs over the drowned nursery's cradles by day in a slow cloud of hundreds, as if it were waiting to be rocked to sleep. Hurt one and the whole cloud scatters.\n\nFound nowhere but the cesspit. Tiny and sweet; a handful makes a mouthful. Found nowhere but the drowned nursery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CradleFry</texPath>
     </graphicData>
@@ -9513,8 +9513,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RattleCrab</defName>
-    <label>rattle crab</label>
-    <description>A pink crab with a round lumpy shell, mottled paler, like a ball, with loose pebbles inside that rattle when it walks. It walks the drowned nursery's floor by day, rattling, and sometimes sits and shakes itself for no reason at all.\n\nFound nowhere but the cesspit. Soft and sweet; take the pebbles out first. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <label>rattle boxfish</label>
+    <description>A pink boxfish mottled paler, its body a hard little box of plates with only its fins and tail sticking out, full of the pebbles it has swallowed, which rattle when it swims. It putters across the drowned nursery by day, rattling, and sometimes stops and shakes itself for no reason at all. Frighten it and it lets out a bitter cloud in your face and is gone.\n\nFound nowhere but the cesspit. Soft and sweet inside its box; take the pebbles out first. Found nowhere but the drowned nursery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RattleCrab</texPath>
     </graphicData>
@@ -9525,8 +9525,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MobileJelly</defName>
-    <label>mobile jelly</label>
-    <description>A pale jelly with a bell of soft dusky pink and long trailing threads, that hangs in the drowned nursery's water by day over the cradles, turning very slowly, like the toy that hangs over a cot.\n\nFound nowhere but the cesspit. Faint and cool; it tastes of nothing in particular, and of being small. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <label>barnacle mobile</label>
+    <description>A scrap of driftwood hung all over with goose barnacles, pale pink shells on long dusky stalks, that drifts in the drowned nursery's water by day over the cradles, turning very slowly, its barnacles swaying and combing the water with their little feathered fans, like the toy that hangs over a cot. Kill it and its young drift off from it, still tiny.\n\nFound nowhere but the cesspit. Faint and cool; it tastes of nothing in particular, and of being small. Found nowhere but the drowned nursery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MobileJelly</texPath>
     </graphicData>
@@ -9537,8 +9537,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LullabyEel</defName>
-    <label>lullaby eel</label>
-    <description>A soft pale lilac eel with darker bands, that winds between the drowned nursery's cradles at night humming, very low, the same four notes over and over, a tune everybody knows and nobody remembers learning.\n\nFound nowhere but the cesspit. Gentle and mild; it makes people sleepy. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <label>lullaby pipefish</label>
+    <description>A long thin pipefish, soft pale lilac with darker rings, all snout and tail, that winds between the drowned nursery's cradles at night humming, very low, the same four notes over and over, a tune everybody knows and nobody remembers learning. It slips away from anyone who comes near, still humming.\n\nFound nowhere but the cesspit. Gentle and mild; it makes people sleepy. Found nowhere but the drowned nursery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LullabyEel</texPath>
     </graphicData>
@@ -9549,8 +9549,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BogeyShark</defName>
-    <label>bogey shark</label>
-    <description>A dark green-grey shark with a pale belly, that lies flat under the drowned nursery's cradles all day where nobody looks, and comes out at night. It is the thing under the bed. It hunts divers.\n\nFound nowhere but the cesspit. Dark, firm and strong; eat it with the light on. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <label>bogey frogfish</label>
+    <description>A great lumpy frogfish, dark green-grey and warted all over, with a pale belly and a mouth that opens wider than the rest of it, that lies flat under the drowned nursery's cradles all day where nobody looks, and comes out at night, creeping on its fins. It is the thing under the bed. It hunts divers, and once its mouth is round you it does not let go. It is afraid of the light.\n\nFound nowhere but the cesspit. Dark, firm and strong; eat it with the light on. Found nowhere but the drowned nursery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BogeyShark</texPath>
     </graphicData>
@@ -9561,8 +9561,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightlightSnail</defName>
-    <label>nightlight snail</label>
-    <description>A snail with a warm orange shell that glows softly from inside, like the little lamp left on by a child's bed, that crawls slowly along the drowned nursery's cradles at night.\n\nFound nowhere but the cesspit. Warm and rich; comforting. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <label>nightlight oyster</label>
+    <description>An oyster with a rough warm orange shell that glows softly from inside, through the gap, like the little lamp left on by a child's bed, that inches along the drowned nursery's cradle rails at night, opening a little and closing. Touch it and it shuts tight.\n\nFound nowhere but the cesspit. Warm and rich; comforting. Found nowhere but the drowned nursery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightlightSnail</texPath>
     </graphicData>
@@ -9574,7 +9574,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Nursemaid</defName>
     <label>nursemaid</label>
-    <description>A vast old grey seal, whiskered and slow, with a pale belly and pale spots on her back, who very rarely comes to the drowned nursery and goes from cradle to cradle nudging each one with her nose so that it rocks, all night, until every one is rocking.\n\nFound nowhere but the cesspit. Rich and mild; there is a great deal of it. Found nowhere but the drowned nursery, very rarely, below the unbottom.</description>
+    <description>A vast old grey manatee, whiskered all over her round muzzle, slow and gentle, wrinkled and scarred, who very rarely comes to the drowned nursery and goes from cradle to cradle nudging each one with her nose so that it rocks, all night, until every one is rocking. She comes to any diver she finds and stays beside them, as if they were hers to mind.\n\nFound nowhere but the cesspit. Rich and mild; there is a great deal of her. Found nowhere but the drowned nursery, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Nursemaid</texPath>
     </graphicData>
@@ -15029,7 +15029,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitNursemaidWhiskers</defName>
     <label>nursemaid's whiskers</label>
-    <description>A bunch of long pale whiskers from the nursemaid, the vast old grey seal of the drowned nursery, bound at one end with a strip of faded blanket into a little brush. Drawn slowly through the air, they hum, very low, the lullaby the nursery's eels hum.\n\nAny colonist can use them, once a day: every animal within eighteen cells that is hunting people stops, and goes back to being an animal. They are not used up.</description>
+    <description>A bunch of long pale whiskers from the nursemaid, the vast old grey manatee of the drowned nursery, bound at one end with a strip of faded blanket into a little brush. Drawn slowly through the air, they hum, very low, the lullaby the nursery's eels hum.\n\nAny colonist can use them, once a day: every animal within eighteen cells that is hunting people stops, and goes back to being an animal. They are not used up.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitNursemaidWhiskers</texPath>
@@ -15061,11 +15061,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
-  <!-- round 684: a nightlight snail's shell, still glowing (PitKeepsakes, PitNursery) -->
+  <!-- round 684: a nightlight oyster's shell, still glowing (PitKeepsakes, PitNursery) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitNightlightShell</defName>
     <label>nightlight shell</label>
-    <description>The warm orange shell of a nightlight snail from the drowned nursery, empty, and still glowing softly from somewhere inside the whorl, like the little lamp left on by a child's bed.\n\nIt lights a small circle wherever it lies. At night, a few of them set out by a sushi bar make the place feel very safe. A diver who carries one down to the drowned nursery is safe from the bogey shark, which is afraid of the light.</description>
+    <description>The rough warm orange shell of a nightlight oyster from the drowned nursery, empty, and still glowing softly from somewhere inside the pearly lining, like the little lamp left on by a child's bed.\n\nIt lights a small circle wherever it lies. At night, a few of them set out by a sushi bar make the place feel very safe. A diver who carries one down to the drowned nursery is safe from the bogey shark, which is afraid of the light.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitNightlightShell</texPath>
@@ -15092,11 +15092,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
-  <!-- round 686: a rattle crab's shell, a rattle (PitKeepsakes, PitNursery) -->
+  <!-- round 686: a rattle boxfish's box, a rattle (PitKeepsakes, PitNursery) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitRattle</defName>
-    <label>rattle crab shell</label>
-    <description>The round lumpy pink shell of a rattle crab from the drowned nursery, empty but for the pebbles it carried inside, which rattle when it is moved.\n\nShaken near someone in a mental break that is not violent (wandering sad, hiding, bingeing), it brings them back to themselves, everyone in earshot at once; nobody can stay miserable at a baby's rattle. Then the pebbles fall out, and it is only a shell.</description>
+    <label>rattle box</label>
+    <description>The hard little pink box of a rattle boxfish's skin, from the drowned nursery, empty but for the pebbles it swallowed, which rattle when it is moved.\n\nShaken near someone in a mental break that is not violent (wandering sad, hiding, bingeing), it brings them back to themselves, everyone in earshot at once; nobody can stay miserable at a baby's rattle. Then the pebbles fall out, and it is only a shell.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitRattle</texPath>
