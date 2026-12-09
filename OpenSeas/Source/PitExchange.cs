@@ -49,6 +49,16 @@
 //    a trunk call, with a call on it for every diver on the layer. Each of them hears one (one the colony has not put
 //    through yet, if any: the quickest way through the sixteen), gets CallJoy and OS_PitThought_PutThrough, and their
 //    line is engaged for EngagedTicks as if they had put it through themselves.
+//  - THE LAST CALL (round 929, the exchange finished). When the colony has put all sixteen calls through
+//    (PitLog.callsPut), the next time a diver is on the layer every lamp on every switchboard lights at once and then
+//    goes out, one by one, until there is only one left: the last call, the one that was put in on the night the water
+//    came and has been waiting on the board ever since, and it is for the colony. Every hunt on the layer ends; every
+//    diver there has their recreation filled; every colonist has OS_PitThought_LastCall (+6 there, +3 elsewhere); a
+//    letter; and a diver is given a candlestick telephone, OS_PitHomeTelephone (Building_PitHomeTelephone, new art):
+//    every day at Building_PitHomeTelephone.RingHour it rings, and whoever is awake in its room picks up, and it is a
+//    colonist who is away (the one who thinks best of them), who has OS_PitThought_HomeCall too, or, if nobody is away,
+//    one of the exchange's old calls, still coming through (OS_PitThought_HomeCall, +2). From then on nothing hunts in
+//    the exchange (PitExchange.Closed, in PitHunt). PitLog.exchangeClosed. ErrorOnce 81224221.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -80,6 +90,7 @@ namespace OpenSeas
         public const int EngagedTicks = 2500;
         public const float EngagedStay = 3f;
         public const float WhaleReach = 6f;
+        public const string HomeDef = "OS_PitHomeTelephone";
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -110,6 +121,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.exchangeClosed && fin.callsPut.Count >= Calls.Length) { LastCall(map, fin); return; }
             CrossedLines(map, mem);
             HoldTheLine(map, mem);
             Lamps(map, mem);
@@ -134,6 +147,47 @@ namespace OpenSeas
                 mem.calledFor.Add(p.thingIDNumber);
                 PutThrough(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last call (round 929)
+        static void LastCall(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.exchangeClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitExchange.LastCall: " + e, 81224221); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastCall", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last call*", 6f);
+            Find.LetterStack.ReceiveLetter("The last call", col + " has put through every call that was waiting on the boards of the drowned telephone exchange now, all sixteen of them, from the woman in the call box by the sea to the sailor home from the docks, every one of them said at last to somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every lamp on every switchboard in the exchange lit at once, hundreds of them, amber in the dark water, and then went out, one by one, down the long room, until there was only one left. It was the last call: the one that was put in on the night the water came, and was still waiting on the board.\n\nIt was for " + col + ". " + by.LabelShort + " sat down and put on the headset and put it through, and on the line there was nobody, only the sound of a great many people, very far off, all saying at once, thank you, thank you, it's all right now, you can hang up.\n\nThe cord jellies coiled their cords. The dial squid stopped turning. The party-line shark put down its extension, click, and did not hunt anyone. And on the supervisor's desk there was a telephone, an old candlestick one in black and brass, with its cord neatly wound, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every day, it rings.\n\nThe exchange is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.exchangeClosed;
         }
 
         // ---------------------------------------------------------------- a call put through (round 920)
@@ -434,6 +488,73 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A candlestick telephone from the drowned exchange, at home (round 929): every day at RingHour it rings, and
+    // whoever is awake in its room picks up. It is somebody who is away, or one of the exchange's old calls.
+    public class Building_PitHomeTelephone : Building
+    {
+        public const int RingHour = 12;
+        int lastDay = -1, calls;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeTelephoneDay", -1);
+            Scribe_Values.Look(ref calls, "osHomeTelephoneCalls", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != RingHour) return;
+                lastDay = day;
+                MoteMaker.ThrowText(DrawPos, Map, "*brrring*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                Pawn by = null;
+                float best = float.MaxValue;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.Downed || p.GetRoom() != room) continue;
+                    float dist = p.Position.DistanceToSquared(Position);
+                    if (dist < best) { best = dist; by = p; }
+                }
+                if (by == null) return;
+                calls++;
+                Pawn away = null;
+                int fond = int.MinValue;
+                foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                {
+                    if (c == by || c.Map == Map) continue;
+                    int o = c.relations != null ? c.relations.OpinionOf(by) : 0;
+                    if (o > fond) { fond = o; away = c; }
+                }
+                PitThoughts.Give(by, "OS_PitThought_HomeCall");
+                if (away != null)
+                {
+                    PitThoughts.Give(away, "OS_PitThought_HomeCall");
+                    Messages.Message("The candlestick telephone from the drowned exchange rang at noon, as it does, and " + by.LabelShort + " picked up, and it was " + away.LabelShort + ", a long way off, ringing for no reason, just to talk. They talked for a while about nothing much.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else
+                {
+                    int i = Rand.Range(0, PitExchange.Calls.Length);
+                    Messages.Message("The candlestick telephone from the drowned exchange rang at noon, as it does, and " + by.LabelShort + " picked up, and it was one of the old calls, still coming through from very far away: " + PitExchange.Caller(i) + ", " + PitExchange.Said(i) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the candlestick telephone: " + e, 81224221); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Rings every day at noon.\nCalls answered: " + calls;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

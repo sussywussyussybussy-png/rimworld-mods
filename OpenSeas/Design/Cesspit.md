@@ -193,14 +193,16 @@ What it means for the build:
     the drowned tailor's shop (900, built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; 908 the bolt whale unrolling, a length of cloth by every diver and a suit hung up for each;
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home),
     the drowned bandstand (910, built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead;
-    finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home), and next
-    **the drowned telephone exchange** (920, being built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once; still to come: a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
-    stools in front of them with headsets hanging off the backs, little lamps over every jack that light when a call comes in, a supervisor's
-    desk, a wall of directories, and somewhere the night bell; by day jack crabs with claws like brass plugs, a cord jelly trailing patch cords,
-    and a bakelite snail, black and glossy; by night a dial squid, a lamp cuttle lit with little switchboard lamps, and the party-line shark,
-    which listens in; very rarely the trunk-call whale. Ideas: sixteen calls from people who rang
-    and never got through, connected at last, the engaged tone, the night operator, the directories, finished at 929 when every call has been put
-    through, with a candlestick telephone for home).
+    finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home),
+    the drowned telephone exchange (920, built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once;
+    finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home), and next
+    **the drowned printing works** (930, to build, `PitPrinter.cs`: a print shop sunk whole, with a long room of iron presses gone to rust,
+    type cases of tiny lead letters in drawers, rollers and ink slabs, a guillotine, bales of soaked paper and the day's last edition half
+    printed; by day type crabs carrying single letters about, an ink jelly trailing black, and a galley snail with a page of set type on its
+    back; by night a press squid that clanks, a proof cuttle that shows a page in reverse, and the guillotine shark, which hunts; very rarely
+    the broadsheet whale, the size of a newspaper unfolded. Ideas: sixteen headlines the paper never printed, printed at last, one for each
+    diver who sets one at a press; type crabs spelling out a warning; an ink jelly blacking out a diver so hunters lose them; a stop-press;
+    the proof cuttle's mirror writing; finished at 939 with the last edition, and a little hand press for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1107,6 +1109,13 @@ What it means for the build:
 - A cut wire: a hunter that bites through a cord drops every engaged line on the layer at once.
 - The whale's call is collect: if the colony has silver, a little goes missing afterwards, the charges reversed.
 - A crackle on the line: a diver who heard the trunk call can sometimes hear it again at home, faintly, in the radio static (a comms console thought).
+- The printing works: sixteen headlines the paper never printed, set in type and printed at last, one per diver at a press.
+- Type crabs spelling out a warning in lead letters on the floor when something is hunting nearby.
+- An ink jelly blacking out a diver, so hunters lose sight of them.
+- The stop-press: once a dive, a diver can stop every press at once, and the clanking that hides hunters stops too.
+- The proof cuttle shows a page in mirror writing; a diver who reads it learns where the stairs are.
+- The guillotine shark, which hunts in straight lines only.
+- The finale at 939: the last edition, and a little hand press for home that prints a colony newsletter every week.
 
 ## Done
 
@@ -3008,3 +3017,9 @@ While they are on it and within 3 cells of a switchboard, nothing can start a hu
 ### Round 928, The trunk call
 The trunk-call whale: the first time in a dive that a diver comes within 6 cells of it, it calls along every switchboard in the drowned telephone exchange at once.
 Every diver on the layer gets a call put through: one the colony has not heard yet, if any are left. Each gets the recreation boost, the put-through thought and an engaged line, as if they had put the call through themselves. This is the quickest way through the sixteen calls.
+
+### Round 929, The last call
+THE LAST CALL: the drowned telephone exchange is finished. Once the colony has put all 16 calls through, the next time a diver is on the layer every lamp lights and goes out until only the last call is left, and it is for the colony.
+Every hunt on the layer ends, the divers' recreation is filled, every colonist gets "the last call" (+6 there, +3 elsewhere), a letter arrives, and a diver is given a candlestick telephone (new art). From then on nothing hunts in the exchange.
+The candlestick telephone rings every day at noon. The nearest awake colonist in its room picks up: a colonist who is away rings to talk (both get +2), or else one of the exchange's old calls comes through.
+Next stratum named: the drowned printing works (930 to 939).

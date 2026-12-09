@@ -19907,6 +19907,65 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <!-- round 920: the drowned telephone exchange (PitExchange) -->
+  <!-- round 929: a candlestick telephone from the drowned exchange, given at the last call (PitExchange, Building_PitHomeTelephone); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeTelephone</defName>
+    <label>the candlestick telephone</label>
+    <description>An old candlestick telephone in black bakelite and brass, the mouthpiece on a tall stem and the earpiece on a hook at its side, with its brown cord neatly wound, and a little paper disc in the middle of the dial with a number on it that does not exist any more. When every call waiting on the boards of the drowned telephone exchange had been put through, and the last one too, the lamps went out and somebody, nobody, gave this to a diver.\n\nIt is not plugged into anything. Every day at noon it rings, and whoever is in the room picks up: somebody from the colony who is far away, ringing just to talk, or, if nobody is away, one of the exchange's old calls, still coming through.</description>
+    <thingClass>OpenSeas.Building_PitHomeTelephone</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeTelephone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastCall</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last call</label>
+        <description>They say every lamp in the drowned telephone exchange went out but one, and the last call on the board was for us, and it was a great many people saying thank you. We have a telephone now that rings every day.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last call</label>
+        <description>The lamps in the drowned exchange went out one by one until there was only the last call, the one from the night the water came, and it was for us. A great many people, very far off, saying thank you, it's all right now, you can hang up. I was there.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HomeCall</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a call on the candlestick telephone</label>
+        <description>The old telephone from the drowned exchange rang at noon and there was somebody on the line. We talked for a while about nothing much.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Switchboard</defName>
     <label>drowned switchboard</label>
