@@ -46,6 +46,11 @@
 //    guest the colony signed in; or, sometimes (DeadLine), the name of a colonist who died (PitStage.Mourned), in their
 //    own hand, checked in to a room and never checked out: OS_PitThought_GuestBook stage 1 (+3, they are somewhere
 //    nice), else stage 0 (+1, in good company).
+//  - LOST LUGGAGE (round 858). By day a bellhop crab that comes within LuggageReach of a diver, once a dive each
+//    (luggageGiven), puts down what it has been carrying: a suitcase from lost property, and in it one good piece of
+//    clothing (Luggage, quality Good). The tag is a stranger's (Guests) with a room: OS_PitThought_LostLuggage stage 0
+//    (+1); or, sometimes (DeadLine), the name of a colonist who died (PitStage.Mourned), and it is the sort of thing
+//    they wore: stage 1 (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -78,7 +83,9 @@ namespace OpenSeas
         public const int DoorStun = 240, SpunTicks = 2500;
         public const float WhaleReach = 5f;
         public const int SuiteTicks = 5000, SuiteRoom = 6;
-        public const float DeadLine = 0.4f;
+        public const float DeadLine = 0.4f, LuggageReach = 2f;
+        public static readonly string[] Luggage = { "Apparel_Duster", "Apparel_CollarShirt", "Apparel_BowlerHat", "Apparel_HatTop", "Apparel_Pants", "Apparel_Beret", "Apparel_Parka" };
+        public static readonly string[] Guests = { "Mrs. Ambrose Pell", "the Colonel", "Miss Ottoline Weir", "a Mr. Smith", "the Countess", "Dr. and Mrs. Quill", "the Reverend Haddow", "Mr. Fenwick, travelling in buttons" };
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -116,6 +123,7 @@ namespace OpenSeas
             Sleepwalk(map, mem);
             Doorman(map, mem);
             Honeymoon(map, mem);
+            LostLuggage(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -343,6 +351,38 @@ namespace OpenSeas
             GiveKey(a, map);
             MoteMaker.ThrowText(whale.DrawPos, map, "*just married*", 5f);
             Messages.Message(a.LabelShort + " and " + b.LabelShort + " came across the lobby of the drowned grand hotel together and the honeymoon whale turned, pink and slow and enormous, and looked at them, and was so plainly happy for them that they were, for a while, married again, for the first time: newlyweds, shy, in a hotel. A key came down to them on a ribbon of bubbles: " + suite + ". Through its keyhole: " + Inside(SuiteRoom) + ". Somebody had already hung DO NOT DISTURB on both of them." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- lost luggage (round 858)
+        static void LostLuggage(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.luggageGiven.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, LuggageReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.luggageGiven.Add(p.thingIDNumber);
+                ThingDef ad = null;
+                for (int tries = 0; tries < 5 && ad == null; tries++) ad = DefDatabase<ThingDef>.GetNamedSilentFail(Luggage.RandomElement());
+                Thing t = null;
+                if (ad != null)
+                {
+                    t = ThingMaker.MakeThing(ad, ad.MadeFromStuff ? GenStuff.DefaultStuffFor(ad) : null);
+                    CompQuality q = t.TryGetComp<CompQuality>();
+                    if (q != null) q.SetQuality(QualityCategory.Good, ArtGenerationContext.Colony);
+                    GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                Pawn gone = Rand.Chance(DeadLine) ? PitStage.Mourned(p) : null;
+                string room = Room(Rand.Range(0, Rooms.Length));
+                string tag = gone != null ? gone.LabelShort + ", " + room : Guests.RandomElement() + ", " + room;
+                PitThoughts.Give(p, "OS_PitThought_LostLuggage", gone != null ? 1 : 0);
+                MoteMaker.ThrowText(c.DrawPos, map, "*lost property*", 4f);
+                Messages.Message("A bellhop crab came scurrying across the drowned grand hotel's lobby to " + p.LabelShort + " with a suitcase held over its head that nobody had asked it to carry, and put it down at their feet, and waited, as if for a tip. The luggage tag read: " + tag + "." + (t != null ? " Inside, folded in tissue paper and quite dry: " + t.LabelNoCount + "." : " Inside: nothing but tissue paper.") + (gone != null ? " It is exactly the sort of thing " + gone.LabelShort + " used to wear." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- room service (round 851)
