@@ -38,6 +38,10 @@
 //    FortuneLooks looks puts a coin in, once a dive each (fortuneTold): the octopus deals a card, one of Fortunes, about
 //    a colonist at home (or the diver). Good fortunes OS_PitThought_ArcadeFortune stage 0 (+2), ominous ones stage 1 (-1). No
 //    silver, no fortune. And the clockwork mouse (Toys[2]) now really does bring back a coin, one silver.
+//  - MARBLES (round 828). By day, a diver who comes within MarbleReach of a marble jelly, once a dive each (marbled),
+//    steps among them: SlipChance of the time they slip and go down for SlipStun ticks (OS_PitThought_Marbles stage 1,
+//    -1); otherwise they come up with a lucky marble (OS_PitLuckyMarble, new art; stage 0, +2). A diver carrying a lucky
+//    marble is not startled by a jack-in-the-box squid: no freeze, no fright, and nothing hears it (PitToyshop.Lucky).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +57,9 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string MarbleDef = "Fish_Pit_MarbleJelly", LuckyMarbleDef = "OS_PitLuckyMarble";
+        public const float MarbleReach = 1.5f, SlipChance = 0.5f;
+        public const int SlipStun = 120;
         public const string FortuneDef = "OS_PitFeature_FortuneTeller";
         public const int FortuneLooks = 2, OminousFrom = 10;
 
@@ -145,6 +152,7 @@ namespace OpenSeas
             Nutcracker(map, mem);
             Escort(map, mem);
             Arcade(map, mem);
+            Marbles(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -237,6 +245,46 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- marbles (round 828)
+        static void Marbles(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, MarbleDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.marbled.Contains(p.thingIDNumber)) continue;
+                Pawn m = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, MarbleReach)) { m = jellies[i]; break; }
+                if (m == null) continue;
+                mem.marbled.Add(p.thingIDNumber);
+                if (Rand.Chance(SlipChance))
+                {
+                    try { if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(SlipStun, m, false, false); } catch { }
+                    PitThoughts.Give(p, "OS_PitThought_Marbles", 1);
+                    MoteMaker.ThrowText(p.DrawPos, map, "*whoops*", 4f);
+                    Messages.Message(p.LabelShort + " stepped among the marble jellies rolling about the drowned toyshop's floor, and they rolled, and " + p.LabelShort + "'s feet went out from under them, and down they went, among the marbles, clicking.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(LuckyMarbleDef);
+                if (td != null)
+                {
+                    Thing t = ThingMaker.MakeThing(td);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                PitThoughts.Give(p, "OS_PitThought_Marbles", 0);
+                MoteMaker.ThrowText(p.DrawPos, map, "*a marble*", 4f);
+                Messages.Message(p.LabelShort + " stepped carefully among the marble jellies rolling about the drowned toyshop's floor, and bent down among them, and came up with a marble, a real one, glass, a twist of red and yellow and blue in it. A lucky one; you can tell. Whoever carries it will not be startled by anything in here.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Lucky(Pawn p)
+        {
+            if (p == null || p.inventory == null) return false;
+            foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == LuckyMarbleDef) return true;
+            return false;
         }
 
         // ---------------------------------------------------------------- the penny arcade (round 827)
@@ -400,6 +448,12 @@ namespace OpenSeas
                 foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) if (!d.Downed && d.Position.InHorDistOf(j.Position, JackReach)) { p = d; break; }
                 if (p == null) continue;
                 mem.jackSprung.Add(j.thingIDNumber);
+                if (Lucky(p))
+                {
+                    MoteMaker.ThrowText(j.DrawPos, map, "*boing?*", 4f);
+                    Messages.Message("A jack-in-the-box squid sprang up out of a crack in the drowned toyshop's floor, right in " + p.LabelShort + "'s face, all arms, and " + p.LabelShort + ", who had a lucky marble in their pocket, only said \"oh, hello\". The squid, put out, folded itself back down into the crack. Nothing heard a thing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    continue;
+                }
                 try { if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(JackStun, j, false, false); } catch { }
                 PitThoughts.Give(p, "OS_PitThought_JackInTheBox");
                 MoteMaker.ThrowText(j.DrawPos, map, "*BOING!*", 5f);

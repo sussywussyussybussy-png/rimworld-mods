@@ -10690,7 +10690,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MarbleJelly</defName>
     <label>marble jelly</label>
-    <description>A small round jelly of pale clear blue glass with a bright yellow heart and thin red threads through it like the twist in a marble, that rolls about the drowned toyshop's floor by day and gathers in the corners, clicking softly against the others.\n\nFound nowhere but the cesspit. Cool and glassy; do not lose your marbles. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <description>A small round jelly of pale clear blue glass with a bright yellow heart and thin red threads through it like the twist in a marble, that rolls about the drowned toyshop's floor by day and gathers in the corners, clicking softly against the others. Step among them and you may slip, or come up with a real marble, a lucky one.\n\nFound nowhere but the cesspit. Cool and glassy; do not lose your marbles. Found nowhere but the drowned toyshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarbleJelly</texPath>
     </graphicData>
@@ -16553,6 +16553,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 828: a lucky marble from among the marble jellies (PitToyshop) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLuckyMarble</defName>
+    <label>lucky marble</label>
+    <description>A big glass marble, pale clear blue, with a twist of red and yellow and blue through the middle of it, picked up from among the marble jellies rolling about the floor of the drowned toyshop. A lucky one. You can tell.\n\nA diver carrying it is not startled by anything that springs out at them in the drowned toyshop.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLuckyMarble</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.45</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Marbles</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found a lucky marble</label>
+        <description>I found a marble on the floor of the drowned toyshop, among the jellies, a real glass one with a twist of colour in it. A lucky one. I'm keeping it in my pocket.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>slipped on the marbles</label>
+        <description>I trod on a load of marble jellies in the drowned toyshop and went straight over. Lost my marbles, if you like. Don't.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 823: the teddy from the drowned toyshop (PitToyshop, Building_PitTeddy); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitTeddy</defName>
