@@ -236,6 +236,9 @@ namespace OpenSeas
         public List<int> warmedBy = new List<int>();                            // divers who have warmed their hands at an ember cuttle, this dive
         public List<int> ladderUsed = new List<int>();                          // round 955: divers who have gone up an engine's ladder, this dive
         public Dictionary<int, int> ladderUntil = new Dictionary<int, int>();   // diver -> tick until which they are up the ladder
+        public List<int> hydrantOpened = new List<int>();                       // round 956: hydrant crabs a diver has turned on, this dive
+        public List<IntVec3> floodAt = new List<IntVec3>();                     // where the floor is flooded from a hydrant crab
+        public List<int> floodUntil = new List<int>();                          // and until when
         public bool alarmRung;                                                  // round 952: the alarm shark has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
@@ -770,6 +773,13 @@ namespace OpenSeas
             if (ladderUsed == null) ladderUsed = new List<int>();
             Scribe_Collections.Look(ref ladderUntil, "osLadderUntil", LookMode.Value, LookMode.Value);
             if (ladderUntil == null) ladderUntil = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref hydrantOpened, "osHydrantOpened", LookMode.Value);
+            if (hydrantOpened == null) hydrantOpened = new List<int>();
+            Scribe_Collections.Look(ref floodAt, "osFloodAt", LookMode.Value);
+            if (floodAt == null) floodAt = new List<IntVec3>();
+            Scribe_Collections.Look(ref floodUntil, "osFloodUntil", LookMode.Value);
+            if (floodUntil == null) floodUntil = new List<int>();
+            if (floodUntil.Count != floodAt.Count) { floodAt.Clear(); floodUntil.Clear(); }
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);

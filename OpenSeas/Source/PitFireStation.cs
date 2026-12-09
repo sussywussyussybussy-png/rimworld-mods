@@ -27,6 +27,10 @@
 //    of them, once a dive each (ladderUsed), goes up the engine's ladder out of reach: for LadderTicks, so long as they
 //    stay at an engine, nothing turns to hunt them (UpTheLadder, a per-pair skip in PitHunt), and what was already
 //    hunting close by circles below, unable to reach, stunned for LadderStun ticks.
+//  - THE HYDRANT (round 956). A diver who comes within HydrantReach of a hydrant crab, once a dive each crab
+//    (hydrantOpened), turns the crab's cap like a hydrant's, and the water comes: the floor within FloodRadius of where
+//    the crab stood floods for FloodTicks (floodAt, floodUntil). Anything hunting that wades into it is slowed
+//    (OS_PitWading, MoveSpeed x0.6, put on again every tick it is still in the water, gone soon after it gets out).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -50,6 +54,9 @@ namespace OpenSeas
         public const int EmberLooks = 2;
         public const float LadderDanger = 6f;
         public const int LadderTicks = 1500, LadderStun = 400;
+        public const string HydrantDef = "Fish_Pit_HydrantCrab", WadingDef = "OS_PitWading";
+        public const float HydrantReach = 1.5f, FloodRadius = 6f;
+        public const int FloodTicks = 5000;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -89,6 +96,7 @@ namespace OpenSeas
             Hoses(map, mem);
             Embers(map, mem);
             Ladders(map, mem, engines);
+            Hydrants(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -279,6 +287,44 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Ladders: " + e, 81224238); } catch { } }
                 MoteMaker.ThrowText(eng.DrawPos, map, "*up the ladder*", 4f);
                 Messages.Message("Something came hunting for " + p.LabelShort + " at a fire engine in the drowned fire station, and " + p.LabelShort + " went up the engine's ladder, rung over rung, out of reach, and " + (close.Count == 1 ? "it circled" : "they circled") + " below, unable to get at them. For a while, so long as " + p.LabelShort + " stays at the engines, nothing will think to hunt them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the hydrant (round 956)
+        static void Hydrants(Map map, PitMapMemory mem)
+        {
+            int now = Find.TickManager.TicksGame;
+            List<Pawn> crabs = PitLido.Alive(map, HydrantDef);
+            foreach (Pawn c in crabs)
+            {
+                if (mem.hydrantOpened.Contains(c.thingIDNumber)) continue;
+                Pawn by = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, HydrantReach)) { by = p; break; }
+                if (by == null) continue;
+                mem.hydrantOpened.Add(c.thingIDNumber);
+                mem.floodAt.Add(c.Position);
+                mem.floodUntil.Add(now + FloodTicks);
+                MoteMaker.ThrowText(c.DrawPos, map, "*FWOOSH*", 5f);
+                Messages.Message(by.LabelShort + " turned the cap on a hydrant crab's head in the drowned fire station, the way the watch turned a hydrant on, and the water came out of it as if the station were still on the mains, and the floor all round flooded. Anything hunting that wades into it will be slow.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+            }
+            for (int i = mem.floodAt.Count - 1; i >= 0; i--)
+                if (now >= mem.floodUntil[i]) { mem.floodAt.RemoveAt(i); mem.floodUntil.RemoveAt(i); }
+            if (mem.floodAt.Count == 0) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(WadingDef);
+            if (hd == null) return;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(a) || a.health == null) continue;
+                bool wet = false;
+                for (int i = 0; i < mem.floodAt.Count; i++) if (a.Position.InHorDistOf(mem.floodAt[i], FloodRadius)) { wet = true; break; }
+                if (!wet) continue;
+                try
+                {
+                    Hediff h = a.health.hediffSet.GetFirstHediffOfDef(hd);
+                    if (h != null) a.health.RemoveHediff(h);
+                    a.health.AddHediff(hd);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Hydrants: " + e, 81224239); } catch { } }
             }
         }
 
