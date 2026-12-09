@@ -9,6 +9,11 @@
 //    takes it down and opens it at last, for whoever it was put by for, and it is clear and golden and smells of the
 //    lime trees in flower. OpenJoy recreation and OS_PitThought_JarOpened (+3). The first jar the colony ever opens,
 //    every skep in the garden hums at once, as if the bees were home. ErrorOnce 81224348 (the tick hook in PitHunt).
+//  - Busy as a bee (round 1091). By day a diver who comes within CombReach of a comb crab, once a dive each
+//    (combBuiltBy), watches it build, cell by cell, each one perfect and each one fitted to the last without a gap,
+//    the way the bees build comb, and goes away with the knack of it: OS_PitBusyAsABee for a good while
+//    (ConstructionSpeed +0.3, in the hediff), long enough to bring home and build with there. (The bathhouse teaches
+//    Construction by stoking; this makes the building go quicker.) ErrorOnce 81224349.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +26,8 @@ namespace OpenSeas
         public const string Key = "Apiary", SkepDef = "OS_PitFeature_Skep", Floor = "OS_PitApiaryPaths", WhaleDef = "Fish_Pit_HiveWhale";
         public const float Reach = 2.5f, OpenJoy = 0.15f;
         public const int OpenLooks = 2;
+        public const string CombDef = "Fish_Pit_CombCrab", BusyDef = "OS_PitBusyAsABee";
+        public const float CombReach = 1.9f;
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -51,6 +58,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Comb(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Comb: " + e, 81224349); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SkepDef);
             if (def == null) return;
             List<Thing> skeps = map.listerThings.ThingsOfDef(def);
@@ -67,6 +79,26 @@ namespace OpenSeas
                 mem.skepNear.Remove(p.thingIDNumber);
                 mem.jarOpenedBy.Add(p.thingIDNumber);
                 Open(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- busy as a bee (round 1091)
+        static void Comb(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(BusyDef);
+            if (hd == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.combBuiltBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, CombDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, CombReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.combBuiltBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(c.DrawPos, map, "*cell by cell*", 4f);
+                Messages.Message(p.LabelShort + " crouched by a comb crab among the skeps of the drowned apiary and watched it build, cell by cell, each one perfect and each one fitted to the last without a gap, the way the bees build comb, never stopping and never hurrying. " + p.LabelShort + " has the knack of it now, and for a good while anything they build will go up quicker: busy as a bee.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

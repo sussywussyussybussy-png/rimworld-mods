@@ -23064,6 +23064,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
+  <HediffDef>
+    <defName>OS_PitBusyAsABee</defName>
+    <label>busy as a bee</label>
+    <description>This one watched a comb crab in the drowned apiary build, cell by cell, each fitted to the last without a gap, and has the knack of it: anything they build goes up quicker. It will wear off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.68, 0.22)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ConstructionSpeed>0.3</ConstructionSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Skep</defName>
     <label>drowned skeps</label>
