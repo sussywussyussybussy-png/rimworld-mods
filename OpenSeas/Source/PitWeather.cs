@@ -24,6 +24,11 @@
 //    (InTheMist, a seen multiplier in PitHunt). Unlike the lighthouse fog (735), which blinds the whole layer for a while,
 //    the cloud is small and goes with the cuttle: keep close to it. The first time each dive for each diver (mistedBy),
 //    "*sea-fret*" and a message.
+//  - THE SHIPPING FORECAST (round 995). The drowned wireless on the station desk still comes on at ShippingHours, once
+//    each in a dive (shippingHeard, by day and hour), and reads the shipping forecast for the sea areas under the sea,
+//    slowly, like a poem: every diver on the layer listens, ShipJoy recreation and OS_PitThought_ShippingForecast (+2).
+//    And if a squall shark is hunting just then, the forecast gives a gale warning for the area it is in, and points at
+//    it (the message's look target), so the divers know where it is.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -46,6 +51,13 @@ namespace OpenSeas
         public const int SockRun = 12;
         public const string CloudDef = "Fish_Pit_CloudCuttle";
         public const float MistReach = 3f, MistSight = 0.5f;
+        public static readonly int[] ShippingHours = { 5, 17 };
+        public const float ShipJoy = 0.08f;
+        public static readonly string[] SeaAreas =
+        {
+            "Unbottom", "Bellfield", "Saltmarsh Deep", "Lanterns", "Gaslight", "Ledger Bank",
+            "Pin Rock", "Sister's Reach", "Fret", "Old Glass", "Mainspring", "Low Tallow"
+        };
         // the weather each forecast makes at home, in the order of Forecasts
         public static readonly string[] Weathers =
         {
@@ -84,6 +96,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             if (!mem.barometerFell && PitBiomes.NightNow()) GlassFalling(map, mem);
+            ShippingForecast(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScreenDef);
             if (def == null) return;
             List<Thing> screens = map.listerThings.ThingsOfDef(def);
@@ -126,6 +139,39 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the shipping forecast (round 995)
+        static void ShippingForecast(Map map, PitMapMemory mem)
+        {
+            int h = GenLocalDate.HourOfDay(map);
+            if (Array.IndexOf(ShippingHours, h) < 0) return;
+            int key = GenDate.DaysPassed * 100 + h;
+            if (mem.shippingHeard.Contains(key)) return;
+            var listening = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) listening.Add(p);
+            if (listening.Count == 0) return;
+            mem.shippingHeard.Add(key);
+            var names = new List<string>();
+            foreach (Pawn p in listening)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ShipJoy;
+                PitThoughts.Give(p, "OS_PitThought_ShippingForecast");
+                names.Add(p.LabelShort);
+            }
+            var areas = new List<string>();
+            for (int k = 0; k < 4; k++) { string a = SeaAreas[Rand.Range(0, SeaAreas.Length)]; if (!areas.Contains(a)) areas.Add(a); }
+            string read = string.Join(", ", areas.ToArray()) + ": " + (Rand.Bool ? "south-westerly four or five, occasionally six" : "variable three, becoming cyclonic later") + "; " + (Rand.Bool ? "rain later" : "showers") + "; " + (Rand.Bool ? "good, occasionally moderate" : "moderate or good");
+            Pawn squall = null;
+            foreach (Pawn s in PitLido.Alive(map, SquallDef)) if (Hunting(s)) { squall = s; break; }
+            string gale = "";
+            if (squall != null)
+            {
+                string where = SeaAreas[Math.Abs(squall.Position.x * 7 + squall.Position.z * 13) % SeaAreas.Length];
+                gale = " And then, before the rest: there are warnings of gales in " + where + ". The squall shark is out, and the forecast knows where.";
+            }
+            MoteMaker.ThrowText(listening[0].DrawPos, map, "*and now the shipping forecast*", 5f);
+            Messages.Message("The drowned wireless on the desk of the weather station crackled and came on, as it does at " + h + " o'clock, and a calm voice read the shipping forecast for the sea areas under the sea, slowly, like a poem, and " + names.ToCommaList(true) + " stopped to listen. " + read + "." + gale, squall != null ? new LookTargets(squall) : new LookTargets(listening[0]), squall != null ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the cloud (round 994)

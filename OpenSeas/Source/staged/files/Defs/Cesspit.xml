@@ -20711,6 +20711,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ShippingForecast</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the shipping forecast</label>
+        <description>The drowned wireless in the weather station read the shipping forecast for the seas under the sea, slow and calm, like a poem. I don't know where any of those places are. It didn't matter.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_ReadOut</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
