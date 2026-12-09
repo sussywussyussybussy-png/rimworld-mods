@@ -11,6 +11,10 @@
 //    (answered): right AnswerBase + AnswerPerSkill for each level of Intellectual, at most AnswerMax. Right: a gold star
 //    (PitLog.goldStars), "a gold star" (+3), and some Intellectual learning (RightXp). Wrong: "got it wrong on the
 //    board" (-1), and the chalk writes the answer underneath, which they learn a little from all the same (WrongXp).
+//  - DETENTION (round 791). At the start of a dive the school bell is hung in a corridor (OS_PitFeature_SchoolBell,
+//    on an open cell by a wall; bellHung). A diver who stands at it BellLooks looks rings it, once a dive (bellRung):
+//    every hunter on the layer is in detention for DetentionTicks (detentionUntil): any that were hunting stop, and
+//    none starts a hunt (Detention, checked in PitHunt with the other hushes). The ringer has "rang the school bell" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -24,6 +28,8 @@ namespace OpenSeas
         public const string Key = "School", BoardDef = "OS_PitFeature_Blackboard", Boards = "OS_PitSchoolBoards", WhaleDef = "Fish_Pit_LollipopWhale";
         public const float Reach = 1.5f, AnswerBase = 0.3f, AnswerPerSkill = 0.05f, AnswerMax = 0.95f, RightXp = 600f, WrongXp = 200f;
         public const int BoardLooks = 2;
+        public const string BellDef = "OS_PitFeature_SchoolBell";
+        public const int BellLooks = 2, DetentionTicks = 2500;
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -57,6 +63,7 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
+            Bell(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -73,6 +80,73 @@ namespace OpenSeas
                 mem.answered.Add(p.thingIDNumber);
                 Answer(p, b, map, mem.question);
             }
+        }
+
+        // ---------------------------------------------------------------- detention (round 791)
+        static void Bell(Map map, PitMapMemory mem)
+        {
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BellDef);
+            if (bd == null) return;
+            if (!mem.bellHung)
+            {
+                mem.bellHung = true;
+                for (int tries = 0; tries < 400; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || !ByWall(c, map)) continue;
+                    GenSpawn.Spawn(bd, c, map);
+                    break;
+                }
+                return;
+            }
+            if (mem.bellRung) return;
+            List<Thing> bells = map.listerThings.ThingsOfDef(bd);
+            if (bells.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing b = Near(bells, p.Position, Reach);
+                if (b == null) { mem.bellNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.bellNear.TryGetValue(p.thingIDNumber, out n);
+                mem.bellNear[p.thingIDNumber] = ++n;
+                if (n < BellLooks) continue;
+                mem.bellRung = true;
+                mem.bellNear.Clear();
+                mem.detentionUntil = Find.TickManager.TicksGame + DetentionTicks;
+                int stopped = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = a as FishPawn;
+                    if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                    f.MentalState.RecoverFromState();
+                    stopped++;
+                }
+                PitThoughts.Give(p, "OS_PitThought_RangTheBell");
+                MoteMaker.ThrowText(b.DrawPos, map, "*CLANG CLANG CLANG*", 5f);
+                Messages.Message(p.LabelShort + " has rung the bell in the drowned school's corridor, hard, the way it was rung for the end of break, and every hunter on the layer" + (stopped > 0 ? " (" + stopped + " of them after someone)" : "") + " has stopped where it is and gone to sit in a classroom in rows, in detention, for an hour.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        // Hunters in detention do not hunt (round 791).
+        public static bool Detention(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && Find.TickManager.TicksGame < mem.detentionUntil;
+        }
+
+        static bool ByWall(IntVec3 c, Map map)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 n = c + GenAdj.CardinalDirections[i];
+                if (n.InBounds(map) && !n.Walkable(map)) return true;
+            }
+            return false;
         }
 
         static int Pick()

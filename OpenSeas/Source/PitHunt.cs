@@ -180,6 +180,7 @@ namespace OpenSeas
             if (PitChoir.Hushed(map)) return;        // the bone choir is singing (round 599)
             if (PitBath.Order(map)) return;          // the bath matron keeps order (round 641)
             if (PitBallroom.Slow(map)) return;       // a slow number in the drowned ballroom (round 772)
+            if (PitSchool.Detention(map)) return;    // detention in the drowned school (round 791)
             bool night = PitBiomes.NightNow();
             var turned = new List<Pawn>();
             for (int i = 0; i < all.Count; i++)

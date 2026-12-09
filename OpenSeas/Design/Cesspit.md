@@ -167,8 +167,8 @@ What it means for the build:
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
     **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; still to come, a bell that rings for lessons nobody comes to, and fish
-    that sit the lessons in rows), and after it **the drowned greenhouse** (800:
+    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; still to come, fish that sit the
+    lessons in rows), and after it **the drowned greenhouse** (800:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it).
     Strike as built and add more.
@@ -794,6 +794,7 @@ What it means for the build:
 - For the greenhouse: seed packets that never rotted, planted at home, grow a crop nobody has seen for a hundred years
 - For the school: a school report at home, written by the blackboards, that lists each colonist's gold stars and a line about them
 - For the school: the lollipop whale sees a diver safely across the corridor: the hunters stop while it holds up its fin
+- For the school: a hunter kept in detention three dives running becomes a pupil, and sits in the front row and does not hunt again
 
 ## Done
 
@@ -2205,3 +2206,6 @@ The launderette is struck as built in Cesspit.md. Next is the drowned school at 
 The drowned school (`PitSchool.cs`), a new stratum below the unbottom: classroom floorboards (`OS_PitSchoolBoards`) and blackboards on easels (`OS_PitFeature_Blackboard`, new art: grey-green boards of chalk handwriting, a little drawing, a rubber on the ledge).
 The blackboard: each dive every board asks one of sixteen questions (one the colony has not yet got right, if any: "What is the opposite of drowned?", "Who rings the bell?"...), shown over the board. A diver who stands at one a moment has a go, once a dive each: right 30% + 5% a level of Intellectual (at most 95%). Right: a gold star (PitLog.goldStars; PitLog.lessonsLearned), "a gold star" (+3) and 600 Intellectual xp; wrong: "got it wrong on the board" (-1), the chalk writes the answer underneath, and 200 xp all the same.
 Seven creatures: chalk crab, pencil fish, hopscotch snail by day; truant squid, prefect cuttle, headmaster shark (hunter) by night; the lollipop whale, rare. ErrorOnce 81224162.
+
+### Round 791, detention
+Detention: at the start of a dive the school bell (`OS_PitFeature_SchoolBell`, new art: a brass bell on an iron wall bracket, with a rope) is hung on an open cell beside a wall. A diver who stands at it a moment rings it, once a dive ("*CLANG CLANG CLANG*"): every creature on the layer that was hunting stops (its mental state ends), and for an hour no hunter starts a hunt (PitSchool.Detention, a map-wide hush in PitHunt beside the slow numbers). The ringer has "rang the school bell" (+2). PitMapMemory: bellHung, bellRung, detentionUntil, bellNear.

@@ -1181,6 +1181,21 @@ def _feature(kind, rnd):
         d.rectangle([cx - 76, 136, cx + 76, 144], fill=wood + (255,), outline=OUTLINE, width=3)                # the ledge
         d.rectangle([cx - 50, 128, cx - 26, 137], fill=(70, 60, 50, 255), outline=OUTLINE, width=2)           # rubber
         d.rectangle([cx + 10, 131, cx + 22, 136], fill=chalk)                                                  # chalk
+    elif kind == 'SchoolBell':
+        # round 791: a brass school bell hung from an iron wall bracket, front-on, with a clapper and a rope
+        cx = 100 + rnd.randint(-4, 4)
+        brass = rnd.choice([(196, 158, 70), (176, 150, 80), (160, 150, 96)])
+        d.rectangle([cx - 8, 10, cx + 8, 40], fill=(60, 60, 66, 255), outline=OUTLINE, width=3)                # bracket post
+        d.line([(cx, 24), (cx + 46, 24)], fill=OUTLINE, width=10); d.line([(cx, 24), (cx + 46, 24)], fill=(60, 60, 66, 255), width=6)
+        d.line([(cx + 40, 24), (cx + 40, 46)], fill=(60, 60, 66, 255), width=5)                               # hanger
+        bx = cx + 40
+        d.polygon([(bx - 14, 50), (bx + 14, 50), (bx + 34, 132), (bx - 34, 132)], fill=brass + (255,), outline=OUTLINE)   # bell
+        d.ellipse([bx - 16, 42, bx + 16, 60], fill=brass + (255,), outline=OUTLINE, width=3)
+        d.ellipse([bx - 36, 124, bx + 36, 140], fill=tuple(int(v * 0.7) for v in brass) + (255,), outline=OUTLINE, width=3)  # mouth
+        d.polygon([(bx - 6, 60), (bx - 22, 128), (bx - 14, 128)], fill=(240, 216, 140, 200))                  # shine
+        d.ellipse([bx - 7, 134, bx + 7, 148], fill=(80, 70, 60, 255), outline=OUTLINE, width=2)               # clapper
+        d.line([(bx, 148), (bx - 4, 186)], fill=(200, 180, 140, 255), width=4)                                 # rope
+        d.ellipse([bx - 9, 180, bx + 1, 192], fill=(200, 180, 140, 255), outline=OUTLINE, width=2)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2907,7 +2922,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell']
 
 def features():
     import os

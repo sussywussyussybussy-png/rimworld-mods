@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_RangTheBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the school bell</label>
+        <description>I rang the bell in the drowned school, as hard as I could, and every shark and eel down there stopped and went and sat in a classroom in rows. Detention. I've always wanted to give someone detention.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GoldStar</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
@@ -14429,6 +14441,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <texPath>OpenSeas/Cesspit/Features/DivingBoard</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <!-- round 791: the drowned school's bell, hung in a corridor at the start of a dive (PitSchool) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SchoolBell</defName>
+    <label>school bell</label>
+    <description>A brass school bell on an iron bracket, green with age, with a rope hanging from it, that rang for lessons, and still rings, now and then, for lessons nobody comes to.\n\nRung by hand, hard, the way it was rung for the end of break, it puts every hunter on the layer in detention for an hour. Once a dive.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SchoolBell</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
     </graphicData>
   </ThingDef>
   <!-- round 790: the drowned school's blackboards (PitSchool) -->
