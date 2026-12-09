@@ -191,14 +191,17 @@ What it means for the build:
     the drowned chemist's shop (890, built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk;
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home),
     the drowned tailor's shop (900, built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; 908 the bolt whale unrolling, a length of cloth by every diver and a suit hung up for each;
-    finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home), and next **the drowned bandstand**
-    (910, being built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead; still to come: out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
-    chairs facing it on grass gone to weed, music stands with their sheet music still clipped on and lifting in the current, a park keeper's hut,
-    flower beds, and a little lake with a boathouse; by day cornet crabs with brass bells for shells, a sheet-music jelly ruled with staves, and a
-    park-bench snail; by night a baton squid, a cymbal cuttle and the tuba shark, which hunts to the oom-pah; very rarely the euphonium whale.
-    Ideas: sixteen tunes the band plays that the colony learns one by one, a request slipped to the band, the interval, the
-    sheet music that a diver can take home and play, finished at 919 with the band's last tune, and a
-    music stand or a little bandstand bell for home).
+    finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home),
+    the drowned bandstand (910, built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead;
+    finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home), and next
+    **the drowned telephone exchange** (920, a long room of switchboards gone green with brass jacks in rows and the cords still plugged in, high
+    stools in front of them with headsets hanging off the backs, little lamps over every jack that light when a call comes in, a supervisor's
+    desk, a wall of directories, and somewhere the night bell; by day jack crabs with claws like brass plugs, a cord jelly trailing patch cords,
+    and a bakelite snail, black and glossy; by night a dial squid, a lamp cuttle lit with little switchboard lamps, and the party-line shark,
+    which listens in; very rarely the trunk-call whale. Ideas: a call put through a dive at a switchboard, sixteen calls from people who rang
+    and never got through, connected at last, the lamps lighting up for a diver, crossed lines that send the hunters the wrong way, "hold the
+    line", the engaged tone, a call home to the colony, the night operator, the directories, finished at 929 when every call has been put
+    through, with a candlestick telephone for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1078,6 +1081,9 @@ What it means for the build:
 - 919: the finale when all sixteen tunes are heard. The Last Tune, which the band never got to play because the water came, played at last.
 - Every hunt ends, a letter arrives, and a little bandstand goes home: it plays a tune every evening, and everyone in its room gets recreation.
 - 920: a new stratum.
+- Next stratum (920): the drowned telephone exchange. It has switchboards with brass jacks and cords, headsets, little lamps, and a night bell.
+- Its creatures are jack crabs, a cord jelly, a bakelite snail, a dial squid, a lamp cuttle, the party-line shark and, rarely, the trunk-call whale.
+- Sixteen calls that never got through are put through at last. Crossed lines send the hunters the wrong way, and the engaged tone. It finishes at 929 with a candlestick telephone for home.
 
 ## Done
 
@@ -2937,3 +2943,9 @@ Every diver gets rest, recreation and mood +4. The colony learns a tune for each
 A plaque: by day a diver who comes near a park-bench snail sits on it for a moment, as on a park bench, and gets some rest. Once a dive per diver.
 The little brass plaque on its shell reads "In loving memory of ..., who loved this park". It names one of the colony's dead, or a stranger if there are none. Mood +1 for a stranger, +3 for one of the colony's dead, +5 for somebody the diver was fond of.
 The boathouse idea was dropped: the parlour's float already lifts a diver out of reach.
+
+### Round 919, The last tune
+The last tune: once all sixteen tunes have been heard, the next time a diver is on the layer every music stand turns its page at once. The band plays the last tune, the one the water stopped, all the way through, and the empty chairs applaud.
+Every hunt ends. The divers there have their recreation filled. Everyone gets a two-stage mood boost, and a letter arrives.
+The little bandstand (OS_PitHomeBandstand, new art) goes home. Every evening at 19:00 it plays one of the band's tunes, and everyone awake in its room gets recreation and mood +2.
+After that nothing in the park hunts again (PitBandstand.Closed). The drowned bandstand is finished.

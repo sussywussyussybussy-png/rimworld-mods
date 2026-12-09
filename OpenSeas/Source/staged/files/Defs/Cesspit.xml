@@ -19763,4 +19763,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 919: a little bandstand from the drowned park, given at the last tune (PitBandstand, Building_PitHomeBandstand); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeBandstand</defName>
+    <label>the little bandstand</label>
+    <description>A cast-iron bandstand no bigger than a music box, with a striped roof, a scalloped valance, a gilt weathervane the size of a fingernail and two tiny music stands inside with tiny sheet music on them. When the band in the drowned park had played every tune it knew, and the last one too, the other bandstands went quiet and somebody, nobody, gave this one to a diver.\n\nEvery evening it plays one of the band's tunes, very small and very clear, and everyone in the room stops to listen.</description>
+    <thingClass>OpenSeas.Building_PitHomeBandstand</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeBandstand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>6</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastTune</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last tune</label>
+        <description>They say the band in the drowned park finally played the tune it never got to play, all the way through, and there was applause from the empty chairs. We have a little bandstand now that plays every evening.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last tune</label>
+        <description>Every music stand in the drowned park turned its page at once and the band played the last tune, the one the water stopped, all the way to the end, and the empty chairs clapped. I was there. I clapped too.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_EveningTune</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the evening tune</label>
+        <description>The little bandstand played one of its tunes this evening, very small and very clear, and I stopped what I was doing to listen.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

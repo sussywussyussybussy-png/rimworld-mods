@@ -205,6 +205,7 @@ namespace OpenSeas
             if (PitBath.Order(map)) return;          // the bath matron keeps order (round 641)
             if (PitBallroom.Slow(map)) return;       // a slow number in the drowned ballroom (round 772)
             if (PitSchool.Detention(map)) return;    // detention in the drowned school (round 791)
+            if (PitBandstand.Closed(map)) return;    // the drowned park after the last tune (round 919)
             if (PitBandstand.GatesShut(map)) return; // the drowned park after closing time (round 915)
             if (PitTailor.Closed(map)) return;       // the drowned tailor's shop after the last suit (round 909)
             if (PitChemist.Closed(map)) return;      // the drowned chemist's shop after the last prescription (round 899)

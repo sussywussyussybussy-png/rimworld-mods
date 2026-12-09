@@ -44,6 +44,14 @@
 //    on a park bench: "In loving memory of ..., who loved this park", with the name of one of the colony's dead on it
 //    if there are any (or a stranger's), and gets PlaqueRest rest. OS_PitThought_Plaque: +1 for a stranger, +3 for one
 //    of the colony's dead, +5 for somebody they thought well of (OpinionOf at least PlaqueFond). ErrorOnce 81224214.
+//  - THE LAST TUNE (round 919, the park finished). When the colony has heard all sixteen tunes (PitLog.tunesHeard),
+//    the next time a diver is on the layer every music stand on every bandstand turns over its page at once, and the
+//    band plays the last tune, the one it never got to play because the water came, all the way through. Every hunt on
+//    the layer ends; every diver there has their recreation filled; every colonist has OS_PitThought_LastTune (+6
+//    there, +3 elsewhere); a letter; and a diver is given a little bandstand, OS_PitHomeBandstand
+//    (Building_PitHomeBandstand, new art): every evening at Building_PitHomeBandstand.PlayHour it plays a tune, and
+//    everyone awake in its room gets EveningJoy recreation and OS_PitThought_EveningTune (+2). From then on nothing
+//    hunts in the park (PitBandstand.Closed, in PitHunt). PitLog.bandstandClosed. ErrorOnce 81224215.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -74,6 +82,7 @@ namespace OpenSeas
         public const string SnailDef = "Fish_Pit_BenchSnail";
         public const float PlaqueReach = 1.5f, PlaqueRest = 0.2f;
         public const int PlaqueFond = 20;
+        public const string HomeDef = "OS_PitHomeBandstand";
         static readonly string[] Strangers = { "Albert Pringle", "Doris May Harker", "Mr and Mrs Fenwick", "Little Tom", "Edith, who fed the ducks", "The 3rd Borough Silver Band" };
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
@@ -105,6 +114,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.bandstandClosed && fin.tunesHeard.Count >= Tunes.Length) { LastTune(map, fin); return; }
             Crash(map, mem);
             InTime(map, mem);
             Oompah(map, mem);
@@ -131,6 +142,47 @@ namespace OpenSeas
                 Play(p, t, map);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- the last tune (round 919)
+        static void LastTune(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.bandstandClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.LastTune: " + e, 81224215); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastTune", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last tune*", 6f);
+            Find.LetterStack.ReceiveLetter("The last tune", col + " has heard every tune the band on the drowned bandstand knew now, all sixteen of them, from The Esplanade March to Evening Hymn, played by nobody to a park full of folding chairs.\n\nAll but one. And the park knew. When " + string.Join(", ", names.ToArray()) + " came down, every music stand on every bandstand turned over its page at once, with a sound like a flock of birds getting up, and somebody, nobody, tapped a baton twice, and the band played the last tune: the one it had been rehearsing all that summer for the end of the season, and never got to play, because the water came.\n\nIt went all the way through, this time, to the end. The cornet crabs stood in a row on the steps. The sheet-music jellies hung still over the stands. The cymbal cuttles waited for their one crash, and got it right. The tuba shark lay on the grass with its fins folded and kept the oom-pah going very softly, and did not hunt anyone. And at the end there was applause, from the folding chairs, from nobody, for a long time.\n\nWhen it was over the bandstands went quiet, all but one, a little one, no bigger than a music box, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it plays a tune.\n\nThe park is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.bandstandClosed;
         }
 
         // ---------------------------------------------------------------- a tune (round 910)
@@ -418,6 +470,57 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A little bandstand from the drowned park, at home (round 919): every evening at PlayHour it plays one of the
+    // band's tunes, and everyone awake in its room listens.
+    public class Building_PitHomeBandstand : Building
+    {
+        public const int PlayHour = 19;
+        public const float EveningJoy = 0.15f;
+        int lastDay = -1, evenings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeBandstandDay", -1);
+            Scribe_Values.Look(ref evenings, "osHomeBandstandEvenings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PlayHour) return;
+                lastDay = day;
+                evenings++;
+                int i = Rand.Range(0, PitBandstand.Tunes.Length);
+                MoteMaker.ThrowText(DrawPos, Map, "*" + PitBandstand.Tune(i) + "*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += EveningJoy;
+                    PitThoughts.Give(p, "OS_PitThought_EveningTune");
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count > 0) Messages.Message("The little bandstand from the drowned park played " + PitBandstand.Tune(i) + " this evening, very small and very clear, as it does every evening, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " stopped what they were doing to listen." : " stopped what they were doing to listen."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little bandstand: " + e, 81224215); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Tunes from the drowned bandstand: " + (log != null ? log.tunesHeard.Count : 0) + " of " + PitBandstand.Tunes.Length + "\nEvenings it has played: " + evenings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
