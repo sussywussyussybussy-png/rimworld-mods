@@ -29,6 +29,11 @@
 //    goes, and they carry the warmth for a while (OS_PitOnTheBoil, PitGear warm +CopperWarm, read by CesspitBody, so
 //    colder layers do not bite until it fades). Unlike the hot springs and the fire station, which take away cold the
 //    diver has already caught, this keeps it off ahead. ErrorOnce 81224323.
+//  - Hauled off (round 1066, the drayman shark's danger). A hunting drayman shark within HaulReach of a diver, each shark
+//    every HaulCool ticks (haulAt), takes hold of them the way a drayman takes a barrel and hauls them off, away from
+//    the others: the diver is moved HaulDist cells further from the nearest other colonist (or any way, if alone),
+//    and the shark comes with them, alongside. The catch: a drayman only lifts empties, and a diver who has tapped a
+//    cask this dive (tappedBy) is a full cask, too heavy to shift. ErrorOnce 81224324.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -52,6 +57,9 @@ namespace OpenSeas
         public const float BungReach = 1.9f;
         public const string CopperDef = "Fish_Pit_CopperCuttle", BoilDef = "OS_PitOnTheBoil";
         public const float CopperReach = 1.9f;
+        public const string DraymanDef = "Fish_Pit_DraymanShark";
+        public const float HaulReach = 1.5f;
+        public const int HaulCool = 3000, HaulDist = 7;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -88,6 +96,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Bung: " + e, 81224322); } catch { } }
                 try { Boil(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81224323); } catch { } }
+                Haul(map, mem);
             }
             if (!PitBiomes.NightNow())
             {
@@ -135,6 +144,57 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- hauled off (round 1066, the drayman shark's danger)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void Haul(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, DraymanDef);
+            if (sharks.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.haulAt.TryGetValue(s.thingIDNumber, out at) && now - at < HaulCool) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Dead && p.Position.InHorDistOf(s.Position, HaulReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.haulAt[s.thingIDNumber] = now;
+                if (mem.tappedBy.Contains(d.thingIDNumber))
+                {
+                    MoteMaker.ThrowText(d.DrawPos, map, "*a full cask*", 4f);
+                    Messages.Message("The drayman shark took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and heaved, and could not shift them: " + d.LabelShort + " has tapped a cask today and drunk to it, and a full cask is too heavy to lift. A drayman only takes the empties.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                try
+                {
+                    Pawn other = null; float best = 999999f;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (p == d || p.Dead) continue;
+                        float dd = p.Position.DistanceToSquared(d.Position);
+                        if (dd < best) { best = dd; other = p; }
+                    }
+                    UnityEngine.Vector3 v = other != null && other.Position != d.Position ? (d.Position - other.Position).ToVector3() : new UnityEngine.Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f));
+                    if (v.sqrMagnitude < 0.01f) v = new UnityEngine.Vector3(1f, 0f, 0f);
+                    v.Normalize();
+                    IntVec3 aim = (d.Position.ToVector3Shifted() + v * HaulDist).ToIntVec3().ClampInsideMap(map);
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomCellNear(aim, map, 2, x => x.Standable(map) && x.GetFirstPawn(map) == null, out to)) continue;
+                    IntVec3 beside;
+                    d.Position = to; d.Notify_Teleported(true, true);
+                    if (CellFinder.TryFindRandomCellNear(to, map, 1, x => x != to && x.Standable(map) && x.GetFirstPawn(map) == null, out beside)) { s.Position = beside; s.Notify_Teleported(true, true); }
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Haul: " + e, 81224324); } catch { } continue; }
+                MoteMaker.ThrowText(d.DrawPos, map, "*hauled off*", 5f);
+                Messages.Message("The drayman shark took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and swung them up and hauled them off across the yard, away from everyone, the way the empties go out to the dray. Get to them. (A diver who has tapped a cask today is a full cask, and too heavy for it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
