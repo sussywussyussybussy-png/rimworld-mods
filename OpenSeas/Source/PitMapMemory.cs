@@ -169,6 +169,9 @@ namespace OpenSeas
         public bool hokeyDone;                                                  // round 865: the hokey-cokey has been, this dive
         public int hokeyUntil;                                                  // the hunters are dazzled until (tick)
         public List<int> raced = new List<int>();                               // round 866: divers who have raced a roller crab, this dive
+        public Dictionary<int, int> rinkLast = new Dictionary<int, int>();    // round 867: diver -> where they were (cell index)
+        public Dictionary<int, int> rinkWay = new Dictionary<int, int>();     // diver -> which way round they went (-1 the wrong way)
+        public List<int> wrongWay = new List<int>();                            // divers the wrong way round has saved, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -586,6 +589,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref hokeyUntil, "osHokeyUntil", 0);
             Scribe_Collections.Look(ref raced, "osRaced", LookMode.Value);
             if (raced == null) raced = new List<int>();
+            Scribe_Collections.Look(ref rinkLast, "osRinkLast", LookMode.Value, LookMode.Value);
+            if (rinkLast == null) rinkLast = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref rinkWay, "osRinkWay", LookMode.Value, LookMode.Value);
+            if (rinkWay == null) rinkWay = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref wrongWay, "osWrongWay", LookMode.Value);
+            if (wrongWay == null) wrongWay = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

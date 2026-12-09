@@ -244,6 +244,7 @@ namespace OpenSeas
                     if (PitHotel.NotDisturbed(d, f, map)) continue;         // a do-not-disturb sign from the chambermaid (round 852)
                     if (PitHotel.Spun(f, map)) continue;                    // sent round the revolving door by the doorman (round 855)
                     if (PitRink.Outskated(d, f, map)) continue;             // outskated by a diver in skates (round 862)
+                    if (PitRink.WrongWayRound(d, f, map)) continue;         // going the wrong way round the rink (round 867)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

@@ -11074,7 +11074,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpeedSkateShark</defName>
     <label>speed-skate shark</label>
-    <description>A long low shark, black, with bright yellow tips to its fins like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in. A diver with skates on can race it once, and win.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <description>A long low shark, black, with bright yellow tips to its fins like the trim on a racing skater's suit, that hunts the drowned roller rink at night, going round and round the floor faster and faster, and cuts in. A diver with skates on can race it once, and win. And it only goes round one way: at that speed it cannot turn against the floor, and a diver going the wrong way round is safe from it.\n\nFound nowhere but the cesspit. Lean and strong; it keeps well. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpeedSkateShark</texPath>
     </graphicData>
@@ -18228,6 +18228,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>beat a crab</label>
         <description>I raced a crab a lap of a drowned roller rink, leaning into the turns, and I won, just, and somebody pinned a badge on me. Nobody else has beaten a crab.</description>
         <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WrongWay</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the wrong way round</label>
+        <description>I was going the wrong way round the drowned roller rink and a shark came for me and could not turn. Everybody always told me off for going the wrong way round. Ha.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

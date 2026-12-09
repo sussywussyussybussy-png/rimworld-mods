@@ -36,6 +36,12 @@
 //    capacity times RaceOdds (at most RaceMax): an enamel speed-skating badge pins itself to them (OS_PitSpeedBadge,
 //    new art; PitLog.racesWon), OS_PitThought_RollerRace stage 1 (+3); else beaten by a crab, fair and square, stage 0
 //    (+1). A diver without skates is looked at, and the crab rolls off.
+//  - THE WRONG WAY ROUND (round 867). Everything on a rink goes round the same way, anticlockwise, and so does the
+//    speed-skate shark, which cannot turn the other way at speed. Every tick the rink notes where each diver is
+//    (rinkLast) and which way round the middle of the layer they went since (rinkWay: -1 clockwise, the wrong way,
+//    moved at least WayStep). The speed-skate shark does not start after a diver going the wrong way round
+//    (PitRink.WrongWayRound, in PitHunt); the first time a dive it saves someone (wrongWay), OS_PitThought_WrongWay
+//    (+2) and a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -63,6 +69,7 @@ namespace OpenSeas
         public const int HokeyDivers = 2, HokeyTicks = 2500;
         public const string CrabDef = "Fish_Pit_RollerCrab", BadgeDef = "OS_PitSpeedBadge";
         public const float CrabReach = 2f, RaceOdds = 0.6f, RaceMax = 0.85f;
+        public const int WayStep = 2;
         // what the organ plays: "{0}" is the diver's childhood, with "a" or "an"
         public static readonly string[] Tunes =
         {
@@ -108,6 +115,7 @@ namespace OpenSeas
             TheirSong(map, mem);
             if (!mem.hokeyDone) Hokey(map, mem);
             Race(map, mem);
+            Ways(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -194,6 +202,50 @@ namespace OpenSeas
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- the wrong way round (round 867)
+        static void Ways(Map map, PitMapMemory mem)
+        {
+            IntVec3 mid = map.Center;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber, was;
+                IntVec3 now = p.Position;
+                if (mem.rinkLast.TryGetValue(id, out was))
+                {
+                    IntVec3 then = map.cellIndices.IndexToCell(was);
+                    int dx = now.x - then.x, dz = now.z - then.z;
+                    if (Math.Abs(dx) + Math.Abs(dz) >= WayStep)
+                    {
+                        int rx = then.x - mid.x, rz = then.z - mid.z;
+                        int cross = rx * dz - rz * dx;
+                        mem.rinkWay[id] = cross < 0 ? -1 : (cross > 0 ? 1 : 0);
+                    }
+                    else mem.rinkWay[id] = 0;
+                }
+                mem.rinkLast[id] = map.cellIndices.CellToIndex(now);
+            }
+        }
+
+        public static bool WrongWayRound(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int way;
+            if (mem == null || !mem.rinkWay.TryGetValue(d.thingIDNumber, out way) || way >= 0) return false;
+            if (!mem.wrongWay.Contains(d.thingIDNumber))
+            {
+                mem.wrongWay.Add(d.thingIDNumber);
+                PitThoughts.Give(d, "OS_PitThought_WrongWay");
+                MoteMaker.ThrowText(f.DrawPos, map, "*wrong way round!*", 4f);
+                Messages.Message("The speed-skate shark came round the drowned roller rink and saw " + d.LabelShort + ", and came for them, and could not: " + d.LabelShort + " was going the wrong way round, and at that speed the shark cannot turn against the floor. It went by them on the outside, close enough to touch, glaring.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return true;
         }
 
         // ---------------------------------------------------------------- the race (round 866)
