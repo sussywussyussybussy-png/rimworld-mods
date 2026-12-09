@@ -30,6 +30,10 @@
 //    nonsense in the park after closing: every hunt on the layer ends (RecoverFromState), and for GatesTicks nothing
 //    starts one (gatesUntil; PitBandstand.GatesShut, a hush in PitHunt). OS_PitThought_LockedIn (+2), for being locked
 //    in the park after dark, which everyone always wanted to be. ErrorOnce 81224211.
+//  - A FANFARE (round 916). By day, when a diver comes within FanfareReach of FanfareCrabs or more cornet crabs at
+//    once, once a dive (fanfarePlayed), the crabs strike up a fanfare for them, ta-ta-ta-taaa, as for somebody
+//    important arriving in the park, and they are inspired by it: a random inspiration that can come to them now, if
+//    they have none already (InspirationHandler), and OS_PitThought_Fanfare (+3) whether or not. ErrorOnce 81224212.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +57,9 @@ namespace OpenSeas
         public const string JellyDef = "Fish_Pit_SheetMusicJelly", SheetDef = "OS_PitSheetMusic";
         public const float PageReach = 1.5f;
         public const int GatesHour = 19, GatesTicks = 2500;
+        public const string CrabDef = "Fish_Pit_CornetCrab";
+        public const float FanfareReach = 4f;
+        public const int FanfareCrabs = 2;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -88,6 +95,7 @@ namespace OpenSeas
             Oompah(map, mem);
             SheetMusic(map, mem);
             if (!mem.gatesLocked) Gates(map, mem);
+            if (!mem.fanfarePlayed) Fanfare(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -278,6 +286,43 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             PitMapMemory mem = PitMapMemory.Of(map);
             return mem != null && mem.gatesLocked && Find.TickManager.TicksGame < mem.gatesUntil;
+        }
+
+        // ---------------------------------------------------------------- a fanfare (round 916)
+        static void Fanfare(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count < FanfareCrabs) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                int n = 0;
+                foreach (Pawn c in crabs) if (c.Position.InHorDistOf(p.Position, FanfareReach)) n++;
+                if (n < FanfareCrabs) continue;
+                mem.fanfarePlayed = true;
+                string inspired = null;
+                try
+                {
+                    InspirationHandler ih = p.mindState != null ? p.mindState.inspirationHandler : null;
+                    if (ih != null && !ih.Inspired)
+                    {
+                        var can = new List<InspirationDef>();
+                        foreach (InspirationDef d in DefDatabase<InspirationDef>.AllDefsListForReading)
+                            if (d.Worker != null && d.Worker.InspirationCanOccur(p)) can.Add(d);
+                        if (can.Count > 0)
+                        {
+                            InspirationDef pick = can.RandomElement();
+                            if (ih.TryStartInspiration(pick, "a fanfare from the cornet crabs", false)) inspired = pick.label;
+                        }
+                    }
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Fanfare: " + e, 81224212); } catch { } }
+                PitThoughts.Give(p, "OS_PitThought_Fanfare");
+                MoteMaker.ThrowText(p.DrawPos, map, "*ta-ta-ta-taaa!*", 5f);
+                Messages.Message(n + " cornet crabs came scuttling out from under the folding chairs of the drowned park as " + p.LabelShort + " went by, and lined up, and struck up a fanfare for them, ta-ta-ta-taaa, very brassy and a little out of tune, as for somebody important arriving in the park" + (inspired != null ? "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it inspired (" + inspired + ")." : "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it walking taller."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

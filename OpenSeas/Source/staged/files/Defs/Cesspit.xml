@@ -19714,4 +19714,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 916: a fanfare from the cornet crabs (PitBandstand) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Fanfare</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fanfare for me</label>
+        <description>A row of little brass crabs played me a fanfare in a drowned park, as if I were somebody important arriving. Nobody has ever played me a fanfare before.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
