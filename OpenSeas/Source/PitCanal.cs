@@ -19,6 +19,12 @@
 //  - Bracing (round 1102). By day a diver who comes within SluiceReach of a sluice jelly, once a dive each (bracedBy),
 //    is caught in the cold green rush that streams off it, like standing under an opened paddle, and comes out of it
 //    gasping and wide awake: SluiceRest rest at once, and OS_PitThought_Braced (+2, half a day). ErrorOnce 81224360.
+//  - Puddled (round 1103). By day a diver who comes within PuddleReach of a puddle snail, once a dive each
+//    (puddledBy), has it creep over every bruise and graze they have and lay on a cool poultice of blue-grey puddling
+//    clay, the clay a canal is lined with to keep the water in, the old cure the boat people used on a horse's
+//    galls: OS_PitClayPoultice for a good while (InjuryHealingFactor +0.3, in the hediff), and their wounds knit
+//    quicker. (Bleeding less was the hospital's; a temperature coat was the pottery's; this is the healing.)
+//    ErrorOnce 81224361.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -35,6 +41,8 @@ namespace OpenSeas
         public const float WindlassReach = 1.9f;
         public const string SluiceDef = "Fish_Pit_SluiceJelly";
         public const float SluiceReach = 1.9f, SluiceRest = 0.25f;
+        public const string PuddleDef = "Fish_Pit_PuddleSnail", ClayDef = "OS_PitClayPoultice";
+        public const float PuddleReach = 1.9f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -71,6 +79,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Windlass: " + e, 81224359); } catch { } }
                 try { Sluice(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Sluice: " + e, 81224360); } catch { } }
+                try { Puddle(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Puddle: " + e, 81224361); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
             if (def == null) return;
@@ -127,6 +137,26 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Braced");
                 MoteMaker.ThrowText(j.DrawPos, map, "*whoosh*", 4f);
                 Messages.Message(p.LabelShort + " came too close to a sluice jelly in the chamber of the drowned canal lock and was caught in the cold green rush that streams off it, like standing right under a paddle as it is wound open, and came out of it gasping, and laughing, and wide awake.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- puddled (round 1103)
+        static void Puddle(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ClayDef);
+            if (hd == null) return;
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.puddledBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, PuddleDef); if (snails.Count == 0) return; }
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, PuddleReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.puddledBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(s.DrawPos, map, "*squelch*", 4f);
+                Messages.Message("A puddle snail crept up over " + p.LabelShort + " on the bed of the drowned canal lock, slow and thorough, and wherever there was a bruise or a graze it stopped and laid on a cool poultice of blue-grey puddling clay, the clay a canal is lined with to keep the water in, the old cure the boat people put on a horse's galls. For a good while " + p.LabelShort + "'s hurts will knit quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

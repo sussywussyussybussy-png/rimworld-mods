@@ -23330,6 +23330,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1100: the drowned canal lock (PitCanal) -->
+  <HediffDef>
+    <defName>OS_PitClayPoultice</defName>
+    <label>clay poultice</label>
+    <description>A puddle snail in the drowned canal lock laid a cool poultice of blue-grey puddling clay on every bruise and graze this one had, the old cure the boat people put on a horse's galls: their hurts knit quicker. It will flake off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.56, 0.62)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <InjuryHealingFactor>0.3</InjuryHealingFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_Braced</defName>
     <durationDays>0.5</durationDays>
