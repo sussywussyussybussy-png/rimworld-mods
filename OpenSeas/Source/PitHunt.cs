@@ -286,6 +286,7 @@ namespace OpenSeas
                     if (PitTailor.Thimbled(d, f, map)) continue;            // a needle cannot get through a thimble (round 907)
                     if (PitExchange.OnHold(f, map)) continue;               // holding the line for a dial squid (round 922)
                     if (PitExchange.Engaged(d, map)) continue;              // the diver's line is engaged (round 927)
+                    if (PitWaxworks.Still(d, f, map)) continue;             // taken for a wax figure (round 941)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

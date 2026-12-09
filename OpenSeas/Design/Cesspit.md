@@ -198,13 +198,12 @@ What it means for the build:
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home),
     the drowned printing works (930, built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; 937 the stop press late at night, when every press stops at once and every hunter goes to see what the news is; 938 the broadsheet whale, which turns over the works like a page so that every diver reads a headline off it;
     finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home), and next
-    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
+    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
     wax figures of people nobody remembers any more, kings and murderers and a famous swimmer, their faces gone soft and running, glass
     eyes in a tray, a chamber of horrors behind a curtain and a workshop at the back where the heads were made; by day wick crabs with
     a little flame on their backs, a drip jelly, and a seal snail with a shell like a blob of sealing wax; by night a mould squid, a
     likeness cuttle that takes a diver's face, and the curtain shark, which hunts from behind the chamber's curtain; very rarely the
-    effigy whale. Ideas: sixteen figures whose names were lost; a diver
-    standing still among the figures mistaken for one of them; the wax going soft in warm water; the likeness cuttle making a wax
+    effigy whale. Ideas: sixteen figures whose names were lost; the wax going soft in warm water; the likeness cuttle making a wax
     double of a diver that the hunters go after instead; the glass eyes that watch; finished at 949 with the last figure named, and a
     little wax figure of a colonist for home).
     Strike as built and add more.
@@ -1153,6 +1152,9 @@ What it means for the build:
 - The visitors' book: a diver who signs it is remembered by the waxworks, and on their next dive a figure has their name on its card.
 - The guide's voice: a recorded voice that talks a diver round the gallery, figure by figure, and the hunters follow the voice instead.
 - A wax hand: a hand that broke off a figure, brought home as a curio that points at the nearest danger.
+- Holding a pose: a diver with high Artistic skill poses so well that even the curtain shark is fooled, once.
+- A sneeze: a diver standing still has a small chance each hour of sneezing and giving themselves away.
+- Rearranged: the mould squid moves the figures about at night, so the gallery is never quite the same twice.
 
 ## Done
 
@@ -3105,3 +3107,7 @@ Next stratum named: the drowned waxworks (940 to 949).
 ### Round 940, The drowned waxworks
 A new stratum, the drowned waxworks: dark red waxworks carpet (new floor), six wax figures a layer on low plinths behind velvet ropes (new feature art, three variants with different coats), and seven new creatures with art. By day: wick crab, drip jelly, seal snail. By night: mould squid, likeness cuttle, and the curtain shark, which hunts. Very rarely: the effigy whale.
 A figure named: a diver who stands at a wax figure a while ("*drip*") reads the faded card at its feet and makes out who they were. Sixteen forgotten townspeople, new ones first, remembered by the colony; recreation and "named a wax figure" (+3). Once a dive each diver.
+
+### Round 941, Stock still
+Stock still: a diver who stands without moving within 2 cells of a wax figure for a few seconds (about 300 to 500 ticks) is taken for one of the figures. While they keep still, nothing hunting starts a hunt on them, except the curtain shark, which knows every figure in the place.
+The first time each diver manages it in a dive, a "*stock still*" mote and a message tell you so.

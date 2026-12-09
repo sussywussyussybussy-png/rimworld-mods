@@ -10,6 +10,10 @@
 //    (figuredBy), stoops to read the faded card at its feet, and makes out a name, and who they were: one of Figures,
 //    one the colony has not named yet if any (PitLog.figuresNamed). Somebody remembers them now. NameJoy recreation and
 //    OS_PitThought_Named (+3).
+//  - STOCK STILL (round 941). A diver who stands stock still within StillReach of a wax figure, for StillTicks or
+//    more (stillSince), is taken for one of the figures: nothing that hunts starts a hunt on them while they keep still
+//    (PitWaxworks.Still, per pair, in PitHunt). All but the curtain shark, which lives in the chamber of horrors among
+//    the figures, and knows every one of them, and knows which one is new.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +27,9 @@ namespace OpenSeas
         public const string Key = "Waxworks", FigureDef = "OS_PitFeature_WaxFigure", Floor = "OS_PitWaxworksCarpet", WhaleDef = "Fish_Pit_EffigyWhale";
         public const float Reach = 1.5f, NameJoy = 0.15f;
         public const int FigureLooks = 2;
+        public const string SharkDef = "Fish_Pit_CurtainShark";
+        public const float StillReach = 2f;
+        public const int StillTicks = 300;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -58,6 +65,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
             if (figures.Count == 0) return;
+            StandStill(map, mem, figures);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.figuredBy.Contains(p.thingIDNumber)) continue;
@@ -92,6 +100,37 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Named");
             MoteMaker.ThrowText(figure.DrawPos, map, "*" + Name(i) + "*", 5f);
             Messages.Message(p.LabelShort + " stood a while in front of a wax figure in the drowned waxworks, its face gone soft and running, and stooped to read the faded card at its feet, and made it out at last: " + Name(i) + ", " + Card(i) + ". Somebody remembers them now." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- stock still (round 941)
+        static void StandStill(Map map, PitMapMemory mem, List<Thing> figures)
+        {
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                bool still = !p.Downed && (p.pather == null || !p.pather.Moving) && Near(figures, p.Position, StillReach) != null;
+                if (!still) { mem.stillSince.Remove(p.thingIDNumber); continue; }
+                int since;
+                if (!mem.stillSince.TryGetValue(p.thingIDNumber, out since)) { mem.stillSince[p.thingIDNumber] = now; continue; }
+                if (now - since >= StillTicks && !mem.stillTold.Contains(p.thingIDNumber))
+                {
+                    mem.stillTold.Add(p.thingIDNumber);
+                    MoteMaker.ThrowText(p.DrawPos, map, "*stock still*", 4f);
+                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain shark, which knows every figure in the place.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
+        }
+
+        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain shark.
+        public static bool Still(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.def.defName == SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            if (d.pather != null && d.pather.Moving) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int since;
+            return mem != null && mem.stillSince.TryGetValue(d.thingIDNumber, out since) && Find.TickManager.TicksGame - since >= StillTicks;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
