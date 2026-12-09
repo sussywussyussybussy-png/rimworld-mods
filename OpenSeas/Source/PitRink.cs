@@ -42,6 +42,10 @@
 //    moved at least WayStep). The speed-skate shark does not start after a diver going the wrong way round
 //    (PitRink.WrongWayRound, in PitHunt); the first time a dive it saves someone (wrongWay), OS_PitThought_WrongWay
 //    (+2) and a message.
+//  - THE MIRRORBALL WHALE (round 868). When a diver comes within BallReach of the mirrorball whale, once a dive
+//    (mirrorballDanced), it turns, and the whole floor fills with moving spots of light, and everything on it dances:
+//    every diver within BallReach has recreation filled and OS_PitThought_LastDance (+4); every hunter within
+//    BallReach * 1.5 is caught in the light and dances too, its hunt over (RecoverFromState). ErrorOnce 81224188.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -70,6 +74,7 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_RollerCrab", BadgeDef = "OS_PitSpeedBadge";
         public const float CrabReach = 2f, RaceOdds = 0.6f, RaceMax = 0.85f;
         public const int WayStep = 2;
+        public const float BallReach = 8f;
         // what the organ plays: "{0}" is the diver's childhood, with "a" or "an"
         public static readonly string[] Tunes =
         {
@@ -116,6 +121,7 @@ namespace OpenSeas
             if (!mem.hokeyDone) Hokey(map, mem);
             Race(map, mem);
             Ways(map, mem);
+            if (!mem.mirrorballDanced) Mirrorball(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -200,6 +206,36 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(s.DrawPos, map, "*couples only*", 5f);
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        // ---------------------------------------------------------------- the mirrorball whale (round 868)
+        static void Mirrorball(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, BallReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.mirrorballDanced = true;
+                foreach (Pawn p in near)
+                {
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                    PitThoughts.Give(p, "OS_PitThought_LastDance");
+                }
+                int calmed = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = a as FishPawn;
+                    if (f == null || f.Dead || !f.InMentalState || f.MentalState == null || !f.Position.InHorDistOf(w.Position, BallReach * 1.5f)) continue;
+                    try { f.MentalState.RecoverFromState(); calmed++; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] PitRink.Mirrorball: " + e, 81224188); }
+                }
+                var names = new List<string>();
+                foreach (Pawn p in near) names.Add(p.LabelShort);
+                MoteMaker.ThrowText(w.DrawPos, map, "*the last dance*", 6f);
+                Messages.Message("The mirrorball whale turned over the drowned roller rink, slowly, and the whole floor filled with moving spots of light, and everything on it was dancing whether it meant to or not: " + string.Join(", ", names.ToArray()) + ", the crabs, the jellies, the squid in their pairs" + (calmed > 0 ? ", and " + (calmed == 1 ? "the thing that had been hunting them" : calmed + " things that had been hunting them") + ", which forgot all about it" : "") + ". The last dance. Nobody wanted it to end.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

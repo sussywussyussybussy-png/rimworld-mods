@@ -11086,7 +11086,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MirrorballWhale</defName>
     <label>mirrorball whale</label>
-    <description>A vast silver whale spotted all over with little points of white light, as if it were covered in mirrors, very rarely in the drowned roller rink, turning slowly as it goes, so that the whole floor is full of moving spots of light, and everything on it is dancing whether it means to or not.\n\nFound nowhere but the cesspit. Bright and very tender; it tastes of the last dance. Found nowhere but the drowned roller rink, very rarely, below the unbottom.</description>
+    <description>A vast silver whale spotted all over with little points of white light, as if it were covered in mirrors, very rarely in the drowned roller rink, turning slowly as it goes, so that the whole floor is full of moving spots of light, and everything on it is dancing whether it means to or not, divers and crabs and whatever was hunting them.\n\nFound nowhere but the cesspit. Bright and very tender; it tastes of the last dance. Found nowhere but the drowned roller rink, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorballWhale</texPath>
     </graphicData>
@@ -18240,6 +18240,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>the wrong way round</label>
         <description>I was going the wrong way round the drowned roller rink and a shark came for me and could not turn. Everybody always told me off for going the wrong way round. Ha.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastDance</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last dance</label>
+        <description>A whale made of mirrors turned over the drowned roller rink and the whole floor filled with spots of light and everything danced, me and the crabs and anything that was hunting. The last dance. I did not want it to end.</description>
+        <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
