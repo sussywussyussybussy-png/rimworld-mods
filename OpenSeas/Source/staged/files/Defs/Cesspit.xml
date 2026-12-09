@@ -20349,6 +20349,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CameBack</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it came back</label>
+        <description>A ball snail came rolling up the ball return to me in the drowned bowling alley, and what I had lost on the way down came back with it. Whatever goes down comes back up, in the end.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <GenStepDef>
     <defName>OS_CesspitLayer9_Lanes</defName>
     <order>10</order>

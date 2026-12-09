@@ -15,6 +15,10 @@
 //    StrikePins or more of them standing together (none of them knocked down yet this dive, pinsDown), they all go down
 //    with a crash, and so does it, and so does everything else hunting within StrikeScatter: stunned for StrikeStun
 //    ticks. Every diver within StrikeCheer sees it and gets StrikeJoy recreation. STRIKE.
+//  - THE BALL RETURN (round 973). Whatever goes down a lane comes back up the return in the end. A diver who comes within
+//    ReturnReach of a ball snail, once a dive each (returnedTo), watches it come rolling up the return to them, and with
+//    it what they had lost on the way down: ReturnBlood off any blood loss, ReturnRest rest, and their breath back
+//    (OS_PitThought_CameBack, +2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -35,6 +39,8 @@ namespace OpenSeas
         public const string PinDef = "Fish_Pit_TenpinCrab";
         public const float StrikeReach = 2f, StrikeScatter = 5f, StrikeCheer = 12f, StrikeJoy = 0.1f;
         public const int StrikePins = 3, StrikeStun = 400;
+        public const string BallDef = "Fish_Pit_BallSnail";
+        public const float ReturnReach = 1.5f, ReturnBlood = 0.3f, ReturnRest = 0.25f;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -72,6 +78,7 @@ namespace OpenSeas
             if (lanes.Count == 0) return;
             Gutters(map, mem, lanes);
             Strikes(map, mem);
+            BallReturn(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
@@ -187,6 +194,32 @@ namespace OpenSeas
                 MoteMaker.ThrowText(a.DrawPos, map, "*STRIKE!*", 6f);
                 Messages.Message("Something hunting in the drowned bowling alley came barrelling into " + hit.Count + " tenpin crabs standing in a row, and they all went down with a crash like a whole frame of pins, and so did it" + (stunned > 1 ? ", and so did everything else hunting near it" : "") + ". STRIKE." + (saw.Count > 0 ? " " + saw.ToCommaList(true) + " saw it, and could not help cheering." : ""), new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- the ball return (round 973)
+        static void BallReturn(Map map, PitMapMemory mem)
+        {
+            List<Pawn> balls = PitLido.Alive(map, BallDef);
+            if (balls.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || mem.returnedTo.Contains(p.thingIDNumber)) continue;
+                Pawn b = null;
+                for (int i = 0; i < balls.Count; i++) if (balls[i].Position.InHorDistOf(p.Position, ReturnReach)) { b = balls[i]; break; }
+                if (b == null) continue;
+                mem.returnedTo.Add(p.thingIDNumber);
+                bool blood = false;
+                try
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+                    if (h != null) { blood = true; h.Severity -= ReturnBlood; if (h.Severity <= 0.001f) p.health.RemoveHediff(h); }
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += ReturnRest;
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.BallReturn: " + e, 81224252); } catch { } }
+                PitThoughts.Give(p, "OS_PitThought_CameBack");
+                MoteMaker.ThrowText(b.DrawPos, map, "*rumble*", 4f);
+                Messages.Message("A ball snail in the drowned bowling alley came rolling up the ball return to " + p.LabelShort + ", rumbling, the way the balls always come back, and with it came what " + p.LabelShort + " had lost on the way down: " + (blood ? "some of the blood, " : "") + "their breath, and their nerve. Whatever goes down comes back up the return, in the end.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

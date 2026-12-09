@@ -230,6 +230,7 @@ namespace OpenSeas
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
+        public List<int> returnedTo = new List<int>();                          // round 973: divers a ball snail has come back up the return to, this dive
         public List<int> pinsDown = new List<int>();                            // round 972: tenpin crabs knocked down in a strike, this dive
         public List<int> gutterUsed = new List<int>();                          // round 971: gutter eels that have sent a hunter down the gutter, this dive
         public List<int> bowledBy = new List<int>();                            // divers who have bowled a last frame, this dive
@@ -782,6 +783,8 @@ namespace OpenSeas
             if (gutterUsed == null) gutterUsed = new List<int>();
             Scribe_Collections.Look(ref pinsDown, "osPinsDown", LookMode.Value);
             if (pinsDown == null) pinsDown = new List<int>();
+            Scribe_Collections.Look(ref returnedTo, "osReturnedTo", LookMode.Value);
+            if (returnedTo == null) returnedTo = new List<int>();
             Scribe_Collections.Look(ref pawnNear, "osPawnNear", LookMode.Value, LookMode.Value);
             if (pawnNear == null) pawnNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref redeemedBy, "osRedeemedBy", LookMode.Value);
