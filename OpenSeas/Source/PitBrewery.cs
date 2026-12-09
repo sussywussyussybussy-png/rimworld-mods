@@ -20,6 +20,10 @@
 //  - Malt (round 1063). By day a diver who comes within MaltReach of a malt snail, once a dive each (maltedBy), breaks
 //    off a little of the sweet crust it leaves on the malting floor and eats it like toffee, the way the brewery
 //    children used to: MaltFood food, MaltJoy recreation and OS_PitThought_Malt (+2). No new ErrorOnce.
+//  - Bunged (round 1064). By night a diver who comes within BungReach of a bung eel, once a dive each (bungedBy), has it
+//    nose round their diving gear the way it noses into a cask's bung hole and stop up every little leak, so their air
+//    goes further: OS_PitBunged for a while, which carries PitGear air (CesspitBody.Gear reads hediffs), so the diver's
+//    air lasts longer while it is on. When it works loose the extra goes. ErrorOnce 81224322.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -39,6 +43,8 @@ namespace OpenSeas
         public const float FrothReach = 1.9f;
         public const string MaltDef = "Fish_Pit_MaltSnail";
         public const float MaltReach = 1.9f, MaltFood = 0.2f, MaltJoy = 0.1f;
+        public const string BungDef = "Fish_Pit_BungEel", BungedDef = "OS_PitBunged";
+        public const float BungReach = 1.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -69,6 +75,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (PitBiomes.NightNow())
+            {
+                try { Bung(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Bung: " + e, 81224322); } catch { } }
+            }
             if (!PitBiomes.NightNow())
             {
                 try { Roll(map, mem); }
@@ -115,6 +126,27 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- bunged (round 1064)
+        static void Bung(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(BungedDef);
+            if (hd == null) return;
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.bungedBy.Contains(p.thingIDNumber)) continue;
+                if (CesspitBody.Breathes(p)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, BungDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, BungReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.bungedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(e.DrawPos, map, "*pop*", 4f);
+                Messages.Message("A bung eel in the cellar of the drowned brewery pulled its head out of a cask with a pop and came nosing round " + p.LabelShort + "'s diving gear, the way it noses into a bung hole, and stopped up every little leak there was, tight as a cask. " + p.LabelShort + "'s air will go further until the stopping works loose.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
