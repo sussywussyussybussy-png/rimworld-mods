@@ -167,7 +167,7 @@ What it means for the build:
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
     **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; 795 a hunter turns pupil after detention; 796 parents' evening; 797 sports day; still to come, fish that sit the
+    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; 795 a hunter turns pupil after detention; 796 parents' evening; 797 sports day; 798 the school play; still to come, fish that sit the
     lessons in rows), and after it **the drowned greenhouse** (800:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it).
@@ -807,6 +807,8 @@ What it means for the build:
 - The school play: the truant squid in a cardboard crown, and the divers handed parts.
 - The school play at dusk: each diver handed a part, the truant squid in a cardboard crown, applause from the desks.
 - The finale at 799: the last day of term, the school lets out, and everything in it swims up out of the gate at once.
+- The last day of term (799): the school lets out, everything swims up out of the gate, and the colony is given a leavers' book signed by the creatures.
+- A cardboard crown keepsake from the truant squid.
 
 ## Done
 
@@ -2240,6 +2242,9 @@ At eight at night, once a dive (PitMapMemory.parentsEvening), if the headmaster 
 ### Round 797, sports day
 At eleven, once a dive (PitMapMemory.sportsDay), the divers on the layer race along chalk lines on the drowned playing field, each by MoveSpeed and a little luck. A lone diver races the hopscotch snail if one is about, and loses 15% of the time ("It does not seem surprised."). A winning diver has a blue rosette pinned on (`OS_PitRosette`, new art; PitLog.rosettes, which the school report now lists) and "won on sports day" (+4); everyone else who ran, "ran on sports day" (+1).
 
+### Round 798, the school play
+At six in the evening, once a dive (PitMapMemory.schoolPlay), the drowned school puts on its play, "The Sea Comes In". Every diver on the layer is handed a part out of a cardboard box (one of sixteen: the Narrator, the Tide (going out), Third Herring, the Back Half of a Whale, the Curtain...), and every creature on the layer comes to watch: any hunt stops, and for an hour nothing hunts (playUntil; PitSchool.Play, a map-wide hush in PitHunt beside detention). The truant squid, if about, plays the King of the Deep in a cardboard crown. Every diver learns 400 Artistic; the applause goes by the cast's best Artistic: "fluffed my lines" (+1), "the school play" (+3, from 6) or "a standing ovation" (+6, from 12).
+
 ### Round 792, the register
 The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).
 
@@ -2257,3 +2262,6 @@ Parents' evening: at eight at night the headmaster shark sits at a little desk f
 
 ### Round 797, sports day
 Sports day: at eleven the divers race on the drowned playing field by move speed and luck (a lone diver races the hopscotch snail, which wins 15% of the time); the winner gets a blue rosette (OS_PitRosette, new art, counted on the school report) and +4, the rest +1.
+
+### Round 798, the school play
+The school play: at six every diver is handed one of sixteen parts in "The Sea Comes In", and for an hour every creature is the audience and nothing hunts (PitSchool.Play); the truant squid plays the King of the Deep; applause by the best Artistic (+1/+3/+6), 400 Artistic xp each.

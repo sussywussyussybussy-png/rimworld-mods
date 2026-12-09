@@ -41,6 +41,11 @@
 //    flooded playing field, each by MoveSpeed and luck; a lone diver races the hopscotch snail, if there is one, and
 //    loses SnailWins of the time. The winner (if a diver) gets a rosette (OS_PitRosette; PitLog.rosettes, read on the
 //    school report) and "won on sports day" (+4); everyone else who ran, "ran on sports day" (+1).
+//  - THE SCHOOL PLAY (round 798). At PlayHour, once a dive (schoolPlay), every diver on the layer is handed a part
+//    from Parts, and for PlayTicks (playUntil) every creature on the layer is the audience and nothing starts a hunt
+//    (PitSchool.Play, a map-wide hush in PitHunt). If the truant squid is about, it plays the lead in a cardboard crown.
+//    The applause goes by the divers' best Artistic: OS_PitThought_SchoolPlay, "fluffed my lines" (+1), "the school
+//    play" (+3, from PlayGood) or "a standing ovation" (+6, from PlayGreat); every diver learns PlayXp Artistic.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -112,6 +117,17 @@ namespace OpenSeas
         public const int SportsHour = 11;
         public const float SnailWins = 0.15f;
         public const string SnailDef = "Fish_Pit_HopscotchSnail", RosetteDef = "OS_PitRosette";
+        public const int PlayHour = 18, PlayTicks = 2500, PlayGood = 6, PlayGreat = 12;
+        public const float PlayXp = 400f;
+        public const string TruantDef = "Fish_Pit_TruantSquid";
+
+        // The parts in the drowned school's play, "The Sea Comes In", handed out from a cardboard box.
+        public static readonly string[] Parts =
+        {
+            "the Narrator", "the Tide (going out)", "the Tide (coming in)", "a Lighthouse", "Third Herring", "the Moon",
+            "a Mermaid with one line", "the Back Half of a Whale", "a Rock", "the Wind", "the Drowned Sailor's Ghost",
+            "a Sandcastle", "a Very Old Crab", "the Weather", "the Curtain", "Second Wave",
+        };
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -149,6 +165,7 @@ namespace OpenSeas
             DetentionOver(map, mem);
             ParentsEvening(map, mem);
             SportsDay(map, mem);
+            SchoolPlay(map, mem);
             Register(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
@@ -270,6 +287,49 @@ namespace OpenSeas
         }
 
         // Hunters in detention do not hunt (round 791).
+        // ---------------------------------------------------------------- the school play (round 798)
+        static void SchoolPlay(Map map, PitMapMemory mem)
+        {
+            if (mem.schoolPlay || GenLocalDate.HourOfDay(map) != PlayHour) return;
+            var cast = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && !p.InMentalState) cast.Add(p);
+            if (cast.Count == 0) return;
+            mem.schoolPlay = true;
+            mem.playUntil = Find.TickManager.TicksGame + PlayTicks;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            var parts = new List<string>(Parts);
+            parts.Shuffle();
+            int best = 0;
+            string roles = "";
+            for (int i = 0; i < cast.Count; i++)
+            {
+                Pawn p = cast[i];
+                string part = parts[i % parts.Count];
+                if (p.skills != null) { best = Math.Max(best, p.skills.GetSkill(SkillDefOf.Artistic).Level); p.skills.Learn(SkillDefOf.Artistic, PlayXp, false); }
+                MoteMaker.ThrowText(p.DrawPos, map, "*" + part + "*", 4f);
+                roles += (i == 0 ? "" : i == cast.Count - 1 ? " and " : ", ") + p.LabelShort + " as " + part;
+            }
+            List<Pawn> squids = PitLido.Alive(map, TruantDef);
+            if (squids.Count > 0) MoteMaker.ThrowText(squids[0].DrawPos, map, "*the King of the Deep*", 4f);
+            int stage = best >= PlayGreat ? 2 : best >= PlayGood ? 1 : 0;
+            foreach (Pawn p in cast) PitThoughts.Give(p, "OS_PitThought_SchoolPlay", stage);
+            string ending = stage == 2 ? "At the end every creature in the hall rose up off the floor at once, which in water is a standing ovation." : stage == 1 ? "At the end the hall clapped, fins on desks, for a long time." : "Somebody forgot their line and the whole hall whispered it to them at once, and at the end there was a kind, patient sort of clapping.";
+            Messages.Message("Six o'clock in the drowned school: the school play, \"The Sea Comes In\". The parts came out of a cardboard box: " + roles + "." + (squids.Count > 0 ? " The truant squid, who never comes to lessons, played the King of the Deep in a cardboard crown, and knew every word." : "") + " Every creature on the layer came and sat in rows to watch, and for an hour nothing hunted anybody. " + ending, new LookTargets(cast[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Play(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.schoolPlay && Find.TickManager.TicksGame < mem.playUntil;
+        }
+
         // ---------------------------------------------------------------- sports day (round 797)
         static void SportsDay(Map map, PitMapMemory mem)
         {
