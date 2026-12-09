@@ -23,6 +23,12 @@
 //    down at the edges with pins off its back, and it cannot move for PinStun ticks for every crab that pinned it,
 //    up to PinMost crabs. Its hunt goes on afterwards; it only loses the time. Each hunter is pinned once a dive
 //    (pinnedDown). ErrorOnce 81224205.
+//  - TAKING THEIR MEASUREMENTS (round 903). By day a diver who comes within TapeReach of a tape-measure jelly, once a
+//    dive (tapeMeasured), has the jelly lay its tapes across them, chest and waist and inside leg, and their
+//    measurements are written out in chalk on the floor (the same every dive for the same diver). Measured, their
+//    fitting at a cutting table this dive comes at once, at the first look, and is made exactly to measure: their worst
+//    garment is made MeasuredSteps qualities better instead of one, still only up to MendUpTo.
+//    OS_PitThought_Measured (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -43,6 +49,9 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_PinCrab";
         public const float PinReach = 2.5f, PinWatch = 12f;
         public const int PinStun = 600, PinMost = 5;
+        public const string JellyDef = "Fish_Pit_TapeJelly";
+        public const float TapeReach = 2f;
+        public const int MeasuredSteps = 2;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -75,6 +84,7 @@ namespace OpenSeas
             if (mem == null) return;
             ChalkLine(map, mem);
             Pin(map, mem);
+            Measure(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -87,7 +97,7 @@ namespace OpenSeas
                 int n;
                 mem.fittingNear.TryGetValue(p.thingIDNumber, out n);
                 mem.fittingNear[p.thingIDNumber] = ++n;
-                if (n < FittingLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*snip*", 3f); continue; }
+                if (n < (mem.tapeMeasured.Contains(p.thingIDNumber) ? 1 : FittingLooks)) { MoteMaker.ThrowText(t.DrawPos, map, "*snip*", 3f); continue; }
                 mem.fittingNear.Remove(p.thingIDNumber);
                 mem.fittedFor.Add(p.thingIDNumber);
                 Fitting(p, t, map);
@@ -118,14 +128,19 @@ namespace OpenSeas
         }
 
         // Mends a garment to full and makes it one quality better below MendUpTo. Says what was done, or "".
-        static string Mend(Apparel a)
+        static string Mend(Apparel a, int steps)
         {
             if (a == null) return "";
             bool torn = a.HitPoints < a.MaxHitPoints;
             a.HitPoints = a.MaxHitPoints;
             bool better = false;
             CompQuality q = a.TryGetComp<CompQuality>();
-            if (q != null && q.Quality < MendUpTo) { q.SetQuality((QualityCategory)((int)q.Quality + 1), ArtGenerationContext.Colony); better = true; }
+            if (q != null && q.Quality < MendUpTo)
+            {
+                int to = Math.Min((int)q.Quality + Math.Max(1, steps), (int)MendUpTo);
+                q.SetQuality((QualityCategory)to, ArtGenerationContext.Colony);
+                better = true;
+            }
             if (!torn && !better) return "";
             return " and while they stood there their " + a.LabelNoCount + " was taken off the hanger behind the curtain " + (torn ? "mended along every seam" : "pressed") + (better ? ", and better made than it ever was" : "") + ".";
         }
@@ -136,10 +151,13 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             bool isNew = log != null && !log.suitsMeasured.Contains(Suit(i));
             if (isNew) log.suitsMeasured.Add(Suit(i));
-            string mended = Mend(Worst(p));
+            PitMapMemory mm = PitMapMemory.Of(map);
+            bool toMeasure = mm != null && mm.tapeMeasured.Contains(p.thingIDNumber);
+            string mended = Mend(Worst(p), toMeasure ? MeasuredSteps : 1);
+            string fit = !toMeasure ? "" : " The suit had been cut to their measurements, the ones in chalk on the floor, and it fitted like nothing has ever fitted them.";
             PitThoughts.Give(p, "OS_PitThought_Fitted");
             MoteMaker.ThrowText(table.DrawPos, map, "*" + Suit(i) + "*", 4f);
-            Messages.Message(p.LabelShort + " stood at the cutting table in the drowned tailor's shop, and the tape measure on it uncurled by itself and went round them, chest and waist and inside leg, and the chalk wrote it down, and from the rail at the back came " + Suit(i) + ", made to measure " + For(i) + ", who never came back to collect it. It was let out and taken in, there and then, until it fitted " + p.LabelShort + " exactly; they could not carry it up, so it went back on the rail" + (mended.Length > 0 ? ";" + mended : ".") + (isNew ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood at the cutting table in the drowned tailor's shop, and the tape measure on it uncurled by itself and went round them, chest and waist and inside leg, and the chalk wrote it down, and from the rail at the back came " + Suit(i) + ", made to measure " + For(i) + ", who never came back to collect it. It was let out and taken in, there and then, until it fitted " + p.LabelShort + " exactly; they could not carry it up, so it went back on the rail" + (mended.Length > 0 ? ";" + mended : ".") + fit + (isNew ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a chalk line (round 901)
@@ -204,6 +222,35 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.Pin: " + e, 81224205); } catch { } }
                 MoteMaker.ThrowText(f.DrawPos, map, n == 1 ? "*pinned*" : "*pinned, " + n + " times*", 4f);
                 Messages.Message((n == 1 ? "A pin crab" : n + " pin crabs") + " ran in under " + f.LabelShort + " as it came for " + d.LabelShort + " across the drowned tailor's shop, and pinned its shadow to the floor at the edges with pins off " + (n == 1 ? "its back" : "their backs") + ", neatly, the way a pattern is pinned to the cloth before it is cut. It cannot go anywhere until the pins come out" + (n > 1 ? ", and there are a great many of them." : ".") + " It is still hunting; it has only lost the time.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- taking their measurements (round 903)
+        static void Measure(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.tapeMeasured.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, TapeReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.tapeMeasured.Add(p.thingIDNumber);
+                float size = p.BodySize > 0f ? p.BodySize : 1f;
+                int chest, waist, leg;
+                Rand.PushState(p.thingIDNumber * 17 + 903);
+                try
+                {
+                    chest = (int)Math.Round((34 + Rand.Range(0, 10)) * size);
+                    waist = (int)Math.Round((28 + Rand.Range(0, 12)) * size);
+                    leg = (int)Math.Round((28 + Rand.Range(0, 7)) * size);
+                }
+                finally { Rand.PopState(); }
+                PitThoughts.Give(p, "OS_PitThought_Measured");
+                MoteMaker.ThrowText(p.DrawPos, map, "*" + chest + ", " + waist + ", " + leg + "*", 4f);
+                Messages.Message("A tape-measure jelly drifted up to " + p.LabelShort + " in the drowned tailor's shop and laid its tapes across them, very lightly, chest and waist and inside leg, and somewhere in the shop a piece of chalk wrote it all down on the floor in a neat round hand: chest " + chest + ", waist " + waist + ", inside leg " + leg + ". Their fitting at a cutting table this dive will be made exactly to measure.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -19365,4 +19365,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 903: measured by a tape-measure jelly (PitTailor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Measured</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>measured</label>
+        <description>A jellyfish took my measurements with its tapes and something wrote them on the floor in chalk. It is nice to be taken seriously by a tailor, even a drowned one.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
