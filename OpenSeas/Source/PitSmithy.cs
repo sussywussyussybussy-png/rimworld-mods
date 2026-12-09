@@ -9,6 +9,11 @@
 //    on the anvil, for whoever brought it in. SmithJoy recreation and OS_PitThought_Smithed (+3). The first job the
 //    colony ever does, the anvil rings on by itself after the last stroke, a long clear note, all through the smithy.
 //    ErrorOnce 81224309 (the tick hook in PitHunt).
+//  - Luck (round 1051). By day a diver who comes within LuckReach of a horseshoe snail, once a dive each (luckyBy), finds
+//    it climbing the right way up, the way a horseshoe is hung so the luck does not run out, and picks up its luck:
+//    OS_PitLucky for a long while. The first time anything would start hunting them on any layer of the cesspit while
+//    they have it, it does not, and the luck is used up (Lucky, a per-pair skip in PitHunt that removes the hediff).
+//    Unlike the ballroom's mask, which works once on each hunter, this is one escape, carried. ErrorOnce 81224310.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +26,8 @@ namespace OpenSeas
         public const string Key = "Smithy", AnvilDef = "OS_PitFeature_Anvil", Floor = "OS_PitSmithyCobbles", WhaleDef = "Fish_Pit_ShireWhale";
         public const float Reach = 2.5f, SmithJoy = 0.15f;
         public const int JobLooks = 2;
+        public const string LuckDef = "Fish_Pit_HorseshoeSnail", LuckyDef = "OS_PitLucky";
+        public const float LuckReach = 1.9f;
 
         // "whose job|what it was"
         public static readonly string[] Slates = {
@@ -51,6 +58,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow()) Luck(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(AnvilDef);
             if (def == null) return;
             List<Thing> anvils = map.listerThings.ThingsOfDef(def);
@@ -68,6 +76,43 @@ namespace OpenSeas
                 mem.smithedBy.Add(p.thingIDNumber);
                 Smith(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- luck (round 1051)
+        static void Luck(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(LuckyDef);
+            if (hd == null) return;
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.luckyBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, LuckDef); if (snails.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, LuckReach)) { c = snails[i]; break; }
+                if (c == null) continue;
+                mem.luckyBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Luck: " + e, 81224310); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*the right way up*", 4f);
+                Messages.Message(p.LabelShort + " found a horseshoe snail climbing the door of the drowned smithy the right way up, the way a horseshoe is hung so the luck does not run out of it, and touched its shell for luck, the way the smith's customers touched the shoe over the door. The next time something down here goes to hunt them, it will not.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Lucky(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || d.health == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map) return false;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(LuckyDef);
+            if (hd == null) return false;
+            Hediff h = d.health.hediffSet.GetFirstHediffOfDef(hd);
+            if (h == null) return false;
+            try { d.health.RemoveHediff(h); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Lucky: " + e, 81224310); } catch { } }
+            MoteMaker.ThrowText(d.DrawPos, map, "*lucky*", 4f);
+            Messages.Message("The " + f.LabelNoCount + " turned to go after " + d.LabelShort + ", and something caught its eye the other way, and it went off after that instead. " + d.LabelShort + "'s luck from the horseshoe snail has run out now, but it held when it mattered.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         static int Pick()

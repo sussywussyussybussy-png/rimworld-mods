@@ -21290,6 +21290,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1050: the drowned smithy (PitSmithy) -->
+  <HediffDef>
+    <defName>OS_PitLucky</defName>
+    <label>lucky</label>
+    <description>This one touched a horseshoe snail in the drowned smithy for luck, climbing the right way up so the luck does not run out of it. The first time something in the cesspit goes to hunt them, it will not. Then the luck is used up.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.35, 0.2)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Anvil</defName>
     <label>drowned anvil</label>

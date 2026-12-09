@@ -250,6 +250,7 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public List<int> luckyBy = new List<int>();                             // round 1051: divers who have touched a horseshoe snail for luck, this dive
         public Dictionary<int, int> anvilNear = new Dictionary<int, int>();     // round 1050: diver -> looks at an anvil
         public List<int> smithedBy = new List<int>();                           // round 1050: divers who have done a job at the anvil, this dive
         public bool whaleKilnSeen;                                              // round 1048: the bottle-kiln whale has passed, this dive
@@ -897,6 +898,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref luckyBy, "osLuckyBy", LookMode.Value);
+            if (luckyBy == null) luckyBy = new List<int>();
             Scribe_Collections.Look(ref anvilNear, "osAnvilNear", LookMode.Value, LookMode.Value);
             if (anvilNear == null) anvilNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref smithedBy, "osSmithedBy", LookMode.Value);
