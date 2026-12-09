@@ -30,6 +30,11 @@
 //    boat off the board (Pick, the log, so it counts toward the last launch), one of them breaks a bottle over her bow
 //    and names her, and all of them have PartyJoy recreation and OS_PitThought_LaunchParty (+4). Divers elsewhere on the
 //    layer miss it: unlike the town hall's fete, you have to be at the slip.
+//  - The figurehead whale (round 1026). The first time in a dive a standing diver comes within WhaleReach of it
+//    (figureheadSeen), the whale goes down the slipway and out into the dark as if it were being launched, and every
+//    name board in the shed comes loose: every diver on the layer catches one and launches her (Pick, the log,
+//    LaunchJoy, OS_PitThought_Launched, and they count as having launched one, launchedBy). And the adze shark lays
+//    down its edge: every adze shark on the layer stops hunting (RecoverFromState). ErrorOnce 81224289.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -86,6 +91,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             UnderSail(map, mem);
+            if (!mem.figureheadSeen) Figurehead(map, mem);
             Pitch(map, mem);
             Shaving(map, mem);
             ShowTrue(map, mem);
@@ -106,6 +112,41 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the figurehead whale (round 1026)
+        static void Figurehead(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.figureheadSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.boatsLaunched.Contains(Name(i));
+                    if (isNew) log.boatsLaunched.Add(Name(i));
+                    if (!mem.launchedBy.Contains(p.thingIDNumber)) mem.launchedBy.Add(p.thingIDNumber);
+                    done.Add(p.LabelShort + " launched " + Name(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LaunchJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Launched");
+                }
+                int laid = 0;
+                foreach (Pawn s in PitLido.Alive(map, AdzeDef))
+                {
+                    try { if (s.MentalState != null) { s.MentalState.RecoverFromState(); laid++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.Figurehead: " + e, 81224289); } catch { } }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*lays down its edge*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*down the slip*", 6f);
+                Messages.Message("The figurehead whale came down the slipway of the drowned boatyard, vast and navy and flecked with gilt, slow, then quicker, and away into the dark, as if it were being launched, and in its wake every name board in the shed came loose and drifted down, and everyone down there caught one and launched her. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : "") + (laid > 0 ? " And the adze shark watched it go, and laid down its edge, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
