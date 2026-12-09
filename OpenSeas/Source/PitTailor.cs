@@ -54,6 +54,16 @@
 //    cloth on the floor by each diver within WhaleReach (Lengths: mostly plain cloth, sometimes synthread or
 //    devilstrand, very rarely hyperweave), and somewhere in the shop a suit is hung up for each of them, a fresh one if
 //    any (PitLog.suitsMeasured): it is the quickest way through the sixteen. OS_PitThought_Unrolled (+3).
+//  - THE LAST SUIT (round 909, the shop finished). When the colony has been measured for all sixteen suits
+//    (PitLog.suitsMeasured), the next time a diver is on the layer the sewing machine runs by itself, all the way to
+//    the end of a seam, and from the rail at the back comes the last suit, cut to a pattern in the book with no name
+//    against it, and it is for them: it fits them before it is let out. Every hunt on the layer ends; everything they
+//    have on is mended to full and made one quality better, up to legendary; every colonist has
+//    OS_PitThought_LastSuit (+6 there, +3 elsewhere); a letter; and a diver is given one of the tailor's dummies,
+//    OS_PitHomeDummy (Building_PitHomeDummy, new art): every morning at Building_PitHomeDummy.DressHour everyone awake
+//    in its room straightens up in front of it and their worst-worn garment is mended a little (DressMend of its hit
+//    points), and OS_PitThought_Dressed (+2). From then on nothing hunts in the shop (PitTailor.Closed, in PitHunt).
+//    PitLog.tailorClosed. ErrorOnce 81224208.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -87,6 +97,7 @@ namespace OpenSeas
         public const string SnailDef = "Fish_Pit_ThimbleSnail", SharkDef = "Fish_Pit_NeedleShark";
         public const float ThimbleReach = 1.5f;
         public const float WhaleReach = 6f;
+        public const string HomeDummyDef = "OS_PitHomeDummy";
 
         // "def|least|most|chance": the length of cloth the bolt whale leaves, picked in order by chance, the last for sure.
         public static readonly string[] Lengths = { "Hyperweave|6|10|0.05", "DevilstrandCloth|12|20|0.15", "Synthread|15|25|0.25", "Cloth|30|50|1" };
@@ -120,6 +131,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.tailorClosed && fin.suitsMeasured.Count >= Suits.Length) { LastSuit(map, fin); return; }
             ChalkLine(map, mem);
             Pin(map, mem);
             Measure(map, mem);
@@ -144,6 +157,54 @@ namespace OpenSeas
                 mem.fittedFor.Add(p.thingIDNumber);
                 Fitting(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last suit (round 909)
+        static void LastSuit(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.tailorClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.LastSuit: " + e, 81224208); } catch { } }
+            }
+            if (by.apparel != null)
+                foreach (Apparel ap in new List<Apparel>(by.apparel.WornApparel))
+                {
+                    if (ap == null) continue;
+                    if (ap.def.useHitPoints) ap.HitPoints = ap.MaxHitPoints;
+                    CompQuality q = ap.TryGetComp<CompQuality>();
+                    if (q != null && q.Quality < QualityCategory.Legendary) q.SetQuality((QualityCategory)((int)q.Quality + 1), ArtGenerationContext.Colony);
+                }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastSuit", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDummyDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last suit*", 6f);
+            Find.LetterStack.ReceiveLetter("The last suit", col + " has been measured now for every suit on the rail of the drowned tailor's shop, all sixteen of them, from Mr Abernethy's wedding three-piece to the christening gown that was the only thing the shop ever made for nothing, every one of them made for somebody who never came back to collect it.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the sewing machine at the back began to run by itself, all the way to the end of a long seam, and stopped, and the tape measures on all the hooks stopped swinging, and from the rail at the back came the last suit, cut to a pattern in the book with no name against it.\n\nIt was for " + by.LabelShort + ". It fitted them before anybody had let it out or taken it in; it had always been going to. They could not carry it up, any more than the others, but while they stood in it everything they had on was mended to the last thread and made better than it was, and they came out of the fitting room standing up straighter than anyone had seen them stand.\n\nThe pin crabs came out from under the cutting tables to see it, and the tape-measure jellies hung still, and the needle shark lay along a seam in the floor with its fins folded.\n\nThen the dummies in their half-finished suits turned, one by one, to face the door, all but one, and somebody, nobody, lifted it down off its stand and put it in " + by.LabelShort + "'s arms.\n\nAt home, every morning, whoever is in the room with it straightens up in front of it and finds their clothes a little better mended than they were.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.tailorClosed;
         }
 
         // ---------------------------------------------------------------- a fitting (round 900)
@@ -505,6 +566,63 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // One of the tailor's dummies, at home (round 909): every morning at DressHour whoever is awake in its room
+    // straightens up in front of it, and their worst-worn garment is mended a little.
+    public class Building_PitHomeDummy : Building
+    {
+        public const int DressHour = 7;
+        public const float DressMend = 0.1f;
+        int lastDay = -1, mornings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeDummyDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeDummyMornings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != DressHour) return;
+                lastDay = day;
+                mornings++;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room || p.apparel == null) continue;
+                    Apparel worst = null; float least = 2f;
+                    foreach (Apparel a in p.apparel.WornApparel)
+                    {
+                        if (a == null || !a.def.useHitPoints || a.MaxHitPoints <= 0) continue;
+                        float f = (float)a.HitPoints / a.MaxHitPoints;
+                        if (f < least) { least = f; worst = a; }
+                    }
+                    if (worst != null && worst.HitPoints < worst.MaxHitPoints)
+                        worst.HitPoints = Math.Min(worst.MaxHitPoints, worst.HitPoints + Math.Max(1, (int)(worst.MaxHitPoints * DressMend)));
+                    PitThoughts.Give(p, "OS_PitThought_Dressed");
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count > 0) Messages.Message("The tailor's dummy from the drowned tailor's shop stood in the morning light in its half-finished suit, as it does, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " straightened up in front of it without meaning to, and found their clothes" : " all straightened up in front of it without meaning to, and found their clothes") + " a little better mended than they had been.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the tailor's dummy: " + e, 81224208); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Suits from the drowned tailor's shop: " + (log != null ? log.suitsMeasured.Count : 0) + " of " + PitTailor.Suits.Length + "\nMornings it has dressed the room: " + mornings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

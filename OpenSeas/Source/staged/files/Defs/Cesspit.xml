@@ -19459,4 +19459,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 909: one of the drowned tailor's dummies, given at the last suit (PitTailor, Building_PitHomeDummy); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeDummy</defName>
+    <label>the tailor's dummy</label>
+    <description>A headless padded linen torso on a turned wooden stand with three feet, in half a jacket with the white tacking stitches still in it and a tape measure round its neck. It stood in the drowned tailor's shop; when the colony had been measured for every suit on the rail and the last suit had found who it was for, the dummies turned to face the door, all but this one, and somebody, nobody, lifted it off its stand and gave it to a diver.\n\nEvery morning whoever is in the room with it straightens up in front of it without meaning to, and finds their clothes a little better mended than they were.</description>
+    <thingClass>OpenSeas.Building_PitHomeDummy</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeDummy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastSuit</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last suit</label>
+        <description>They say the drowned tailor's shop finally found who the last suit on its rail was for, and then the dummies turned to face the door. We have one of them now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last suit</label>
+        <description>The sewing machine ran by itself to the end of a seam and the last suit came off the rail, cut to a pattern with no name against it, and it was for one of us. It fitted before anybody touched it. I was there.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Dressed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>straightened up</label>
+        <description>I straightened up in front of the tailor's dummy this morning without meaning to, and my clothes were a little better mended than I left them.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
