@@ -1797,6 +1797,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Pressed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>neatly pressed</label>
+        <description>A ray glided over me in the drowned launderette, hot as an iron, and now everything I have on is crisp and flat with creases down the front. I've never looked so smart. I smell faintly of starch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WarmDryer</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>1</stackLimit>
@@ -9894,7 +9906,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_IroningRay</defName>
     <label>ironing ray</label>
-    <description>A flat ray, grey above and white beneath, with little orange lights along it like the lamp on an iron, warm to the touch as a hot one, that glides over the drowned launderette's folding tables at night and presses flat whatever it glides over, including, now and then, a diver.\n\nFound nowhere but the cesspit. Warm and flat; neatly pressed. Found nowhere but the drowned launderette, below the unbottom.</description>
+    <description>A flat ray, grey above and white beneath, with little orange lights along it like the lamp on an iron, warm to the touch as a hot one, that glides over the drowned launderette's folding tables at night and presses flat whatever it glides over, including, now and then, a diver, whose clothes come out crisp and mended, and who is sometimes a little scorched.\n\nFound nowhere but the cesspit. Warm and flat; neatly pressed. Found nowhere but the drowned launderette, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IroningRay</texPath>
     </graphicData>

@@ -12,6 +12,9 @@
 //    a diver within WarmReach of it, but not too close, is "warm as a dryer" (+2). A diver who goes within WakeReach
 //    WakeLooks looks wakes it (sealWoken): it is not pleased, and it hunts whoever is nearest (a manhunter), and every
 //    diver on the floor is "woke the dryer seal" (-3). Asleep, it says so ("*zzz*").
+//  - PRESSED (round 782). An ironing ray that comes within PressReach of a diver glides over them, once a dive each
+//    (pressed): everything they are wearing is pressed, mended by PressMend of its hit points, and they are "neatly
+//    pressed" (+2); but it is hot, and BurnOdds of the time they come away with a small burn (PressBurn).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -27,6 +30,8 @@ namespace OpenSeas
         public const int OpenLooks = 2;
         public const float WarmReach = 6f, WakeReach = 2.5f;
         public const int WakeLooks = 2;
+        public const string RayDef = "Fish_Pit_IroningRay";
+        public const float PressReach = 1.5f, PressMend = 0.25f, BurnOdds = 0.3f, PressBurn = 3f;
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -56,6 +61,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             Seal(map, mem);
+            Press(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MachineDef);
             if (def == null) return;
             List<Thing> machines = map.listerThings.ThingsOfDef(def);
@@ -96,6 +102,34 @@ namespace OpenSeas
             {
                 PitThoughts.Give(p, "OS_PitThought_OddSock");
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". Only the one. The colony keeps it, with the other odd socks (" + odd + "), in case the other turns up.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- pressed (round 782)
+        static void Press(Map map, PitMapMemory mem)
+        {
+            List<Pawn> rays = PitLido.Alive(map, RayDef);
+            if (rays.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || mem.pressed.Contains(p.thingIDNumber)) continue;
+                Pawn ray = null;
+                for (int i = 0; i < rays.Count; i++) if (rays[i].Position.InHorDistOf(p.Position, PressReach)) { ray = rays[i]; break; }
+                if (ray == null) continue;
+                mem.pressed.Add(p.thingIDNumber);
+                int mended = 0;
+                if (p.apparel != null)
+                    foreach (Apparel a in p.apparel.WornApparel)
+                    {
+                        if (!a.def.useHitPoints || a.HitPoints >= a.MaxHitPoints) continue;
+                        a.HitPoints = Math.Min(a.MaxHitPoints, a.HitPoints + (int)Math.Ceiling(a.MaxHitPoints * PressMend));
+                        mended++;
+                    }
+                bool burnt = Rand.Chance(BurnOdds);
+                if (burnt) p.TakeDamage(new DamageInfo(DamageDefOf.Burn, PressBurn, 0f, -1f, ray));
+                PitThoughts.Give(p, "OS_PitThought_Pressed");
+                MoteMaker.ThrowText(p.DrawPos, map, burnt ? "*tssss* ow" : "*tssss*", 3f);
+                Messages.Message("An ironing ray has glided over " + p.LabelShort + " in the drowned launderette, warm as a hot iron, and pressed them flat, and everything they have on is crisp and neat" + (mended > 0 ? " and mended where it was worn" : "") + (burnt ? ". It was a little too hot." : "."), new LookTargets(p), burnt ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
