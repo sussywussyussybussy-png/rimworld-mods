@@ -535,7 +535,7 @@ namespace OpenSeas
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
-        public bool reported;                                              // the clerk crab has punched a ticket this dive (round 631)
+        public bool reported;                                              // the clerk shrimp has punched a ticket this dive (round 631)
         public int lostFinds;                                              // the lost property office's shelves (round 630)
         public bool toldKey, toldGlass;                                     // behind the aquarium's glass (round 626)
         public int labelled = -1;                                           // the diver the curator ray labelled (round 624)

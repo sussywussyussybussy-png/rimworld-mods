@@ -73,6 +73,12 @@ namespace OpenSeas
             { "Fish_Pit_BrineShark", Spines },               // a salt-toothed sawfish, its skin rough as a salt block
             { "Fish_Pit_CenserJelly", Dazzle },              // a glowing pyrosome
             { "Fish_Pit_RoseRay", ShellUp },                 // a stained-glass sand dollar
+            // the lost property office (redesign round 4); the nudibranch stings (PitStings), the walrus has its story
+            { "Fish_Pit_Tagfish", Alarm },                   // a swarm of sand hoppers
+            { "Fish_Pit_ClerkCrab", Shock },                 // a pistol shrimp: its snap stuns
+            { "Fish_Pit_MothJelly", Shy },                   // sea butterflies
+            { "Fish_Pit_NightPorter", Grip },                // a triggerfish that hangs on
+            { "Fish_Pit_WatchSnail", ShellUp },              // a brass scallop that snaps shut
         };
 
         public static int Of(Thing t)

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 24 of 627.
+Done: 31 of 627.
 
 ### bonyfish (75)
 
@@ -75,7 +75,7 @@ Done: 24 of 627.
 - [ ] Fish_Pit_GlassLicker
 - [ ] Fish_Pit_Docent
 - [ ] Fish_Pit_Snorer
-- [ ] Fish_Pit_Tagfish
+- [x] Fish_Pit_Tagfish (redesigned)
 - [ ] Fish_Pit_Soapfish
 - [ ] Fish_Pit_Usherfish
 - [ ] Fish_Pit_Cogfish
@@ -121,7 +121,7 @@ Done: 24 of 627.
 - [x] Fish_Pit_CenserJelly (redesigned)
 - [ ] Fish_Pit_WishJelly
 - [ ] Fish_Pit_TankJelly
-- [ ] Fish_Pit_MothJelly
+- [x] Fish_Pit_MothJelly (redesigned)
 - [ ] Fish_Pit_CurtainJelly
 - [ ] Fish_Pit_GhostLightJelly
 - [ ] Fish_Pit_MobileJelly
@@ -265,7 +265,7 @@ Done: 24 of 627.
 - [ ] Fish_Pit_LadleEel
 - [x] Fish_Pit_PillarEel (redesigned)
 - [ ] Fish_Pit_RopeEel
-- [ ] Fish_Pit_SockEel
+- [x] Fish_Pit_SockEel (redesigned)
 - [ ] Fish_Pit_SteamEel
 - [ ] Fish_Pit_CuckooEel
 - [ ] Fish_Pit_CometEel
@@ -299,7 +299,7 @@ Done: 24 of 627.
 - [ ] Fish_Pit_LidCrab
 - [ ] Fish_Pit_PotHermit
 - [ ] Fish_Pit_BucketCrab
-- [ ] Fish_Pit_ClerkCrab
+- [x] Fish_Pit_ClerkCrab (redesigned)
 - [ ] Fish_Pit_LoofahCrab
 - [ ] Fish_Pit_PromptCrab
 - [ ] Fish_Pit_TickCrab
@@ -356,7 +356,7 @@ Done: 24 of 627.
 - [x] Fish_Pit_MeteorSnail (redesigned)
 - [ ] Fish_Pit_PaperArgonaut
 - [ ] Fish_Pit_ClockworkSnail
-- [ ] Fish_Pit_WatchSnail
+- [x] Fish_Pit_WatchSnail (redesigned)
 - [ ] Fish_Pit_PlugSnail
 - [ ] Fish_Pit_FootlightSnail
 - [ ] Fish_Pit_HourglassSnail
@@ -627,7 +627,7 @@ Done: 24 of 627.
 - [ ] Fish_Pit_KeelShark
 - [x] Fish_Pit_BrineShark (redesigned)
 - [ ] Fish_Pit_PennyShark
-- [ ] Fish_Pit_NightPorter
+- [x] Fish_Pit_NightPorter (redesigned)
 - [ ] Fish_Pit_ScaldShark
 - [ ] Fish_Pit_Understudy
 - [ ] Fish_Pit_RatchetShark
@@ -686,7 +686,7 @@ Done: 24 of 627.
 - [ ] Fish_Pit_CloudWhale
 - [ ] Fish_Pit_GhostWhale
 - [ ] Fish_Pit_BlueWhale
-- [ ] Fish_Pit_UnclaimedWhale
+- [x] Fish_Pit_UnclaimedWhale (redesigned)
 - [ ] Fish_Pit_Diva
 - [ ] Fish_Pit_CalliopeWhale
 - [ ] Fish_Pit_NightMail

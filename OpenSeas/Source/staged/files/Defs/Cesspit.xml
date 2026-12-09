@@ -1001,8 +1001,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>the whale blew at dawn</label>
-        <description>The whale that nobody ever came for came up in the crystal water at dawn and blew, a great white plume with the sun in it. Somebody came for it in the end. It lives here now.</description>
+        <label>the walrus bellowed at dawn</label>
+        <description>The walrus that nobody ever came for hauled out of the crystal water at dawn and bellowed, a great roar with the sun on its tusks. Somebody came for it in the end. It lives here now.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -9081,8 +9081,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Tagfish</defName>
-    <label>tagfish</label>
-    <description>A small fish the brown of a paper luggage tag, with dark spots on it like punched holes, that nibbles the string off the tags in the lost property office by day. Things that lose their tags there are lost for good.\n\nFound nowhere but the cesspit. Dry and a little papery; better in a sauce. Found nowhere but the lost property office, below the unbottom.</description>
+    <label>tag hopper</label>
+    <description>A sand hopper no longer than a thumb, curled and see-through and the brown of a paper luggage tag, with dark rings on it like punched holes, that comes in swarms over the lost property office's shelves by day and nibbles the string off the tags. Things that lose their tags there are lost for good. Startle one and the whole swarm springs away at once in every direction, like a handful of thrown rice.\n\nFound nowhere but the cesspit. Dry and a little papery; better in a sauce, a handful at a time. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tagfish</texPath>
     </graphicData>
@@ -9093,8 +9093,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SockEel</defName>
-    <label>odd-sock eel</label>
-    <description>A long eel banded in bright stripes like a sock, that lives coiled in the heaps of odd socks in the lost property office by day. There is always exactly one of each.\n\nFound nowhere but the cesspit. Soft, sweet and clean, whatever it lives in. Found nowhere but the lost property office, below the unbottom.</description>
+    <label>odd-sock nudibranch</label>
+    <description>A nudibranch, a sea slug as long as a hand, banded in bright stripes like a sock, red and yellow and blue, with a crest of soft little fingers all down its back, that lives in the heaps of odd socks in the lost property office by day and is very hard to tell from them. There is always exactly one of each. It eats the little stinging things that grow on old wool and keeps their stings for its own, in the fingers on its back: brush against one and it stings.\n\nFound nowhere but the cesspit. Soft, sweet and clean, whatever it lives in, once the fingers are off. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SockEel</texPath>
     </graphicData>
@@ -9105,8 +9105,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ClerkCrab</defName>
-    <label>clerk crab</label>
-    <description>A neat grey crab that walks up and down the lost property office's long counter by day, very slowly, tapping things with one claw as if checking them off a list. If you wait by it long enough, it takes down what you have lost, and punches you a claim ticket.\n\nFound nowhere but the cesspit. Sweet and orderly; the meat comes out of the shell in neat pieces. Found nowhere but the lost property office, below the unbottom.</description>
+    <label>clerk shrimp</label>
+    <description>A pistol shrimp, neat and grey, with one small claw and one great one nearly as big as the rest of it, that walks up and down the lost property office's long counter by day, very slowly, tapping things with the small claw as if checking them off a list. If you wait by it long enough, it takes down what you have lost, and punches you a claim ticket with a snap of the great claw, a crack like a pistol shot that leaves a neat round hole. Grab one and the snap goes off in your hand, and you will not hold on.\n\nFound nowhere but the cesspit. Sweet and orderly; the meat comes out of the shell in neat pieces. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClerkCrab</texPath>
     </graphicData>
@@ -9117,8 +9117,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MothJelly</defName>
-    <label>moth jelly</label>
-    <description>A dusty grey jelly that drifts up the lost property office's shelves at night and eats the lost woollens, so that in the morning every scarf and glove has a hole in it the shape of a jelly.\n\nFound nowhere but the cesspit. Crisp, cold, and faintly of wool. Found nowhere but the lost property office, below the unbottom.</description>
+    <label>moth sea butterfly</label>
+    <description>A sea butterfly: a snail no bigger than a fingernail that has given up its shell and grown two wings out of its foot, and flies through the water with them. These are dusty grey, like moths, and at night they flutter up the lost property office's shelves in clouds and eat the lost woollens, so that in the morning every scarf and glove has a hole in it the shape of a pair of little wings. They flutter away from a diver's lamp.\n\nFound nowhere but the cesspit. Crisp, and faintly of wool. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MothJelly</texPath>
     </graphicData>
@@ -9130,7 +9130,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightPorter</defName>
     <label>night porter</label>
-    <description>A dark shark marked with pale lines down its sides like the braid on a uniform, that keeps the lost property office at night, after closing, and takes anything it finds there that has not been claimed, and files it away. Divers have not been claimed. It hunts divers.\n\nFound nowhere but the cesspit. Firm and dark; it has eaten a great many umbrellas. Found nowhere but the lost property office, below the unbottom.</description>
+    <description>A big triggerfish, deep-bodied and dark as a uniform, with pale lines down its sides like braid and teeth like a beak, that keeps the lost property office at night, after closing. Triggerfish keep house: they move stones about and see off whatever comes into their patch, divers too, and this one goes round and takes anything it finds that has not been claimed, and files it away. Divers have not been claimed. What it bites, it hangs on to.\n\nFound nowhere but the cesspit. Firm and dark; it has eaten a great many umbrellas. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightPorter</texPath>
     </graphicData>
@@ -9141,8 +9141,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WatchSnail</defName>
-    <label>pocket-watch snail</label>
-    <description>A snail with a round, brass-coloured shell that shines like the case of a pocket watch, that creeps along the lost property office's shelves at night. If you hold one to your ear it ticks, slowly, and nobody has ever found out what it is counting down to.\n\nFound nowhere but the cesspit. Rich and garlicky; the shell polishes up beautifully. Found nowhere but the lost property office, below the unbottom.</description>
+    <label>pocket-watch scallop</label>
+    <description>A scallop with a round shell the colour of brass that shines like the case of a pocket watch, and a row of little blue eyes along the edge where it opens, that swims about the lost property office's shelves at night by clapping its shell open and shut. If you hold one to your ear it ticks, slowly, and nobody has ever found out what it is counting down to. Struck, it snaps shut like a watch case and stays shut.\n\nFound nowhere but the cesspit. Rich and sweet; the shell polishes up beautifully. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WatchSnail</texPath>
     </graphicData>
@@ -9153,8 +9153,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UnclaimedWhale</defName>
-    <label>unclaimed whale</label>
-    <description>A vast grey whale with a pale patch on its back like an old luggage label, very rarely found lying on the lost property office's bottom shelf, which runs for miles, waiting. It has been there longer than anything else in the place. Nobody has ever come for it. (A claim ticket for something not lost yet, held out in front of it, would do.)\n\nFound nowhere but the cesspit. Rich, dark and endless; there is enough of it for a town. Found nowhere but the lost property office, very rarely, below the unbottom.</description>
+    <label>unclaimed walrus</label>
+    <description>A walrus, a vast grey one, whiskered and tusked and wrinkled, with a pale patch on its back like an old luggage label, very rarely found lying on the lost property office's bottom shelf, which runs for miles, the way walruses lie on a beach, waiting. It has been there longer than anything else in the place. Nobody has ever come for it. (A claim ticket for something not lost yet, held out in front of it, would do.)\n\nFound nowhere but the cesspit. Rich, dark and endless; there is enough of it for a town. Found nowhere but the lost property office, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UnclaimedWhale</texPath>
     </graphicData>
@@ -14513,11 +14513,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
-  <!-- round 631: a claim ticket from the clerk crab (PitLost) -->
+  <!-- round 631: a claim ticket from the clerk shrimp (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitClaimTicket</defName>
     <label>claim ticket</label>
-    <description>A stiff little card ticket, buff-coloured, punched with a hole and stamped with a number, given by the clerk crab of the lost property office to a diver who reported something lost. On the back, in no language, is what for.\n\nThe shelves have to be told, which takes time. Brought down to the lost property office on another dive and held out at the shelves, it is claimed, and the stub is left.</description>
+    <description>A stiff little card ticket, buff-coloured, punched with a hole and stamped with a number, given by the clerk shrimp of the lost property office to a diver who reported something lost. On the back, in no language, is what for.\n\nThe shelves have to be told, which takes time. Brought down to the lost property office on another dive and held out at the shelves, it is claimed, and the stub is left.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitClaimTicket</texPath>

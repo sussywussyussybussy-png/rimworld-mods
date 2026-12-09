@@ -9,8 +9,8 @@
 //    name on it, in a hand they half know, and their childhood (the backstory's title). They are very glad (+10 for ten
 //    days) and a letter tells it. They bring it home (OS_PitLostThing, CompLostThing remembers whose and what), and it
 //    is a pretty thing to have about (Beauty).
-//  - THE CLERK CRAB AND THE CLAIM TICKET (round 631, Report, Claim). A diver who stays close to the clerk crab (within
-//    two steps) for six looks has reported something lost, and the crab punches them a claim ticket (OS_PitClaimTicket,
+//  - THE CLERK SHRIMP AND THE CLAIM TICKET (round 631, Report, Claim). A diver who stays close to the clerk shrimp (within
+//    two steps) for six looks has reported something lost, and the shrimp punches them a claim ticket (OS_PitClaimTicket,
 //    CompClaimTicket: its number, and what it is for). Once a dive. What they report is a colonist who has died, if the
 //    colony has lost any (the one longest gone first, each only once: PitLog.reported); otherwise "something not lost
 //    yet". The ticket is no good on the dive it was punched (the shelves have not been told). Brought down to the lost
@@ -37,11 +37,11 @@
 //    hung up and every diner given a numbered stub, the way the lost property office would do it. The review is a
 //    quarter of a star better ("coats checked properly"), and diners tip a little more on the way out, when they get
 //    their coats back and find them exactly as they left them.
-//  - THE UNCLAIMED WHALE, CLAIMED (round 636, Whale, Dawn). Nobody has ever come for it. A diver who holds out a claim
-//    ticket for "something not lost yet" within three steps of the unclaimed whale (the rare visitor; the ticket may be
-//    one punched this very dive: the whale is not on the shelves, and needs no telling) has claimed it. It gets up off
+//  - THE UNCLAIMED WALRUS, CLAIMED (round 636, Whale, Dawn). Nobody has ever come for it. A diver who holds out a claim
+//    ticket for "something not lost yet" within three steps of the unclaimed walrus (the rare visitor; the ticket may be
+//    one punched this very dive: the walrus is not on the shelves, and needs no telling) has claimed it. It gets up off
 //    the bottom shelf, looks at them, and swims up the hole ahead of the party, and is gone from the layer. From then on
-//    (PitLog.whale) it lives in the crystal water of the cesspit's beach: at dawn it comes up and blows, and everybody
+//    (PitLog.whale) it lives in the crystal water of the cesspit's beach: at dawn it hauls out and bellows, and everybody
 //    awake within twenty steps of the water is glad to see it (+3); and about one dawn in three it has brought something
 //    up from the lost property office's shelves, tag and all, and leaves it at the water's edge.
 //  - LEFT BEHIND (round 637, LeftBehind; from the sushi bar's review). Now and then a visiting diner gets up from a
@@ -79,7 +79,7 @@ namespace OpenSeas
         static readonly string[] Where = { "overboard", "on a beach", "in the bath", "off a pier", "in a storm", "through a hole in a pocket", "down a well", "on purpose, and regretted" };
         static readonly string[] Toys = { "tin soldier", "blue marble", "rag rabbit with one ear", "wooden whistle", "drawing of a horse", "kite with no string", "spinning top", "little knife with a bone handle", "shell with a hole in it", "glass button", "lucky stone", "picture book with the last page gone" };
 
-        public const string TicketDef = "OS_PitClaimTicket", Clerk = "Fish_Pit_ClerkCrab";
+        public const string TicketDef = "OS_PitClaimTicket", Clerk = "Fish_Pit_ClerkCrab";     // the clerk shrimp (redesign 4)
         public const int Reporting = 6;
         static readonly Dictionary<int, int> reporting = new Dictionary<int, int>();     // diver -> looks at the clerk (not saved)
 
@@ -90,9 +90,9 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             try { Report(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the clerk crab: " + e, 81224021); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the clerk shrimp: " + e, 81224021); }
             try { ClaimWhale(map); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the unclaimed whale: " + e, 81224028); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the unclaimed walrus: " + e, 81224028); }
             try { Claim(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a claim ticket: " + e, 81224022); }
             try { Porter(map, mem); Returned(map); }
@@ -134,7 +134,7 @@ namespace OpenSeas
 
         static string Tag() { return "Lost " + Where.RandomElement() + " by " + Owners.RandomElement() + ", " + Rand.RangeInclusive(3, 400) + " years ago. Unclaimed."; }
 
-        // something off the shelves (round 636: shared with the whale)
+        // something off the shelves (round 636: shared with the walrus)
         static Thing Gift()
         {
             Thing t = null;
@@ -149,9 +149,9 @@ namespace OpenSeas
             return t;
         }
 
-        public const string Whale = "Fish_Pit_UnclaimedWhale";
+        public const string Whale = "Fish_Pit_UnclaimedWhale";     // the unclaimed walrus (redesign 4)
 
-        // a "not lost yet" ticket held out by the unclaimed whale (round 636)
+        // a "not lost yet" ticket held out by the unclaimed walrus (round 636; a whale until redesign 4)
         static void ClaimWhale(Map map)
         {
             PitLog log = PitLog.Get;
@@ -175,16 +175,16 @@ namespace OpenSeas
                 if (stub != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(stub), p.Position, map, ThingPlaceMode.Near);
                 FleckMaker.WaterSplash(whale.DrawPos, map, 4f, 6f);
                 whale.Destroy(DestroyMode.Vanish);
-                Find.LetterStack.ReceiveLetter("Claimed: the unclaimed whale",
-                    p.LabelShort + " held out claim ticket number " + ct.number + ", for \"something not lost yet\", in front of the unclaimed whale, not quite meaning to.\n\n"
-                    + "The whale looked at the ticket for a long time. Then it got up off the bottom shelf, where it had lain longer than anything else in the place, and looked at " + p.LabelShort + ", and swam away up the hole, slowly, ahead of the party, and was gone.\n\n"
+                Find.LetterStack.ReceiveLetter("Claimed: the unclaimed walrus",
+                    p.LabelShort + " held out claim ticket number " + ct.number + ", for \"something not lost yet\", in front of the unclaimed walrus, not quite meaning to.\n\n"
+                    + "The walrus looked at the ticket for a long time. Then it got up off the bottom shelf, where it had lain longer than anything else in the place, and looked at " + p.LabelShort + ", and swam away up the hole, slowly, ahead of the party, and was gone.\n\n"
                     + "Nobody had ever come for it. It lives in the crystal water of the cesspit's beach now. Look for it at dawn.",
                     LetterDefOf.PositiveEvent, new LookTargets(p));
                 return;
             }
         }
 
-        // hourly from PitBottles: the claimed whale at dawn, in the crystal water (round 636)
+        // hourly from PitBottles: the claimed walrus at dawn, in the crystal water (round 636)
         public static void Dawn()
         {
             PitLog log = PitLog.Get;
@@ -193,7 +193,7 @@ namespace OpenSeas
             IntVec3 c;
             if (!CellFinder.TryFindRandomCell(m, x => CesspitFish.IsCrystal(x, m), out c)) return;
             FleckMaker.WaterSplash(c.ToVector3Shifted(), m, 5f, 8f);
-            MoteMaker.ThrowText(c.ToVector3Shifted(), m, "the whale blows", 4f);
+            MoteMaker.ThrowText(c.ToVector3Shifted(), m, "the walrus bellows", 4f);
             foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
                 if (p.Awake() && p.Position.InHorDistOf(c, 20f)) PitThoughts.Give(p, "OS_PitThought_WhaleBlew");
             if (!Rand.Chance(0.33f)) return;
@@ -201,7 +201,7 @@ namespace OpenSeas
             IntVec3 edge;
             if (!CellFinder.TryFindRandomCellNear(c, m, 12, x => x.Standable(m) && !CesspitFish.IsCrystal(x, m), out edge)) return;
             if (GenPlace.TryPlaceThing(t, edge, m, ThingPlaceMode.Near))
-                Messages.Message("The unclaimed whale came up at dawn in the crystal water and blew, and left " + t.LabelNoCount + " at the water's edge: something from the lost property office's shelves, tag and all (\"" + Tag() + "\"). It seems to think the colony should have it.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The unclaimed walrus hauled out of the crystal water at dawn and bellowed, and left " + t.LabelNoCount + " at the water's edge: something from the lost property office's shelves, tag and all (\"" + Tag() + "\"). It seems to think the colony should have it.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Old(Predicate<ThingDef> ok)
@@ -218,7 +218,7 @@ namespace OpenSeas
             return t;
         }
 
-        public const string NightPorter = "Fish_Pit_NightPorter";
+        public const string NightPorter = "Fish_Pit_NightPorter";     // a triggerfish since redesign 4 (a shark before)
         public const int FiledPerNight = 20, FiledMax = 40;
 
         // three in the night: the porter files what is left on the floor (round 632)
@@ -480,7 +480,7 @@ namespace OpenSeas
 
         public static float CoatTip(Building_SushiBar bar) { return Stub(bar) ? 0.05f : 0f; }
 
-        // a diver who waits by the clerk crab reports something lost (round 631)
+        // a diver who waits by the clerk shrimp reports something lost (round 631)
         static void Report(Map map, PitMapMemory mem)
         {
             if (mem.reported) return;
@@ -519,8 +519,8 @@ namespace OpenSeas
                 if (dead != null && log != null) log.reported.Add(dead.thingIDNumber);
                 GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 Find.LetterStack.ReceiveLetter("Reported lost",
-                    "The clerk crab came along the counter, very slowly, and stopped in front of " + p.LabelShort + ", and waited, the way clerks wait, until " + p.LabelShort + " found themselves saying what they had lost.\n\n"
-                    + (dead != null ? "They said: " + dead.LabelShort + ". The crab wrote it down in no language, as if it were the most ordinary thing in the world." : "They could not think of anything. The crab wrote something down anyway: \"something not lost yet\".")
+                    "The clerk shrimp came along the counter, very slowly, and stopped in front of " + p.LabelShort + ", and waited, the way clerks wait, until " + p.LabelShort + " found themselves saying what they had lost.\n\n"
+                    + (dead != null ? "They said: " + dead.LabelShort + ". The shrimp wrote it down in no language, as if it were the most ordinary thing in the world." : "They could not think of anything. The shrimp wrote something down anyway: \"something not lost yet\".")
                     + "\n\nIt punched them a claim ticket, number " + (ct != null ? ct.number : 0) + ". The shelves have to be told, which takes time: the ticket can be claimed at the shelves of the lost property office on another dive, not this one. Keep it safe.",
                     LetterDefOf.NeutralEvent, new LookTargets(t));
                 return;
@@ -678,7 +678,7 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other) { return false; }
     }
 
-    // a claim ticket from the clerk crab (round 631)
+    // a claim ticket from the clerk shrimp (round 631)
     public class CompProperties_ClaimTicket : CompProperties { public CompProperties_ClaimTicket() { compClass = typeof(CompClaimTicket); } }
 
     public class CompClaimTicket : ThingComp

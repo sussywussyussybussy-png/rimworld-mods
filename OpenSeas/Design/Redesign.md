@@ -75,16 +75,22 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - sawfish: brine sawfish (salt cathedral)
 - pyrosome: censer pyrosome (salt cathedral)
 - sand dollar: rose window sand dollar (salt cathedral)
+- amphipod: tag hopper (lost property)
+- nudibranch: odd-sock nudibranch (lost property)
+- pistol shrimp: clerk shrimp (lost property)
+- sea butterfly: moth sea butterfly (lost property)
+- triggerfish: night porter (lost property)
+- scallop: pocket-watch scallop (lost property)
+- walrus: unclaimed walrus (lost property)
 
-Fresh kinds still to use (each once to begin with): brittle star, sea lily, sea
-pen, sea squirt, sponge, anemone, coral polyp, comb jelly (as a chain), sea butterfly, nudibranch, limpet, abalone, scallop, giant clam, mussel, oyster, argonaut, pistol
-shrimp, cleaner shrimp, hermit crab (as a kind, not a crab), coconut crab, decorator crab, copepod, sea firefly
-(ostracod), amphipod, barnacle, goose barnacle, feather duster worm, fireworm, peanut worm, arrow worm,
-flatworm, lancelet, hagfish, sturgeon, paddlefish, lungfish, pipefish, sea moth, frogfish, batfish, flying
-fish, mudskipper, pufferfish, boxfish, porcupinefish, triggerfish, guitarfish, electric ray (one), stingray
-(one), wobbegong (one shark kind), walrus, sea lion, manatee, narwhal, porpoise, penguin, cormorant, marine iguana,
-sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly), tardigrade (sparingly),
-mantis shrimp (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
+Fresh kinds still to use (each once to begin with): brittle star, sea lily, sea pen, sea squirt, sponge, anemone,
+coral polyp, comb jelly (as a chain), limpet, abalone, giant clam, mussel, oyster, argonaut, cleaner shrimp, hermit
+crab (as a kind, not a crab), coconut crab, decorator crab, copepod, sea firefly (ostracod), barnacle, goose barnacle,
+feather duster worm, fireworm, peanut worm, arrow worm, flatworm, lancelet, hagfish, sturgeon, paddlefish, lungfish,
+pipefish, sea moth, frogfish, batfish, flying fish, mudskipper, pufferfish, boxfish, porcupinefish, guitarfish,
+electric ray (one), stingray (one), wobbegong (one shark kind), sea lion, manatee, narwhal, porpoise, penguin,
+cormorant, marine iguana, sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly),
+tardigrade (sparingly), mantis shrimp (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
 
 ## The floors
 
@@ -96,7 +102,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 
 - [x] **the fallen stars** (redesign 2, 9 Dec): comet urchin, sea angel (kept: already its own animal), meteor chiton, star siphonophore, nebula ribbon worm (the hunter), constellation basket star
 - [x] **the salt cathedral** (redesign 3, 9 Dec): saltfin (kept: already its own fish), halite horseshoe, salt sea hare, pillar seahorse, brine sawfish (the hunter), censer pyrosome, rose window sand dollar (the rare one)
-- [ ] **the lost property office** (Lost): Tagfish (tagfish), SockEel (odd-sock eel), ClerkCrab (clerk crab), MothJelly (moth jelly), NightPorter (night porter), WatchSnail (pocket-watch snail), UnclaimedWhale (unclaimed whale)
+- [x] **the lost property office** (redesign 4, 9 Dec): tag hopper, odd-sock nudibranch, clerk shrimp (a pistol shrimp), moth sea butterfly, night porter (a triggerfish; the hunter), pocket-watch scallop, unclaimed walrus (the rare one; claimed, it bellows at dawn instead of blowing)
 - [ ] **the drowned bathhouse** (Bath): Soapfish (soapfish), LoofahCrab (loofah crab), TowelRay (towel ray), SteamEel (steam eel), ScaldShark (scald shark), PlugSnail (plug snail), BathMatron (bath matron)
 - [ ] **the drowned clockworks** (Clock): Cogfish (cogfish), TickCrab (tick crab), PendulumRay (pendulum ray), CuckooEel (cuckoo eel), RatchetShark (ratchet shark), HourglassSnail (hourglass snail), Grandfather (grandfather)
 - [ ] **the drowned observatory** (Stars): Lensfish (lensfish), OrreryCrab (orrery crab), ChartRay (chart ray), CometEel (comet eel), EclipseShark (eclipse shark), MoonSnail (moon snail), Astronomer (astronomer)
