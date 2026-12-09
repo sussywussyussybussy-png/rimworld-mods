@@ -386,6 +386,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - spider monkey (a gripping-tailed monkey): tiller spider monkey (canal)
 - shoebill (a huge clog-billed stork): paddle shoebill (canal)
 - iguanodon (a thumb-spiked plant-eating dinosaur): painted iguanodon (canal)
+- hawfinch (a big-beaked finch): grit hawfinch (loft)
+- eider (a sea duck; the cornet goose and the swan are the other waterfowl, different bodies): down eider (loft)
+- ring-tailed lemur (the sleepwalker sifaka is the other lemur, a different body): ring-tailed lemur (loft)
+- loon (great northern diver): cooing loon (loft)
+- pika (a tailless rabbit cousin): basket pika (loft)
+- pine marten (a tree-climbing mustelid; the roller stoat is a weasel, a different body): peregrine pine marten (loft)
+- dodo (the great flightless pigeon of the old world): homing dodo (loft)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -458,7 +465,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned ropewalk** (redesign 45): hemp prairie dog (Alarm), twine opossum (Shy), oakum ovenbird (ShellUp), hawser muskox (Mend), knot raven (Curious), ropemaker python (Grip), bell triceratops (rare)
 - [x] **the drowned apiary** (redesign 46): comb hamerkop (Curious), smoke chimney swift (Ink), propolis honey possum (Shy), drone hummingbird (Dazzle), swarm budgerigar (Alarm), queen honey buzzard (Venom: the hive's stings), hive mammoth (rare)
 - [x] **the drowned canal lock** (redesign 47): windlass bilby (Shy), sluice dipper (Alarm), puddle flamingo (Mend), legger stick insect (Dazzle), tiller spider monkey (Curious), paddle shoebill (Grip), painted iguanodon (rare)
-- [ ] **the drowned pigeon loft** (Loft): GritCrab (grit crab), DownJelly (down jelly), RingSnail (ring snail), CooingEel (cooing eel), BasketCuttle (basket cuttle), PeregrineShark (peregrine shark), HomingWhale (homing whale)
+- [x] **the drowned pigeon loft** (redesign 48): grit hawfinch (Curious), down eider (Mend), ring-tailed lemur (Ink), cooing loon (Alarm), basket pika (Shy), peregrine pine marten (Grip), homing dodo (rare). The loft's features from round 1115 on (the basket, the hunt, the dodo) are not written yet; write them for these kinds.
 
 Floors already mixed (fewer than 5 of the old classes), checked last for single look-alikes:
 

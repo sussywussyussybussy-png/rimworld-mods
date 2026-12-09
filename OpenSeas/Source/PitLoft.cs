@@ -3,28 +3,29 @@
 // for the train, the race book on its nail, the racing clock in its wooden case on the shelf, a floor of scraped loft
 // boards (OS_PitLoftBoards), and at the loft (OS_PitFeature_Dovecote) sixteen racing pigeons that were sent off to a
 // race and never came home, each with its ring number and its fancier's name in the race book, and the clock still
-// set for them. By day grit crabs, down jellies and ring snails; at night cooing eels, basket cuttles, and the
-// peregrine shark, which hunts. Very rarely the homing whale.
+// set for them. By day grit hawfinches, down eiders and ring-tailed lemurs; at night cooing loons, basket pikas, and the
+// peregrine pine marten, which hunts. Very rarely the homing dodo.
+// Redesign 48 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - CLOCKED IN (round 1110). A diver who stands at the loft (within Reach) ClockLooks looks, once a dive each
 //    (birdClockedBy), finds one of Birds in the race book, one the colony has not clocked in yet if any
 //    (PitLog.birdsHome), and the bird is on the landing board at last, come home: they take the rubber off its leg and
 //    put it in the racing clock and turn the key, and the clock strikes the time, late as it is. ClockJoy recreation
 //    and OS_PitThought_ClockedIn (+3). The first bird the colony ever clocks in, every bird in the loft coos at once, as
 //    if the whole loft had come home. ErrorOnce 81224368 (the tick hook in PitHunt).
-//  - Quick at the corn (round 1111). By day a diver who comes within GritReach of a grit crab, once a dive each
-//    (grittedBy), watches it sort the grit pan, quick and neat, a piece at a time, the way the birds peck at the corn
+//  - Quick at the corn (round 1111). By day a diver who comes within GritReach of a grit hawfinch, once a dive each
+//    (grittedBy), watches it sort the grit pan with its great beak, quick and neat, a piece at a time, the way the birds peck at the corn
 //    and never miss a grain, and goes away with the knack of it: OS_PitPecking for a good while (EatingSpeed +0.3, in
 //    the hediff), so their meals are done quicker and they are back to work. ErrorOnce 81224369.
-//  - Soft as down (round 1112). By day a diver who comes within DownReach of a down jelly, once a dive each
-//    (featheredBy), is brushed all over by it, soft and warm as the breast of a bird in its nest box, and the ache goes
+//  - Soft as down (round 1112). By day a diver who comes within DownReach of a down eider, once a dive each
+//    (featheredBy), is brushed all over by its down, soft and warm as the breast of a bird in its nest box, and the ache goes
 //    out of them; and for a good while they sleep the way the birds do in the loft at night, heads under their wings:
 //    OS_PitSoftAsDown (RestRateMultiplier +0.2, in the hediff). ErrorOnce 81224370.
-//  - A fancier's hands (round 1113). By day a diver who comes within RingReach of a ring snail, once a dive each
+//  - A fancier's hands (round 1113). By day a diver who comes within RingReach of a ring-tailed lemur, once a dive each
 //    (ringedBy), finds it on the landing board and picks it up the way a fancier picks up a bird to ring it, both hands
 //    round it, gentle and sure, its weight just so, and their hands remember: OS_PitFanciersHands for a good while
 //    (TameAnimalChance +0.15 and TrainAnimalChance +0.15, in the hediff), and animals take to them. ErrorOnce 81224371.
-//  - Called home (round 1114). At night a diver who comes within CooReach of a cooing eel, once a dive each (cooedBy),
-//    hears its call, low and soft, the call the birds make in the loft at dusk to bring the stragglers in, and it calls
+//  - Called home (round 1114). At night a diver who comes within CooReach of a cooing loon, once a dive each (cooedBy),
+//    hears its call, low and soft and long, the call the birds make in the loft at dusk to bring the stragglers in, and it calls
 //    them home too: they think of home and the people in it. CooJoy recreation and OS_PitThought_CalledHome (+3, two
 //    days). And everyone else on the layer within CooCarry of them hears it too, faintly, and has the thought as well.
 //    (No stat: the stragglers' call is for the heart.) ErrorOnce 81224372.
@@ -127,7 +128,7 @@ namespace OpenSeas
                 mem.grittedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*peck, peck, peck*", 4f);
-                Messages.Message(p.LabelShort + " crouched by a grit crab at the grit pans of the drowned pigeon loft and watched it sort the grit, quick and neat, a piece at a time, the way the birds peck at the corn and never miss a grain. " + p.LabelShort + " has the knack of it now, and for a good while their meals will be done quicker: quick at the corn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " crouched by a grit hawfinch at the grit pans of the drowned pigeon loft and watched it sort the grit with its great beak, quick and neat, a piece at a time, the way the birds peck at the corn and never miss a grain. " + p.LabelShort + " has the knack of it now, and for a good while their meals will be done quicker: quick at the corn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -147,7 +148,7 @@ namespace OpenSeas
                 mem.featheredBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(j.DrawPos, map, "*soft as down*", 4f);
-                Messages.Message("A down jelly drifted against " + p.LabelShort + " by the nest boxes of the drowned pigeon loft and brushed them all over, soft and warm as the breast of a bird sitting its eggs, and the ache went out of their shoulders. For a good while " + p.LabelShort + " will sleep the way the birds do in the loft at night, heads under their wings, and wake rested sooner.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A down eider settled against " + p.LabelShort + " by the nest boxes of the drowned pigeon loft and brushed them all over with its down, soft and warm as the breast of a bird sitting its eggs, and the ache went out of their shoulders. For a good while " + p.LabelShort + " will sleep the way the birds do in the loft at night, heads under their wings, and wake rested sooner.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -167,7 +168,7 @@ namespace OpenSeas
                 mem.ringedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*gently, gently*", 4f);
-                Messages.Message(p.LabelShort + " found a ring snail on the landing board of the drowned pigeon loft and picked it up the way a fancier picks up a bird to ring it, both hands round it, gentle and sure, its weight just so, and turned it to the light to read the number on its shell, and set it down again. Their hands remember it, and for a good while animals will take to " + p.LabelShort + ": a fancier's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " found a ring-tailed lemur sunning itself on the landing board of the drowned pigeon loft and picked it up the way a fancier picks up a bird to ring it, both hands round it, gentle and sure, its weight just so, and turned its ringed tail to the light as if to read a number on it, and set it down again. Their hands remember it, and for a good while animals will take to " + p.LabelShort + ": a fancier's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -192,8 +193,8 @@ namespace OpenSeas
                     PitThoughts.Give(o, "OS_PitThought_CalledHome");
                     others.Add(o.LabelShort);
                 }
-                MoteMaker.ThrowText(e.DrawPos, map, "*coo-roo, coo-roo*", 5f);
-                Messages.Message(p.LabelShort + " heard a cooing eel call in the dark of the drowned pigeon loft, low and soft, coo-roo, coo-roo, the call the birds make in the loft at dusk to bring the stragglers in, and it called " + p.LabelShort + " home too: they stood still and thought of home, and the people in it." + (others.Count > 0 ? " " + others.ToCommaList(true) + " heard it too, faintly, and thought the same." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(e.DrawPos, map, "*ooo-ooo-ooOOO*", 5f);
+                Messages.Message(p.LabelShort + " heard a cooing loon call in the dark of the drowned pigeon loft, low and soft and long, rising and falling, the call the birds make in the loft at dusk to bring the stragglers in, and it called " + p.LabelShort + " home too: they stood still and thought of home, and the people in it." + (others.Count > 0 ? " " + others.ToCommaList(true) + " heard it too, faintly, and thought the same." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

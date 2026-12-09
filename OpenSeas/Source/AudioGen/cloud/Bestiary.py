@@ -8654,3 +8654,171 @@ def painted_iguanodon(p, side):
             p.part([(s * 0.22, 0.2), (s * 0.3, 0.24), (s * 0.22, 0.24)], spike, rim=0.008)
             p.eye(s * 0.05, 0.42, 0.012, C('1a1a1a'))
 make('Fish_Pit_PaintedWhale', painted_iguanodon, 0.65)
+
+# ------------------------------------------------------------------ redesign 48 (9 Dec): the drowned pigeon loft
+def grit_hawfinch(p, side):
+    # a hawfinch: chunky and short-tailed, cinnamon and russet, a grey nape, a black bib, white bars on blue-black wings,
+    # and a huge steel-grey cone of a beak; pink stubs; a few grains of grit
+    cinna, grey, black, white, beak, grit = C('c08050'), C('9a9aa0'), C('1e1e24'), C('f0f0ec'), C('8a96a4'), C('b0a080')
+    if side:
+        for x in (0.3, 0.34, 0.38): p.dot(x, 0.12, 0.01, grit)
+        p.part([(-0.1, 0.0), (-0.2, 0.0), (-0.2, 0.05), (-0.1, 0.05)], C('6a4a30'), rim=0.01)
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.09)], C('d8a8a0'), (0.015, 0.03))
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.12 - e, 0.08 - e, -0.1, 60), lambda e: ell(0.1, -0.04, 0.07 - e, 0.065 - e)], cinna)
+        p.part(ell(-0.04, 0.0, 0.09, 0.05, -0.1), black, lambda d, p: p.line([(-0.1, 0.0), (0.02, -0.01)], white, 5, d), rim=0.01)
+        p.part(ell(0.06, -0.08, 0.05, 0.03, -0.3), grey, rim=0.008)
+        p.part([(0.15, -0.06), (0.24, -0.03), (0.15, 0.02)], beak, rim=0.008)
+        p.dot(0.15, 0.03, 0.015, black)
+        p.eye(0.12, -0.05, 0.009, C('1a1a1a'))
+    else:
+        p.part([(-0.03, -0.1), (0, -0.18), (0.03, -0.1)], C('6a4a30'), rim=0.01)
+        for s in (-1, 1): p.part(ell(s * 0.06, -0.02, 0.04, 0.09, s * 0.1), black, lambda d, p, s=s: p.line([(s * 0.06, -0.06), (s * 0.06, 0.02)], white, 4, d), rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.08 - e, 0.11 - e, 0, 60), lambda e: ell(0, 0.1, 0.07 - e, 0.065 - e)], cinna)
+        p.part(ell(0, 0.06, 0.05, 0.025), grey, rim=0.008)
+        p.part([(-0.04, 0.15), (0, 0.24), (0.04, 0.15)], beak, rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.04, 0.12, 0.009, C('1a1a1a'))
+make('Fish_Pit_GritCrab', grit_hawfinch, 0.35)
+
+def down_eider(p, side):
+    # an eider drake: a big heavy sea duck, white above and black below, a black cap, a pale green nape, a breast blushed
+    # rosy pink, a long sloping wedge of a bill; a few wisps of down; dark stubs
+    white, black, green, rosy, bill, down = C('f4f2ec'), C('1e1e22'), C('b8d8a0'), C('f0c8b8'), C('9aa088'), C('f8f4f0', 200)
+    if side:
+        stubs(p, [(-0.02, 0.16)], [(0.04, 0.15)], C('6a6a5a'), (0.03, 0.03))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.22 - e, 0.12 - e, 0, 60), lambda e: ell(0.18, -0.06, 0.075 - e, 0.07 - e)], white,
+               lambda d, p: [p.line([(-0.24, 0.1), (0.1, 0.12)], black, 16, d), p.line([(0.08, 0.02), (0.14, 0.06)], rosy, 10, d)])
+        p.part([(-0.22, 0.02), (-0.32, -0.02), (-0.3, 0.06)], black, rim=0.01)
+        p.part(ell(0.18, -0.1, 0.06, 0.025), black, rim=0.008)
+        p.part(ell(0.16, -0.02, 0.04, 0.025, 0.3), green, rim=0.008)
+        p.part([(0.24, -0.08), (0.34, -0.02), (0.3, 0.0), (0.22, -0.02)], bill, rim=0.008)
+        p.eye(0.21, -0.07, 0.009, C('1a1a1a'))
+    else:
+        p.part([(-0.06, -0.18), (0, -0.28), (0.06, -0.18)], black, rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.2 - e, 0, 60), lambda e: ell(0, 0.18, 0.07 - e, 0.07 - e)], white,
+               lambda d, p: [p.line([(-0.1, -0.12), (-0.1, 0.06)], black, 6, d), p.line([(0.1, -0.12), (0.1, 0.06)], black, 6, d)])
+        p.part(ell(0, 0.2, 0.04, 0.05), black, rim=0.008)
+        for s in (-1, 1): p.part(ell(s * 0.05, 0.14, 0.025, 0.03), green, rim=0.006)
+        p.part([(-0.035, 0.24), (-0.03, 0.34), (0.03, 0.34), (0.035, 0.24)], bill, rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.045, 0.2, 0.009, C('1a1a1a'))
+make('Fish_Pit_DownJelly', down_eider, 0.45)
+
+def ring_tailed_lemur(p, side):
+    # a ring-tailed lemur: cat-sized, soft grey, a white face with a black mask and pointed muzzle, great amber eyes, and
+    # a long tail held up in a curve, ringed black and white all the way; dark stubs
+    grey, white, black, eye = C('a0a0a4'), C('f4f2ee'), C('1e1e1e'), C('f0a020')
+    rings = lambda d, p, pts: [p.line(seg, black, 8, d) for seg in pts]
+    if side:
+        p.part(tube([(-0.14, 0.0), (-0.3, -0.06), (-0.4, -0.2), (-0.38, -0.36), (-0.3, -0.44)], [0.035, 0.035, 0.032, 0.03, 0.025]), white,
+               lambda d, p: rings(d, p, [[(-0.32, -0.1), (-0.26, -0.02)], [(-0.42, -0.16), (-0.34, -0.14)], [(-0.44, -0.26), (-0.36, -0.26)], [(-0.42, -0.36), (-0.34, -0.38)], [(-0.32, -0.46), (-0.28, -0.4)]]), rim=0.012)
+        stubs(p, [(-0.08, 0.14), (0.1, 0.12)], [(-0.02, 0.13), (0.16, 0.11)], black, (0.025, 0.05))
+        merged(p, [lambda e: ell(0.0, 0.02, 0.15 - e, 0.09 - e, -0.1, 60), lambda e: ell(0.17, -0.06, 0.06 - e, 0.06 - e)], grey)
+        p.part([(0.17, -0.1), (0.3, -0.06), (0.17, 0.0)], white, lambda d, p: p.line([(0.24, -0.05), (0.3, -0.06)], black, 4, d), rim=0.008)
+        p.part(ell(0.15, -0.12, 0.02, 0.025), grey, rim=0.006)
+        p.part(ell(0.2, -0.07, 0.025, 0.02), black, rim=0.004)
+        p.eye(0.2, -0.07, 0.013, eye)
+    else:
+        p.part(tube([(0, -0.14), (0.04, -0.3), (0.0, -0.46), (-0.06, -0.56)], [0.035, 0.035, 0.03, 0.025]), white,
+               lambda d, p: rings(d, p, [[(-0.03, -0.2), (0.05, -0.2)], [(-0.01, -0.3), (0.07, -0.3)], [(-0.04, -0.4), (0.04, -0.4)], [(-0.08, -0.5), (0.0, -0.5)]]), rim=0.012)
+        stubs(p, [(-0.1, -0.08), (0.1, -0.08), (-0.09, 0.08), (0.09, 0.08)], [], black, (0.04, 0.025))
+        merged(p, [lambda e: ell(0, -0.0, 0.09 - e, 0.15 - e, 0, 60), lambda e: ell(0, 0.18, 0.06 - e, 0.06 - e)], grey)
+        p.part([(-0.04, 0.2), (0, 0.3), (0.04, 0.2)], white, lambda d, p: p.line([(0, 0.26), (0, 0.3)], black, 4, d), rim=0.008)
+        for s in (-1, 1):
+            p.part(ell(s * 0.05, 0.16, 0.02, 0.025), grey, rim=0.006)
+            p.part(ell(s * 0.025, 0.21, 0.02, 0.018), black, rim=0.004)
+            p.eye(s * 0.025, 0.21, 0.011, eye)
+make('Fish_Pit_RingSnail', ring_tailed_lemur, 0.45)
+
+def cooing_loon(p, side):
+    # a loon (great northern diver): low-slung, a dagger bill, the back chequered black and white like a pigeon's wing,
+    # the head and neck glossy dark green with a striped collar, a red eye; dark stubs set far back
+    black, white, green, dark = C('1a1c1e'), C('f4f2ee'), C('1e3a30'), C('0e0e0e')
+    chequer = lambda xs, ys: (lambda d, p: [p.dot(x, y, 0.012, white, d) for x in xs for y in ys])
+    if side:
+        stubs(p, [(-0.16, 0.12)], [(-0.1, 0.11)], dark, (0.025, 0.03))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.24 - e, 0.09 - e, 0, 60), lambda e: tube([(0.16, 0.0), (0.22, -0.08), (0.24, -0.12)], [0.055 - e, 0.045 - e, 0.045 - e])], black,
+               chequer([-0.22, -0.16, -0.1, -0.04, 0.02, 0.08], [-0.02, 0.02]))
+        p.line([(-0.2, 0.1), (0.14, 0.1)], white, 6)
+        p.part(tube([(0.16, 0.0), (0.22, -0.08), (0.24, -0.12)], [0.05, 0.045, 0.045]), green,
+               lambda d, p: [p.line([(0.17, -0.04), (0.21, -0.06)], white, 2, d), p.line([(0.18, -0.02), (0.22, -0.04)], white, 2, d)], rim=0.01)
+        p.part(ell(0.26, -0.14, 0.06, 0.045), green, rim=0.01)
+        p.part([(0.3, -0.16), (0.44, -0.13), (0.3, -0.11)], dark, rim=0.006)
+        p.eye(0.28, -0.15, 0.01, C('d02020'))
+    else:
+        stubs(p, [(-0.06, -0.2), (0.06, -0.2)], [], dark, (0.03, 0.03))
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.24 - e, 0, 60), lambda e: tube([(0, 0.18), (0, 0.28)], [0.05 - e, 0.05 - e])], black,
+               chequer([-0.06, -0.02, 0.02, 0.06], [-0.18, -0.12, -0.06, 0.0, 0.06, 0.12]))
+        p.part(tube([(0, 0.18), (0, 0.28)], [0.045, 0.045]), green, lambda d, p: p.line([(-0.04, 0.22), (0.04, 0.22)], white, 2, d), rim=0.01)
+        p.part(ell(0, 0.32, 0.05, 0.06), green, rim=0.01)
+        p.part([(-0.015, 0.37), (0, 0.5), (0.015, 0.37)], dark, rim=0.006)
+        for s in (-1, 1): p.eye(s * 0.035, 0.33, 0.01, C('d02020'))
+make('Fish_Pit_CooingEel', cooing_loon, 0.5)
+
+def basket_pika(p, side):
+    # a pika: small and round, tailless, short round ears, a wicker-brown coat, its mouth full of hay; beside it a neat
+    # little heap of gathered hay and corn like a packed basket; short stubs
+    wicker, pale, dark, hay, corn = C('a8885a'), C('d8c8a8'), C('3a2a1a'), C('c8b060'), C('e8c040')
+    if side:
+        p.part(ell(-0.28, 0.08, 0.12, 0.07), hay, lambda d, p: [p.line([(x, 0.02), (x + 0.04, 0.12)], C('a08a40'), 2, d) for x in (-0.36, -0.3, -0.24)] + [p.dot(x, 0.04, 0.012, corn, d) for x in (-0.32, -0.22)], rim=0.012)
+        stubs(p, [(-0.04, 0.1), (0.08, 0.1)], [(0.0, 0.09)], dark, (0.02, 0.025))
+        merged(p, [lambda e: ell(0.0, 0.02, 0.13 - e, 0.09 - e, 0, 60), lambda e: ell(0.12, -0.02, 0.07 - e, 0.065 - e)], wicker,
+               lambda d, p: p.line([(-0.08, 0.08), (0.08, 0.08)], pale, 6, d))
+        p.part(ell(0.08, -0.1, 0.035, 0.035), wicker, lambda d, p: p.dot(0.08, -0.1, 0.015, pale, d), rim=0.01)
+        for a in (-0.3, 0.0, 0.3): p.line([(0.18, 0.0), (0.26, 0.0 + a * 0.1)], hay, 3)
+        p.eye(0.14, -0.04, 0.01, C('0a0a0a'))
+    else:
+        p.part(ell(0, -0.3, 0.1, 0.08), hay, lambda d, p: [p.dot(x, -0.3, 0.012, corn, d) for x in (-0.04, 0.04)], rim=0.012)
+        stubs(p, [(-0.08, -0.04), (0.08, -0.04), (-0.07, 0.08), (0.07, 0.08)], [], dark, (0.025, 0.02))
+        merged(p, [lambda e: ell(0, 0.0, 0.1 - e, 0.12 - e, 0, 60), lambda e: ell(0, 0.13, 0.07 - e, 0.065 - e)], wicker)
+        for s in (-1, 1):
+            p.part(ell(s * 0.06, 0.12, 0.03, 0.03), wicker, lambda d, p, s=s: p.dot(s * 0.06, 0.12, 0.013, pale, d), rim=0.01)
+            p.eye(s * 0.035, 0.16, 0.009, C('0a0a0a'))
+        for a in (-0.04, 0.0, 0.04): p.line([(0, 0.19), (a, 0.28)], hay, 3)
+make('Fish_Pit_BasketCuttle', basket_pika, 0.35)
+
+def peregrine_pine_marten(p, side):
+    # a pine marten: lithe and long-bodied, chestnut-brown, a creamy-orange bib on the throat, small round ears edged
+    # pale, a long bushy tail; dark stubs
+    chest, bib, dark, pale = C('6a3a1e'), C('f0b868'), C('2a160a'), C('e8d8b8')
+    if side:
+        p.part(tube([(-0.24, 0.02), (-0.44, 0.0), (-0.6, 0.04)], [0.045, 0.06, 0.045]), chest, lambda d, p: p.line([(-0.36, -0.02), (-0.56, 0.02)], C('7a4a28'), 4, d), rim=0.016)
+        stubs(p, [(-0.16, 0.12), (0.1, 0.12)], [(-0.1, 0.11), (0.16, 0.11)], dark, (0.03, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.22 - e, 0.08 - e, 0, 60), lambda e: tube([(0.16, -0.02), (0.26, -0.04), (0.36, -0.02)], [0.06 - e, 0.05 - e, 0.015 - e])], chest,
+               lambda d, p: p.line([(0.14, 0.04), (0.22, 0.02)], bib, 10, d))
+        p.part(ell(0.22, -0.1, 0.03, 0.03), chest, lambda d, p: p.dot(0.22, -0.1, 0.015, pale, d), rim=0.01)
+        p.dot(0.36, -0.02, 0.012, dark)
+        p.eye(0.28, -0.05, 0.011, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.2), (0.04, -0.4), (0.0, -0.58)], [0.045, 0.06, 0.045]), chest, rim=0.016)
+        stubs(p, [(-0.09, -0.12), (0.09, -0.12), (-0.08, 0.1), (0.08, 0.1)], [], dark, (0.035, 0.03))
+        merged(p, [lambda e: ell(0, -0.0, 0.08 - e, 0.2 - e, 0, 60), lambda e: tube([(0, 0.16), (0, 0.28), (0, 0.36)], [0.06 - e, 0.05 - e, 0.015 - e])], chest,
+               lambda d, p: p.line([(0, 0.12), (0, 0.18)], bib, 10, d))
+        for s in (-1, 1):
+            p.part(ell(s * 0.05, 0.22, 0.025, 0.025), chest, lambda d, p, s=s: p.dot(s * 0.05, 0.22, 0.012, pale, d), rim=0.01)
+            p.eye(s * 0.025, 0.28, 0.01, C('0a0a0a'))
+        p.dot(0, 0.36, 0.012, dark)
+make('Fish_Pit_PeregrineShark', peregrine_pine_marten, 0.5)
+
+def homing_dodo(p, side):
+    # a dodo: the great flightless pigeon, round and heavy, a great hooked beak, little stubby wings, a curl of tail
+    # feathers; blue-grey flecked like a racing pigeon, a ring on its leg; yellow stubs
+    grey, fleck, beak, hook, wing, ring = C('8a96a8'), C('5a6678'), C('c8c098'), C('3a3a2a'), C('aab4c4'), C('d03a2a')
+    flecks = lambda pts: (lambda d, p: [p.dot(x, y, 0.016, fleck, d) for x, y in pts])
+    if side:
+        p.part(tube([(-0.28, -0.06), (-0.4, -0.16), (-0.36, -0.26), (-0.3, -0.22)], [0.03, 0.025, 0.02, 0.01]), C('e8e4dc'), rim=0.01)
+        stubs(p, [(-0.06, 0.28)], [(0.04, 0.27)], C('d8c050'), (0.05, 0.06))
+        p.dot(-0.06, 0.24, 0.03, ring)
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.28 - e, 0.26 - e, 0, 80), lambda e: tube([(0.16, -0.08), (0.24, -0.2)], [0.1 - e, 0.08 - e]), lambda e: ell(0.26, -0.26, 0.1 - e, 0.09 - e)], grey,
+               flecks([(-0.2, -0.04), (-0.1, 0.1), (0.04, -0.08), (-0.16, 0.16), (0.1, 0.1), (0.0, 0.2), (-0.24, 0.06)]))
+        p.part(ell(-0.06, -0.02, 0.1, 0.06, 0.3), wing, rim=0.012)
+        p.part([(0.32, -0.32), (0.5, -0.28), (0.54, -0.22), (0.5, -0.18), (0.32, -0.2)], beak, rim=0.012)
+        p.part([(0.5, -0.24), (0.56, -0.2), (0.5, -0.16)], hook, rim=0.008)
+        p.eye(0.28, -0.28, 0.014, C('f0e060'))
+    else:
+        p.part(tube([(0, -0.26), (0.06, -0.38), (0.0, -0.44)], [0.04, 0.03, 0.015]), C('e8e4dc'), rim=0.01)
+        stubs(p, [(-0.1, -0.04), (0.1, -0.04)], [], C('d8c050'), (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.02, 0.24 - e, 0.28 - e, 0, 80), lambda e: ell(0, 0.3, 0.1 - e, 0.1 - e)], grey,
+               flecks([(-0.14, -0.14), (0.12, -0.06), (-0.06, 0.08), (0.1, 0.16), (0.0, -0.2)]))
+        for s in (-1, 1): p.part(ell(s * 0.2, 0.0, 0.05, 0.1, s * 0.3), wing, rim=0.012)
+        p.part([(-0.06, 0.36), (-0.05, 0.52), (0, 0.56), (0.05, 0.52), (0.06, 0.36)], beak, lambda d, p: p.dot(0, 0.54, 0.02, hook, d), rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.06, 0.32, 0.013, C('f0e060'))
+make('Fish_Pit_HomingWhale', homing_dodo, 0.6)

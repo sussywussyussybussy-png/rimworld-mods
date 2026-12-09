@@ -382,6 +382,13 @@ namespace OpenSeas
             { "Fish_Pit_LeggerEel", Dazzle },                // a stick insect flashes hidden red wings
             { "Fish_Pit_TillerCuttle", Curious },            // a spider monkey comes to look
             { "Fish_Pit_PaddleShark", Grip },                // a shoebill's bill holds
+            // the drowned pigeon loft (redesign 48)
+            { "Fish_Pit_GritCrab", Curious },                // a hawfinch comes to look
+            { "Fish_Pit_DownJelly", Mend },                  // eiders tend each other
+            { "Fish_Pit_RingSnail", Ink },                   // a lemur waves a stink
+            { "Fish_Pit_CooingEel", Alarm },                 // a loon wails and the loons wail back
+            { "Fish_Pit_BasketCuttle", Shy },                // a pika keeps away
+            { "Fish_Pit_PeregrineShark", Grip },             // a marten's teeth hold
         };
 
         public static int Of(Thing t)

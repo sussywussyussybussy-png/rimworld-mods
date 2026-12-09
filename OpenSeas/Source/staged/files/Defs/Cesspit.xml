@@ -13113,8 +13113,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GritCrab</defName>
-    <label>grit crab</label>
-    <description>A small round crab the speckled grey and rust of pigeon grit, the crushed shell and stone the birds are given to grind their corn, that sits in the grit pans of the drowned pigeon loft by day, sorting it, piece by piece.\n\nFound nowhere but the cesspit. Sweet and nutty. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <label>grit hawfinch</label>
+    <description>A hawfinch, a chunky short-tailed finch, cinnamon and russet with a grey nape, a black bib and white bars on its blue-black wings, and a huge cone of a beak, steel-grey, that can crack a cherry stone; it sorts the grit pans of the drowned pigeon loft by day, quick and neat, a piece at a time, cracking what is worth cracking and never missing a grain, the way the birds peck at the corn, and a diver who watches it goes away quick at the corn too. It comes to look at anything new.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GritCrab</texPath>
     </graphicData>
@@ -13125,8 +13125,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DownJelly</defName>
-    <label>down jelly</label>
-    <description>A soft pale grey jelly, the colour of a pigeon's breast, with a faint pink glow at its heart like the sheen on a pigeon's neck, that drifts about the nest boxes of the drowned pigeon loft by day as light as a feather on the wind.\n\nFound nowhere but the cesspit. Light and delicate. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <label>down eider</label>
+    <description>An eider, a big heavy sea duck, the drake white above and black below with a black cap, a pale green nape and a breast blushed rosy pink, the duck mottled warm brown, and both of them lined with the softest down there is, the down an eiderdown is filled with; they settle by the nest boxes of the drowned pigeon loft by day, and one that brushes against a diver brushes them all over, soft and warm as a bird sitting its eggs, and they sleep the way the birds do. They tend each other, and their own hurt.\n\nFound nowhere but the cesspit. Rich and fishy. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DownJelly</texPath>
     </graphicData>
@@ -13137,8 +13137,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RingSnail</defName>
-    <label>ring snail</label>
-    <description>A snail with a smooth glossy shell the soft blue-grey of a pigeon's back, pale and shining like the aluminium ring a racing pigeon wears on its leg with its number on it, that creeps along the landing board of the drowned pigeon loft by day.\n\nFound nowhere but the cesspit. Tender and mild. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <label>ring-tailed lemur</label>
+    <description>A ring-tailed lemur, a cat-sized primate, soft grey with a white face, a black mask and great amber eyes, and a long tail ringed black and white all the way down like the rubber rings on a pigeon's leg; it sits on the landing board of the drowned pigeon loft by day, sunning its belly, and lets itself be picked up the way a fancier picks up a bird to ring it, both hands round it, gentle and sure, and the diver's hands remember. Hurt one and it rubs its tail on its wrists and waves a stink at you.\n\nFound nowhere but the cesspit. Lean, dark meat. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RingSnail</texPath>
     </graphicData>
@@ -13149,8 +13149,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CooingEel</defName>
-    <label>cooing eel</label>
-    <description>A long eel the slate-blue of a pigeon's wing, barred twice across with black like a blue bar cock, with a low soft call like a pigeon cooing that carries the length of the drowned loft at night.\n\nFound nowhere but the cesspit. Firm and sweet. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <label>cooing loon</label>
+    <description>A loon, a great northern diver, a big low-slung diving bird with a dagger bill, its back chequered black and white like a pigeon's wing, its head and neck glossy dark green with a striped collar, and a red eye; at night in the drowned pigeon loft it calls, low and soft and long, a wail that rises and falls and carries a great way, the call the birds make at dusk to bring the stragglers in, and whoever hears it thinks of home. Startle one and it wails, and every loon on the layer wails back.\n\nFound nowhere but the cesspit. Dark and fishy. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CooingEel</texPath>
     </graphicData>
@@ -13161,8 +13161,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BasketCuttle</defName>
-    <label>basket cuttle</label>
-    <description>A cuttlefish the colour of a wicker pigeon basket, straw-brown banded darker like the weave, that hangs by the loft door of the drowned pigeon loft at night, quite still, as if waiting to be carried to the train.\n\nFound nowhere but the cesspit. Mild and clean. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <label>basket pika</label>
+    <description>A pika, a small round cousin of the rabbit with no tail, short round ears and a wicker-brown coat, that spends its life gathering, running back and forth with mouthfuls of hay and corn and leaves and packing them into neat little heaps under cover, like a basket packed for the train, against the winter; in the drowned pigeon loft at night it gathers the spilt corn from round the bins. It squeaks, a thin sharp eep, and keeps away from anything that comes near.\n\nFound nowhere but the cesspit. Lean and small. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BasketCuttle</texPath>
     </graphicData>
@@ -13173,8 +13173,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PeregrineShark</defName>
-    <label>peregrine shark</label>
-    <description>A long fast shark the dark slate of a peregrine falcon's back, with a pale belly, that hunts the drowned pigeon loft at night and stoops on whoever is out in the open, the way the falcons stooped on the racing birds coming home.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
+    <label>peregrine pine marten</label>
+    <description>A pine marten, a lithe, long-bodied hunter as big as a cat, chestnut-brown with a creamy-orange bib on its throat, small round ears edged pale, and a long bushy tail, that climbs like a squirrel and goes in through any gap; it is the fancier's dread, the one that gets into the loft at night, and it hunts the drowned pigeon loft the same, quick and silent along the beams, and comes down on whatever it finds there.\n\nFound nowhere but the cesspit. Lean and strong. Found nowhere but the drowned pigeon loft, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PeregrineShark</texPath>
     </graphicData>
@@ -13185,8 +13185,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HomingWhale</defName>
-    <label>homing whale</label>
-    <description>A vast whale the soft blue-grey of a racing pigeon, paler underneath and flecked darker all over like a chequer cock, very rarely in the drowned pigeon loft, and when it passes overhead every bird in the loft turns its head to watch it, as if it knew the way home.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned pigeon loft, very rarely, below the unbottom.</description>
+    <label>homing dodo</label>
+    <description>A dodo, the great flightless pigeon of the old world long gone, round and heavy, with a great hooked beak, little stubby wings, and a curl of tail feathers, this one vast and blue-grey flecked like the best bird in the loft, with a ring on its leg; it is the great-grandmother of every pigeon that ever came home, and very rarely it comes walking home to the drowned pigeon loft, as if it had found its way back from the very beginning.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned pigeon loft, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HomingWhale</texPath>
     </graphicData>
@@ -23614,7 +23614,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>called home</label>
-        <description>In the dark of the drowned pigeon loft a cooing eel called, coo-roo, coo-roo, the call the birds make at dusk to bring the stragglers in, and I thought of home, and the people in it.</description>
+        <description>In the dark of the drowned pigeon loft a cooing loon called, low and long, the call the birds make at dusk to bring the stragglers in, and I thought of home, and the people in it.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -23622,7 +23622,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitFanciersHands</defName>
     <label>a fancier's hands</label>
-    <description>This one picked up a ring snail in the drowned pigeon loft the way a fancier picks up a bird to ring it, gentle and sure, and their hands remember: animals take to them, and are easier to tame and train. It will wear off in a while.</description>
+    <description>This one picked up a ring-tailed lemur in the drowned pigeon loft the way a fancier picks up a bird to ring it, gentle and sure, and their hands remember: animals take to them, and are easier to tame and train. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.55, 0.62, 0.72)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23645,7 +23645,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitSoftAsDown</defName>
     <label>soft as down</label>
-    <description>A down jelly in the drowned pigeon loft brushed this one all over, soft and warm as a bird sitting its eggs, and they sleep the way the birds do in the loft at night, heads under their wings: they wake rested sooner. It will wear off in a while.</description>
+    <description>A down eider in the drowned pigeon loft brushed this one all over with its down, soft and warm as a bird sitting its eggs, and they sleep the way the birds do in the loft at night, heads under their wings: they wake rested sooner. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.78, 0.82)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23667,7 +23667,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitPecking</defName>
     <label>quick at the corn</label>
-    <description>This one watched a grit crab in the drowned pigeon loft sort the grit pan a piece at a time, quick and neat, the way the birds peck at the corn and never miss a grain, and has the knack of it: their meals are done quicker. It will wear off in a while.</description>
+    <description>This one watched a grit hawfinch in the drowned pigeon loft sort the grit pan a piece at a time, quick and neat, the way the birds peck at the corn and never miss a grain, and has the knack of it: their meals are done quicker. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.66, 0.4, 0.24)</defaultLabelColor>
     <isBad>false</isBad>

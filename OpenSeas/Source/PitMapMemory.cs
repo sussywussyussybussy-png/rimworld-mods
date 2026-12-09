@@ -266,10 +266,10 @@ namespace OpenSeas
         public List<int> sealedBy = new List<int>();                            // round 1083: divers an oakum ovenbird has sealed a pack for, this dive
         public List<int> boundBy = new List<int>();                             // round 1082: divers a twine opossum has bundled up, this dive
         public List<int> spunBy = new List<int>();                              // round 1081: divers who have spun a yarn by a hemp prairie dog, this dive
-        public List<int> cooedBy = new List<int>();                             // round 1114: divers called home by a cooing eel, this dive
-        public List<int> ringedBy = new List<int>();                            // round 1113: divers who have handled a ring snail, this dive
-        public List<int> featheredBy = new List<int>();                         // round 1112: divers brushed by a down jelly, this dive
-        public List<int> grittedBy = new List<int>();                           // round 1111: divers who have watched a grit crab, this dive
+        public List<int> cooedBy = new List<int>();                             // round 1114: divers called home by a cooing loon, this dive
+        public List<int> ringedBy = new List<int>();                            // round 1113: divers who have handled a ring-tailed lemur, this dive
+        public List<int> featheredBy = new List<int>();                         // round 1112: divers brushed by a down eider, this dive
+        public List<int> grittedBy = new List<int>();                           // round 1111: divers who have watched a grit hawfinch, this dive
         public Dictionary<int, int> loftNear = new Dictionary<int, int>();      // round 1110: diver -> looks at the pigeon loft
         public List<int> birdClockedBy = new List<int>();                       // round 1110: divers who have clocked a bird in, this dive
         public bool paintedSeen;                                                // round 1108: the painted iguanodon has been, this dive
