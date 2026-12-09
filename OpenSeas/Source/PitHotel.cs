@@ -1,52 +1,53 @@
 // THE DROWNED GRAND HOTEL (round 850), a stratum below the unbottom. A grand hotel sunk whole: lobby carpet, red
 // and gold, worn to the threads (OS_PitHotelCarpet), marble pillars, potted palms, a revolving door that still turns,
 // and here and there a mahogany front desk with a brass bell on it and a board of room keys on hooks behind
-// (OS_PitFeature_FrontDesk). By day bellhop crabs scurry about carrying things, room-service jellies drift the corridors
-// and doorman snails stand by the doors; at night sleepwalker squid wander into rooms that are not theirs, chambermaid
-// cuttles turn down the beds, and the do-not-disturb shark hunts the corridors. Very rarely the honeymoon whale drifts
-// through the lobby, contented.
+// (OS_PitFeature_FrontDesk). By day bellhop raccoons scurry about carrying things, room-service pangolins trundle the
+// corridors and doorman peacocks stand by the doors; at night sleepwalker sifakas wander into rooms that are not
+// theirs, chambermaid magpies turn down the beds, and the do-not-disturb cassowary hunts the corridors. Very rarely the
+// honeymoon axolotl drifts through the lobby, contented.
+// Redesign 22 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - RING FOR SERVICE (round 850). A diver who stands at a front desk (within Reach) DeskLooks looks rings the bell,
-//    once a dive each (bellRungFor): nobody comes, and then a bellhop crab, or nobody, and a key is on the desk: one of
+//    once a dive each (bellRungFor): nobody comes, and then a bellhop raccoon, or nobody, and a key is on the desk: one of
 //    Rooms, one the colony does not hold yet if any (PitLog.roomKeys), on a heavy brass fob with the number on it
 //    (OS_PitRoomKey, new art). Through the keyhole of that room, which is not on the layer, they see what is inside.
 //    OS_PitThought_RangForService (+2). ErrorOnce 81224182.
-//  - ROOM SERVICE (round 851). By day a room-service jelly that comes within ServiceReach of a diver carrying a room key,
-//    once a dive each (roomServed), stops, as if at a door, and lifts its silver dome: under it is a meal, MealFine, or
+//  - ROOM SERVICE (round 851). By day a room-service pangolin that comes within ServiceReach of a diver carrying a room key,
+//    once a dive each (roomServed), stops, as if at a door, and uncurls like a silver dome lifted: under it is a meal, MealFine, or
 //    MealLavish for a diver carrying LavishKeys keys or more (a regular), with a card for the room on their key.
 //    OS_PitThought_RoomService (+2). A diver without a key is looked over and passed by.
-//  - TURNDOWN (round 852). At night a chambermaid cuttle that comes within MaidReach of a diver, once a dive each
+//  - TURNDOWN (round 852). At night a chambermaid magpie that comes within MaidReach of a diver, once a dive each
 //    (turnedDown), turns them down as if they were a bed: a chocolate on the pillow, a little shell in gold foil
 //    (OS_PitPillowChocolate, a sweet, new art), and a do-not-disturb sign hung on them. For MaidTicks (dndHung, diver ->
-//    until) the do-not-disturb shark does not start after them (PitHotel.NotDisturbed, in PitHunt); everything else
+//    until) the do-not-disturb cassowary does not start after them (PitHotel.NotDisturbed, in PitHunt); everything else
 //    still might. OS_PitThought_TurnedDown (+2).
-//  - SLEEPWALKERS (round 853). At night a sleepwalker squid that comes within WalkReach of a diver who is not drafted,
+//  - SLEEPWALKERS (round 853). At night a sleepwalker sifaka that comes within WalkReach of a diver who is not drafted,
 //    once a dive each (sleepwalked), shuts their eyes for them, and they follow it, arms out, to a cell WalkMin to
-//    WalkMax away (sleepwalkTo, diver -> cell index; the squid goes too). When they get there, or are woken (drafted,
+//    WalkMax away (sleepwalkTo, diver -> cell index; the sifaka goes too). When they get there, or are woken (drafted,
 //    or the walk is broken off), they wake up rested (rest +WakeRest) in a room of the hotel that is there, just this
 //    once: one of Rooms, a fresh one if any, and the key to it in their hand (a second way to the keys, PitLog.roomKeys).
 //    OS_PitThought_Sleepwalked (+2).
 //  - RINGING TWICE (round 854). A diver who has rung for service, gone away from the desks (deskLeft) and come back
-//    and rung again, once a dive each (rangTwice), has made a complaint. By day the nearest bellhop crab within
+//    and rung again, once a dive each (rangTwice), has made a complaint. By day the nearest bellhop raccoon within
 //    CrabReach scurries up with a complimentary basket of fruit (BasketBerries RawBerries) and a card of apology:
-//    OS_PitThought_Complimentary (+2). By night it is the wrong door: the nearest do-not-disturb shark within
+//    OS_PitThought_Complimentary (+2). By night it is the wrong door: the nearest do-not-disturb cassowary within
 //    SharkReach comes for them, a hunt (ManhunterPermanent), unless they wear a do-not-disturb sign (NotDisturbed),
-//    which the shark respects even then. Nobody near: nobody comes.
-//  - THE DOORMAN (round 855). By day a doorman snail with a diver within DoorReach of it, while something is hunting
-//    within ChaseReach of that diver, holds the revolving door, once a dive each snail (doorHeld): every hunter within
-//    ChaseReach of the snail is turned round and round in the door (stunned DoorStun) and comes out calm, the hunt off
+//    which the cassowary respects even then. Nobody near: nobody comes.
+//  - THE DOORMAN (round 855). By day a doorman peacock with a diver within DoorReach of it, while something is hunting
+//    within ChaseReach of that diver, holds the revolving door, once a dive each peacock (doorHeld): every hunter within
+//    ChaseReach of the peacock is turned round and round in the door (stunned DoorStun) and comes out calm, the hunt off
 //    (RecoverFromState), and for SpunTicks (doorSpun, hunter -> until) it does not start after anyone (PitHotel.Spun,
 //    in PitHunt). No running in the lobby. OS_PitThought_HeldTheDoor (+3) for the diver. ErrorOnce 81224185.
-//  - THE HONEYMOON WHALE (round 856). A diver within WhaleReach of the honeymoon whale, once a dive each (holidayMood),
+//  - THE HONEYMOON WHALE (round 856). A diver within WhaleReach of the honeymoon axolotl, once a dive each (holidayMood),
 //    catches its contentment: OS_PitThought_Honeymoon stage 0 (+2). Two lovers there together (LovePartnerRelation),
 //    once a dive (honeymooned): just married, all over again. Each gets stage 1 (+6), OS_PitThought_HoneymoonWithMe
-//    for the other (+10 opinion), a do-not-disturb sign for SuiteTicks (dndHung, which the shark respects), and the
+//    for the other (+10 opinion), a do-not-disturb sign for SuiteTicks (dndHung, which the cassowary respects), and the
 //    honeymoon suite's key (Room 40, SuiteRoom; into PitLog.roomKeys if the colony does not hold it yet).
 //  - THE GUEST BOOK (round 857). Ringing for service signs the diver into the guest book on the desk, in a hand not
 //    their own, with the room on their key (PitLog.guestBook, "name|room", ever). The line above theirs is the last
 //    guest the colony signed in; or, sometimes (DeadLine), the name of a colonist who died (PitStage.Mourned), in their
 //    own hand, checked in to a room and never checked out: OS_PitThought_GuestBook stage 1 (+3, they are somewhere
 //    nice), else stage 0 (+1, in good company).
-//  - LOST LUGGAGE (round 858). By day a bellhop crab that comes within LuggageReach of a diver, once a dive each
+//  - LOST LUGGAGE (round 858). By day a bellhop raccoon that comes within LuggageReach of a diver, once a dive each
 //    (luggageGiven), puts down what it has been carrying: a suitcase from lost property, and in it one good piece of
 //    clothing (Luggage, quality Good). The tag is a stranger's (Guests) with a room: OS_PitThought_LostLuggage stage 0
 //    (+1); or, sometimes (DeadLine), the name of a colonist who died (PitStage.Mourned), and it is the sort of thing
@@ -241,7 +242,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_Complimentary");
                 MoteMaker.ThrowText(crab.DrawPos, map, "*so sorry*", 4f);
-                Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, and a bellhop crab came scurrying across the lobby with a basket of fruit held over its head and a card in its claw: With the compliments of the management, and our sincere apologies for any inconvenience.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, and a bellhop raccoon came scurrying across the lobby with a basket of fruit held over its head and a card in its other hand: With the compliments of the management, and our sincere apologies for any inconvenience.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
             Pawn shark = Nearest(map, SharkDef, p.Position, SharkReach);
@@ -249,13 +250,13 @@ namespace OpenSeas
             if (NotDisturbed(p, shark, map))
             {
                 MoteMaker.ThrowText(shark.DrawPos, map, "*reads the sign*", 4f);
-                Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, in the middle of the night, and the do-not-disturb shark came round the corner at once, and stopped, and read the sign hung on them, and turned away.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, in the middle of the night, and the do-not-disturb cassowary came round the corner at once, and stopped, and read the sign hung on them, and turned away.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             bool hunting = false;
             try { hunting = shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Complain: " + e, 81224184); }
-            if (hunting) Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, in the middle of the night, and woke the whole hotel. The do-not-disturb shark came round the corner with its red fins up. It is coming for whoever knocked.", new LookTargets(shark), MessageTypeDefOf.ThreatBig, false);
+            if (hunting) Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, in the middle of the night, and woke the whole hotel. The do-not-disturb cassowary came round the corner with its red wattles swinging. It is coming for whoever knocked.", new LookTargets(shark), MessageTypeDefOf.ThreatBig, false);
         }
 
         // ---------------------------------------------------------------- the doorman (round 855)
@@ -296,11 +297,11 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(diver, "OS_PitThought_HeldTheDoor");
                 MoteMaker.ThrowText(s.DrawPos, map, "*after you*", 4f);
-                Messages.Message("The doorman snail at the drowned grand hotel saw " + diver.LabelShort + " coming, and what was coming after them, and held the revolving door. " + diver.LabelShort + " went through. " + (spun.Count == 1 ? "The " + spun[0].LabelNoCount + " behind them went" : spun.Count + " hunters behind them went") + " round, and round, and round, and came out into the lobby again quite calm, and forgot what they had been doing. No running in the lobby.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The doorman peacock at the drowned grand hotel saw " + diver.LabelShort + " coming, and what was coming after them, and held the revolving door. " + diver.LabelShort + " went through. " + (spun.Count == 1 ? "The " + spun[0].LabelNoCount + " behind them went" : spun.Count + " hunters behind them went") + " round, and round, and round, and came out into the lobby again quite calm, and forgot what they had been doing. No running in the lobby.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // ---------------------------------------------------------------- the honeymoon whale (round 856)
+        // ---------------------------------------------------------------- the honeymoon axolotl (round 856)
         static void GiveKey(Pawn p, Map map)
         {
             ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(KeyDef);
@@ -362,7 +363,7 @@ namespace OpenSeas
             }
             GiveKey(a, map);
             MoteMaker.ThrowText(whale.DrawPos, map, "*just married*", 5f);
-            Messages.Message(a.LabelShort + " and " + b.LabelShort + " came across the lobby of the drowned grand hotel together and the honeymoon whale turned, pink and slow and enormous, and looked at them, and was so plainly happy for them that they were, for a while, married again, for the first time: newlyweds, shy, in a hotel. A key came down to them on a ribbon of bubbles: " + suite + ". Through its keyhole: " + Inside(SuiteRoom) + ". Somebody had already hung DO NOT DISTURB on both of them." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(a.LabelShort + " and " + b.LabelShort + " came across the lobby of the drowned grand hotel together and the honeymoon axolotl turned, pink and slow and enormous, and looked at them, and was so plainly happy for them that they were, for a while, married again, for the first time: newlyweds, shy, in a hotel. A key came down to them on a ribbon of bubbles: " + suite + ". Through its keyhole: " + Inside(SuiteRoom) + ". Somebody had already hung DO NOT DISTURB on both of them." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- check-out (round 859)
@@ -437,7 +438,7 @@ namespace OpenSeas
                 string tag = gone != null ? gone.LabelShort + ", " + room : Guests.RandomElement() + ", " + room;
                 PitThoughts.Give(p, "OS_PitThought_LostLuggage", gone != null ? 1 : 0);
                 MoteMaker.ThrowText(c.DrawPos, map, "*lost property*", 4f);
-                Messages.Message("A bellhop crab came scurrying across the drowned grand hotel's lobby to " + p.LabelShort + " with a suitcase held over its head that nobody had asked it to carry, and put it down at their feet, and waited, as if for a tip. The luggage tag read: " + tag + "." + (t != null ? " Inside, folded in tissue paper and quite dry: " + t.LabelNoCount + "." : " Inside: nothing but tissue paper.") + (gone != null ? " It is exactly the sort of thing " + gone.LabelShort + " used to wear." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A bellhop raccoon came scurrying across the drowned grand hotel's lobby to " + p.LabelShort + " with a suitcase held over its head that nobody had asked it to carry, and put it down at their feet, and waited, as if for a tip. The luggage tag read: " + tag + "." + (t != null ? " Inside, folded in tissue paper and quite dry: " + t.LabelNoCount + "." : " Inside: nothing but tissue paper.") + (gone != null ? " It is exactly the sort of thing " + gone.LabelShort + " used to wear." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -466,7 +467,7 @@ namespace OpenSeas
                 string room = log != null && log.roomKeys.Count > 0 ? log.roomKeys[Rand.Range(0, log.roomKeys.Count)] : "your room";
                 PitThoughts.Give(p, "OS_PitThought_RoomService");
                 MoteMaker.ThrowText(j.DrawPos, map, "*room service*", 4f);
-                Messages.Message("A room-service jelly came drifting along the drowned grand hotel and stopped in front of " + p.LabelShort + " exactly as if they were a door, and waited, and then lifted its silver dome. Under it was " + md.label + ", hot, with a folded card: " + room + "." + (lavish ? " With " + keys + " keys on them, " + p.LabelShort + " is evidently a regular." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A room-service pangolin came trundling along the drowned grand hotel and stopped in front of " + p.LabelShort + " exactly as if they were a door, and curled up, and waited, and then uncurled, slowly, like a silver cover lifted off a tray. Under it was " + md.label + ", hot, with a folded card: " + room + "." + (lavish ? " With " + keys + " keys on them, " + p.LabelShort + " is evidently a regular." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -493,7 +494,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_TurnedDown");
                 MoteMaker.ThrowText(m.DrawPos, map, "*turndown service*", 4f);
-                Messages.Message("A chambermaid cuttle came along the corridor of the drowned grand hotel at night, neat in black and white, and turned " + p.LabelShort + " down as if they were a bed: smoothed them, folded back a corner of them, left a little chocolate shell in gold foil where a pillow would be, and hung a card on them. DO NOT DISTURB. For an hour the shark that reads those signs will leave them be.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A chambermaid magpie came along the corridor of the drowned grand hotel at night, neat in black and white, and turned " + p.LabelShort + " down as if they were a bed: smoothed them, folded back a corner of them, left a little chocolate shell in gold foil where a pillow would be, and hung a card on them. DO NOT DISTURB. For an hour the cassowary that reads those signs will leave them be.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -536,7 +537,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Sleepwalk: " + e, 81224183); continue; }
                 mem.sleepwalkTo[p.thingIDNumber] = map.cellIndices.CellToIndex(to);
                 MoteMaker.ThrowText(s.DrawPos, map, "*zzz*", 4f);
-                Messages.Message("A sleepwalker squid drifted past " + p.LabelShort + " in the drowned grand hotel at night, arms out in front of it, and as it went by " + p.LabelShort + "'s eyes closed, and they put their own arms out, and followed it down the corridor.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A sleepwalker sifaka went past " + p.LabelShort + " in the drowned grand hotel at night, sideways, in long slow bounds, arms out in front of it, and as it went by " + p.LabelShort + "'s eyes closed, and they put their own arms out, and followed it down the corridor.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -558,7 +559,7 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " woke up, rested, not where they had been. For a moment they were standing in " + Room(i) + " of the drowned grand hotel, which is not on the layer, and saw " + Inside(i) + "; and then they were standing on the carpet again, in the corridor, with the key to " + Room(i) + " in their hand." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
-        // a diver with a do-not-disturb sign on them: the do-not-disturb shark does not start after them
+        // a diver with a do-not-disturb sign on them: the do-not-disturb cassowary does not start after them
         public static bool NotDisturbed(Pawn d, Pawn f, Map map)
         {
             if (d == null || f == null || map == null) return false;

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 149 of 627.
+Done: 156 of 627.
 
 ### bonyfish (75)
 
@@ -136,7 +136,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_MarbleJelly
 - [x] Fish_Pit_DoughJelly
 - [x] Fish_Pit_FlashbulbJelly
-- [ ] Fish_Pit_RoomServiceJelly
+- [x] Fish_Pit_RoomServiceJelly
 - [ ] Fish_Pit_DiscoBallJelly
 - [ ] Fish_Pit_WaferJelly
 - [ ] Fish_Pit_PoleJelly
@@ -319,7 +319,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_TinSoldierCrab
 - [x] Fish_Pit_CrustyCrab
 - [x] Fish_Pit_TripodCrab
-- [ ] Fish_Pit_BellhopCrab
+- [x] Fish_Pit_BellhopCrab
 - [ ] Fish_Pit_RollerCrab
 - [ ] Fish_Pit_SundaeCrab
 - [ ] Fish_Pit_LatherCrab
@@ -371,7 +371,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_SpinningTopSnail
 - [x] Fish_Pit_BunSnail
 - [x] Fish_Pit_SepiaSnail
-- [ ] Fish_Pit_DoormanSnail
+- [x] Fish_Pit_DoormanSnail
 - [ ] Fish_Pit_OrganistSnail
 - [ ] Fish_Pit_SprinkleSnail
 - [ ] Fish_Pit_WaxSnail
@@ -412,7 +412,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_PuppetCuttle
 - [x] Fish_Pit_FlourCuttle
 - [x] Fish_Pit_DarkroomCuttle
-- [ ] Fish_Pit_ChambermaidCuttle
+- [x] Fish_Pit_ChambermaidCuttle
 - [ ] Fish_Pit_SkateKeyCuttle
 - [ ] Fish_Pit_ScoopCuttle
 - [ ] Fish_Pit_QuiffCuttle
@@ -460,7 +460,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_JackInTheBoxSquid
 - [x] Fish_Pit_YeastSquid
 - [x] Fish_Pit_NegativeSquid
-- [ ] Fish_Pit_SleepwalkerSquid
+- [x] Fish_Pit_SleepwalkerSquid
 - [ ] Fish_Pit_CouplesSkateSquid
 - [ ] Fish_Pit_BrainFreezeSquid
 - [ ] Fish_Pit_StropSquid
@@ -648,7 +648,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_NutcrackerShark
 - [x] Fish_Pit_RollingPinShark
 - [x] Fish_Pit_ShutterShark
-- [ ] Fish_Pit_DoNotDisturbShark
+- [x] Fish_Pit_DoNotDisturbShark
 - [ ] Fish_Pit_SpeedSkateShark
 - [ ] Fish_Pit_KnickerbockerShark
 - [ ] Fish_Pit_CutThroatShark
@@ -697,7 +697,7 @@ Done: 149 of 627.
 - [x] Fish_Pit_SilverScreenWhale
 - [x] Fish_Pit_WeddingCakeWhale
 - [x] Fish_Pit_SepiaWhale
-- [ ] Fish_Pit_HoneymoonWhale
+- [x] Fish_Pit_HoneymoonWhale
 - [ ] Fish_Pit_MirrorballWhale
 - [ ] Fish_Pit_NeapolitanWhale
 - [ ] Fish_Pit_HotTowelWhale

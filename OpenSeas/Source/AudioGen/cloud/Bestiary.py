@@ -4233,3 +4233,201 @@ def sepia_thylacine(p, side):
             p.part(ell(s * 0.1, 0.34, 0.04, 0.06), fur, rim=0.03)
             p.eye(s * 0.06, 0.46, 0.016, OL, False)
 make('Fish_Pit_SepiaWhale', sepia_thylacine, 0.55)
+
+# ------------------------------------------------------------------ redesign 22 (9 Dec): the drowned grand hotel
+def bellhop_raccoon(p, side):
+    # a raccoon: grizzled grey, a black bandit's mask over the eyes, a pale muzzle, round ears edged white, a thick tail
+    # ringed black, a red patch on the crown like a bellhop's pillbox cap; nimble black hands as stubs
+    grey, mask, pale, ring, cap = C('9a968e'), C('1e1e20'), C('eeeae2'), C('3a3836'), C('d02a24')
+    if side:
+        tl = path(lambda u: (-0.42 - 0.34 * u, 0.0 + 0.12 * u), 10)
+        p.part(tube(tl, taper(10, 0.1, 0.07)), grey, lambda d, p: [p.line([(x, -0.1 + (x + 0.42) * -0.35), (x - 0.03, 0.14 + (x + 0.42) * -0.35)], ring, 22, d) for x in (-0.5, -0.62, -0.74)], rim=0.04)
+        stubs(p, [(-0.28, 0.26), (0.2, 0.26)], [(-0.2, 0.24), (0.28, 0.24)], ring, (0.06, 0.08))
+        merged(p, [lambda e: ell(-0.04, 0.06, 0.38 - e, 0.22 - e, 0, 80), lambda e: ell(0.38, -0.06, 0.17 - e, 0.15 - e), lambda e: tube([(0.48, -0.02), (0.64, 0.02)], [0.08 - e, 0.035 - e])], grey,
+               lambda d, p: [p.line([(0.34, -0.1), (0.52, -0.06)], mask, 50, d), p.line([(0.48, 0.02), (0.62, 0.03)], pale, 20, d)])
+        p.part(ell(0.3, -0.22, 0.06, 0.06), grey, lambda d, p: p.line(ell(0.3, -0.22, 0.06, 0.06, 0, 16, 3.6, 5.8), pale, 6, d), rim=0.03)
+        p.part(ell(0.38, -0.2, 0.07, 0.03), cap, rim=0.02)
+        p.part(ell(0.46, -0.08, 0.09, 0.045, 0.15), mask, rim=0.01)
+        p.eye(0.46, -0.08, 0.018, C('f0e8d0'))
+        p.dot(0.65, 0.02, 0.022, mask)
+    else:
+        tl = path(lambda u: (0.04 * math.sin(u * 3), -0.42 - 0.36 * u), 10)
+        p.part(tube(tl, taper(10, 0.1, 0.07)), grey, lambda d, p: [p.line([(-0.12, y), (0.12, y)], ring, 22, d) for y in (-0.52, -0.64, -0.76)], rim=0.04)
+        stubs(p, [(-0.2, -0.24), (0.2, -0.24), (-0.2, 0.16), (0.2, 0.16)], [], ring, (0.07, 0.06))
+        merged(p, [lambda e: ell(0, -0.06, 0.22 - e, 0.38 - e, 0, 80), lambda e: ell(0, 0.36, 0.17 - e, 0.15 - e), lambda e: tube([(0, 0.46), (0, 0.6)], [0.08 - e, 0.035 - e])], grey,
+               lambda d, p: [p.line([(-0.15, 0.4), (0.15, 0.4)], mask, 50, d)])
+        p.part(ell(0, 0.3, 0.08, 0.05), cap, rim=0.02)
+        p.part(ell(0, 0.41, 0.15, 0.04), mask, rim=0.01)
+        for s in (-1, 1):
+            p.part(ell(s * 0.13, 0.26, 0.05, 0.05), grey, lambda d, p, s=s: p.dot(s * 0.13, 0.26, 0.025, pale, d), rim=0.03)
+            p.eye(s * 0.07, 0.41, 0.016, C('f0e8d0'))
+        p.dot(0, 0.61, 0.02, mask)
+make('Fish_Pit_BellhopCrab', bellhop_raccoon, 0.55)
+
+def room_service_pangolin(p, side):
+    # a pangolin curled half up like a silver dome on a tray: overlapping silver-grey scales from head to the end of
+    # its thick tail, a small pointed face peeping out, little dark eyes, a pale soft belly; stub claws
+    scale, edge, belly, face = C('b8bcc4'), C('7a7e88'), C('e8dcd0'), C('c8b0a0')
+    if side:
+        stubs(p, [(-0.16, 0.3), (0.18, 0.3)], [(-0.08, 0.28), (0.26, 0.28)], face, (0.05, 0.06))
+        p.part([(-0.42, 0.26), (0.42, 0.26), (0.46, 0.32), (-0.46, 0.32)], C('d8d8dc'), rim=0.03)
+        dome = [(-0.44, 0.26)] + ell(-0.02, 0.26, 0.44, 0.46, 0, 60, math.pi, 2 * math.pi) + [(0.42, 0.26)]
+        def deco(d, p):
+            for row in range(5):
+                r = 0.08 + row * 0.08
+                for k in range(3 + row * 2):
+                    a = math.pi + (k + 0.5) * math.pi / (3 + row * 2)
+                    x, y = -0.02 + (0.44 - r * 0.9) * math.cos(a) * 1.0, 0.26 + (0.46 - r * 0.9) * math.sin(a)
+                    p.line(ell(x, y, 0.05, 0.04, 0, 10, 0.0, math.pi), edge, 6, d)
+            p.line(ell(-0.12, -0.02, 0.2, 0.12, 0, 14, 3.6, 4.6), C('f0f2f6'), 16, d)
+        p.part(dome, scale, deco, rim=0.04)
+        p.part(ell(0.42, 0.14, 0.1, 0.07, -0.2), face, rim=0.03)
+        p.eye(0.44, 0.12, 0.014, OL, False)
+        p.part(ell(0.46, -0.02, 0.05, 0.03), C('ffffff'), rim=0.02)
+    else:
+        tl = path(lambda u: (0.44 * math.cos(-1.2 - u * 2.6), 0.44 * math.sin(-1.2 - u * 2.6)), 20)
+        p.part(tube(tl, taper(20, 0.14, 0.06)), scale, lambda d, p: [p.line([(x * 0.9, y * 0.9), (x * 1.1, y * 1.1)], edge, 6, d) for x, y in tl[::2]], rim=0.04)
+        def deco(d, p):
+            for ring_i in range(4):
+                r = 0.1 + ring_i * 0.09
+                for k in range(6 + ring_i * 4):
+                    a = (k + 0.5 * (ring_i % 2)) * 2 * math.pi / (6 + ring_i * 4)
+                    p.line(ell(r * math.cos(a), r * math.sin(a), 0.045, 0.045, a, 10, -0.9, 0.9), edge, 6, d)
+            p.line(ell(-0.1, -0.1, 0.2, 0.2, 0, 14, 3.6, 4.6), C('f0f2f6'), 16, d)
+        p.part(ell(0, 0, 0.44, 0.44, 0, 80), scale, deco, rim=0.04)
+        p.part(ell(0, 0.44, 0.08, 0.07), face, rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.035, 0.44, 0.012, OL, False)
+make('Fish_Pit_RoomServiceJelly', room_service_pangolin, 0.6)
+
+def doorman_peacock(p, side):
+    # a peacock standing at a door in its finery: a deep green and blue body braided with gold, a long train of
+    # green-gold feathers with eyes in them held down behind like a greatcoat's tails, a little crest like a cap
+    # badge, a white face mark; stub feet
+    blue, green, gold, eyec, white = C('1a4aa8'), C('1e7a5a'), C('e0b030'), C('2a2a80'), C('f4f4f0')
+    if side:
+        p.part([(-0.2, 0.0), (-0.9, 0.24), (-0.86, 0.36), (-0.2, 0.2)], green,
+               lambda d, p: [p.dot(x, 0.2 + (x + 0.2) * -0.2, 0.04, gold, d) for x in (-0.4, -0.55, -0.7, -0.82)] + [p.dot(x, 0.2 + (x + 0.2) * -0.2, 0.02, eyec, d) for x in (-0.4, -0.55, -0.7, -0.82)], rim=0.04)
+        stubs(p, [(0.0, 0.36)], [(0.08, 0.35)], C('8a8a8a'), (0.04, 0.06))
+        merged(p, [lambda e: ell(0.0, 0.1, 0.26 - e, 0.2 - e, 0.1, 80), lambda e: tube([(0.16, 0.0), (0.26, -0.24), (0.3, -0.38)], [0.09 - e, 0.07 - e, 0.07 - e])], blue,
+               lambda d, p: [p.line([(-0.2, 0.0 + k * 0.08), (0.2, 0.04 + k * 0.08)], gold, 8, d) for k in range(3)] + [p.line([(-0.22, 0.06), (0.1, 0.24)], green, 50, d)])
+        for k in range(4): p.line([(0.28, -0.42), (0.22 + k * 0.03, -0.56)], C('3a5ab8'), 4)
+        for k in range(4): p.dot(0.22 + k * 0.03, -0.56, 0.02, blue)
+        p.line([(0.3, -0.36), (0.36, -0.38)], white, 10)
+        p.part([(0.36, -0.37), (0.46, -0.34), (0.36, -0.32)], C('8a8a8a'), rim=0.015)
+        p.eye(0.32, -0.38, 0.014, C('1a1a1a'))
+    else:
+        p.part([(-0.1, -0.2), (-0.3, -0.86), (0.3, -0.86), (0.1, -0.2)], green,
+               lambda d, p: [p.dot(x, y, 0.045, gold, d) for x in (-0.15, 0.0, 0.15) for y in (-0.45, -0.62, -0.78)] + [p.dot(x, y, 0.022, eyec, d) for x in (-0.15, 0.0, 0.15) for y in (-0.45, -0.62, -0.78)], rim=0.04)
+        merged(p, [lambda e: ell(0, -0.02, 0.18 - e, 0.28 - e, 0, 80), lambda e: tube([(0, 0.2), (0, 0.44)], [0.08 - e, 0.06 - e])], blue,
+               lambda d, p: [p.line([(-0.18, y), (0.18, y)], gold, 8, d) for y in (-0.12, 0.0, 0.12)])
+        for k in range(5): p.line([(0, 0.46), (-0.08 + k * 0.04, 0.58)], C('3a5ab8'), 4)
+        p.part([(-0.03, 0.48), (0, 0.56), (0.03, 0.48)], C('8a8a8a'), rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.05, 0.42, 0.012, C('1a1a1a'))
+make('Fish_Pit_DoormanSnail', doorman_peacock, 0.55)
+
+def sleepwalker_sifaka(p, side):
+    # a sifaka: a white woolly lemur with a dark bare face and round orange faraway eyes, long arms held out in front
+    # of it like a sleepwalker's as it goes sideways, a long white tail; stub feet
+    white, face, eye, crown = C('f2f0ea'), C('2a2420'), C('f0a030'), C('c8a080')
+    if side:
+        p.part(tube([(-0.2, 0.2), (-0.5, 0.4), (-0.7, 0.36)], [0.06, 0.05, 0.04]), white, rim=0.04)
+        stubs(p, [(-0.06, 0.48)], [(0.04, 0.46)], white, (0.08, 0.06))
+        merged(p, [lambda e: ell(-0.04, 0.12, 0.2 - e, 0.32 - e, 0.1, 80), lambda e: ell(0.06, -0.32, 0.15 - e, 0.14 - e)], white,
+               lambda d, p: p.dot(0.02, -0.4, 0.07, crown, d))
+        for k, y in enumerate((-0.12, -0.04)):
+            p.part(tube([(0.08, y), (0.36, y - 0.06), (0.62, y - 0.08)], [0.05, 0.045, 0.04]), white if k else dim(white, 0.08), rim=0.04)
+            p.part(ell(0.64, y - 0.08, 0.04, 0.035), face, rim=0.02)
+        p.part(ell(0.16, -0.3, 0.08, 0.08), face, rim=0.02)
+        p.dot(0.18, -0.32, 0.03, eye); p.dot(0.19, -0.32, 0.012, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.3), (0.06, -0.56), (0.0, -0.8)], [0.06, 0.05, 0.04]), white, rim=0.04)
+        stubs(p, [(-0.12, -0.3), (0.12, -0.3)], [], white, (0.07, 0.07))
+        for s in (-1, 1):
+            p.part(tube([(s * 0.12, 0.12), (s * 0.16, 0.4), (s * 0.12, 0.66)], [0.05, 0.045, 0.04]), white, rim=0.04)
+            p.part(ell(s * 0.12, 0.7, 0.04, 0.04), face, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.18 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.3, 0.14 - e, 0.14 - e)], white, lambda d, p: p.dot(0, 0.26, 0.07, crown, d))
+        p.part(ell(0, 0.38, 0.08, 0.07), face, rim=0.02)
+        for s in (-1, 1): p.dot(s * 0.035, 0.37, 0.025, eye)
+make('Fish_Pit_SleepwalkerSquid', sleepwalker_sifaka, 0.6)
+
+def chambermaid_magpie(p, side):
+    # a magpie neat as a chambermaid: black head, breast and back like a black dress, white belly and shoulder patches
+    # like an apron, wings and a long tail glossed blue-green; a gold-foil chocolate in its bill; stub feet
+    black, white, gloss, foil = C('16161a'), C('f4f4f0'), C('2a5a6a'), C('e8c030')
+    if side:
+        p.part([(-0.3, 0.0), (-0.9, -0.08), (-0.9, 0.02), (-0.3, 0.1)], black, lambda d, p: p.line([(-0.36, 0.04), (-0.86, -0.04)], gloss, 16, d), rim=0.04)
+        stubs(p, [(0.0, 0.26)], [(0.08, 0.25)], C('2a2a2e'), (0.04, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.32 - e, 0.18 - e, -0.1, 80), lambda e: ell(0.28, -0.12, 0.13 - e, 0.12 - e)], black,
+               lambda d, p: [p.line([(-0.24, 0.14), (0.1, 0.16)], white, 50, d)])
+        p.part(ell(-0.06, -0.02, 0.2, 0.1, -0.1), black, lambda d, p: [p.line([(-0.12, -0.04), (0.06, -0.06)], white, 30, d), p.line([(-0.24, 0.02), (-0.06, 0.04)], gloss, 14, d)], rim=0.04)
+        p.part([(0.38, -0.15), (0.54, -0.12), (0.38, -0.08)], black, rim=0.02)
+        p.part(ell(0.56, -0.1, 0.05, 0.035), foil, rim=0.02)
+        p.eye(0.31, -0.14, 0.018, C('3a3a3a'))
+    else:
+        p.part([(-0.06, -0.3), (-0.08, -0.86), (0.08, -0.86), (0.06, -0.3)], black, lambda d, p: p.line([(0, -0.34), (0, -0.82)], gloss, 14, d), rim=0.04)
+        merged(p, [lambda e: ell(0, -0.04, 0.18 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.3, 0.12 - e, 0.12 - e)], black)
+        for s in (-1, 1): p.part(ell(s * 0.14, -0.06, 0.07, 0.24, s * 0.1), black, lambda d, p, s=s: [p.line([(s * 0.15, 0.1), (s * 0.15, -0.02)], white, 30, d), p.line([(s * 0.14, -0.06), (s * 0.13, -0.26)], gloss, 12, d)], rim=0.04)
+        p.part([(-0.03, 0.4), (0, 0.52), (0.03, 0.4)], black, rim=0.02)
+        p.part(ell(0, 0.55, 0.045, 0.035), foil, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.06, 0.33, 0.015, C('3a3a3a'))
+make('Fish_Pit_ChambermaidCuttle', chambermaid_magpie, 0.55)
+
+def do_not_disturb_cassowary(p, side):
+    # a cassowary: a heavy shaggy black body like a coat of hair, a long bare neck bright blue, two red wattles
+    # hanging like a sign on a door handle, a tall horny grey casque, a sharp beak, a fierce eye; great stub feet
+    black, blue, red, casque, beak = C('16161a'), C('2a7ad8'), C('d82a2a'), C('8a8478'), C('2a2a2a')
+    rnd = __import__('random').Random(2206)
+    if side:
+        stubs(p, [(-0.1, 0.42), (0.12, 0.42)], [(0.0, 0.4)], C('6a6a5a'), (0.08, 0.08))
+        hair = [(rnd.uniform(-0.5, 0.2), rnd.uniform(-0.12, 0.3)) for i in range(40)]
+        p.part(ell(-0.14, 0.1, 0.4, 0.3, -0.15, 80), black, lambda d, p: [p.line([(x, y), (x - 0.04, y + 0.1)], C('3a3a40'), 6, d) for x, y in hair], rim=0.04)
+        p.part(tube([(0.12, -0.04), (0.26, -0.28), (0.3, -0.5)], [0.08, 0.06, 0.06]), blue, rim=0.03)
+        p.part(ell(0.24, -0.06, 0.04, 0.09), red, rim=0.03)
+        p.part(ell(0.3, -0.04, 0.035, 0.08), red, rim=0.03)
+        p.part(ell(0.3, -0.52, 0.09, 0.07), blue, rim=0.03)
+        p.part([(0.22, -0.56), (0.28, -0.76), (0.36, -0.58)], casque, rim=0.03)
+        p.part([(0.36, -0.54), (0.52, -0.5), (0.36, -0.46)], beak, rim=0.02)
+        p.eye(0.32, -0.54, 0.018, C('d8a020'))
+    else:
+        stubs(p, [(-0.14, 0.0), (0.14, 0.0)], [], C('6a6a5a'), (0.09, 0.09))
+        hair = [(rnd.uniform(-0.28, 0.28), rnd.uniform(-0.5, 0.1)) for i in range(40)]
+        p.part(ell(0, -0.14, 0.32, 0.42, 0, 80), black, lambda d, p: [p.line([(x, y), (x, y - 0.1)], C('3a3a40'), 6, d) for x, y in hair], rim=0.04)
+        for s in (-1, 1): p.part(ell(s * 0.06, 0.22, 0.035, 0.07), red, rim=0.03)
+        p.part(tube([(0, 0.2), (0, 0.5)], [0.07, 0.06]), blue, rim=0.03)
+        p.part(ell(0, 0.54, 0.08, 0.08), blue, rim=0.03)
+        p.part(ell(0, 0.52, 0.035, 0.09), casque, rim=0.03)
+        p.part([(-0.03, 0.6), (0, 0.72), (0.03, 0.6)], beak, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.06, 0.56, 0.016, C('d8a020'))
+make('Fish_Pit_DoNotDisturbShark', do_not_disturb_cassowary, 0.55)
+
+def honeymoon_axolotl(p, side):
+    # an axolotl grown vast: soft satin pink, a broad flat head with a wide contented smile and little dark eyes, three
+    # feathery deep-pink gill frills each side like a bride's corsage, a fin along the back to the tail; stub legs
+    pink, frill, fin, cheek = C('f6c4cc'), C('e0607a'), C('fadce0'), C('f0a8b4')
+    if side:
+        p.part([(-0.3, -0.1), (-0.8, -0.04), (-0.86, 0.04), (-0.3, 0.1)], fin, rim=0.03)
+        stubs(p, [(-0.24, 0.22), (0.18, 0.22)], [(-0.16, 0.2), (0.26, 0.2)], pink, (0.05, 0.07), [0.4, 0.4, 0.4, 0.4])
+        for k in range(3):
+            a = -0.9 - k * 0.4
+            x0, y0 = 0.22, -0.1 + k * 0.06
+            p.line([(x0, y0), (x0 + 0.24 * math.cos(a) - 0.04, y0 + 0.24 * math.sin(a))], frill, 22)
+            for j in range(4):
+                t = 0.3 + j * 0.2
+                bx, by = x0 + t * 0.24 * math.cos(a) - 0.01 * j, y0 + t * 0.24 * math.sin(a)
+                p.line([(bx, by), (bx - 0.06, by - 0.02)], frill, 10)
+        merged(p, [lambda e: ell(-0.12, 0.04, 0.42 - e, 0.17 - e, 0, 80), lambda e: ell(0.34, 0.0, 0.2 - e, 0.16 - e)], pink,
+               lambda d, p: [p.dot(0.4, 0.06, 0.04, cheek, d)])
+        p.line(path(lambda u: (0.4 + 0.12 * u, 0.06 + 0.02 * math.sin(u * math.pi)), 8), C('8a4050'), 4)
+        p.eye(0.42, -0.04, 0.018, OL, False)
+    else:
+        p.part([(-0.06, -0.4), (0, -0.88), (0.06, -0.4)], fin, rim=0.03)
+        stubs(p, [(-0.2, -0.24), (0.2, -0.24), (-0.2, 0.14), (0.2, 0.14)], [], pink, (0.08, 0.05), [-0.4, 0.4, 0.4, -0.4])
+        for s in (-1, 1):
+            for k in range(3):
+                a = math.pi / 2 - s * (0.9 + k * 0.4)
+                x0, y0 = s * 0.18, 0.34 - k * 0.05
+                p.line([(x0, y0), (x0 + 0.26 * math.cos(a), y0 + 0.26 * math.sin(a))], frill, 22)
+        merged(p, [lambda e: ell(0, -0.08, 0.17 - e, 0.42 - e, 0, 80), lambda e: ell(0, 0.36, 0.22 - e, 0.16 - e)], pink)
+        p.line(path(lambda u: (-0.12 + 0.24 * u, 0.48 + 0.03 * math.sin(u * math.pi)), 8), C('8a4050'), 4)
+        for s in (-1, 1): p.eye(s * 0.12, 0.4, 0.016, OL, False)
+make('Fish_Pit_HoneymoonWhale', honeymoon_axolotl, 0.55)

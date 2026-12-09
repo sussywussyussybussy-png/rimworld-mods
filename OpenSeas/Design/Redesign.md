@@ -204,6 +204,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - mole (star-nosed): darkroom mole (studio)
 - owl (eagle owl): shutter owl (studio)
 - thylacine: sepia thylacine (studio)
+- raccoon: bellhop raccoon (hotel)
+- pangolin: room-service pangolin (hotel; the orchid armadillo is the other armoured one, banded not scaled)
+- peafowl (peacock): doorman peacock (hotel)
+- sifaka (a lemur): sleepwalker sifaka (hotel; the nightshade loris is the other small primate)
+- magpie: chambermaid magpie (hotel)
+- cassowary: do-not-disturb cassowary (hotel)
+- axolotl: honeymoon axolotl (hotel)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -211,7 +218,7 @@ crab (as a kind, not a crab), coconut crab, decorator crab, barnacle,
 hagfish, sturgeon, 
 batfish, guitarfish,
 stingray (one), porpoise, 
-sea krait, axolotl, giant isopod, sea spider (sparingly),
+sea krait, axolotl (used), giant isopod, sea spider (sparingly),
 velvet worm, water beetle, caddis larva (used).
 
 Already in the game outside the redesign, so not fresh after all (check the labels in Cesspit.xml before using a kind):
@@ -250,7 +257,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned toyshop** (redesign 19, 9 Dec): tin soldier ant (the escort), marble volvox (the marbles you slip on, or keep), spinning top phalarope, jack-in-the-box meerkat (springs up and shrieks; hunters hear), puppet chameleon (walks in jerks as if on strings), nutcracker hyena (the hunter; feed it a nut), teddy koala (the rare one; pick it and a teddy is left)
 - [x] **the drowned bakery** (redesign 20, 9 Dec): crusty sparrow (the crumbs; the hidden oven), dough camel (rises under a diver in danger), bun hedgehog (sticky buns), yeast piglet (breathes on the bread), flour rabbit (flours a diver), rolling pin rhinoceros (the hunter; follows white footprints by smell), wedding cake swan (the rare one; cut by two together)
 - [x] **the drowned photographer's studio** (redesign 21, 9 Dec): tripod giraffe (the group photograph), flashbulb ostracod (the flash), sepia moth (vintage), negative zebra (in negative), darkroom mole (a star-nosed mole; fixes and frames), shutter owl (the hunter; sees in the flash, reads negatives), sepia thylacine (the rare one; an old photograph of one)
-- [ ] **the drowned grand hotel** (Hotel): BellhopCrab (bellhop crab), RoomServiceJelly (room-service jelly), DoormanSnail (doorman snail), SleepwalkerSquid (sleepwalker squid), ChambermaidCuttle (chambermaid cuttle), DoNotDisturbShark (do-not-disturb shark), HoneymoonWhale (honeymoon whale)
+- [x] **the drowned grand hotel** (redesign 22, 9 Dec): bellhop raccoon (the fruit basket; lost luggage), room-service pangolin (uncurls like a dome lifted), doorman peacock (holds the revolving door), sleepwalker sifaka (walks a diver in their sleep), chambermaid magpie (turndown; the chocolate), do-not-disturb cassowary (the hunter; respects the sign), honeymoon axolotl (the rare one; newlyweds again)
 - [ ] **the drowned roller rink** (Rink): RollerCrab (roller crab), DiscoBallJelly (disco-ball jelly), OrganistSnail (organist snail), CouplesSkateSquid (couples-skate squid), SkateKeyCuttle (skate-key cuttle), SpeedSkateShark (speed-skate shark), MirrorballWhale (mirrorball whale)
 - [ ] **the drowned ice-cream parlour** (Parlour): SundaeCrab (sundae crab), WaferJelly (wafer jelly), SprinkleSnail (sprinkle snail), BrainFreezeSquid (brain-freeze squid), ScoopCuttle (scoop cuttle), KnickerbockerShark (knickerbocker shark), NeapolitanWhale (neapolitan whale)
 - [ ] **the drowned barber's shop** (Barber): LatherCrab (lather crab), PoleJelly (pole jelly), WaxSnail (moustache-wax snail), StropSquid (strop squid), QuiffCuttle (quiff cuttle), CutThroatShark (cut-throat shark), HotTowelWhale (hot-towel whale)

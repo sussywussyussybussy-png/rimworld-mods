@@ -200,6 +200,13 @@ namespace OpenSeas
             { "Fish_Pit_NegativeSquid", Alarm },             // a zebra barks and they're all off
             { "Fish_Pit_DarkroomCuttle", Numb },             // a mole's numbing bite
             { "Fish_Pit_ShutterShark", Grip },               // an owl's talons do not let go
+            // the drowned grand hotel (redesign 22)
+            { "Fish_Pit_BellhopCrab", Mend },                // raccoons look after their own
+            { "Fish_Pit_RoomServiceJelly", ShellUp },        // a pangolin curls up tight
+            { "Fish_Pit_DoormanSnail", Alarm },              // a peacock screams
+            { "Fish_Pit_SleepwalkerSquid", Curious },        // a sifaka comes to look at anyone awake
+            { "Fish_Pit_ChambermaidCuttle", Shy },           // a magpie is off in a flutter
+            { "Fish_Pit_DoNotDisturbShark", Numb },          // a cassowary's kick
         };
 
         public static int Of(Thing t)

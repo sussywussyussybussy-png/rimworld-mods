@@ -148,17 +148,17 @@ namespace OpenSeas
         public List<int> doughRisen = new List<int>();                          // round 837: dough camels that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty sparrows, this dive
-        public List<int> turnedDown = new List<int>();                          // round 852: divers a chambermaid cuttle has turned down, this dive
+        public List<int> turnedDown = new List<int>();                          // round 852: divers a chambermaid magpie has turned down, this dive
         public Dictionary<int, int> dndHung = new Dictionary<int, int>();     // diver -> do-not-disturb until (tick)
-        public List<int> sleepwalked = new List<int>();                         // round 853: divers a sleepwalker squid has led, this dive
+        public List<int> sleepwalked = new List<int>();                         // round 853: divers a sleepwalker sifaka has led, this dive
         public Dictionary<int, int> sleepwalkTo = new Dictionary<int, int>(); // diver -> the cell (index) they are sleepwalking to
         public List<int> deskLeft = new List<int>();                            // round 854: divers who have rung and gone away from the desks, this dive
         public List<int> rangTwice = new List<int>();                           // divers who have rung for service a second time, this dive
-        public List<int> doorHeld = new List<int>();                            // round 855: doorman snails that have held the revolving door, this dive
+        public List<int> doorHeld = new List<int>();                            // round 855: doorman peacocks that have held the revolving door, this dive
         public Dictionary<int, int> doorSpun = new Dictionary<int, int>();    // hunter -> forgetful until (tick)
-        public bool honeymooned;                                                // round 856: a couple has been just married again by the honeymoon whale, this dive
-        public List<int> holidayMood = new List<int>();                         // divers the honeymoon whale has put in a holiday mood, this dive
-        public List<int> luggageGiven = new List<int>();                        // round 858: divers a bellhop crab has brought lost luggage, this dive
+        public bool honeymooned;                                                // round 856: a couple has been just married again by the honeymoon axolotl, this dive
+        public List<int> holidayMood = new List<int>();                         // divers the honeymoon axolotl has put in a holiday mood, this dive
+        public List<int> luggageGiven = new List<int>();                        // round 858: divers a bellhop raccoon has brought lost luggage, this dive
         public Dictionary<int, int> counterNear = new Dictionary<int, int>(); // round 860: diver -> looks at a skate-hire counter
         public List<int> skatesFor = new List<int>();                           // divers who have hired skates, this dive
         public bool couplesSkated;                                              // round 861: the couples' skate has been, this dive
@@ -447,7 +447,7 @@ namespace OpenSeas
         public bool dummiesSet;                                                 // round 904: the tailor's dummies have been stood out, this dive
         public List<int> tapeMeasured = new List<int>();                        // round 903: divers a tape-measure jelly has measured, this dive
         public List<int> pinnedDown = new List<int>();                          // round 902: hunters pin crabs have pinned by the shadow, this dive
-        public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
+        public List<int> roomServed = new List<int>();                          // round 851: divers a room-service pangolin has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
         public List<int> negativeTurned = new List<int>();                      // round 847: divers a negative zebra has turned, this dive

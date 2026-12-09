@@ -10929,8 +10929,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BellhopCrab</defName>
-    <label>bellhop crab</label>
-    <description>A small bright red crab with a neat round shell like a pillbox cap and big gold spots on its back like brass buttons, that scurries about the drowned grand hotel's lobby by day carrying things nobody asked it to carry. Ring the bell twice by day and one will come running with a basket of fruit and an apology; and what it carries, now and then, is somebody's lost luggage, for you.\n\nFound nowhere but the cesspit. Sweet and quick; very fresh. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <label>bellhop raccoon</label>
+    <description>A raccoon, grizzled grey with a black bandit's mask and a tail ringed black, and on its crown a patch of red like a bellhop's pillbox cap, that scurries about the drowned grand hotel's lobby by day with its clever black hands full, carrying things nobody asked it to carry. Ring the bell twice by day and one will come running with a basket of fruit and an apology; and what it carries, now and then, is somebody's lost luggage, for you. They look after their own, and tend each other's hurts.\n\nFound nowhere but the cesspit. Rich and a little greasy; it has been at the kitchens. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellhopCrab</texPath>
     </graphicData>
@@ -10941,8 +10941,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RoomServiceJelly</defName>
-    <label>room-service jelly</label>
-    <description>A wide silver-domed jelly like the cover on a room-service tray, that drifts up and down the drowned grand hotel's corridors by day, and stops at doors, and waits, as if somebody had ordered it. Carry a room key and it will stop for you, and lift its dome.\n\nFound nowhere but the cesspit. Rich and delicate; tastes of a breakfast in bed. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <label>room-service pangolin</label>
+    <description>A pangolin, scaled all over in overlapping silver like a dish cover, that trundles up and down the drowned grand hotel's corridors by day and stops at doors, and curls up, and waits, a perfect silver dome, as if somebody had ordered it. Carry a room key and it will stop for you, and uncurl, slowly, like a cover lifted off a tray. Touch one and it curls up tight, and stays curled.\n\nFound nowhere but the cesspit. Rich and delicate; tastes of a breakfast in bed. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoomServiceJelly</texPath>
     </graphicData>
@@ -10953,8 +10953,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoormanSnail</defName>
-    <label>doorman snail</label>
-    <description>A tall snail with a dark green shell banded in gold braid, like a doorman's greatcoat, that stands by the drowned grand hotel's revolving doors by day and very slowly lets people in. Run to it with something hunting you and it will hold the revolving door for you, once, and send whatever is behind you round and round until it forgets what it was doing.\n\nFound nowhere but the cesspit. Firm and formal; a little salty. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <label>doorman peacock</label>
+    <description>A peacock, deep blue and green and braided across in gold like a doorman's greatcoat, its long train of eyed feathers held down behind it like the coat's tails and a crest on its head like a cap badge, that stands by the drowned grand hotel's revolving doors by day and very grandly lets people in. Run to it with something hunting you and it will hold the revolving door for you, once, and send whatever is behind you round and round until it forgets what it was doing. Startle one and it screams, and the whole lobby hears.\n\nFound nowhere but the cesspit. Rich and dark; it was a shame to. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoormanSnail</texPath>
     </graphicData>
@@ -10965,8 +10965,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SleepwalkerSquid</defName>
-    <label>sleepwalker squid</label>
-    <description>A pale grey squid with heavy, faraway eyes that never seem to see what is in front of them, that drifts along the drowned grand hotel's corridors at night with its arms held out in front of it, and goes into rooms that are not its own, and lies down. A diver it passes close to shuts their eyes and follows it, and wakes up rested somewhere else, with a key in their hand.\n\nFound nowhere but the cesspit. Soft and mild; it makes you drowsy. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <label>sleepwalker sifaka</label>
+    <description>A sifaka, a lemur in white wool with a dark bare face and round orange eyes that never seem to see what is in front of them, that goes along the drowned grand hotel's corridors at night the way sifakas go, sideways, in long slow bounds, its arms held out in front of it like a sleepwalker's, and goes into rooms that are not its own, and lies down. A diver it passes close to shuts their eyes and follows it, and wakes up rested somewhere else, with a key in their hand. It comes and looks at anyone awake.\n\nFound nowhere but the cesspit. Lean and sweet; tastes of a late breakfast. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleepwalkerSquid</texPath>
     </graphicData>
@@ -10977,8 +10977,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChambermaidCuttle</defName>
-    <label>chambermaid cuttle</label>
-    <description>A neat black-and-white cuttlefish, banded like an apron over a black dress, that comes out at night in the drowned grand hotel and turns down the beds, and leaves a little shell on every pillow. It will turn down a diver, too, and hang a do-not-disturb sign on them that the do-not-disturb shark respects.\n\nFound nowhere but the cesspit. Clean and crisp. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <label>chambermaid magpie</label>
+    <description>A magpie, neat in black like a dress and white like an apron, its wings and long tail glossed blue-green, that comes out at night in the drowned grand hotel and turns down the beds, and leaves a little chocolate in gold foil on every pillow, which it has a weakness for. It will turn down a diver, too, and hang a do-not-disturb sign on them that the do-not-disturb cassowary respects. It is off in a flutter if you reach for it.\n\nFound nowhere but the cesspit. Clean and crisp. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChambermaidCuttle</texPath>
     </graphicData>
@@ -10989,8 +10989,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoNotDisturbShark</defName>
-    <label>do-not-disturb shark</label>
-    <description>A long grey shark with red tips to its fins, red as a sign hung on a door handle, that hunts the drowned grand hotel's corridors at night and goes for anyone who knocks on the wrong door: ring the front desk bell twice at night and it comes. It respects a do-not-disturb sign.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <label>do-not-disturb cassowary</label>
+    <description>A cassowary as tall as a door, shaggy black all over like a coat of hair, with a long bare neck bright blue, a tall grey horn of a casque, and two red wattles hanging at its throat like a sign on a door handle, that hunts the drowned grand hotel's corridors at night and goes for anyone who knocks on the wrong door: ring the front desk bell twice at night and it comes. It respects a do-not-disturb sign. One kick of its dagger claw numbs a whole leg.\n\nFound nowhere but the cesspit. Strong and plain; it keeps well. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoNotDisturbShark</texPath>
     </graphicData>
@@ -11001,8 +11001,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HoneymoonWhale</defName>
-    <label>honeymoon whale</label>
-    <description>A vast pale pink whale, soft as a satin pillow, very rarely in the drowned grand hotel, drifting slowly through the lobby with a look of great contentment, as if it had had the best week of its life and is in no hurry for it to end. Its contentment is catching; and a couple who come to it together are, for a while, newlyweds again.\n\nFound nowhere but the cesspit. Sweet and very tender; it tastes of a holiday. Found nowhere but the drowned grand hotel, very rarely, below the unbottom.</description>
+    <label>honeymoon axolotl</label>
+    <description>An axolotl as long as a bus, soft satin pink, with three feathery deep-pink gill frills each side of its head like a bride's corsage and a wide smile it cannot help, very rarely in the drowned grand hotel, drifting slowly through the lobby with a look of great contentment, as if it had had the best week of its life and is in no hurry for it to end. Its contentment is catching; and a couple who come to it together are, for a while, newlyweds again.\n\nFound nowhere but the cesspit. Sweet and soft. You would have to be a monster. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoneymoonWhale</texPath>
     </graphicData>
@@ -19933,16 +19933,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>room service</label>
-        <description>A jelly with a silver dome stopped in front of me in the drowned hotel like I was a door, and lifted the dome, and there was dinner under it, hot, with a card. I didn't order it. I'm not complaining.</description>
+        <description>A pangolin curled up like a silver dome stopped in front of me in the drowned hotel like I was a door, and uncurled, and there was dinner under it, hot, with a card. I didn't order it. I'm not complaining.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 852: a chocolate on the pillow from a chambermaid cuttle (PitHotel) -->
+  <!-- round 852: a chocolate on the pillow from a chambermaid magpie (PitHotel) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitPillowChocolate</defName>
     <label>pillow chocolate</label>
-    <description>A little dark chocolate in the shape of a scallop shell, wrapped in gold foil, left by a chambermaid cuttle in the drowned grand hotel where a pillow would have been. It is a little salty. All the best ones are.</description>
+    <description>A little dark chocolate in the shape of a scallop shell, wrapped in gold foil, left by a chambermaid magpie in the drowned grand hotel where a pillow would have been. It is a little salty. All the best ones are.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitPillowChocolate</texPath>
     </graphicData>
@@ -19974,7 +19974,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>turned down</label>
-        <description>A chambermaid cuttle in the drowned hotel turned me down like a bed, and left me a chocolate, and hung a do-not-disturb sign on me. Nobody has ever looked after me so carefully. It was a cuttlefish.</description>
+        <description>A chambermaid magpie in the drowned hotel turned me down like a bed, and left me a chocolate, and hung a do-not-disturb sign on me. Nobody has ever looked after me so carefully. It was a magpie.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -19986,7 +19986,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>sleepwalked</label>
-        <description>A squid in the drowned hotel walked me in my sleep, down a corridor, into a room that was only there for a moment. I woke up with a key in my hand and the best sleep I have had in weeks.</description>
+        <description>A sifaka in the drowned hotel walked me in my sleep, down a corridor, into a room that was only there for a moment. I woke up with a key in my hand and the best sleep I have had in weeks.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -19998,7 +19998,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>with the compliments of the management</label>
-        <description>I complained at the front desk of the drowned hotel and a crab brought me a basket of fruit and a card of apology. It is the best service I have ever had, and it was underwater.</description>
+        <description>I complained at the front desk of the drowned hotel and a raccoon brought me a basket of fruit and a card of apology. It is the best service I have ever had, and it was underwater.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -20010,7 +20010,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>the doorman held the door</label>
-        <description>Something was hunting me through the drowned hotel and the doorman snail held the revolving door for me and sent it round and round until it forgot me. I should have tipped him.</description>
+        <description>Something was hunting me through the drowned hotel and the doorman peacock held the revolving door for me and sent it round and round until it forgot me. I should have tipped him.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -20022,12 +20022,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>a holiday mood</label>
-        <description>A great pink whale drifted past me in the lobby of the drowned hotel, so contented it was catching. I feel as if I am on holiday.</description>
+        <description>A great pink axolotl drifted past me in the lobby of the drowned hotel, smiling, so contented it was catching. I feel as if I am on holiday.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
       <li>
         <label>just married, again</label>
-        <description>The honeymoon whale looked at us in the lobby of the drowned hotel and for a while we were newlyweds again, shy, with a key to the honeymoon suite. I had forgotten what that felt like.</description>
+        <description>The honeymoon axolotl looked at us in the lobby of the drowned hotel and for a while we were newlyweds again, shy, with a key to the honeymoon suite. I had forgotten what that felt like.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
@@ -20069,12 +20069,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>lost luggage</label>
-        <description>A crab in the drowned hotel brought me a stranger's suitcase from lost property, with something good in it, folded in tissue paper. I hope they do not need it.</description>
+        <description>A raccoon in the drowned hotel brought me a stranger's suitcase from lost property, with something good in it, folded in tissue paper. I hope they do not need it.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
       <li>
         <label>their suitcase</label>
-        <description>A crab in the drowned hotel brought me a suitcase from lost property with the name of somebody I lost on the tag. Inside was exactly the sort of thing they used to wear. They must have stayed there.</description>
+        <description>A raccoon in the drowned hotel brought me a suitcase from lost property with the name of somebody I lost on the tag. Inside was exactly the sort of thing they used to wear. They must have stayed there.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
