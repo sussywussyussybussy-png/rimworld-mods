@@ -9,6 +9,10 @@
 //    it at last, for the occasion it was laid down for. TapJoy recreation and OS_PitThought_Tapped (+3). The first cask
 //    the colony ever taps, the smell of malt comes up through the whole brewery and the copper ticks as if it were
 //    warming. ErrorOnce 81224319 (the tick hook in PitHunt).
+//  - Rolled up (round 1061). By day a diver who comes within RollReach of a cask crab, once a dive each (rolledBy), has a
+//    little firkin rolled up to their feet by it, the way it rolls itself along the cellar floor, one that was never
+//    broached and is sound, and they bring it up: RollBeer bottles of beer into their inventory (or at their feet if
+//    it will not take them). ErrorOnce 81224320.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +25,9 @@ namespace OpenSeas
         public const string Key = "Brewery", CaskDef = "OS_PitFeature_Cask", Floor = "OS_PitBreweryFlags", WhaleDef = "Fish_Pit_VatWhale";
         public const float Reach = 2.5f, TapJoy = 0.15f;
         public const int TapLooks = 2;
+        public const string RollDef = "Fish_Pit_CaskCrab";
+        public const float RollReach = 1.9f;
+        public const int RollBeer = 3;
 
         // "whose it was|what it was for"
         public static readonly string[] Casks = {
@@ -51,6 +58,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Roll(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81224320); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CaskDef);
             if (def == null) return;
             List<Thing> casks = map.listerThings.ThingsOfDef(def);
@@ -67,6 +79,28 @@ namespace OpenSeas
                 mem.caskNear.Remove(p.thingIDNumber);
                 mem.tappedBy.Add(p.thingIDNumber);
                 Tap(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- rolled up (round 1061)
+        static void Roll(Map map, PitMapMemory mem)
+        {
+            ThingDef beer = DefDatabase<ThingDef>.GetNamedSilentFail("Beer");
+            if (beer == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.rolledBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, RollDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, RollReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.rolledBy.Add(p.thingIDNumber);
+                Thing t = ThingMaker.MakeThing(beer);
+                t.stackCount = RollBeer;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
+                Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
