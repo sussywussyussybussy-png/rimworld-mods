@@ -77,6 +77,8 @@ namespace OpenSeas
         public List<string> figuresNamed = new List<string>();                        // wax figures named at the drowned waxworks, ever (round 940)
         public List<string> headlinesPrinted = new List<string>();                    // headlines printed at the drowned printing works, ever (round 930)
         public List<string> callsPut = new List<string>();                            // calls put through at the drowned telephone exchange, ever (round 920)
+        public bool breweryClosed;                                                    // every cask tapped: the last cask (round 1069)
+        public List<string> breweryCrew = new List<string>();                         // who was there for the last cask (round 1069)
         public bool smithyClosed;                                                     // every slate done: the last job (round 1059)
         public List<string> smithyCrew = new List<string>();                          // who was there for the last job (round 1059)
         public bool potteryClosed;                                                    // every pot fired: the last firing (round 1049)
@@ -267,6 +269,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref pawnshopClosed, "osPitLogPawnshopClosed", false);
             Scribe_Values.Look(ref lanesClosed, "osPitLogLanesClosed", false);
             Scribe_Values.Look(ref hospitalClosed, "osPitLogHospitalClosed", false);
+            Scribe_Values.Look(ref breweryClosed, "osPitLogBreweryClosed", false);
+            Scribe_Collections.Look(ref breweryCrew, "osPitLogBreweryCrew", LookMode.Value);
+            if (breweryCrew == null) breweryCrew = new List<string>();
             Scribe_Values.Look(ref smithyClosed, "osPitLogSmithyClosed", false);
             Scribe_Collections.Look(ref smithyCrew, "osPitLogSmithyCrew", LookMode.Value);
             if (smithyCrew == null) smithyCrew = new List<string>();

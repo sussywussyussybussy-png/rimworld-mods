@@ -44,6 +44,15 @@
 //    running at once: every colonist on the layer taps a cask (a cask each into casksTapped; tappedBy, so the drayman
 //    cannot lift them; TapJoy and OS_PitThought_Tapped), and every drayman shark on the layer leaves off hunting.
 //    One message. ErrorOnce 81224326.
+//  - The last cask (round 1069, the finale). When every cask is tapped (PitLog.casksTapped reaches Casks.Length), the
+//    next time divers are on the layer the last cask, chalked only with the date of the morning the water came, has been
+//    tapped in the night by nobody, and on its head stands a pewter tankard, full, with the colony's name on it. Every
+//    hunter on the layer recovers, every diver there has their recreation filled and is remembered
+//    (PitLog.breweryCrew), every colonist has OS_PitThought_LastCask (+6 there, +3 at home), and a letter tells it. The
+//    tankard is given to one of them, minified, as OS_PitHomeTankard (Building_PitHomeTankard: every evening at
+//    ToastHour, the hour of the beanfeast, everyone awake in its room raises a toast and has OS_PitThought_Toast, +3
+//    for the brewery's crew and +2 for the rest). Then the brewery is closed (PitLog.breweryClosed; Closed, a hush in
+//    PitHunt). ErrorOnce 81224327.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -53,6 +62,7 @@ namespace OpenSeas
 {
     public static class PitBrewery
     {
+        public const string HomeDef = "OS_PitHomeTankard";
         public const string Key = "Brewery", CaskDef = "OS_PitFeature_Cask", Floor = "OS_PitBreweryFlags", WhaleDef = "Fish_Pit_VatWhale";
         public const float Reach = 2.5f, TapJoy = 0.15f, WhaleReach = 6f;
         public const int TapLooks = 2;
@@ -102,6 +112,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.breweryClosed && fin.casksTapped.Count >= Casks.Length) { LastCask(map, fin); return; }
             if (!mem.vatSeen)
             {
                 try { VatWhale(map, mem); }
@@ -167,6 +179,51 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
                 Messages.Message("A cask crab came rumbling across the cellar floor of the drowned brewery the way it rolls itself along, and rolled something up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the last cask (round 1069, the finale)
+        static void LastCask(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.breweryClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.LastCask: " + e, 81224327); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+                if (!log.breweryCrew.Contains(p.LabelShort)) log.breweryCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastCask", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*your very good health*", 6f);
+            Find.LetterStack.ReceiveLetter("The last cask", col + " has tapped every cask in the cellar of the drowned brewery now, from " + Whose(0) + "'s, laid down for " + ForWhat(0) + ", to " + Whose(Casks.Length - 2) + "'s, and drunk to every one of them, late as it was.\n\nAll but one: the last cask, at the end of the row, with no name chalked on its head at all, only a date, the date of the morning the water came. When " + names.ToCommaList(true) + " came down, it had been tapped. Somebody, nobody, had knocked the tap in during the night, and on its head stood a pewter tankard, full to the brim with a good head on it, and round the tankard, engraved in a careful hand, " + col + ".\n\nThe drayman shark lay by the empty dray and did not hunt anyone. The bung eels lay still in their casks. And somewhere above, the cold copper ticked once more, as if it were cooling after the last brew of all, and the brewery went quiet for good, and " + by.LabelShort + " drank what was in the tankard and brought it up.\n\nAt home, every evening at seven, the hour of the beanfeast, whoever is about raises it.\n\nThe brewery is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.breweryClosed;
         }
 
         // ---------------------------------------------------------------- the vat whale (round 1068)
@@ -396,6 +453,52 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- the pewter tankard, at home (round 1069)
+    public class Building_PitHomeTankard : Building
+    {
+        public const int ToastHour = 19;
+        int lastDay = -1, evenings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeTankardDay", -1);
+            Scribe_Values.Look(ref evenings, "osHomeTankardEvenings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != ToastHour) return;
+                lastDay = day;
+                evenings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*your very good health*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.breweryCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_Toast", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the brewery's tankard: " + e, 81224327); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Evenings it has been raised: " + evenings + (log != null ? "\nThe brewery's crew: " + log.breweryCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -244,6 +244,7 @@ namespace OpenSeas
             if (PitMill.Closed(map)) return;         // the drowned watermill after the last sack (round 1039)
             if (PitPottery.Closed(map)) return;      // the drowned pottery after the last firing (round 1049)
             if (PitSmithy.Closed(map)) return;       // the drowned smithy after the last job (round 1059)
+            if (PitBrewery.Closed(map)) return;      // the drowned brewery after the last cask (round 1069)
             if (PitHospital.Closed(map)) return;     // the drowned cottage hospital after the last patient (round 989)
             if (PitLanes.Closed(map)) return;        // the drowned bowling alley after the last game (round 979)
             if (PitPawnshop.Closed(map)) return;     // the drowned pawnshop after the last pledge (round 969)
