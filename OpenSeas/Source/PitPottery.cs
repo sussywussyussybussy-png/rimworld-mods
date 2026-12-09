@@ -18,6 +18,12 @@
 //    way the crab presses itself into everything, and the slab goes up on the shelf with the pots to be fired with
 //    them. OS_PitThought_Handprint (+2). The handprints are kept for the finale: whoever has one on the shelf counts as
 //    the pottery's own. No new ErrorOnce.
+//  - Caked (round 1043). Any wild creature (not a slip jelly) that comes within SlipReach of a slip jelly comes out with
+//    a thin film of slip over it, which dries and cakes and cracks, worst of all over its eyes: OS_PitSlipCaked for a
+//    while (Sight down), and not again until it has worn off (the hediff is the cooldown). While it lasts it sees
+//    divers only CakedSight as far (Caked, a seen multiplier in PitHunt). Not a diver-side hiding place, like the
+//    garage's goggles or the weather station's sea-fret: the hunter's own eyes. The first of a dive gets a message
+//    (slipCaked). ErrorOnce 81224302.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -34,6 +40,8 @@ namespace OpenSeas
         public const float GlazeReach = 1.5f;
         public const string PrintDef = "Fish_Pit_ClayCrab";
         public const float PrintReach = 1.9f;
+        public const string SlipDef = "Fish_Pit_SlipJelly", CakedDef = "OS_PitSlipCaked";
+        public const float SlipReach = 2f, CakedSight = 0.5f;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -65,6 +73,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
+            Cake(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -82,6 +91,42 @@ namespace OpenSeas
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- caked (round 1043)
+        static void Cake(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CakedDef);
+            if (hd == null) return;
+            List<Pawn> jellies = PitLido.Alive(map, SlipDef);
+            if (jellies.Count == 0) return;
+            List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            for (int k = 0; k < all.Count; k++)
+            {
+                FishPawn f = all[k] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || f.health == null || f.def.defName == SlipDef) continue;
+                if (f.health.hediffSet.HasHediff(hd)) continue;
+                bool near = false;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(f.Position, SlipReach)) { near = true; break; }
+                if (!near) continue;
+                try { f.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Cake: " + e, 81224302); } catch { } }
+                MoteMaker.ThrowText(f.DrawPos, map, "*caked in slip*", 3f);
+                if (!mem.slipCaked && f.def.defName == "Fish_Pit_KilnShark")
+                {
+                    mem.slipCaked = true;
+                    Messages.Message("The " + f.LabelShort + " went through a slip jelly in the drowned pottery and came out with a thin film of slip all over it, and the slip dried and caked and cracked, worst of all over its eyes. For a while it will see a diver only half as far.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+        }
+
+        public static float Caked(Pawn d, Pawn f, Map map)
+        {
+            if (f == null || map == null || f.health == null) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CakedDef);
+            return hd != null && f.health.hediffSet.HasHediff(hd) ? CakedSight : 1f;
         }
 
         // ---------------------------------------------------------------- a handprint (round 1042)

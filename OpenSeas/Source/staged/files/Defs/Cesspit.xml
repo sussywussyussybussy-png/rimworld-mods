@@ -21207,6 +21207,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1040: the drowned pottery (PitPottery) -->
   <HediffDef>
+    <defName>OS_PitSlipCaked</defName>
+    <label>caked in slip</label>
+    <description>A slip jelly in the drowned pottery left a thin film of slip over this one, and it has dried and caked and cracked, worst of all over its eyes. It cannot see far. It will flake off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.7, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitGlazed</defName>
     <label>glazed</label>
     <description>This one walked through a glaze snail's trail in the drowned pottery and came out glazed all over, thin as an eggshell and shining blue-green, like a pot out of the kiln. The heat and the cold do not get in. It will craze and flake off in a while.</description>
