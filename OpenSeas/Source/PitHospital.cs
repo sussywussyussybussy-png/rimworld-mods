@@ -34,6 +34,11 @@
 //    a ward bed in visiting hours, once a dive each (visitedBy), has somebody come and sit with them, one of Visitors, as
 //    though they were the patient: VisitJoy recreation, OS_PitThought_Visited (+3), and the paper bag of fruit left on
 //    the locker, VisitFruit berries.
+//  - PUT UNDER (round 986). A drip eel hangs from a drip stand like the line from a bottle. When something hunting comes
+//    within DripReach of one with a diver within DripDanger of it, the eel, once a dive each (dripUsed), drops on it and
+//    puts the line in, and it goes under: the game's own anaesthetic (HediffDefOf.Anesthetic), so it lies down asleep for
+//    a while, where a diver can deal with it or go round. It does not slow or stun it as the wax and the hydrants do: it
+//    puts it out.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -57,6 +62,8 @@ namespace OpenSeas
         public const float ThermoReach = 2f;
         public const int OffFrom = 1, OffTo = 4, OffUntil = 6;
         public const int VisitHour = 15, VisitFruit = 6;
+        public const string DripDef = "Fish_Pit_DripEel";
+        public const float DripReach = 2.5f, DripDanger = 9f;
         public const float VisitJoy = 0.15f;
         public static readonly string[] Visitors =
         {
@@ -107,6 +114,7 @@ namespace OpenSeas
             Screens(map, mem, beds);
             LooksInOnThem(map, mem, beds);
             BindUp(map, mem);
+            PutUnder(map, mem);
             if (GenLocalDate.HourOfDay(map) == VisitHour) VisitingHours(map, mem, beds);
             if (mem.offDutyAt < 0) ReadTheChart(map, mem, beds);
             else if (!mem.offDutyDone) GoesOff(map, mem);
@@ -174,6 +182,37 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- put under (round 986)
+        static void PutUnder(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = PitLido.Alive(map, DripDef);
+            if (eels.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn e in eels)
+            {
+                if (mem.dripUsed.Contains(e.thingIDNumber) || Hunting(e)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed && a.health != null) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn h = null, d = null;
+                foreach (Pawn a in hunters)
+                {
+                    if (a.Downed || !a.Position.InHorDistOf(e.Position, DripReach)) continue;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(a.Position, DripDanger)) { d = p; break; }
+                    if (d != null) { h = a; break; }
+                }
+                if (h == null) continue;
+                mem.dripUsed.Add(e.thingIDNumber);
+                try { h.health.AddHediff(HediffDefOf.Anesthetic); }
+                catch (Exception ex) { try { Log.ErrorOnce("[Open Seas] PitHospital.PutUnder: " + ex, 81224261); } catch { } }
+                MoteMaker.ThrowText(h.DrawPos, map, "*count back from ten*", 5f);
+                Messages.Message("A drip eel let go of its drip stand in the drowned cottage hospital and dropped on " + h.LabelShort + " as it came for " + d.LabelShort + ", and put the line in, quick and neat, as a line goes into the back of a hand, and " + h.LabelShort + " went slow, and slower, and lay down on the linoleum, and went under. It will sleep a while.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- visiting hours (round 985)
