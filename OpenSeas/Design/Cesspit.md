@@ -166,11 +166,13 @@ What it means for the build:
     ~~**The drowned launderette**~~ (780, built, `PitLaunderette.cs`: machines turning forever, a lost sock in every
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
-    **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; 795 a hunter turns pupil after detention; 796 parents' evening; 797 sports day; 798 the school play; still to come, fish that sit the
-    lessons in rows), and after it **the drowned greenhouse** (800:
+    ~~**The drowned school**~~ (790, built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
+    dive and a gold star for the right answer, the bell and detention, the register answered for the dead, the lollipop
+    whale seeing divers across, a school report at home, a hunter turned pupil, parents' evening, sports day, the school
+    play; finished in 799 with the last day of term and the leavers' book). Next, **the drowned greenhouse** (800, to build:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
-    shed with something living in it).
+    shed with something living in it), and after it **the drowned cinema** (810: rows of
+    velvet seats, a projector still running a film nobody made, an usherette with a torch, an interval with ices).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -809,6 +811,8 @@ What it means for the build:
 - The finale at 799: the last day of term, the school lets out, and everything in it swims up out of the gate at once.
 - The last day of term (799): the school lets out, everything swims up out of the gate, and the colony is given a leavers' book signed by the creatures.
 - A cardboard crown keepsake from the truant squid.
+- The drowned cinema (810): velvet seats, a projector running a film nobody made, an usherette with a torch, ices at the interval.
+- A school photograph at home, the whole school in rows, the colony's divers among them.
 
 ## Done
 
@@ -2245,6 +2249,9 @@ At eleven, once a dive (PitMapMemory.sportsDay), the divers on the layer race al
 ### Round 798, the school play
 At six in the evening, once a dive (PitMapMemory.schoolPlay), the drowned school puts on its play, "The Sea Comes In". Every diver on the layer is handed a part out of a cardboard box (one of sixteen: the Narrator, the Tide (going out), Third Herring, the Back Half of a Whale, the Curtain...), and every creature on the layer comes to watch: any hunt stops, and for an hour nothing hunts (playUntil; PitSchool.Play, a map-wide hush in PitHunt beside detention). The truant squid, if about, plays the King of the Deep in a cardboard crown. Every diver learns 400 Artistic; the applause goes by the cast's best Artistic: "fluffed my lines" (+1), "the school play" (+3, from 6) or "a standing ovation" (+6, from 12).
 
+### Round 799, the last day of term
+The end of the drowned school. When the colony has learned all sixteen lessons on the blackboards (PitLog.lastDayOfTerm, once ever), the board writes END OF TERM, the bell rings by itself, every creature on the layer stops what it is doing ("*SCHOOL'S OUT*"), and the whole school goes out through the gate and up into the dark water together (a letter). Every colonist has "school's out" (+6 there, +3 elsewhere). The diver gets the leavers' book (`OS_PitLeaversBook`, `Building_PitLeaversBook`, new art: an autograph book open, every page signed with names, a fin print, a claw print, a chalk star): every afternoon at four it is home time, and everyone in its room has "home time" (+2) and 200 Intellectual xp. From then on the school is on holiday: nothing on its layer will hunt anyone ever again (PitSchool.Holiday, a map-wide hush in PitHunt). ErrorOnce 81224164.
+
 ### Round 792, the register
 The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).
 
@@ -2265,3 +2272,6 @@ Sports day: at eleven the divers race on the drowned playing field by move speed
 
 ### Round 798, the school play
 The school play: at six every diver is handed one of sixteen parts in "The Sea Comes In", and for an hour every creature is the audience and nothing hunts (PitSchool.Play); the truant squid plays the King of the Deep; applause by the best Artistic (+1/+3/+6), 400 Artistic xp each.
+
+### Round 799, the last day of term
+The last day of term, the end of the drowned school: all sixteen lessons learned, the school lets out for good (nothing hunts on its layer again, PitSchool.Holiday), "school's out" for everyone (+6/+3), and the leavers' book at home (OS_PitLeaversBook, new art; home time at four: +2 and 200 Intellectual). ErrorOnce 81224164.

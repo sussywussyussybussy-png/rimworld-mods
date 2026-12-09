@@ -1797,6 +1797,35 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SchoolsOut</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>school's out</label>
+        <description>They say the drowned school let out for good. Every lesson learned, and the whole school went up out of the gate together, like the last day of term. I remember that feeling. The whole summer in front of you.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>school's out</label>
+        <description>I was there on the last day of term in the drowned school. The bell rang and rang and every creature in it went out through the gate together and up into the dark, running, shouting without a sound. The headmaster took off its gown. I've never felt so free in my life, and it wasn't even me.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HomeTime</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>home time</label>
+        <description>Four o'clock, and the leavers' book from the drowned school says it's home time. I turned a page and read a name written in a fin print. That feeling of the day being done.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SchoolPlay</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5075,6 +5104,38 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 799: the leavers' book, given on the last day of term (PitSchool, Building_PitLeaversBook); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLeaversBook</defName>
+    <label>the leavers' book</label>
+    <description>An autograph book bound in plum cloth, lying open, a yellow ribbon for a bookmark, and every pastel page signed in different inks: round careful names, fin prints, claw prints, a chalk star. ALL THE BEST. DON'T FORGET US. It was on the teacher's desk in the drowned school on the last day of term, when the whole school went out through the gate and up into the dark water, and did not look back.\n\nEvery afternoon at four it is home time: everyone in its room feels it, and turns a page, and learns a little.</description>
+    <thingClass>OpenSeas.Building_PitLeaversBook</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLeaversBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
 

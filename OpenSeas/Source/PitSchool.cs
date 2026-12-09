@@ -46,6 +46,12 @@
 //    (PitSchool.Play, a map-wide hush in PitHunt). If the truant squid is about, it plays the lead in a cardboard crown.
 //    The applause goes by the divers' best Artistic: OS_PitThought_SchoolPlay, "fluffed my lines" (+1), "the school
 //    play" (+3, from PlayGood) or "a standing ovation" (+6, from PlayGreat); every diver learns PlayXp Artistic.
+//  - THE LAST DAY OF TERM (round 799), the end of the school. When the colony has learned all sixteen lessons
+//    (PitLog.lastDayOfTerm, once ever; LastDay from Answer), the bell rings itself, every creature on the layer stops what
+//    it is doing, and the school lets out: every colonist has "school's out" (OS_PitThought_SchoolsOut; +6 on the layer,
+//    +3 elsewhere), the diver gets the leavers' book (OS_PitLeaversBook, Building_PitLeaversBook: every day at HomeTime,
+//    everyone in its room has "home time" +2 and HomeXp Intellectual; ErrorOnce 81224164), and from then on the school
+//    is on holiday: nothing hunts on its layer ever again (PitSchool.Holiday, a map-wide hush in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,6 +60,44 @@ using Verse;
 
 namespace OpenSeas
 {
+    // The leavers' book at home (round 799).
+    public class Building_PitLeaversBook : Building
+    {
+        public const int HomeTime = 16;
+        public const float HomeXp = 200f;
+        int lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osLeaversDay", -1);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != HomeTime) return;
+                lastDay = day;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                int n = 0;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_HomeTime");
+                    if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, HomeXp, false);
+                    n++;
+                }
+                if (n > 0) MoteMaker.ThrowText(DrawPos, Map, "*home time*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the leavers' book: " + e, 81224164); }
+        }
+    }
+
     // The school report at home (round 794).
     public class Building_PitSchoolReport : Building
     {
@@ -120,6 +164,7 @@ namespace OpenSeas
         public const int PlayHour = 18, PlayTicks = 2500, PlayGood = 6, PlayGreat = 12;
         public const float PlayXp = 400f;
         public const string TruantDef = "Fish_Pit_TruantSquid";
+        public const string BookDef = "OS_PitLeaversBook";
 
         // The parts in the drowned school's play, "The Sea Comes In", handed out from a cardboard box.
         public static readonly string[] Parts =
@@ -287,6 +332,41 @@ namespace OpenSeas
         }
 
         // Hunters in detention do not hunt (round 791).
+        // ---------------------------------------------------------------- the last day of term (round 799)
+        static void LastDay(Pawn by, Map map, PitLog log)
+        {
+            log.lastDayOfTerm = true;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BellDef);
+            if (bd != null) foreach (Thing b in map.listerThings.ThingsOfDef(bd)) MoteMaker.ThrowText(b.DrawPos, map, "*CLANG CLANG CLANG CLANG*", 6f);
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead) continue;
+                if (f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+                if (Rand.Chance(0.3f)) MoteMaker.ThrowText(f.DrawPos, map, "*SCHOOL'S OUT*", 4f);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_SchoolsOut", c.Map == map ? 1 : 0);
+            ThingDef kd = DefDatabase<ThingDef>.GetNamedSilentFail(BookDef);
+            if (kd != null)
+            {
+                Thing k = ThingMaker.MakeThing(kd);
+                Thing mini = kd.Minifiable ? MinifyUtility.MakeMinified(k) : k;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The last day of term", "Every question on the drowned school's blackboards has been answered right now, all sixteen, and when " + by.LabelShort + " put the chalk down the board rubbed itself clean and wrote, in big round letters: END OF TERM.\n\nThen the bell rang by itself, and went on ringing, and every creature in the school stopped what it was doing. The chalk crabs. The pencil fish. The prefect cuttle, looking for once as if it might smile. The headmaster shark took off its gown. And they all went out together through the gate and up into the dark water, the whole school at once, the way children go out on the last day, running, shouting without a sound, and none of them looked back.\n\nOn the teacher's desk there was an autograph book that had not been there before, every page signed: fin prints, claw prints, chalk stars, round careful names. ALL THE BEST, " + col.ToUpper() + ". DON'T FORGET US. " + by.LabelShort + " has it.\n\nThe school is on holiday now. Nothing down there will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Holiday(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.lastDayOfTerm;
+        }
+
         // ---------------------------------------------------------------- the school play (round 798)
         static void SchoolPlay(Map map, PitMapMemory mem)
         {
@@ -504,6 +584,7 @@ namespace OpenSeas
                     if (!log.lessonsLearned.Contains(Q(q))) log.lessonsLearned.Add(Q(q));
                 }
                 if (log != null && !log.schoolReport && log.goldStars >= ReportStars) GiveReport(p, map, log);
+                if (log != null && !log.lastDayOfTerm && log.lessonsLearned.Count >= Questions.Length) LastDay(p, map, log);
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, RightXp, false);
                 PitThoughts.Give(p, "OS_PitThought_GoldStar");
                 MoteMaker.ThrowText(p.DrawPos, map, "*a gold star*", 4f);
