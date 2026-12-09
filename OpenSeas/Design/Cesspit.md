@@ -161,7 +161,7 @@ What it means for the build:
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
     **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
     has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home; 776 the wallflower asked to dance; 777 the gilt mirrors). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast; 773 masquerade masks; 774 a chandelier comes down at midnight; 775 a chandelier at home; 776 the wallflower asked to dance; 777 the gilt mirrors; 778 the dinner dance at the bar). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -765,6 +765,8 @@ What it means for the build:
 - For the ballroom: the wallflower whale, once asked, comes back more often, and one day it asks a diver
 - For the ballroom: a stranger seen in the mirror turns up later as a wanderer who joins, and knows the diver's name
 - For the ballroom: break a gilt mirror (seven bad dives) or carry one home (it shows the room fuller than it is)
+- For the ballroom: sequin fish served at a dinner dance scatter sequins on the plates (beauty for the dining room)
+- For the launderette: a spin cycle that sends every diver on the floor round the room once an hour, and a lost sock keepsake that pairs with another from a different dive
 
 ## Done
 
@@ -2126,3 +2128,6 @@ It gives them its dance card (`OS_PitWallflowerCard`, new icon, lilac, one name 
 ### Round 777, the gilt mirrors
 The gilt mirrors: at the start of a dive four gilt mirrors (`OS_PitFeature_GiltMirror`, new art: a gilt oval frame, foxed green glass, two ghostly dancers in it) are hung on the ballroom's walls, on open cells beside rock (PitBallroom.Mirrors; the layer GenStep has only one feature, so they are placed from the tick).
 A diver who stands at one a moment ("*a shape behind you*") sees themselves dancing with someone who is not there, once a dive each: a colonist who died (PitStage.Mourned, now public: one they grieve for first), else the one they love, if they are not on the dive, else a kind stranger they have not met yet. "danced in the mirror" (OS_PitThought_MirrorDance, three stages: +4, +3, +2 for three days). PitMapMemory: mirrorsHung, giltLooked, mirrorNear (the name "mirrored" was taken already).
+
+### Round 778, the dinner dance
+The dinner dance: a drowned chandelier (the home building from round 775) within a sushi bar's stock radius makes dinner a dinner dance: +0.04, and +0.004 more for every dance on the colony's dance card (up to +0.104 with all sixteen). The bar's line says they dined under the chandelier with the little rainbows going round, and after dinner somebody hummed one of the colony's dances and everyone got up (PitBallroom.Dinner, a new hook in SushiBar.cs before the never-globe, ErrorOnce 81224155). The chandelier's description says so.

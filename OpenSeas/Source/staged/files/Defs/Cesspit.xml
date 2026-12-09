@@ -4774,7 +4774,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeChandelier</defName>
     <label>drowned chandelier</label>
-    <description>A chandelier hung from the ceiling on a chain, brass arms and candles, and the cut-glass drops from the one that came down at midnight in the drowned ballroom strung on it again, tier on tier, tinkling whenever a door opens. It is hung high enough to walk under.\n\nOf an evening, everyone in the room is the better for it, and the drops throw little rainbows about.</description>
+    <description>A chandelier hung from the ceiling on a chain, brass arms and candles, and the cut-glass drops from the one that came down at midnight in the drowned ballroom strung on it again, tier on tier, tinkling whenever a door opens. It is hung high enough to walk under.\n\nOf an evening, everyone in the room is the better for it, and the drops throw little rainbows about. Hung near a sushi bar, dinner is a dinner dance, the more so for every dance the colony has danced in the ballroom.</description>
     <thingClass>OpenSeas.Building_PitHomeChandelier</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Chandelier/ChandelierA</texPath>

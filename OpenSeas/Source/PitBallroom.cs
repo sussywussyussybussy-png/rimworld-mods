@@ -41,6 +41,9 @@
 //    once a dive each (giltLooked), dancing with someone who is not there: a colonist who died (PitStage.Mourned: one
 //    they grieve for first), or the one they love, at home, or, with nobody, a stranger they have not met yet.
 //    "danced in the mirror" (OS_PitThought_MirrorDance), at a stage for each.
+//  - THE DINNER DANCE (round 778). A drowned chandelier at home within a sushi bar's stock radius is a dinner dance:
+//    DinnerStars, and DancePerStep more for every dance on the colony's dance card, and after dinner somebody hums one
+//    of them and somebody else gets up (Dinner, from the bar's stars).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -68,6 +71,8 @@ namespace OpenSeas
         public const int AskLooks = 2;
         public const string MirrorDef = "OS_PitFeature_GiltMirror";
         public const int MirrorCount = 4, MirrorLooks = 2;
+        public const string HomeChandelierDef = "OS_PitHomeChandelier";
+        public const float DinnerStars = 0.04f, DancePerStep = 0.004f;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -236,6 +241,25 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
+        }
+
+        // ---------------------------------------------------------------- the dinner dance (round 778)
+        public static float Dinner(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HomeChandelierDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                PitLog log = PitLog.Get;
+                int n = log != null ? log.danceCard.Count : 0;
+                why += ", and they dined under the chandelier from the drowned ballroom, the little rainbows going round the walls";
+                if (n > 0) why += ", and after dinner somebody hummed " + log.danceCard[Rand.Range(0, n)] + " and somebody else got up, and then everyone did";
+                return DinnerStars + DancePerStep * n;
+            }
+            return 0f;
         }
 
         // ---------------------------------------------------------------- the gilt mirrors (round 777)
