@@ -27,6 +27,11 @@
 //    (trickledBy), hangs over them the way it hangs over the stones and lets what it holds trickle out of it, a little
 //    meal at a time, steady as a hopper feeding a millstone: OS_PitTrickleFed for a while (hunger falls at less than
 //    half the rate). ErrorOnce 81224296.
+//  - The sluice (round 1035, a danger with a catch). A hunting sluice shark, every SluiceCool ticks each, opens its
+//    mouth like a sluice gate on a standing diver it can see between SluiceMin and SluicePull cells off, and everything
+//    near it goes in like water through a sluice: the diver is dragged in to SluiceTo cells from it. Unless they are in
+//    the race (OS_PitInTheRace, from a millrace eel, round 1032): then they swim against it and stay where they were.
+//    sluicedAt. ErrorOnce 81224297.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -48,6 +53,9 @@ namespace OpenSeas
         public const float CrabReach = 1.9f;
         public const string HopperDef = "Fish_Pit_HopperCuttle", FedDef = "OS_PitTrickleFed";
         public const float HopperReach = 1.9f;
+        public const string SluiceDef = "Fish_Pit_SluiceShark";
+        public const float SluiceMin = 3f, SluicePull = 7f, SluiceTo = 2f;
+        public const int SluiceCool = 2500;
 
         // "whose grain|what it was for"
         public static readonly string[] Sacks = {
@@ -81,6 +89,7 @@ namespace OpenSeas
             Chaff(map, mem);
             Race(map, mem);
             Trickle(map, mem);
+            Sluice(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StonesDef);
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
@@ -117,6 +126,49 @@ namespace OpenSeas
                 mem.crabTurned.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
                 Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
+            }
+        }
+
+        // ---------------------------------------------------------------- the sluice (round 1035)
+        static void Sluice(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SluiceDef);
+            if (sharks.Count == 0) return;
+            HediffDef race = DefDatabase<HediffDef>.GetNamedSilentFail(RacedDef);
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                int at;
+                if (mem.sluicedAt.TryGetValue(s.thingIDNumber, out at) && now - at < SluiceCool) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || p.Dead || !p.Position.InHorDistOf(s.Position, SluicePull) || p.Position.InHorDistOf(s.Position, SluiceMin)) continue;
+                    if (!GenSight.LineOfSight(s.Position, p.Position, map)) continue;
+                    d = p; break;
+                }
+                if (d == null) continue;
+                mem.sluicedAt[s.thingIDNumber] = now;
+                if (race != null && d.health != null && d.health.hediffSet.HasHediff(race))
+                {
+                    MoteMaker.ThrowText(d.DrawPos, map, "*against the current*", 4f);
+                    Messages.Message("The sluice shark opened its mouth on " + d.LabelShort + " in the drowned watermill like a sluice gate going up, and everything near it went in like water, but " + d.LabelShort + " was still in the race from a millrace eel and swam against it, and stayed where they were.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                try
+                {
+                    UnityEngine.Vector3 v = (d.Position - s.Position).ToVector3();
+                    v.Normalize();
+                    IntVec3 aim = (s.Position.ToVector3Shifted() + v * SluiceTo).ToIntVec3();
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomCellNear(aim, map, 1, x => x.Standable(map) && x.GetFirstPawn(map) == null, out to)) continue;
+                    d.Position = to; d.Notify_Teleported(true, true);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Sluice: " + e, 81224297); } catch { } }
+                MoteMaker.ThrowText(d.DrawPos, map, "*pulled in*", 5f);
+                Messages.Message("The sluice shark opened its mouth on " + d.LabelShort + " in the drowned watermill like a sluice gate going up, and everything near it went in like water through a sluice, and " + d.LabelShort + " with it, dragged right up to its jaws. Get them out of there. (A diver carried along by a millrace eel can swim against it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
