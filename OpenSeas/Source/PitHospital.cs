@@ -8,6 +8,10 @@
 //    reads the chart at its foot, one of Patients, one the colony has not discharged yet if any
 //    (PitLog.patientsDischarged), and writes DISCHARGED, WELL under it, as the doctor never got to. DischargeJoy
 //    recreation and OS_PitThought_Discharged (+3).
+//  - SCREENS (round 981). The screens on wheels are still standing about the wards. A diver who is hurt (not at full
+//    health) and comes within ScreenReach of a ward bed has the screens drawn round them, as round a patient, and
+//    anything hunting on the layer sees them only ScreenSight as well while they stay there (Screened, a seen
+//    multiplier in PitHunt). The first time each dive for each diver (screenedFor), "*screens drawn*" and a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +25,7 @@ namespace OpenSeas
         public const string Key = "Hospital", BedDef = "OS_PitFeature_WardBed", Floor = "OS_PitHospitalLino", WhaleDef = "Fish_Pit_LinenWhale";
         public const float Reach = 2f, DischargeJoy = 0.15f, WhaleReach = 6f;
         public const int BedLooks = 2;
+        public const float ScreenReach = 1.9f, ScreenSight = 0.25f;
 
         // "who was in the bed|what they were in for": sixteen patients the water kept.
         public static readonly string[] Patients =
@@ -56,6 +61,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> beds = map.listerThings.ThingsOfDef(def);
             if (beds.Count == 0) return;
+            Screens(map, mem, beds);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.dischargedBy.Contains(p.thingIDNumber)) continue;
@@ -90,6 +96,36 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Discharged");
             MoteMaker.ThrowText(bed.DrawPos, map, "*DISCHARGED, WELL*", 5f);
             Messages.Message(p.LabelShort + " sat a while by a bed in the drowned cottage hospital and read the chart at its foot: " + Who(i) + ", in for " + InFor(i) + ", and a line of temperatures coming down, and down, that stopped on the night the water came. Under it, where the doctor never got to, " + p.LabelShort + " wrote DISCHARGED, WELL, and the sheets went flat, as a bed does when somebody gets up out of it to go home." + (isNew ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- screens (round 981)
+        static bool Hurt(Pawn p)
+        {
+            return p != null && p.health != null && p.health.summaryHealth != null && p.health.summaryHealth.SummaryHealthPercent < 0.999f;
+        }
+
+        static void Screens(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.screenedFor.Contains(p.thingIDNumber) || !Hurt(p)) continue;
+                Thing t = Near(beds, p.Position, ScreenReach);
+                if (t == null) continue;
+                mem.screenedFor.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(p.DrawPos, map, "*screens drawn*", 4f);
+                Messages.Message(p.LabelShort + " came hurt to a bed in the drowned cottage hospital, and the old screens on wheels came gliding through the water of their own accord and drew round " + p.LabelShort + ", rattling on their castors, as they were drawn round every patient who was hurt; and behind them, while " + p.LabelShort + " stays by the bed, nothing that hunts the wards can see much of anybody.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static float Screened(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || map == null) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            if (!Hurt(d)) return 1f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
+            if (def == null) return 1f;
+            return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
