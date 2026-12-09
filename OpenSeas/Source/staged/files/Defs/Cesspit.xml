@@ -20832,6 +20832,65 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 999: the station's barometer, given at the last forecast (PitWeather, Building_PitHomeBarometer); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeBarometer</defName>
+    <label>station barometer</label>
+    <description>A round brass barometer on a dark wooden mount, its white dial marked STORMY, RAIN, CHANGE, FAIR and SET FAIR round the edge, and its needle standing at SET FAIR: the barometer from the wall of the drowned weather station, given on the night the last forecast was read.\n\nEvery morning whoever is about in its room taps the glass, and it reads SET FAIR. And now and then, when the weather has turned, the needle rises all the way round, and it clears.</description>
+    <thingClass>OpenSeas.Building_PitHomeBarometer</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeBarometer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>750</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastForecast</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last forecast</label>
+        <description>They say the last page in the forecast book of the drowned weather station dried and could be read, and it was the forecast for whoever came after: set fair, for a long time. Its barometer is here now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last forecast</label>
+        <description>The ink dried and the last forecast said set fair, for whoever comes after, and every barometer on the wall went round to it at once. I read it out myself. Fair. Set fair.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SetFair</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>set fair</label>
+        <description>Tapped the glass this morning, the barometer from the drowned weather station, and it said SET FAIR. It always does. It's nice to be told.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 989: the night sister's lamp, given at the last patient (PitHospital, Building_PitHomeNightLamp); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeNightLamp</defName>

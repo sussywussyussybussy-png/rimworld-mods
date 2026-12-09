@@ -17,7 +17,7 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**State at round 998:** the cesspit runs to round 998. Below the unbottom there are new strata every ten rounds
+**State at round 999:** the cesspit runs to round 999. Below the unbottom there are new strata every ten rounds
 (lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 `PitStars.cs`, nursery 680
 `PitNursery.cs`, post office 690 `PitPost.cs`, fairground 700 `PitFair.cs`, menagerie 710 `PitMenagerie.cs`, finished
 in 719 with the last parade), each grown for nine rounds. The drowned railway station (`PitStation.cs`) was started in

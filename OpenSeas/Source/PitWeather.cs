@@ -42,6 +42,15 @@
 //    anemometer cups on every instrument screen spin till they blur. Every diver within GustReach of an instrument
 //    screen just then goes with the current: OS_PitWithTheCurrent for a while (MoveSpeed +0.5). Once a day of the dive
 //    (gustHeard, by day).
+//  - THE LAST FORECAST (round 999, the weather station finished). When the colony has read out all sixteen forecasts
+//    (PitLog.forecastsRead), the next time a diver is on the layer the last page, the one with the ink run, dries and
+//    can be read: it is the forecast for whoever comes after, and it says fair, set fair. Every hunt on the layer ends;
+//    every diver there has their recreation filled; every colonist has OS_PitThought_LastForecast (+6 there, +3
+//    elsewhere); a letter; and the diver who came in first is given the station's barometer, OS_PitHomeBarometer
+//    (Building_PitHomeBarometer, new art): every morning at TapHour everyone awake in its room taps the glass and it
+//    reads SET FAIR (OS_PitThought_SetFair, +2); and every FairDays days, if the weather at home is anything but clear,
+//    the needle rises and it clears. From then on nothing hunts in the weather station (PitWeather.Closed, in PitHunt).
+//    PitLog.weatherClosed. ErrorOnce 81224269.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -71,6 +80,7 @@ namespace OpenSeas
         public const string CurrentDef = "OS_PitWithTheCurrent";
         public const int GustHour = 11;
         public const float GustReach = 6f;
+        public const string HomeDef = "OS_PitHomeBarometer";
         public static readonly string[] SeaAreas =
         {
             "Unbottom", "Bellfield", "Saltmarsh Deep", "Lanterns", "Gaslight", "Ledger Bank",
@@ -113,6 +123,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.weatherClosed && fin.forecastsRead.Count >= Forecasts.Length) { LastForecast(map, fin); return; }
             if (!mem.rainbowSeen) RainbowWhale(map, mem);
             if (!mem.barometerFell && PitBiomes.NightNow()) GlassFalling(map, mem);
             ShippingForecast(map, mem);
@@ -160,6 +172,47 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the last forecast (round 999)
+        static void LastForecast(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.weatherClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.LastForecast: " + e, 81224269); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastForecast", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*set fair*", 6f);
+            Find.LetterStack.ReceiveLetter("The last forecast", col + " has read out every forecast in the book of the drowned weather station now, from the haymaking weather for the farmers to the frost for the gardeners, and every one of them, they say, came true somewhere in the end.\n\nAll but one, the last page, written over on the night the water came, the ink run. When " + names.ToCommaList(true) + " came down, it had dried, and could be read. It was not for anyone the station knew. It was the forecast for whoever came after, and it said: fair. Set fair, for a long time.\n\nEvery barometer on the wall rose to SET FAIR at once and stayed there. The squall shark lay in the lee of the instrument screens like a boat in harbour and did not move. The windsock jellies hung slack. And on the wall by the desk, the station's own barometer was off its nail, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it reads SET FAIR; and now and then, when the weather turns, the needle rises, and it clears.\n\nThe weather station is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.weatherClosed;
         }
 
         // ---------------------------------------------------------------- the anemometer (round 998)
@@ -401,6 +454,62 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The station's barometer, given at the last forecast (round 999).
+    public class Building_PitHomeBarometer : Building
+    {
+        public const int TapHour = 7, FairDays = 10;
+        int lastDay = -1, mornings, lastFairDay = -1, cleared;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeBarometerDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeBarometerMornings", 0);
+            Scribe_Values.Look(ref lastFairDay, "osHomeBarometerFairDay", -1);
+            Scribe_Values.Look(ref cleared, "osHomeBarometerCleared", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != TapHour) return;
+                lastDay = day;
+                mornings++;
+                if (lastFairDay < 0) lastFairDay = day;
+                if (day - lastFairDay >= FairDays && Map.weatherManager != null && Map.weatherManager.curWeather != WeatherDefOf.Clear)
+                {
+                    lastFairDay = day;
+                    cleared++;
+                    Map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+                    Messages.Message("The needle of the barometer from the drowned weather station rose, slowly, all the way round to SET FAIR, and outside, as if it had been told, the weather began to clear.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_SetFair");
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count == 0) return;
+                MoteMaker.ThrowText(DrawPos, Map, "*tap, tap: set fair*", 4f);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the station's barometer: " + e, 81224269); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Mornings it has read SET FAIR: " + mornings + "\nTimes it has cleared the weather: " + cleared;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
