@@ -28,6 +28,10 @@
 //    round and round them the way it coils on the kick wheels, and the diver turns with it, slowly, until they are
 //    true and still in the middle of the turning, the way a potter centres clay before anything else: OS_PitCentred for
 //    a good while (work goes quicker), long enough to come home with. ErrorOnce 81224303.
+//  - In the sagger (round 1045). A sagger cuttle within SaggerReach of a standing diver, once a dive each (saggeredBy),
+//    closes its fireclay mantle round them the way a sagger closes round a pot in the kiln to keep the flames off it:
+//    OS_PitInSagger for a while (much harder for heat and fire to get through). It is the catch for the kiln shark's
+//    heat (round 1046). ErrorOnce 81224304.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -48,6 +52,8 @@ namespace OpenSeas
         public const float SlipReach = 2f, CakedSight = 0.5f;
         public const string ThrowDef = "Fish_Pit_ThrowingEel", CentredDef = "OS_PitCentred";
         public const float ThrowReach = 1.9f;
+        public const string SaggerDef = "Fish_Pit_SaggerCuttle", InSaggerDef = "OS_PitInSagger";
+        public const float SaggerReach = 1.9f;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -81,6 +87,7 @@ namespace OpenSeas
             if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
             Cake(map, mem);
             Centre(map, mem);
+            Sagger(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -97,6 +104,27 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- in the sagger (round 1045)
+        static void Sagger(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(InSaggerDef);
+            if (hd == null) return;
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.saggeredBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, SaggerDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, SaggerReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.saggeredBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Sagger: " + e, 81224304); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*a sagger closes*", 4f);
+                Messages.Message("A sagger cuttle hung over " + p.LabelShort + " in the dark of the drowned pottery and closed its mantle round them, buff and thick as fireclay, the way a sagger closes round a pot in the kiln to keep the flames off it. For a while, heat and fire will have a hard time getting through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
