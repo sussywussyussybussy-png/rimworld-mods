@@ -414,14 +414,14 @@ namespace OpenSeas
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
-        public bool broadsheetRead;                                             // round 938: the broadsheet whale has turned over the works, this dive
+        public bool broadsheetRead;                                             // round 938: the broadsheet quetzalcoatlus has turned over the works, this dive
         public bool stopPressed;                                                // round 937: the stop press has been called, this dive
-        public bool lineWarned;                                                 // round 936: the divers have been told about the guillotine shark's lines, this dive
-        public List<int> proofUsed = new List<int>();                           // round 935: proof cuttles that have shown a diver tomorrow's paper, this dive
-        public List<int> galleyUsed = new List<int>();                          // round 934: galley snails whose page of type a diver has read, this dive
-        public List<int> inkUsed = new List<int>();                             // round 932: ink jellies that have burst over a diver, this dive
+        public bool lineWarned;                                                 // round 936: the divers have been told about the guillotine falcon's lines, this dive
+        public List<int> proofUsed = new List<int>();                           // round 935: proof leaf insects that have shown a diver tomorrow's paper, this dive
+        public List<int> galleyUsed = new List<int>();                          // round 934: galley Surinam toads whose page of type a diver has read, this dive
+        public List<int> inkUsed = new List<int>();                             // round 932: ink skunks that have sprayed a diver, this dive
         public Dictionary<int, int> inkUntil = new Dictionary<int, int>();      // round 932: diver -> black with ink until (tick)
-        public List<int> typeUsed = new List<int>();                            // round 931: type crabs that have spelt out a warning, this dive
+        public List<int> typeUsed = new List<int>();                            // round 931: type packrats that have spelt out a warning, this dive
         public List<int> pressedBy = new List<int>();                           // divers who have printed a headline, this dive
         public List<int> calledFor = new List<int>();                           // divers who have put a call through, this dive
         public Dictionary<int, int> requestNear = new Dictionary<int, int>();   // round 910: diver -> looks at the bandstand

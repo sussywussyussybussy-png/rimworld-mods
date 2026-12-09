@@ -1,41 +1,43 @@
 // THE DROWNED PRINTING WORKS (round 930), a stratum below the unbottom. A newspaper's printing works sunk whole: black
 // boards sticky with old ink (OS_PitPrintworksBoards), a long room of iron hand presses gone to rust
 // (OS_PitFeature_PrintingPress), type cases of tiny lead letters in shallow drawers, rollers and ink slabs, a
-// guillotine, bales of soaked paper, and on the stone the last edition, half set. By day type crabs carry single
-// letters about, ink jellies trail black through the water and galley snails creep along the benches with a page of
-// set type on their backs; at night press squid clank where they hang, proof cuttles show pages in mirror writing,
-// and the guillotine shark hunts. Very rarely the broadsheet whale comes through, as big as a newspaper unfolded.
+// guillotine, bales of soaked paper, and on the stone the last edition, half set. By day type packrats carry single
+// letters about, ink skunks spray black through the water and galley Surinam toads creep along the benches with a
+// page of set type on their backs; at night press gibbons clank where they hang, proof leaf insects show pages in
+// mirror writing, and the guillotine falcon hunts. Very rarely the broadsheet quetzalcoatlus comes through, its wings
+// as broad as a newspaper unfolded.
+// Redesign 30 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A HEADLINE PRINTED (round 930). A diver who stands at a press (within Reach) PressLooks looks, once a dive each
 //    (pressedBy), finds a headline still locked in the forme, set in type on the night the water came and never
 //    printed: one of Headlines, one the colony has not printed yet if any (PitLog.headlinesPrinted). They ink it and
 //    pull the bar, and the press prints it, at last, and they read what it said underneath. PrintJoy recreation and
 //    OS_PitThought_Printed (+3).
-//  - LOOK OUT (round 931). When something is hunting within TypeWatch of a diver and a type crab is within TypeReach
-//    of them, once a dive each crab (typeUsed), the type crabs about come scuttling with their lead letters and set
+//  - LOOK OUT (round 931). When something is hunting within TypeWatch of a diver and a type packrat is within TypeReach
+//    of them, once a dive each packrat (typeUsed), the type packrats about come running with their lead letters and set
 //    them down on the boards in front of the diver, back to front as type is, spelling LOOK OUT and the hunter's name.
 //    The hunter is pointed out in a warning, anything hidden is revealed (PitAmbush.Reveal), and the diver, forewarned,
 //    is quicker on their feet for a while: OS_PitForewarned, a hediff that wears off. ErrorOnce 81224223.
-//  - BLACKED OUT (round 932). A diver who comes within InkReach of an ink jelly, once a dive each jelly (inkUsed), has
-//    it burst over them in a cloud of printer's ink, and comes out of it black from head to foot (inkUntil, InkTicks):
+//  - BLACKED OUT (round 932). A diver who comes within InkReach of an ink skunk, once a dive each skunk (inkUsed), has
+//    it spray them with a cloud of printer's ink, and comes out of it black from head to foot (inkUntil, InkTicks):
 //    in the black water of the printing works anything hunting sees them only InkSight as far (PitPrinter.Inked, in
 //    PitHunt's seen). It does not come off the hands for days: OS_PitThought_Inked (-1).
-//  - THE PRESSES RUNNING (round 933). At night the press squid hang over the presses and clank, opening and closing
-//    their arms like platens coming down, and the noise of it fills the works as if the night run had started: a diver
-//    within ClankCover of a press squid is lost in it, and anything hunting finds them only ClankSight as far
-//    (PitPrinter.Clanked, in PitHunt's seen). Now and then a squid clanks where a diver is near enough to hear it.
-//  - A PAGE OF SET TYPE (round 934). By day a diver who comes within GalleyReach of a galley snail, once a dive each
-//    snail (galleyUsed), finds the page of set type on its back and tries to read it, back to front and upside down as
+//  - THE PRESSES RUNNING (round 933). At night the press gibbons hang over the presses and clank, bringing their long
+//    arms down together like platens coming down, and whoop, and the noise of it fills the works as if the night run had started: a diver
+//    within ClankCover of a press gibbon is lost in it, and anything hunting finds them only ClankSight as far
+//    (PitPrinter.Clanked, in PitHunt's seen). Now and then a gibbon clanks where a diver is near enough to hear it.
+//  - A PAGE OF SET TYPE (round 934). By day a diver who comes within GalleyReach of a galley Surinam toad, once a dive each
+//    toad (galleyUsed), finds the page of set type on its back and tries to read it, back to front and upside down as
 //    type is. With Intellectual GalleySkill or better they read it: one of Headlines, one the colony has not printed
 //    yet if any, which counts as printed (PitLog.headlinesPrinted), and OS_PitThought_Printed. Without, they get it
 //    wrong, and what they make of it is so much funnier than the real thing that they laugh for a minute
 //    (GalleyJoy recreation), and the colony is no further on.
-//  - IN TOMORROW'S PAPER (round 935). At night a diver who comes within ProofReach of a proof cuttle, once a dive each
-//    cuttle (proofUsed), sees the page on its skin, and it is a proof of tomorrow's paper, in mirror writing, and in
+//  - IN TOMORROW'S PAPER (round 935). At night a diver who comes within ProofReach of a proof leaf insect, once a dive each
+//    leaf insect (proofUsed), sees the page of its wings, and it is a proof of tomorrow's paper, in mirror writing, and in
 //    the stop-press column there is a line about them: their name, and HOME SAFE. Having read it in print they believe
 //    it, and it is very nearly so: OS_PitProofed, a hediff that halves the harm that comes to them (IncomingDamageFactor
 //    0.5) for a while and then wears off.
-//  - STRAIGHT LINES (round 936). The guillotine shark cuts straight, like the blade it is named for, and hunts only
-//    along straight lines: it can start a hunt only on a diver who is square with it (along a row, a column or a
+//  - STRAIGHT LINES (round 936). The guillotine falcon falls straight, like the blade it is named for, and hunts
+//    only along straight lines: it can start a hunt only on a diver who is square with it (along a row, a column or a
 //    diagonal of the floor, within LineSlack cells), and along those lines it sees StraightSight as far
 //    (PitPrinter.OnTheLine, per pair, in PitHunt). A diver who keeps off its lines cannot be hunted by it. The first
 //    time one is hunting on the layer in a dive (lineWarned), the divers are told: keep off its lines.
@@ -44,8 +46,8 @@
 //    silence after it every hunter on the layer stops its hunt (RecoverFromState) and goes to look at the nearest press,
 //    to see what the news is (a Goto job). And there is news: a late headline set in the stop-press column, one the
 //    colony has not printed yet if any (PitLog.headlinesPrinted). ErrorOnce 81224225.
-//  - THE BROADSHEET (round 938). The first time a diver comes within WhaleReach of the broadsheet whale in a dive
-//    (broadsheetRead), it turns slowly over the works, as a newspaper is turned to the next page, and its flanks are a
+//  - THE BROADSHEET (round 938). The first time a diver comes within WhaleReach of the broadsheet quetzalcoatlus in a dive
+//    (broadsheetRead), it turns slowly over the works, as a newspaper is turned to the next page, and its wings are a
 //    whole broadsheet, columns and columns of it, and every diver on the layer reads a headline off it as it goes over:
 //    one each, one the colony has not printed yet if any (the quickest way through the sixteen). PrintJoy and
 //    OS_PitThought_Printed for each.
@@ -187,7 +189,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last edition*", 6f);
-            Find.LetterStack.ReceiveLetter("The last edition", col + " has printed every headline that was set in type in the drowned printing works now, all sixteen of them, from FINE WEATHER EXPECTED to the one that was locked in the forme on the last night.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every press in the works started at once, by itself, with a noise like a train, and ran the last edition: the one the water stopped, with every one of those headlines in it, and across the top, in the biggest type in the cases, THE WATER IS GOING DOWN.\n\nThe presses ran until there were copies stacked all over the floor, thousands of them, as if for a whole town, and then they stopped, one by one. The type crabs put their letters back in the cases. The ink jellies drew in their ribbons. The guillotine shark lay down along a straight line of the floor and did not hunt anyone. And on the imposing stone there was a little hand press, no bigger than a sewing machine, with a sheet of paper in it, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it prints the paper.\n\nThe works are closed. Nothing in them will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last edition", col + " has printed every headline that was set in type in the drowned printing works now, all sixteen of them, from FINE WEATHER EXPECTED to the one that was locked in the forme on the last night.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every press in the works started at once, by itself, with a noise like a train, and ran the last edition: the one the water stopped, with every one of those headlines in it, and across the top, in the biggest type in the cases, THE WATER IS GOING DOWN.\n\nThe presses ran until there were copies stacked all over the floor, thousands of them, as if for a whole town, and then they stopped, one by one. The type packrats put their letters back in the cases. The ink skunks lowered their tails. The guillotine falcon came down onto a straight line of the floor, folded its wings, and did not hunt anyone. And on the imposing stone there was a little hand press, no bigger than a sewing machine, with a sheet of paper in it, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it prints the paper.\n\nThe works are closed. Nothing in them will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -256,7 +258,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.LookOut: " + e, 81224223); } catch { } }
                 string name = f.LabelShort.ToUpperInvariant();
                 MoteMaker.ThrowText(c.DrawPos, map, "*LOOK OUT: " + name + "*", 6f);
-                Messages.Message("The type crabs in the drowned printing works came scuttling up to " + d.LabelShort + " with their lead letters and set them down on the boards in a line, back to front as type is, and " + d.LabelShort + " read it the right way round: LOOK OUT, " + name + ". It was there, coming. " + d.LabelShort + " is forewarned, and quicker on their feet for a while.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The type packrats in the drowned printing works came running up to " + d.LabelShort + " with their lead letters and set them down on the boards in a line, back to front as type is, and " + d.LabelShort + " read it the right way round: LOOK OUT, " + name + ". It was there, coming. " + d.LabelShort + " is forewarned, and quicker on their feet for a while.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
@@ -276,7 +278,7 @@ namespace OpenSeas
                 PitThoughts.Give(d, "OS_PitThought_Inked");
                 FleckMaker.ThrowDustPuff(d.Position, map, 2f);
                 MoteMaker.ThrowText(d.DrawPos, map, "*splotch*", 4f);
-                Messages.Message("An ink jelly in the drowned printing works burst over " + d.LabelShort + " in a cloud of printer's ink, and " + d.LabelShort + " came out of it black from head to foot. In the black water down here, anything hunting will have a hard time seeing them for a while. It will not come off their hands for days.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("An ink skunk in the drowned printing works turned, lifted its tail and sprayed " + d.LabelShort + " in a cloud of printer's ink, and " + d.LabelShort + " came out of it black from head to foot. In the black water down here, anything hunting will have a hard time seeing them for a while. It will not come off their hands for days.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -299,7 +301,7 @@ namespace OpenSeas
                     if (p.Position.InHorDistOf(s.Position, ClankCover)) { MoteMaker.ThrowText(s.DrawPos, map, "*clank*", 3f); return; }
         }
 
-        // True at night while a diver is within ClankCover of a press squid on the printing works layer.
+        // True at night while a diver is within ClankCover of a press gibbon on the printing works layer.
         public static bool Clanked(Pawn d, Map map)
         {
             if (d == null || map == null || !PitBiomes.NightNow()) return false;
@@ -331,14 +333,14 @@ namespace OpenSeas
                     if (isNew) log.headlinesPrinted.Add(Headline(i));
                     PitThoughts.Give(d, "OS_PitThought_Printed");
                     MoteMaker.ThrowText(s.DrawPos, map, "*" + Headline(i) + "*", 5f);
-                    Messages.Message(d.LabelShort + " found a galley snail in the drowned printing works with a page of set type on its back, and read it, back to front and upside down as type is, with a finger along the lines: " + Headline(i) + ", " + Under(i) + "." + (isNew ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message(d.LabelShort + " found a galley Surinam toad in the drowned printing works with a page of set type set in the rows of its back, and read it, back to front and upside down as type is, with a finger along the lines: " + Headline(i) + ", " + Under(i) + "." + (isNew ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
                 }
                 else
                 {
                     string m = Misreads[Rand.Range(0, Misreads.Length)];
                     if (d.needs != null && d.needs.joy != null) d.needs.joy.CurLevel += GalleyJoy;
                     MoteMaker.ThrowText(s.DrawPos, map, "*" + m + "?*", 5f);
-                    Messages.Message(d.LabelShort + " found a galley snail in the drowned printing works with a page of set type on its back, and tried to read it, back to front and upside down as type is, and made it out to say " + m + ", and laughed for a minute. That is not what it says. (Reading set type takes Intellectual " + GalleySkill + ".)", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(d.LabelShort + " found a galley Surinam toad in the drowned printing works with a page of set type set in the rows of its back, and tried to read it, back to front and upside down as type is, and made it out to say " + m + ", and laughed for a minute. That is not what it says. (Reading set type takes Intellectual " + GalleySkill + ".)", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                 }
             }
         }
@@ -361,7 +363,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.Proof: " + e, 81224224); } catch { } }
                 string line = d.LabelShort.ToUpperInvariant() + " HOME SAFE";
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + line + "*", 5f);
-                Messages.Message("A proof cuttle hung in front of " + d.LabelShort + " in the drowned printing works, and the page on its skin was a proof of tomorrow's paper, in mirror writing, and in the stop-press column at the bottom there was one line: " + line + ". " + d.LabelShort + " has read it in print, and believes it, and it is very nearly so: for a while, whatever comes for them will do them only half the harm.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A proof leaf insect settled in front of " + d.LabelShort + " in the drowned printing works, and when they held it up to the light the page of its wings was a proof of tomorrow's paper, in mirror writing, and in the stop-press column at the bottom there was one line: " + line + ". " + d.LabelShort + " has read it in print, and believes it, and it is very nearly so: for a while, whatever comes for them will do them only half the harm.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -372,12 +374,12 @@ namespace OpenSeas
             {
                 if (!Hunting(s)) continue;
                 mem.lineWarned = true;
-                Messages.Message("The guillotine shark is hunting in the drowned printing works, and it cuts straight, like the blade it is named for: it only goes after what is square with it, along a row or a column or a diagonal of the floor, and along those it sees a long way. Keep off its lines.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The guillotine falcon is hunting in the drowned printing works, and it falls dead straight, like the blade it is named for: it only stoops on what is square with it, along a row or a column or a diagonal of the floor, and along those it sees a long way. Keep off its lines.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
         }
 
-        // For the guillotine shark on the printing works layer: 0 if the diver is off its lines (it cannot hunt them),
+        // For the guillotine falcon on the printing works layer: 0 if the diver is off its lines (it cannot hunt them),
         // StraightSight if they are on one; 1 for anything else.
         public static float OnTheLine(Pawn d, Pawn f, Map map)
         {
@@ -411,7 +413,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Printed");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the broadsheet*", 6f);
-                Messages.Message("The broadsheet whale turned slowly over the drowned printing works, as a newspaper is turned to the next page, and its flanks were a whole broadsheet, columns and columns of it, and everyone down there read a headline off it as it went over. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The broadsheet quetzalcoatlus turned slowly over the drowned printing works, as a newspaper is turned to the next page, and its wings were a whole broadsheet, columns and columns of it, and everyone down there read a headline off it as it went over. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

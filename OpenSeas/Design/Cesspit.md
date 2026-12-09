@@ -4561,3 +4561,12 @@ whose receiver ears ring home when held to an ear, a dial kinkajou that hangs by
 hunter on the line, a lamp nightjar whose amber eyes light the exchange's lamps, a party-line serval that hunts by ear,
 and, very rarely, a trunk-call macrauchenia calling down its trunk from very far away. Every feature works as before;
 the defNames stay. Ways: Alarm, Grip, Shy, Curious, Dazzle, Leech.
+
+### Redesign 30 (9 Dec), the drowned printing works made over
+
+The printing works' crab, jelly, snail, squid, cuttle, shark and whale are now type packrats that trade lead letters and
+spell LOOK OUT for a hunted diver, an ink skunk that sprays printer's ink (the diver blacked out), a galley Surinam toad
+whose pitted back holds a page of set type, a press gibbon that swings over the presses at night clapping its long arms
+down like platens, a proof leaf insect whose page-shaped wings are tomorrow's paper in mirror writing, a guillotine falcon
+that stoops only in dead straight lines (the hunter), and, very rarely, a broadsheet quetzalcoatlus whose wings unfold
+like a broadsheet. Every feature works as before; the defNames stay. Ways: Brood, Ink, ShellUp, Mend, Shed, Grip.

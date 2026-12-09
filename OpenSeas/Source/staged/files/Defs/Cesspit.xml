@@ -11601,8 +11601,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TypeCrab</defName>
-    <label>type crab</label>
-    <description>A small grey crab the colour of lead type, that scuttles about the drowned printing works by day carrying a single lead letter in one claw, back to front, and putting it down somewhere else.\n\nFound nowhere but the cesspit. Sweet, with a faint mineral edge. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <label>type packrat</label>
+    <description>A packrat, a soft grey-brown woodrat with big dark eyes, big round ears and a long furry tail, that runs about the drowned printing works by day carrying single lead letters in its teeth out of the type cases, and like every packrat it trades: put something down and it takes it and leaves you a letter instead. When something is hunting near a diver the packrats come running with their letters and set them down in a line on the boards, back to front as type is, spelling LOOK OUT and the name of what is coming. Pick one up and it leaves a litter behind it when it dies.\n\nFound nowhere but the cesspit. Sweet and a little gamey. Found nowhere but the drowned printing works, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TypeCrab</texPath>
     </graphicData>
@@ -11613,8 +11613,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_InkJelly</defName>
-    <label>ink jelly</label>
-    <description>A black jelly that trails long black ribbons of ink behind it like smoke, drifting along the drowned printing works by day and leaving the water dark where it has been.\n\nFound nowhere but the cesspit. Light; it stains the fingers. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <label>ink skunk</label>
+    <description>A skunk, glossy black with two white stripes down its back like the margins either side of a column, and a great plumed tail, that ambles about the drowned printing works by day. Come too close and it turns, lifts its tail and sprays: not the stink of a skunk but a cloud of printer's ink, and the diver comes out of it black from head to foot, which hides them well in the black water down here; it will not come off their hands for days. Hurt one and it sprays you blind.\n\nFound nowhere but the cesspit. Better than you would think. Found nowhere but the drowned printing works, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InkJelly</texPath>
     </graphicData>
@@ -11625,8 +11625,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GalleySnail</defName>
-    <label>galley snail</label>
-    <description>A snail with a round shell the dull grey of a printer's galley, swirled faintly like a smudge of ink, that creeps along the benches of the drowned printing works by day.\n\nFound nowhere but the cesspit. Tender, and a little salty. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <label>galley Surinam toad</label>
+    <description>A Surinam toad, a strange flat toad as square as a page, brown and grey, with a little pointed head, star-tipped fingers and a back pitted in neat rows of little square cells, the way a Surinam toad carries its young; here every cell holds a piece of type, so that it creeps along the benches of the drowned printing works by day with a whole page of set type on its back. Read it, back to front and upside down as type is, and you may read a headline nobody printed. It is a little slow to notice you.\n\nFound nowhere but the cesspit. Tastes of the bottom of a pond. Found nowhere but the drowned printing works, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GalleySnail</texPath>
     </graphicData>
@@ -11637,8 +11637,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PressSquid</defName>
-    <label>press squid</label>
-    <description>An iron-grey squid that comes out at night in the drowned printing works and hangs over the presses, opening and closing its arms with a slow clank, like a platen coming down.\n\nFound nowhere but the cesspit. Firm and dense. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <label>press gibbon</label>
+    <description>A gibbon, a small ape with grey shaggy fur, a black face ringed white and arms twice as long as its body, that swings over the iron presses of the drowned printing works at night, and hangs there, clapping its long arms together over its head and bringing them down, clank, like a platen, and whooping, so that the noise of it fills the works as if the night run had started; a diver near it is lost in the din, and nothing hunting can find them easily. It mends quickly from a hurt, as long-armed things do.\n\nFound nowhere but the cesspit. Lean and a little sweet. Found nowhere but the drowned printing works, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PressSquid</texPath>
     </graphicData>
@@ -11649,8 +11649,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ProofCuttle</defName>
-    <label>proof cuttle</label>
-    <description>A pale cuttlefish banded across with black lines like the lines of a printed page, that comes out at night in the drowned printing works; look closely and every line is tiny letters, all of them back to front, and held up to a mirror it reads.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <label>proof leaf insect</label>
+    <description>A leaf insect, broad and flat and as pale as newsprint gone green, shaped like a single page torn from the paper, with the veins of a leaf running across it in straight lines like lines of print, so that at night in the drowned printing works, if you hold it up to the light, you can read it: it is a proof of tomorrow's paper, in mirror writing, and in the stop-press column at the bottom there may be a line about you. Shake it and it sheds a leg and leaves it behind.\n\nFound nowhere but the cesspit. Crisp, like a leaf. Found nowhere but the drowned printing works, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ProofCuttle</texPath>
     </graphicData>
@@ -11661,8 +11661,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GuillotineShark</defName>
-    <label>guillotine shark</label>
-    <description>A steel-grey shark, long and straight as a blade, with a pale belly, that hunts the drowned printing works at night, fast and straight, like the guillotine coming down on a stack of paper.\n\nFound nowhere but the cesspit. Firm and clean, cut in neat slices. Found nowhere but the drowned printing works, below the unbottom.</description>
+    <label>guillotine falcon</label>
+    <description>A falcon, slate-blue-grey on the back and barred pale beneath, with a black hood, a hooked notched beak and long pointed wings, that hunts the drowned printing works at night and hunts only in dead straight lines, as the blade of a guillotine comes down: it stoops on what is square with it, along a row or a column or a diagonal of the floor, faster than anything down here, and along those lines it sees a very long way. A diver who keeps off its lines cannot be hunted by it. Its talons fasten on and do not let go.\n\nFound nowhere but the cesspit. Lean and dark. Found nowhere but the drowned printing works, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GuillotineShark</texPath>
     </graphicData>
@@ -11673,8 +11673,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BroadsheetWhale</defName>
-    <label>broadsheet whale</label>
-    <description>A vast pale whale, off-white as newsprint and spotted grey all over like a page smudged with ink, very rarely in the drowned printing works, as big as a newspaper unfolded across a whole room.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned printing works, very rarely, below the unbottom.</description>
+    <label>broadsheet quetzalcoatlus</label>
+    <description>A quetzalcoatlus, a pterosaur of the old world long gone, as tall as a giraffe when it stands, with a long stiff neck, a great spear of a beak and a crest, and wings of thin pale skin, cream like newsprint, so broad that unfolded they are a whole broadsheet, and printed in columns and columns of fine grey veins; very rarely it comes through the drowned printing works and turns slowly over them, as a newspaper is turned to the next page, and everybody beneath it reads a headline off its wings.\n\nFound nowhere but the cesspit. Rich and strange. Found nowhere but the drowned printing works, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BroadsheetWhale</texPath>
     </graphicData>
@@ -25121,11 +25121,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Printworks</li>
     </genSteps>
   </MapGeneratorDef>
-  <!-- round 935: read about themselves in tomorrow's paper, on a proof cuttle (PitPrinter) -->
+  <!-- round 935: read about themselves in tomorrow's paper, on a proof leaf insect (PitPrinter) -->
   <HediffDef>
     <defName>OS_PitProofed</defName>
     <label>home safe, it says</label>
-    <description>A proof cuttle in the drowned printing works showed them tomorrow's paper, in mirror writing, and in the stop-press column it said their name, and HOME SAFE. They have read it in print, so it must be true, and it very nearly is: whatever comes for them does them only half the harm. It will wear off.</description>
+    <description>A proof leaf insect in the drowned printing works showed them tomorrow's paper, in mirror writing, and in the stop-press column it said their name, and HOME SAFE. They have read it in print, so it must be true, and it very nearly is: whatever comes for them does them only half the harm. It will wear off.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.9, 0.85)</defaultLabelColor>
     <isBad>false</isBad>
@@ -25144,7 +25144,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </HediffDef>
-  <!-- round 932: black with printer's ink from an ink jelly (PitPrinter) -->
+  <!-- round 932: black with printer's ink from an ink skunk (PitPrinter) -->
   <ThoughtDef>
     <defName>OS_PitThought_Inked</defName>
     <durationDays>3</durationDays>
@@ -25152,16 +25152,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>covered in printer's ink</label>
-        <description>An ink jelly burst all over me in the drowned printing works. It hid me from what was hunting down there, which I am grateful for, but it will not come off my hands.</description>
+        <description>An ink skunk sprayed me all over in the drowned printing works, with ink, thank goodness, not the other thing. It hid me from what was hunting down there, which I am grateful for, but it will not come off my hands.</description>
         <baseMoodEffect>-1</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  <!-- round 931: forewarned by the type crabs (PitPrinter) -->
+  <!-- round 931: forewarned by the type packrats (PitPrinter) -->
   <HediffDef>
     <defName>OS_PitForewarned</defName>
     <label>forewarned</label>
-    <description>The type crabs in the drowned printing works spelt it out for them in lead letters on the floor, LOOK OUT, and the name of what was coming. They are watching for it now, and quick on their feet. It will wear off.</description>
+    <description>The type packrats in the drowned printing works spelt it out for them in lead letters on the floor, LOOK OUT, and the name of what was coming. They are watching for it now, and quick on their feet. It will wear off.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.85, 0.9)</defaultLabelColor>
     <isBad>false</isBad>

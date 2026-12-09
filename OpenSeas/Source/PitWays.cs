@@ -256,6 +256,13 @@ namespace OpenSeas
             { "Fish_Pit_DialSquid", Curious },               // a kinkajou comes down to look
             { "Fish_Pit_LampCuttle", Dazzle },               // a nightjar's eyes flare
             { "Fish_Pit_PartyLineShark", Leech },            // a serval's claws open you up
+            // the drowned printing works (redesign 30)
+            { "Fish_Pit_TypeCrab", Brood },                  // a packrat leaves a litter
+            { "Fish_Pit_InkJelly", Ink },                    // a skunk sprays you blind
+            { "Fish_Pit_GalleySnail", ShellUp },             // a Surinam toad flattens itself to the floor
+            { "Fish_Pit_PressSquid", Mend },                 // a gibbon mends quickly
+            { "Fish_Pit_ProofCuttle", Shed },                // a leaf insect sheds a leg
+            { "Fish_Pit_GuillotineShark", Grip },            // a falcon's talons do not let go
         };
 
         public static int Of(Thing t)

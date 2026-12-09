@@ -36,7 +36,7 @@
 //    out there is a perfect hollow cast of it left on the floor, for a moment, before it crumbles. ErrorOnce 81224230.
 //  - THE GLASS EYES (round 946). Every wax figure has glass eyes, and they turn. When something starts a hunt on a diver
 //    who is within EyesReach of a wax figure, the glass eyes of the figures all swivel, click, to look at it, and the
-//    diver sees them do it and knows where to look: they are forewarned (OS_PitForewarned, as from the type crabs),
+//    diver sees them do it and knows where to look: they are forewarned (OS_PitForewarned, as from the type packrats),
 //    quicker on their feet for a while (PitWaxworks.EyesTurn, called from PitHunt when a hunt starts).
 //  - THE SEAL (round 947). By day a diver who comes within SnailReach of a seal snail, once a dive each snail
 //    (sealUsed), can pick it up, and it is warm, and soft on the underside as sealing wax just melted; and if there is a

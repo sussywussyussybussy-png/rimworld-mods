@@ -5682,3 +5682,175 @@ def trunk_call_macrauchenia(p, side):
             p.part(ell(s * 0.08, 0.48, 0.03, 0.04), dark, rim=0.02)
             p.eye(s * 0.05, 0.54, 0.012, C('1a1410'))
 make('Fish_Pit_TrunkCallWhale', trunk_call_macrauchenia, 0.6)
+
+# ------------------------------------------------------------------ redesign 30 (9 Dec): the drowned printing works
+def type_packrat(p, side):
+    # a packrat (woodrat): soft grey-brown, pale below, big round ears, big dark eyes, a long furry tail, and a little
+    # block of lead type held in its teeth; stub feet
+    fur, belly, ear, lead, face = C('8a7a68'), C('d8d0c0'), C('b89a8a'), C('9aa0a8'), C('3a3430')
+    if side:
+        p.part(tube([(-0.2, 0.06), (-0.42, 0.12), (-0.62, 0.06)], [0.04, 0.035, 0.03]), fur, rim=0.03)
+        stubs(p, [(-0.1, 0.18), (0.12, 0.18)], [(-0.04, 0.17), (0.18, 0.17)], C('c8b8a8'), (0.035, 0.035))
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.22 - e, 0.13 - e, 0, 80), lambda e: ell(0.22, 0.0, 0.11 - e, 0.09 - e, 0.2)], fur,
+               lambda d, p: p.line([(-0.18, 0.16), (0.2, 0.08)], belly, 14, d))
+        p.part(ell(0.17, -0.11, 0.065, 0.07), fur, lambda d, p: p.dot(0.17, -0.11, 0.04, ear, d), rim=0.02)
+        p.part([(0.34, 0.03), (0.42, 0.03), (0.42, 0.11), (0.34, 0.11)], lead, lambda d, p: p.line([(0.36, 0.05), (0.38, 0.09), (0.4, 0.05)], face, 5, d), rim=0.012)
+        p.eye(0.25, -0.02, 0.022, C('0a0a0a'))
+        p.dot(0.33, 0.02, 0.012, C('c08080'))
+    else:
+        p.part(tube([(0, -0.2), (0.06, -0.42), (0, -0.62)], [0.04, 0.035, 0.03]), fur, rim=0.03)
+        stubs(p, [(-0.13, -0.1), (0.13, -0.1), (-0.13, 0.1), (0.13, 0.1)], [], C('c8b8a8'), (0.035, 0.035))
+        merged(p, [lambda e: ell(0, -0.02, 0.13 - e, 0.22 - e, 0, 80), lambda e: ell(0, 0.24, 0.09 - e, 0.11 - e)], fur)
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.24, 0.06, 0.06), fur, lambda d, p, s=s: p.dot(s * 0.1, 0.24, 0.035, ear, d), rim=0.02)
+            p.eye(s * 0.05, 0.3, 0.02, C('0a0a0a'))
+        p.part([(-0.04, 0.36), (0.04, 0.36), (0.04, 0.44), (-0.04, 0.44)], lead, lambda d, p: p.line([(-0.02, 0.38), (0, 0.42), (0.02, 0.38)], face, 5, d), rim=0.012)
+make('Fish_Pit_TypeCrab', type_packrat, 0.55)
+
+def ink_skunk(p, side):
+    # a skunk: glossy black, two white stripes down the back like the margins of a column, a white blaze on the face, a
+    # great plumed black-and-white tail held up; stub legs
+    black, white, sheen = C('18181c'), C('f2f0ea'), C('3a3a44')
+    if side:
+        p.part(tube([(-0.26, 0.0), (-0.4, -0.2), (-0.34, -0.4)], [0.08, 0.11, 0.09]), black, lambda d, p: p.line([(-0.3, -0.04), (-0.4, -0.22), (-0.34, -0.42)], white, 18, d), rim=0.03)
+        stubs(p, [(-0.14, 0.2), (0.14, 0.2)], [(-0.06, 0.19), (0.2, 0.19)], black, (0.04, 0.04))
+        merged(p, [lambda e: ell(0.0, 0.06, 0.28 - e, 0.15 - e, 0, 80), lambda e: ell(0.3, 0.06, 0.1 - e, 0.09 - e)], black,
+               lambda d, p: [p.line([(-0.24, -0.04), (0.1, -0.07), (0.3, -0.02)], white, 14, d), p.line([(0.3, -0.02), (0.4, 0.06)], white, 7, d)])
+        p.part(ell(0.25, -0.03, 0.035, 0.03), black, rim=0.02)
+        p.eye(0.33, 0.03, 0.013, C('404040'))
+        p.dot(0.41, 0.08, 0.014, C('2a2a2a'))
+    else:
+        p.part(tube([(0, -0.2), (0.0, -0.42), (0.06, -0.62)], [0.1, 0.13, 0.08]), black, lambda d, p: [p.line([(s * 0.05, -0.24), (s * 0.06, -0.58)], white, 12, d) for s in (-1, 1)], rim=0.03)
+        stubs(p, [(-0.15, -0.12), (0.15, -0.12), (-0.15, 0.12), (0.15, 0.12)], [], black, (0.04, 0.04))
+        merged(p, [lambda e: ell(0, 0.0, 0.15 - e, 0.26 - e, 0, 80), lambda e: ell(0, 0.28, 0.09 - e, 0.1 - e)], black,
+               lambda d, p: [p.line([(s * 0.06, -0.22), (s * 0.06, 0.2)], white, 13, d) for s in (-1, 1)] + [p.line([(0, 0.22), (0, 0.36)], white, 9, d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.08, 0.32, 0.03, 0.03), black, rim=0.02)
+            p.eye(s * 0.05, 0.3, 0.012, C('404040'))
+make('Fish_Pit_InkJelly', ink_skunk, 0.55)
+
+def galley_surinam_toad(p, side):
+    # a Surinam toad: very flat and squarish, brown-grey, a small triangular head, thin arms with star-tipped fingers,
+    # broad webbed hind feet, and a back pitted in neat rows of little square cells each holding a grey piece of type
+    body, cell, metal, dark, web = C('7a6a54'), C('4a3e30'), C('b8bec4'), C('3a3028'), C('6a5a46')
+    if side:
+        stubs(p, [(-0.22, 0.08), (0.16, 0.08)], [], dark, (0.06, 0.025))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.36 - e, 0.07 - e, 0, 80), lambda e: [(0.26, -0.03 + e), (0.46 - e, 0.03), (0.26, 0.07 - e)]], body,
+               lambda d, p: [p.line([(x, -0.04), (x + 0.035, -0.04)], metal, 9, d) for x in (-0.32, -0.22, -0.12, -0.02, 0.08, 0.18)])
+        p.eye(0.33, 0.0, 0.01, C('1a1a1a'))
+    else:
+        for s in (-1, 1):
+            p.line([(s * 0.24, 0.12), (s * 0.4, 0.24), (s * 0.44, 0.36)], dark, 10)
+            for k in (-1, 0, 1): p.line([(s * 0.44, 0.36), (s * (0.44 + 0.05 * k), 0.42)], dark, 4)
+            p.part([(s * 0.24, -0.22), (s * 0.4, -0.34), (s * 0.5, -0.5), (s * 0.34, -0.5), (s * 0.24, -0.32)], web, rim=0.02)
+        def cells(d, p):
+            for i in range(5):
+                for j in range(4):
+                    x, y = -0.18 + j * 0.12, -0.26 + i * 0.1
+                    p.dot(x, y, 0.04, cell, d)
+                    p.line([(x - 0.018, y), (x + 0.018, y)], metal, 14, d)
+        merged(p, [lambda e: [((0.3 - e) * math.copysign(abs(math.cos(t)) ** 0.35, math.cos(t)), -0.04 + (0.3 - e) * math.copysign(abs(math.sin(t)) ** 0.35, math.sin(t))) for t in [k * 2 * math.pi / 80 for k in range(80)]], lambda e: [(-0.16, 0.2), (0, 0.44 - e), (0.16, 0.2)]], body, cells)
+        for s in (-1, 1): p.eye(s * 0.04, 0.34, 0.01, C('1a1a1a'))
+make('Fish_Pit_GalleySnail', galley_surinam_toad, 0.55)
+
+def press_gibbon(p, side):
+    # a gibbon: small, grey and shaggy, a black face ringed white, and very long arms flung up and out as it swings,
+    # dark hands at the ends; stub feet
+    fur, dark, face, ring, hand = C('8a8a88'), C('5a5a5a'), C('1e1e20'), C('e8e8e4'), C('3a3a3a')
+    if side:
+        p.part(tube([(-0.02, -0.08), (-0.22, -0.34), (-0.3, -0.6)], [0.04, 0.035, 0.03]), dark, rim=0.03)
+        p.part(ell(-0.31, -0.63, 0.04, 0.035), hand, rim=0.02)
+        stubs(p, [(-0.04, 0.26)], [(0.06, 0.25)], dark, (0.04, 0.04))
+        merged(p, [lambda e: ell(0.0, 0.06, 0.14 - e, 0.2 - e, -0.15, 80), lambda e: ell(0.08, -0.2, 0.1 - e, 0.1 - e)], fur)
+        p.part(tube([(0.06, -0.1), (0.26, -0.3), (0.42, -0.5)], [0.045, 0.04, 0.035]), fur, rim=0.03)
+        p.part(ell(0.44, -0.53, 0.045, 0.04), hand, rim=0.02)
+        p.part(ell(0.14, -0.2, 0.06, 0.065), ring, rim=0.0)
+        p.part(ell(0.15, -0.2, 0.045, 0.05), face, rim=0.0)
+        p.eye(0.17, -0.22, 0.012, C('c8a060'))
+    else:
+        for s in (-1, 1):
+            p.part(tube([(s * 0.12, 0.06), (s * 0.34, 0.22), (s * 0.56, 0.42)], [0.045, 0.04, 0.035]), fur, rim=0.03)
+            p.part(ell(s * 0.58, 0.45, 0.045, 0.045), hand, rim=0.02)
+        stubs(p, [(-0.1, -0.24), (0.1, -0.24)], [], dark, (0.04, 0.04))
+        merged(p, [lambda e: ell(0, -0.06, 0.14 - e, 0.2 - e, 0, 80), lambda e: ell(0, 0.16, 0.1 - e, 0.1 - e)], fur)
+        p.part(ell(0, 0.17, 0.075, 0.075), ring, rim=0.0)
+        p.part(ell(0, 0.17, 0.055, 0.055), face, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.025, 0.19, 0.011, C('c8a060'))
+make('Fish_Pit_PressSquid', press_gibbon, 0.55)
+
+def proof_leaf_insect(p, side):
+    # a leaf insect: broad, flat and page-shaped, pale newsprint-green, ruled across with straight veins like lines of
+    # print down a midrib, flat leafy flanges on the stub legs, a small head with short feelers
+    leaf, vein, rib, edge = C('c8d8a0'), C('8a9a6a'), C('6a7a4a'), C('a8b880')
+    if side:
+        stubs(p, [(-0.14, 0.06), (0.04, 0.06), (0.18, 0.05)], [], edge, (0.05, 0.03))
+        p.part([(-0.5, 0.0), (-0.3, -0.06), (0.2, -0.06), (0.3, -0.02), (0.2, 0.03), (-0.3, 0.04)], leaf,
+               lambda d, p: [p.line([(x, -0.05), (x + 0.03, 0.03)], vein, 4, d) for x in (-0.36, -0.26, -0.16, -0.06, 0.04, 0.14)] + [p.line([(-0.46, 0.0), (0.26, -0.02)], rib, 5, d)], rim=0.02)
+        p.part(ell(0.34, -0.03, 0.05, 0.035), leaf, rim=0.02)
+        p.line([(0.38, -0.05), (0.48, -0.1)], rib, 4)
+        p.eye(0.36, -0.04, 0.01, C('3a3a20'))
+    else:
+        for s in (-1, 1):
+            for y in (-0.12, 0.06, 0.2):
+                p.part(ell(s * 0.3, y, 0.07, 0.035, s * 0.3), edge, rim=0.015)
+        def lines(d, p):
+            p.line([(0, -0.5), (0, 0.24)], rib, 6, d)
+            for y in [-0.42 + 0.07 * k for k in range(10)]:
+                w = 0.26 * math.sin(math.pi * (y + 0.52) / 0.78)
+                p.line([(-w + 0.03, y), (-0.03, y + 0.02)], vein, 4, d); p.line([(0.03, y + 0.02), (w - 0.03, y)], vein, 4, d)
+        p.part([(0, -0.54), (-0.16, -0.42), (-0.28, -0.14), (-0.26, 0.1), (-0.1, 0.26), (0.1, 0.26), (0.26, 0.1), (0.28, -0.14), (0.16, -0.42)], leaf, lines, rim=0.02)
+        p.part(ell(0, 0.32, 0.05, 0.06), leaf, rim=0.02)
+        for s in (-1, 1): p.line([(s * 0.02, 0.37), (s * 0.08, 0.48)], rib, 4); p.eye(s * 0.035, 0.33, 0.01, C('3a3a20'))
+make('Fish_Pit_ProofCuttle', proof_leaf_insect, 0.55)
+
+def guillotine_falcon(p, side):
+    # a falcon: slate-blue-grey back, pale breast barred fine dark, a black hood and moustache, a hooked notched
+    # yellow-based beak, long pointed wings folded to a blade past the tail; yellow stub feet
+    slate, pale, bar, hood, yellow, beak = C('5a6a7a'), C('e8e4d8'), C('4a4a50'), C('1e2228'), C('e8c030'), C('2a2a30')
+    if side:
+        p.part([(-0.1, -0.02), (-0.56, 0.06), (-0.52, 0.12), (-0.1, 0.1)], slate, lambda d, p: p.line([(-0.12, 0.04), (-0.52, 0.09)], C('3a4a5a'), 6, d), rim=0.02)
+        stubs(p, [(0.04, 0.24)], [(0.1, 0.23)], yellow, (0.03, 0.04))
+        merged(p, [lambda e: ell(0.02, 0.06, 0.24 - e, 0.15 - e, -0.15, 80), lambda e: ell(0.24, -0.1, 0.1 - e, 0.09 - e)], slate,
+               lambda d, p: p.part(ell(0.1, 0.12, 0.13, 0.08, -0.4), pale, lambda d2, p2: [p2.line([(x, 0.06), (x + 0.04, 0.08)], bar, 4, d2) for x in (0.02, 0.08, 0.14, 0.2)], 0.0))
+        p.part(ell(0.24, -0.12, 0.09, 0.07), hood, rim=0.02)
+        p.line([(0.27, -0.08), (0.25, 0.02)], hood, 10)
+        p.part([(0.32, -0.12), (0.4, -0.1), (0.38, -0.04), (0.33, -0.07)], beak, rim=0.01)
+        p.dot(0.32, -0.1, 0.018, yellow)
+        p.eye(0.28, -0.13, 0.016, C('0a0a0a'))
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.1), (s * 0.18, 0.06), (s * 0.12, -0.54), (s * 0.04, -0.3)], slate, rim=0.02)
+        p.part([(-0.08, -0.28), (-0.1, -0.5), (0.1, -0.5), (0.08, -0.28)], C('4a5a6a'), lambda d, p: [p.line([(-0.09, y), (0.09, y)], hood, 4, d) for y in (-0.36, -0.44)], rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.12 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.24, 0.09 - e, 0.09 - e)], slate)
+        p.part(ell(0, 0.25, 0.08, 0.08), hood, rim=0.02)
+        p.part([(-0.03, 0.32), (0.03, 0.32), (0, 0.4)], beak, rim=0.01)
+        for s in (-1, 1): p.eye(s * 0.05, 0.28, 0.014, C('e8c030'))
+make('Fish_Pit_GuillotineShark', guillotine_falcon, 0.55)
+
+def broadsheet_quetzalcoatlus(p, side):
+    # a quetzalcoatlus: a giant pterosaur, a long stiff neck, a great spear of a beak with a crest, and huge wings of
+    # thin cream skin like newsprint, ruled in columns of fine grey veins; stub feet
+    skin, wing, vein, dark, beak = C('a89a88'), C('ece4d0', 230), C('9a9488'), C('5a5048'), C('c8b080')
+    def columns(d, p, x0, x1, y0, y1, n):
+        for k in range(1, n): 
+            x = x0 + (x1 - x0) * k / n
+            p.line([(x, y0), (x, y1)], vein, 4, d)
+    if side:
+        p.part([(0.1, -0.06), (-0.2, -0.56), (-0.66, -0.4), (-0.4, -0.1), (-0.1, 0.04)], wing, lambda d, p: columns(d, p, -0.58, 0.0, -0.5, -0.02, 7), rim=0.02)
+        stubs(p, [(-0.06, 0.2)], [(0.04, 0.19)], dark, (0.03, 0.05))
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.18 - e, 0.12 - e, 0, 80), lambda e: tube([(0.12, 0.0), (0.26, -0.24), (0.32, -0.44)], [0.06 - e, 0.045 - e, 0.04 - e])], skin)
+        p.part(ell(0.34, -0.48, 0.07, 0.05), skin, rim=0.02)
+        p.part([(0.3, -0.5), (0.24, -0.62), (0.36, -0.52)], C('c86040'), rim=0.015)
+        p.part([(0.38, -0.5), (0.66, -0.4), (0.38, -0.44)], beak, rim=0.015)
+        p.eye(0.35, -0.5, 0.012, C('1a1a1a'))
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.1), (s * 0.4, 0.14), (s * 0.68, 0.0), (s * 0.5, -0.12), (s * 0.08, -0.16)], wing,
+                   lambda d, p, s=s: columns(d, p, s * 0.12, s * 0.62, -0.1, 0.1, 6), rim=0.02)
+        stubs(p, [(-0.07, -0.2), (0.07, -0.2)], [], dark, (0.03, 0.04))
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.18 - e, 0, 80), lambda e: tube([(0, 0.12), (0, 0.4)], [0.05 - e, 0.04 - e])], skin)
+        p.part(ell(0, 0.44, 0.05, 0.06), skin, rim=0.02)
+        p.part([(-0.02, 0.4), (0, 0.32), (0.02, 0.4)], C('c86040'), rim=0.015)
+        p.part([(-0.03, 0.48), (0, 0.72), (0.03, 0.48)], beak, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.035, 0.45, 0.011, C('1a1a1a'))
+make('Fish_Pit_BroadsheetWhale', broadsheet_quetzalcoatlus, 0.6)

@@ -260,6 +260,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - nightjar (a flat mottled night bird): lamp nightjar (exchange)
 - serval (a tall spotted cat, huge ears): party-line serval (exchange)
 - macrauchenia (a long-necked, trunk-nosed litoptern): trunk-call macrauchenia (exchange)
+- packrat (a woodrat, a trading rodent): type packrat (printworks)
+- skunk (a spraying mustelid-like mammal): ink skunk (printworks)
+- Surinam toad (a flat square toad, young in its back): galley Surinam toad (printworks; the first toad)
+- gibbon (a long-armed small ape; the first ape): press gibbon (printworks)
+- leaf insect (a flat leaf-shaped phasmid): proof leaf insect (printworks)
+- falcon (a stooping hawk-like bird): guillotine falcon (printworks)
+- quetzalcoatlus (a giant pterosaur; the first pterosaur): broadsheet quetzalcoatlus (printworks)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -314,7 +321,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned tailor's shop** (redesign 27, 9 Dec): PinCrab is a pin tenrec (pinned by its shadow; Spines), TapeJelly a tape-measure bird-of-paradise (taking their measurements; Dazzle), ThimbleSnail a thimble chinchilla (a thimble; Shed), ShearsSquid a shears tailorbird (a seam; Mend), ChalkCuttle a chalk platypus (a chalk line; Venom), NeedleShark a needle hornet (the hunter; Numb), BoltWhale a bolt merino (unrolling; none)
 - [x] **the drowned bandstand** (redesign 28, 9 Dec): CornetCrab is a cornet goose (a fanfare; Alarm), SheetMusicJelly a sheet-music butterfly (sheet music; Shy), BenchSnail a park-bench wombat (a plaque; ShellUp), BatonSquid a baton mantis (a praying mantis; in time; Curious), CymbalCuttle a cymbal cicada (the crash; Shed), TubaShark a tuba lion (the hunter, oom-pah; Grip), EuphoniumWhale a euphonium parasaurolophus (the song; none)
 - [x] **the drowned telephone exchange** (redesign 29, 9 Dec): jack woodpecker (Alarm), cord velvet worm (Grip), bakelite jerboa (Shy), dial kinkajou (Curious), lamp nightjar (Dazzle), party-line serval (hunter, Leech), trunk-call macrauchenia (rare).
-- [ ] **the drowned printing works** (Printworks): TypeCrab (type crab), InkJelly (ink jelly), GalleySnail (galley snail), PressSquid (press squid), ProofCuttle (proof cuttle), GuillotineShark (guillotine shark), BroadsheetWhale (broadsheet whale)
+- [x] **the drowned printing works** (redesign 30, 9 Dec): type packrat (Brood), ink skunk (Ink), galley Surinam toad (ShellUp), press gibbon (Mend), proof leaf insect (Shed), guillotine falcon (hunter, Grip), broadsheet quetzalcoatlus (rare).
 - [ ] **the drowned waxworks** (Waxworks): WickCrab (wick crab), DripJelly (drip jelly), SealSnail (seal snail), MouldSquid (mould squid), LikenessCuttle (likeness cuttle), CurtainShark (curtain shark), EffigyWhale (effigy whale)
 - [ ] **the drowned fire station** (FireStation): HydrantCrab (hydrant crab), HelmetJelly (helmet jelly), BucketSnail (bucket snail), HoseSquid (hose squid), EmberCuttle (ember cuttle), AlarmShark (alarm shark), EngineWhale (engine whale)
 - [ ] **the drowned pawnshop** (Pawnshop): TicketCrab (ticket crab), LedgerSnail (ledger snail), ThreeBallJelly (three-ball jelly), GrilleEel (grille eel), TallowCuttle (tallow cuttle), BrokerShark (broker shark), PledgeWhale (pledge whale)
