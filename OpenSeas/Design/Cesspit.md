@@ -178,7 +178,7 @@ What it means for the build:
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
     finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), and next **the drowned photographer's studio**
-    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
+    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
     a darkroom under a red lamp by night; tripod crabs, flashbulb jellies and sepia snails by day, negative squid, darkroom
     cuttles and a shutter shark that strikes in the flash by night; the sepia whale, rare, that is a photograph of a whale).
     Strike as built and add more.
@@ -932,6 +932,9 @@ What it means for the build:
 - - Flashbulb jellies go off by day: a diver is dazzled, but so is any hunter looking at them.
 - - The negative squid shows a diver as their opposite; the sepia whale makes everything around it old.
 - - A finale at 849: all sixteen portraits, the photographer comes out from under the cloth.
+- - The darkroom by night: a darkroom cuttle over a tray brings up a picture of what is happening at home right now.
+- - The negative squid shows a diver their opposite; the shutter shark strikes in the flash.
+- - The sepia whale makes everything around it old: a diver near it comes away remembering something.
 
 ## Done
 
@@ -2532,3 +2535,6 @@ The last loaf, the bakery finished: when the colony has tasted all sixteen loave
 
 ### Round 840, the drowned photographer's studio
 A new stratum, the drowned photographer's studio (PitStudio.cs): dark studio boards (OS_PitStudioBoards), painted backdrops, and big wooden portrait cameras on tripods under black cloths (OS_PitFeature_PortraitCamera, new art). A diver who stands at a camera sits for a portrait once a dive. A photograph slides out already developed, and it shows the diver as they never were: one of 16 portraits (a bathing belle, a sailor of a navy that never was, very old among strangers' grandchildren, twins, an empty chair marked "soon", ...), one the colony has not been given if any (PitLog.portraitsTaken). They keep it (OS_PitPhotograph, new art; OS_PitThought_SatForAPortrait, +3). Seven creatures: by day tripod crab, flashbulb jelly, sepia snail; by night negative squid, darkroom cuttle, shutter shark (hunter, sight 3/7); the sepia whale, rare. ErrorOnce 81224179.
+
+### Round 841, the flash
+The flash: by day each flashbulb jelly, once a dive, goes off when a diver comes within 3 cells: a white flash and a pop. The diver is stunned for 60 ticks, but every wild creature within 8 cells is stunned for 300, and any that was hunting loses the trail and gives up. OS_PitThought_Flashbulb: -1 ("seeing spots"), or +2 ("saved by the flash") if a hunter was dazzled (mem.flashGone).

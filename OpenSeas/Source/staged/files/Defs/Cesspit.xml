@@ -10858,7 +10858,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FlashbulbJelly</defName>
     <label>flashbulb jelly</label>
-    <description>A round clear jelly with a bright white heart, that drifts about the drowned photographer's studio by day and, now and then, without warning, goes off: a flash, and then a pop, and then it is dim for a while.\n\nFound nowhere but the cesspit. Bright and fizzing; a little tart. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <description>A round clear jelly with a bright white heart, that drifts about the drowned photographer's studio by day and, now and then, without warning, goes off: a flash, and then a pop, and then it is dim for a while. Everything near it is dazzled, hunters too, and a hunter dazzled loses the trail.\n\nFound nowhere but the cesspit. Bright and fizzing; a little tart. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlashbulbJelly</texPath>
     </graphicData>
@@ -17400,4 +17400,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Studio</li>
     </genSteps>
   </MapGeneratorDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Flashbulb</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>seeing spots</label>
+        <description>A jelly went off in my face in the drowned studio like a flashbulb. I can still see the shape of it whenever I blink.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>saved by the flash</label>
+        <description>Something was coming for me in the drowned studio, and a jelly went off like a flashbulb, and it was blinded, and so was I, and when I could see again it had gone. Saved by a photograph nobody took.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

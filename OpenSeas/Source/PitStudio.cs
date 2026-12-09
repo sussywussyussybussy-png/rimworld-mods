@@ -10,6 +10,11 @@
 //    back of the camera, already developed, and it is of the diver, but as they never were: one of Portraits, one the
 //    colony has not been given yet if any (PitLog.portraitsTaken). They keep it: OS_PitPhotograph, new art.
 //    OS_PitThought_SatForAPortrait (+3). ErrorOnce 81224179.
+//  - THE FLASH (round 841). By day each flashbulb jelly, once a dive (flashGone), goes off when a diver comes within
+//    FlashReach of it: a white flash and a pop. The diver is dazzled (stunned FlashStunDiver ticks), but so is every wild
+//    creature within FlashBlind cells, for FlashStunHunter ticks, and any of them that was hunting loses the trail and
+//    gives up the hunt. OS_PitThought_Flashbulb stage 1 (+2, saved by the flash) if a hunter was dazzled, else stage 0
+//    (-1, seeing spots).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -24,6 +29,9 @@ namespace OpenSeas
         public const string PhotoDef = "OS_PitPhotograph";
         public const float Reach = 1.5f;
         public const int CameraLooks = 2;
+        public const string FlashDef = "Fish_Pit_FlashbulbJelly";
+        public const float FlashReach = 3f, FlashBlind = 8f;
+        public const int FlashStunDiver = 60, FlashStunHunter = 300;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -56,6 +64,7 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CameraDef);
             if (def == null) return;
+            Flash(map, mem);
             List<Thing> cameras = map.listerThings.ThingsOfDef(def);
             if (cameras.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -97,6 +106,36 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_SatForAPortrait");
             MoteMaker.ThrowText(camera.DrawPos, map, "*FLASH*", 4f);
             Messages.Message(p.LabelShort + " stood in front of a portrait camera in the drowned studio, and the black cloth over its back lifted by itself as if someone were under it, and somebody who was not there said, very softly, hold still. A flash. And out of a slot in the back of the camera slid a photograph, already developed, brown and cream: " + Name(i) + ". It is " + Shows(i, p) + "." + (isNew ? " (" + log.portraitsTaken.Count + " of " + Portraits.Length + " portraits.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the flash (round 841)
+        static void Flash(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, FlashDef);
+            for (int j = 0; j < jellies.Count; j++)
+            {
+                Pawn jelly = jellies[j];
+                if (mem.flashGone.Contains(jelly.thingIDNumber)) continue;
+                Pawn diver = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && p.Position.InHorDistOf(jelly.Position, FlashReach)) { diver = p; break; }
+                if (diver == null) continue;
+                mem.flashGone.Add(jelly.thingIDNumber);
+                try { if (diver.stances != null && diver.stances.stunner != null) diver.stances.stunner.StunFor(FlashStunDiver, jelly, false, false); } catch { }
+                int dazzled = 0;
+                IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    FishPawn f = all[i] as FishPawn;
+                    if (f == null || f == jelly || f.Dead || f.Faction != null || !f.Position.InHorDistOf(jelly.Position, FlashBlind)) continue;
+                    try { if (f.stances != null && f.stances.stunner != null) f.stances.stunner.StunFor(FlashStunHunter, jelly, false, false); } catch { }
+                    if (f.InMentalState && f.MentalState != null) { f.MentalState.RecoverFromState(); dazzled++; }
+                }
+                PitThoughts.Give(diver, "OS_PitThought_Flashbulb", dazzled > 0 ? 1 : 0);
+                MoteMaker.ThrowText(jelly.DrawPos, map, "*FLASH* *pop*", 5f);
+                Messages.Message("A flashbulb jelly went off in " + diver.LabelShort + "'s face in the drowned studio, a white flash that filled the whole room and then a pop, and for a moment they could see nothing at all but the shape of it." + (dazzled > 0 ? " Neither could anything else. When the spots cleared, whatever had been coming after them had lost the trail and given up." : ""), new LookTargets(diver), dazzled > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
