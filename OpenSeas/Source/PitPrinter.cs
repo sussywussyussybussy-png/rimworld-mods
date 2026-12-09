@@ -19,6 +19,10 @@
 //    it burst over them in a cloud of printer's ink, and comes out of it black from head to foot (inkUntil, InkTicks):
 //    in the black water of the printing works anything hunting sees them only InkSight as far (PitPrinter.Inked, in
 //    PitHunt's seen). It does not come off the hands for days: OS_PitThought_Inked (-1).
+//  - THE PRESSES RUNNING (round 933). At night the press squid hang over the presses and clank, opening and closing
+//    their arms like platens coming down, and the noise of it fills the works as if the night run had started: a diver
+//    within ClankCover of a press squid is lost in it, and anything hunting finds them only ClankSight as far
+//    (PitPrinter.Clanked, in PitHunt's seen). Now and then a squid clanks where a diver is near enough to hear it.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -37,6 +41,8 @@ namespace OpenSeas
         public const string JellyDef = "Fish_Pit_InkJelly";
         public const float InkReach = 2f, InkSight = 0.4f;
         public const int InkTicks = 5000;
+        public const string SquidDef = "Fish_Pit_PressSquid";
+        public const float ClankCover = 6f, ClankSight = 0.6f;
 
         // "HEADLINE|what it said underneath": sixteen headlines set in type for the edition the water stopped.
         public static readonly string[] Headlines =
@@ -70,6 +76,7 @@ namespace OpenSeas
             if (mem == null) return;
             LookOut(map, mem);
             Ink(map, mem);
+            if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -179,6 +186,24 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             int until;
             return mem != null && mem.inkUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
+        // ---------------------------------------------------------------- the presses running (round 933)
+        static void Clank(Map map)
+        {
+            foreach (Pawn s in PitLido.Alive(map, SquidDef))
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (p.Position.InHorDistOf(s.Position, ClankCover)) { MoteMaker.ThrowText(s.DrawPos, map, "*clank*", 3f); return; }
+        }
+
+        // True at night while a diver is within ClankCover of a press squid on the printing works layer.
+        public static bool Clanked(Pawn d, Map map)
+        {
+            if (d == null || map == null || !PitBiomes.NightNow()) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            foreach (Pawn s in PitLido.Alive(map, SquidDef)) if (s.Position.InHorDistOf(d.Position, ClankCover)) return true;
+            return false;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
