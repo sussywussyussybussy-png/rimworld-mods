@@ -10774,7 +10774,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoughJelly</defName>
     <label>dough jelly</label>
-    <description>A soft pale jelly the colour of risen dough, that drifts slowly about the drowned bakery by day and swells as it goes, rising, and sinks again, and rises.\n\nFound nowhere but the cesspit. Soft and yeasty; best warm. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <description>A soft pale jelly the colour of risen dough, that drifts slowly about the drowned bakery by day and swells as it goes, rising, and sinks again, and rises. When something hunts a diver beside it, it rises under them and lifts them out of reach.\n\nFound nowhere but the cesspit. Soft and yeasty; best warm. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoughJelly</texPath>
     </graphicData>
@@ -17167,6 +17167,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>sticky fingers</label>
         <description>A bun snail in the drowned bakery let me take sticky buns off the end of its shelf. Cinnamon. My fingers are still sticky. I don't want to wash them.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LiftedByDough</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lifted by the dough</label>
+        <description>Something was coming for me in the drowned bakery, and the dough jelly beside me rose up underneath me, soft and warm, and lifted me right out of its reach. It went away. I was held up by bread. I'm alive because of bread.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

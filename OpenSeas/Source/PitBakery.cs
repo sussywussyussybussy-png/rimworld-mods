@@ -33,6 +33,11 @@
 //    lets them have a sticky bun off the shelf it is creeping along: OS_PitStickyBun (a sweet, new art: a glazed
 //    cinnamon swirl), BunsGiven of them, and OS_PitThought_StickyFingers (+2). If the diver is floured (round 834) the
 //    glaze takes the flour off their hands and face, and the white footprints stop: floured ends.
+//  - RISING DOUGH (round 837). By day a dough jelly is a rescue: when a hunter (a wild creature hunting, in the
+//    manhunter state) comes within DoughThreat cells of a diver who is within DoughReach of a dough jelly, the jelly swells
+//    up under them and lifts them high out of reach. The hunter loses them and gives up the hunt (its state ends), and
+//    for DoughTicks no hunter starts after that diver (doughLifted, diver -> until; PitBakery.Lifted in PitHunt). Each
+//    jelly rises once a dive (doughRisen). OS_PitThought_LiftedByDough (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +65,9 @@ namespace OpenSeas
         public const string BunSnailDef = "Fish_Pit_BunSnail", BunDef = "OS_PitStickyBun";
         public const float BunReach = 1.5f;
         public const int BunsGiven = 2;
+        public const string DoughDef = "Fish_Pit_DoughJelly";
+        public const float DoughReach = 2f, DoughThreat = 4f;
+        public const int DoughTicks = 2500;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -94,6 +102,7 @@ namespace OpenSeas
             Flour(map, mem);
             Yeast(map, mem);
             Buns(map, mem);
+            Dough(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
@@ -307,6 +316,52 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*sticky*", 3f);
                 Messages.Message("A bun snail creeping along a shelf in the drowned bakery stopped beside " + p.LabelShort + " and let them take " + BunsGiven + " sticky buns off the end of the shelf, glazed and swirled with cinnamon, still warm under the water. Their fingers are sticky now." + (deflour ? " The glaze took the flour off their hands and their face, too, and they have stopped leaving white footprints." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- rising dough (round 837)
+        static void Dough(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, DoughDef);
+            if (jellies.Count == 0) return;
+            var hunters = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent) hunters.Add(f);
+            }
+            if (hunters.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++)
+                    if (!mem.doughRisen.Contains(jellies[i].thingIDNumber) && jellies[i].Position.InHorDistOf(p.Position, DoughReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                var close = new List<Pawn>();
+                for (int i = 0; i < hunters.Count; i++)
+                    if (hunters[i].Spawned && hunters[i].InMentalState && hunters[i].Position.InHorDistOf(p.Position, DoughThreat)) close.Add(hunters[i]);
+                if (close.Count == 0) continue;
+                mem.doughRisen.Add(j.thingIDNumber);
+                mem.doughLifted[p.thingIDNumber] = now + DoughTicks;
+                for (int i = 0; i < close.Count; i++) if (close[i].MentalState != null) close[i].MentalState.RecoverFromState();
+                PitThoughts.Give(p, "OS_PitThought_LiftedByDough");
+                MoteMaker.ThrowText(j.DrawPos, map, "*rising*", 5f);
+                Messages.Message("The " + close[0].LabelNoCount + " was nearly on " + p.LabelShort + " when the dough jelly beside them swelled, and swelled, soft and pale and warm, rising up under them, and lifted them high out of reach. The " + close[0].LabelNoCount + (close.Count > 1 ? " and the rest" : "") + " circled below and lost them and went away. It will be a while before anything starts after " + p.LabelShort + " again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // a diver the dough lifted out of reach: no hunter starts after them for a while
+        public static bool Lifted(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.doughLifted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- a baker's dozen (round 831)
