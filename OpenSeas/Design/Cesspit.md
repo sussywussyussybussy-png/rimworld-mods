@@ -183,11 +183,16 @@ What it means for the build:
     (850, built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab;
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
     the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
-    finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home), and next **the drowned ice-cream parlour**
-    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
-    sundae crabs, wafer jellies and sprinkle snails by day; by night brain-freeze squid, scoop cuttles and the knickerbocker shark; the neapolitan whale,
-    rare; ideas: a scoop a dive from the counter, sixteen flavours nobody has tasted, brain freeze, the float, the hundreds and thousands, the sundae
-    for a table of four, finished at 879 with the last flavour and the soda fountain for home).
+    finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home),
+    the drowned ice-cream parlour (870, built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach;
+    finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home), and next **the drowned barber's shop**
+    (880, to be built, `PitBarber.cs`: a row of cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors
+    so that the shop goes on for ever, hot towels that never cool, jars of blue disinfectant with combs standing in them;
+    by day lather crabs, a pole jelly striped red and white, and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark,
+    which hunts by the mirrors; very rarely the hot-towel whale. Ideas: a haircut a dive from a chair, sixteen styles nobody asks for by name, a hot
+    towel that ends a hunt, the mirrors that show a diver where the cut-throat shark is, a short back and sides, the barber's chair that turns a
+    diver round to face the other way, a shave so close nothing can catch hold, finished at 889 when every style has been cut, with the striped pole
+    for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1001,6 +1006,7 @@ What it means for the build:
 - The float at the soda fountain, which lifts a diver for a while. The neapolitan whale, which splits the hunters three ways. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good.
 - The float at the soda fountain, which lifts a diver for a while. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good. Then a new stratum at 880.
 - The finale at 879, when all 16 flavours have been tasted: the last flavour, a soda fountain to take home that pours a float on hot afternoons, and the parlour shut for good. Then a new stratum at 880.
+- Next stratum, 880: the drowned barber's shop. Cracked leather chairs that still tip back, a striped pole that still turns, mirrors facing mirrors, hot towels that never cool. By day lather crabs, a pole jelly and a moustache-wax snail; by night a strop squid, a quiff cuttle and the cut-throat shark, which hunts by the mirrors; very rarely the hot-towel whale. A haircut a dive from sixteen styles nobody asks for by name, a hot towel that ends a hunt, the mirrors that show where the shark is, a shave so close nothing can catch hold, and a finale at 889 with the striped pole for home.
 
 ## Done
 
@@ -2715,3 +2721,6 @@ When a diver comes within six cells of the neapolitan whale, once a dive, it giv
 
 ### Round 878, The float
 A diver who has had both of this dive's scoops, the counter's and the wafer jelly's, and waits at the counter again is handed a float, once a dive: a tall glass of something fizzing with a scoop in it. The fizz lifts them off the tiles for about an hour, and nothing hunts a diver who is floating. They also get a +2 mood thought.
+
+### Round 879, The last flavour
+The drowned ice-cream parlour is finished. When the colony has tasted all sixteen flavours, the next time a diver is on the layer the scoop goes into a seventeenth tub with no card: the last flavour. Every diver there gets a cone, every hunt ends, every colonist gets a mood thought (+6 there, +3 elsewhere), and a letter tells the story. One diver is given the parlour's little soda fountain (new art) to take home. Every afternoon at three it pours a float by itself for everyone awake in its room: recreation and +2 mood. From then on nothing hunts in the parlour.

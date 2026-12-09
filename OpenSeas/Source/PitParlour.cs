@@ -40,6 +40,14 @@
 //    the counter CounterLooks looks again (floatNear), once a dive (floated), is handed a float: a scoop in a tall
 //    glass of something fizzing, which lifts them clear off the tiles for FloatTicks (floatUntil); nothing hunts a
 //    diver who is floating (PitParlour.Floating, per diver, in PitHunt). OS_PitThought_Float (+2).
+//  - THE LAST FLAVOUR (round 879, the parlour finished). When the colony has tasted all sixteen flavours
+//    (PitLog.flavoursTasted), the next time a diver is on the layer the scoop goes into a seventeenth tub nobody has
+//    seen before, which has no card, and every diver there is handed a cone of the last flavour. Every hunt on the
+//    layer ends; every colonist has OS_PitThought_LastFlavour (+6 there, +3 elsewhere); a letter; and a diver is
+//    given the parlour's soda fountain, OS_PitSodaFountain (Building_PitSodaFountain, new art): every afternoon at
+//    FountainHour it pours a float by itself for everyone awake in its room, FountainJoy recreation and
+//    OS_PitThought_FromTheFountain (+2). From then on nothing hunts in the parlour (PitParlour.Closed, in PitHunt).
+//    PitLog.parlourClosed. ErrorOnce 81224193.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -71,6 +79,7 @@ namespace OpenSeas
         public const float WhaleReach = 6f;
         public const int VanillaTicks = 1500, NeapolitanCones = 3;
         public const int FloatTicks = 2500;
+        public const string FountainDef = "OS_PitSodaFountain";
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -101,6 +110,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.parlourClosed && fin.flavoursTasted.Count >= Flavours.Length) { LastFlavour(map, fin); return; }
             BrainFreeze(map, mem);
             Sprinkles(map, mem);
             if (!mem.sundaeShared) Sundae(map, mem);
@@ -125,6 +136,55 @@ namespace OpenSeas
                 mem.scoopFor.Add(p.thingIDNumber);
                 Scoop(p, c, map, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the last flavour (round 879)
+        static void LastFlavour(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.parlourClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitParlour.LastFlavour: " + e, 81224193); } catch { } }
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastFlavour", c.Map == map ? 1 : 0);
+            ThingDef cone = DefDatabase<ThingDef>.GetNamedSilentFail(ConeDef);
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                names.Add(p.LabelShort);
+                if (cone == null) continue;
+                Thing t = ThingMaker.MakeThing(cone);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(FountainDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var tasted = new List<string>();
+            for (int i = 0; i < Flavours.Length; i++) tasted.Add(Flavour(i));
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last flavour*", 6f);
+            Find.LetterStack.ReceiveLetter("The last flavour", col + " has tasted every flavour in the drowned ice-cream parlour now, all sixteen of them, one cone at a time: " + string.Join(", ", tasted.ToArray()) + ".\n\nAnd the parlour knew. When " + string.Join(", ", names.ToArray()) + " came in under the little bell over the door, the scoop lifted itself out of its jug and went, not into any of the tubs under the glass, but further along the counter, to a seventeenth tub that nobody had ever seen before, which had no card in it.\n\nIt was the last flavour. Nobody who tasted it could say afterwards what it tasted of, only that it was the end of something, a long hot afternoon at the end of the summer holidays, the last one before everything, and that it was perfect, and that they would never taste it again.\n\nEverything in the parlour stopped to watch them eat it. The sundae crabs under the chairs, the wafer jellies over the counter, the cuttles on the tubs, the knickerbocker shark at the window with its chin on the sill.\n\nThen the lights went down over the counter, one by one, and the glass over the tubs misted over at last, and somebody, nobody, unscrewed the little soda fountain from the end of the counter and put it in " + by.LabelShort + "'s hands.\n\nAt home, every afternoon, it pours a float by itself, for whoever is in the room.\n\nThe parlour is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.parlourClosed;
         }
 
         // ---------------------------------------------------------------- the float (round 878)
@@ -403,6 +463,55 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The parlour's soda fountain, at home (round 879): every afternoon at FountainHour it pours a float for its room.
+    public class Building_PitSodaFountain : Building
+    {
+        public const int FountainHour = 15;
+        public const float FountainJoy = 0.2f;
+        int lastDay = -1, afternoons;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osSodaFountainDay", -1);
+            Scribe_Values.Look(ref afternoons, "osSodaFountainAfternoons", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != FountainHour) return;
+                lastDay = day;
+                afternoons++;
+                MoteMaker.ThrowText(DrawPos, Map, "*fizz*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(FountainJoy, JoyKindDefOf.Gluttonous);
+                    PitThoughts.Give(p, "OS_PitThought_FromTheFountain");
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count > 0) Messages.Message("The little soda fountain from the drowned ice-cream parlour poured by itself, as it does every afternoon, a tall glass of something fizzing with a scoop floating in it for each of " + string.Join(", ", there.ToArray()) + ", and nobody has ever filled it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the parlour's soda fountain: " + e, 81224193); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Flavours tasted in the drowned parlour: " + (log != null ? log.flavoursTasted.Count : 0) + " of " + PitParlour.Flavours.Length + "\nAfternoons it has poured: " + afternoons;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

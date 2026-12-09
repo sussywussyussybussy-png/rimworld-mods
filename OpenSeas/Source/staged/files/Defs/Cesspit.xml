@@ -18568,4 +18568,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 879: the drowned ice-cream parlour's soda fountain, given at the last flavour (PitParlour, Building_PitSodaFountain); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSodaFountain</defName>
+    <label>the parlour's soda fountain</label>
+    <description>A little soda fountain, a block of white marble with a chrome tap curving out of the top and a green glass syrup jar either side. It stood at the end of the counter in the drowned ice-cream parlour; when the colony had tasted every flavour and been given the last one, somebody, nobody, unscrewed it and gave it to a diver.\n\nEvery afternoon it pours a float by itself, a tall glass of something fizzing with a scoop floating in it, for whoever is in the room. Nobody has ever filled it.</description>
+    <thingClass>OpenSeas.Building_PitSodaFountain</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSodaFountain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastFlavour</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last flavour</label>
+        <description>They say the drowned ice-cream parlour gave them the last flavour, from a tub nobody had seen before, and then the lights went down over the counter. We have its soda fountain now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last flavour</label>
+        <description>The scoop went into a seventeenth tub with no card in it, and the last flavour tasted of the end of a long hot afternoon at the end of the summer, and it was perfect, and I will never taste it again.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FromTheFountain</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a float from the fountain</label>
+        <description>The little soda fountain from the drowned ice-cream parlour poured me a float this afternoon, all by itself.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
