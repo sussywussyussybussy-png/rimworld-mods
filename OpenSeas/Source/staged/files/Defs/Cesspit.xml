@@ -12271,6 +12271,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpannerCrab</defName>
+    <label>spanner crab</label>
+    <description>A steel-grey crab, its shell spotted paler like worn metal, whose claws close like a pair of spanners, that sits on the workbench of the drowned motor garage by day and turns anything with a nut on it, a quarter-turn at a time.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpannerCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SumpSnail</defName>
+    <label>sump snail</label>
+    <description>A snail as black as old engine oil, with a rainbow sheen on its shell where the light catches it, that creeps along the bottom of the inspection pit of the drowned motor garage by day and leaves a dark, slippery trail.\n\nFound nowhere but the cesspit. Tender, a little smoky. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SumpSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_InnerTubeJelly</defName>
+    <label>inner-tube jelly</label>
+    <description>A dark, rubbery jelly, round and black as a tyre and spotted brass where the valves would be, with a pale light at its middle like a hub, that floats up off the stacks of tyres in the drowned motor garage by day and bobs at the ceiling.\n\nFound nowhere but the cesspit. Chewy and mild. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InnerTubeJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DipstickEel</defName>
+    <label>dipstick eel</label>
+    <description>A long thin silver eel marked along its length with two little notches like the MIN and MAX on a dipstick, its tail dark and oily, that slides in and out of the engines in the drowned motor garage at night.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DipstickEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GoggleCuttle</defName>
+    <label>goggle cuttle</label>
+    <description>A brown cuttlefish, leathery as a driving coat and banded across with brass-coloured stripes like the straps of a pair of driving goggles, that comes out at night in the drowned motor garage and looks into everything.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoggleCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TowTruckShark</defName>
+    <label>tow-truck shark</label>
+    <description>A heavy yellow shark, dark underneath like the chassis of a breakdown truck, with a tall fin on its back like a crane, that hunts the drowned motor garage at night and hauls off whatever it catches.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned motor garage, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TowTruckShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CharabancWhale</defName>
+    <label>charabanc whale</label>
+    <description>A vast long whale in cream and bottle green like an old motor coach, with rows of pale spots along its side like windows, very rarely in the drowned motor garage, which goes slowly round the forecourt as if waiting to take everybody on the works outing.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned motor garage, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CharabancWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20867,6 +20951,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Weather</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1010: the drowned motor garage (PitGarage) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PetrolPump</defName>
+    <label>drowned petrol pump</label>
+    <description>A tall old petrol pump on the forecourt of a motor garage, its paint flaked, its dial stopped, its hose hung up on the side, and on top its round glass globe, still unbroken. In a little brass holder on its side, a job card, soft as cloth, for a car booked in and never collected.\n\nA diver who stands at it a while can do the job at last, for whoever's car it was. A different job for every diver; the colony remembers every one it has done.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PetrolPump</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_JobDone</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>did a job at the garage</label>
+        <description>I found a job card on a petrol pump at the drowned motor garage, for a car booked in and never collected, and I did the job at last, with the tools still laid out on the bench. Signed it off: DONE.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Garage</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitGarageConcrete</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_PetrolPump</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Garage</defName>
+    <label>the drowned motor garage</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Garage</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1000: the drowned town hall (PitTownHall) -->

@@ -1809,6 +1809,34 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 50 + rnd.randint(0, 100); y = 60 + rnd.randint(0, 130)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                    # weed
+    elif kind == 'PetrolPump':
+        # round 1010: a tall old petrol pump seen from the front: a painted body on a plinth, a round dial face, a hose
+        # hung up on the side with its nozzle, a little brass card holder with a job card, and on top a glass globe
+        import math
+        cx = 100 + rnd.randint(-4, 4)
+        paint = rnd.choice([(190, 44, 40), (44, 120, 70), (220, 200, 150), (40, 80, 150)])
+        dark = tuple(max(0, int(c * 0.65)) for c in paint)
+        d.rectangle([cx - 34, 176, cx + 34, 192], fill=(110, 110, 116, 255), outline=OUTLINE, width=2)          # plinth
+        d.rounded_rectangle([cx - 26, 70, cx + 26, 178], 6, fill=paint + (255,), outline=OUTLINE, width=3)      # body
+        d.rectangle([cx - 22, 150, cx + 22, 170], fill=dark + (255,), outline=OUTLINE, width=2)                 # kick plate
+        d.ellipse([cx - 18, 82, cx + 18, 118], fill=(240, 236, 220, 255), outline=OUTLINE, width=3)            # dial face
+        for k in range(8):
+            a = math.radians(200 + k * 20)
+            d.line([(cx + math.cos(a) * 12, 100 + math.sin(a) * 12), (cx + math.cos(a) * 15, 100 + math.sin(a) * 15)], fill=(40, 40, 50, 255), width=2)
+        a = math.radians(rnd.randint(210, 330))
+        d.line([(cx, 100), (cx + math.cos(a) * 13, 100 + math.sin(a) * 13)], fill=(180, 30, 30, 255), width=2)  # stopped needle
+        d.rectangle([cx - 10, 124, cx + 10, 142], fill=(200, 170, 80, 255), outline=OUTLINE, width=2)           # card holder
+        d.rectangle([cx - 7, 120, cx + 7, 138], fill=(240, 232, 204, 255), outline=OUTLINE)                     # job card
+        d.line([(cx - 4, 126), (cx + 4, 126)], fill=(90, 90, 110, 255)); d.line([(cx - 4, 131), (cx + 4, 131)], fill=(90, 90, 110, 255))
+        d.line([(cx + 26, 96), (cx + 44, 110), (cx + 46, 150), (cx + 30, 164)], fill=(30, 30, 34, 255), width=5)   # hose
+        d.rectangle([cx + 26, 88, cx + 36, 100], fill=(120, 120, 126, 255), outline=OUTLINE)                    # nozzle, hung up
+        d.rectangle([cx - 8, 58, cx + 8, 72], fill=dark + (255,), outline=OUTLINE, width=2)                     # neck
+        d.ellipse([cx - 24, 18, cx + 24, 62], fill=(250, 244, 230, 230), outline=OUTLINE, width=3)              # glass globe
+        d.rectangle([cx - 22, 34, cx + 22, 46], fill=paint + (230,))                                            # its band
+        d.arc([cx - 16, 24, cx + 4, 44], 200, 280, fill=(255, 255, 255, 220), width=3)                          # shine
+        for k in range(rnd.randint(3, 6)):
+            x = cx - 60 + rnd.randint(0, 120); y = 20 + rnd.randint(0, 170)
+            d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                   # weed
     elif kind == 'Noticeboard':
         # round 1000: a tall oak noticeboard with a glass front and a little gabled top, green baize behind the glass,
         # notices pinned up and curling, a gold-lettered name board across the top
@@ -4514,7 +4542,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump']
 
 def features():
     import os

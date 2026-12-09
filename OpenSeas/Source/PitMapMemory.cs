@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> pumpNear = new Dictionary<int, int>();      // round 1010: diver -> looks at a petrol pump
+        public List<int> servicedBy = new List<int>();                          // round 1010: divers who have done a job at the garage, this dive
         public bool chainSeen;                                                  // round 1007: the chain-of-office whale has gone over this dive
         public bool buntingParty;                                               // round 1006: the bunting jellies' fete has been held this dive
         public bool clockWound;                                                 // round 1005: a diver has wound the town clock this dive
@@ -852,6 +854,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref pumpNear, "osPumpNear", LookMode.Value, LookMode.Value);
+            if (pumpNear == null) pumpNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref servicedBy, "osServicedBy", LookMode.Value);
+            if (servicedBy == null) servicedBy = new List<int>();
             Scribe_Values.Look(ref chainSeen, "osChainSeen", false);
             Scribe_Values.Look(ref buntingParty, "osBuntingParty", false);
             Scribe_Values.Look(ref clockWound, "osClockWound", false);
