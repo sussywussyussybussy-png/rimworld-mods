@@ -173,7 +173,7 @@ What it means for the build:
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
-    anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; still to come: a reel
+    anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; still to come: a reel
     to take home, and the finale, every film seen), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
