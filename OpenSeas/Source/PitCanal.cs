@@ -31,6 +31,11 @@
 //    the wall under their boots goes smooth, as the tunnel walls did under a hundred years of leggers: they come away
 //    with the feel of it, OS_PitLeggedThrough for a good while (SmoothingSpeed +0.4, in the hediff), and any stone they
 //    smooth at home goes quicker. ErrorOnce 81224362.
+//  - A hip on the tiller (round 1105). At night a diver who comes within TillerReach of a tiller cuttle, once a dive
+//    each (steeredBy), finds it hanging at the stern of a drowned boat with one arm on the tiller and the rest busy at
+//    the little cabin range, steering and cooking at once, the way the boat women did, with a hip against the tiller
+//    and the pot on the stove and never a bump on the bank: they pick up the trick of doing two things at once in a
+//    small space, OS_PitHipOnTheTiller for a good while (CookSpeed +0.3, in the hediff). ErrorOnce 81224363.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -51,6 +56,8 @@ namespace OpenSeas
         public const float PuddleReach = 1.9f;
         public const string LeggerDef = "Fish_Pit_LeggerEel", LeggedDef = "OS_PitLeggedThrough";
         public const float LeggerReach = 2.5f;
+        public const string TillerDef = "Fish_Pit_TillerCuttle", HipDef = "OS_PitHipOnTheTiller";
+        public const float TillerReach = 1.9f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -94,6 +101,8 @@ namespace OpenSeas
             {
                 try { Legging(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Legging: " + e, 81224362); } catch { } }
+                try { Tiller(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Tiller: " + e, 81224363); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
             if (def == null) return;
@@ -190,6 +199,26 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(e.DrawPos, map, "*step, step, step*", 4f);
                 Messages.Message(p.LabelShort + " lay back beside a legger eel in the dark of the drowned canal lock, the way the leggers lay on a plank across the bow, and walked with it along the brick wall of the chamber, step after step on their back, the way the boats were legged through the tunnels before there were engines. Under their boots the bricks went smooth, as the tunnel walls did under a hundred years of leggers, and " + p.LabelShort + " has the feel of it now: any stone they smooth will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- a hip on the tiller (round 1105)
+        static void Tiller(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(HipDef);
+            if (hd == null) return;
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.steeredBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, TillerDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, TillerReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.steeredBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(c.DrawPos, map, "*steady as she goes*", 4f);
+                Messages.Message(p.LabelShort + " found a tiller cuttle at the stern of a drowned narrowboat in the canal lock, one arm on the tiller and the rest busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

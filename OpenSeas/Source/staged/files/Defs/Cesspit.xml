@@ -23331,6 +23331,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1100: the drowned canal lock (PitCanal) -->
   <HediffDef>
+    <defName>OS_PitHipOnTheTiller</defName>
+    <label>a hip on the tiller</label>
+    <description>This one watched a tiller cuttle in the drowned canal lock steer and cook at once, the way the boat women did, a hip against the tiller and the pot on the stove, and has the trick of it: anything they cook goes quicker. It will wear off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.72, 0.3, 0.24)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CookSpeed>0.3</CookSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitLeggedThrough</defName>
     <label>legged through</label>
     <description>This one lay back beside a legger eel in the drowned canal lock and walked the brick wall of the chamber with it in the dark, the way the boats were legged through the tunnels, and the bricks went smooth under their boots: any stone they smooth goes quicker. It will wear off in a while.</description>
