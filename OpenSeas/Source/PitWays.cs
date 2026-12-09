@@ -509,6 +509,21 @@ namespace OpenSeas
             { "Fish_Pit_SulphurBell", Dazzle },              // a fire beetle flares both lamps in your face
             { "Fish_Pit_ScalyFoot", ShellUp },               // iron scales and an iron shell
             { "Fish_Pit_Eelpout", Shy },                     // it slides off into the cold water
+            // redesign 56 (9 Dec): the pressing dark (all kept) and the bone choir (the choir sea spider, a copy of the giant
+            // sea spider, is now a choir tuatara; the rest kept). The dragonfish has none: the hunt is its way.
+            // the pressing dark
+            { "Fish_Pit_Inkwing", Ink },                     // it leaves a cloud of ink and is gone
+            { "Fish_Pit_HushRay", Shy },                     // it is gone before it is seen
+            { "Fish_Pit_Fangtooth", Grip },                  // the fangs go into the sockets in its skull, and hold
+            { "Fish_Pit_NeedleAngler", Numb },               // what touches the thread goes still
+            { "Fish_Pit_BlindMaw", Leech },                  // it swallows, and is fed
+            // the bone choir
+            { "Fish_Pit_Chorister", Alarm },                 // the choir falls silent and scatters
+            { "Fish_Pit_BoneCarp", Shy },                    // it grubs off into the bone sand
+            { "Fish_Pit_BoneWorm", Brood },                  // its larvae drift free
+            { "Fish_Pit_MarrowEel", Grip },                  // it bites if found, and holds
+            { "Fish_Pit_ChoirSpider", Chill },               // a tuatara's bite, as cold as the bones
+            { "Fish_Pit_Chimaera", Spines },                 // the venomous spine on its back
         };
 
         public static int Of(Thing t)

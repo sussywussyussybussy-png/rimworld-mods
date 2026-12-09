@@ -5650,8 +5650,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChoirSpider</defName>
-    <label>choir sea spider</label>
-    <description>A sea spider of the bone choir, all leg: a thin body like a string of white beads and eight jointed legs longer than a person's arm. Its kind is older than fish. It walks the pale sand at night, slowly, and the hum seems to come from it.\n\nFound nowhere but the cesspit. There is little meat on it, but what there is tastes of crab and of something older.</description>
+    <label>choir tuatara</label>
+    <description>A stout reptile like a lizard but not one, bone-ivory mottled grey, with a big blunt head, a crest of soft pale spines down its neck and back, and a thick tail. Its kind is older than the dinosaurs and has hardly changed. It walks the bone choir's pale sand at night, very slowly, and stops to listen to the hum, and goes on; it is colder than anything else alive there, and it lives a very long time. It bites, if it must, and the bite is as cold as the bones.\n\nFound nowhere but the cesspit. Old, slow-grown meat, like a chicken's that had lived a hundred years.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChoirSpider</texPath>
     </graphicData>

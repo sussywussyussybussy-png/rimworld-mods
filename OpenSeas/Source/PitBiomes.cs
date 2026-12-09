@@ -105,6 +105,7 @@ namespace OpenSeas
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
                 A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish")),
+            // Fish_Pit_ChoirSpider is a choir tuatara since redesign 56 (9 Dec): it was a sea spider like the giant sea spider.
             new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera")),
             new PitBiome(7, 0, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",

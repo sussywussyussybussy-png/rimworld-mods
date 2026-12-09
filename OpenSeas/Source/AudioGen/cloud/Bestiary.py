@@ -9052,3 +9052,37 @@ def sulphur_fire_beetle(p, side):
             p.line([(s * 0.03, 0.35), (s * 0.08, 0.44), (s * 0.1, 0.5)], C('9a7a5a'), 3)
             p.eye(s * 0.035, 0.33, 0.01, C('1a1a1a'))
 make('Fish_Pit_SulphurBell', sulphur_fire_beetle, 0.55)
+
+# ------------------------------------------------------------------ redesign 56 (9 Dec): the bone choir
+def choir_tuatara(p, side):
+    # a tuatara: a stout, lizard-like reptile of the oldest line, bone-ivory mottled grey, a big blunt head, a crest of
+    # soft pale spines down its neck and back, a thick tapering tail; dark round eyes; stubs
+    bone, mottle, crest, dark = C('d8d0bc'), C('9a9488'), C('f0ece0'), C('6a645a')
+    def mott(pts):
+        return lambda d, p: [p.dot(x, y, r, mottle, d) for x, y, r in pts]
+    if side:
+        stubs(p, [(-0.14, 0.1), (0.12, 0.1)], [(-0.08, 0.09), (0.18, 0.09)], C('b0a898'), (0.03, 0.035))
+        merged(p, [lambda e: ell(-0.02, 0.0, 0.24 - e, 0.09 - e, 0, 60),
+                   lambda e: tube([(-0.22, 0.01), (-0.4, 0.04), (-0.58, 0.06), (-0.68, 0.06)], [0.07 - e, 0.05 - e, 0.03 - e, 0.012]),
+                   lambda e: ell(0.27, -0.01, 0.1 - e, 0.07 - e, -0.05)], bone,
+               mott([(-0.12, -0.02, 0.02), (0.0, 0.02, 0.025), (0.1, -0.03, 0.02), (-0.3, 0.03, 0.018), (-0.46, 0.05, 0.014), (-0.2, 0.04, 0.015)]))
+        zz = []
+        for k in range(10):
+            x = 0.22 - k * 0.055
+            zz += [(x, -0.085 + 0.006 * k), (x - 0.027, -0.05 + 0.006 * k)]
+        p.line(zz, C('7a7468'), 3)
+        p.line([(0.3, 0.03), (0.37, 0.02)], dark, 2)
+        p.eye(0.29, -0.03, 0.017, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.1, 0.12), (0.1, 0.12), (-0.1, -0.12), (0.1, -0.12)], [], C('b0a898'), (0.045, 0.035))
+        merged(p, [lambda e: ell(0, 0.0, 0.11 - e, 0.22 - e, 0, 60),
+                   lambda e: tube([(0, -0.2), (0.03, -0.38), (-0.02, -0.56), (0.0, -0.66)], [0.07 - e, 0.05 - e, 0.03 - e, 0.012]),
+                   lambda e: ell(0, 0.28, 0.08 - e, 0.1 - e)], bone,
+               mott([(-0.05, 0.05, 0.02), (0.05, -0.04, 0.025), (-0.04, -0.12, 0.02), (0.03, -0.3, 0.016), (0.05, 0.12, 0.018)]))
+        zz = []
+        for k in range(10):
+            y = 0.2 - k * 0.055
+            zz += [(-0.025, y), (0.025, y - 0.027)]
+        p.line(zz, C('7a7468'), 3)
+        for s in (-1, 1): p.eye(s * 0.05, 0.3, 0.016, C('1a1a1a'))
+make('Fish_Pit_ChoirSpider', choir_tuatara, 0.55)

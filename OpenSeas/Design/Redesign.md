@@ -401,6 +401,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - giant centipede: magma giant centipede (lava gardens)
 - alkali fly (a brine fly that dives in a bubble): brimstone alkali fly (sulphur springs)
 - fire beetle (a click beetle that glows; the sixth beetle): sulphur fire beetle (sulphur springs)
+- tuatara (the last of a line older than the dinosaurs): choir tuatara (bone choir)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -484,7 +485,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 
 - shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp (done, redesign 55), brine shrimp are remade.
 - starfish: aurora starfish keeps; mirror starfish, pearl starfish, rust star are remade.
-- sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
+- sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid, prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine, lattice,
@@ -525,8 +526,8 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the lava gardens (redesign 54): cinder bombardier beetle (Ink: its boiling spray; was the cinder crab), ember isopod (ShellUp), pumice puffer (Spines), lava newt (Grip), magma giant centipede (Scald; the hunter; was the magma wyrm, a copy of the rime serpent), obsidian ray (Shock)
 - [x] the tar pits (redesign 55, 9 Dec; all kept): tar diving beetle (Ink), pitch conch (Shy), spike-toothed salmon (Alarm), tar crocodile (Grip), basilosaurus (none: the hunt), pitch lamprey (Leech)
 - [x] the sulphur springs (redesign 55): brimstone alkali fly (Alarm; was the brimstone shrimp, a copy of the frost krill), sulphur slug (Spines), sulphur octopus (Shed), sulphur fire beetle (Dazzle; was the sulphur bell, a jelly), scaly-foot snail (ShellUp; attacks now iron scales and shell, unlike the pitch conch), eelpout (Shy)
-- [ ] the pressing dark: inkwing, hush ray, fangtooth, needle angler, blind maw, dragonfish
-- [ ] the bone choir: chorister, bone carp, bone-eating worm, marrow eel, choir sea spider, chimaera
+- [x] the pressing dark (redesign 56, 9 Dec; all kept): inkwing (Ink), hush ray (Shy), fangtooth (Grip), needle angler (Numb), blind maw (Leech), dragonfish (none: the hunt)
+- [x] the bone choir (redesign 56): chorister (Alarm), bone carp (Shy), bone-eating worm (Brood), marrow eel (Grip), choir tuatara (Chill; was the choir sea spider, a copy of the giant sea spider), chimaera (Spines)
 - [ ] the mirror floor: twinfish, pale sole, lookdown, glassjaw, mirror starfish, reflection
 - [ ] the unbottom: crownfish, unbottom drifter, cookiecutter shark, starless eel, unbottom wyrm, vampire squid
 - [ ] the glowing curtain: veil jelly, chain siphon, lanternfish, cloak squid, barreleye, stoplight loosejaw

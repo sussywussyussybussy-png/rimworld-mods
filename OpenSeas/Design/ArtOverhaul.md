@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 346 of 627.
+Done: 347 of 627.
 
 ### bonyfish (75)
 
@@ -178,7 +178,7 @@ Done: 346 of 627.
 - [ ] Fish_Pit_AuroraLongneck
 - [ ] Fish_Pit_MoonCuttle
 - [x] Fish_Pit_GhostShrimp
-- [ ] Fish_Pit_ChoirSpider
+- [x] Fish_Pit_ChoirSpider
 - [ ] Fish_Pit_MirrorStar
 - [ ] Fish_Pit_KelpDragon
 - [ ] Fish_Pit_FrostKrill

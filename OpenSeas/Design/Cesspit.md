@@ -4774,3 +4774,12 @@ hurt (Alarm); the sulphur bell (one more jelly) is now the sulphur fire beetle, 
 shoulders shining sulphur yellow-green (it keeps its glow, PitGlow.cs), that rises off the springs in drifts at night
 and flares its lamps in the face of whoever catches it (Dazzle). The sulphur slug stings, the octopus (which has no
 ink) leaves an arm, the scaly-foot shuts up in iron (its attacks are now iron scales and shell), the eelpout slides off.
+
+### Redesign 56 (9 Dec), the pressing dark and the bone choir
+
+The pressing dark is kept, with ways: the inkwing inks, the hush ray is gone before it is seen, the fangtooth's fangs
+hold, the needle angler's thread numbs, the blind maw swallows and is fed. In the bone choir the choir sea spider (a sea
+spider like the giant sea spider) is now the choir tuatara: a bone-pale reptile of a line older than the dinosaurs, with
+a soft crest down its back, that walks the bone sand slowly at night and listens to the hum; its bite is as cold as the
+bones (Chill). The choristers fall silent and scatter (Alarm), the bone carp grubs off, the bone-eating worm's larvae
+drift free when it dies (Brood), the marrow eel holds, the chimaera's spine stabs.
