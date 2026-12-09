@@ -32,6 +32,10 @@
 //    OS_PitThought_WoundClock (+3). From then on, at the turn of every hour (clockHour), the clock strikes the hour,
 //    and every hunter on the layer stops to count the strokes: stunned StrokeStun ticks a stroke (twelve at noon and
 //    midnight).
+//  - The fete (round 1006). At PartyHour, once a dive (buntingParty), if any bunting jelly is alive on the layer, the
+//    bunting goes up across the square and the drowned town holds its fete: every awake diver on the layer joins in,
+//    PartyJoy recreation and PartyFood off the trestle tables, and OS_PitThought_Fete (stage 0, +3; stage 1, +5, "a
+//    proper do", when PartyCrowd or more divers are there to share it).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -56,6 +60,9 @@ namespace OpenSeas
         public const string MinutesDef = "Fish_Pit_MinuteCuttle";
         public const float MinutesReach = 2f, MinutesJoy = 0.05f, MinutesJoyMax = 0.25f;
         public const int WindLooks = 3, StrokeStun = 60;
+        public const string BuntingDef = "Fish_Pit_BuntingJelly";
+        public const int PartyHour = 14, PartyCrowd = 3;
+        public const float PartyJoy = 0.2f, PartyFood = 0.15f;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -95,6 +102,7 @@ namespace OpenSeas
             Stamps(map, mem);
             if (!mem.ribbonCut) Ribbon(map, mem);
             if (!mem.minutesRead) Minutes(map, mem);
+            if (!mem.buntingParty && GenLocalDate.HourOfDay(map) == PartyHour) Fete(map, mem);
             if (!mem.clockWound) WindClock(map, mem, boards);
             else Strike(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -110,6 +118,30 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the fete (round 1006)
+        static void Fete(Map map, PitMapMemory mem)
+        {
+            List<Pawn> bunting = PitLido.Alive(map, BuntingDef);
+            if (bunting.Count == 0) return;
+            List<Pawn> guests = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Awake()) guests.Add(p);
+            if (guests.Count == 0) return;
+            mem.buntingParty = true;
+            int stage = guests.Count >= PartyCrowd ? 1 : 0;
+            List<string> names = new List<string>();
+            for (int i = 0; i < guests.Count; i++)
+            {
+                Pawn p = guests[i];
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += PartyJoy;
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += PartyFood;
+                PitThoughts.Give(p, "OS_PitThought_Fete", stage);
+                MoteMaker.ThrowText(p.DrawPos, map, "*hooray!*", 3f);
+            }
+            for (int i = 0; i < bunting.Count; i++) MoteMaker.ThrowText(bunting[i].DrawPos, map, "*flutter*", 3f);
+            Messages.Message("Two o'clock: the bunting jellies of the drowned town hall rose up and strung themselves from lamp post to lamp post across the square, red loops on blue, and the drowned town held its fete, the one it never got to hold. Trestle tables, paste sandwiches, a tombola, a cake nobody baked. " + names.ToCommaList(true) + (guests.Count == 1 ? " was the only one there, and enjoyed it anyway." : " joined in.") + (stage == 1 ? " A proper do." : ""), new LookTargets(guests[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the town clock (round 1005)

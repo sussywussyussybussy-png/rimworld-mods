@@ -20896,6 +20896,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </HediffDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Fete</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>went to the fete</label>
+        <description>The drowned town held its fete, the one it never got to hold. Bunting, trestle tables, paste sandwiches. It was a nice afternoon.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>a proper do</label>
+        <description>The drowned town held its fete, the one it never got to hold, and we were all there. Bunting across the square, paste sandwiches, a tombola. A proper do.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WoundClock</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
