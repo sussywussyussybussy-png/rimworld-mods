@@ -30,6 +30,10 @@
 //    all soft wax: every hunter on the layer is stuck in it, OS_PitWaxed, much slower for a while. But while the
 //    figures are slumped (softUntil, SoftTicks), a diver standing up straight among them is plain to see, and standing
 //    still fools nothing (PitWaxworks.Still is off). ErrorOnce 81224229.
+//  - SET IN PLASTER (round 945). At night a hunter that comes within MouldReach of a mould squid while a diver is within
+//    MouldWatch, once a dive each squid (mouldUsed), has the squid wrap its chalky arms round it as if to take a cast,
+//    and let go, and leave it set in a plaster mould: it cannot move for CastStun (stunned), and when it cracks its way
+//    out there is a perfect hollow cast of it left on the floor, for a moment, before it crumbles. ErrorOnce 81224230.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,6 +58,9 @@ namespace OpenSeas
         public const float CandleReach = 4f;
         public const int SoftHour = 13, SoftTicks = 5000;
         public const string WaxedDef = "OS_PitWaxed";
+        public const string SquidDef = "Fish_Pit_MouldSquid";
+        public const float MouldReach = 3f, MouldWatch = 12f;
+        public const int CastStun = 1500;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -85,7 +92,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
-            if (PitBiomes.NightNow()) Likeness(map, mem);
+            if (PitBiomes.NightNow()) { Likeness(map, mem); Mould(map, mem); }
             if (!mem.curtainWarned) CurtainWarn(map, mem);
             if (!mem.softDone && GenLocalDate.HourOfDay(map) == SoftHour) SoftWax(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
@@ -172,6 +179,37 @@ namespace OpenSeas
                 PitThoughts.Give(diver, "OS_PitThought_MyFace");
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
                 Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- set in plaster (round 945)
+        static void Mould(Map map, PitMapMemory mem)
+        {
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            if (squids.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn s in squids)
+            {
+                if (mem.mouldUsed.Contains(s.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn f = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(s.Position, MouldReach)) { f = hunters[i]; break; }
+                if (f == null) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(f.Position, MouldWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.mouldUsed.Add(s.thingIDNumber);
+                hunters.Remove(f);
+                try { if (f.stances != null) f.stances.stunner.StunFor(CastStun, s, false, false); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWaxworks.Mould: " + e, 81224230); } catch { } }
+                FleckMaker.ThrowDustPuff(f.Position, map, 2f);
+                MoteMaker.ThrowText(f.DrawPos, map, "*set in plaster*", 5f);
+                Messages.Message("A mould squid in the drowned waxworks wrapped its chalky arms round " + f.LabelShort + " as it came for " + d.LabelShort + ", as if to take a cast of it, and let go, and left it set fast in a plaster mould. It will be a while cracking its way out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

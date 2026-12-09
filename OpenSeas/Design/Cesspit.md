@@ -198,7 +198,7 @@ What it means for the build:
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home),
     the drowned printing works (930, built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; 937 the stop press late at night, when every press stops at once and every hunter goes to see what the news is; 938 the broadsheet whale, which turns over the works like a page so that every diver reads a headline off it;
     finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home), and next
-    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
+    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; 945 a mould squid setting a hunter fast in a plaster cast; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
     wax figures of people nobody remembers any more, kings and murderers and a famous swimmer, their faces gone soft and running, glass
     eyes in a tray, a chamber of horrors behind a curtain and a workshop at the back where the heads were made; by day wick crabs with
     a little flame on their backs, a drip jelly, and a seal snail with a shell like a blob of sealing wax; by night a mould squid, a
@@ -1163,6 +1163,8 @@ What it means for the build:
 - Remoulded: after the wax sets, the figures come back slightly different, and a diver may recognise a colonist's face among them.
 - A wax cast: a diver's footprint left in the soft wax sets hard, and can be brought home as a curio.
 - The mould squid sets the wax again early, if a diver feeds it.
+- The plaster cast: the hollow cast a hunter leaves behind can sometimes be carried home whole, a sculpture of a cesspit hunter for the colony's hall.
+- Life masks: a diver who lets a mould squid take a cast of their face gets a mask they can wear home (a small beauty apparel).
 
 ## Done
 
@@ -3131,3 +3133,6 @@ The first time one hunts in a dive, a warning tells the divers to keep near the 
 ### Round 944, Soft wax
 Soft wax: once a dive at 13:00, if a diver is on the layer, a warm current softens every figure in the waxworks and the floor turns to soft wax. Every hunter on the layer is stuck in it: a new hediff, "stuck in soft wax", halves its move speed for 5000 ticks (about two hours).
 The catch: for the same two hours the figures are slumped, so standing still among them (941) fools nothing.
+
+### Round 945, Set in plaster
+Set in plaster: at night, a hunter that comes within 3 cells of a mould squid while a diver is within 12 cells of it is wrapped in the squid's chalky arms and left set in a plaster mould. It is stunned for 1500 ticks (about 25 seconds), with a dust puff, a "*set in plaster*" mote and a message. Each squid does this once a dive.

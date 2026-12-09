@@ -220,6 +220,7 @@ namespace OpenSeas
         public List<int> holdUsed = new List<int>();                            // round 922: dial squid that have put a hunter on hold, this dive
         public Dictionary<int, int> holdUntil = new Dictionary<int, int>();     // round 922: hunter -> on hold until (tick)
         public List<int> crossedUsed = new List<int>();                         // round 921: cord jellies that have crossed a hunter's line, this dive
+        public List<int> mouldUsed = new List<int>();                           // round 945: mould squid that have set a hunter in plaster, this dive
         public bool softDone;                                                   // round 944: the waxworks has gone soft, this dive
         public int softUntil;                                                   // round 944: the figures are slumped until (tick)
         public bool curtainWarned;                                              // round 943: the divers have been told the curtain shark is out, this dive
@@ -752,6 +753,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref curtainWarned, "osCurtainWarned", false);
             Scribe_Values.Look(ref softDone, "osSoftDone", false);
             Scribe_Values.Look(ref softUntil, "osSoftUntil", 0);
+            Scribe_Collections.Look(ref mouldUsed, "osMouldUsed", LookMode.Value);
+            if (mouldUsed == null) mouldUsed = new List<int>();
             Scribe_Collections.Look(ref pressedBy, "osPressedBy", LookMode.Value);
             if (pressedBy == null) pressedBy = new List<int>();
             Scribe_Collections.Look(ref typeUsed, "osTypeUsed", LookMode.Value);
