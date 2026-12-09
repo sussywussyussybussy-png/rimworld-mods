@@ -44,11 +44,17 @@
 //    turned down with hospital corners, and every chart at every foot is turned to a clean page: every diver on the
 //    layer reads one, one each, one the colony has not discharged yet if any (the quickest way through the sixteen),
 //    and signs it off. DischargeJoy and OS_PitThought_Discharged for each.
+//  - THE NIGHT ROUND (round 988). A starch cuttle at night glides down the middle of the wards as a nurse does on her
+//    round, and a diver out of their place is put back in it: a diver within StarchReach of one, with something hunting
+//    within StarchDanger of them, and not already by a ward bed, once a dive each (shownTheWay), is shown briskly to
+//    the nearest bed (a Goto beside it), where the screens (981), the night sister (982) and the drowned visitors (985)
+//    look after patients.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -69,6 +75,8 @@ namespace OpenSeas
         public const int VisitHour = 15, VisitFruit = 6;
         public const string DripDef = "Fish_Pit_DripEel";
         public const float DripReach = 2.5f, DripDanger = 9f;
+        public const string StarchDef = "Fish_Pit_StarchCuttle";
+        public const float StarchReach = 3f, StarchDanger = 10f;
         public const float VisitJoy = 0.15f;
         public static readonly string[] Visitors =
         {
@@ -121,6 +129,7 @@ namespace OpenSeas
             LooksInOnThem(map, mem, beds);
             BindUp(map, mem);
             PutUnder(map, mem);
+            if (PitBiomes.NightNow()) NightRound(map, mem, beds);
             if (GenLocalDate.HourOfDay(map) == VisitHour) VisitingHours(map, mem, beds);
             if (mem.offDutyAt < 0) ReadTheChart(map, mem, beds);
             else if (!mem.offDutyDone) GoesOff(map, mem);
@@ -188,6 +197,46 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- the night round (round 988)
+        static void NightRound(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, StarchDef);
+            if (cuttles.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.jobs == null || mem.shownTheWay.Contains(p.thingIDNumber)) continue;
+                if (Near(beds, p.Position, Reach) != null) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, StarchReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                bool hunted = false;
+                foreach (Pawn a in hunters) if (a.Position.InHorDistOf(p.Position, StarchDanger)) { hunted = true; break; }
+                if (!hunted) continue;
+                Thing bed = null;
+                float bd = float.MaxValue;
+                foreach (Thing t in beds) { float dd = t.Position.DistanceToSquared(p.Position); if (dd < bd) { bd = dd; bed = t; } }
+                if (bed == null) return;
+                mem.shownTheWay.Add(p.thingIDNumber);
+                try
+                {
+                    IntVec3 go;
+                    Thing at = bed;
+                    if (CellFinder.TryFindRandomCellNear(at.Position, map, 2, x => x.Standable(map) && !at.OccupiedRect().Contains(x), out go))
+                        p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, go), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.NightRound: " + e, 81224262); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*back to bed*", 4f);
+                Messages.Message("A starch cuttle came gliding down the middle of the dark ward of the drowned cottage hospital on its night round, crisp and white as a nurse's cap, and found " + p.LabelShort + " out of their place with something hunting them, and put them back in it: it shooed them, briskly, the way a nurse does, to the nearest bed, where patients are looked after.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the linen whale (round 987)
