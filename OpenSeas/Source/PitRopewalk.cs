@@ -41,6 +41,12 @@
 //    it, round and round, like a spindle: OS_PitWoundUp for a short while (moving and manipulation well down), and it
 //    does not come back to them for WindCool ticks (woundUpAt, per shark). A diver who has a knot to remember by (the
 //    knot cuttle, round 1085) knows how the yarn is laid and slips straight out of it. ErrorOnce 81224344.
+//  - Knocking-off time (round 1087). At KnockOffHour (six in the evening), once a dive (knockedOff), if any awake
+//    diver is within KnockReach of the rope pegs: the bell at the gate rings for knocking-off time, the big wheel stops,
+//    and every diver there downs tools: KnockRest rest and KnockJoy recreation, any yarn they were wound up in falls
+//    away (OS_PitWoundUp gone), OS_PitThought_KnockingOff (+3); one more coil is laid out for the log
+//    (PitLog.coilsLaidOut), the last job of the day; and every ropemaker shark on the layer stops hunting and goes
+//    home with the spinners. ErrorOnce 81224345.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -66,6 +72,8 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_RopemakerShark", WoundDef = "OS_PitWoundUp";
         public const float WindReach = 2.5f;
         public const int WindCool = 3000;
+        public const int KnockOffHour = 18;
+        public const float KnockReach = 6f, KnockRest = 0.15f, KnockJoy = 0.2f;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -118,6 +126,11 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> pegs = map.listerThings.ThingsOfDef(def);
             if (pegs.Count == 0) return;
+            if (!mem.knockedOff && GenLocalDate.HourOfDay(map) == KnockOffHour)
+            {
+                try { KnockOff(map, mem, pegs); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.KnockOff: " + e, 81224345); } catch { } }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.laidOutBy.Contains(p.thingIDNumber)) continue;
@@ -262,6 +275,43 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + k + "*", 4f);
                 Messages.Message(p.LabelShort + " watched a knot cuttle by the knotting bench in the drowned ropewalk tie its arms in " + k + ", slowly, so it could be followed, and tied the same knot in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For a good while, " + p.LabelShort + " will forget nothing they learn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- knocking-off time (round 1087)
+        static void KnockOff(Map map, PitMapMemory mem, List<Thing> pegs)
+        {
+            var hands = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(pegs, p.Position, KnockReach) != null) hands.Add(p);
+            if (hands.Count == 0) return;
+            mem.knockedOff = true;
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.coilsLaidOut.Contains(Whose(i));
+            if (isNew) log.coilsLaidOut.Add(Whose(i));
+            HediffDef wound = DefDatabase<HediffDef>.GetNamedSilentFail(WoundDef);
+            var names = new List<string>();
+            foreach (Pawn p in hands)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += KnockRest;
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += KnockJoy;
+                if (wound != null && p.health != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(wound);
+                    if (h != null) p.health.RemoveHediff(h);
+                }
+                PitThoughts.Give(p, "OS_PitThought_KnockingOff");
+            }
+            int off = 0;
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                MoteMaker.ThrowText(s.DrawPos, map, "*downs tools*", 3f);
+            }
+            Thing at = Near(pegs, hands[0].Position, KnockReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*knocking-off time*", 5f);
+            Messages.Message("Six o'clock in the drowned ropewalk, and the bell at the gate rings for knocking-off time: the big wheel at the top of the walk slows and stops, and the yarn hangs still down the whole length of the shed. " + names.ToCommaList(true) + " downed tools with the spinners, and somebody laid out one last coil before the light went, the last job of the day: " + Whose(i) + "'s, for " + ForWhat(i) + "." + (isNew ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : "") + (off > 0 ? " And the ropemaker shark stopped walking backwards and went home with the spinners, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- wound up (round 1086, the ropemaker shark's danger)
