@@ -37,6 +37,10 @@
 //    every lane goes down at once, and every scoreboard chalks up a strike in its last frame: every diver on the layer
 //    reads one, one each, one the colony has not finished yet if any (the quickest way through the sixteen), and
 //    finishes it. FrameJoy and OS_PitThought_LastFrame for each.
+//  - SETTING UP (round 978). Nobody reset the pins on the night the water came. A diver who comes within SetReach of a
+//    tenpin crab knocked down in a strike (pinsDown), once a dive each diver (pinsSet), stands it and every other
+//    knocked-down one within SetGather of it back up in a triangle, as the pin boys did, and they stay: they can take
+//    another strike. SetJoy recreation.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -67,6 +71,7 @@ namespace OpenSeas
         public const string StrikeSharkDef = "Fish_Pit_StrikeShark";
         public const float RollReach = 2.5f;
         public const int RollPast = 8, RollStun = 240, RollCool = 1200;
+        public const float SetReach = 2f, SetGather = 6f, SetJoy = 0.1f;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -105,6 +110,7 @@ namespace OpenSeas
             if (lanes.Count == 0) return;
             Gutters(map, mem, lanes);
             Strikes(map, mem);
+            SetUp(map, mem);
             BallReturn(map, mem);
             Scoreboard(map, mem);
             Shoes(map, mem);
@@ -251,6 +257,27 @@ namespace OpenSeas
                 MoteMaker.ThrowText(a.DrawPos, map, "*STRIKE!*", 6f);
                 Messages.Message("Something hunting in the drowned bowling alley came barrelling into " + hit.Count + " tenpin crabs standing in a row, and they all went down with a crash like a whole frame of pins, and so did it" + (stunned > 1 ? ", and so did everything else hunting near it" : "") + ". STRIKE." + (saw.Count > 0 ? " " + saw.ToCommaList(true) + " saw it, and could not help cheering." : ""), new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- setting up (round 978)
+        static void SetUp(Map map, PitMapMemory mem)
+        {
+            if (mem.pinsDown.Count == 0) return;
+            List<Pawn> pins = PitLido.Alive(map, PinDef);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.pinsSet.Contains(p.thingIDNumber)) continue;
+                Pawn first = null;
+                foreach (Pawn c in pins) if (mem.pinsDown.Contains(c.thingIDNumber) && c.Position.InHorDistOf(p.Position, SetReach)) { first = c; break; }
+                if (first == null) continue;
+                mem.pinsSet.Add(p.thingIDNumber);
+                int n = 0;
+                foreach (Pawn c in pins)
+                    if (mem.pinsDown.Contains(c.thingIDNumber) && c.Position.InHorDistOf(first.Position, SetGather)) { mem.pinsDown.Remove(c.thingIDNumber); n++; }
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += SetJoy;
+                MoteMaker.ThrowText(first.DrawPos, map, "*set up*", 4f);
+                Messages.Message(p.LabelShort + " stood " + (n == 1 ? "a tenpin crab" : n + " tenpin crabs") + " back up in the drowned bowling alley, in a triangle, the way the pin boys did, since nobody reset the pins on the night the water came. " + (n == 1 ? "It stays" : "They stay") + " standing, ready for the next thing to come barrelling through.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
