@@ -12103,6 +12103,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BarometerCrab</defName>
+    <label>barometer crab</label>
+    <description>A crab with a round cream shell like the white face of a barometer and legs of polished brass, that sits on the walls of the drowned weather station by day, and turns slowly on the spot, like a needle, as the weather changes somewhere far above.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarometerCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RainGaugeSnail</defName>
+    <label>rain-gauge snail</label>
+    <description>A snail with a round, clear glass shell with a blue line round it like the mark on a rain gauge, always a little water in the bottom of it, that stands in the yard of the drowned weather station by day as still as the gauges do.\n\nFound nowhere but the cesspit. Tender, faintly fresh. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainGaugeSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WindsockJelly</defName>
+    <label>windsock jelly</label>
+    <description>A bright orange jelly like a windsock, its pale streamers blowing out behind it, that flies from the roof of the drowned weather station by day and always points, very exactly, the way the current is going.\n\nFound nowhere but the cesspit. Light and bright. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WindsockJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_IsobarEel</defName>
+    <label>isobar eel</label>
+    <description>A long grey eel banded with pale lines across it like the isobars on a weather chart, that coils in the chart drawers of the drowned weather station at night.\n\nFound nowhere but the cesspit. Firm and clean. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IsobarEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CloudCuttle</defName>
+    <label>cloud cuttle</label>
+    <description>A soft white-and-grey cuttlefish that puffs itself up and thins away like a cloud, that drifts about the instrument screens of the drowned weather station at night and leaves a fine mist where it has been.\n\nFound nowhere but the cesspit. Mild and soft. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloudCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SquallShark</defName>
+    <label>squall shark</label>
+    <description>A slate-dark shark the colour of a storm coming in, with a white belly like the edge of a squall, that hunts the drowned weather station at night, and the barometers on the wall fall before it comes.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SquallShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RainbowWhale</defName>
+    <label>rainbow whale</label>
+    <description>A vast pale whale spotted faintly pink and grey like the sky when the rain is clearing, very rarely in the drowned weather station, after which, they say, it always clears.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned weather station, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainbowWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20613,6 +20697,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Hospital</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 990: the drowned weather station (PitWeather) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InstrumentScreen</defName>
+    <label>drowned instrument screen</label>
+    <description>A white louvred box on four legs, the kind weather stations keep their thermometers in, gone grey under the water, with a wind vane on its little roof still swinging in the current and a barometer screwed to its side, and tucked behind the louvres a page torn from the forecast book: a forecast written out and never read out.\n\nA diver who stands at it a while can read the forecast out at last. A different forecast for every diver; the colony remembers every one it has read.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InstrumentScreen</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ReadOut</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read out a forecast</label>
+        <description>I read out a forecast in the drowned weather station that was written down and never read, for whoever it was meant for, and it felt as though somewhere the weather did what it was told.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Weather</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitWeatherBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_InstrumentScreen</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Weather</defName>
+    <label>the drowned weather station</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Weather</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 960: the drowned pawnshop (PitPawnshop) -->

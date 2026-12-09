@@ -1,0 +1,101 @@
+// THE DROWNED WEATHER STATION (round 990), a stratum below the unbottom. A little coastal weather station sunk whole:
+// white louvred instrument screens on their legs in the yard (OS_PitFeature_InstrumentScreen), rain gauges, a wind vane
+// and an anemometer still turning in the current, barometers on the wall, chart drawers, white-painted boards
+// (OS_PitWeatherBoards), and on the desk the forecast book, every forecast in it written out and none of them ever read
+// out. By day barometer crabs, rain-gauge snails and windsock jellies; at night isobar eels, cloud cuttles, and the
+// squall shark, which hunts, and the barometers fall before it. Very rarely the rainbow whale, after which it clears.
+//  - READ OUT (round 990). A diver who stands at an instrument screen (within Reach) ScreenLooks looks, once a dive each
+//    (readOutBy), finds the page tucked behind the louvres, one of Forecasts, one the colony has not read out yet if any
+//    (PitLog.forecastsRead), and reads it out at last, for whoever it was meant for. ReadJoy recreation and
+//    OS_PitThought_ReadOut (+3).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitWeather
+    {
+        public const string Key = "Weather", ScreenDef = "OS_PitFeature_InstrumentScreen", Floor = "OS_PitWeatherBoards", WhaleDef = "Fish_Pit_RainbowWhale";
+        public const float Reach = 2f, ReadJoy = 0.15f, WhaleReach = 6f;
+        public const int ScreenLooks = 2;
+
+        // "who the forecast was for|what it said": sixteen forecasts never read out.
+        public static readonly string[] Forecasts =
+        {
+            "the farmers, for Monday|fine and dry, good haymaking weather, the best of the summer",
+            "the regatta on Saturday|a fresh breeze from the west, just right for sail",
+            "the Sunday-school outing|sunshine until four, then a shower, so bring the coats",
+            "the fishing fleet, going out before dawn|calm seas and a long easy swell, a good night for the herring",
+            "a wedding at the chapel|bright and clear, not a cloud, as the bride had asked",
+            "the harvest supper|a warm still evening and a full moon, and no wind to blow the lanterns out",
+            "a man walking over the hills to see his daughter|mist in the morning, lifting by ten",
+            "the lifeboat crew on exercise|a moderate sea, and they would be home for tea",
+            "the children, for the first snow|snow in the night, enough to build something",
+            "the washerwomen, for Monday|a good drying wind from the north",
+            "the cricket match against the next village|rain stopping play at three, and then clearing",
+            "the old keeper of the station, for his retirement|fair, set fair, for a long time",
+            "the sailing barge leaving harbour|a following wind all the way up the coast",
+            "the gardeners, for the frost|a frost tonight; cover the tender things",
+            "the fair on the green|fine all day, with a rainbow at the end of it",
+            "the night the water came|nobody knows: the page is written over in another hand, and the ink has run"
+        };
+
+        public static string ForWhom(int i) { string s = Forecasts[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Said(int i) { string s = Forecasts[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScreenDef);
+            if (def == null) return;
+            List<Thing> screens = map.listerThings.ThingsOfDef(def);
+            if (screens.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.readOutBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(screens, p.Position, Reach);
+                if (t == null) { mem.stationNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.stationNear.TryGetValue(p.thingIDNumber, out n);
+                mem.stationNear[p.thingIDNumber] = ++n;
+                if (n < ScreenLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*the vane creaks*", 3f); continue; }
+                mem.stationNear.Remove(p.thingIDNumber);
+                mem.readOutBy.Add(p.thingIDNumber);
+                ReadOut(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- read out (round 990)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Forecasts.Length; i++) if (log == null || !log.forecastsRead.Contains(ForWhom(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Forecasts.Length);
+        }
+
+        static void ReadOut(Pawn p, Thing screen, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.forecastsRead.Contains(ForWhom(i));
+            if (isNew) log.forecastsRead.Add(ForWhom(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ReadJoy;
+            PitThoughts.Give(p, "OS_PitThought_ReadOut");
+            MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
+            Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

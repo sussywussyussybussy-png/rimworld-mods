@@ -242,6 +242,8 @@ namespace OpenSeas
         public Dictionary<int, int> rolledAt = new Dictionary<int, int>();      // round 976: strike shark -> tick it last rolled past a diver
         public List<int> shodBy = new List<int>();                              // round 975: divers a shoe jelly has settled on, this dive
         public List<int> scoredBy = new List<int>();                            // round 974: divers a score cuttle has shown the colony's score, this dive
+        public Dictionary<int, int> stationNear = new Dictionary<int, int>();   // round 990: diver -> looks at an instrument screen
+        public List<int> readOutBy = new List<int>();                           // divers who have read out a forecast, this dive
         public Dictionary<int, int> bedNear = new Dictionary<int, int>();       // round 980: diver -> looks at a chart at the foot of a ward bed
         public List<int> boundUp = new List<int>();                             // round 983: bleeding divers a bandage jelly has bound up, this dive
         public List<int> tuckedIn = new List<int>();                            // round 982: downed divers the night sister has looked in on at a ward bed, this dive
@@ -792,6 +794,10 @@ namespace OpenSeas
             if (pressNear == null) pressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref figureNear, "osFigureNear", LookMode.Value, LookMode.Value);
             if (figureNear == null) figureNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref stationNear, "osStationNear", LookMode.Value, LookMode.Value);
+            if (stationNear == null) stationNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref readOutBy, "osReadOutBy", LookMode.Value);
+            if (readOutBy == null) readOutBy = new List<int>();
             Scribe_Collections.Look(ref bedNear, "osBedNear", LookMode.Value, LookMode.Value);
             if (bedNear == null) bedNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref boundUp, "osBoundUp", LookMode.Value);

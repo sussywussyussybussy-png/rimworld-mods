@@ -208,7 +208,7 @@ What it means for the build:
     finished in 979 with the last game, the one of the night the water came, whose rubbed-out name is chalked in again as the colony's, every pin standing up at once, and a set of skittles for home that whoever is about plays every evening, with a house record), and next
     the drowned cottage hospital (980, built, `PitHospital.cs`; 980 discharged: a diver who sits by a ward bed reads the chart at its foot and signs the patient off, DISCHARGED, WELL, as the doctor never got to; 981 screens: a hurt diver at a ward bed has the old screens on wheels drawn round them, and is hard for anything hunting to see while they stay there; 982 the night sister looks in: while a night-sister shark is about, a diver lying downed by a ward bed is a patient, nothing starts to hunt them, and what is already hunting near them is shooed off; 983 bound up: a bandage jelly winds its ribbons round a bleeding diver like a field dressing, and they bleed half as much and hurt half as much until it drifts off; 984 off duty: a thermometer snail reads a chart, and the divers learn the hour the night sister goes off duty, and from then until dawn she hunts no one; 985 visiting hours: every afternoon at three the wards fill with drowned visitors and nothing hunts for the hour, and a diver who sits by a bed has somebody sit with them and leave a bag of fruit; 986 put under: a drip eel drops on something hunting a diver and puts the line in, and it lies down asleep under the game's own anaesthetic; 987 the linen whale makes up every bed as it passes, and every diver signs a patient off; 988 the night round: a starch cuttle finds a hunted diver out of their place at night and shows them briskly back to the nearest bed; 989 the last patient;
     finished in 989 with the last patient, the one with no name on her chart, who was the night sister herself and would not leave her ward, discharged at last, and her lamp for home, which goes round every night and looks in on whoever is asleep), and next
-    **the drowned weather station** (990, to build, `PitWeather.cs`, key "Weather": a little coastal weather station sunk whole, a white louvred instrument screen, barometers on the wall, a wind vane on the roof and an anemometer still turning in the current, rain gauges, and on the desk the forecast book, sixteen forecasts written out and never read out, the last one on the night the water came; a diver who reads one out at last makes the weather it said; day creatures a barometer crab, a rain-gauge snail, a windsock jelly; at night an isobar eel, a cloud cuttle, and the squall shark, which hunts; rarely the rainbow whale. Ideas: a forecast read out down there comes true at home (a clear day, a gentle rain); the barometer falls before the squall shark comes; the windsock jelly shows which way to run; fair weather and foul; the shipping forecast at fixed hours; the finale at 999 when all sixteen are read, with something from the station for home).
+    **the drowned weather station** (990, being built, `PitWeather.cs`; 990 read out: a diver at an instrument screen finds a page from the forecast book, written out and never read out, and reads it out at last; still to come: a little coastal weather station sunk whole, a white louvred instrument screen, barometers on the wall, a wind vane on the roof and an anemometer still turning in the current, rain gauges, and on the desk the forecast book, sixteen forecasts written out and never read out, the last one on the night the water came; a diver who reads one out at last makes the weather it said; day creatures a barometer crab, a rain-gauge snail, a windsock jelly; at night an isobar eel, a cloud cuttle, and the squall shark, which hunts; rarely the rainbow whale. Ideas: a forecast read out down there comes true at home (a clear day, a gentle rain); the barometer falls before the squall shark comes; the windsock jelly shows which way to run; fair weather and foul; the shipping forecast at fixed hours; the finale at 999 when all sixteen are read, with something from the station for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1264,6 +1264,9 @@ What it means for the build:
 - The night sister's lamp could also be carried: a colonist doctor who has it in their room tends a little better at night.
 - The drowned weather station (990): a forecast read out down there comes true at home: the game's weather changes to what the forecast said, once a dive.
 - The squall shark's barometer: the barometer crab's shell falls before the squall shark comes, a warning message a little before it starts hunting.
+- A forecast read out down there could come true at home: the home map's weather turns to what it said, once a dive.
+- The anemometer on the roof: a diver who watches its cups spin a while gets a bit of rest, the way you rest watching a windmill.
+- The weather station's logbook: every dive the colony's own weather that day is written in it, and a diver can read back what the weather was on any day they remember.
 
 ## Done
 
@@ -3519,4 +3522,19 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Every night at LampHour (23), everyone asleep in its room (not outdoors) gets OS_PitThought_LookedInOn (+2), and the hurt among them get LampRest (0.1) rest.
   - A quiet message; its inspect string counts nights and sleepers looked in on. ErrorOnce 81224263.
 - Next, round 990: the drowned weather station is named and planned in the backlog and in Part 8. The museum was considered and dropped as too close to the aquarium.
+- Not tested in the game.
+
+### Round 990, the drowned weather station, read out
+- A new stratum, **the drowned weather station** (`PitWeather.cs`).
+- The layer:
+  - A new floor, OS_PitWeatherBoards, and a PitBiome with the rainbow whale as its rare.
+  - A feature, OS_PitFeature_InstrumentScreen (drawSize 2, 3 a layer, art 'InstrumentScreen' in three variants: a white louvred box on legs, a roof, a wind vane, a barometer on its side, a page tucked in).
+  - A GenStepDef and MapGeneratorDef, OS_CesspitLayer9_Weather.
+  - A PitHunt tick hook (ErrorOnce 81224264).
+- Seven creatures, with art:
+  - By day: barometer crab, rain-gauge snail, windsock jelly.
+  - By night: isobar eel, cloud cuttle, squall shark (hunts, sight 3/7).
+  - Rare: rainbow whale.
+  - Descriptions were fixed to match the art.
+- Read out: a diver at an instrument screen for ScreenLooks (2) looks, once a dive each (mem.stationNear and readOutBy), reads out one of 16 Forecasts, preferring ones the colony has not read yet (PitLog.forecastsRead). They get ReadJoy (0.15) and OS_PitThought_ReadOut (+3), and the count of 16 shows.
 - Not tested in the game.

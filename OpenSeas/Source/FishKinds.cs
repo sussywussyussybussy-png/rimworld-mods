@@ -693,6 +693,13 @@ namespace OpenSeas
                 case "Fish_Pit_StarchCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A crisp white cuttle like a starched nurse's cap, in the drowned cottage hospital at night.");
                 case "Fish_Pit_NightSisterShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A navy, white-bellied shark with red-tipped fins, hunting the drowned cottage hospital at night.");
                 case "Fish_Pit_LinenWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast whale white as a starched sheet, very rarely in the drowned cottage hospital.");
+                case "Fish_Pit_BarometerCrab": return T(0.2f, 0.5f, 1.0f, 2, 5, false, 0.1f, 2f, FishGrade.Blade, "A cream crab on brass legs like a barometer, in the drowned weather station by day.");
+                case "Fish_Pit_RainGaugeSnail": return T(0.2f, 0.5f, 0.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A glass-shelled snail marked like a rain gauge, in the drowned weather station by day.");
+                case "Fish_Pit_WindsockJelly": return T(0.05f, 0.3f, 0.6f, 4, 10, false, 0f, 1f, FishGrade.Blade, "A bright orange jelly with pale streamers like a windsock, in the drowned weather station by day.");
+                case "Fish_Pit_IsobarEel": return T(0.3f, 0.9f, 1.4f, 1, 3, false, 0.1f, 3f, FishGrade.Harpoon, "A grey eel banded like a weather chart, in the drowned weather station at night.");
+                case "Fish_Pit_CloudCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A cloudy white-and-grey cuttle, in the drowned weather station at night.");
+                case "Fish_Pit_SquallShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A storm-dark, white-bellied shark hunting the drowned weather station at night.");
+                case "Fish_Pit_RainbowWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast pale whale spotted like a clearing sky, very rarely in the drowned weather station.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen
