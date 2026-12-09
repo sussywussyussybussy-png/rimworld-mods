@@ -9,6 +9,10 @@
 //    cut, once a dive each (cutFor), by nobody, with a great deal of snipping: one of Styles, one the colony has not
 //    had yet if any (PitLog.stylesCut), and their hair really is a new style afterwards (a HairDef that suits them,
 //    picked at random). They get OS_PitThought_FreshCut (+3) and a barber's lollipop (OS_PitLollipop, a sweet, new art).
+//  - IN THE MIRROR (round 881). When a hunting cut-throat shark comes within MirrorReach of a diver, once a dive for
+//    each diver (mirrorWarned), the diver sees it coming in the mirrors facing mirrors, a hundred of it, and turns
+//    round; and the shark, seen, loses its nerve: its hunt is over (RecoverFromState) and it is stunned MirrorStun.
+//    OS_PitThought_SawItComing (+1). ErrorOnce 81224195.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +27,9 @@ namespace OpenSeas
         public const string LollipopDef = "OS_PitLollipop";
         public const float Reach = 1.5f;
         public const int ChairLooks = 2;
+        public const string SharkDef = "Fish_Pit_CutThroatShark";
+        public const float MirrorReach = 9f;
+        public const int MirrorStun = 240;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -53,6 +60,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            InTheMirror(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
@@ -69,6 +77,34 @@ namespace OpenSeas
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
                 Haircut(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- in the mirror (round 881)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && !f.Downed && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void InTheMirror(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (!Hunting(s)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && !mem.mirrorWarned.Contains(p.thingIDNumber) && p.Position.InHorDistOf(s.Position, MirrorReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.mirrorWarned.Add(d.thingIDNumber);
+                try
+                {
+                    s.MentalState.RecoverFromState();
+                    if (s.stances != null) s.stances.stunner.StunFor(MirrorStun, d, false, false);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.InTheMirror: " + e, 81224195); } catch { } }
+                PitThoughts.Give(d, "OS_PitThought_SawItComing");
+                MoteMaker.ThrowText(s.DrawPos, map, "*seen*", 4f);
+                Messages.Message(d.LabelShort + " glanced up into the mirrors of the drowned barber's shop and saw the cut-throat shark coming, behind them, a hundred times over, all the way along the glass to the end of the world, and turned round. And the shark, seen, stopped dead, the way a thing does that has only ever come at people from behind, and turned aside, and lay still. It does not like to be seen coming.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -11242,7 +11242,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CutThroatShark</defName>
     <label>cut-throat shark</label>
-    <description>A steel-grey shark with a white belly and dark red tips to its fins, sharp as an open razor, that hunts the drowned barber's shop at night and comes at you out of the mirrors.\n\nFound nowhere but the cesspit. Lean and firm; it keeps well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
+    <description>A steel-grey shark with a white belly and dark red tips to its fins, sharp as an open razor, that hunts the drowned barber's shop at night and comes at you out of the mirrors. It only ever comes from behind: catch sight of it coming in the glass, and it loses its nerve.\n\nFound nowhere but the cesspit. Lean and firm; it keeps well. Found nowhere but the drowned barber's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CutThroatShark</texPath>
     </graphicData>
@@ -18791,4 +18791,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Barber</li>
     </genSteps>
   </MapGeneratorDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SawItComing</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw it coming</label>
+        <description>I saw the cut-throat shark coming in the mirrors of the drowned barber's shop, a hundred of it, and turned round, and it stopped. It does not like to be seen.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
