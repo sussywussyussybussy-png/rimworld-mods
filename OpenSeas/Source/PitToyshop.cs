@@ -17,6 +17,11 @@
 //    each in a tiny copy of the room they are in now, doing what they are doing now; and in one window, something small
 //    that is none of them, which waves. OS_PitThought_DollsHouse (+2); if nobody is at home, the house is dark inside,
 //    and stage 1 (-1).
+//  - PICKED (round 823). While the teddy seal is on the layer, the first diver to come within TeddyReach of it, once a
+//    dive (teddyPicked), picks it, the way you pick a bear off a shelf in a shop: it does not come, it is far too big,
+//    but where it was sitting there is a teddy bear, OS_PitTeddy (Building_PitTeddy), which the diver takes home.
+//    OS_PitThought_Picked (+5). At home, at night, everyone asleep in the teddy's room sleeps soundly,
+//    OS_PitThought_SleptWithTeddy (+3). ErrorOnce 81224174.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -32,6 +37,8 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string TeddyDef = "OS_PitTeddy";
+        public const float TeddyReach = 2f;
         public const string DollsDef = "OS_PitFeature_DollsHouse";
         public const int DollsLooks = 2, DollsRooms = 3;
 
@@ -85,6 +92,7 @@ namespace OpenSeas
             if (def == null) return;
             Horse(map, mem);
             DollsHouse(map, mem);
+            Picked(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -174,6 +182,33 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // ---------------------------------------------------------------- picked (round 823)
+        static void Picked(Map map, PitMapMemory mem)
+        {
+            if (mem.teddyPicked) return;
+            List<Pawn> seals = PitLido.Alive(map, SealDef);
+            if (seals.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn s = null;
+                for (int i = 0; i < seals.Count; i++) if (seals[i].Position.InHorDistOf(p.Position, TeddyReach)) { s = seals[i]; break; }
+                if (s == null) continue;
+                mem.teddyPicked = true;
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(TeddyDef);
+                if (td != null)
+                {
+                    Thing t = ThingMaker.MakeThing(td);
+                    Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                PitThoughts.Give(p, "OS_PitThought_Picked");
+                MoteMaker.ThrowText(s.DrawPos, map, "*pick me*", 4f);
+                Messages.Message("The teddy seal was sitting on the bottom shelf of the drowned toyshop, waiting, the way the bears in shops wait, and " + p.LabelShort + " reached out and picked it. It did not come; it is far too big, and it belongs here. But it looked at them for a long time with its soft brown face, and when it shuffled off the shelf there was a teddy bear sitting where it had been, an old one, worn on the tummy, with a red bow. " + p.LabelShort + " has it. At home, whoever sleeps in its room will sleep soundly.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         // ---------------------------------------------------------------- the dolls' house (round 822)
         static void DollsHouse(Map map, PitMapMemory mem)
         {
@@ -259,6 +294,28 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The teddy from the drowned toyshop at home (round 823): everyone asleep in its room at night sleeps soundly.
+    public class Building_PitTeddy : Building
+    {
+        public const int NightFrom = 22, NightTo = 6;
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < NightFrom && hour > NightTo) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_SleptWithTeddy");
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the teddy from the drowned toyshop: " + e, 81224174); } catch { } }
         }
     }
 }

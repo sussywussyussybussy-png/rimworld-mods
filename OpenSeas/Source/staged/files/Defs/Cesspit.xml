@@ -10750,7 +10750,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TeddySeal</defName>
     <label>teddy seal</label>
-    <description>A big soft seal the warm brown of an old teddy bear, worn darker in patches where it has been held, that very rarely comes into the drowned toyshop and sits on the bottom shelf, waiting to be picked.\n\nFound nowhere but the cesspit. Rich and soft; tastes of being tucked in. Found nowhere but the drowned toyshop, very rarely, below the unbottom.</description>
+    <description>A big soft seal the warm brown of an old teddy bear, worn darker in patches where it has been held, that very rarely comes into the drowned toyshop and sits on the bottom shelf, waiting to be picked. Go up to it and pick it.\n\nFound nowhere but the cesspit. Rich and soft; tastes of being tucked in. Found nowhere but the drowned toyshop, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TeddySeal</texPath>
     </graphicData>
@@ -16553,6 +16553,60 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 823: the teddy from the drowned toyshop (PitToyshop, Building_PitTeddy); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitTeddy</defName>
+    <label>teddy from the drowned toyshop</label>
+    <description>An old brown teddy bear, sitting up, worn pale on the tummy and the paws from years of being held, with two black button eyes, a stitched nose and a red ribbon bow. It was sitting where the teddy seal had been, on the bottom shelf of the drowned toyshop, after a diver picked it. It is dry. It is always dry.\n\nAt night, everyone asleep in its room sleeps soundly.</description>
+    <thingClass>OpenSeas.Building_PitTeddy</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTeddy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0.1</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>0.5</Mass>
+      <MarketValue>300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Picked</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>picked the teddy</label>
+        <description>A great soft brown seal was sitting on the bottom shelf of the drowned toyshop, waiting to be picked, and I picked it. It couldn't come. It gave me a bear instead. I'm a grown adult. I'm not giving it back.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SleptWithTeddy</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept soundly</label>
+        <description>There's an old teddy in the room where I sleep, from the bottom of the cesspit, of all places, and I slept like I haven't since I was small. No dreams at all.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 822: the drowned toyshop's dolls' house (PitToyshop) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DollsHouse</defName>

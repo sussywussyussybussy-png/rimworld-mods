@@ -3069,6 +3069,30 @@ def gramophone():
     im.save(OUT + 'PitGramophone.png')
 
 
+def teddy():
+    # round 823: an old brown teddy bear sitting up, front-on, legs out, arms a little out, worn paler on the tummy and
+    # the paw pads, two black button eyes, a stitched nose and mouth, a red ribbon bow at the neck
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    fur, pale, dark = (150, 100, 56, 255), (210, 170, 120, 255), (40, 30, 26, 255)
+    d.ellipse([28, 96, 56, 120], fill=fur, outline=OUTLINE, width=3); d.ellipse([72, 96, 100, 120], fill=fur, outline=OUTLINE, width=3)   # legs
+    d.ellipse([34, 102, 50, 118], fill=pale); d.ellipse([78, 102, 94, 118], fill=pale)
+    d.ellipse([18, 62, 42, 92], fill=fur, outline=OUTLINE, width=3); d.ellipse([86, 62, 110, 92], fill=fur, outline=OUTLINE, width=3)   # arms
+    d.ellipse([36, 56, 92, 112], fill=fur, outline=OUTLINE, width=3)                                          # body
+    d.ellipse([48, 70, 80, 104], fill=pale)                                                                   # tummy
+    d.ellipse([28, 10, 50, 32], fill=fur, outline=OUTLINE, width=3); d.ellipse([78, 10, 100, 32], fill=fur, outline=OUTLINE, width=3)   # ears
+    d.ellipse([33, 15, 45, 27], fill=pale); d.ellipse([83, 15, 95, 27], fill=pale)
+    d.ellipse([34, 14, 94, 66], fill=fur, outline=OUTLINE, width=3)                                           # head
+    d.ellipse([52, 38, 76, 58], fill=pale)                                                                    # muzzle
+    d.ellipse([47, 30, 55, 38], fill=dark); d.ellipse([73, 30, 81, 38], fill=dark)                            # button eyes
+    d.polygon([(58, 41), (70, 41), (64, 48)], fill=dark)                                                      # nose
+    d.line([(64, 48), (64, 52)], fill=dark, width=2); d.arc([58, 46, 70, 56], 20, 160, fill=dark, width=2)
+    red = (200, 40, 46, 255)
+    d.polygon([(64, 66), (48, 58), (48, 74)], fill=red, outline=OUTLINE); d.polygon([(64, 66), (80, 58), (80, 74)], fill=red, outline=OUTLINE)
+    d.ellipse([59, 61, 69, 71], fill=red, outline=OUTLINE, width=2)
+    im.save(OUT + 'PitTeddy.png')
+
+
 def homeprojector():
     # round 819: an old cinema projector from the side: a dark green body on a squat stand, two silver reels on top, front
     # and back, a brass lens at the front throwing a pale beam out to the right
@@ -3342,5 +3366,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

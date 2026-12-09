@@ -175,7 +175,7 @@ What it means for the build:
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; still to come: the teddy seal, the penny arcade, a dolls' house with lights on inside).
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; still to come: the penny arcade, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -874,6 +874,9 @@ What it means for the build:
 - The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
 - Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
 - The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
+- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- The nutcracker shark: give it a nut (a pecan or any raw nut) and it cracks it, and is busy, and does not hunt for an hour.
 
 ## Done
 
@@ -2403,3 +2406,8 @@ A diver who stands at it for two looks gets on and rides it, once a dive each: i
 The dolls' house (PitToyshop.DollsHouse): at the start of a toyshop dive a dolls' house with its lights on (OS_PitFeature_DollsHouse, new art in three wall colours: red roof, chimney, four lit windows, a small figure in one) is stood by a wall.
 A diver who stands at it for two looks bends and looks in, once a dive each. They see up to three colonists at home, tiny, each in a tiny copy of the room they are in right now (its role, or the garden if outdoors) and doing what their current job says; and at an upstairs window something small that is none of them, which waves.
 "Looked in the dolls' house" (OS_PitThought_DollsHouse, +2); if nobody is at home the rooms are lit and empty, and stage 1 (-1). Memory: mem.dollsPlaced, dollsNear, dollsLooked.
+
+### Round 823, picked
+Picked (PitToyshop.Picked): while the teddy seal is on the layer, the first diver to come within 2 cells of it, once a dive, picks it the way you pick a bear off a shelf. It does not come, but where it sat is a teddy bear (OS_PitTeddy, Building_PitTeddy: new art, an old brown bear with button eyes and a red bow; minified into the diver's inventory). "Picked the teddy" (OS_PitThought_Picked, +5, four days).
+At home, from ten at night to six in the morning, everyone asleep in the teddy's room gets "slept soundly" (OS_PitThought_SleptWithTeddy, +3, a day). ErrorOnce 81224174.
+Memory: mem.teddyPicked. The teddy seal's description now says to go up and pick it.
