@@ -196,7 +196,7 @@ What it means for the build:
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home),
     the drowned telephone exchange (920, built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once;
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home), and next
-    **the drowned printing works** (930, being built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; still to come: a print shop sunk whole, with a long room of iron presses gone to rust,
+    **the drowned printing works** (930, being built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; still to come: a print shop sunk whole, with a long room of iron presses gone to rust,
     type cases of tiny lead letters in drawers, rollers and ink slabs, a guillotine, bales of soaked paper and the day's last edition half
     printed; by day type crabs carrying single letters about, an ink jelly trailing black, and a galley snail with a page of set type on its
     back; by night a press squid that clanks, a proof cuttle that shows a page in reverse, and the guillotine shark, which hunts; very rarely
@@ -1128,6 +1128,8 @@ What it means for the build:
 - Fingerprints: an inked diver who touches a press leaves a perfect print on the headline, and the colony keeps the sheet.
 - The night run: once a dive at midnight every press in the works starts at once, and for an hour nothing can hear anything (a hush), but the divers cannot hear each other either (no social for an hour).
 - A press squid that is killed lets the presses stop, and the silence after is so loud that every hunter turns towards it.
+- A compositor's apprentice: a diver who has misread three pages in a colony's history learns to read type, and from then on reads them right.
+- Pied type: a galley snail that gets knocked over spills its page, and the type crabs spend the rest of the dive putting it back together.
 
 ## Done
 
@@ -3051,3 +3053,7 @@ For 5000 ticks (about two hours in game) anything hunting sees them only 0.4 as 
 ### Round 933, The presses running
 The presses running: at night a diver within 6 cells of a press squid is lost in its clanking, and anything hunting finds them only 0.6 as far. Now and then a press squid near a diver shows "*clank*".
 This stacks with being inked (932), so an inked diver standing under a press squid at night is very hard to find.
+
+### Round 934, A page of set type
+A page of set type: by day a diver who comes within 1.5 cells of a galley snail, once a dive each snail, tries to read the page of set type on its back, back to front.
+With Intellectual 4 or better they read a headline (a new one first), which counts towards the sixteen and gives "printed a headline" (+3). Below that they misread it as something silly (eight misreads, for example FINE WEASELS EXPECTED) and get a little recreation instead.

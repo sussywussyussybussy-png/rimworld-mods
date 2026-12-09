@@ -23,6 +23,12 @@
 //    their arms like platens coming down, and the noise of it fills the works as if the night run had started: a diver
 //    within ClankCover of a press squid is lost in it, and anything hunting finds them only ClankSight as far
 //    (PitPrinter.Clanked, in PitHunt's seen). Now and then a squid clanks where a diver is near enough to hear it.
+//  - A PAGE OF SET TYPE (round 934). By day a diver who comes within GalleyReach of a galley snail, once a dive each
+//    snail (galleyUsed), finds the page of set type on its back and tries to read it, back to front and upside down as
+//    type is. With Intellectual GalleySkill or better they read it: one of Headlines, one the colony has not printed
+//    yet if any, which counts as printed (PitLog.headlinesPrinted), and OS_PitThought_Printed. Without, they get it
+//    wrong, and what they make of it is so much funnier than the real thing that they laugh for a minute
+//    (GalleyJoy recreation), and the colony is no further on.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -43,6 +49,16 @@ namespace OpenSeas
         public const int InkTicks = 5000;
         public const string SquidDef = "Fish_Pit_PressSquid";
         public const float ClankCover = 6f, ClankSight = 0.6f;
+        public const string SnailDef = "Fish_Pit_GalleySnail";
+        public const float GalleyReach = 1.5f, GalleyJoy = 0.1f;
+        public const int GalleySkill = 4;
+
+        // What a diver makes of a headline read back to front, when they make the wrong thing of it.
+        static readonly string[] Misreads =
+        {
+            "FINE WEASELS EXPECTED", "LOST DOG FINDS TOWN", "MAYOR APOLOGISES TO MARROW", "PIANO HOME WITH A PARROT",
+            "WEDDING ON THE PARROT", "CUP WINS TOWN", "SCHOOL ROOF FORGIVEN", "RECORD CATCH WALKS UP HIGH STREET"
+        };
 
         // "HEADLINE|what it said underneath": sixteen headlines set in type for the edition the water stopped.
         public static readonly string[] Headlines =
@@ -77,6 +93,7 @@ namespace OpenSeas
             LookOut(map, mem);
             Ink(map, mem);
             if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
+            if (!PitBiomes.NightNow()) Galley(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -204,6 +221,40 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             foreach (Pawn s in PitLido.Alive(map, SquidDef)) if (s.Position.InHorDistOf(d.Position, ClankCover)) return true;
             return false;
+        }
+
+        // ---------------------------------------------------------------- a page of set type (round 934)
+        static void Galley(Map map, PitMapMemory mem)
+        {
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn s in snails)
+            {
+                if (mem.galleyUsed.Contains(s.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(s.Position, GalleyReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.galleyUsed.Add(s.thingIDNumber);
+                int skill = 0;
+                if (d.skills != null) { SkillRecord r = d.skills.GetSkill(SkillDefOf.Intellectual); if (r != null && !r.TotallyDisabled) skill = r.Level; }
+                if (skill >= GalleySkill)
+                {
+                    int i = Pick();
+                    PitLog log = PitLog.Get;
+                    bool isNew = log != null && !log.headlinesPrinted.Contains(Headline(i));
+                    if (isNew) log.headlinesPrinted.Add(Headline(i));
+                    PitThoughts.Give(d, "OS_PitThought_Printed");
+                    MoteMaker.ThrowText(s.DrawPos, map, "*" + Headline(i) + "*", 5f);
+                    Messages.Message(d.LabelShort + " found a galley snail in the drowned printing works with a page of set type on its back, and read it, back to front and upside down as type is, with a finger along the lines: " + Headline(i) + ", " + Under(i) + "." + (isNew ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else
+                {
+                    string m = Misreads[Rand.Range(0, Misreads.Length)];
+                    if (d.needs != null && d.needs.joy != null) d.needs.joy.CurLevel += GalleyJoy;
+                    MoteMaker.ThrowText(s.DrawPos, map, "*" + m + "?*", 5f);
+                    Messages.Message(d.LabelShort + " found a galley snail in the drowned printing works with a page of set type on its back, and tried to read it, back to front and upside down as type is, and made it out to say " + m + ", and laughed for a minute. That is not what it says. (Reading set type takes Intellectual " + GalleySkill + ".)", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
