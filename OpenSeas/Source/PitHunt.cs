@@ -365,7 +365,7 @@ namespace OpenSeas
                         turned.Add(f);
                         try { PitWaxworks.EyesTurn(d, f, map); }            // the wax figures' glass eyes turn to look at it (round 946)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the glass eyes: " + e, 81224231); }
-                        try { PitFireStation.BellGoes(d, f, map); }         // the alarm shark sets the bell going (round 952)
+                        try { PitFireStation.BellGoes(d, f, map); }         // the alarm terror bird sets the bell going (round 952)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the alarm bell: " + e, 81224235); }
                         string ambush = null;
                         try { ambush = PitAmbush.Strike(f, d); }

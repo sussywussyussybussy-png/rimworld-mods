@@ -6008,3 +6008,170 @@ def effigy_moa(p, side):
         p.part([(-0.03, 0.57), (0, 0.65), (0.03, 0.57)], bill, rim=0.012)
         for s in (-1, 1): p.eye(s * 0.04, 0.51, 0.011, C('1a1a1a'))
 make('Fish_Pit_EffigyWhale', effigy_moa, 0.6)
+
+# ------------------------------------------------------------------ redesign 32 (9 Dec): the drowned fire station
+def hydrant_barrel_sponge(p, side):
+    # a barrel sponge: a squat rough pillar, pillar-box red, pitted all over with pores, a rounded cap on top with a
+    # dark opening, and two stubby spouts low on either side, like a street hydrant
+    red, dark, pore, cap, hole = C('c83028'), C('8a1a18'), C('a02420'), C('d84a38'), C('3a0a0a')
+    rnd = __import__('random').Random(3201)
+    if side:
+        for s in (-1, 1): p.part(tube([(s * 0.14, 0.12), (s * 0.26, 0.12)], [0.05, 0.05]), red, lambda d, p, s=s: p.dot(s * 0.26, 0.12, 0.03, hole, d), rim=0.02)
+        merged(p, [lambda e: [(-0.16 + e, 0.34 - e), (-0.18 + e, -0.12), (-0.14 + e, -0.22 + e), (0.14 - e, -0.22 + e), (0.18 - e, -0.12), (0.16 - e, 0.34 - e)]], red,
+               lambda d, p: [p.dot(rnd.uniform(-0.13, 0.13), rnd.uniform(-0.16, 0.3), 0.014, pore, d) for _ in range(26)] + [p.line([(-0.17, 0.3), (0.17, 0.3)], dark, 10, d)])
+        p.part(ell(0, -0.24, 0.16, 0.08), cap, lambda d, p: p.dot(0, -0.3, 0.035, dark, d), rim=0.02)
+        p.part(ell(0, -0.32, 0.05, 0.04), cap, rim=0.015)
+    else:
+        for s in (-1, 1): p.part(tube([(s * 0.18, 0), (s * 0.3, 0)], [0.05, 0.05]), red, lambda d, p, s=s: p.dot(s * 0.3, 0, 0.03, hole, d), rim=0.02)
+        merged(p, [lambda e: ell(0, 0, 0.2 - e, 0.2 - e, 0, 80)], red, lambda d, p: [p.dot(0.15 * math.cos(a), 0.15 * math.sin(a), 0.016, pore, d) for a in [k * 0.52 for k in range(12)]])
+        p.part(ell(0, 0, 0.12, 0.12), cap, lambda d, p: p.dot(0, 0, 0.045, hole, d), rim=0.02)
+make('Fish_Pit_HydrantCrab', hydrant_barrel_sponge, 0.5)
+
+def helmet_hornbill(p, side):
+    # a hornbill: black body, white belly and a long white-banded tail, bare red throat, a great curved pale bill
+    # topped by a solid casque the colour of polished brass like a fireman's helmet; stub feet
+    black, white, red, billc, brass, shine = C('1c1c1e'), C('f0eee8'), C('c83030'), C('e8dcb0'), C('d8a030'), C('f8e090')
+    if side:
+        p.part([(-0.2, 0.0), (-0.6, 0.04), (-0.6, 0.12), (-0.2, 0.1)], black, lambda d, p: p.line([(-0.48, 0.02), (-0.48, 0.12)], white, 14, d), rim=0.02)
+        stubs(p, [(-0.02, 0.2)], [(0.04, 0.19)], C('3a3a3a'), (0.03, 0.035))
+        merged(p, [lambda e: ell(-0.04, 0.06, 0.22 - e, 0.13 - e, -0.1, 80), lambda e: ell(0.18, -0.08, 0.09 - e, 0.09 - e)], black,
+               lambda d, p: p.part(ell(0.0, 0.15, 0.14, 0.05), white, None, 0.0))
+        p.part(ell(0.2, 0.0, 0.035, 0.03), red, rim=0.01)
+        p.part([(0.24, -0.06), (0.42, 0.0), (0.56, 0.1), (0.4, 0.04), (0.24, -0.02)], billc, rim=0.015)
+        p.part([(0.22, -0.1), (0.26, -0.2), (0.44, -0.16), (0.48, -0.06), (0.26, -0.06)], brass, lambda d, p: p.line([(0.28, -0.16), (0.42, -0.13)], shine, 7, d), rim=0.015)
+        p.eye(0.2, -0.1, 0.014, C('c8a020'))
+    else:
+        p.part([(-0.08, -0.2), (-0.1, -0.6), (0.1, -0.6), (0.08, -0.2)], black, lambda d, p: p.line([(-0.09, -0.5), (0.09, -0.5)], white, 14, d), rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.13 - e, 0.22 - e, 0, 80), lambda e: ell(0, 0.2, 0.09 - e, 0.09 - e)], black)
+        for s in (-1, 1): p.part(ell(s * 0.12, -0.04, 0.05, 0.2, s * 0.05), C('2a2a2c'), rim=0.02)
+        p.part([(-0.035, 0.26), (0, 0.56), (0.035, 0.26)], billc, rim=0.015)
+        p.part([(-0.05, 0.24), (-0.04, 0.44), (0.04, 0.44), (0.05, 0.24)], brass, lambda d, p: p.line([(0, 0.26), (0, 0.42)], shine, 7, d), rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.07, 0.22, 0.013, C('c8a020'))
+make('Fish_Pit_HelmetJelly', helmet_hornbill, 0.5)
+
+def bucket_quokka(p, side):
+    # a quokka: a little round wallaby, soft brown, small round ears, a dark nose and a mouth that turns up in a smile,
+    # a short tail, big hind stubs
+    fur, pale, dark, ear = C('8a6a48'), C('b89a78'), C('2a1c14'), C('6a5038')
+    if side:
+        p.part(tube([(-0.2, 0.12), (-0.4, 0.2)], [0.05, 0.03]), fur, rim=0.03)
+        stubs(p, [(-0.08, 0.26)], [(0.02, 0.25)], ear, (0.08, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.08, 0.2 - e, 0.18 - e, 0, 80), lambda e: ell(0.2, -0.08, 0.12 - e, 0.1 - e)], fur,
+               lambda d, p: p.part(ell(0.02, 0.14, 0.1, 0.09), pale, None, 0.0))
+        p.part(ell(0.14, -0.2, 0.05, 0.045), fur, lambda d, p: p.dot(0.14, -0.2, 0.025, ear, d), rim=0.02)
+        p.dot(0.32, -0.08, 0.02, dark)
+        p.line(ell(0.28, -0.05, 0.035, 0.025, 0, 8, 0.2, 2.6), dark, 4)
+        p.eye(0.24, -0.11, 0.016, C('0a0a0a'))
+        stubs(p, [(0.12, 0.08)], [], ear, (0.025, 0.04))
+    else:
+        p.part(tube([(0, -0.24), (0, -0.42)], [0.05, 0.03]), fur, rim=0.03)
+        stubs(p, [(-0.15, -0.14), (0.15, -0.14), (-0.1, 0.12), (0.1, 0.12)], [], ear, (0.04, 0.06))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.22 - e, 0, 80), lambda e: ell(0, 0.22, 0.12 - e, 0.11 - e)], fur)
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.3, 0.05, 0.045), fur, lambda d, p, s=s: p.dot(s * 0.1, 0.3, 0.025, ear, d), rim=0.02)
+            p.eye(s * 0.05, 0.26, 0.015, C('0a0a0a'))
+        p.dot(0, 0.32, 0.02, dark)
+make('Fish_Pit_BucketSnail', bucket_quokka, 0.5)
+
+def hose_spitting_cobra(p, side):
+    # a spitting cobra: long and slender, coiled like a hose on its reel, banded red and black like a fire hose and its
+    # couplings, the head reared up with the hood spread
+    red, black, hood, belly, brass = C('c03028'), C('1e1a1a'), C('a82820'), C('e8c8a0'), C('c89a30')
+    if side:
+        for k, r in enumerate((0.26, 0.2, 0.14)):
+            p.part(ell(-0.1, 0.16, r, r * 0.32, 0, 40), red if k % 2 == 0 else black, rim=0.02)
+        p.part(tube([(0.12, 0.14), (0.2, -0.06), (0.22, -0.3)], [0.045, 0.04, 0.04]), red, lambda d, p: [p.line([(0.13, 0.08), (0.2, 0.1)], black, 8, d), p.line([(0.18, -0.12), (0.25, -0.1)], black, 8, d)], rim=0.02)
+        p.part(ell(0.22, -0.36, 0.06, 0.13), hood, lambda d, p: p.line([(0.22, -0.46), (0.22, -0.26)], belly, 8, d), rim=0.02)
+        p.part(ell(0.28, -0.5, 0.06, 0.035), red, rim=0.02)
+        p.eye(0.29, -0.51, 0.011, C('0a0a0a'))
+    else:
+        spiral = lambda u: ((0.06 + 0.16 * u) * math.cos(u * 11), -0.06 + (0.06 + 0.16 * u) * math.sin(u * 11))
+        p.line(path(spiral, 60), black, 30)
+        for k in range(10):
+            p.line([spiral(k / 10.0 + 0.012 * j) for j in range(7)], red, 22)
+        p.part(tube([(0.2, -0.02), (0.1, 0.16), (0, 0.28)], [0.04, 0.04, 0.04]), red, rim=0.02)
+        p.part(ell(0, 0.34, 0.13, 0.08), hood, lambda d, p: p.dot(0, 0.32, 0.03, black, d), rim=0.02)
+        p.part(ell(0, 0.44, 0.05, 0.06), red, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.03, 0.46, 0.01, C('0a0a0a'))
+make('Fish_Pit_HoseSquid', hose_spitting_cobra, 0.55)
+
+def ember_binturong(p, side):
+    # a binturong: long, low and shaggy black, a long thick gripping tail, tufted ears, long white whiskers, and the
+    # tips of its fur glowing orange like coals
+    black, sheen, ember, core, white = C('1e1a18'), C('3a302a'), C('e87020'), C('ffc060'), C('e8e4dc')
+    rnd = __import__('random').Random(3205)
+    if side:
+        p.part(tube([(-0.3, 0.04), (-0.5, 0.14), (-0.66, 0.06), (-0.62, -0.04)], [0.07, 0.06, 0.05, 0.04]), black,
+               lambda d, p: [p.dot(rnd.uniform(-0.62, -0.34), rnd.uniform(0.0, 0.16), 0.013, ember, d) for _ in range(8)], rim=0.03)
+        stubs(p, [(-0.2, 0.22), (0.12, 0.22)], [(-0.12, 0.21), (0.2, 0.21)], black, (0.05, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.06, 0.3 - e, 0.16 - e, 0, 80), lambda e: ell(0.3, 0.0, 0.11 - e, 0.1 - e)], black,
+               lambda d, p: [p.dot(rnd.uniform(-0.3, 0.28), rnd.uniform(-0.08, 0.16), rnd.uniform(0.012, 0.02), ember if rnd.random() < 0.7 else core, d) for _ in range(26)])
+        p.part([(0.24, -0.08), (0.26, -0.2), (0.3, -0.08)], black, lambda d, p: p.dot(0.26, -0.17, 0.012, ember, d), rim=0.015)
+        for k in range(3): p.line([(0.38, 0.02 + k * 0.015), (0.5, -0.01 + k * 0.04)], white, 3)
+        p.dot(0.41, 0.01, 0.016, C('3a2a2a'))
+        p.eye(0.33, -0.03, 0.014, C('c87020'))
+    else:
+        p.part(tube([(0, -0.3), (0.08, -0.5), (0, -0.68)], [0.07, 0.06, 0.04]), black,
+               lambda d, p: [p.dot(rnd.uniform(-0.04, 0.08), rnd.uniform(-0.64, -0.34), 0.013, ember, d) for _ in range(8)], rim=0.03)
+        stubs(p, [(-0.16, -0.18), (0.16, -0.18), (-0.16, 0.12), (0.16, 0.12)], [], black, (0.04, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.15 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.3, 0.1 - e, 0.11 - e)], black,
+               lambda d, p: [p.dot(rnd.uniform(-0.13, 0.13), rnd.uniform(-0.3, 0.26), rnd.uniform(0.012, 0.02), ember if rnd.random() < 0.7 else core, d) for _ in range(26)])
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.36), (s * 0.12, 0.48), (s * 0.12, 0.34)], black, rim=0.015)
+            p.line([(s * 0.06, 0.38), (s * 0.18, 0.46)], white, 3)
+            p.eye(s * 0.045, 0.34, 0.013, C('c87020'))
+make('Fish_Pit_EmberCuttle', ember_binturong, 0.55)
+
+def alarm_terror_bird(p, side):
+    # a terror bird: a tall flightless hunting bird, grey-brown with a shaggy grey mane, tiny wings, a short tail,
+    # a huge hooked beak the red of a fire engine; long heavy stub legs
+    body, mane, dark, beak, tip = C('7a6a58'), C('a8a098'), C('4a3e32'), C('c82820'), C('f0d8b0')
+    if side:
+        stubs(p, [(-0.06, 0.3)], [(0.06, 0.29)], C('c8a050'), (0.05, 0.14))
+        p.part([(-0.32, -0.02), (-0.5, -0.08), (-0.48, 0.04), (-0.3, 0.06)], dark, rim=0.02)
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.28 - e, 0.18 - e, -0.2, 80), lambda e: tube([(0.12, -0.06), (0.2, -0.28)], [0.09 - e, 0.08 - e])], body)
+        p.part(ell(-0.04, 0.0, 0.1, 0.06, -0.3), dark, rim=0.02)
+        p.part(ell(0.2, -0.22, 0.1, 0.12), mane, rim=0.02)
+        p.part(ell(0.26, -0.36, 0.1, 0.08), body, rim=0.02)
+        p.part([(0.3, -0.42), (0.5, -0.42), (0.6, -0.34), (0.56, -0.24), (0.52, -0.3), (0.3, -0.3)], beak, lambda d, p: p.line([(0.32, -0.33), (0.52, -0.33)], C('8a1a18'), 5, d), rim=0.015)
+        p.dot(0.56, -0.26, 0.016, tip)
+        p.eye(0.28, -0.39, 0.016, C('e8c030'))
+    else:
+        stubs(p, [(-0.12, -0.02), (0.12, -0.02)], [], C('c8a050'), (0.06, 0.07))
+        p.part([(-0.1, -0.26), (0, -0.48), (0.1, -0.26)], dark, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.18 - e, 0.28 - e, 0, 80), lambda e: tube([(0, 0.2), (0, 0.32)], [0.09 - e, 0.08 - e])], body)
+        for s in (-1, 1): p.part(ell(s * 0.17, -0.02, 0.04, 0.1), dark, rim=0.02)
+        p.part(ell(0, 0.24, 0.12, 0.1), mane, rim=0.02)
+        p.part(ell(0, 0.36, 0.09, 0.09), body, rim=0.02)
+        p.part([(-0.06, 0.4), (-0.05, 0.62), (0, 0.68), (0.05, 0.62), (0.06, 0.4)], beak, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.07, 0.38, 0.014, C('e8c030'))
+make('Fish_Pit_AlarmShark', alarm_terror_bird, 0.55)
+
+def engine_stegosaurus(p, side):
+    # a stegosaurus: a great heavy body, fire-engine red banded with old brass, a small head held low, two rows of tall
+    # plates up the arched back like the rungs of a ladder, four spikes on the tail; heavy stub legs
+    red, band, plate, prim, spike, dark = C('b82a22'), C('8a6a30'), C('c8a040'), C('a07a20'), C('e8dcc0'), C('5a1a14')
+    if side:
+        for k, x in enumerate([-0.38, -0.26, -0.13, 0.0, 0.13, 0.24]):
+            h = 0.12 + 0.06 * math.sin(math.pi * (k + 0.5) / 6)
+            p.part([(x - 0.06, -0.1 - 0.06 * math.sin(math.pi * (k + 0.5) / 6)), (x, -0.16 - h), (x + 0.06, -0.1 - 0.06 * math.sin(math.pi * (k + 0.5) / 6))], plate, lambda d, p, x=x: p.line([(x, -0.12), (x, -0.22)], prim, 5, d), rim=0.015)
+        p.part(tube([(-0.4, 0.0), (-0.6, 0.06), (-0.78, 0.04)], [0.08, 0.05, 0.03]), red, rim=0.03)
+        for x, a in ((-0.66, -1), (-0.72, 1), (-0.74, -1), (-0.8, 1)):
+            p.part([(x - 0.015, 0.04), (x + 0.04 * a, 0.04 - 0.12), (x + 0.015, 0.04)], spike, rim=0.01)
+        stubs(p, [(-0.28, 0.24), (0.14, 0.24)], [(-0.2, 0.23), (0.22, 0.23)], dark, (0.07, 0.09))
+        merged(p, [lambda e: ell(-0.1, 0.04, 0.36 - e, 0.2 - e, 0, 80), lambda e: tube([(0.2, 0.06), (0.36, 0.14)], [0.08 - e, 0.06 - e])], red,
+               lambda d, p: [p.line([(x, -0.12), (x - 0.02, 0.22)], band, 10, d) for x in (-0.32, -0.16, 0.0, 0.14)])
+        p.part(ell(0.42, 0.16, 0.08, 0.05), red, rim=0.02)
+        p.eye(0.44, 0.14, 0.011, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.36), (0, -0.62), (0, -0.78)], [0.08, 0.05, 0.03]), red, rim=0.03)
+        for s in (-1, 1):
+            for y in (-0.68, -0.76): p.part([(0, y - 0.015), (s * 0.12, y), (0, y + 0.015)], spike, rim=0.01)
+        stubs(p, [(-0.22, -0.2), (0.22, -0.2), (-0.2, 0.14), (0.2, 0.14)], [], dark, (0.08, 0.07))
+        merged(p, [lambda e: ell(0, -0.06, 0.2 - e, 0.36 - e, 0, 80), lambda e: tube([(0, 0.26), (0, 0.42)], [0.07 - e, 0.05 - e])], red,
+               lambda d, p: [p.line([(-0.18, y), (0.18, y)], band, 10, d) for y in (-0.24, -0.08, 0.08)])
+        for k, y in enumerate([-0.32, -0.2, -0.08, 0.04, 0.16]):
+            for s in (-1, 1): p.part([(s * 0.01, y - 0.05), (s * 0.08, y), (s * 0.01, y + 0.05)], plate, rim=0.012)
+        p.part(ell(0, 0.48, 0.06, 0.08), red, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.035, 0.5, 0.011, C('1a1a1a'))
+make('Fish_Pit_EngineWhale', engine_stegosaurus, 0.6)

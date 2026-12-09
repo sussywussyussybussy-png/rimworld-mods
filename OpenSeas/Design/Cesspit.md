@@ -4580,3 +4580,12 @@ hunter into a cast a beakful at a time, a likeness shield bug whose face-pattern
 off with it, a curtain Tasmanian devil hunting from behind the chamber of horrors' curtain, and, very rarely, an effigy
 moa going by so still it might have been made. Every feature works as before; the defNames stay. Ways: Dazzle, Shy,
 Curious, Alarm, Venom, Leech.
+
+### Redesign 32 (9 Dec), the drowned fire station made over
+
+The fire station's crab, jelly, snail, squid, cuttle, shark and whale are now a hydrant barrel sponge (squat, red, its
+cap turned to flood the floor), a helmet hornbill whose brass casque sits on a diver's head like a fireman's helmet, a
+bucket quokka passed smiling down a line of divers, a hose spitting cobra that spits a jet of water to wash a hunter
+back, an ember binturong whose fur tips glow like coals (and smells of popcorn), an alarm terror bird that sets the bell
+going (the hunter), and, very rarely, an engine stegosaurus going out like an engine to a call. Every feature works as
+before; the defNames stay. Ways: Spines, Alarm, Curious, Venom, Scald, Grip.

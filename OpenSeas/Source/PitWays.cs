@@ -270,6 +270,13 @@ namespace OpenSeas
             { "Fish_Pit_MouldSquid", Alarm },                // martins dive at you together
             { "Fish_Pit_LikenessCuttle", Venom },            // a shield bug stinks and burns
             { "Fish_Pit_CurtainShark", Leech },              // a devil's bite holds and drains
+            // the drowned fire station (redesign 32)
+            { "Fish_Pit_HydrantCrab", Spines },              // a barrel sponge is full of glassy needles
+            { "Fish_Pit_HelmetJelly", Alarm },               // a hornbill's cackle
+            { "Fish_Pit_BucketSnail", Curious },             // a quokka comes to see who is there
+            { "Fish_Pit_HoseSquid", Venom },                 // a cobra's bite
+            { "Fish_Pit_EmberCuttle", Scald },               // a binturong's glowing bite scalds
+            { "Fish_Pit_AlarmShark", Grip },                 // a terror bird's beak does not let go
         };
 
         public static int Of(Thing t)

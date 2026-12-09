@@ -398,18 +398,18 @@ namespace OpenSeas
         public List<int> redeemedBy = new List<int>();                          // divers who have redeemed a pledge, this dive
         public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
         public List<int> thankedBy = new List<int>();                           // divers who have thanked a rescue, this dive
-        public List<int> hoseUsed = new List<int>();                            // round 953: hose squids that have turned the hose on a hunter, this dive
-        public Dictionary<int, int> emberNear = new Dictionary<int, int>();     // round 954: diver -> looks at an ember cuttle
-        public List<int> warmedBy = new List<int>();                            // divers who have warmed their hands at an ember cuttle, this dive
+        public List<int> hoseUsed = new List<int>();                            // round 953: hose spitting cobras that have turned their hose on a hunter, this dive
+        public Dictionary<int, int> emberNear = new Dictionary<int, int>();     // round 954: diver -> looks at an ember binturong
+        public List<int> warmedBy = new List<int>();                            // divers who have warmed their hands at an ember binturong, this dive
         public List<int> ladderUsed = new List<int>();                          // round 955: divers who have gone up an engine's ladder, this dive
         public Dictionary<int, int> ladderUntil = new Dictionary<int, int>();   // diver -> tick until which they are up the ladder
-        public List<int> hydrantOpened = new List<int>();                       // round 956: hydrant crabs a diver has turned on, this dive
-        public List<IntVec3> floodAt = new List<IntVec3>();                     // where the floor is flooded from a hydrant crab
+        public List<int> hydrantOpened = new List<int>();                       // round 956: hydrant barrel sponges a diver has turned on, this dive
+        public List<IntVec3> floodAt = new List<IntVec3>();                     // where the floor is flooded from a hydrant barrel sponge
         public List<int> floodUntil = new List<int>();                          // and until when
-        public List<int> helmeted = new List<int>();                            // round 957: divers a helmet jelly has settled on, this dive
-        public List<int> bucketPassed = new List<int>();                        // bucket snails passed down a line of divers, this dive
-        public bool engineWhaleSeen;                                            // round 958: the engine whale has gone out through the station, this dive
-        public bool alarmRung;                                                  // round 952: the alarm shark has set the bell going, this dive
+        public List<int> helmeted = new List<int>();                            // round 957: divers a helmet hornbill has perched on, this dive
+        public List<int> bucketPassed = new List<int>();                        // bucket quokkas passed down a line of divers, this dive
+        public bool engineWhaleSeen;                                            // round 958: the engine stegosaurus has gone out through the station, this dive
+        public bool alarmRung;                                                  // round 952: the alarm terror bird has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive

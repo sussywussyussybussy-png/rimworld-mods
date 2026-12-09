@@ -2,8 +2,10 @@
 // (OS_PitFireStationTiles), a brass pole coming down through a hole in the ceiling from the dormitory above, fire
 // engines with their ladders up and their brass gone green (OS_PitFeature_FireEngine), hoses in coils, buckets on hooks,
 // helmets on pegs, a great alarm bell on the wall, and the station's day book left open on an engine's running board.
-// By day hydrant crabs, helmet jellies like brass firemen's helmets and bucket snails; at night hose squid, ember
-// cuttles that glow like coals, and the alarm shark, which hunts. Very rarely the engine whale, red and brass.
+// By day hydrant barrel sponges, helmet hornbills with casques like brass firemen's helmets and bucket quokkas; at
+// night hose spitting cobras, ember binturongs that glow like coals, and the alarm terror bird, which hunts. Very rarely
+// the engine stegosaurus, red and brass.
+// Redesign 32 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A RESCUE THANKED (round 950). A diver who stands at a fire engine (within Reach) EngineLooks looks, once a dive each
 //    (thankedBy), finds the day book on the running board and reads an entry in it: a rescue the station made that
 //    nobody was ever thanked for, one of Rescues, one the colony has not read yet if any (PitLog.rescuesThanked). They
@@ -12,31 +14,31 @@
 //    once a dive (poleSlid), when something hunting comes within PoleDanger of them, the watch's way out is theirs: they
 //    are down the brass pole and standing by the fire engine farthest from every hunter, as firemen are at their engines
 //    the moment the bell goes, so long as that engine is at least PoleClear from every hunter and they can get there.
-//  - THE BELL GOES (round 952). The first time in a dive (alarmRung) that the alarm shark turns on a diver, it brushes the
+//  - THE BELL GOES (round 952). The first time in a dive (alarmRung) that the alarm terror bird turns on a diver, it brushes the
 //    great alarm bell on the wall and the bell goes, all through the station. Every other hunter on the layer turns
 //    towards the bell and goes to it, to the engine farthest from the diver, where the bell would send an engine out:
 //    they are still hunting when they get there, but they are a long way off. Called from PitHunt when a hunt starts.
-//  - THE HOSE (round 953). A hose squid within HoseReach of a diver that something hunting has come within HoseDanger
-//    of, once a dive each squid (hoseUsed), turns its hose-coil arms on the hunter the way the watch turned the hoses on a
+//  - THE HOSE (round 953). A hose spitting cobra within HoseReach of a diver that something hunting has come within HoseDanger
+//    of, once a dive each cobra (hoseUsed), spits a jet of water like a hose at the hunter the way the watch turned the hoses on a
 //    fire: the hunter is washed back HosePush cells, straight away from the diver, and stands there streaming water,
 //    stunned for HoseStun ticks.
-//  - THE EMBER (round 954). A diver who stays within EmberReach of an ember cuttle for EmberLooks looks, once a dive each
+//  - THE EMBER (round 954). A diver who stays within EmberReach of an ember binturong for EmberLooks looks, once a dive each
 //    (warmedBy), warms their hands at it as at the station's stove: the cold of the deep goes out of them (EmberWarm off
-//    any hypothermia), EmberComfort comfort, and OS_PitThought_Warmed (+2). The cuttle glows brighter while it does it.
+//    any hypothermia), EmberComfort comfort, and OS_PitThought_Warmed (+2). The binturong glows brighter while it does it.
 //  - UP THE LADDER (round 955). A diver at a fire engine (within Reach) when something hunting comes within LadderDanger
 //    of them, once a dive each (ladderUsed), goes up the engine's ladder out of reach: for LadderTicks, so long as they
 //    stay at an engine, nothing turns to hunt them (UpTheLadder, a per-pair skip in PitHunt), and what was already
 //    hunting close by circles below, unable to reach, stunned for LadderStun ticks.
-//  - THE HYDRANT (round 956). A diver who comes within HydrantReach of a hydrant crab, once a dive each crab
-//    (hydrantOpened), turns the crab's cap like a hydrant's, and the water comes: the floor within FloodRadius of where
-//    the crab stood floods for FloodTicks (floodAt, floodUntil). Anything hunting that wades into it is slowed
+//  - THE HYDRANT (round 956). A diver who comes within HydrantReach of a hydrant barrel sponge, once a dive each sponge
+//    (hydrantOpened), turns the sponge's cap like a hydrant's, and the water comes: the floor within FloodRadius of where
+//    the sponge stands floods for FloodTicks (floodAt, floodUntil). Anything hunting that wades into it is slowed
 //    (OS_PitWading, MoveSpeed x0.6, put on again every tick it is still in the water, gone soon after it gets out).
-//  - THE HELMET AND THE BUCKETS (round 957). A helmet jelly that drifts within HelmetReach of a diver settles on their head
+//  - THE HELMET AND THE BUCKETS (round 957). A helmet hornbill that flies within HelmetReach of a diver perches on their head
 //    like a fireman's brass helmet, once a dive each diver (helmeted): OS_PitHelmeted, brave as the watch, a mental break
 //    threshold lower by a tenth, for a while. And when BucketDivers or more divers are within BucketReach of a bucket
-//    snail together, once a dive each snail (bucketPassed), they pass it hand to hand down the line as the watch passed
+//    quokka together, once a dive each quokka (bucketPassed), they pass it hand to hand down the line as the watch passed
 //    the buckets, and each of them gets OS_PitThought_BucketChain (+3), part of something.
-//  - THE ENGINE WHALE (round 958). The first time a diver comes within WhaleReach of the engine whale in a dive
+//  - THE ENGINE STEGOSAURUS (round 958). The first time a diver comes within WhaleReach of the engine stegosaurus in a dive
 //    (engineWhaleSeen), it goes out through the station as an engine goes out to a call, red and brass, its bell going,
 //    and the pages of the day book come loose and ride its wake, and every diver on the layer catches one and reads a
 //    rescue, one each, one the colony has not thanked yet if any (the quickest way through the sixteen), and thanks it.
@@ -251,7 +253,7 @@ namespace OpenSeas
                         }
                         if (h.stances != null) h.stances.stunner.StunFor(HoseStun, s, false, false);
                         MoteMaker.ThrowText(s.DrawPos, map, "*WHOOSH*", 4f);
-                        Messages.Message("A hose squid in the drowned fire station turned its hose-coil arms on what was hunting " + d.LabelShort + ", the way the watch turned the hoses on a fire, and washed it back the length of an engine, where it stood streaming and could not think what had happened.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                        Messages.Message("A hose spitting cobra in the drowned fire station reared up, spread its hood and spat a jet of water as hard as a hose's at what was hunting " + d.LabelShort + ", the way the watch turned the hoses on a fire, and washed it back the length of an engine, where it stood streaming and could not think what had happened.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
                     }
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Hoses: " + e, 81224236); } catch { } }
                     break;
@@ -287,7 +289,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Embers: " + e, 81224237); } catch { } }
                 PitThoughts.Give(p, "OS_PitThought_Warmed");
                 MoteMaker.ThrowText(c.DrawPos, map, "*warm*", 4f);
-                Messages.Message(p.LabelShort + " crouched by an ember cuttle in the drowned fire station and held out their hands to it, as the watch must have held theirs out to the station stove on cold nights, and the cuttle glowed up like a coal when it was blown on" + (wasCold ? ", and the cold of the deep went out of " + p.LabelShort + "'s fingers" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " crouched by an ember binturong in the drowned fire station and held out their hands to it, as the watch must have held theirs out to the station stove on cold nights, and the tips of its shaggy fur glowed up like coals when they are blown on, and it smelt of warm popcorn" + (wasCold ? ", and the cold of the deep went out of " + p.LabelShort + "'s fingers" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -334,7 +336,7 @@ namespace OpenSeas
                 mem.floodAt.Add(c.Position);
                 mem.floodUntil.Add(now + FloodTicks);
                 MoteMaker.ThrowText(c.DrawPos, map, "*FWOOSH*", 5f);
-                Messages.Message(by.LabelShort + " turned the cap on a hydrant crab's head in the drowned fire station, the way the watch turned a hydrant on, and the water came out of it as if the station were still on the mains, and the floor all round flooded. Anything hunting that wades into it will be slow.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(by.LabelShort + " turned the cap on top of a hydrant barrel sponge in the drowned fire station, the way the watch turned a hydrant on, and the water came out of it as if the station were still on the mains, and the floor all round flooded. Anything hunting that wades into it will be slow.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
             }
             for (int i = mem.floodAt.Count - 1; i >= 0; i--)
                 if (now >= mem.floodUntil[i]) { mem.floodAt.RemoveAt(i); mem.floodUntil.RemoveAt(i); }
@@ -386,7 +388,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last rescue*", 6f);
-            Find.LetterStack.ReceiveLetter("The last rescue", col + " has thanked every rescue in the day book of the drowned fire station now, from the harbourmaster's cat on the gasworks chimney to the whole of Fen Lane, woken and got out door by door, and every one of them has been thanked at last, out loud, by somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the great alarm bell on the wall rang once, softly, not an alarm, and the day book on the running board turned to its last page by itself. The last call-out: the night the water came, when the station went out to it, all of them, and the book did not say whether they came back.\n\nIt says so now, in the same hurried hand. They came back, every one. They got everybody out that night that could be got out, and came back, and hung their helmets on the pegs, and went up to bed.\n\nThe helmets are on the pegs. The engines' brass is bright. The hoses are coiled, and the alarm shark lay down under the bell like a station dog and did not hunt anyone. And on the hook by the bell there was a little brass one, no bigger than a fist, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it rings the roll call; and if ever there is a fire, it rings the alarm.\n\nThe fire station is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last rescue", col + " has thanked every rescue in the day book of the drowned fire station now, from the harbourmaster's cat on the gasworks chimney to the whole of Fen Lane, woken and got out door by door, and every one of them has been thanked at last, out loud, by somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the great alarm bell on the wall rang once, softly, not an alarm, and the day book on the running board turned to its last page by itself. The last call-out: the night the water came, when the station went out to it, all of them, and the book did not say whether they came back.\n\nIt says so now, in the same hurried hand. They came back, every one. They got everybody out that night that could be got out, and came back, and hung their helmets on the pegs, and went up to bed.\n\nThe helmets are on the pegs. The engines' brass is bright. The hoses are coiled, and the alarm terror bird sat down under the bell like a station dog and did not hunt anyone. And on the hook by the bell there was a little brass one, no bigger than a fist, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it rings the roll call; and if ever there is a fire, it rings the alarm.\n\nThe fire station is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -398,7 +400,7 @@ namespace OpenSeas
             return log != null && log.fireStationClosed;
         }
 
-        // ---------------------------------------------------------------- the engine whale (round 958)
+        // ---------------------------------------------------------------- the engine stegosaurus (round 958)
         static void EngineWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -420,8 +422,8 @@ namespace OpenSeas
                     if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ThankJoy;
                     PitThoughts.Give(p, "OS_PitThought_Thanked");
                 }
-                MoteMaker.ThrowText(w.DrawPos, map, "*the engine whale*", 6f);
-                Messages.Message("The engine whale went out through the drowned fire station as an engine goes out to a call, red and brass, the bell on its back going, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(w.DrawPos, map, "*the engine stegosaurus*", 6f);
+                Messages.Message("The engine stegosaurus went out through the drowned fire station as an engine goes out to a call, red and brass, its plates up like an engine's ladder and a bell going somewhere among them, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -443,7 +445,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Helmets: " + e, 81224240); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*a helmet*", 4f);
-                Messages.Message("A helmet jelly in the drowned fire station drifted down and settled on " + p.LabelShort + "'s head, brass and dented, like the helmets on the pegs, and sat there as a helmet sits. " + p.LabelShort + " feels as brave as the watch, for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A helmet hornbill in the drowned fire station flew down and perched on " + p.LabelShort + "'s head, its casque on top brass and dented like the helmets on the pegs, and sat there as a helmet sits. " + p.LabelShort + " feels as brave as the watch, for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -460,7 +462,7 @@ namespace OpenSeas
                 var names = new List<string>();
                 foreach (Pawn p in line) { PitThoughts.Give(p, "OS_PitThought_BucketChain"); names.Add(p.LabelShort); }
                 MoteMaker.ThrowText(s.DrawPos, map, "*hand to hand*", 4f);
-                Messages.Message(names.ToCommaList(true) + " stood in a line in the drowned fire station and passed a bucket snail along it, hand to hand, the way the watch passed the buckets down to a fire, and none of them could have said why, but each of them felt part of something.", new LookTargets(line[0]), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(names.ToCommaList(true) + " stood in a line in the drowned fire station and passed a bucket quokka along it, hand to hand, smiling all the way down the line, the way the watch passed the buckets down to a fire, and none of them could have said why, but each of them felt part of something.", new LookTargets(line[0]), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -502,7 +504,7 @@ namespace OpenSeas
                 turned++;
             }
             MoteMaker.ThrowText(f.DrawPos, map, "*CLANG CLANG CLANG*", 6f);
-            Messages.Message("The alarm shark came for " + d.LabelShort + " through the drowned fire station, and on its way it brushed the great alarm bell on the wall, and the bell went, all through the station, as it used to go for a call-out" + (turned > 0 ? ": and " + (turned == 1 ? "the one other thing hunting turned towards it and went" : "the " + turned + " other things hunting turned towards it and went") + ", as an engine would, to the far end of the station, a long way from " + d.LabelShort : "") + ".", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+            Messages.Message("The alarm terror bird came for " + d.LabelShort + " through the drowned fire station, and on its way it brushed the great alarm bell on the wall, and the bell went, all through the station, as it used to go for a call-out" + (turned > 0 ? ": and " + (turned == 1 ? "the one other thing hunting turned towards it and went" : "the " + turned + " other things hunting turned towards it and went") + ", as an engine would, to the far end of the station, a long way from " + d.LabelShort : "") + ".", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

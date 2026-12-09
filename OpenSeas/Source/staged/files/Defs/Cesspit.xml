@@ -11769,8 +11769,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HydrantCrab</defName>
-    <label>hydrant crab</label>
-    <description>A squat red crab, round-shelled and stubby as a fire hydrant, that potters about the bays of the drowned fire station by day and squirts a little jet of water at anything that comes too close.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <label>hydrant barrel sponge</label>
+    <description>A barrel sponge, a squat rough-skinned pillar of an animal no higher than your knee, pillar-box red, with a rounded cap of sponge on top and two stubby spouts low on either side, that stands on the red tiles of the drowned fire station as still as a hydrant on a street corner and pumps the water through itself all day, as sponges do. Turn its cap, as the watch turned a hydrant on, and the water comes out of it as if the station were still on the mains, and floods the floor all round, and anything hunting that wades into it is slow. Its skin is full of glassy needles that sting the hand that grabs it.\n\nFound nowhere but the cesspit. Not food, really. Gritty. Found nowhere but the drowned fire station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HydrantCrab</texPath>
     </graphicData>
@@ -11781,8 +11781,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HelmetJelly</defName>
-    <label>helmet jelly</label>
-    <description>A brass-coloured jelly with a high crested bell like an old fireman's helmet, that drifts among the pegs of the drowned fire station by day, trailing its tentacles like a chinstrap.\n\nFound nowhere but the cesspit. Light, with a faint metallic note. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <label>helmet hornbill</label>
+    <description>A hornbill, black and white with a long white-banded tail, bare red skin at the throat and, on top of its great curved bill, a solid casque the colour of polished brass, dented and shining like a fireman's helmet, that perches on the pegs and engines of the drowned fire station by day. Now and then one flies down and perches on a diver's head, its casque on top like the helmets on the pegs, and sits there as a helmet sits, and they feel as brave as the watch. Startle one and it gives a great honking cackle the whole station hears.\n\nFound nowhere but the cesspit. Lean, a little gamey. Found nowhere but the drowned fire station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HelmetJelly</texPath>
     </graphicData>
@@ -11793,8 +11793,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BucketSnail</defName>
-    <label>bucket snail</label>
-    <description>A snail with a dull grey shell like a galvanised fire bucket, that creeps along the hooks and the benches of the drowned fire station by day, always full of water.\n\nFound nowhere but the cesspit. Tender, and very clean. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <label>bucket quokka</label>
+    <description>A quokka, a little round wallaby no bigger than a cat, brown and soft, with small round ears, a short tail and a face that always looks as if it is smiling, that hops about the buckets on their hooks in the drowned fire station by day. It is so easy to pick up and so pleased to be picked up that a line of divers will pass it hand to hand down the line, as the watch passed the buckets down to a fire, smiling all the way, and each of them feels part of something. It comes up to see who is there.\n\nFound nowhere but the cesspit. Sweet and tender. Found nowhere but the drowned fire station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BucketSnail</texPath>
     </graphicData>
@@ -11805,8 +11805,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HoseSquid</defName>
-    <label>hose squid</label>
-    <description>A long canvas-coloured squid with arms like coils of fire hose, that comes out at night in the drowned fire station and can blow a jet of water from its siphon hard enough to knock a diver over.\n\nFound nowhere but the cesspit. Firm and a little chewy. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <label>hose spitting cobra</label>
+    <description>A spitting cobra, long and slender and banded red and black like a fire hose with its couplings, that lies coiled like a hose on its reel in the drowned fire station by night. When something comes hunting near a diver it rears up, spreads its hood and spits, not venom but a jet of water as hard as a hose's, the way the watch turned the hoses on a fire, and washes the hunter back the length of an engine. Its bite is venom, though.\n\nFound nowhere but the cesspit. Lean and white. Mind the head. Found nowhere but the drowned fire station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoseSquid</texPath>
     </graphicData>
@@ -11817,8 +11817,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EmberCuttle</defName>
-    <label>ember cuttle</label>
-    <description>A dark cuttlefish banded with orange light that glows and fades like a coal being blown on, that comes out at night in the drowned fire station; it is warm to the touch, even in this water.\n\nFound nowhere but the cesspit. Smoky and firm. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <label>ember binturong</label>
+    <description>A binturong, a bearcat, long and low and shaggy black, with a long gripping tail, tufted ears and long white whiskers, and the tips of its fur glowing orange in the dark like the coals in the station stove, that comes out at night in the drowned fire station; it is warm to the touch even in this water, and it smells, as binturongs do, of warm buttered popcorn. Hold out your hands to it as the watch held theirs to the stove on cold nights and it glows up for you. Its bite scalds.\n\nFound nowhere but the cesspit. Rich and smoky; it smells of popcorn. Found nowhere but the drowned fire station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmberCuttle</texPath>
     </graphicData>
@@ -11829,8 +11829,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AlarmShark</defName>
-    <label>alarm shark</label>
-    <description>A fire-engine-red shark with a cream belly and brass-tipped fins, that hunts the drowned fire station at night, and when it turns on something a bell rings somewhere in the station, very loud.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <label>alarm terror bird</label>
+    <description>A terror bird, a great flightless hunting bird of the old world, taller than a man, with tiny wings, long running legs (stubs here, though fast), a mane of grey feathers and a huge hooked beak the red of a fire engine, that hunts the drowned fire station at night and runs down what it hunts: and the first time in a dive that it goes for a diver it brushes the great alarm bell on the wall on the way, and the bell goes all through the station, and everything else hunting goes to it. What its beak takes hold of it does not let go.\n\nFound nowhere but the cesspit. Dark and strong. Found nowhere but the drowned fire station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AlarmShark</texPath>
     </graphicData>
@@ -11841,8 +11841,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EngineWhale</defName>
-    <label>engine whale</label>
-    <description>A vast whale, red as a fire engine, pale-bellied and spotted with brass, very rarely in the drowned fire station, which goes through the open doors as if called out, with a sound like a bell a long way off.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned fire station, very rarely, below the unbottom.</description>
+    <label>engine stegosaurus</label>
+    <description>A stegosaurus, a great beast of the old world long gone, as long as a fire engine, red as one and banded in green-gone brass, with a small head held low, two rows of tall plates up its back like the rungs of an engine's ladder and four spikes on its tail, very rarely in the drowned fire station, going out through it as an engine goes out to a call, a bell going somewhere among its plates; and the pages of the day book come loose and ride out in its wake.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned fire station, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EngineWhale</texPath>
     </graphicData>
@@ -24755,7 +24755,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitWading</defName>
     <label>wading</label>
-    <description>Somebody turned a hydrant crab on in the drowned fire station, and the floor here is flooded, and this one is wading through it, slow.</description>
+    <description>Somebody turned a hydrant barrel sponge on in the drowned fire station, and the floor here is flooded, and this one is wading through it, slow.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.75, 0.95)</defaultLabelColor>
     <isBad>true</isBad>
@@ -24775,8 +24775,8 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </HediffDef>
   <HediffDef>
     <defName>OS_PitHelmeted</defName>
-    <label>wearing a helmet jelly</label>
-    <description>A helmet jelly in the drowned fire station settled on this one's head like a fireman's brass helmet, and sits there. Brave as the watch. It will drift off in a while.</description>
+    <label>wearing a helmet hornbill</label>
+    <description>A helmet hornbill in the drowned fire station perched on this one's head, its casque on top like a fireman's brass helmet, and sits there. Brave as the watch. It will fly off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.7, 0.35)</defaultLabelColor>
     <isBad>false</isBad>
@@ -24802,7 +24802,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>part of the bucket chain</label>
-        <description>We stood in a line in the drowned fire station and passed a bucket snail down it, hand to hand, the way the watch passed the buckets. I could not tell you why. I felt part of something.</description>
+        <description>We stood in a line in the drowned fire station and passed a bucket quokka down it, hand to hand, and it smiled the whole way, the way the watch passed the buckets. I could not tell you why. I felt part of something.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -24814,7 +24814,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>warmed by an ember</label>
-        <description>I held my hands out to an ember cuttle in the drowned fire station, the way the watch held theirs out to the stove on cold nights, and it glowed up for me. Warm, down there.</description>
+        <description>I held my hands out to an ember binturong in the drowned fire station, the way the watch held theirs out to the stove on cold nights, and it glowed up for me. Warm, down there.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

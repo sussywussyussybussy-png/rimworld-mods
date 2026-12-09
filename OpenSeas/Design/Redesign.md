@@ -274,8 +274,15 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - shield bug (man-faced stink bug): likeness shield bug (waxworks)
 - Tasmanian devil (a thickset marsupial carnivore; the first marsupial): curtain Tasmanian devil (waxworks)
 - moa (a giant wingless bird): effigy moa (waxworks)
+- barrel sponge (a sponge; the glass sponge is the other, a different floor): hydrant barrel sponge (fire station)
+- hornbill (helmeted hornbill, a casqued bird): helmet hornbill (fire station)
+- quokka (a small wallaby): bucket quokka (fire station)
+- cobra (spitting cobra, hooded; the tumble sea snake is the other snake): hose spitting cobra (fire station)
+- binturong (a bearcat, a viverrid): ember binturong (fire station)
+- terror bird (a flightless predatory bird): alarm terror bird (fire station)
+- stegosaurus (a plated dinosaur): engine stegosaurus (fire station)
 
-Fresh kinds still to use (each once to begin with): sea pen (used), sponge, anemone,
+Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
 crab (as a kind, not a crab), coconut crab, decorator crab, barnacle, 
 hagfish, sturgeon, 
@@ -330,7 +337,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned telephone exchange** (redesign 29, 9 Dec): jack woodpecker (Alarm), cord velvet worm (Grip), bakelite jerboa (Shy), dial kinkajou (Curious), lamp nightjar (Dazzle), party-line serval (hunter, Leech), trunk-call macrauchenia (rare).
 - [x] **the drowned printing works** (redesign 30, 9 Dec): type packrat (Brood), ink skunk (Ink), galley Surinam toad (ShellUp), press gibbon (Mend), proof leaf insect (Shed), guillotine falcon (hunter, Grip), broadsheet quetzalcoatlus (rare).
 - [x] **the drowned waxworks** (redesign 31, 9 Dec): wick candlefish (Dazzle), drip mealybug (Shy), seal hyrax (Curious), mould house martin (Alarm), likeness shield bug (Venom), curtain Tasmanian devil (hunter, Leech), effigy moa (rare).
-- [ ] **the drowned fire station** (FireStation): HydrantCrab (hydrant crab), HelmetJelly (helmet jelly), BucketSnail (bucket snail), HoseSquid (hose squid), EmberCuttle (ember cuttle), AlarmShark (alarm shark), EngineWhale (engine whale)
+- [x] **the drowned fire station** (redesign 32, 9 Dec): hydrant barrel sponge (Spines), helmet hornbill (Alarm), bucket quokka (Curious), hose spitting cobra (Venom), ember binturong (Scald), alarm terror bird (hunter, Grip), engine stegosaurus (rare).
 - [ ] **the drowned pawnshop** (Pawnshop): TicketCrab (ticket crab), LedgerSnail (ledger snail), ThreeBallJelly (three-ball jelly), GrilleEel (grille eel), TallowCuttle (tallow cuttle), BrokerShark (broker shark), PledgeWhale (pledge whale)
 - [ ] **the drowned bowling alley** (Lanes): TenpinCrab (tenpin crab), BallSnail (ball snail), ShoeJelly (shoe jelly), GutterEel (gutter eel), ScoreCuttle (score cuttle), StrikeShark (strike shark), PerfectGameWhale (perfect-game whale)
 - [ ] **the drowned cottage hospital** (Hospital): BedpanCrab (bedpan crab), ThermometerSnail (thermometer snail), BandageJelly (bandage jelly), DripEel (drip eel), StarchCuttle (starch cuttle), NightSisterShark (night-sister shark), LinenWhale (linen whale)
