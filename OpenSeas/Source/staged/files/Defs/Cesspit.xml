@@ -10834,7 +10834,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WeddingCakeWhale</defName>
     <label>wedding cake whale</label>
-    <description>A vast white whale, iced all over, it seems, white and smooth with a little pink here and there like sugar roses, that very rarely comes into the drowned bakery and lies along the counter as if it were waiting to be cut.\n\nFound nowhere but the cesspit. Rich and sweet; tastes of a celebration. Found nowhere but the drowned bakery, very rarely, below the unbottom.</description>
+    <description>A vast white whale, iced all over, it seems, white and smooth with a little pink here and there like sugar roses, that very rarely comes into the drowned bakery and lies along the counter as if it were waiting to be cut. It is: two divers at it together, hands on the one knife, may cut it once a dive, and the icing closes over the cut behind them.\n\nFound nowhere but the cesspit. Rich and sweet; tastes of a celebration. Found nowhere but the drowned bakery, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeddingCakeWhale</texPath>
     </graphicData>
@@ -17046,4 +17046,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Bakery</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 833: cutting the wedding cake whale in the drowned bakery (PitBakery) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitWeddingCakeSlice</defName>
+    <label>slice of wedding cake</label>
+    <description>A slice of white wedding cake on a little paper doily, three tiers of sponge and jam and cream under a thick white icing with a pink sugar rose on top, cut from the wedding cake whale in the drowned bakery by two divers with their hands on the one knife. It is very sweet and very rich, and it tastes a little of the sea, and of a celebration nobody remembers whose it was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWeddingCakeSlice</texPath>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.2</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Nutrition>0.15</Nutrition>
+      <Mass>0.1</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CutTheCake</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cut the cake</label>
+        <description>The wedding cake whale in the drowned bakery was waiting to be cut, and it took two, and I was one of them. Our hands on the one knife. I don't know whose wedding it was. It felt like it was a little bit ours.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>cut the cake together</label>
+        <description>We cut the wedding cake whale in the drowned bakery together, the two of us, my hand over theirs on the knife, and the crabs threw flour like confetti. It was ours. It was always going to be ours.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CakeWithMe</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>cut the cake with me</label>
+        <baseOpinionOffset>12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

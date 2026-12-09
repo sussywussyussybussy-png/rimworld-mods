@@ -14,6 +14,12 @@
 //  - BREAD AT THE BAR (round 832). A loaf from the drowned oven or a bread roll within a sushi bar's stock radius
 //    puts a side of bread on every plate: BreadStars, and BreadPerLoaf more for every loaf the colony has tasted, at
 //    most BreadMax; the review names the loaf (one the colony has tasted). PitBakery.Bread, ErrorOnce 81224177.
+//  - CUTTING THE CAKE (round 833). The wedding cake whale lies along the counter waiting to be cut, and it takes two.
+//    Once a dive (cakeCut), when two divers are both within CakeReach of it, they cut it together: a slice each
+//    (OS_PitWeddingCakeSlice, a sweet, new art), and the icing closes over the cut behind them. Each thinks the better of
+//    the other (OS_PitThought_CakeWithMe, an opinion memory, +12 for 20 days), and both are pleased: OS_PitThought_CutTheCake
+//    stage 0 (+4), or stage 1 (+8) if they are already lovers, engaged or married. Among several divers at the whale,
+//    a couple is chosen first. A lone diver at the whale only hears it waiting.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +36,8 @@ namespace OpenSeas
         public const int OvenLooks = 2, Dozen = 13;
         public const string RollDef = "OS_PitBakersRoll";
         public const float BreadStars = 0.04f, BreadPerLoaf = 0.003f, BreadMax = 0.1f;
+        public const string SliceDef = "OS_PitWeddingCakeSlice";
+        public const float CakeReach = 3f;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -60,6 +68,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.cakeCut) Cake(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
@@ -127,6 +136,49 @@ namespace OpenSeas
                 }
             }
             return 0f;
+        }
+
+        // ---------------------------------------------------------------- cutting the cake (round 833)
+        static void Cake(Map map, PitMapMemory mem)
+        {
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            for (int w = 0; w < whales.Count; w++)
+            {
+                Pawn whale = whales[w];
+                var at = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && p.Position.InHorDistOf(whale.Position, CakeReach)) at.Add(p);
+                if (at.Count == 0) continue;
+                if (at.Count == 1) { if (Rand.Chance(0.25f)) MoteMaker.ThrowText(whale.DrawPos, map, "*waiting for two*", 3f); continue; }
+                Pawn a = at[0], b = at[1];
+                bool couple = false;
+                for (int i = 0; i < at.Count && !couple; i++)
+                    for (int j = i + 1; j < at.Count; j++)
+                        if (LovePartnerRelationUtility.LovePartnerRelationExists(at[i], at[j])) { a = at[i]; b = at[j]; couple = true; break; }
+                mem.cakeCut = true;
+                CutTheCake(a, b, whale, map, couple);
+                return;
+            }
+        }
+
+        static void CutTheCake(Pawn a, Pawn b, Pawn whale, Map map, bool couple)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SliceDef);
+            Pawn[] two = { a, b };
+            for (int i = 0; i < 2; i++)
+            {
+                Pawn p = two[i], other = two[1 - i];
+                if (sd != null)
+                {
+                    Thing t = ThingMaker.MakeThing(sd);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                PitThoughts.Give(p, "OS_PitThought_CutTheCake", couple ? 1 : 0);
+                ThoughtDef od = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_CakeWithMe");
+                if (od != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(od, other);
+            }
+            MoteMaker.ThrowText(whale.DrawPos, map, "*the cake is cut*", 5f);
+            Messages.Message(a.LabelShort + " and " + b.LabelShort + " stood together at the wedding cake whale where it lay along the counter of the drowned bakery, white and iced and waiting, and found a knife there that had been waiting too, and put their hands on it together, one over the other, and cut. The whale did not mind. It seemed to have been waiting a long time for exactly this. They each took a slice, and the icing closed over the cut behind them." + (couple ? " Somewhere in the dark of the bakery, something that might have been a crab threw flour like confetti." : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a baker's dozen (round 831)
