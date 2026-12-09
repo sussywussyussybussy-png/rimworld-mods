@@ -11683,6 +11683,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WickCrab</defName>
+    <label>wick crab</label>
+    <description>A small cream-coloured crab with a smooth waxy shell, like a candle-end with legs, that walks the gallery of the drowned waxworks by day and smells, faintly, of a candle just blown out.\n\nFound nowhere but the cesspit. Sweet; the shell melts a little in the pan. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WickCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DripJelly</defName>
+    <label>drip jelly</label>
+    <description>A pale, creamy jelly shaped like a drop of candle wax, with short stiff tentacles like drips that have set, that hangs among the figures of the drowned waxworks by day and very slowly runs.\n\nFound nowhere but the cesspit. Light and smooth. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DripJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SealSnail</defName>
+    <label>seal snail</label>
+    <description>A snail with a shell as round and red and shiny as a blob of sealing wax, pressed with a faint crest, that creeps along the velvet ropes of the drowned waxworks by day.\n\nFound nowhere but the cesspit. Tender, with a faint smell of candles. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SealSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MouldSquid</defName>
+    <label>mould squid</label>
+    <description>A plaster-white squid, chalky to the touch, that comes out at night in the drowned waxworks and wraps its arms round things as if to take a cast of them, and lets go, and leaves the shape behind in the water for a moment.\n\nFound nowhere but the cesspit. Firm and very white. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MouldSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LikenessCuttle</defName>
+    <label>likeness cuttle</label>
+    <description>A cuttlefish the warm pink of a wax face, faintly banded, that comes out at night in the drowned waxworks, and if it looks at you long enough its skin begins, very slowly, to take on your face.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LikenessCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CurtainShark</defName>
+    <label>curtain shark</label>
+    <description>A shark the deep red of a velvet curtain, with a pale belly and fin tips like gold fringe, that hunts the drowned waxworks at night from behind the curtain of the chamber of horrors.\n\nFound nowhere but the cesspit. Rich and dark; it keeps well. Found nowhere but the drowned waxworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurtainShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EffigyWhale</defName>
+    <label>effigy whale</label>
+    <description>A vast whale the ivory of old wax, pale-bellied and freckled pink, very rarely in the drowned waxworks, which goes by so slowly and so still that it looks as if somebody had made it.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned waxworks, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EffigyWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -19990,6 +20074,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 940: the drowned waxworks (PitWaxworks) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaxFigure</defName>
+    <label>drowned wax figure</label>
+    <description>A wax figure on a low plinth behind a velvet rope, dressed in the clothes of somebody who was famous once, in the town, for something; its face has gone soft in the water and run a little, and its glass eyes look at nothing. There is a card at its feet with a name on it, faded almost white.\n\nA diver who stands in front of it a while can make out the name, and who they were. A different figure for every diver; the colony remembers every one it has named.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaxFigure</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Named</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>named a wax figure</label>
+        <description>I read the card at the feet of a wax figure in the drowned waxworks, faded almost white, and made out who they were. Nobody had remembered them for a long time. I do now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Waxworks</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitWaxworksCarpet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_WaxFigure</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Waxworks</defName>
+    <label>the drowned waxworks</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Waxworks</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 930: the drowned printing works (PitPrinter) -->
   <!-- round 939: a little hand press from the drowned printing works, given at the last edition (PitPrinter, Building_PitHomePress); not built, only given -->
   <ThingDef ParentName="BuildingBase">
