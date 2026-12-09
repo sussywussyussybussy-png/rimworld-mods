@@ -10634,7 +10634,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SilverScreenWhale</defName>
     <label>silver screen whale</label>
-    <description>A vast pale whale, silver-white all over and flecked with grey like film grain, that very rarely comes into the drowned cinema and hangs in front of the screen, and the film plays on its side instead, larger than life.\n\nFound nowhere but the cesspit. Rich and silvery; tastes of the pictures. Found nowhere but the drowned cinema, very rarely, below the unbottom.</description>
+    <description>A vast pale whale, silver-white all over and flecked with grey like film grain, that very rarely comes into the drowned cinema and hangs in front of the screen, and the film plays on its side instead, larger than life. Stand where it can see you and it will turn and show you three of them.\n\nFound nowhere but the cesspit. Rich and silvery; tastes of the pictures. Found nowhere but the drowned cinema, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SilverScreenWhale</texPath>
     </graphicData>
@@ -16214,6 +16214,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LargerThanLife</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>larger than life</label>
+        <description>A whale the size of a house turned onto its side in front of me in the drowned cinema, and the films played on it, three of them, one after another, so big I could see the grain. I'll never see a film that size again. I'll never see those films again either.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_LateShow</defName>
     <durationDays>1</durationDays>

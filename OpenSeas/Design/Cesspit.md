@@ -173,7 +173,8 @@ What it means for the build:
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
-    anyone in their seat; still to come: the silver screen whale), and after it **the drowned toyshop** (820:
+    anyone in their seat; 815 the silver screen whale shows three films on its side; still to come: popcorn, a reel
+    to take home, and the finale, every film seen), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
 
@@ -849,6 +850,9 @@ What it means for the build:
 - The silver screen whale lies on its side and the film plays on its flank; watching it counts every film it shows as seen.
 - A film reel to take home from the projection room, for a projector at home in the finale.
 - Popcorn crabs: a diver who sits beside one in the dark gets a handful of popcorn, and the crab gets cross.
+- Popcorn crabs: a diver who sits beside one in the dark gets a handful of popcorn, and the crab gets cross.
+- A film reel to take home from the projection room, for a projector at home in the finale.
+- The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
 
 ## Done
 
@@ -2338,3 +2342,8 @@ The diver gets "changed the reel" (OS_PitThought_ChangedTheReel, +2, two days) a
 The late show (PitCinema.LateShow): at eleven at night, once a dive, the lights go down and a new film goes up for three hours (7500 ticks), one the colony has not seen if any, and every diver may sit and watch again.
 While the late show runs, a late show shark never starts after a diver within 1.5 cells of a row of seats (PitCinema.InTheirSeat, a per-pair skip in PitHunt); anyone out of their seat is fair game. Divers already in their seats when it starts get "the late show" (OS_PitThought_LateShow, +3). The warning is a small threat when late show sharks are on the layer.
 Memory: mem.lateShow, lateShowUntil. Also tidied the per-pair skip comments in PitHunt, which had slid onto one line.
+
+### Round 815, larger than life
+Larger than life (PitCinema.LargerThanLife): while the silver screen whale lives on the layer, a diver within 6 cells of it and in its line of sight, once a dive each, watches the films that play on its flank.
+Three films play one after another, the ones the colony has not seen first, and every one counts as seen in PitLog.filmsSeen. This is the quickest way through the sixteen films.
+Joy (half again a seat's worth) and "larger than life" (OS_PitThought_LargerThanLife, +4, three days). The whale's description says to stand where it can see you. Memory: mem.whaleWatched.

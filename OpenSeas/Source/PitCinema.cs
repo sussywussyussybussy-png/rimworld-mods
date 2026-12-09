@@ -25,6 +25,10 @@
 //    new film goes up (one the colony has not seen if any) and every diver may watch again. While it runs, a late show
 //    shark never starts after a diver within Reach of a row of seats (PitCinema.InTheirSeat, in PitHunt) - it is the
 //    ones out of their seats it takes. A diver in a seat when it starts has OS_PitThought_LateShow (+3).
+//  - LARGER THAN LIFE (round 815). While the silver screen whale lives on the layer, a diver within WhaleReach of it, in
+//    its line of sight, once a dive each (whaleWatched), watches the films that play on its flank: WhaleFilms of them one
+//    after another, the ones the colony has not seen first, every one counted as seen (PitLog.filmsSeen). Joy, and
+//    OS_PitThought_LargerThanLife (+4).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -46,6 +50,8 @@ namespace OpenSeas
         public const float ReelReach = 1.5f, ReelXp = 300f;
         public const string SharkDef = "Fish_Pit_LateShowShark";
         public const int LateShowHour = 23, LateShowTicks = 7500;
+        public const float WhaleReach = 6f;
+        public const int WhaleFilms = 3;
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -85,6 +91,7 @@ namespace OpenSeas
             Interval_(map, mem);
             ChangeTheReel(map, mem);
             LateShow(map, mem, seats);
+            LargerThanLife(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -123,6 +130,44 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- larger than life (round 815)
+        static void LargerThanLife(Map map, PitMapMemory mem)
+        {
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (whales.Count == 0) return;
+            PitLog log = PitLog.Get;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.whaleWatched.Contains(p.thingIDNumber)) continue;
+                Pawn w = null;
+                for (int i = 0; i < whales.Count; i++)
+                    if (whales[i].Position.InHorDistOf(p.Position, WhaleReach) && GenSight.LineOfSight(p.Position, whales[i].Position, map)) { w = whales[i]; break; }
+                if (w == null) continue;
+                mem.whaleWatched.Add(p.thingIDNumber);
+                var order = new List<int>();
+                var seen = new List<int>();
+                for (int i = 0; i < Films.Length; i++) { if (log == null || !log.filmsSeen.Contains(Title(i))) order.Add(i); else seen.Add(i); }
+                order.Shuffle(); seen.Shuffle();
+                order.AddRange(seen);
+                var titles = new List<string>();
+                int fresh = 0;
+                for (int k = 0; k < WhaleFilms && k < order.Count; k++)
+                {
+                    string t = Title(order[k]);
+                    titles.Add("\"" + t + "\"");
+                    if (log != null && !log.filmsSeen.Contains(t)) { log.filmsSeen.Add(t); fresh++; }
+                }
+                if (p.needs != null && p.needs.joy != null)
+                {
+                    JoyKindDef jk = DefDatabase<JoyKindDef>.GetNamedSilentFail("Television");
+                    p.needs.joy.GainJoy(FilmJoy * 1.5f, jk ?? JoyKindDefOf.Meditative);
+                }
+                PitThoughts.Give(p, "OS_PitThought_LargerThanLife");
+                MoteMaker.ThrowText(w.DrawPos, map, "*flicker*", 4f);
+                Messages.Message("The silver screen whale hung in the dark of the drowned cinema in front of " + p.LabelShort + " and turned onto its side, slowly, and the projector's beam fell on its great pale flank, and the films played on it, larger than life, one after another: " + string.Join(", ", titles.ToArray()) + ". Nobody made any of them." + (fresh > 0 && log != null ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the late show (round 814)
