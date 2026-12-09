@@ -4656,3 +4656,13 @@ current, a keel bittern that freezes dead straight with its bill to the sky and 
 bagworms hanging true on their silk in heavy grey cases, an adze wolverine that takes shavings off a diver with its claws
 (the hunter), and, very rarely, a figurehead thylacoleo, a marsupial lion navy and gilt like a ship's carved lion, going
 down the slip. Every feature works as before; the defNames stay. Ways: Brood, Grip, Dazzle, Shy, ShellUp, Leech.
+
+### Redesign 40 (9 Dec), the drowned watermill made over
+
+The watermill's crab, snail, jelly, eel, cuttle, shark and whale are now millstone harvest mice that run round in the eye
+of the runner stone like a treadmill and turn it, sack aardvarks asleep against the wall so like sacks that a diver goes
+to lift one (and finds the COLLECTED tag on its bristles), flocks of chaff queleas that go up like chaff and lose the
+hunters, a millrace pronghorn that runs the dry race and carries a diver along, hopper flying foxes hanging wrapped in
+their wings over a diver and trickling sweet mash, a sluice wels catfish whose mouth opens like a sluice gate (the
+hunter), and, very rarely, a waterwheel arsinoitherium that rolls past and sets the dry wheel turning. Every feature
+works as before; the defNames stay. Ways: Brood, Shy, Ink, Dazzle, Mend, Grip.

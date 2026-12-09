@@ -326,6 +326,13 @@ namespace OpenSeas
             { "Fish_Pit_KeelEel", Shy },                     // a bittern slips away into the dark
             { "Fish_Pit_PlumbLineCuttle", ShellUp },         // a bagworm shuts its case
             { "Fish_Pit_AdzeShark", Leech },                 // a wolverine's bite tears and drains
+            // the drowned watermill (redesign 40)
+            { "Fish_Pit_MillstoneCrab", Brood },             // there are always more harvest mice in the meal
+            { "Fish_Pit_SackSnail", Shy },                   // an aardvark trundles off into the dark
+            { "Fish_Pit_ChaffJelly", Ink },                  // a quelea flock bursts up in your face and is gone
+            { "Fish_Pit_MillraceEel", Dazzle },              // a pronghorn flares its white rump
+            { "Fish_Pit_HopperCuttle", Mend },               // a flying fox licks its hurts clean
+            { "Fish_Pit_SluiceShark", Grip },                // a catfish holds what it gets
         };
 
         public static int Of(Thing t)

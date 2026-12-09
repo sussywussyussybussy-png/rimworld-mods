@@ -2,48 +2,50 @@
 // any more: its wheel still turning slowly in the dark on no water at all, a dry millrace, a pair of millstones on the
 // stone floor with a hopper over them (OS_PitFeature_Millstones), a sack hoist, worn flagstones white with old meal
 // (OS_PitMillFlagstones), and stacked against the wall sixteen sacks of grain brought in to be ground and never
-// collected, each with a name on its tag. By day millstone crabs, sack snails and chaff jellies; at night millrace
-// eels, hopper cuttles, and the sluice shark, which hunts. Very rarely the waterwheel whale.
+// collected, each with a name on its tag. By day millstone harvest mice, sack aardvarks and chaff queleas; at
+// night millrace pronghorns, hopper flying foxes, and the sluice wels catfish, which hunts. Very rarely the waterwheel
+// arsinoitherium.
+// Redesign 40 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A SACK GROUND (round 1030). A diver who stands at the millstones (within Reach) GrindLooks looks, once a dive each
 //    (groundBy), reads the tag on one of Sacks, one the colony has not ground yet if any (PitLog.sacksGround), tips it
 //    into the hopper and grinds it at last, for whoever brought it in. GrindJoy recreation and OS_PitThought_Ground (+3).
 //    The first sack the colony ever grinds, the dry wheel outside turns over once with a sound like water.
 //    ErrorOnce 81224293 (the tick hook in PitHunt).
-//  - In the chaff (round 1031). Anything hunting that comes within ChaffReach of a chaff jelly, once a dive each hunter,
-//    bursts it: the jelly comes apart like chaff thrown up off a winnowing floor, gold and everywhere, and the hunter
+//  - In the chaff (round 1031). Anything hunting that comes within ChaffReach of a chaff quelea, once a dive each hunter,
+//    goes through the flock: it goes up like chaff thrown up off a winnowing floor, gold and everywhere, and the hunter
 //    loses whoever it was after (RecoverFromState) and cannot start on anyone again for ChaffHold ticks (chaffUntil;
-//    InTheChaff, a per-hunter skip in PitHunt). The jelly comes back together after. The first of a dive gets a message
+//    InTheChaff, a per-hunter skip in PitHunt). The flock settles again after. The first of a dive gets a message
 //    (chaffShown). ErrorOnce 81224294.
-//  - With the race (round 1032). A millrace eel within RaceReach of a standing diver, once a dive each diver (racedBy),
+//  - With the race (round 1032). A millrace pronghorn within RaceReach of a standing diver, once a dive each diver (racedBy),
 //    turns and runs the length of the dry millrace beside them as if the water were still in it, and the diver goes
 //    with it, carried along the way a leaf is in a race: OS_PitInTheRace for a while (moving quicker). Not a jump, like
 //    the boatyard's canvas sailfish, but a pace kept up. ErrorOnce 81224295.
-//  - The crab turns the stone (round 1033). A diver who has ground their sack this dive and is still at the millstones
-//    (within Reach) with a millstone crab within CrabReach, once a dive each (crabTurned), finds the crab has got its
-//    claws under the runner stone's edge and is turning it, round and round, the way it grinds everything it finds: so
+//  - The mouse turns the stone (round 1033). A diver who has ground their sack this dive and is still at the millstones
+//    (within Reach) with a millstone harvest mouse within CrabReach, once a dive each (crabTurned), finds the mouse has got
+//    into the eye of the runner stone and is running round in it, turning it, round and round, the way it grinds everything it finds: so
 //    they tip in a second sack, and it counts like the first (PitLog.sacksGround). Not teeth (the chemist's pestle
-//    kiwi) and not a bad memory (its cough-drop dormouse): the crab only helps with the work. No new ErrorOnce.
-//  - A trickle (round 1034). A hopper cuttle within HopperReach of a standing diver, once a dive each diver
+//    kiwi) and not a bad memory (its cough-drop dormouse): the mouse only helps with the work. No new ErrorOnce.
+//  - A trickle (round 1034). A hopper flying fox within HopperReach of a standing diver, once a dive each diver
 //    (trickledBy), hangs over them the way it hangs over the stones and lets what it holds trickle out of it, a little
 //    meal at a time, steady as a hopper feeding a millstone: OS_PitTrickleFed for a while (hunger falls at less than
 //    half the rate). ErrorOnce 81224296.
-//  - The sluice (round 1035, a danger with a catch). A hunting sluice shark, every SluiceCool ticks each, opens its
+//  - The sluice (round 1035, a danger with a catch). A hunting sluice wels catfish, every SluiceCool ticks each, opens its
 //    mouth like a sluice gate on a standing diver it can see between SluiceMin and SluicePull cells off, and everything
 //    near it goes in like water through a sluice: the diver is dragged in to SluiceTo cells from it. Unless they are in
-//    the race (OS_PitInTheRace, from a millrace eel, round 1032): then they swim against it and stay where they were.
+//    the race (OS_PitInTheRace, from a millrace pronghorn, round 1032): then they swim against it and stay where they were.
 //    sluicedAt. ErrorOnce 81224297.
 //  - The miller's dinner hour (round 1036). At DinnerHour, once a dive (millDinner), if any diver is within DinnerReach
 //    of the millstones, the stones stop, and every diver there sits down on a sack to bread and cheese the miller left
 //    in a cloth: DinnerFood food, DinnerRest rest, and OS_PitThought_MillDinner (+3). One diver is enough, unlike the
-//    boatyard's launching party. For the hour, the sluice is shut: every sluice shark on the layer counts as having just
+//    boatyard's launching party. For the hour, the sluice is shut: every sluice wels catfish on the layer counts as having just
 //    opened (sluicedAt), so none can pull for SluiceCool. No new ErrorOnce.
-//  - The waterwheel whale (round 1037). The first time in a dive a standing diver comes within WhaleReach of it, it
-//    rolls over and over past the dry wheel, and the wheel catches from it and turns as if the river were back, and the
+//  - The waterwheel arsinoitherium (round 1037). The first time in a dive a standing diver comes within WhaleReach of it, it
+//    rolls over and over past the dry wheel, as a rhinoceros rolls in a wallow, and the wheel catches from it and turns as if the river were back, and the
 //    whole mill runs (wheelSeen). Every diver on the layer tips a sack into the hopper and grinds it: a fresh sack for
 //    the log where one is left, recreation, OS_PitThought_Ground, and they count as having ground one (groundBy). Every
-//    sluice shark on the layer shuts its mouth and stops hunting (RecoverFromState). One message. ErrorOnce 81224298.
-//  - Collected after all (round 1038). By day a diver who comes within SnailReach of a sack snail, once a dive each
-//    (taggedBy), goes to lift what they take for a sack and finds a snail, with an old paper tag stuck fast to its shell
+//    sluice wels catfish on the layer shuts its mouth and stops hunting (RecoverFromState). One message. ErrorOnce 81224298.
+//  - Collected after all (round 1038). By day a diver who comes within SnailReach of a sack aardvark, once a dive each
+//    (taggedBy), goes to lift what they take for a sack and finds an aardvark, with an old paper tag stuck fast to its bristles
 //    and COLLECTED written across it in the miller's hand: one of Sacks the colony has not ground yet, fetched home
 //    after all, long ago, and the tag left behind. It counts for the log like a sack ground (PitLog.sacksGround), and the
 //    diver has OS_PitThought_Collected (+2). If every sack is in the log already, the tag is one they know. No new
@@ -168,10 +170,10 @@ namespace OpenSeas
             for (int k = 0; k < sharks.Count; k++) mem.sluicedAt[sharks[k].thingIDNumber] = now;
             Thing at = Near(stones, guests[0].Position, DinnerReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the stones stop*", 5f);
-            Messages.Message("One o'clock at the drowned watermill, the miller's dinner hour, and the stones slowed and stopped. " + names.ToCommaList(true) + (guests.Count == 1 ? " was" : " were") + " by them, and on a sack by the hopper there was a cloth with bread and cheese in it, and an onion, left out for whoever was working, so they sat down on the sacks and had their dinner. And for the hour, the sluice was shut: no sluice shark can pull anyone in until it has gone round again.", new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("One o'clock at the drowned watermill, the miller's dinner hour, and the stones slowed and stopped. " + names.ToCommaList(true) + (guests.Count == 1 ? " was" : " were") + " by them, and on a sack by the hopper there was a cloth with bread and cheese in it, and an onion, left out for whoever was working, so they sat down on the sacks and had their dinner. And for the hour, the sluice was shut: no sluice wels catfish can pull anyone in until it has gone round again.", new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // ---------------------------------------------------------------- the crab turns the stone (round 1033)
+        // ---------------------------------------------------------------- the mouse turns the stone (round 1033)
         static void CrabTurns(Map map, PitMapMemory mem, List<Thing> stones)
         {
             List<Pawn> crabs = null;
@@ -186,7 +188,7 @@ namespace OpenSeas
                 if (c == null) continue;
                 mem.crabTurned.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
-                Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
+                Grind(p, t, map, "A millstone harvest mouse had got into the eye of the runner stone and was running round in it like a treadmill, turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
             }
         }
 
@@ -224,7 +226,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the wheel stops*", 6f);
-            Find.LetterStack.ReceiveLetter("The last sack", col + " has ground every sack against the wall of the drowned watermill now, from the Ashby farm's winter bread to the Morrows' wedding cake and the miller's own, that was always last, and every one of them has gone down warm into the trough for whoever brought it in.\n\nAll but one: the last sack, brought in on the night the water came, with its tag run and the sack still warm. When " + names.ToCommaList(true) + " came down, it was not against the wall. Somebody, nobody, had ground it in the night, and on the bed stone, on a floury cloth, there was a loaf, new and brown and too hot to hold, as if the miller had been in to bake before anyone was up.\n\nThey broke it between them and ate it, there on the sacks. The sluice shark lay along the dry race with its mouth shut and did not hunt anyone. The millstone crabs sat still. And the wheel outside turned over once more, all the way round, with a sound like a river, and stopped, and did not turn again. From the hopper hung a corn dolly, plaited from the straw of the last sack and tied with a red thread, and " + by.LabelShort + " took it down.\n\nAt home, every day at one o'clock, it rustles, as if the stones had stopped for dinner.\n\nThe mill is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last sack", col + " has ground every sack against the wall of the drowned watermill now, from the Ashby farm's winter bread to the Morrows' wedding cake and the miller's own, that was always last, and every one of them has gone down warm into the trough for whoever brought it in.\n\nAll but one: the last sack, brought in on the night the water came, with its tag run and the sack still warm. When " + names.ToCommaList(true) + " came down, it was not against the wall. Somebody, nobody, had ground it in the night, and on the bed stone, on a floury cloth, there was a loaf, new and brown and too hot to hold, as if the miller had been in to bake before anyone was up.\n\nThey broke it between them and ate it, there on the sacks. The sluice wels catfish lay along the dry race with its mouth shut and its barbels still, and did not hunt anyone. The millstone harvest mice sat still. And the wheel outside turned over once more, all the way round, with a sound like a river, and stopped, and did not turn again. From the hopper hung a corn dolly, plaited from the straw of the last sack and tied with a red thread, and " + by.LabelShort + " took it down.\n\nAt home, every day at one o'clock, it rustles, as if the stones had stopped for dinner.\n\nThe mill is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -254,11 +256,11 @@ namespace OpenSeas
                 if (isNew) log.sacksGround.Add(Whose(k));
                 PitThoughts.Give(p, "OS_PitThought_Collected");
                 MoteMaker.ThrowText(c.DrawPos, map, "*COLLECTED*", 4f);
-                Messages.Message(p.LabelShort + " bent to lift what they took for a sack against the wall of the drowned watermill, and it was a sack snail, and stuck fast to its shell was an old paper tag: " + Whose(k) + ", for " + ForWhat(k) + ", and across it in the miller's hand, COLLECTED. Fetched home after all, long ago, and only the tag left behind." + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : " The colony knew that one already."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " bent to lift what they took for a sack against the wall of the drowned watermill, and it was a sack aardvark, curled up asleep, and stuck fast to its bristles was an old paper tag: " + Whose(k) + ", for " + ForWhat(k) + ", and across it in the miller's hand, COLLECTED. Fetched home after all, long ago, and only the tag left behind." + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : " The colony knew that one already."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // ---------------------------------------------------------------- the waterwheel whale (round 1037)
+        // ---------------------------------------------------------------- the waterwheel arsinoitherium (round 1037)
         static void Wheel(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -288,7 +290,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*shuts its mouth*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the wheel turns*", 6f);
-                Messages.Message("The waterwheel whale came rolling past the drowned watermill, over and over, vast and dark as wet oak, and the dry wheel caught from it and began to turn, faster and faster, as if the river had come back, and the whole mill ran: the stones, the hoist, the shaking hopper. Everyone down there tipped a sack in while it lasted. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : "") + (shut > 0 ? " And the sluice shark shut its mouth like a gate coming down, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The waterwheel arsinoitherium came rolling past the drowned watermill, over and over, vast and dark as wet oak, its two great horns going round like paddles, and the dry wheel caught from it and began to turn, faster and faster, as if the river had come back, and the whole mill ran: the stones, the hoist, the shaking hopper. Everyone down there tipped a sack in while it lasted. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : "") + (shut > 0 ? " And the sluice wels catfish shut its mouth like a gate coming down, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -318,7 +320,7 @@ namespace OpenSeas
                 if (race != null && d.health != null && d.health.hediffSet.HasHediff(race))
                 {
                     MoteMaker.ThrowText(d.DrawPos, map, "*against the current*", 4f);
-                    Messages.Message("The sluice shark opened its mouth on " + d.LabelShort + " in the drowned watermill like a sluice gate going up, and everything near it went in like water, but " + d.LabelShort + " was still in the race from a millrace eel and swam against it, and stayed where they were.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The sluice wels catfish opened its mouth on " + d.LabelShort + " in the drowned watermill like a sluice gate going up, and everything near it went in like water, but " + d.LabelShort + " was still in the race from a millrace pronghorn and swam against it, and stayed where they were.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 try
@@ -332,7 +334,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Sluice: " + e, 81224297); } catch { } }
                 MoteMaker.ThrowText(d.DrawPos, map, "*pulled in*", 5f);
-                Messages.Message("The sluice shark opened its mouth on " + d.LabelShort + " in the drowned watermill like a sluice gate going up, and everything near it went in like water through a sluice, and " + d.LabelShort + " with it, dragged right up to its jaws. Get them out of there. (A diver carried along by a millrace eel can swim against it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The sluice wels catfish opened its mouth on " + d.LabelShort + " in the drowned watermill like a sluice gate going up, and everything near it went in like water through a sluice, and " + d.LabelShort + " with it, dragged right up to its jaws. Get them out of there. (A diver carried along by a millrace pronghorn can swim against it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 
@@ -353,7 +355,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Trickle: " + e, 81224296); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*a trickle of meal*", 4f);
-                Messages.Message("A hopper cuttle hung over " + p.LabelShort + " in the dark of the drowned watermill the way it hangs over the millstones, and let what it held trickle out of it, a little warm meal at a time, steady as a hopper feeding a stone. " + p.LabelShort + " will not get hungry for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A hopper flying fox hung over " + p.LabelShort + " in the dark of the drowned watermill, wrapped in its wings, the way it hangs over the millstones, and let what it held trickle out of it, a little sweet mash at a time, steady as a hopper feeding a stone. " + p.LabelShort + " will not get hungry for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -374,7 +376,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Race: " + e, 81224295); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*rushing*", 4f);
-                Messages.Message("A millrace eel turned beside " + p.LabelShort + " in the dark of the drowned watermill and ran off down the dry millrace as if the water were still in it, and " + p.LabelShort + " found themselves going with it, carried along like a leaf in the race. They will keep the pace up for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A millrace pronghorn wheeled beside " + p.LabelShort + " in the dark of the drowned watermill and ran off down the dry millrace as if the water were still in it, and " + p.LabelShort + " found themselves going with it, carried along like a leaf in the race. They will keep the pace up for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -400,7 +402,7 @@ namespace OpenSeas
                 if (!mem.chaffShown)
                 {
                     mem.chaffShown = true;
-                    Messages.Message("The " + h.LabelShort + " went through a chaff jelly in the drowned watermill, and the jelly came apart all round it like chaff thrown up off a winnowing floor, gold and everywhere, and when it settled the " + h.LabelShort + " had lost whoever it was after, and was turning round and round in it. It will be a while before it starts on anyone again.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("The " + h.LabelShort + " went through a flock of chaff queleas in the drowned watermill, and they went up all round it like chaff thrown up off a winnowing floor, gold and everywhere, and when it settled the " + h.LabelShort + " had lost whoever it was after, and was turning round and round in it. It will be a while before it starts on anyone again.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }

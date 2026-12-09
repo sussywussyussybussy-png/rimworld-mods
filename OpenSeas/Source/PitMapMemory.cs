@@ -327,14 +327,14 @@ namespace OpenSeas
         public List<int> glazedBy = new List<int>();                            // round 1041: divers glazed by a glaze snail's trail, this dive
         public Dictionary<int, int> kilnNear = new Dictionary<int, int>();      // round 1040: diver -> looks at a bottle kiln
         public List<int> firedBy = new List<int>();                             // round 1040: divers who have fired a pot, this dive
-        public List<int> taggedBy = new List<int>();                            // round 1038: divers who have found a COLLECTED tag on a sack snail, this dive
-        public bool wheelSeen;                                                  // round 1037: the waterwheel whale has set the wheel turning, this dive
+        public List<int> taggedBy = new List<int>();                            // round 1038: divers who have found a COLLECTED tag on a sack aardvark, this dive
+        public bool wheelSeen;                                                  // round 1037: the waterwheel arsinoitherium has set the wheel turning, this dive
         public bool millDinner;                                                 // round 1036: the miller's dinner hour has been, this dive
-        public Dictionary<int, int> sluicedAt = new Dictionary<int, int>();     // round 1035: sluice shark -> tick it last opened like a sluice
-        public List<int> trickledBy = new List<int>();                          // round 1034: divers a hopper cuttle has trickle-fed, this dive
-        public List<int> crabTurned = new List<int>();                          // round 1033: divers a millstone crab has turned the stone for, a second sack, this dive
-        public List<int> racedBy = new List<int>();                             // round 1032: divers a millrace eel has carried along, this dive
-        public Dictionary<int, int> chaffUntil = new Dictionary<int, int>();    // round 1031: hunter -> tick it is lost in a chaff jelly's chaff until, this dive
+        public Dictionary<int, int> sluicedAt = new Dictionary<int, int>();     // round 1035: sluice wels catfish -> tick it last opened like a sluice
+        public List<int> trickledBy = new List<int>();                          // round 1034: divers a hopper flying fox has trickle-fed, this dive
+        public List<int> crabTurned = new List<int>();                          // round 1033: divers a millstone harvest mouse has turned the stone for, a second sack, this dive
+        public List<int> racedBy = new List<int>();                             // round 1032: divers a millrace pronghorn has carried along, this dive
+        public Dictionary<int, int> chaffUntil = new Dictionary<int, int>();    // round 1031: hunter -> tick it is lost in a chaff quelea flock's chaff until, this dive
         public bool chaffShown;                                                 // round 1031: the first chaff of a dive has had its message
         public Dictionary<int, int> stonesNear = new Dictionary<int, int>();    // round 1030: diver -> looks at the millstones
         public List<int> groundBy = new List<int>();                            // round 1030: divers who have ground a sack, this dive

@@ -12441,8 +12441,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MillstoneCrab</defName>
-    <label>millstone crab</label>
-    <description>A broad crab the grey of a millstone, its shell flecked paler like freshly dressed stone, that sits on the stone floor of the drowned watermill by day and grinds whatever it finds between its claws, slowly, round and round.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <label>millstone harvest mouse</label>
+    <description>A harvest mouse, the smallest mouse there is, russet-gold above and white below, with a blunt nose, small furry ears and a long bare tail it can wrap round a stalk and hang by, that lives by day in the meal and the dust of the drowned watermill and loves the millstones: it gets into the eye of the runner stone and runs round and round inside it like a treadmill, and the stone goes round with it, the way it grinds everything it finds. Kill one and there are more of them in the meal than you thought.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned watermill, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillstoneCrab</texPath>
     </graphicData>
@@ -12453,8 +12453,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SackSnail</defName>
-    <label>sack snail</label>
-    <description>A snail with a round, coarse brown shell like a full hessian sack, that creeps along the stacked sacks of the drowned watermill by day and is very hard to tell from one.\n\nFound nowhere but the cesspit. Tender and nutty. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <label>sack aardvark</label>
+    <description>An aardvark, a heavy humped animal with a long tubular snout like a pig's, long ears like a donkey's, a thick tapering tail, short powerful legs with spade claws, and thin bristly hide the colour and roughness of hessian, that sleeps by day curled up against the wall of the drowned watermill among the sacks, its head tucked in, looking so like a sack of grain that a diver goes to lift it; there is usually an old paper tag stuck fast to its bristles. It is shy, and trundles off into the dark if anything comes near.\n\nFound nowhere but the cesspit. Mild and tender, like pork. Found nowhere but the drowned watermill, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SackSnail</texPath>
     </graphicData>
@@ -12465,8 +12465,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChaffJelly</defName>
-    <label>chaff jelly</label>
-    <description>A pale gold jelly as light as chaff, with a golden heart like a grain left in the husk, that drifts over the floor of the drowned watermill by day and comes apart and together again at the least breath of current.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <label>chaff quelea</label>
+    <description>A quelea, a little sparrow-sized weaver bird, straw-buff streaked with brown, with a stout red bill and a dark mask, that feeds by day in flocks on the spilt grain on the floor of the drowned watermill; the flock goes up all at once whenever anything goes through it, a whirl of wings and straw-gold feathers like chaff thrown up off a winnowing floor, so thick that whatever was hunting loses whoever it was after, and the flock settles again a little way off. Hurt one and the whole flock bursts up in your face and is gone.\n\nFound nowhere but the cesspit. Too small to bother with. Found nowhere but the drowned watermill, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChaffJelly</texPath>
     </graphicData>
@@ -12477,8 +12477,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MillraceEel</defName>
-    <label>millrace eel</label>
-    <description>A long, quick eel the dark green of deep running water, banded with paler ripples, that runs the length of the dry millrace of the drowned watermill at night as if the water were still in it.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <label>millrace pronghorn</label>
+    <description>A pronghorn, a slender deer-like animal of the open plains, tan above and white below with white bands across its throat, a black mask and short forked black horns, the fastest long-distance runner there is, that comes out at night in the drowned watermill and runs the length of the dry millrace as if the water were still in it, and a diver beside it finds themselves going with it, carried along like a leaf in the race. When it is alarmed it flares the white hairs of its rump like a flash of light, and whatever hurt it is dazzled.\n\nFound nowhere but the cesspit. Lean, fine venison. Found nowhere but the drowned watermill, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillraceEel</texPath>
     </graphicData>
@@ -12489,8 +12489,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HopperCuttle</defName>
-    <label>hopper cuttle</label>
-    <description>A cuttlefish the brown of an old wooden hopper, banded darker, that hangs over the millstones of the drowned watermill at night and lets whatever it holds trickle out of it a little at a time.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <label>hopper flying fox</label>
+    <description>A flying fox, a big fruit bat with a face like a little fox, large dark eyes, a golden ruff round its neck and great dark leathery wings it folds round itself like a cloak, that hangs at night from the beams of the drowned watermill over the millstones, wrapped up in its wings, broad at the top and narrow at the bottom like a wooden hopper; one that finds a diver hangs over them the way it hangs over the stones and lets what it holds trickle out of it, a little sweet mash at a time, steady as a hopper feeding a stone. A flying fox licks its own hurts clean, and heals.\n\nFound nowhere but the cesspit. Sweet, like fruit. Found nowhere but the drowned watermill, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HopperCuttle</texPath>
     </graphicData>
@@ -12501,8 +12501,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SluiceShark</defName>
-    <label>sluice shark</label>
-    <description>A green-grey shark with a pale belly and fins tipped rust-red like the iron of an old sluice gate, that hunts the drowned watermill at night, and when it opens its mouth, everything near it is pulled in like water through a sluice.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned watermill, below the unbottom.</description>
+    <label>sluice wels catfish</label>
+    <description>A wels catfish, the great catfish of old rivers and millponds, longer than a man, mottled green-grey and olive like weed on a mill wall, with a broad flat head, tiny eyes, six long barbels, a long trailing fin and a mouth as wide as a sluice gate, that hunts the drowned watermill at night; it opens that mouth on a diver it can see, and everything near goes in like water through a sluice. A diver carried along in the race can swim against it. What it gets hold of it holds.\n\nFound nowhere but the cesspit. Rich and oily. Found nowhere but the drowned watermill, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SluiceShark</texPath>
     </graphicData>
@@ -12513,8 +12513,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaterwheelWhale</defName>
-    <label>waterwheel whale</label>
-    <description>A vast whale the dark brown of wet oak, mottled pale like moss on a wheel's paddles, very rarely in the drowned watermill, which rolls slowly over and over as it swims, like a waterwheel turning on a river that is not there.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned watermill, very rarely, below the unbottom.</description>
+    <label>waterwheel arsinoitherium</label>
+    <description>An arsinoitherium, a great heavy beast of the old world long gone, like a rhinoceros but with two huge hollow horns side by side over its nose like a pair of wheel paddles, its hide dark and mottled like the wet oak of a waterwheel; very rarely it comes rolling past the drowned watermill over and over, as a rhinoceros rolls in a wallow, and the dry wheel catches from it and turns as if the river were back.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned watermill, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaterwheelWhale</texPath>
     </graphicData>
@@ -22209,7 +22209,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitTrickleFed</defName>
     <label>trickle-fed</label>
-    <description>A hopper cuttle in the drowned watermill hung over this one and let a little warm meal trickle into them, steady as a hopper feeding a millstone. They get hungry at less than half the usual rate. It will run out in a while.</description>
+    <description>A hopper flying fox in the drowned watermill hung over this one and let a little sweet mash trickle into them, steady as a hopper feeding a millstone. They get hungry at less than half the usual rate. It will run out in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.5, 0.35)</defaultLabelColor>
     <isBad>false</isBad>
@@ -22229,7 +22229,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitInTheRace</defName>
     <label>in the race</label>
-    <description>A millrace eel in the drowned watermill ran off down the dry millrace as if the water were still in it, and this one went with it, carried along like a leaf in the race. They keep the pace up. It will ease off in a while.</description>
+    <description>A millrace pronghorn in the drowned watermill ran off down the dry millrace as if the water were still in it, and this one went with it, carried along like a leaf in the race. They keep the pace up. It will ease off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.3, 0.5, 0.45)</defaultLabelColor>
     <isBad>false</isBad>
