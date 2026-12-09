@@ -190,12 +190,12 @@ What it means for the build:
     finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home),
     the drowned chemist's shop (890, built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk;
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home), and next **the drowned tailor's shop**
-    (900, being built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; still to come: a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
+    (900, being built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; still to come: a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
     a long cutting table with chalk and shears, tape measures hanging from every hook, a pattern book open at a page, and at the back a fitting room
     with a curtain and a three-way mirror; by day pin crabs with pincushions on their backs, a tape-measure jelly trailing yards of tape, and a
     thimble snail; by night a shears squid, a chalk cuttle and the needle shark, which hunts along the seams of the floor; very rarely the bolt whale,
     which unrolls as it swims. Ideas: a fitting a dive at the cutting table, sixteen suits made to measure for customers who never came back to
-    collect them, a diver's worst garment mended and made better, the pin crabs pinning a hunter to the floor, the tape-measure jelly taking a
+    collect them, a diver's worst garment mended and made better, the tape-measure jelly taking a
     diver's measurements, the dummies the hunters mistake for divers, the three-way mirror in the fitting room,
     the shears squid cutting a diver free, finished at 909 when every suit has been collected, with a tailor's dummy for home).
     Strike as built and add more.
@@ -1040,6 +1040,8 @@ What it means for the build:
 - The pin crabs pin a hunter to the floor by its shadow. The tape-measure jelly takes a diver's measurements. The hunters mistake the dummies for divers.
 - The fitting room's three-way mirror. The shears squid cuts a diver free. The thimble snail. The bolt whale unrolls as it swims.
 - The finale at 909: The Last Suit, and a tailor's dummy to take home.
+- The tape-measure jelly takes a diver's measurements. The hunters mistake the dummies for divers. The fitting room's three-way mirror.
+- The shears squid cuts a diver free. The thimble snail. The bolt whale unrolls as it swims. The finale at 909: The Last Suit, and a tailor's dummy to take home.
 
 ## Done
 
@@ -2830,3 +2832,7 @@ A fitting: a diver who waits at a cutting table is measured by nobody. One of si
 ### Round 901, A chalk line
 A chalk line: at night a chalk cuttle goes round a nearby diver on the floor and leaves a tailor's chalk circle with them in the middle (puffs of chalk dust mark the ring). Once a dive for each cuttle.
 Anything already hunting nearby stops at the line and gives up. While the diver stays inside the circle (until it fades, about a quarter of a day), nothing starts hunting them. Mood +2.
+
+### Round 902, Pinned by its shadow
+Pinned by its shadow: a hunter that comes near pin crabs while a diver is close by gets its shadow pinned to the floor. Every pin crab within reach joins in, and the hunter can't move for 10 seconds for each crab, up to five crabs.
+The hunt goes on afterwards; the hunter only loses the time. Each hunter is pinned once a dive.

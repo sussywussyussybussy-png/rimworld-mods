@@ -215,6 +215,7 @@ namespace OpenSeas
         public List<int> chalkUsed = new List<int>();                           // round 901: chalk cuttles that have drawn a line, this dive
         public Dictionary<int, int> chalkAt = new Dictionary<int, int>();       // round 901: diver -> the cell index in the middle of their chalk circle
         public Dictionary<int, int> chalkUntil = new Dictionary<int, int>();    // round 901: diver -> chalked until (tick)
+        public List<int> pinnedDown = new List<int>();                          // round 902: hunters pin crabs have pinned by the shadow, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -696,6 +697,8 @@ namespace OpenSeas
             if (chalkAt == null) chalkAt = new Dictionary<int, int>();
             Scribe_Collections.Look(ref chalkUntil, "osChalkUntil", LookMode.Value, LookMode.Value);
             if (chalkUntil == null) chalkUntil = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref pinnedDown, "osPinnedDown", LookMode.Value);
+            if (pinnedDown == null) pinnedDown = new List<int>();
             Scribe_Collections.Look(ref dispenseNear, "osDispenseNear", LookMode.Value, LookMode.Value);
             if (dispenseNear == null) dispenseNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref dispensedFor, "osDispensedFor", LookMode.Value);

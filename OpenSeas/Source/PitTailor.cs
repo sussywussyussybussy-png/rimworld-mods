@@ -18,6 +18,11 @@
 //    Hunters will not cross a tailor's chalk line: anything already hunting within ChalkStop of it stops at the line
 //    (RecoverFromState), and while the diver stays inside it nothing starts hunting them (PitTailor.Chalked, per pair,
 //    in PitHunt). OS_PitThought_ChalkLine (+2). ErrorOnce 81224204.
+//  - PINNED BY ITS SHADOW (round 902). A hunter that comes within PinReach of a pin crab while a diver is within
+//    PinWatch is pinned to the floor by its shadow: every pin crab within PinReach of it runs in and pins its shadow
+//    down at the edges with pins off its back, and it cannot move for PinStun ticks for every crab that pinned it,
+//    up to PinMost crabs. Its hunt goes on afterwards; it only loses the time. Each hunter is pinned once a dive
+//    (pinnedDown). ErrorOnce 81224205.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -35,6 +40,9 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_ChalkCuttle";
         public const float ChalkReach = 3f, ChalkRadius = 4f, ChalkStop = 8f;
         public const int ChalkTicks = 15000;
+        public const string CrabDef = "Fish_Pit_PinCrab";
+        public const float PinReach = 2.5f, PinWatch = 12f;
+        public const int PinStun = 600, PinMost = 5;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -66,6 +74,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             ChalkLine(map, mem);
+            Pin(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -172,6 +181,29 @@ namespace OpenSeas
                 PitThoughts.Give(d, "OS_PitThought_ChalkLine");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a chalk line*", 4f);
                 Messages.Message("A chalk cuttle came out of the dark of the drowned tailor's shop and went round " + d.LabelShort + " on the floor, once, dragging its fins, and left a clean chalk circle with them in the middle of it, the kind a tailor draws round a pattern before he cuts. Nothing that hunts will cross a tailor's line" + (stopped > 0 ? (stopped == 1 ? "; the thing that was coming for them stopped at it, and turned away." : "; the " + stopped + " things that were coming stopped at it, and turned away.") : ".") + " It will not last the night, and it is only good while they stand inside it.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- pinned by its shadow (round 902)
+        static void Pin(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn f in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(f) || mem.pinnedDown.Contains(f.thingIDNumber)) continue;
+                var by = new List<Pawn>();
+                foreach (Pawn c in crabs) if (c.Position.InHorDistOf(f.Position, PinReach)) by.Add(c);
+                if (by.Count == 0) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(f.Position, PinWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.pinnedDown.Add(f.thingIDNumber);
+                int n = Math.Min(by.Count, PinMost);
+                try { if (f.stances != null) f.stances.stunner.StunFor(PinStun * n, by[0], false, false); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.Pin: " + e, 81224205); } catch { } }
+                MoteMaker.ThrowText(f.DrawPos, map, n == 1 ? "*pinned*" : "*pinned, " + n + " times*", 4f);
+                Messages.Message((n == 1 ? "A pin crab" : n + " pin crabs") + " ran in under " + f.LabelShort + " as it came for " + d.LabelShort + " across the drowned tailor's shop, and pinned its shadow to the floor at the edges with pins off " + (n == 1 ? "its back" : "their backs") + ", neatly, the way a pattern is pinned to the cloth before it is cut. It cannot go anywhere until the pins come out" + (n > 1 ? ", and there are a great many of them." : ".") + " It is still hunting; it has only lost the time.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
