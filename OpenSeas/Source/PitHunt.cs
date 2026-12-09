@@ -159,6 +159,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned printing works: " + e, 81224222); }
             try { PitWaxworks.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned waxworks: " + e, 81224227); }
+            try { PitFireStation.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned fire station: " + e, 81224233); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

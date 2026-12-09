@@ -229,6 +229,8 @@ namespace OpenSeas
         public List<int> likenessUsed = new List<int>();                        // round 942: likeness cuttles that have taken a diver's face, this dive
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
+        public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
+        public List<int> thankedBy = new List<int>();                           // divers who have thanked a rescue, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
@@ -744,6 +746,10 @@ namespace OpenSeas
             if (pressNear == null) pressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref figureNear, "osFigureNear", LookMode.Value, LookMode.Value);
             if (figureNear == null) figureNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref engineNear, "osEngineNear", LookMode.Value, LookMode.Value);
+            if (engineNear == null) engineNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref thankedBy, "osThankedBy", LookMode.Value);
+            if (thankedBy == null) thankedBy = new List<int>();
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);

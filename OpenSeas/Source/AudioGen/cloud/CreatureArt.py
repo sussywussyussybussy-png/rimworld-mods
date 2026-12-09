@@ -1943,6 +1943,16 @@ CURTAIN_SHARK = dict(skin=C('6a1020'), belly=C('e8d0b0'), tips=C('c8a040'))
 EFFIGY_WHALE = dict(skin=C('ece2cc'), belly=C('faf4e8'), mottle=C('d8a090'))
 SCALE['Fish_Pit_EffigyWhale'] = 0.6
 
+# ---- the drowned fire station (round 950)
+HYDRANT_CRAB = dict(shell=C('c8302a'), leg=C('8a2020'), knobbed=False, mottle=None)
+HELMET_JELLY = dict(bell=C('c8a040', 210), thread=C('b08a30', 170), arm=C('d8b860', 180), canal=C('8a6a20'), gonad=C('f0d080'), core=C('fff0c0'))
+BUCKET_SNAIL = dict(shell=C('9aa0a8'), foot=C('d8c8b0'), band=C('70767e'))
+HOSE_SQUID = dict(mantle=C('c8b080'), arm=C('b09868'), eye=C('2a2a2a'))
+EMBER_CUTTLE = dict(body=C('2a1a14'), band=C('f07030'), fin=C('3a2418', 220))
+ALARM_SHARK = dict(skin=C('b82a20'), belly=C('f0e4d0'), tips=C('c8a040'))
+ENGINE_WHALE = dict(skin=C('a82020'), belly=C('f0e0d0'), mottle=C('d8a840'))
+SCALE['Fish_Pit_EngineWhale'] = 0.6
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2453,6 +2463,13 @@ ALL = {
     'Fish_Pit_LikenessCuttle': (lambda p: cuttle_top(p, **LIKENESS_CUTTLE), lambda p: cuttle_side(p, **LIKENESS_CUTTLE)),
     'Fish_Pit_CurtainShark': (lambda p: shark_top(p, **CURTAIN_SHARK), lambda p: shark_side(p, **CURTAIN_SHARK)),
     'Fish_Pit_EffigyWhale': (lambda p: mourningwhale_top(p, **EFFIGY_WHALE), lambda p: mourningwhale_side(p, **EFFIGY_WHALE)),
+    'Fish_Pit_HydrantCrab': (lambda p: coralback_top(p, **HYDRANT_CRAB), None),
+    'Fish_Pit_HelmetJelly': (lambda p: lanternjelly_top(p, **HELMET_JELLY), lambda p: lanternjelly_side(p, **HELMET_JELLY)),
+    'Fish_Pit_BucketSnail': (lambda p: snail_top(p, **BUCKET_SNAIL), lambda p: snail_side(p, **BUCKET_SNAIL)),
+    'Fish_Pit_HoseSquid': (lambda p: squid_top(p, **HOSE_SQUID), lambda p: squid_side(p, **HOSE_SQUID)),
+    'Fish_Pit_EmberCuttle': (lambda p: cuttle_top(p, **EMBER_CUTTLE), lambda p: cuttle_side(p, **EMBER_CUTTLE)),
+    'Fish_Pit_AlarmShark': (lambda p: shark_top(p, **ALARM_SHARK), lambda p: shark_side(p, **ALARM_SHARK)),
+    'Fish_Pit_EngineWhale': (lambda p: mourningwhale_top(p, **ENGINE_WHALE), lambda p: mourningwhale_side(p, **ENGINE_WHALE)),
 }
 
 def render(name):

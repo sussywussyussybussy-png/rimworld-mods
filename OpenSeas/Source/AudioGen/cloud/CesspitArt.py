@@ -1708,6 +1708,37 @@ def _feature(kind, rnd):
         d.rectangle([px - 3, 120, px + 3, 186], fill=(200, 160, 70, 255), outline=OUTLINE)                         # brass post
         d.ellipse([px - 6, 114, px + 6, 124], fill=(210, 170, 80, 255), outline=OUTLINE)
         d.arc([px - 60, 112, px, 152], 0, 180, fill=(150, 20, 30, 255), width=5)                                   # velvet rope
+    elif kind == 'FireEngine':
+        # round 950: an old fire engine side-on: a long red body on four great spoked wheels, a ladder along its back
+        # with its end raised, a hose reel at the side, a brass bell and a brass pump at the front gone green, and a
+        # book left open on the running board
+        cx = 100 + rnd.randint(-3, 3)
+        red = rnd.choice([(170, 34, 30), (150, 30, 28), (180, 44, 34)])
+        brass = (190, 160, 80); green = (90, 150, 120)
+        d.rectangle([cx - 80, 100, cx + 70, 150], fill=red + (255,), outline=OUTLINE, width=4)                     # body
+        d.rectangle([cx + 40, 76, cx + 74, 100], fill=red + (255,), outline=OUTLINE, width=3)                      # the cab
+        d.rectangle([cx - 76, 106, cx + 66, 112], fill=(220, 190, 90, 255))                                       # gold lining
+        d.rectangle([cx - 90, 148, cx + 80, 156], fill=(60, 50, 44, 255), outline=OUTLINE, width=2)               # running board
+        d.polygon([(cx - 60, 146), (cx - 40, 146), (cx - 42, 150), (cx - 58, 150)], fill=(236, 230, 210, 255), outline=OUTLINE)   # the day book
+        for wx in (cx - 54, cx + 44):
+            d.ellipse([wx - 26, 134, wx + 26, 186], fill=(40, 34, 30, 255), outline=OUTLINE, width=3)            # wheel
+            d.ellipse([wx - 20, 140, wx + 20, 180], fill=red + (255,))
+            for k in range(8):
+                a = k * 0.785
+                d.line([(wx, 160), (wx + int(18 * [1, .7, 0, -.7, -1, -.7, 0, .7][k]), 160 + int(18 * [0, .7, 1, .7, 0, -.7, -1, -.7][k]))], fill=(40, 34, 30, 255), width=3)
+            d.ellipse([wx - 5, 155, wx + 5, 165], fill=brass + (255,), outline=OUTLINE)
+        d.line([(cx - 84, 90), (cx + 60, 62)], fill=(150, 110, 70, 255), width=5)                                 # the ladder
+        d.line([(cx - 84, 98), (cx + 60, 70)], fill=(150, 110, 70, 255), width=5)
+        for k in range(9):
+            x = cx - 80 + k * 17; y = 90 - k * 3.4
+            d.line([(x, y), (x, y + 8)], fill=(150, 110, 70, 255), width=3)
+        d.ellipse([cx - 30, 112, cx + 2, 144], fill=(120, 110, 90, 255), outline=OUTLINE, width=3)                # hose reel
+        d.ellipse([cx - 22, 120, cx - 6, 136], fill=(80, 70, 60, 255))
+        d.rectangle([cx + 74, 96, cx + 92, 146], fill=green + (255,), outline=OUTLINE, width=3)                   # brass pump, gone green
+        d.polygon([(cx + 50, 70), (cx + 62, 70), (cx + 66, 82), (cx + 46, 82)], fill=brass + (255,), outline=OUTLINE)   # the bell
+        for k in range(rnd.randint(3, 6)):
+            x = cx + 74 + rnd.randint(0, 16); y = 100 + rnd.randint(0, 40)
+            d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(140, 200, 170, 220))                                     # verdigris
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -4190,7 +4221,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine']
 
 def features():
     import os

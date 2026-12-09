@@ -200,12 +200,11 @@ What it means for the build:
     finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home),
     the drowned waxworks (940, built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; 945 a mould squid setting a hunter fast in a plaster cast; 946 the figures' glass eyes, which all turn to look at whatever starts a hunt, and forewarn the diver; 947 a seal snail pressed to a figure's faded card, which comes up clear; 948 the effigy whale going by, which every figure turns to watch, so that every diver reads a card;
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
-    **the drowned fire station** (950, to build, `PitFireStation.cs`: a fire station sunk whole, red quarry tiles, a brass pole coming down
+    **the drowned fire station** (950, being built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; still to come: a fire station sunk whole, red quarry tiles, a brass pole coming down
     through a hole in the ceiling from the dormitory above, a fire engine with its ladder up and its brass all gone green, hoses in coils,
     buckets on hooks, helmets on pegs, a great alarm bell on the wall and the day book open on the watch-room desk; by day hydrant crabs,
     a helmet jelly like a brass fireman's helmet, and a bucket snail; by night a hose squid, an ember cuttle that glows like a coal, and
-    the alarm shark, which hunts; very rarely the engine whale, red and brass. Ideas: sixteen rescues written up in the day book that
-    nobody was ever thanked for, read at last and thanked; sliding down the pole (a diver who does it is somewhere else in a moment);
+    the alarm shark, which hunts; very rarely the engine whale, red and brass. Ideas: sixteen rescues in the day book; sliding down the pole (a diver who does it is somewhere else in a moment);
     the alarm bell, which every hunter turns towards; the hoses, which wash a hunter back; the ember cuttle warming a cold diver; the
     ladder up out of reach; finished at 959 with the last rescue, and a little brass fire bell for home).
     Strike as built and add more.
@@ -1180,6 +1179,9 @@ What it means for the build:
 - The ember cuttle, glowing like a coal, warming a cold diver.
 - The ladder up out of reach of anything that cannot climb.
 - The finale at 959: the last rescue, and a little brass fire bell for home.
+- The station dog: a ghostly dalmatian that runs ahead of a diver to the next engine, and barks at what hunts.
+- The roll of honour: a board in the watch room with the names of the crew; a diver who reads it all at once gets an inspiration.
+- Polishing the brass: a diver who polishes the green off an engine's bell makes it ring true, and every hunter on the layer stops to listen.
 
 ## Done
 
@@ -3167,3 +3169,7 @@ THE LAST FIGURE: the drowned waxworks is finished. Once the colony has named all
 Every hunt on the layer ends, the divers' recreation is filled, every colonist gets "the last figure" (+6 there, +3 elsewhere), a letter arrives, and that diver is given a little wax figure of themselves (labelled "little wax NAME"). From then on nothing hunts in the waxworks.
 The little wax figure keeps watch every evening at 20:00: everyone awake in its room gets +2; if the colonist it is of has died, it becomes "their likeness, still" (+4).
 Next stratum named: the drowned fire station (950 to 959).
+
+### Round 950, The drowned fire station
+A new stratum, the drowned fire station: red quarry tiles (new floor), three old fire engines a layer with ladders up and brass gone green (new feature art, three variants), and seven new creatures with art. By day: hydrant crab, helmet jelly, bucket snail. By night: hose squid, ember cuttle, and the alarm shark, which hunts. Very rarely: the engine whale.
+A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*") reads an entry in the station's day book, a rescue nobody was ever thanked for, and says thank you out loud. Sixteen rescues, new ones first, remembered by the colony; recreation and "said thank you" (+3). Once a dive each diver.

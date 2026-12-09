@@ -11767,6 +11767,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HydrantCrab</defName>
+    <label>hydrant crab</label>
+    <description>A squat red crab, round-shelled and stubby as a fire hydrant, that potters about the bays of the drowned fire station by day and squirts a little jet of water at anything that comes too close.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HydrantCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HelmetJelly</defName>
+    <label>helmet jelly</label>
+    <description>A brass-coloured jelly with a high crested bell like an old fireman's helmet, that drifts among the pegs of the drowned fire station by day, trailing its tentacles like a chinstrap.\n\nFound nowhere but the cesspit. Light, with a faint metallic note. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HelmetJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BucketSnail</defName>
+    <label>bucket snail</label>
+    <description>A snail with a dull grey shell like a galvanised fire bucket, that creeps along the hooks and the benches of the drowned fire station by day, always full of water.\n\nFound nowhere but the cesspit. Tender, and very clean. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BucketSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HoseSquid</defName>
+    <label>hose squid</label>
+    <description>A long canvas-coloured squid with arms like coils of fire hose, that comes out at night in the drowned fire station and can blow a jet of water from its siphon hard enough to knock a diver over.\n\nFound nowhere but the cesspit. Firm and a little chewy. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoseSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EmberCuttle</defName>
+    <label>ember cuttle</label>
+    <description>A dark cuttlefish banded with orange light that glows and fades like a coal being blown on, that comes out at night in the drowned fire station; it is warm to the touch, even in this water.\n\nFound nowhere but the cesspit. Smoky and firm. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmberCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AlarmShark</defName>
+    <label>alarm shark</label>
+    <description>A fire-engine-red shark with a cream belly and brass-tipped fins, that hunts the drowned fire station at night, and when it turns on something a bell rings somewhere in the station, very loud.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned fire station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AlarmShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EngineWhale</defName>
+    <label>engine whale</label>
+    <description>A vast whale, red as a fire engine, pale-bellied and spotted with brass, very rarely in the drowned fire station, which goes through the open doors as if called out, with a sound like a bell a long way off.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned fire station, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EngineWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20074,6 +20158,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 950: the drowned fire station (PitFireStation) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FireEngine</defName>
+    <label>drowned fire engine</label>
+    <description>An old fire engine, red under the weed, with great spoked wheels, a ladder up on its back, a hose reel, and a brass bell and pump gone green. The station's day book lies open on its running board, the ink run but still readable, full of rescues in a hurried hand.\n\nA diver who stands at it a while can read one, a rescue nobody was ever thanked for, and say thank you. A different rescue for every diver; the colony remembers every one it has thanked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FireEngine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Thanked</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>said thank you</label>
+        <description>I read a rescue in the day book of the drowned fire station that nobody had ever thanked them for, and I said thank you, out loud, to the empty station. Somebody should have.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_FireStation</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitFireStationTiles</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_FireEngine</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_FireStation</defName>
+    <label>the drowned fire station</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_FireStation</li>
+    </genSteps>
+  </MapGeneratorDef>
   <!-- round 940: the drowned waxworks (PitWaxworks) -->
   <!-- round 949: a little wax figure of a diver, given at the last figure (PitWaxworks, Building_PitHomeFigure); not built, only given -->
   <ThingDef ParentName="BuildingBase">

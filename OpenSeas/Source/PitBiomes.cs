@@ -231,6 +231,8 @@ namespace OpenSeas
                 A("Fish_Pit_TypeCrab", "Fish_Pit_InkJelly", "Fish_Pit_GalleySnail"), A("Fish_Pit_PressSquid", "Fish_Pit_ProofCuttle", "Fish_Pit_GuillotineShark")),
             new PitBiome(9, -1, "Waxworks", "the drowned waxworks", "A waxworks, sunk whole: velvet ropes on brass posts, and a long gallery of wax figures of people nobody remembers any more, kings and lifeboatmen and a famous swimmer, their faces gone soft and running in the water, with a faded card at the feet of each; a tray of glass eyes, a chamber of horrors behind a curtain, and at the back the workshop where the heads were made. The figures do not move. Mostly.",
                 A("Fish_Pit_WickCrab", "Fish_Pit_DripJelly", "Fish_Pit_SealSnail"), A("Fish_Pit_MouldSquid", "Fish_Pit_LikenessCuttle", "Fish_Pit_CurtainShark")),
+            new PitBiome(9, -1, "FireStation", "the drowned fire station", "A fire station, sunk whole: red quarry tiles with a drain in every bay, fire engines with their ladders up and their brass gone green, hoses in coils, buckets on hooks, helmets on pegs, a brass pole coming down through a hole in the ceiling from the dormitory above, a great alarm bell on the wall, and the station's day book left open on a running board. The doors are open, as if they all went out in a hurry.",
+                A("Fish_Pit_HydrantCrab", "Fish_Pit_HelmetJelly", "Fish_Pit_BucketSnail"), A("Fish_Pit_HoseSquid", "Fish_Pit_EmberCuttle", "Fish_Pit_AlarmShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -422,6 +424,7 @@ namespace OpenSeas
             { "Exchange", "Fish_Pit_TrunkCallWhale" },
             { "Printworks", "Fish_Pit_BroadsheetWhale" },
             { "Waxworks", "Fish_Pit_EffigyWhale" },
+            { "FireStation", "Fish_Pit_EngineWhale" },
         };
 
         // The rare visitor of this place, or null.
