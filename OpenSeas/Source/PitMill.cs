@@ -18,6 +18,11 @@
 //    turns and runs the length of the dry millrace beside them as if the water were still in it, and the diver goes
 //    with it, carried along the way a leaf is in a race: OS_PitInTheRace for a while (moving quicker). Not a jump, like
 //    the boatyard's sail jelly, but a pace kept up. ErrorOnce 81224295.
+//  - The crab turns the stone (round 1033). A diver who has ground their sack this dive and is still at the millstones
+//    (within Reach) with a millstone crab within CrabReach, once a dive each (crabTurned), finds the crab has got its
+//    claws under the runner stone's edge and is turning it, round and round, the way it grinds everything it finds: so
+//    they tip in a second sack, and it counts like the first (PitLog.sacksGround). Not teeth (the chemist's pestle
+//    cuttle) and not a bad memory (its cough-drop snail): the crab only helps with the work. No new ErrorOnce.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -35,6 +40,8 @@ namespace OpenSeas
         public const int ChaffHold = 1500;
         public const string RaceDef = "Fish_Pit_MillraceEel", RacedDef = "OS_PitInTheRace";
         public const float RaceReach = 1.9f;
+        public const string CrabDef = "Fish_Pit_MillstoneCrab";
+        public const float CrabReach = 1.9f;
 
         // "whose grain|what it was for"
         public static readonly string[] Sacks = {
@@ -71,6 +78,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
             if (stones.Count == 0) return;
+            CrabTurns(map, mem, stones);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.groundBy.Contains(p.thingIDNumber)) continue;
@@ -82,7 +90,26 @@ namespace OpenSeas
                 if (n < GrindLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*a tag on a sack*", 3f); continue; }
                 mem.stonesNear.Remove(p.thingIDNumber);
                 mem.groundBy.Add(p.thingIDNumber);
-                Grind(p, t, map);
+                Grind(p, t, map, null);
+            }
+        }
+
+        // ---------------------------------------------------------------- the crab turns the stone (round 1033)
+        static void CrabTurns(Map map, PitMapMemory mem, List<Thing> stones)
+        {
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !mem.groundBy.Contains(p.thingIDNumber) || mem.crabTurned.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(stones, p.Position, Reach);
+                if (t == null) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, CrabDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, CrabReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.crabTurned.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
+                Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
             }
         }
 
@@ -152,7 +179,7 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Sacks.Length);
         }
 
-        static void Grind(Pawn p, Thing stones, Map map)
+        static void Grind(Pawn p, Thing stones, Map map, string before)
         {
             int i = Pick();
             PitLog log = PitLog.Get;
@@ -162,7 +189,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += GrindJoy;
             PitThoughts.Give(p, "OS_PitThought_Ground");
             MoteMaker.ThrowText(stones.DrawPos, map, "*the stones turn*", 5f);
-            Messages.Message(p.LabelShort + " read the tag on a sack against the wall of the drowned watermill, brought in to be ground and never collected: " + Whose(i) + ", for " + ForWhat(i) + ". " + p.LabelShort + " tipped it into the hopper, and the stones turned for them, slow and heavy, and the meal came down warm into the trough below, ground at last." + (first ? " And outside, the dry wheel turned over once, all the way round, with a sound like water going over it." : "") + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message((before ?? "") + p.LabelShort + " read the tag on a sack against the wall of the drowned watermill, brought in to be ground and never collected: " + Whose(i) + ", for " + ForWhat(i) + ". " + p.LabelShort + " tipped it into the hopper, and the stones turned for them, slow and heavy, and the meal came down warm into the trough below, ground at last." + (first ? " And outside, the dry wheel turned over once, all the way round, with a sound like water going over it." : "") + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
