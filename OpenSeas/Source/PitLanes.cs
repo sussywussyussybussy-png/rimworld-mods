@@ -24,6 +24,10 @@
 //    figure named, headline printed, call put through, skate hired, flavour tasted, sock paired and room key found, ever,
 //    and ten for every stratum the colony has finished below the unbottom (ColonyScore). The diver reads it and is glad:
 //    OS_PitThought_OnTheBoard, stage by score (+1 under ScoreGood, +2 under ScoreGreat, +3 above).
+//  - HIRED SHOES (round 975). A shoe jelly within ShoeReach of a diver, once a dive each diver (shodBy), settles on their
+//    feet like a pair of hired bowling shoes, red and cream: OS_PitShod for a while, light on the boards (MoveSpeed +0.3)
+//    and quiet on them, so that anything hunting on the lanes sees a shod diver only ShodSight as well (Shod, a seen
+//    multiplier in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -49,6 +53,8 @@ namespace OpenSeas
         public const string ScoreDef = "Fish_Pit_ScoreCuttle";
         public const float ScoreReach = 2f;
         public const int ScoreGood = 60, ScoreGreat = 150;
+        public const string ShoeDef = "Fish_Pit_ShoeJelly", ShodDef = "OS_PitShod";
+        public const float ShoeReach = 1.5f, ShodSight = 0.6f;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -88,6 +94,7 @@ namespace OpenSeas
             Strikes(map, mem);
             BallReturn(map, mem);
             Scoreboard(map, mem);
+            Shoes(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
@@ -266,6 +273,36 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + score + "*", 5f);
                 Messages.Message("A score cuttle in the drowned bowling alley changed its chalk bands for " + p.LabelShort + ", slowly, the way a scoreboard is kept, and they read the colony's score off its back: " + col + ", " + score + ". One for every game finished and pledge redeemed and rescue thanked and all the rest of it, down here, ever, and ten for every place below the unbottom the colony has seen to the end. " + (stage == 2 ? "A score to be proud of." : stage == 1 ? "A good score, and climbing." : "A start."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- hired shoes (round 975)
+        static void Shoes(Map map, PitMapMemory mem)
+        {
+            List<Pawn> jellies = PitLido.Alive(map, ShoeDef);
+            if (jellies.Count == 0) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+            if (hd == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.shodBy.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, ShoeReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.shodBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.Shoes: " + e, 81224253); } catch { } }
+                MoteMaker.ThrowText(p.DrawPos, map, "*size nine*", 4f);
+                Messages.Message("A shoe jelly in the drowned bowling alley drifted down and settled on " + p.LabelShort + "'s feet like a pair of hired bowling shoes, red and cream, a size too big, as they always are. " + p.LabelShort + " is light and quiet on the boards in them, for a while: anything hunting on the lanes will hardly hear them coming.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static float Shod(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || map == null || d.health == null) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+            return hd != null && d.health.hediffSet.HasHediff(hd) ? ShodSight : 1f;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

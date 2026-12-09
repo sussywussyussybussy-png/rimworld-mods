@@ -262,6 +262,7 @@ namespace OpenSeas
                     if (PitPrinter.Clanked(d, map)) seen *= PitPrinter.ClankSight;                        // lost in the clanking of the press squid (round 933)
                     seen *= PitPrinter.OnTheLine(d, f, map);                                              // the guillotine shark hunts only in straight lines (round 936)
                     seen *= PitPawnshop.Priced(d, f, map);                                                // the broker shark prices what it hunts (round 962)
+                    seen *= PitLanes.Shod(d, f, map);                                                     // quiet in hired shoes on the lanes (round 975)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
