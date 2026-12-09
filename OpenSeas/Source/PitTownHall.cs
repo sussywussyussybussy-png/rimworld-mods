@@ -8,6 +8,11 @@
 //    each (postedBy), reads out one of Notices, one the colony has not read out yet if any (PitLog.noticesRead), for
 //    whoever it was for. NoticeJoy recreation and OS_PitThought_NoticeRead (+3). The first notice the colony ever reads
 //    out, the stopped clock up the stairs strikes once.
+//  - THE COUNCIL VOTES (round 1001). A diver within VoteReach of a ballot snail, with something hunting on the layer,
+//    calls a vote on the motion that the hunt be adjourned. The ayes are every diver standing on the layer and every
+//    ballot snail within VoteCount of the one who called it (each snail is a ballot); the noes are everything hunting.
+//    If the ayes have it, every hunter on the layer is adjourned (RecoverFromState) and the vote is done for the dive
+//    (voteCast). If the noes have it, the motion falls, and it cannot be called again for VoteCool ticks (voteAt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +26,9 @@ namespace OpenSeas
         public const string Key = "TownHall", BoardDef = "OS_PitFeature_Noticeboard", Floor = "OS_PitTownHallParquet", WhaleDef = "Fish_Pit_ChainOfOfficeWhale";
         public const float Reach = 2f, NoticeJoy = 0.15f, WhaleReach = 6f;
         public const int NoticeLooks = 2;
+        public const string BallotDef = "Fish_Pit_BallotSnail";
+        public const float VoteReach = 2f, VoteCount = 10f;
+        public const int VoteCool = 2500;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -56,6 +64,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
+            if (!mem.voteCast) CouncilVotes(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.postedBy.Contains(p.thingIDNumber)) continue;
@@ -69,6 +78,52 @@ namespace OpenSeas
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the council votes (round 1001)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void CouncilVotes(Map map, PitMapMemory mem)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (mem.voteAt > 0 && now - mem.voteAt < VoteCool) return;
+            List<Pawn> snails = PitLido.Alive(map, BallotDef);
+            if (snails.Count == 0) return;
+            Pawn caller = null, at = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, VoteReach)) { at = snails[i]; break; }
+                if (at != null) { caller = p; break; }
+            }
+            if (caller == null) return;
+            var hunters = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+            if (hunters.Count == 0) return;
+            mem.voteAt = now;
+            int ayes = 0;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) ayes++;
+            int ballots = 0;
+            foreach (Pawn s in snails) if (s.Position.InHorDistOf(caller.Position, VoteCount)) ballots++;
+            ayes += ballots;
+            int noes = hunters.Count;
+            MoteMaker.ThrowText(at.DrawPos, map, "*order, order*", 5f);
+            if (ayes <= noes)
+            {
+                Messages.Message(caller.LabelShort + " called a vote in the council chamber of the drowned town hall, on the motion that the hunt be adjourned, and the ballot snails crept up to be counted: ayes " + ayes + ", noes " + noes + ". The noes have it. The motion falls, and cannot be put again for a while. (More divers, or more ballot snails near, would carry it.)", new LookTargets(caller), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            mem.voteCast = true;
+            int adjourned = 0;
+            foreach (Pawn h in hunters)
+            {
+                try { if (h.MentalState != null) { h.MentalState.RecoverFromState(); adjourned++; } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.CouncilVotes: " + e, 81224271); } catch { } }
+            }
+            Messages.Message(caller.LabelShort + " called a vote in the council chamber of the drowned town hall, on the motion that the hunt be adjourned, and the ballot snails crept up to be counted: ayes " + ayes + ", noes " + noes + ". The ayes have it. The hunt is adjourned: " + (adjourned == 1 ? "the one thing that was hunting" : "the " + adjourned + " things that were hunting") + " left off and went out, as members do when the chair says so.", new LookTargets(caller), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a notice read out (round 1000)
