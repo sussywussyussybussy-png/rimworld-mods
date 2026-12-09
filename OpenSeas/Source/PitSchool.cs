@@ -28,6 +28,10 @@
 //    inspect string reads the colony's gold stars, lessons learned out of sixteen, and a teacher's remark. Every
 //    morning at ReportHour everyone in its room reads it: OS_PitThought_SchoolReport, "could do better" (+1), "a credit
 //    to the colony" (+2, from ReportCredit stars) or "top of the class" (+4, every lesson learned). ErrorOnce 81224163.
+//  - THE NEW PUPIL (round 795). When detention ends (detentionOver), one hunter on the layer has learned its lesson and
+//    stays a pupil for the rest of the dive (mem.pupils): it never starts a hunt again (PitSchool.Pupil, a per-pair
+//    skip in PitHunt). A diver who has a go at a blackboard with a pupil within PupilReach cells is whispered the answer:
+//    PupilHelp more chance, and a word in the message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -92,6 +96,7 @@ namespace OpenSeas
         public const float Crossing = 6f;
         public const string ReportDef = "OS_PitSchoolReport";
         public const int ReportStars = 3;
+        public const float PupilReach = 4f, PupilHelp = 0.2f;
 
         // The drowned school's questions, and their answers, in the neat round handwriting on the boards.
         public static readonly string[] Questions =
@@ -126,6 +131,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             Bell(map, mem);
+            DetentionOver(map, mem);
             Register(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
@@ -141,7 +147,7 @@ namespace OpenSeas
                 if (n < BoardLooks) { MoteMaker.ThrowText(b.DrawPos, map, "*" + Q(mem.question) + "*", 4f); continue; }
                 mem.boardNear.Remove(p.thingIDNumber);
                 mem.answered.Add(p.thingIDNumber);
-                Answer(p, b, map, mem.question);
+                Answer(p, b, map, mem.question, Whisperer(p, map, mem));
             }
         }
 
@@ -247,6 +253,43 @@ namespace OpenSeas
         }
 
         // Hunters in detention do not hunt (round 791).
+        // ---------------------------------------------------------------- the new pupil (round 795)
+        static void DetentionOver(Map map, PitMapMemory mem)
+        {
+            if (!mem.bellRung || mem.detentionOver || Find.TickManager.TicksGame < mem.detentionUntil) return;
+            mem.detentionOver = true;
+            var hunters = new List<FishPawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName == WhaleDef) continue;
+                if (PitCreatures.Sight(f.Fish.defName, false) <= 0f && PitCreatures.Sight(f.Fish.defName, true) <= 0f) continue;
+                hunters.Add(f);
+            }
+            if (hunters.Count == 0) return;
+            FishPawn pupil = hunters.RandomElement();
+            mem.pupils.Add(pupil.thingIDNumber);
+            MoteMaker.ThrowText(pupil.DrawPos, map, "*raises a fin*", 4f);
+            Messages.Message("Detention is over in the drowned school, and the hunters have gone back to the corridors. All but one: the " + pupil.LabelNoCount + " is still sitting at its little desk, very upright, with its fin raised, as if it has a question. It seems to have learned its lesson. It will not hunt again this dive.", new LookTargets(pupil), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Pupil(FishPawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.pupils.Contains(f.thingIDNumber);
+        }
+
+        static Pawn Whisperer(Pawn d, Map map, PitMapMemory mem)
+        {
+            if (mem.pupils.Count == 0) return null;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                if (!a.Dead && !a.Downed && mem.pupils.Contains(a.thingIDNumber) && a.Position.InHorDistOf(d.Position, PupilReach)) return a;
+            return null;
+        }
+
         public static bool Detention(Map map)
         {
             if (map == null) return false;
@@ -274,10 +317,11 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Questions.Length);
         }
 
-        static void Answer(Pawn p, Thing board, Map map, int q)
+        static void Answer(Pawn p, Thing board, Map map, int q, Pawn whisperer)
         {
             int skill = p.skills != null ? p.skills.GetSkill(SkillDefOf.Intellectual).Level : 0;
-            float chance = Math.Min(AnswerMax, AnswerBase + AnswerPerSkill * skill);
+            float chance = Math.Min(AnswerMax, AnswerBase + AnswerPerSkill * skill + (whisperer != null ? PupilHelp : 0f));
+            string hint = whisperer != null ? " (The " + whisperer.LabelNoCount + " at the next desk, the new pupil, whispered something behind its fin.)" : "";
             bool right = Rand.Chance(chance);
             PitLog log = PitLog.Get;
             if (right)
@@ -291,14 +335,14 @@ namespace OpenSeas
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, RightXp, false);
                 PitThoughts.Give(p, "OS_PitThought_GoldStar");
                 MoteMaker.ThrowText(p.DrawPos, map, "*a gold star*", 4f);
-                Messages.Message("On the blackboard in the drowned school, in neat round chalk: " + Q(q) + " " + p.LabelShort + " had a go. \"" + A(q).CapitalizeFirst() + ".\" Right. A little gold star stuck itself to the back of their hand. (" + (log != null ? log.goldStars : 0) + " gold stars for the colony.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("On the blackboard in the drowned school, in neat round chalk: " + Q(q) + " " + p.LabelShort + " had a go. \"" + A(q).CapitalizeFirst() + ".\" Right. A little gold star stuck itself to the back of their hand. (" + (log != null ? log.goldStars : 0) + " gold stars for the colony.)" + hint, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             else
             {
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, WrongXp, false);
                 PitThoughts.Give(p, "OS_PitThought_WrongAnswer");
                 MoteMaker.ThrowText(board.DrawPos, map, "*squeak, squeak*", 3f);
-                Messages.Message("On the blackboard in the drowned school, in neat round chalk: " + Q(q) + " " + p.LabelShort + " had a go, and got it wrong, and the board rubber rubbed it out by itself and the chalk wrote underneath, very neatly: " + A(q) + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("On the blackboard in the drowned school, in neat round chalk: " + Q(q) + " " + p.LabelShort + " had a go, and got it wrong, and the board rubber rubbed it out by itself and the chalk wrote underneath, very neatly: " + A(q) + "." + hint, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 

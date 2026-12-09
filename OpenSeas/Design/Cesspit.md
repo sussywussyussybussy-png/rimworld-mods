@@ -167,7 +167,7 @@ What it means for the build:
     one, odd socks that pair up across dives, the dryer seal not to be woken, the ironing ray, the spin cycle, the sock
     drawer, a warm towel, a service wash; finished in 789 with every sock paired and the launderette's last basket).
     **The drowned school** (790, being built, `PitSchool.cs`: rows of little desks, a blackboard with a question every
-    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; still to come, fish that sit the
+    dive and a gold star for the right answer; 791 the bell, and detention for the hunters; 792 the register, answered for the dead; 793 the lollipop whale sees divers across; 794 a school report at home; 795 a hunter turns pupil after detention; still to come, fish that sit the
     lessons in rows), and after it **the drowned greenhouse** (800:
     panes of glass gone green, a garden grown upward into the water, seed packets that never rotted, a gardener's
     shed with something living in it).
@@ -801,6 +801,8 @@ What it means for the build:
 - A lollipop sign keepsake from the whale, set up at home as a crossing that slows raiders.
 - Parents' evening: a night when something large and patient sits at a little desk and wants to talk about the colony.
 - Sports day on the school's flooded field: an egg-and-spoon race with a pearl.
+- Parents' evening at night: the headmaster shark at a little desk, reading the colony's school report back to it.
+- A pupil that survives to the end of the dive comes home in the diver's wake as a tame fish.
 
 ## Done
 
@@ -2225,6 +2227,9 @@ The lollipop whale, the school's rare, is its crossing patrol. While it lives on
 ### Round 794, the school report
 The colony's third gold star brings home a school report (`OS_PitSchoolReport`, `Building_PitSchoolReport`, new art: a cream card in a thin black frame, a crest, ruled handwriting, a column of gold stars and a red tick), found inside a desk, given minified to the diver with a letter (PitLog.schoolReport). Its inspect string reads the colony's gold stars, lessons learned out of sixteen, and the teacher's remark (from "Could do better. Is easily distracted by things trying to eat them." up to "Top of the class. There is nothing more we can teach you down here. Go home."). Every morning at eight, everyone indoors in its room reads it: "could do better" (+1), "a credit to the colony" (+2, from eight stars) or "top of the class" (+4, every lesson learned). ErrorOnce 81224163.
 
+### Round 795, the new pupil
+When detention ends (the hour after the bell; PitMapMemory.detentionOver), one hunter on the layer (any creature with a hunting sight, not the lollipop whale) stays at its little desk with its fin raised: it has learned its lesson, and for the rest of the dive it never starts a hunt (PitMapMemory.pupils; PitSchool.Pupil, a per-pair skip in PitHunt). A diver who has a go at a blackboard with a pupil within four cells is whispered the answer behind its fin: +20% chance of getting it right, and the message says so.
+
 ### Round 792, the register
 The register: at nine, once a dive, a voice calls the register through the drowned school; every diver answers "present", then up to three of the colony's dead are called and pencil fish answer "present" for them. OS_PitThought_Register (+1, or +3 when the dead are answered for).
 
@@ -2233,3 +2238,6 @@ The crossing: while the lollipop whale lives, hunters do not start after a diver
 
 ### Round 794, the school report
 The school report: the colony's third gold star gives a framed school report (OS_PitSchoolReport, new art); its inspect string reads gold stars, lessons learned and a teacher's remark, and every morning at eight its room reads it (+1 could do better, +2 a credit, +4 top of the class). ErrorOnce 81224163.
+
+### Round 795, the new pupil
+The new pupil: when detention ends, one hunter on the school layer stays a pupil for the dive and never hunts again (PitSchool.Pupil in PitHunt); a pupil near a diver at a blackboard whispers the answer (+20% chance).
