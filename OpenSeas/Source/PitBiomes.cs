@@ -215,6 +215,8 @@ namespace OpenSeas
                 A("Fish_Pit_BellhopCrab", "Fish_Pit_RoomServiceJelly", "Fish_Pit_DoormanSnail"), A("Fish_Pit_SleepwalkerSquid", "Fish_Pit_ChambermaidCuttle", "Fish_Pit_DoNotDisturbShark")),
             new PitBiome(9, -1, "Rink", "the drowned roller rink", "A roller rink, sunk whole: an oval of pale maple boards gone soft and silvery, a low rail all the way round worn smooth by hands, a mirrorball hanging dark from the roof, a rink organ against one wall with its pipes full of sea, and skate-hire counters with pairs of old skates in pigeonholes behind them, laces trailing. Now and then, somewhere, a wheel turns, and you hear it go all the way round.",
                 A("Fish_Pit_RollerCrab", "Fish_Pit_DiscoBallJelly", "Fish_Pit_OrganistSnail"), A("Fish_Pit_CouplesSkateSquid", "Fish_Pit_SkateKeyCuttle", "Fish_Pit_SpeedSkateShark")),
+            new PitBiome(9, -1, "Parlour", "the drowned ice-cream parlour", "An ice-cream parlour, sunk whole: black and white tiles, little wire chairs and round marble tables, a soda fountain with its brass taps gone green, and long marble counters with tubs of ice cream under glass that has never melted, not in all this water, every tub a colour nobody has a name for. Somewhere a spoon chimes against a glass dish, and stops.",
+                A("Fish_Pit_SundaeCrab", "Fish_Pit_WaferJelly", "Fish_Pit_SprinkleSnail"), A("Fish_Pit_BrainFreezeSquid", "Fish_Pit_ScoopCuttle", "Fish_Pit_KnickerbockerShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -398,6 +400,7 @@ namespace OpenSeas
             { "Studio", "Fish_Pit_SepiaWhale" },
             { "Hotel", "Fish_Pit_HoneymoonWhale" },
             { "Rink", "Fish_Pit_MirrorballWhale" },
+            { "Parlour", "Fish_Pit_NeapolitanWhale" },
         };
 
         // The rare visitor of this place, or null.

@@ -173,6 +173,8 @@ namespace OpenSeas
         public Dictionary<int, int> rinkWay = new Dictionary<int, int>();     // diver -> which way round they went (-1 the wrong way)
         public List<int> wrongWay = new List<int>();                            // divers the wrong way round has saved, this dive
         public bool mirrorballDanced;                                           // round 868: the mirrorball whale has turned, this dive
+        public Dictionary<int, int> tubNear = new Dictionary<int, int>();     // round 870: diver -> looks at an ice-cream counter
+        public List<int> scoopFor = new List<int>();                            // divers who have been given a scoop, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -597,6 +599,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref wrongWay, "osWrongWay", LookMode.Value);
             if (wrongWay == null) wrongWay = new List<int>();
             Scribe_Values.Look(ref mirrorballDanced, "osMirrorballDanced", false);
+            Scribe_Collections.Look(ref tubNear, "osTubNear", LookMode.Value, LookMode.Value);
+            if (tubNear == null) tubNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref scoopFor, "osScoopFor", LookMode.Value);
+            if (scoopFor == null) scoopFor = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

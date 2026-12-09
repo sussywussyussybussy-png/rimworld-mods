@@ -184,7 +184,7 @@ What it means for the build:
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
     the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home), and next **the drowned ice-cream parlour**
-    (870: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
+    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
     sundae crabs, wafer jellies and sprinkle snails by day; by night brain-freeze squid, scoop cuttles and the knickerbocker shark; the neapolitan whale,
     rare; ideas: a scoop a dive from the counter, sixteen flavours nobody has tasted, brain freeze, the float, the hundreds and thousands, the sundae
     for a table of four, finished at 879 with the last flavour and the soda fountain for home).
@@ -992,6 +992,7 @@ What it means for the build:
 - - The mirrorball whale sets everyone dancing (868); the finale at 869: the last pair hired, the organ plays every song, the lights down, the mirrorball for home that turns over the colony's dining room.
 - - The finale at 869: the last pair hired, the organ plays every song it ever played, the lights go down, the rink closes, and the mirrorball for home (a building that turns over the colony's rec room each evening, recreation for all in its room).
 - - Next stratum, 870: the drowned ice-cream parlour: a scoop a dive from sixteen flavours nobody has tasted, brain freeze, the float, the sundae for four, the knickerbocker shark, the neapolitan whale.
+- - Brain freeze (the brain-freeze squid stuns a diver a moment, and a hunter too); the float at the soda fountain; hundreds and thousands from sprinkle snails; the sundae for four at one table; the knickerbocker shark; the neapolitan whale; the finale at 879 with the last flavour and the soda fountain for home.
 
 ## Done
 
@@ -2679,3 +2680,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 869, the last skate
 - 869: the last skate, the rink finished: with all 16 pairs hired the organ plays every song it ever played and everyone goes round, the lights go down, every hunt ends and the rink hunts no more; +6/+3; the rink's little mirrorball for home (new art), which turns every evening and fills its room with dancing.
+
+### Round 870, the drowned ice-cream parlour
+- 870: a new stratum, the drowned ice-cream parlour: chequered tiles, marble ice-cream counters (new art), seven creatures with art (sundae crab, wafer jelly, sprinkle snail; brain-freeze squid, scoop cuttle, the knickerbocker shark; the neapolitan whale); a diver who waits at a counter is handed a cone of one of 16 flavours nobody has a name for (new art, edible), +3.

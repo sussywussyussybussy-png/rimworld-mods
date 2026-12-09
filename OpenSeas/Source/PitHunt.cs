@@ -143,6 +143,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned grand hotel: " + e, 81224182); }
             try { PitRink.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned roller rink: " + e, 81224187); }
+            try { PitParlour.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned ice-cream parlour: " + e, 81224190); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

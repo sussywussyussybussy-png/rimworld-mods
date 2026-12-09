@@ -11095,6 +11095,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SundaeCrab</defName>
+    <label>sundae crab</label>
+    <description>A small round crab, pale pink, its shell heaped with bright red knobs and coloured flecks like a sundae with cherries and sprinkles, that potters about the drowned ice-cream parlour by day under the little wire chairs.\n\nFound nowhere but the cesspit. Sweet and cold; very fresh. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SundaeCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WaferJelly</defName>
+    <label>wafer jelly</label>
+    <description>A round pale gold jelly the colour of a wafer cone, with a soft light at its heart, that drifts about the drowned ice-cream parlour's counter by day and stands itself up in the tubs.\n\nFound nowhere but the cesspit. Light and crisp; it tastes faintly of vanilla. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaferJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SprinkleSnail</defName>
+    <label>sprinkle snail</label>
+    <description>A little snail with a shell as white as a scoop of vanilla and a pink ribbon of raspberry ripple wound through it, that creeps along the drowned ice-cream parlour's marble counter by day and leaves a trail of coloured sprinkles behind it.\n\nFound nowhere but the cesspit. Sweet and crunchy. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SprinkleSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrainFreezeSquid</defName>
+    <label>brain-freeze squid</label>
+    <description>A pale icy-blue squid that comes out at night in the drowned ice-cream parlour, cold to the touch, so cold that anyone who gets too close feels it behind the eyes.\n\nFound nowhere but the cesspit. Very cold and clean; eat it slowly. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrainFreezeSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ScoopCuttle</defName>
+    <label>scoop cuttle</label>
+    <description>A round silver-grey cuttlefish with a curved back like the bowl of an ice-cream scoop, that comes out at night in the drowned ice-cream parlour and goes along the tubs, smoothing them over.\n\nFound nowhere but the cesspit. Clean and firm. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScoopCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KnickerbockerShark</defName>
+    <label>knickerbocker shark</label>
+    <description>A tall-finned shark, strawberry pink with a cream belly and chocolate-brown tips to its fins, like a knickerbocker glory, that hunts the drowned ice-cream parlour at night, and is the only thing there that is not sweet.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ice-cream parlour, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnickerbockerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NeapolitanWhale</defName>
+    <label>neapolitan whale</label>
+    <description>A vast strawberry-pink whale with a cream belly, flecked all over with chocolate chips, three flavours like a block of neapolitan, very rarely in the drowned ice-cream parlour, drifting over the counter as slowly as something melting.\n\nFound nowhere but the cesspit. Sweet and very tender; three flavours in every slice. Found nowhere but the drowned ice-cream parlour, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeapolitanWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -18314,4 +18398,84 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 870: the drowned ice-cream parlour (PitParlour) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceCreamCounter</defName>
+    <label>ice-cream counter</label>
+    <description>A long marble counter with a curved glass front, and under the glass a row of tubs of ice cream, every one a colour nobody has a name for, none of them melted, with a scoop standing in a jug of water at the end and a stack of wafer cones beside it.\n\nA diver who stands at it a moment is handed a cone across it. A different flavour for every diver; the colony remembers every one it has tasted.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceCreamCounter</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitIceCream</defName>
+    <label>drowned ice cream</label>
+    <description>A wafer cone with a scoop of ice cream on it from the drowned ice-cream parlour, a colour nobody has a name for, cold as the bottom of the sea and not melting at all. It tastes of something you have never tasted and somehow always wanted.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitIceCream</texPath>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.2</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Nutrition>0.1</Nutrition>
+      <Mass>0.1</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_NewFlavour</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a new flavour</label>
+        <description>An ice-cream counter in a drowned parlour handed me a cone of a flavour nobody has a name for. I have been trying to describe it ever since. I cannot. I want another.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Parlour</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitParlourTiles</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_IceCreamCounter</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Parlour</defName>
+    <label>the drowned ice-cream parlour</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Parlour</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>
