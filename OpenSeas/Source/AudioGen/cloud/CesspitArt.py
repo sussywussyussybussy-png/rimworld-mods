@@ -1838,6 +1838,33 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(3, 6)):
             x = cx - 60 + rnd.randint(0, 120); y = 20 + rnd.randint(0, 170)
             d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(120, 140, 120, 160))                                   # weed
+    elif kind == 'Skep':
+        # round 1090: a beekeeper's bench: a plank on two stone stands with two or three domed straw skeps on it, coiled
+        # rope-on-rope of straw with a little arched entrance at the foot of each, and at the end a shelf with jars of
+        # honey on it, each with a white label and a cloth cap tied on with string
+        straw = rnd.choice([(206, 162, 76), (196, 150, 66), (214, 172, 86)])
+        dark = tuple(max(0, c - 56) for c in straw)
+        d.rectangle([20, 156, 36, 186], fill=(128, 124, 116, 255), outline=OUTLINE, width=2)                   # stone stands
+        d.rectangle([126, 156, 142, 186], fill=(128, 124, 116, 255), outline=OUTLINE, width=2)
+        d.rectangle([10, 146, 152, 158], fill=(132, 96, 58, 255), outline=OUTLINE, width=3)                    # the bench
+        n = rnd.randint(2, 3)
+        for k in range(n):
+            cx = 40 + k * (84 // max(1, n - 1)) if n > 1 else 80
+            w = rnd.randint(22, 26); h = rnd.randint(52, 62)
+            d.pieslice([cx - w, 146 - h, cx + w, 146 + h], 180, 360, fill=straw + (255,), outline=OUTLINE, width=3)  # the dome
+            for y in range(146 - h + 8, 144, 7):
+                hw = int(w * (1 - ((146 - y) / float(h)) ** 2) ** 0.5) - 3
+                if hw > 2: d.line([(cx - hw, y), (cx + hw, y)], fill=dark + (255,), width=2)                    # the coils of straw
+            d.pieslice([cx - 7, 132, cx + 7, 150], 180, 360, fill=(30, 22, 12, 255))                             # the entrance
+        for k in range(rnd.randint(2, 3)):
+            x = 160 + k * 0; y = 172 - k * 30
+            if y < 100: break
+            d.rectangle([156, y + 22, 196, y + 26], fill=(132, 96, 58, 255), outline=OUTLINE)                  # shelf
+            for j in range(2):
+                jx = 160 + j * 18
+                d.rectangle([jx, y, jx + 14, y + 22], fill=(220, 150, 40, 255), outline=OUTLINE)               # a jar of honey
+                d.rectangle([jx + 2, y + 9, jx + 12, y + 16], fill=(250, 248, 240, 255))                      # its label
+                d.polygon([(jx - 2, y + 2), (jx + 16, y + 2), (jx + 13, y - 4), (jx + 1, y - 4)], fill=(236, 230, 214, 255), outline=OUTLINE)  # cloth cap
     elif kind == 'RopeCoil':
         # round 1080: a ropewalk peg board: a long oak rail on two posts with stout pegs, and hanging from them coils of
         # new rope made to order, each a different thickness and colour of hemp or manila, each with a brown paper tag
@@ -4928,7 +4955,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep']
 
 def features():
     import os

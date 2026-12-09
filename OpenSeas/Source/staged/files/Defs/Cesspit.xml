@@ -12943,6 +12943,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CombCrab</defName>
+    <label>comb crab</label>
+    <description>A squat crab whose shell is the deep gold of old honeycomb, pitted all over with darker cells like a comb half filled, that sits among the skeps of the drowned apiary by day and builds, slowly and patiently, the way the bees did.\n\nFound nowhere but the cesspit. Sweet and rich. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CombCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SmokeJelly</defName>
+    <label>smoke jelly</label>
+    <description>A soft grey jelly, pale as the smoke from a beekeeper's smoker, with a faint warm glow at its heart like the smouldering sacking inside it, that drifts slowly between the hives of the drowned apiary by day.\n\nFound nowhere but the cesspit. Light and faintly smoky. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SmokeJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PropolisSnail</defName>
+    <label>propolis snail</label>
+    <description>A snail with a glossy shell the dark red-brown of propolis, the bee glue, ringed with bands of pale beeswax yellow, that creeps over the hive boxes of the drowned apiary by day, and where it has been everything shines.\n\nFound nowhere but the cesspit. Tender and resinous. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PropolisSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DroneEel</defName>
+    <label>drone eel</label>
+    <description>A long eel banded black and amber like a bee, with a deep low hum that carries the length of the walled garden of the drowned apiary at night.\n\nFound nowhere but the cesspit. Firm and sweet. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DroneEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SwarmCuttle</defName>
+    <label>swarm cuttle</label>
+    <description>A cuttlefish the soft amber of new honey, banded darker, that hangs among the lime trees of the drowned apiary at night, quite still, like a swarm hanging from a branch.\n\nFound nowhere but the cesspit. Mild and honeyed. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SwarmCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_QueenShark</defName>
+    <label>queen shark</label>
+    <description>A long shark the bright gold of a queen bee, with a pale belly and black-tipped fins, that hunts the drowned apiary at night, and whoever it catches is stung all over.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned apiary, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QueenShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HiveWhale</defName>
+    <label>hive whale</label>
+    <description>A vast whale the warm gold of a straw skep, paler underneath and flecked darker all over like the weave of the straw, very rarely in the drowned apiary, and the whole garden hums when it passes, as if every hive were full again.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned apiary, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HiveWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -22977,6 +23061,57 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Ropewalk</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1090: the drowned apiary (PitApiary) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Skep</defName>
+    <label>drowned skeps</label>
+    <description>A beekeeper's bench in a drowned walled garden, with domed straw skeps on it, coiled rope on rope of straw with a little arched door at the foot of each, and at the end a shelf of jars of honey put by for somebody and never fetched, each with a name on its label and a cloth cap tied on with string.\n\nA diver who stands at it a while can open one of the jars at last, for whoever it was put by for. A different jar for every diver; the colony remembers every one it has opened.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Skep</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_JarOpened</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>opened a jar of honey</label>
+        <description>In the drowned apiary I opened a jar of honey that was put by for somebody and never fetched, and it was clear and golden and smelled of lime flowers. I had a spoonful for them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Apiary</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitApiaryPaths</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Skep</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Apiary</defName>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Apiary</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1089: the ropewalk's gate bell, given at the last coil (PitRopewalk, Building_PitHomeGateBell); not built, only given -->
