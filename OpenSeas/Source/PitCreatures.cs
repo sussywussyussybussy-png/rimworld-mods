@@ -260,7 +260,7 @@ namespace OpenSeas
                 case "Fish_Pit_Tuskwhale": return i == 0 ? "tusk" : "flukes";
                 case "Fish_Pit_Dunkleosteus": return i == 0 ? "bone blades" : "tail";
                 case "Fish_Pit_Archelon": return i == 0 ? "beak" : "flipper";
-                case "Fish_Pit_GargoyleRay": return i == 0 ? "stinger" : "wing";
+                case "Fish_Pit_GargoyleRay": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_SleeperShark": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_Megalodon": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_FrostRay": return i == 0 ? "stinger" : "wing";
@@ -867,7 +867,7 @@ namespace OpenSeas
                 case "Fish_Pit_NightMoray": return i == 0 ? "teeth" : "coils";
                 case "Fish_Pit_KelpDragon": return i == 0 ? "snout" : "snout";
                 case "Fish_Pit_FrostKrill": return i == 0 ? "feelers" : "feelers";
-                case "Fish_Pit_CobbleCrab": return i == 0 ? "claw" : "small claw";
+                case "Fish_Pit_CobbleCrab": return i == 0 ? "beak" : "wings";
                 case "Fish_Pit_GraveHag": return i == 0 ? "rasp" : "coils";
                 case "Fish_Pit_AuroraStar": return i == 0 ? "arms" : "arms";
             }

@@ -394,6 +394,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - pine marten (a tree-climbing mustelid; the roller stoat is a weasel, a different body): peregrine pine marten (loft)
 - dodo (the great flightless pigeon of the old world): homing dodo (loft)
 - glass lizard (a legless lizard whose tail breaks off): ghost glass lizard (glass forest)
+- guineafowl (helmeted): cobble guineafowl (sunken city)
+- flying dragon (draco, a gliding lizard): gargoyle flying dragon (sunken city)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -480,13 +482,13 @@ a real animal of a different species is kept but given ways and attacks of its o
 - sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid, glass squid are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid, prism cuttlefish are remade.
-- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble, cinder, brine, lattice,
+- crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder, brine, lattice,
   crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
   turnkey crab are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle, archivist turtle are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
   shark are remade.
-- rays (12): velvet, frost, obsidian keep; gargoyle ray, wreck wraith, sky ray, brine skater, reflection are remade.
+- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith, sky ray, brine skater, reflection are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
   keep; veil, sulphur bell, heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
@@ -507,7 +509,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the kelp cathedral (redesign 49; all kept): kelp seal (Curious), helicoprion (Grip), garibaldi (Alarm), kelp dragon (Shy), wolf eel (Mend: pairs for life), horn shark (Spines)
 - [x] the ice grotto (redesign 50, 9 Dec; all kept): frostshell turtle (ShellUp), tusk whale (Alarm), harp seal (Shy; attacks now teeth and fore-claws, unlike the kelp seal), frost krill (Dazzle), dunkleosteus (Grip), snow crab (Chill)
 - [x] the glass forest (redesign 50): mirror gar (Curious), bellfish (Alarm), hollow cod (Shy), shard pike (Grip), ghost glass lizard (Shed; was the ghost shrimp, a copy of the frost krill), flashlightfish (Dazzle)
-- [ ] the sunken city: cobble crab, archelon, sergeant major, lamplighter octopus, gargoyle ray, spanish dancer
+- [x] the sunken city (redesign 51, 9 Dec): cobble guineafowl (Alarm; was the cobble crab, a copy of the coral-backed crab), archelon (ShellUp), sergeant major (Curious), lamplighter octopus (Ink), gargoyle flying dragon (Dazzle: its throat flag; was the gargoyle ray), spanish dancer (Shy)
 - [ ] the whale fall: mourning whale, sleeper shark, squat lobster, grave hagfish, megalodon, rattail
 - [ ] the brinicle field: frostshell turtle, frost ray, crocodile icefish, rime serpent, leopard seal, giant sea spider
 - [ ] the twilight shelf: frost hake, ghost sole, hatchetfish, lamp-jaw, lumenfish, sixgill shark

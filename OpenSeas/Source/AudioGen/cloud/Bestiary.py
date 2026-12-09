@@ -8852,3 +8852,67 @@ def ghost_glass_lizard(p, side):
                lambda d, p: p.line([(0.04, 0.32), (0.04, 0.46)], fold, 2, d), rim=0.013)
         for s in (-1, 1): p.eye(0.04 + s * 0.07, 0.42, 0.015, C('c89030'))
 make('Fish_Pit_GhostShrimp', ghost_glass_lizard, 0.6)
+
+# ------------------------------------------------------------------ redesign 51 (9 Dec): the sunken city
+def cobble_guineafowl(p, side):
+    # a helmeted guineafowl: a round hunched body, slate-grey dotted all over with white like worn paving, a drooping
+    # short tail, a small bare blue face, a bony grey-brown casque like a helmet on its crown, red wattles; grey stubs
+    slate, spot, face, casque, wattle, bill = C('6a6e74'), C('e8e8e4'), C('7ab0d0'), C('a08a6a'), C('c83a30'), C('c8b8a0')
+    def spots(pts):
+        return lambda d, p: [p.dot(x, y, 0.014, spot, d) for x, y in pts]
+    if side:
+        stubs(p, [(-0.02, 0.15)], [(0.05, 0.14)], C('5a5e64'), (0.025, 0.035))
+        p.part(ell(-0.24, 0.02, 0.07, 0.05, 0.5), slate, spots([(-0.26, 0.03), (-0.22, 0.0)]), rim=0.012)
+        p.part(ell(-0.02, 0.0, 0.22, 0.15, -0.05, 70), slate,
+               spots([(x + (0.03 if k % 2 else 0), y) for k, y in enumerate((-0.09, -0.04, 0.01, 0.06, 0.11)) for x in (-0.18, -0.12, -0.06, 0.0, 0.06, 0.12)
+                      if ((x + (0.03 if k % 2 else 0)) / 0.2) ** 2 + (y / 0.13) ** 2 < 0.8]), rim=0.016)
+        p.part(tube([(0.12, -0.04), (0.18, -0.1), (0.22, -0.14)], [0.07, 0.055, 0.045]), slate, rim=0.014)
+        p.part(ell(0.25, -0.16, 0.055, 0.045), face, rim=0.012)
+        p.part([(0.2, -0.19), (0.23, -0.29), (0.29, -0.19)], casque, rim=0.01)
+        p.part([(0.29, -0.18), (0.37, -0.15), (0.29, -0.12)], bill, rim=0.008)
+        p.part(ell(0.27, -0.1, 0.022, 0.032), wattle, rim=0.008)
+        p.eye(0.26, -0.17, 0.012, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.08, 0.0), (0.08, 0.0)], [], C('5a5e64'), (0.035, 0.03))
+        p.part(ell(0, -0.22, 0.06, 0.07), slate, spots([(0, -0.24)]), rim=0.012)
+        p.part(ell(0, -0.02, 0.15, 0.2, 0, 70), slate,
+               spots([(x + (0.025 if k % 2 else 0), y) for k, y in enumerate((-0.15, -0.1, -0.05, 0.0, 0.05, 0.1)) for x in (-0.12, -0.07, -0.02, 0.03, 0.08)
+                      if ((x + (0.025 if k % 2 else 0)) / 0.13) ** 2 + (y / 0.18) ** 2 < 0.8]), rim=0.016)
+        p.part(ell(0, 0.21, 0.055, 0.06), face, rim=0.012)
+        p.part(ell(0, 0.2, 0.025, 0.035), casque, rim=0.01)
+        p.part([(-0.025, 0.26), (0, 0.32), (0.025, 0.26)], bill, rim=0.008)
+        for s in (-1, 1):
+            p.part(ell(s * 0.05, 0.25, 0.016, 0.02), wattle, rim=0.006)
+            p.eye(s * 0.035, 0.23, 0.01, C('1a1a1a'))
+make('Fish_Pit_CobbleCrab', cobble_guineafowl, 0.5)
+
+def gargoyle_flying_dragon(p, side):
+    # a flying dragon (draco): a slender stone-grey lizard with a wing of skin on long ribs each side, banded darker and
+    # dotted amber, two little horn scales over the eyes like a carving's, a yellow throat flag, a long thin tail; stubs
+    stone, wing, band, amber, flag, dark = C('8a867c'), C('b0aa9c'), C('6a6458'), C('e0a040'), C('e8c840'), C('3a3630')
+    if side:
+        stubs(p, [(-0.08, 0.07), (0.12, 0.07)], [(-0.04, 0.06), (0.16, 0.06)], C('6e6a60'), (0.02, 0.025))
+        p.part(tube([(-0.16, 0.02), (-0.36, 0.04), (-0.56, 0.06), (-0.66, 0.06)], [0.03, 0.02, 0.012, 0.008]), stone,
+               lambda d, p: [p.line([(x, 0.02), (x, 0.06)], band, 3, d) for x in (-0.3, -0.42, -0.54)], rim=0.012)
+        p.part(ell(0.0, -0.04, 0.17, 0.07, -0.04, 50), wing,
+               lambda d, p: ([p.line([(x, -0.01), (x - 0.03, -0.1)], band, 2, d) for x in (-0.1, -0.04, 0.02, 0.08, 0.13)],
+                             [p.dot(x, -0.06, 0.013, amber, d) for x in (-0.08, 0.0, 0.08)]), rim=0.012)
+        p.part(ell(0.0, 0.02, 0.18, 0.05), stone, lambda d, p: p.line([(-0.14, 0.0), (0.16, 0.0)], band, 3, d), rim=0.014)
+        p.part([(0.24, 0.04), (0.3, 0.12), (0.34, 0.05)], flag, rim=0.008)
+        p.part([(0.16, -0.02), (0.26, -0.04), (0.36, -0.01), (0.38, 0.02), (0.3, 0.05), (0.18, 0.05)], stone, rim=0.012)
+        p.part([(0.27, -0.035), (0.29, -0.08), (0.31, -0.03)], dark, rim=0.006)
+        p.eye(0.3, -0.01, 0.011, C('d89030'))
+    else:
+        stubs(p, [(-0.09, 0.12), (0.09, 0.12), (-0.08, -0.13), (0.08, -0.13)], [], C('6e6a60'), (0.025, 0.02))
+        p.part(tube([(0, -0.16), (0.02, -0.34), (-0.02, -0.52), (0.0, -0.64)], [0.03, 0.02, 0.012, 0.008]), stone,
+               lambda d, p: [p.line([(-0.02, y), (0.02, y)], band, 3, d) for y in (-0.3, -0.42, -0.54)], rim=0.012)
+        for s in (-1, 1):
+            p.part([(s * 0.04, 0.08), (s * 0.2, 0.1), (s * 0.3, 0.02), (s * 0.3, -0.06), (s * 0.2, -0.12), (s * 0.04, -0.1)], wing,
+                   lambda d, p, s=s: ([p.line([(s * 0.04, y0), (s * x, y)], band, 2, d) for y0, x, y in ((0.06, 0.2, 0.09), (0.02, 0.29, 0.02), (-0.03, 0.29, -0.05), (-0.08, 0.2, -0.11))],
+                                      [p.dot(s * x, y, 0.013, amber, d) for x, y in ((0.18, 0.04), (0.22, -0.05), (0.12, -0.06))]), rim=0.012)
+        p.part(ell(0, -0.02, 0.05, 0.17), stone, lambda d, p: p.line([(0, -0.14), (0, 0.12)], band, 3, d), rim=0.014)
+        p.part([(-0.04, 0.14), (-0.05, 0.22), (0, 0.3), (0.05, 0.22), (0.04, 0.14)], stone, rim=0.012)
+        for s in (-1, 1):
+            p.part([(s * 0.02, 0.24), (s * 0.05, 0.27), (s * 0.04, 0.22)], dark, rim=0.006)
+            p.eye(s * 0.035, 0.22, 0.01, C('d89030'))
+make('Fish_Pit_GargoyleRay', gargoyle_flying_dragon, 0.5)

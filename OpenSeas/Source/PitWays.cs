@@ -426,6 +426,14 @@ namespace OpenSeas
             { "Fish_Pit_ShardPike", Grip },                  // a pike's fine teeth hold
             { "Fish_Pit_GhostShrimp", Shed },                // a glass lizard: the tail breaks off and wriggles
             { "Fish_Pit_Flashlightfish", Dazzle },           // the lids open on two lamps
+            // redesign 51 (9 Dec): the sunken city (the cobble crab and the gargoyle ray, copies of the coral-backed crab and
+            // the rays, are now a cobble guineafowl and a gargoyle flying dragon; the rest kept)
+            { "Fish_Pit_CobbleCrab", Alarm },                // one shrieks, and the whole street of them runs
+            { "Fish_Pit_Archelon", ShellUp },                // under a shell as wide as a cart
+            { "Fish_Pit_SergeantMajor", Curious },           // it darts up to a diver by its eggs, and stays
+            { "Fish_Pit_LamplighterOctopus", Ink },          // ink, and the lights go out
+            { "Fish_Pit_GargoyleRay", Dazzle },              // a flying dragon's yellow throat flag
+            { "Fish_Pit_SpanishDancer", Shy },               // it dances off up the street
         };
 
         public static int Of(Thing t)

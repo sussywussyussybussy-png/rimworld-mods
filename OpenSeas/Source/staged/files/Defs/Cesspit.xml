@@ -5722,8 +5722,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CobbleCrab</defName>
-    <label>cobble crab</label>
-    <description>A grey crab mottled exactly like the paving stones of the sunken city. By day it walks the streets in twos and threes, as if it had errands; at night it goes indoors.\n\nFound nowhere but the cesspit. Sweet brown meat, good in anything.</description>
+    <label>cobble guineafowl</label>
+    <description>A round, hunched bird the grey of the sunken city's paving, dotted all over with white like worn stones, with a small bare blue face, red wattles and a bony grey-brown casque on its crown like a helmet. By day it walks the streets in twos and threes, nose down, all in a line, as if it had errands; at night it goes indoors. Hurt one and every guineafowl in the street goes up shrieking and runs.\n\nFound nowhere but the cesspit. Dark, rich meat, like a pheasant's.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CobbleCrab</texPath>
     </graphicData>
@@ -6369,8 +6369,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GargoyleRay</defName>
-    <label>gargoyle ray</label>
-    <description>A grey ray with two stone-coloured horns that sleeps flat on the sunken city's roofs all day, where it looks exactly like a carving. At night it lifts off and glides the streets, little amber lights along its wings.\n\nFound nowhere but the cesspit.</description>
+    <label>gargoyle flying dragon</label>
+    <description>A slender stone-grey lizard with a wing of skin on long ribs along each side, banded darker and dotted with amber, two little horn scales over its eyes and a long thin tail. All day it sits flat on the sunken city's roofs and cornices, where it looks exactly like a carving; at night it spreads its wings and glides from roof to roof down the streets, after the things that come out. Frighten it and it flicks out a bright yellow flag from its throat, so sudden and so bright that the one who frightened it sees nothing else for a moment.\n\nFound nowhere but the cesspit. Little meat; it is caught for the wings, which dry like parchment.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GargoyleRay</texPath>
     </graphicData>

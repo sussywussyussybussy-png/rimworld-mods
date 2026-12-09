@@ -4723,3 +4723,12 @@ forest the ghost shrimp, a shrimp swarm like the frost krill, is now the ghost g
 frosted glass, alone or in twos, whose tail breaks off and wriggles while it gets away (Shed). The others are kept, with
 ways: the mirror gar comes to show a diver their face, the bellfish rings and the others go, the hollow cod drift off,
 the shard pike holds, the flashlightfish dazzle.
+
+### Redesign 51 (9 Dec), the sunken city
+
+The cobble crab (one more crab like the coral-backed crab) is now the cobble guineafowl: a round slate-grey bird dotted
+white like worn paving, with a bony helmet, that still walks the streets in twos and threes as if on errands; hurt one
+and the street of them runs shrieking (Alarm). The gargoyle ray (one more ray) is now the gargoyle flying dragon: a
+stone-grey gliding lizard with horn scales over its eyes that sits on the roofs like a carving and glides the streets at
+night; frightened, it flicks out a yellow throat flag (Dazzle). The archelon (ShellUp), the sergeant major (Curious),
+the lamplighter octopus (Ink) and the spanish dancer (Shy) are kept, with ways.
