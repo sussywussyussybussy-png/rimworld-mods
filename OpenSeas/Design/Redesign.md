@@ -43,6 +43,12 @@ what the animal is (a bear's shoulder hump, long head and thick clawed legs; not
 strokes that follow the body (not little "^" marks, which read as wool), and look at it big before committing.
 No legs or feet (the user, 9 Dec: "RimWorld animals don't have legs"): bodies only, the way the game draws its
 animals. The dryer bear lost its legs and paws.
+Then stubs (the user, 9 Dec: "Whatever had legs that you removed.. give stubs instead. Stubs are okay"): an animal
+with legs gets short rounded stubs under the body (`stubs(...)` in Bestiary.py, drawn before the body, the far side a
+shade darker), never jointed legs or feet. Given stubs: the dryer bear, unclaimed walrus (fore-flippers), bath matron,
+ratchet mantis, postmaster pelican, hoopla penguin, ghost-train olm, barker cormorant, calliope iguana, coal
+tardigrade (all eight) and lifeguard capybara. The ironing lobster's short legs and the odd-sock cucumber's tube feet
+are already stub-like and stay.
 
 One floor a round, all seven (a creature that is already its own animal, like the fallen stars' sea angel, is kept). Compile, commit, push.
 

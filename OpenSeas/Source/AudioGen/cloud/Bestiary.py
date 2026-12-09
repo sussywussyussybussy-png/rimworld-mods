@@ -58,6 +58,13 @@ def blob(t, peak=0.55, front=0.6, back=1.0):
     if t < peak: return math.sin((t / peak) * math.pi / 2) ** back
     return math.cos(((t - peak) / (1 - peak)) * math.pi / 2) ** front
 
+def stubs(p, near, far, col, r, ang=0.0):
+    # stub legs (the user, 9 Dec: "stubs are okay"): short rounded nubs, drawn before the body so it sits on top of
+    # them; the far side's a shade darker. near/far: centres; r: (rx, ry); ang: a tilt, or a list of tilts
+    angs = ang if isinstance(ang, (list, tuple)) else None
+    for k, (x, y) in enumerate(far): p.part(ell(x, y, r[0], r[1], angs[k] if angs else ang, 32), dim(col, 0.22), rim=0.04)
+    for k, (x, y) in enumerate(near): p.part(ell(x, y, r[0], r[1], (angs[len(far) + k] if angs and len(angs) > len(far) + k else 0.0) if angs else ang, 32), col, rim=0.04)
+
 def caudal(p, side, B, kind, col, size=1.0, rim=0.05):
     # the tail fin at the tail end of the body (t = 0)
     if side:
@@ -568,7 +575,7 @@ def merged(p, parts, col, deco=None, rim=0.04, inset=0.014):
 
 def dryer_bear(p, side):
     # a big bear, a polar bear's build: long heavy body, a hump of muscle at the shoulders, a long neck and narrow head,
-    # small round ears, a black nose; no legs (RimWorld's animals are drawn without them); thick cream fur, shaggy at the belly
+    # small round ears, a black nose; stubs for legs (the user: no legs, then stubs are okay); thick cream fur, shaggy at the belly
     fur, far, shade, nose = C('f0e6cc'), C('d4c6a4'), C('c9b892'), C('2e2622')
     shag = lambda a: 1.0 + 0.03 * math.sin(a * 19) + 0.015 * math.sin(a * 41)
     strokes = []
@@ -581,6 +588,7 @@ def dryer_bear(p, side):
         return d
     if side:
         pts = [(rnd.uniform(-0.55, 0.25), rnd.uniform(-0.18, 0.08)) for i in range(16)]
+        stubs(p, [(-0.52, 0.24), (0.12, 0.22)], [(-0.44, 0.21), (0.2, 0.19)], fur, (0.085, 0.11))
         merged(p, [
             lambda e: ell(-0.15, 0.0, 0.5 - e, 0.22 - e, 0.0, 120, bump=lambda a: shag(a) + (0.09 * abs(math.sin(a * 22)) if math.sin(a) > 0.35 else 0.0)),  # body, shaggy at the belly
             lambda e: ell(0.14, -0.09, 0.24 - e, 0.2 - e, -0.2, 64, bump=shag),                     # shoulder hump
@@ -599,6 +607,7 @@ def dryer_bear(p, side):
         p.eye(0.66, -0.09, 0.02, nose, False)
     else:
         pts = [(rnd.uniform(-0.2, 0.2), rnd.uniform(-0.5, 0.25)) for i in range(16)]
+        stubs(p, [(-0.25, -0.46), (0.25, -0.46), (-0.24, 0.14), (0.24, 0.14)], [], fur, (0.09, 0.08))
         merged(p, [
             lambda e: ell(0.0, -0.16, 0.27 - e, 0.48 - e, 0.0, 96, bump=shag),                   # body
             lambda e: ell(0.0, 0.14, 0.24 - e, 0.2 - e, 0.0, 64, bump=shag),                      # shoulders
@@ -1067,9 +1076,11 @@ def pocketwatch_scallop(p, side):
 make('Fish_Pit_WatchSnail', pocketwatch_scallop)
 
 def unclaimed_walrus(p, side):
-    # a vast grey walrus, wrinkled, whiskered and tusked, a pale luggage-label patch on its back; no legs, only the
-    # body narrowing to its tail flippers
+    # a vast grey walrus, wrinkled, whiskered and tusked, a pale luggage-label patch on its back; stubs of fore-flippers,
+    # the body narrowing to its tail flippers
     skin, fold, label, tusk = C('8c7e78'), C('6e625e'), C('e8dcc0'), C('f4eedc')
+    if side: stubs(p, [(0.18, 0.27)], [(0.27, 0.24)], skin, (0.13, 0.06), -0.35)
+    else: stubs(p, [(-0.34, 0.18), (0.34, 0.18)], [], skin, (0.13, 0.065), [0.5, -0.5])
     if side:
         merged(p, [
             lambda e: ell(-0.1, 0.02, 0.58 - e, 0.27 - e, 0.0, 96),
@@ -1205,8 +1216,10 @@ def plug_seasquirt(p, side):
 make('Fish_Pit_PlugSnail', plug_seasquirt)
 
 def bath_hippo(p, side):
-    # a vast old grey hippopotamus, pink about the ears, eyes and mouth, whiskered; no legs
+    # a vast old grey hippopotamus, pink about the ears, eyes and mouth, whiskered; stub legs
     skin, pink, whisk = C('8e8a96'), C('e0a0a0'), C('3a3640')
+    if side: stubs(p, [(-0.5, 0.33), (0.2, 0.33)], [(-0.42, 0.3), (0.28, 0.3)], skin, (0.09, 0.1))
+    else: stubs(p, [(-0.38, -0.48), (0.38, -0.48), (-0.36, 0.2), (0.36, 0.2)], [], skin, (0.09, 0.08))
     if side:
         merged(p, [
             lambda e: ell(-0.12, 0.04, 0.6 - e, 0.3 - e, 0.0, 96),
@@ -1356,13 +1369,14 @@ class Shrunk(object):
 
 def ratchet_mantis(p, side):
     # a mantis shrimp: a long banded body of overlapping plates ending in a spread tail fan, a hinged head with two eyes
-    # on stalks, two clubbed forelimbs folded under the front like cocked springs; no walking legs; steel-blue
+    # on stalks, two clubbed forelimbs folded under the front like cocked springs; stubs of walking legs; steel-blue
     steel, band, club, eye = C('4a6c94'), C('2e4664'), C('8ab0d8'), C('3ac0a0')
     p = Shrunk(p, 0.86)
     if side:
         sp = path(lambda u: (-0.62 + 1.2 * u, 0.03 * math.sin(u * math.pi)), 30)
         rr = [0.1 + 0.03 * math.sin(u * math.pi * 0.9) for u in [i / 29.0 for i in range(30)]]
         p.part([(-0.6, -0.02), (-0.9, -0.2), (-0.95, -0.05), (-0.95, 0.08), (-0.9, 0.2), (-0.6, 0.04)], club, lambda d, p: [p.line([(-0.62, 0.01), (-0.92, y)], dim(club, 0.25), 3, d) for y in (-0.15, -0.05, 0.05, 0.15)], rim=0.04)
+        stubs(p, [(x, 0.15) for x in (-0.1, 0.05, 0.2)], [(x + 0.04, 0.13) for x in (-0.1, 0.05, 0.2)], club, (0.03, 0.07), 0.25)
         p.part(tube(sp, rr), steel, lambda d, p: [p.line([(x, y - 0.14), (x + 0.02, y + 0.14)], band, 8, d) for x, y in sp[2:-6:3]], rim=0.04)
         p.part(ell(0.6, -0.01, 0.12, 0.1), steel, rim=0.04)
         for k, dx in enumerate((0.0, 0.05)):
@@ -1379,6 +1393,7 @@ def ratchet_mantis(p, side):
         for s in (-1, 1):
             p.part(tube([(s * 0.1, 0.42), (s * 0.22, 0.3), (s * 0.2, 0.5)], [0.04, 0.035, 0.03]), club, rim=0.04)
             p.part(ell(s * 0.2, 0.52, 0.04, 0.05), lit(club, 0.2), rim=0.04)
+        stubs(p, [(s * 0.17, y) for y in (-0.05, 0.1, 0.25) for s in (-1, 1)], [], club, (0.07, 0.03))
         p.part(tube(sp, rr), steel, lambda d, p: [p.line([(x - 0.14, y), (x + 0.14, y + 0.02)], band, 8, d) for x, y in sp[2:-6:3]], rim=0.04)
         p.part(ell(0, 0.6, 0.12, 0.12), steel, rim=0.04)
         for s in (-1, 1):
@@ -2013,8 +2028,11 @@ make('Fish_Pit_InkwellSnail', inkwell_fanworm)
 
 def postmaster_pelican(p, side):
     # a vast old pelican: a big grey body with the wings folded, ragged at the tips, a long neck in an S, a long hooked
-    # bill and a great pouch under it stuffed with letters; no legs
+    # bill and a great pouch under it stuffed with letters; stub feet
     grey, wing, bill, pouch, letter, hook = C('a8a8a4'), C('7e7e7a'), C('d8b070'), C('c89868', 230), C('f4eee0'), C('a06a3a')
+    feet = C('c89060')
+    if side: stubs(p, [(-0.14, 0.39)], [(-0.06, 0.37)], feet, (0.07, 0.08))
+    else: stubs(p, [(-0.15, -0.6), (0.15, -0.6)], [], feet, (0.07, 0.07))
     if side:
         merged(p, [
             lambda e: ell(-0.22, 0.12, 0.46 - e, 0.26 - e, -0.1, 96),
@@ -2064,10 +2082,11 @@ make('Fish_Pit_CandyflossJelly', candyfloss_coral)
 
 def hoopla_penguin(p, side):
     # a small round penguin swimming: black back, white front, stiff little flippers, a red-orange beak and a crest of
-    # bright tufts over the eyes like prizes on a stall; no feet
+    # bright tufts over the eyes like prizes on a stall; stub feet
     black, white, beak, tufts = C('22242c'), C('f4f4f0'), C('e05a2a'), [C('f0d040'), C('e83a3a'), C('4a8ae8')]
     if side:
         p.part([(-0.5, -0.02), (-0.68, -0.06), (-0.66, 0.06), (-0.5, 0.06)], black, rim=0.04)
+        stubs(p, [(-0.36, 0.22)], [(-0.3, 0.2)], C('e88a7a'), (0.06, 0.07), 0.3)
         merged(p, [
             lambda e: ell(-0.05, 0.02, 0.48 - e, 0.24 - e, 0.0, 96),
             lambda e: ell(0.42, -0.04, 0.16 - e, 0.15 - e),
@@ -2080,6 +2099,7 @@ def hoopla_penguin(p, side):
     else:
         p.part([(-0.04, -0.5), (0, -0.66), (0.04, -0.5)], black, rim=0.04)
         for s in (-1, 1): p.part(ell(s * 0.3, 0.06, 0.26, 0.06, s * -0.6), black, rim=0.04)
+        stubs(p, [(-0.1, -0.5), (0.1, -0.5)], [], C('e88a7a'), (0.06, 0.07))
         merged(p, [
             lambda e: ell(0, -0.05, 0.24 - e, 0.48 - e, 0.0, 96),
             lambda e: ell(0, 0.42, 0.15 - e, 0.16 - e),
@@ -2118,7 +2138,7 @@ make('Fish_Pit_DodgemRay', dodgem_porcupinefish, 0.55)
 
 def ghost_train_olm(p, side):
     # an olm: a long pale blind salamander, nearly white with a pink flush, a blunt flat snout with no eyes to speak of,
-    # three feathered pink gills on each side behind the head, a flat paddle of a tail fin; no legs drawn
+    # three feathered pink gills on each side behind the head, a flat paddle of a tail fin; its tiny legs as stubs
     skin, band, gill, fin = C('f4ece8'), C('d8ccc8'), C('f08aa0'), C('ece2de', 220)
     if side: sp = path(lambda u: (-0.84 + 1.62 * u, 0.08 * math.sin(u * math.pi * 1.4)), 40)
     else: sp = path(lambda u: (0.1 * math.sin(u * math.pi * 1.4), -0.84 + 1.62 * u), 40)
@@ -2133,6 +2153,10 @@ def ghost_train_olm(p, side):
             p.line(g, OL, 16)
             p.line(g, gill, 11)
             for x, y in g[1:]: p.line([(x - 0.035, y + 0.015), (x + 0.035, y - 0.015)], gill, 5)
+    for i in (14, 30):
+        x, y = sp[i]
+        if side: stubs(p, [(x, y + rr[i] + 0.04)], [(x + 0.05, y + rr[i] + 0.02)], skin, (0.04, 0.07), 0.3)
+        else: stubs(p, [(x - rr[i] - 0.05, y), (x + rr[i] + 0.05, y)], [], skin, (0.07, 0.04))
     p.part(tube(sp, rr), skin, lambda d, p: [p.line([(sp[i][0], sp[i][1] - rr[i]), (sp[i][0], sp[i][1] + rr[i])] if side else [(sp[i][0] - rr[i], sp[i][1]), (sp[i][0] + rr[i], sp[i][1])], band, 3, d) for i in range(6, 33, 4)], rim=0.035)
     ex, ey = sp[-3]
     if side: p.dot(ex, ey - 0.02, 0.01, C('d0a8b0'))
@@ -2142,11 +2166,12 @@ make('Fish_Pit_GhostTrainEel', ghost_train_olm)
 
 def barker_cormorant(p, side):
     # a great cormorant swimming: black with a green sheen, a long neck, a long hooked beak, a bare red throat pouch,
-    # wings half open to row with, a stiff wedge of a tail; no feet
+    # wings half open to row with, a stiff wedge of a tail; stub feet
     black, sheen, red, beak, wing = C('1c2420'), C('2e4a3c'), C('d83a2a'), C('c8b070'), C('262e2a')
     if side:
         p.part([(-0.45, -0.02), (-0.8, -0.1), (-0.82, 0.02), (-0.45, 0.06)], black, rim=0.04)
         p.part([(-0.1, -0.08), (-0.6, -0.36), (-0.66, -0.3), (-0.5, -0.22), (-0.62, -0.18), (-0.2, 0.0)], wing, lambda d, p: [p.line([(-0.15, -0.06), (-0.58 + k * 0.04, -0.3 + k * 0.05)], sheen, 3, d) for k in range(4)], rim=0.04)
+        stubs(p, [(-0.42, 0.16)], [(-0.36, 0.14)], C('2a2a26'), (0.06, 0.07), 0.4)
         merged(p, [
             lambda e: ell(-0.1, 0.04, 0.42 - e, 0.17 - e, 0.0, 96),
             lambda e: tube(path(lambda u: (0.25 + 0.22 * u, 0.0 - 0.18 * u), 8), taper(8, 0.09 - e, 0.06 - e)),
@@ -2159,6 +2184,7 @@ def barker_cormorant(p, side):
         p.part([(-0.05, -0.45), (-0.1, -0.8), (0.1, -0.8), (0.05, -0.45)], black, rim=0.04)
         for s in (-1, 1):
             p.part([(s * 0.1, 0.1), (s * 0.55, -0.2), (s * 0.6, -0.36), (s * 0.42, -0.3), (s * 0.12, -0.15)], wing, rim=0.04)
+        stubs(p, [(-0.1, -0.44), (0.1, -0.44)], [], C('2a2a26'), (0.06, 0.06))
         merged(p, [
             lambda e: ell(0, -0.08, 0.17 - e, 0.42 - e, 0.0, 96),
             lambda e: tube(path(lambda u: (0.0, 0.28 + 0.2 * u), 8), taper(8, 0.08 - e, 0.06 - e)),
@@ -2188,7 +2214,7 @@ def mirror_sea_moth(p, side):
 make('Fish_Pit_MirrorCarp', mirror_sea_moth)
 
 def calliope_iguana(p, side):
-    # a vast old marine iguana with no legs drawn: a long heavy body and a long flat tail, a blunt knobbled head, a crest
+    # a vast old marine iguana with stub legs: a long heavy body and a long flat tail, a blunt knobbled head, a crest
     # of gilt spikes all down its back; pale cream scales patched with gold like a carousel dragon's paintwork
     cream, gold, knob, spike = C('f0e4c8'), C('d8a838'), C('e0d0a8'), C('e8b840')
     rnd = __import__('random').Random(271)
@@ -2206,6 +2232,10 @@ def calliope_iguana(p, side):
             for s2 in (-1, 1):
                 p.line([(x + s2 * rr[i] * 0.8, y), (x + s2 * (rr[i] + 0.07), y + 0.03)], OL, 11)
                 p.line([(x + s2 * rr[i] * 0.8, y), (x + s2 * (rr[i] + 0.065), y + 0.03)], spike, 6)
+    for i in (14, 32):
+        x, y = sp[i]
+        if side: stubs(p, [(x, y + rr[i] + 0.03)], [(x + 0.06, y + rr[i])], cream, (0.05, 0.075), 0.3)
+        else: stubs(p, [(x - rr[i] - 0.04, y), (x + rr[i] + 0.04, y)], [], cream, (0.075, 0.05))
     patches = [(sp[i][0] + rnd.uniform(-0.03, 0.03), sp[i][1] + rnd.uniform(-0.03, 0.03)) for i in range(8, 40, 3)]
     def deco(d, p):
         for x, y in patches: p.dot(x, y, 0.05, gold, d)
@@ -2296,10 +2326,11 @@ make('Fish_Pit_WhistleFish', whistle_razorfish)
 
 def coal_tardigrade(p, side):
     # a water bear: a squat plump barrel of a body in creased rolls, a round little mouth tube at the front, coal black
-    # and dull with dust, glowing ember spots along its sides; no legs drawn
+    # and dull with dust, glowing ember spots along its sides; its eight stubby legs
     coal, crease, dust, ember, glow = C('24221f'), C('111010'), C('4a4642'), C('ff8a2a'), C('ff8a2a', 60)
     if side:
         for k in range(5): p.dot(-0.4 + k * 0.2, 0.06, 0.1, glow)
+        stubs(p, [(x, 0.29) for x in (-0.48, -0.18, 0.12, 0.4)], [(x + 0.08, 0.26) for x in (-0.48, -0.18, 0.12, 0.4)], dust, (0.07, 0.09))
         merged(p, [
             lambda e: ell(-0.05, 0.0, 0.62 - e, 0.3 - e, 0.0, 96, bump=lambda a: 1 + 0.04 * math.cos(a * 10)),
             lambda e: ell(0.58, 0.02, 0.14 - e, 0.13 - e),
@@ -2309,6 +2340,7 @@ def coal_tardigrade(p, side):
         p.dot(0.73, 0.04, 0.02, ember)
     else:
         for k in range(5): p.dot(0.0, -0.4 + k * 0.2, 0.12, glow)
+        stubs(p, [(s * 0.3, y) for y in (-0.48, -0.18, 0.12, 0.4) for s in (-1, 1)], [], dust, (0.08, 0.065))
         merged(p, [
             lambda e: ell(0, -0.05, 0.3 - e, 0.62 - e, 0.0, 96, bump=lambda a: 1 + 0.04 * math.cos(a * 10)),
             lambda e: ell(0, 0.58, 0.14 - e, 0.14 - e),
@@ -2521,8 +2553,10 @@ make('Fish_Pit_DrainShark', drain_snakehead, 0.57)
 
 def lifeguard_capybara(p, side):
     # a capybara: a heavy barrel of a body with no tail, a big blunt square-nosed head, small round ears and small eyes
-    # set high, coarse red-brown fur; no legs
+    # set high, coarse red-brown fur; stub legs
     fur, dark, nose, strand = C('9a5a32'), C('6e3e20'), C('4a2a18'), C('b07040')
+    if side: stubs(p, [(-0.52, 0.36), (0.16, 0.34)], [(-0.45, 0.33), (0.23, 0.31)], fur, (0.085, 0.1))
+    else: stubs(p, [(-0.36, -0.5), (0.36, -0.5), (-0.33, 0.12), (0.33, 0.12)], [], fur, (0.085, 0.075))
     if side:
         merged(p, [
             lambda e: ell(-0.18, 0.06, 0.56 - e, 0.32 - e, 0.05, 96),
