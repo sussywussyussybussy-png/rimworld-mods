@@ -136,6 +136,7 @@ namespace OpenSeas
             // Fish_Pit_GlassSquid is a glass springhare since redesign 65 (9 Dec).
             new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
                 A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly")),
+            // the fossil bed kept all its creatures in the redesign; they got their ways in redesign 66 (9 Dec).
             new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.",
                 A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys")),
             new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.",

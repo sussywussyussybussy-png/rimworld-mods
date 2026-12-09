@@ -593,6 +593,12 @@ namespace OpenSeas
             { "Fish_Pit_CombJelly", Dazzle },                // its combs flash every colour at once
             { "Fish_Pit_GlassSquid", Shy },                  // it freezes in the lamp, then is gone
             { "Fish_Pit_CrystalJelly", Zap },                // its threads sting what drifts close
+            // redesign 66 (9 Dec): the fossil bed (all kept, each the first of its kind; the xiphactinus's way is the hunt)
+            { "Fish_Pit_Trilobite", ShellUp },               // it rolls up into a ball of shell, as in the stone
+            { "Fish_Pit_FeatherStar", Shed },                // it leaves a feathered arm and rows off
+            { "Fish_Pit_Cladoselache", Curious },            // it patrols over to see what you are
+            { "Fish_Pit_Mosasaur", Grip },                   // the long jaws close, and hold
+            { "Fish_Pit_Leedsichthys", Shy },                // the gentle giant drifts away from divers
         };
 
         public static int Of(Thing t)

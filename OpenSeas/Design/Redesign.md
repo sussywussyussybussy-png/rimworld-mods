@@ -550,7 +550,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the kraken's garden (redesign 63, 9 Dec; all kept, the first of their kinds): krakenling (Ink), sperm whale (Mend: the ring round a hurt one), flamboyant cuttlefish (Venom: poison flesh), kraken (Grip), colossal squid (none: the hunt), humboldt squid (Dazzle: the pack flashes)
 - [x] the pearl beds (redesign 64, 9 Dec): pearl oystercatcher (Alarm; was the pearl starfish, a copy of the aurora starfish; out of the sea otter's diet, the cowrie in its place), sea otter (Curious), pearlfish (Shy), pearl nautilus (ShellUp), oarfish (Shed: the end of its ribbon), money cowrie (Brood)
 - [x] the prism caves (redesign 65, 9 Dec): prism mantis shrimp (Shock: the punch), prism parrotfish (ShellUp: its slime cocoon), mandarinfish (Curious), comb jelly (Dazzle), glass springhare (Shy; was the glass squid, a copy of the firefly squid; out of the sperm whale's diet, the humboldt squid in its place), crystal jelly (Zap)
-- [ ] the fossil bed: trilobite, feather star, cladoselache, mosasaur, xiphactinus, leedsichthys
+- [x] the fossil bed (redesign 66, 9 Dec; all kept, the first of their kinds): trilobite (ShellUp: rolls up), feather star (Shed: an arm), cladoselache (Curious), mosasaur (Grip), xiphactinus (none: the hunt), leedsichthys (Shy)
 - [ ] the leviathan's road: bone sea scorpion, pilotfish, remora, leviathan, giant spider crab, black swallower
 - [ ] the hollow moon: moon sea spider, dust bear, crater crab, moon jelly, moonfish, earthshine fish
 - [ ] the black maw: maw newt, tooth cleaner, tongue-biter, black gulper, viperfish, tooth hermit

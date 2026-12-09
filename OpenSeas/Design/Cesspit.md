@@ -4861,3 +4861,10 @@ caught in a lamp it freezes, then is gone (Shy). It is out of the sperm whale's 
 instead. The mantis shrimp's punch stuns (Shock), the parrotfish wraps itself in its slime cocoon (ShellUp), the
 mandarinfish pecks round your feet (Curious), the comb jelly flashes every colour at once (Dazzle), the crystal jelly's
 threads sting what drifts close (Zap).
+
+### Redesign 66 (9 Dec), the fossil bed
+
+All six kept, each the first of its kind; only ways. The trilobite rolls up into a ball of shell as it does in the
+stone (ShellUp); the feather star leaves a feathered arm and rows off (Shed); the cladoselache patrols over to see
+what you are (Curious); the mosasaur's long jaws close and hold (Grip); the leedsichthys, gentle, drifts away from
+divers (Shy); the xiphactinus's way is the hunt.
