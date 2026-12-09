@@ -21207,6 +21207,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1040: the drowned pottery (PitPottery) -->
   <HediffDef>
+    <defName>OS_PitCentred</defName>
+    <label>centred</label>
+    <description>A throwing eel in the drowned pottery coiled round and round this one until they were true and still in the middle of the turning, the way a potter centres clay before anything else. Whatever they turn their hand to goes quicker. It will wobble off true in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.5, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitSlipCaked</defName>
     <label>caked in slip</label>
     <description>A slip jelly in the drowned pottery left a thin film of slip over this one, and it has dried and caked and cracked, worst of all over its eyes. It cannot see far. It will flake off in a while.</description>

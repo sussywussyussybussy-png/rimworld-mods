@@ -24,6 +24,10 @@
 //    divers only CakedSight as far (Caked, a seen multiplier in PitHunt). Not a diver-side hiding place, like the
 //    garage's goggles or the weather station's sea-fret: the hunter's own eyes. The first of a dive gets a message
 //    (slipCaked). ErrorOnce 81224302.
+//  - Centred (round 1044). A throwing eel within ThrowReach of a standing diver, once a dive each (centredBy), coils
+//    round and round them the way it coils on the kick wheels, and the diver turns with it, slowly, until they are
+//    true and still in the middle of the turning, the way a potter centres clay before anything else: OS_PitCentred for
+//    a good while (work goes quicker), long enough to come home with. ErrorOnce 81224303.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -42,6 +46,8 @@ namespace OpenSeas
         public const float PrintReach = 1.9f;
         public const string SlipDef = "Fish_Pit_SlipJelly", CakedDef = "OS_PitSlipCaked";
         public const float SlipReach = 2f, CakedSight = 0.5f;
+        public const string ThrowDef = "Fish_Pit_ThrowingEel", CentredDef = "OS_PitCentred";
+        public const float ThrowReach = 1.9f;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -74,6 +80,7 @@ namespace OpenSeas
             if (mem == null) return;
             if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
             Cake(map, mem);
+            Centre(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KilnDef);
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
@@ -90,6 +97,27 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- centred (round 1044)
+        static void Centre(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CentredDef);
+            if (hd == null) return;
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.centredBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, ThrowDef); if (eels.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, ThrowReach)) { c = eels[i]; break; }
+                if (c == null) continue;
+                mem.centredBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Centre: " + e, 81224303); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
+                Messages.Message("A throwing eel coiled round " + p.LabelShort + " in the dark of the drowned pottery, round and round, the way it coils on the kick wheels, and " + p.LabelShort + " turned with it, slowly, until they were true and still in the middle of the turning, the way a potter centres the clay before anything else. Whatever they turn their hand to will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
