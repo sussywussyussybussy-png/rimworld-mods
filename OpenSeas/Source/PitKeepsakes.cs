@@ -85,7 +85,7 @@ namespace OpenSeas
                 case "Fish_Pit_MoonSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.MoonShellDef), 1); break;
                 case "Fish_Pit_Astronomer": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.EyeDef), 1); break;
                 case "Fish_Pit_Grandfather": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.WatchDef), 1); Add(made, ThingDefOf.Gold, 4); break;
-                // round 658: the footlight snail's shell, still glowing: two make a footlight at home
+                // round 658: the footlight snail's shell, still glowing: two make a footlight at home (a firefly's lantern since redesign 81)
                 case "Fish_Pit_FootlightSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStage.ShellDef), 1); break;
                 // round 627: the key the turnkey crab carries (a turnkey dimetrodon since redesign 80, the key in its jaws)
                 case "Fish_Pit_Turnkey": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitAquarium.KeyDef), 1); break;

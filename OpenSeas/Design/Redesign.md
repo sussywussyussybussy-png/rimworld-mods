@@ -459,6 +459,11 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - sengi (an elephant shrew, with a trunk of a nose): coin sengi (wishing floor)
 - barn owl (a heart-faced owl; the shutter owl is the eagle owl, a different body): tank barn owl (upturned aquarium)
 - dimetrodon (a sail-backed hunter from before the dinosaurs; the unbottom gorgonopsid is the sabre-toothed one, no sail): turnkey dimetrodon (upturned aquarium)
+- golden pheasant (a long-tailed game bird): curtain golden pheasant (drowned theatre)
+- mockingbird (a mimic songbird; the sprinkle starling is the other, a different bird): prompt mockingbird (drowned theatre)
+- fennec (a tiny big-eared desert fox; the brain-freeze arctic fox is the other fox): ghost-light fennec (drowned theatre)
+- margay (a small spotted cat that mimics calls to hunt; the other cats are big, or a serval): understudy margay (drowned theatre)
+- firefly (a glowing beetle; the tick firefly is a sea firefly, an ostracod): footlight firefly (drowned theatre)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -546,14 +551,14 @@ a real animal of a different species is kept but given ways and attacks of its o
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid (done, redesign 65: a glass springhare) are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine (done, redesign 60), lattice (done, redesign 61),
-  crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab (done, redesign 75), pot hermit (done, redesign 78), bucket (done, redesign 79), prompt, tooth hermit (done, redesign 69), pruner (done, redesign 76), coin grubber (done, redesign 79) and
+  crater (done, redesign 68), pulse (done, redesign 71), marble (done, redesign 72), sexton (done, redesign 72), brass crab (done, redesign 75), pot hermit (done, redesign 78), bucket (done, redesign 79), prompt (done, redesign 81), tooth hermit (done, redesign 69), pruner (done, redesign 76), coin grubber (done, redesign 79) and
   turnkey crab (done, redesign 80) are remade.
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle (done, redesign 73) are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden (done, redesign 76), penny shark (done, redesign 79), keel (done, redesign 77)
   shark are remade.
 - rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
-  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam (done, redesign 78), wish (done, redesign 79), tank (done, redesign 80), curtain, ghost-light and cataract jelly are remade.
+  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart (done, redesign 71), candle (done, redesign 73), rain (done, redesign 70), steam (done, redesign 78), wish (done, redesign 79), tank (done, redesign 80), curtain (done, redesign 81), ghost-light (done, redesign 81) and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet (done, redesign 75), shelf moray (done, redesign 73), ladle (done, redesign 78), rope (done, redesign 79), brood (done, redesign 76),
   vein (done, redesign 71), storm (done, redesign 70), stair, marrow, vent, starless eel are remade where they copy one of those.
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth (done, redesign 72), porthole (done, redesign 75), wick octopus and the
@@ -563,7 +568,7 @@ a real animal of a different species is kept but given ways and attacks of its o
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade (done, redesign 72).
 - the rest, one each: bone sea scorpion (copies the ironclaw; done, redesign 67), page louse (the ember isopod; done, redesign 73), maw newt (done, redesign 69; the lava
-  newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71, the clapper fish redesign 75), glass snail (done, redesign 74) and footlight snail (the conches), light-eater
+  newt), clapper fish and corpuscle (the ocean sunfish; the corpuscle done, redesign 71, the clapper fish redesign 75), glass snail (done, redesign 74) and footlight snail (the conches; done, redesign 81), light-eater
   (the sea slugs; done, redesign 74), mosaic fish (done, redesign 72) and jewelfish (the shoaling fish; done, redesign 74).
 
 
@@ -609,7 +614,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the drowned kitchen (redesign 78, 9 Dec): pot vinegaroon (Ink: a mist of vinegar; was the pot hermit, a copy of the crabs), sugarfish (Alarm), ladle shoveler (Curious; was the ladle eel, a copy of the coiling eels), scullion (Shy), cleaver prawn (none; the hunter), steam luna moth (Dazzle: the eyespots; was the steam jelly, a copy of the jellies), stockpot turtle (Scald: the simmering pot; the rare visitor, still smelled and still full of meals)
 - [x] the wishing floor (redesign 79, 9 Dec): coinfish (Dazzle), bucket sandgrouse (Mend: it carries water in its feathers to the hurt; was the bucket crab, a copy of the crabs), rope gordian worm (Grip; was the rope eel, a copy of the coiling eels), wish puffin (Alarm; was the wish jelly, a copy of the jellies), penny gharial (none; still rattles with coins and hunts at night, still has silver and a blank coin in it; was the penny shark, a copy of the hunting sharks), coin sengi (Shy; was the coin grubber, a copy of the crabs), penny turtle (ShellUp; the rare visitor)
 - [x] the upturned aquarium (redesign 80, 9 Dec): gawper (Curious), glass-licker (ShellUp: an armoured catfish), docent (Mend), tank barn owl (Shy; was the tank jelly, a copy of the jellies), turnkey dimetrodon (none; still the night hunter the tanks do not stop, still gives up the key; was the turnkey crab, a copy of the crabs), snorer (Spines), curator ray (the rare visitor; none; still inspects and labels divers)
-- [ ] the drowned theatre: usherfish, curtain jelly, prompt crab, ghost-light jelly, understudy, footlight snail, diva
+- [x] the drowned theatre (redesign 81, 9 Dec): usherfish (Mend), curtain golden pheasant (Alarm; still comes down at noon for the interval with the ice creams; was the curtain jelly, a copy of the jellies), prompt mockingbird (Curious; still prompts; was the prompt crab, a copy of the crabs), ghost-light fennec (none, so it stays by the stage; still shows the ghosts; was the ghost-light jelly, a copy of the jellies), understudy margay (none; still the night hunter that performs alone and can be applauded; was the understudy, a copy of the hunting sharks), footlight firefly (Dazzle; still leaves its lantern for a footlight at home; was the footlight snail, a copy of the conches), diva (the rare visitor; none)
 - [ ] the drowned menagerie: keeper wrasse, peanut crab, sawdust flounder, escapologist octopus, menagerie tiger shark, bars eel, old jumbo
 - [ ] the drowned lighthouse: lens jelly, foghorn cod, stair eel, wrecker angler, wick octopus, beam ray, lightkeeper
 - [x] the drowned launderette (redesign 1, 9 Dec): odd-sock cucumber, suds salp, lint mouse, spin dolphin, ironing lobster, tumble sea snake, dryer bear

@@ -1158,7 +1158,7 @@
     <stages>
       <li>
         <label>the understudy's big night</label>
-        <description>I sat in the dark in the drowned theatre and watched a shark do every part in every play, alone, all night, for nobody. When it bowed I clapped. I do not think anyone had ever clapped for it. It looked at me for a long time and then it went away and did not try to eat anyone.</description>
+        <description>I sat in the dark in the drowned theatre and watched a margay do every part in every play, alone, all night, for nobody. When it bowed I clapped. I do not think anyone had ever clapped for it. It looked at me for a long time and then it went away and did not try to eat anyone.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
     </stages>
@@ -1170,7 +1170,7 @@
     <stages>
       <li>
         <label>a greasepaint show</label>
-        <description>Somebody put on a shark's greasepaint, pink and grey, and did a show for us, right there. It was terrible. It was wonderful.</description>
+        <description>Somebody put on a margay's greasepaint, tawny and black, and did a show for us, right there. It was terrible. It was wonderful.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -4572,7 +4572,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitFootlight</defName>
     <label>footlight</label>
-    <description>A footlight snail's glowing shell set on a little brass stand, as the drowned theatre's stage is lit. It glows a warm amber and needs no power.\n\nThree or more near a sushi bar and diners feel they are on a stage.</description>
+    <description>A footlight firefly's glowing lantern set on a little brass stand, as the drowned theatre's stage is lit. It glows a warm amber and needs no power.\n\nThree or more near a sushi bar and diners feel they are on a stage.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFootlight</texPath>
@@ -9261,8 +9261,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CurtainJelly</defName>
-    <label>curtain jelly</label>
-    <description>A deep red jelly whose bell hangs in heavy velvet folds, fringed with gold, drifting in front of the drowned theatre's stage by day. When it rises the stage is there behind it; when it sinks, the show is over.\n\nFound nowhere but the cesspit. Rich and chewy, like a good jam; take the fringe off. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <label>curtain golden pheasant</label>
+    <description>A cock pheasant, scarlet below and green on the back, with a crest of bright gold and a cape of orange-gold barred in black that it can fan out over its face, and a tail longer than the rest of it together, cinnamon barred dark. By day they perch in a long row on the rail before the drowned theatre's stage, their tails hanging down side by side like a red-and-gold curtain, and when a diver climbs up onto the stage they shuffle apart. At noon, all at once, they come down off the rail for the interval, and go round the house; startle one and the whole row bursts up whirring.\n\nFound nowhere but the cesspit. Good eating, like any pheasant.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurtainJelly</texPath>
     </graphicData>
@@ -9273,8 +9273,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PromptCrab</defName>
-    <label>prompt crab</label>
-    <description>A small dark crab, mottled like an old programme, that lives in the prompt box at the front of the drowned theatre's stage by day. It knows every line of every play ever performed there, and whispers them, a little too loudly.\n\nFound nowhere but the cesspit. Sweet, and a little dusty; it has been in that box a long time. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <label>prompt mockingbird</label>
+    <description>A slim grey bird, paler below, with dark wings flashed white and a long dark tail edged in white. Its kind repeat everything they hear, other birds, frogs, gates, telephones; this one lives in the drowned theatre's prompt box and has heard every play ever put on there, and repeats them, all of them, all day, in every voice. When a diver forgets a line it sings it to them from the box, a little too loudly. It comes out to see who is new on the stage, and follows them about, listening.\n\nFound nowhere but the cesspit. Tiny; there is nothing in it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PromptCrab</texPath>
     </graphicData>
@@ -9285,8 +9285,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GhostLightJelly</defName>
-    <label>ghost-light jelly</label>
-    <description>A pale grey jelly with one bright white light at its heart, that hangs alone over the middle of the drowned theatre's empty stage all night, as a theatre's ghost light does, so nobody falls into the pit in the dark, and so the ghosts can see to perform.\n\nFound nowhere but the cesspit. Clean and faintly bitter; it glows a little in the pan. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <label>ghost-light fennec</label>
+    <description>A fox no bigger than a cat, cream-coloured all over but for the black tip of its bushy tail, with a short sharp face and ears so big they are half the animal. At night one sits alone in the middle of the drowned theatre's empty stage, quite still, its great ears turning, and its eyes catch whatever light there is and throw it back like two little lamps, as a theatre's ghost light burns all night, so that nobody falls into the pit and so that the ghosts can see to perform. It hears them, people say: that is what the ears are turning for.\n\nFound nowhere but the cesspit. Small and tender; it seems a shame.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostLightJelly</texPath>
     </graphicData>
@@ -9297,8 +9297,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Understudy</defName>
-    <label>understudy</label>
-    <description>A grey shark, its sides streaked with faded pink greasepaint, that has learned every part in the drowned theatre's repertoire and never once been on. At night it patrols the stage, and anyone standing on it is in its place. It hunts divers.\n\nFound nowhere but the cesspit. Firm and grey; it has been waiting for this its whole life. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <label>understudy margay</label>
+    <description>A slender cat, tawny with long black-ringed rosettes, a long ringed tail and huge dark eyes, that can turn its feet right round and climb down anything head first. Its kind hunt by mimicry: they make the calls of the young of the animals they hunt, and the parents come to see. This one has learned the calls of everything in the drowned theatre, and every voice in every play, and at night it hunts divers on the stage with them. But when it is not hunting it performs, every part it has ever learned, alone, to an empty house; and if someone sits and watches to the end and claps, it is a different cat, and hunts nobody more that night.\n\nFound nowhere but the cesspit. Lean dark meat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Understudy</texPath>
     </graphicData>
@@ -9309,8 +9309,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FootlightSnail</defName>
-    <label>footlight snail</label>
-    <description>A snail with a glowing amber shell, which lines up with its kind along the front edge of the drowned theatre's stage at night, so that the stage is lit from below, warm and yellow, as it was.\n\nFound nowhere but the cesspit. Buttery and warm; it keeps its light a while after cooking. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <label>footlight firefly</label>
+    <description>A beetle as long as a hand, soft and dark, its wing-cases edged with pale yellow, a rosy shield over its head with a dark spot in it, and its last few belly segments a lantern that glows a warm amber from beneath. At night they come and settle in a line along the front edge of the drowned theatre's stage, lanterns down, and light it from below as footlights do; they flash, all along the line, when anything touches one. Butchered, the lantern goes on glowing for years.\n\nFound nowhere but the cesspit. Bitter; nothing eats fireflies twice.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FootlightSnail</texPath>
     </graphicData>
@@ -14660,7 +14660,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitBouquet</defName>
     <label>sea bouquet</label>
-    <description>A bouquet thrown onto the drowned theatre's stage after a standing ovation: dark red kelp roses, pale glass anemones and a sprig of something that glows, tied with a length of a curtain jelly's gold fringe. Nobody saw who threw it.\n\nSet down at home, it makes a room lovelier. It wilts, slowly.</description>
+    <description>A bouquet thrown onto the drowned theatre's stage after a standing ovation: dark red kelp roses, pale glass anemones and a sprig of something that glows, tied with a golden pheasant's gold cape feather. Nobody saw who threw it.\n\nSet down at home, it makes a room lovelier. It wilts, slowly.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitBouquet</texPath>
@@ -14686,7 +14686,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitGreasepaint</defName>
     <label>greasepaint</label>
-    <description>A little round tin of thick stage greasepaint, pink and grey, the colours of the understudy's sides, left on the drowned stage by a shark that was applauded once.\n\nAt home a colonist can put some on and give a show: everyone awake nearby is entertained, and the performer learns something about the art.</description>
+    <description>A little round tin of thick stage greasepaint, tawny and black, the colours of the understudy's coat, left on the drowned stage by a margay that was applauded once.\n\nAt home a colonist can put some on and give a show: everyone awake nearby is entertained, and the performer learns something about the art.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitGreasepaint</texPath>
@@ -14747,8 +14747,8 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <!-- round 658: a footlight snail's shell (PitKeepsakes, PitStage) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitFootlightShell</defName>
-    <label>footlight shell</label>
-    <description>The amber shell of a footlight snail from the drowned theatre, empty now, and still glowing, warm and yellow, from somewhere inside the whorl.\n\nTwo make a footlight: a lamp that needs no power.</description>
+    <label>footlight lantern</label>
+    <description>The lantern of a footlight firefly from the drowned theatre, the last few segments of its belly, and still glowing, warm and yellow, from somewhere inside.\n\nTwo make a footlight: a lamp that needs no power.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFootlightShell</texPath>
@@ -16127,7 +16127,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitIntervalIce</defName>
     <label>interval ice cream</label>
-    <description>A little round waxed-paper tub of ice cream with a flat wooden spoon tucked in the lid, handed round by the curtain jellies at the drowned theatre's interval. It is sea salt and something green, and very cold, and it tastes like being nine years old at a pantomime.\n\nIt melts in a day unless it is kept frozen.</description>
+    <description>A little round waxed-paper tub of ice cream with a flat wooden spoon tucked in the lid, handed round by the golden pheasants at the drowned theatre's interval. It is sea salt and something green, and very cold, and it tastes like being nine years old at a pantomime.\n\nIt melts in a day unless it is kept frozen.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitIntervalIce</texPath>
     </graphicData>

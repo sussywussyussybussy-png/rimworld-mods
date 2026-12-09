@@ -199,6 +199,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Bath", "the drowned bathhouse", "A bathhouse bigger than a town, tiled green and white in a pattern of waves, with round deep pools in rows going off into the dark. By day the water in the pools is hot, and steams, even down here, and the creatures of the place soak in it. At night the pools go cold and the pipes knock.",
                 A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail")),
             // ---- round 650
+            // Fish_Pit_CurtainJelly is a curtain golden pheasant, Fish_Pit_PromptCrab a prompt mockingbird, Fish_Pit_GhostLightJelly a ghost-light fennec, Fish_Pit_Understudy an understudy margay and Fish_Pit_FootlightSnail a footlight firefly since redesign 81 (9 Dec).
             new PitBiome(9, -1, "Stage", "the drowned theatre", "A theatre, sunk whole: rows and rows of red velvet seats going back and up into the dark, gilt boxes, a painted ceiling of clouds and cherubs, and, at the front, under a great hanging curtain, the stage. By day the creatures of the place come in and take their seats, as if waiting for something to start. At night the stage is empty but for one light.",
                 A("Fish_Pit_Usherfish", "Fish_Pit_CurtainJelly", "Fish_Pit_PromptCrab"), A("Fish_Pit_GhostLightJelly", "Fish_Pit_Understudy", "Fish_Pit_FootlightSnail")),
             // ---- round 660

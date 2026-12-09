@@ -501,11 +501,11 @@ namespace OpenSeas
                 case "Fish_Pit_PlugSnail": return i == 0 ? "siphons" : "tunic";
                 case "Fish_Pit_BathMatron": return i == 0 ? "jaws" : "bulk";
                 case "Fish_Pit_Usherfish": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_CurtainJelly": return i == 0 ? "bell" : "fringe";
-                case "Fish_Pit_PromptCrab": return i == 0 ? "claws" : "legs";
-                case "Fish_Pit_GhostLightJelly": return i == 0 ? "bell" : "stalk";
-                case "Fish_Pit_Understudy": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_FootlightSnail": return i == 0 ? "foot" : "shell";
+                case "Fish_Pit_CurtainJelly": return i == 0 ? "beak" : "tail";
+                case "Fish_Pit_PromptCrab": return i == 0 ? "beak" : "wings";
+                case "Fish_Pit_GhostLightJelly": return i == 0 ? "teeth" : "claws";
+                case "Fish_Pit_Understudy": return i == 0 ? "fangs" : "claws";
+                case "Fish_Pit_FootlightSnail": return i == 0 ? "mandibles" : "lantern";
                 case "Fish_Pit_Diva": return i == 0 ? "jaws" : "flukes";
                 case "Fish_Pit_Cogfish": return i == 0 ? "radula" : "shell";
                 case "Fish_Pit_TickCrab": return i == 0 ? "mouthparts" : "shell";

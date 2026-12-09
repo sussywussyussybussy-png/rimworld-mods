@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 404 of 627.
+Done: 409 of 627.
 
 ### bonyfish (75)
 
@@ -122,8 +122,8 @@ Done: 404 of 627.
 - [x] Fish_Pit_WishJelly
 - [x] Fish_Pit_TankJelly
 - [x] Fish_Pit_MothJelly (redesigned)
-- [ ] Fish_Pit_CurtainJelly
-- [ ] Fish_Pit_GhostLightJelly
+- [x] Fish_Pit_CurtainJelly
+- [x] Fish_Pit_GhostLightJelly
 - [x] Fish_Pit_MobileJelly (redesigned)
 - [x] Fish_Pit_CandyflossJelly (redesigned)
 - [ ] Fish_Pit_LensJelly
@@ -301,7 +301,7 @@ Done: 404 of 627.
 - [x] Fish_Pit_BucketCrab
 - [x] Fish_Pit_ClerkCrab (redesigned)
 - [x] Fish_Pit_LoofahCrab (redesigned)
-- [ ] Fish_Pit_PromptCrab
+- [x] Fish_Pit_PromptCrab
 - [x] Fish_Pit_TickCrab (redesigned)
 - [x] Fish_Pit_OrreryCrab (redesigned)
 - [x] Fish_Pit_RattleCrab (redesigned)
@@ -358,7 +358,7 @@ Done: 404 of 627.
 - [ ] Fish_Pit_ClockworkSnail
 - [x] Fish_Pit_WatchSnail (redesigned)
 - [x] Fish_Pit_PlugSnail (redesigned)
-- [ ] Fish_Pit_FootlightSnail
+- [x] Fish_Pit_FootlightSnail
 - [x] Fish_Pit_HourglassSnail (redesigned)
 - [x] Fish_Pit_MoonSnail (redesigned)
 - [x] Fish_Pit_NightlightSnail (redesigned)
@@ -629,7 +629,7 @@ Done: 404 of 627.
 - [x] Fish_Pit_PennyShark
 - [x] Fish_Pit_NightPorter (redesigned)
 - [x] Fish_Pit_ScaldShark (redesigned)
-- [ ] Fish_Pit_Understudy
+- [x] Fish_Pit_Understudy
 - [x] Fish_Pit_RatchetShark (redesigned)
 - [x] Fish_Pit_EclipseShark (redesigned)
 - [x] Fish_Pit_BogeyShark (redesigned)

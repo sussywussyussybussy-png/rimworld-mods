@@ -5026,3 +5026,18 @@ key in its jaws: it is still the one hunter the tanks do not stop (PitAquarium; 
 name it), and it still gives up the key when butchered (its description now has teeth marks on the bow, not a bend for a
 claw). Ways for the others: the gawper Curious, the glass-licker ShellUp (an armoured catfish), the docent Mend, the snorer
 Spines; the curator ray, the rare visitor, has none, and still inspects and labels divers.
+
+### Redesign 81 (9 Dec), the drowned theatre
+
+Five of the drowned theatre's seven were copies of kinds found elsewhere, and are now new animals with new ways; every feature
+of the theatre still works, and every text that named them is rewritten. The curtain jelly is a curtain golden pheasant: a row
+of them perch on the rail before the stage with their long tails hanging like a red-and-gold curtain, come down at noon for
+the interval and go round with the ice creams, and burst up whirring when startled (Alarm); the bouquet is tied with one of
+their gold cape feathers. The prompt crab is a prompt mockingbird that has heard every play and sings a forgotten line from the
+box, a little too loudly, and follows new performers about, listening (Curious). The ghost-light jelly is a ghost-light fennec
+that sits alone on the empty stage all night, its eyes throwing back the light, its great ears turning to the ghosts (no way,
+so it stays where the ghosts need it). The understudy is an understudy margay, a spotted cat that hunts by mimicking calls and,
+when it is not hunting, performs every part alone; applauded, it is a different cat (its greasepaint is now tawny and black).
+The footlight snail is a footlight firefly whose glowing belly lantern lights the stage from below and flashes along the line
+when touched (Dazzle); butchered, it leaves the lantern (the footlight lantern, once the footlight shell), and two still make
+a footlight at home. The usherfish (Mend) and the diva (the rare visitor; none) are kept.

@@ -727,6 +727,16 @@ namespace OpenSeas
             { "Fish_Pit_Docent", Mend },                     // it tends the shoal it leads
             { "Fish_Pit_TankJelly", Shy },                   // it is simply not there any more
             { "Fish_Pit_Snorer", Spines },                   // woken, it raises the spines of its back
+            // redesign 81 (9 Dec): the drowned theatre (the curtain jelly, the prompt crab, the ghost-light jelly, the understudy
+            // and the footlight snail, copies of the jellies, the crabs, the hunting sharks and the conches, are now a curtain
+            // golden pheasant (still comes down at the interval with the ice creams), a prompt mockingbird (still prompts), a
+            // ghost-light fennec (still shows the ghosts; no way, so it stays by the stage), an understudy margay (still the
+            // night hunter that performs alone; no way) and a footlight firefly (still leaves its lantern for a footlight);
+            // the usherfish and the diva (the rare visitor; no way) kept; PitStage)
+            { "Fish_Pit_Usherfish", Mend },                  // it sees the hurt to their seats
+            { "Fish_Pit_CurtainJelly", Alarm },              // the whole row bursts up whirring
+            { "Fish_Pit_PromptCrab", Curious },              // it follows whoever is new on the stage, listening
+            { "Fish_Pit_FootlightSnail", Dazzle },           // the whole line flashes
         };
 
         public static int Of(Thing t)

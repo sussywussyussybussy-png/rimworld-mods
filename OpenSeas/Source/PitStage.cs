@@ -25,7 +25,8 @@
 //  - THE UNDERSTUDY'S BIG NIGHT (round 653, Understudy). At night the understudy, when it is not hunting and is near a
 //    stage (within six steps), performs: every part it has ever learned, alone, to an empty house. A diver who sits in
 //    the house and watches (within ten steps of it, not on the stage themselves) for six looks, about a quarter of an
-//    hour, is the first audience it has ever had. It takes its bow; the diver applauds; and it is a different shark. It
+//    hour, is the first audience it has ever had. It takes its bow; the diver applauds (the understudy is a margay since redesign 81; the curtain jellies golden pheasants, the prompt
+//    crab a mockingbird, the ghost-light jelly a fennec and the footlight snails fireflies); and it is a different shark. It
 //    never hunts again this dive (PitMapMemory.understudyApplauded; any hunting it starts is given up), the diver feels
 //    it ("the understudy's big night", +5 for three days), and it leaves them what it had: three pots of greasepaint
 //    (OS_PitGreasepaint). At home a colonist can put some on and give a show (an hour): every colonist awake within ten
@@ -127,7 +128,7 @@ namespace OpenSeas
                 if (!mem.toldStage)
                 {
                     mem.toldStage = true;
-                    Messages.Message(p.LabelShort + " has climbed up onto the drowned theatre's stage, and the curtain jellies have risen. Out in the dark, things are coming in and taking their seats. If they stay up there a while, they will have to do something.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " has climbed up onto the drowned theatre's stage, and the golden pheasants on the curtain rail have shuffled apart. Out in the dark, things are coming in and taking their seats. If they stay up there a while, they will have to do something.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
                 if (n < Looks)
                 {
@@ -171,7 +172,7 @@ namespace OpenSeas
                 if (counted >= 3) p.skills.Learn(SkillDefOf.Artistic, 1500f * scale, true);
             }
             if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(counted >= 3 ? 0.35f : 0.1f, JoyKindDefOf.Social);
-            string prompt = prompted ? " The prompt crab in its box fed them every line, a little too loudly; they never missed one." : "";
+            string prompt = prompted ? " The prompt mockingbird in its box sang them every line, a little too loudly; they never missed one." : "";
             if (play != null) prompt += " They had read the programme, and knew " + play + " by heart.";
             if (counted < 3)
             {
@@ -330,8 +331,8 @@ namespace OpenSeas
                 n++;
             }
             string text = gala
-                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the curtain jellies hanging in the crystal water like a proscenium, footlight snails all along the shore, the prompt crab on a rock, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
-                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, curtain jellies, a prompt crab on a rock, footlight snails along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
+                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the golden pheasants perched along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt mockingbird on a rock, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
+                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, golden pheasants, a prompt mockingbird on a rock, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
             Find.LetterStack.ReceiveLetter(gala ? "The gala" : "The drowned company", text, LetterDefOf.PositiveEvent, new LookTargets(new TargetInfo(c, m)));
         }
 
@@ -364,8 +365,8 @@ namespace OpenSeas
             if (mem.intervalDay != day)
             {
                 mem.intervalDay = day;
-                for (int i = 0; i < curtains.Count; i++) MoteMaker.ThrowText(curtains[i].DrawPos, map, "*sinks*", 3f);
-                Messages.Message("Noon in the drowned theatre: the curtain jellies are sinking, slowly, all at once, and the house lights are coming up. The interval. The curtain jellies go round the house with something on trays.", MessageTypeDefOf.NeutralEvent, false);
+                for (int i = 0; i < curtains.Count; i++) MoteMaker.ThrowText(curtains[i].DrawPos, map, "*comes down*", 3f);
+                Messages.Message("Noon in the drowned theatre: the golden pheasants are coming down off the curtain rail, slowly, all at once, and the house lights are coming up. The interval. The pheasants go round the house with something on their backs.", MessageTypeDefOf.NeutralEvent, false);
             }
             ThingDef ice = DefDatabase<ThingDef>.GetNamedSilentFail(IceDef);
             if (ice == null || curtains.Count == 0) return;

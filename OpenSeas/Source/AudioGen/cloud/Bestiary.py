@@ -10518,3 +10518,128 @@ def tank_barn_owl(p, side):
         for sd in (-1, 1): p.eye(sd * 0.04, 0.19, 0.012, C('101010'))
         p.part([(-0.012, 0.16), (0, 0.13), (0.012, 0.16)], C('c8b8a0'), rim=0.0)
 make('Fish_Pit_TankJelly', tank_barn_owl, 0.85)
+
+# ------------------------------------------------------------------ redesign 81 (9 Dec): the drowned theatre
+def curtain_golden_pheasant(p, side):
+    # a golden pheasant, the cock: scarlet below, a golden crest, an orange-gold cape over the neck barred in black,
+    # a green back, and a very long cinnamon tail barred dark, hanging like a curtain; stubs
+    red, gold, cape, bar, green, tail, dark = C('c82a20'), C('f0c830'), C('e89a2a'), C('2a1e14'), C('2a6a3a'), C('b87a3a'), C('8a6a4a')
+    if side:
+        stubs(p, [(0.02, 0.1)], [(0.06, 0.095)], dark, (0.02, 0.03))
+        p.part([(-0.1, -0.02), (-0.52, 0.0), (-0.52, 0.04), (-0.1, 0.04)], tail,
+               lambda d, p: [p.line([(x, 0.0), (x - 0.02, 0.04)], bar, 3, d) for x in (-0.18, -0.26, -0.34, -0.42)], rim=0.008)
+        merged(p, [lambda e: ell(0.0, 0.02, 0.14 - e, 0.08 - e), lambda e: ell(0.14, -0.08, 0.05 - e, 0.05 - e)], red, None)
+        p.part([(-0.08, -0.05), (0.06, -0.07), (0.04, -0.02), (-0.1, 0.0)], green, rim=0.0)
+        p.part([(0.08, -0.12), (0.16, -0.1), (0.14, 0.0), (0.04, -0.02)], cape,
+               lambda d, p: [p.line([(0.06 + k * 0.025, -0.1 + k * 0.01), (0.04 + k * 0.025, -0.02)], bar, 2, d) for k in range(4)], rim=0.006)
+        p.part([(0.1, -0.12), (0.04, -0.16), (0.16, -0.13)], gold, rim=0.0)
+        p.part([(0.18, -0.09), (0.22, -0.08), (0.18, -0.07)], C('d8c8a0'), rim=0.0)
+        p.eye(0.16, -0.095, 0.008, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.02), (0.04, 0.02)], [], dark, (0.02, 0.02))
+        p.part([(-0.03, -0.12), (-0.04, -0.52), (0.04, -0.52), (0.03, -0.12)], tail,
+               lambda d, p: [p.line([(-0.035, y), (0.035, y)], bar, 3, d) for y in (-0.2, -0.28, -0.36, -0.44)], rim=0.008)
+        p.part(ell(0, -0.02, 0.09, 0.14), red, rim=0.012)
+        p.part(ell(0, -0.04, 0.05, 0.1), green, rim=0.0)
+        p.part(ell(0, 0.1, 0.09, 0.06), cape, lambda d, p: [p.line([(-0.08, y), (0.08, y)], bar, 2, d) for y in (0.08, 0.11)], rim=0.006)
+        p.part(ell(0, 0.17, 0.04, 0.05), gold, rim=0.006)
+        p.part([(-0.012, 0.21), (0, 0.24), (0.012, 0.21)], C('d8c8a0'), rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.025, 0.18, 0.007, C('101010'))
+make('Fish_Pit_CurtainJelly', curtain_golden_pheasant, 0.8)
+
+def prompt_mockingbird(p, side):
+    # a mockingbird: a slim grey songbird, paler below, dark wings with a broad white patch, a long dark tail edged in
+    # white, a thin dark bill; it repeats everything it hears
+    grey, pale, wing, white, billc, dark = C('8a8a88'), C('e0deda'), C('4a4a4a'), C('f4f4f0'), C('2a2a2a'), C('4a4440')
+    if side:
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.095)], dark, (0.016, 0.025))
+        p.part([(-0.12, -0.01), (-0.38, 0.0), (-0.38, 0.04), (-0.12, 0.04)], wing, lambda d, p: p.line([(-0.16, 0.035), (-0.36, 0.035)], white, 3, d), rim=0.008)
+        merged(p, [lambda e: ell(-0.01, 0.02, 0.14 - e, 0.08 - e), lambda e: ell(0.13, -0.05, 0.055 - e, 0.05 - e)], grey, lambda d, p: p.line([(-0.08, 0.06), (0.12, 0.04)], pale, 8, d))
+        p.part([(0.04, -0.05), (-0.16, -0.01), (-0.02, 0.04), (0.08, 0.0)], wing, lambda d, p: p.line([(-0.04, -0.02), (0.02, -0.03)], white, 5, d), rim=0.008)
+        p.part([(0.18, -0.06), (0.26, -0.05), (0.18, -0.04)], billc, rim=0.0)
+        p.eye(0.14, -0.06, 0.008, C('d8a830'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], dark, (0.02, 0.02))
+        p.part([(-0.04, -0.12), (-0.05, -0.38), (0.05, -0.38), (0.04, -0.12)], wing, lambda d, p: [p.line([(sd * 0.045, -0.14), (sd * 0.045, -0.36)], white, 3, d) for sd in (-1, 1)], rim=0.008)
+        p.part(ell(0, -0.01, 0.09, 0.14), grey, rim=0.012)
+        for sd in (-1, 1): p.part([(sd * 0.04, 0.06), (sd * 0.1, 0.02), (sd * 0.08, -0.14), (sd * 0.04, -0.12)], wing, lambda d, p, sd=sd: p.line([(sd * 0.07, 0.0), (sd * 0.08, -0.04)], white, 5, d), rim=0.0)
+        p.part(ell(0, 0.12, 0.05, 0.055), grey, rim=0.01)
+        p.part([(-0.01, 0.17), (0, 0.24), (0.01, 0.17)], billc, rim=0.0)
+        for sd in (-1, 1): p.eye(sd * 0.025, 0.13, 0.007, C('d8a830'))
+make('Fish_Pit_PromptCrab', prompt_mockingbird, 0.65)
+
+def ghost_light_fennec(p, side):
+    # a fennec: a tiny cream fox with enormous ears, a short sharp face, a black-tipped bushy tail, and eyes that throw
+    # back the light like two lamps; stubs
+    cream, inner, tip, eyeshine, dark = C('ecd8b0'), C('e8b8a0'), C('2a2420'), C('f8f4c8'), C('b89a70')
+    if side:
+        stubs(p, [(-0.1, 0.09), (0.06, 0.09)], [(-0.06, 0.085), (0.1, 0.085)], dark, (0.025, 0.035))
+        p.part([(-0.14, -0.01), (-0.3, -0.06), (-0.4, -0.02), (-0.3, 0.04), (-0.14, 0.04)], cream, rim=0.008)
+        p.part(ell(-0.37, -0.02, 0.04, 0.035), tip, rim=0.0)
+        p.part(ell(-0.03, 0.02, 0.14, 0.07), cream, rim=0.01)
+        p.part(ell(0.14, -0.03, 0.06, 0.05), cream, rim=0.008)
+        p.part([(0.06, -0.06), (0.0, -0.3), (0.08, -0.26), (0.16, -0.08)], cream, rim=0.0)
+        p.part([(0.08, -0.09), (0.04, -0.25), (0.08, -0.23), (0.13, -0.09)], inner, rim=0.0)
+        p.part([(0.18, -0.04), (0.25, -0.02), (0.18, 0.0)], cream, rim=0.006)
+        p.dot(0.25, -0.02, 0.01, tip)
+        p.dot(0.16, -0.045, 0.016, eyeshine)
+    else:
+        stubs(p, [(-0.07, -0.08), (0.07, -0.08), (-0.07, 0.08), (0.07, 0.08)], [], dark, (0.03, 0.025))
+        p.part([(-0.05, -0.14), (-0.07, -0.34), (0.0, -0.4), (0.07, -0.34), (0.05, -0.14)], cream, rim=0.008)
+        p.part(ell(0, -0.38, 0.04, 0.035), tip, rim=0.0)
+        p.part(ell(0, -0.01, 0.08, 0.15), cream, rim=0.01)
+        for sd in (-1, 1):
+            p.part([(sd * 0.02, 0.14), (sd * 0.2, 0.22), (sd * 0.24, 0.3), (sd * 0.04, 0.24)], cream, rim=0.0)
+            p.part([(sd * 0.05, 0.17), (sd * 0.18, 0.23), (sd * 0.2, 0.27), (sd * 0.06, 0.22)], inner, rim=0.0)
+        p.part(ell(0, 0.17, 0.05, 0.06), cream, rim=0.008)
+        p.part([(-0.02, 0.21), (0, 0.27), (0.02, 0.21)], cream, rim=0.006)
+        p.dot(0, 0.27, 0.01, tip)
+        for sd in (-1, 1): p.dot(sd * 0.025, 0.19, 0.014, eyeshine)
+make('Fish_Pit_GhostLightJelly', ghost_light_fennec, 0.85)
+
+def understudy_margay(p, side):
+    # a margay: a small slender spotted cat, tawny with long black-ringed rosettes, huge dark eyes, a long ringed tail;
+    # it mimics the calls of other animals; stubs
+    tawny, spot, pale, eye, dark = C('c8904a'), C('2a1e14'), C('ecdcc0'), C('1a1a10'), C('6a4a2a')
+    if side:
+        stubs(p, [(-0.14, 0.09), (0.1, 0.09)], [(-0.1, 0.085), (0.14, 0.085)], dark, (0.025, 0.035))
+        p.part(tube([(-0.2, 0.0), (-0.34, -0.04), (-0.48, -0.02)], [0.03, 0.025, 0.022]), tawny,
+               lambda d, p: [p.line([(x, -0.05), (x, 0.02)], spot, 3, d) for x in (-0.28, -0.36, -0.44)], rim=0.008)
+        p.part(ell(-0.03, 0.01, 0.2, 0.075), tawny,
+               lambda d, p: ([p.dot(x, y, 0.016, spot, d) for (x, y) in ((-0.16, -0.02), (-0.08, -0.04), (0.0, -0.02), (0.08, -0.03), (-0.12, 0.03), (-0.02, 0.03), (0.06, 0.03))],
+                             p.line([(-0.16, 0.06), (0.12, 0.06)], pale, 5, d)), rim=0.01)
+        p.part(ell(0.2, -0.04, 0.065, 0.055), tawny, rim=0.008)
+        p.part([(0.17, -0.08), (0.19, -0.13), (0.22, -0.08)], tawny, rim=0.006)
+        p.part(ell(0.25, -0.02, 0.03, 0.025), pale, rim=0.0)
+        p.dot(0.22, -0.05, 0.016, eye)
+    else:
+        stubs(p, [(-0.08, -0.12), (0.08, -0.12), (-0.08, 0.1), (0.08, 0.1)], [], dark, (0.03, 0.025))
+        p.part(tube([(0, -0.18), (0.03, -0.34), (0.0, -0.5)], [0.03, 0.025, 0.022]), tawny,
+               lambda d, p: [p.line([(-0.03, y), (0.03, y)], spot, 3, d) for y in (-0.26, -0.34, -0.42)], rim=0.008)
+        p.part(ell(0, -0.01, 0.08, 0.2), tawny,
+               lambda d, p: [p.dot(x, y, 0.016, spot, d) for (x, y) in ((-0.04, -0.12), (0.04, -0.08), (-0.04, -0.02), (0.04, 0.03), (-0.03, 0.09), (0.03, -0.15))], rim=0.01)
+        p.part(ell(0, 0.24, 0.065, 0.06), tawny, rim=0.008)
+        for sd in (-1, 1):
+            p.part([(sd * 0.03, 0.27), (sd * 0.07, 0.33), (sd * 0.07, 0.25)], tawny, rim=0.006)
+            p.dot(sd * 0.03, 0.26, 0.016, eye)
+make('Fish_Pit_Understudy', understudy_margay, 0.9)
+
+def footlight_firefly(p, side):
+    # a firefly: a long soft dark beetle, its wing-cases edged in pale yellow, a rosy shield over the head with a dark
+    # spot, and the last segments of its belly a lantern that glows warm amber from beneath; stubs
+    dark, edge, shield, spot, lamp, glow = C('2a2622'), C('d8c870'), C('e89a8a'), C('2a1e1e'), C('f8d860'), C('f8e8a0')
+    if side:
+        stubs(p, [(-0.02, 0.05), (0.06, 0.05)], [(0.02, 0.045), (0.1, 0.045)], C('4a3e30'), (0.016, 0.025))
+        p.part(ell(-0.22, 0.03, 0.08, 0.04), lamp, rim=0.006)
+        p.dot(-0.22, 0.05, 0.03, glow)
+        p.part(ell(-0.06, -0.01, 0.17, 0.05), dark, lambda d, p: p.line([(-0.22, 0.03), (0.1, 0.02)], edge, 3, d), rim=0.01)
+        p.part(ell(0.13, -0.01, 0.05, 0.035), shield, lambda d, p: p.dot(0.13, -0.01, 0.014, spot, d), rim=0.006)
+        p.line([(0.17, 0.0), (0.26, -0.06), (0.32, -0.04)], C('6a5a4a'), 2)
+    else:
+        stubs(p, [(-0.08, 0.02), (0.08, 0.02), (-0.08, 0.08), (0.08, 0.08)], [], C('4a3e30'), (0.03, 0.014))
+        p.part(ell(0, -0.24, 0.06, 0.07), lamp, rim=0.006)
+        p.dot(0, -0.24, 0.04, glow)
+        p.part(ell(0, -0.04, 0.08, 0.18), dark, lambda d, p: (p.line([(0, 0.12), (0, -0.2)], C('4a4440'), 2, d), [p.line([(sd * 0.075, 0.1), (sd * 0.07, -0.18)], edge, 3, d) for sd in (-1, 1)]), rim=0.01)
+        p.part(ell(0, 0.15, 0.06, 0.05), shield, lambda d, p: p.dot(0, 0.15, 0.016, spot, d), rim=0.006)
+        for sd in (-1, 1): p.line([(sd * 0.02, 0.2), (sd * 0.06, 0.3), (sd * 0.05, 0.38)], C('6a5a4a'), 2)
+make('Fish_Pit_FootlightSnail', footlight_firefly, 0.7)
