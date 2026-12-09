@@ -25,6 +25,11 @@
 //    as if all the calls in the world were coming in, and in their amber light the diver can see everything lying in
 //    wait within LampShow of them: anything hidden there is revealed (PitAmbush.Reveal), and everything hunting or
 //    hiding there is pointed out to them, in a warning that names it. ErrorOnce 81224219.
+//  - A CALL HOME (round 924). By day a diver who comes within SnailReach of a bakelite snail, once a dive each
+//    (calledHome), picks it up, as you would a receiver, and holds it to their ear, and hears it ringing at home, and
+//    somebody picks up: the colonist on another map who thinks best of them (OpinionOf), or anyone up there. They talk
+//    for a minute about nothing much. OS_PitThought_CallHome: +3 for the diver (stage 0), +3 for whoever answered
+//    (stage 1). If nobody is up there, it rings and rings, and the diver puts the snail down gently.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -46,6 +51,8 @@ namespace OpenSeas
         public const int HoldTicks = 7500;
         public const string CuttleDef = "Fish_Pit_LampCuttle";
         public const float LampReach = 3f, LampShow = 25f;
+        public const string SnailDef = "Fish_Pit_BakeliteSnail";
+        public const float SnailReach = 1.5f;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -79,6 +86,7 @@ namespace OpenSeas
             CrossedLines(map, mem);
             HoldTheLine(map, mem);
             Lamps(map, mem);
+            CallHome(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -226,6 +234,39 @@ namespace OpenSeas
                 }
                 shown.Insert(0, d);
                 Messages.Message("A lamp cuttle lit up row by row in front of " + d.LabelShort + " in the drowned telephone exchange, and then every lamp on every switchboard lit at once, amber, all the way down the room, as if all the calls in the world were coming in; and in that light " + d.LabelShort + " could see everything that was out there: " + string.Join(", ", names.ToArray()) + ".", new LookTargets(shown), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- a call home (round 924)
+        static void CallHome(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.calledHome.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, SnailReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.calledHome.Add(p.thingIDNumber);
+                Pawn home = null; int best = int.MinValue;
+                foreach (Pawn h in PawnsFinder.AllMaps_FreeColonistsSpawned)
+                {
+                    if (h.Map == map || h.Dead || h.Downed) continue;
+                    int o = h.relations != null ? h.relations.OpinionOf(p) : 0;
+                    if (home == null || o > best) { home = h; best = o; }
+                }
+                MoteMaker.ThrowText(s.DrawPos, map, "*brrring, brrring*", 4f);
+                if (home == null)
+                {
+                    Messages.Message(p.LabelShort + " picked up a bakelite snail in the drowned telephone exchange, as you would a receiver, and held it to their ear, and heard it ringing at home, brrring, brrring, a long way up; but there was nobody up there to answer, and after a while they put the snail down again, gently.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                PitThoughts.Give(p, "OS_PitThought_CallHome", 0);
+                PitThoughts.Give(home, "OS_PitThought_CallHome", 1);
+                MoteMaker.ThrowText(home.DrawPos, home.Map, "*hello? hello?*", 4f);
+                Messages.Message(p.LabelShort + " picked up a bakelite snail in the drowned telephone exchange, as you would a receiver, and held it to their ear, and heard it ringing at home, a long way up; and " + home.LabelShort + " picked up. They talked for a minute about nothing much, the weather up there and the weather down here, and then the line went, and " + p.LabelShort + " put the snail down again, gently.", new LookTargets(p, home), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -19958,4 +19958,22 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Exchange</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 924: a call home on a bakelite snail (PitExchange) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CallHome</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang home</label>
+        <description>I picked up a snail in a drowned telephone exchange and held it to my ear, and it rang at home, and somebody I know picked up. We talked about nothing much. It was the best call I've ever made.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>a call from the cesspit</label>
+        <description>Something rang, and when I answered it was one of us, from the bottom of the cesspit, on a line that cannot possibly exist, wanting to talk about the weather. I was so pleased.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
