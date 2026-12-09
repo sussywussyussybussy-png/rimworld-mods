@@ -39,6 +39,13 @@
 //  - A REEL TO TAKE HOME (round 818). The diver who changes the reel keeps the old one, OS_PitFilmReel (a reel of a
 //    film nobody made, a little beautiful); and half the time a butchered reel snail gives one (PitCinema.SnailReel, from
 //    PitKeepsakes). PitLog.reelsTaken counts them, for the projector at home.
+//  - THE END (round 819, the finale). Once all sixteen films are seen (PitLog.filmsSeen), the next tick a diver is on
+//    the layer (PitLog.theEnd, once ever) the seventeenth film plays: the one about the colony, cast list and all, to an
+//    empty cinema, and then THE END, and the lights come up for good. Every colonist has OS_PitThought_TheEnd (+6 there,
+//    +3 elsewhere); a diver is given the projector, OS_PitHomeProjector (Building_PitHomeProjector): of an evening it
+//    plays a film nobody made in its room, ProjectorJoy recreation and ReelJoy more for every reel of film on the map
+//    (at most ProjectorJoyMax). From then on nothing hunts in the drowned cinema (PitCinema.TheEnd, in PitHunt).
+//    ErrorOnce 81224172.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -67,6 +74,7 @@ namespace OpenSeas
         public const int PopcornHandful = 3;
         public const string FilmReelDef = "OS_PitFilmReel";
         public const float SnailReelOdds = 0.5f;
+        public const string ProjectorDef = "OS_PitHomeProjector";
         public const string NewsreelDef = "Fish_Pit_NewsreelSquid";
         public const float NewsReach = 5f;
         public const int NewsItems = 3;
@@ -105,6 +113,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> seats = map.listerThings.ThingsOfDef(def);
             if (seats.Count == 0) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.theEnd && fin.filmsSeen.Count >= Films.Length) { Finale(map, fin); return; }
             Usherettes(map, mem);
             Interval_(map, mem);
             ChangeTheReel(map, mem);
@@ -359,6 +369,48 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the end (round 819)
+        static void Finale(Map map, PitLog log)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            log.theEnd = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            var cast = new List<string>();
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                cast.Add(c.LabelShort + " as " + (c.story != null && c.story.TitleShort != null ? c.story.TitleShort.ToLower() : "themselves"));
+                PitThoughts.Give(c, "OS_PitThought_TheEnd", c.Map == map ? 1 : 0);
+            }
+            int dead = 0;
+            try { foreach (Pawn p in Find.WorldPawns.AllPawnsDead) if (p.Faction == Faction.OfPlayer) dead++; } catch { }
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(ProjectorDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SeatsDef);
+            if (sd != null) foreach (Thing s in map.listerThings.ThingsOfDef(sd)) MoteMaker.ThrowText(s.DrawPos, map, "*THE END*", 6f);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The End", "Every film the drowned cinema had to show, " + col + " has seen now, all sixteen of the films nobody made. And then the projector, up in the dark of the projection room, with nobody at it, threaded one more.\n\nThe seventeenth film played to an empty cinema, every seat folded up, the usherettes standing at the ends of the rows with their torches down. It was about " + col + ". It was about the place you built and the people in it, and how you came here, and the water, and the pit, and going down. It was quite good. Some of it was very sad. Nobody made it.\n\nThe cast, in order of appearance: " + string.Join(", ", cast.ToArray()) + "." + (dead > 0 ? " And " + dead + " more, at the end, who were in it once." : "") + "\n\nThen the words THE END, and the lights came up, gold and dim, for good.\n\n" + by.LabelShort + " was given the projector on the way out. At home, of an evening, it plays a film nobody made to whoever is in its room, and the more reels of film the colony has brought home, the better the evening.\n\nThe pictures are over. Nothing in the drowned cinema will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool TheEnd(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.theEnd;
+        }
+
         // ---------------------------------------------------------------- a reel to take home (round 818)
         static bool GiveReel(Pawn p, Map map)
         {
@@ -454,6 +506,54 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The projector from the drowned cinema at home (round 819): of an evening it plays a film nobody made in its room.
+    public class Building_PitHomeProjector : Building
+    {
+        public const float ProjectorJoy = 0.02f, ReelJoy = 0.003f, ProjectorJoyMax = 0.05f;
+
+        int Reels()
+        {
+            ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(PitCinema.FilmReelDef);
+            if (rd == null) return 0;
+            int n = 0;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(rd)) n += t.stackCount;
+            return n;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < Building_PitHomeChandelier.EveningFrom || hour > Building_PitHomeChandelier.EveningTo) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                float joy = Math.Min(ProjectorJoyMax, ProjectorJoy + ReelJoy * Reels());
+                JoyKindDef jk = DefDatabase<JoyKindDef>.GetNamedSilentFail("Television");
+                bool anyone = false;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room || p.needs == null || p.needs.joy == null) continue;
+                    p.needs.joy.GainJoy(joy, jk ?? JoyKindDefOf.Meditative);
+                    anyone = true;
+                }
+                if (!anyone || !Rand.Chance(0.2f)) return;
+                MoteMaker.ThrowText(DrawPos, Map, "*" + PitCinema.Title(Rand.Range(0, PitCinema.Films.Length)) + "*", 4f);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the projector from the drowned cinema: " + e, 81224172); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Films seen: " + (log != null ? log.filmsSeen.Count : 0) + " of " + PitCinema.Films.Length + ", and the one about us\nReels of film here: " + (Spawned ? Reels() : 0);
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

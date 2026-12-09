@@ -172,9 +172,9 @@ What it means for the build:
     play; finished in 799 with the last day of term and the leavers' book). Next, ~~**the drowned greenhouse**~~ (800, built, `PitGreenhouse.cs`: seed packets
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
-    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
-    anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home; still to come:
-    and the finale, every film seen), and after it **the drowned toyshop** (820:
+    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
+    anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
+    finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
 
@@ -861,6 +861,9 @@ What it means for the build:
 - A cinema ticket stub that admits one, for the drowned toyshop's penny arcade next.
 - The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema; a projector for home that plays the reels in the evening, more joy for more reels.
 - The drowned toyshop at 820: shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside.
+- A cinema ticket stub that admits one, for the toyshop's penny arcade.
+- The drowned toyshop at 820: shelves of tin toys wound up forever (a diver winds one and it walks off with something), a rocking horse that rocks by itself, a dolls' house with lights on inside and someone small at the window.
+- Toyshop creatures: a clockwork crab, a marble jelly, a spinning-top snail by day; a jack-in-the-box squid, a puppet cuttle, a nutcracker shark (hunter) by night; the teddy whale, rare.
 - A cinema ticket stub that admits one, for the toyshop's penny arcade.
 
 ## Done
@@ -2371,3 +2374,8 @@ Every diver on the layer gets "we were on the newsreel" (OS_PitThought_Newsreel,
 A reel to take home: the diver who changes the reel in the projection room (round 813) now keeps the old one, a reel of film (OS_PitFilmReel: a small sellable item, Beauty 2, new icon of a silver reel with a strip of frames).
 A butchered reel snail gives a reel half the time (PitCinema.SnailReel, from PitKeepsakes).
 PitLog.reelsTaken counts every reel brought home, ready for the projector at home in the finale. The reel's description says nothing at home can play it yet.
+
+### Round 819, the end
+The end, the drowned cinema's finale (PitCinema.Finale): once all sixteen films are seen, the next tick a diver is on the layer the seventeenth film plays, once ever (PitLog.theEnd). It is about the colony; its cast list is every living colonist with their title, and the colony's dead at the end. Then THE END over every row of seats, and a letter.
+Every colonist gets "the end" (OS_PitThought_TheEnd, +6 on the layer, +3 elsewhere, eight days). A diver is given the drowned cinema's projector (OS_PitHomeProjector, Building_PitHomeProjector, new art): of an evening it plays a film nobody made in its room, 0.02 recreation plus 0.003 for every reel of film on the map, at most 0.05; its inspect string shows films seen and reels. ErrorOnce 81224172.
+From then on nothing hunts in the drowned cinema (PitCinema.TheEnd, a map-wide hush in PitHunt). The reel of film's description now points at the projector. The cinema is finished.

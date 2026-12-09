@@ -5331,6 +5331,38 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- round 819: the projector from the drowned cinema, given at the end (PitCinema, Building_PitHomeProjector); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeProjector</defName>
+    <label>the drowned cinema's projector</label>
+    <description>An old cinema projector, green enamel gone dull, two silver reel arms on top and a brass lens at the front, from the projection room of the drowned cinema, where it played the seventeenth film, the one about the colony, to an empty house. There is no film on it. It plays anyway.\n\nOf an evening it plays a film nobody made to everyone in its room, a little recreation, and more for every reel of film the colony has brought home from the cinema and keeps on the same map.</description>
+    <thingClass>OpenSeas.Building_PitHomeProjector</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeProjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- round 775: a chandelier at home from cut-glass drops (PitBallroom, Building_PitHomeChandelier) -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeChandelier</defName>
@@ -13371,7 +13403,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitFilmReel</defName>
     <label>reel of film</label>
-    <description>A dull silver film reel with five round holes round the hub, wound thick with dark film. Held up to the light, the frames are of a film nobody made, from the projection room of the drowned cinema, or from inside a reel snail's shell, which is much the same thing.\n\nNothing at home can play it. Yet.</description>
+    <description>A dull silver film reel with five round holes round the hub, wound thick with dark film. Held up to the light, the frames are of a film nobody made, from the projection room of the drowned cinema, or from inside a reel snail's shell, which is much the same thing.\n\nKept on the same map as the drowned cinema's projector, every reel makes its evening films a little better.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFilmReel</texPath>
@@ -16238,6 +16270,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_TheEnd</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the end</label>
+        <description>They say the drowned cinema played one more film after we had seen them all, and it was about us. I'm in it. I wasn't even there.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the end</label>
+        <description>The drowned cinema played one more film, after all the others, to an empty house, and it was about us, all of us, and the ones who aren't here. Then it said THE END and the lights came up. I sat there a long time.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_Newsreel</defName>
     <durationDays>2</durationDays>
