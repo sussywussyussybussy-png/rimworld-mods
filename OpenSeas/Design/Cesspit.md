@@ -192,7 +192,7 @@ What it means for the build:
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home),
     the drowned tailor's shop (900, built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; 908 the bolt whale unrolling, a length of cloth by every diver and a suit hung up for each;
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home), and next **the drowned bandstand**
-    (910, being built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; still to come: out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
+    (910, being built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; still to come: out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
     chairs facing it on grass gone to weed, music stands with their sheet music still clipped on and lifting in the current, a park keeper's hut,
     flower beds, and a little lake with a boathouse; by day cornet crabs with brass bells for shells, a sheet-music jelly ruled with staves, and a
     park-bench snail; by night a baton squid, a cymbal cuttle and the tuba shark, which hunts to the oom-pah; very rarely the euphonium whale.
@@ -1073,6 +1073,8 @@ What it means for the build:
 - The boathouse on the little lake. The finale at 919: The Last Tune, and a little bandstand for home.
 - The interval: the band stops and everyone sits down. The euphonium whale's song that makes everyone sit down. The boathouse on the little lake.
 - The finale at 919: The Last Tune, which the band never got to play, and a little bandstand for home.
+- 918: the boathouse on the little lake. A rowing boat out onto the water, where nothing hunts.
+- 919: the finale when all sixteen tunes are heard. The Last Tune, which the band never got to play, at last, and a little bandstand for home (it plays a tune every evening).
 
 ## Done
 
@@ -2923,3 +2925,7 @@ For about an in-game hour afterwards nothing starts a new hunt in the park. Ever
 ### Round 916, A fanfare
 A fanfare: by day, when a diver comes near two or more cornet crabs at once, the crabs line up and play them a fanfare, ta-ta-ta-taaa, as for somebody important arriving. Once a dive.
 The diver gets mood +3 and, if they have no inspiration already, a random inspiration that can come to them now.
+
+### Round 917, The euphonium whale's song
+The euphonium whale's song: when a diver comes near the very rare euphonium whale (once a dive), it sings round the bandstand so low and warm that everyone in the park sits down. Hunters lie down too: every hunt on the layer ends.
+Every diver gets rest, recreation and mood +4. The colony learns a tune for each diver near the whale (new ones first), so it is the quickest way through the sixteen.

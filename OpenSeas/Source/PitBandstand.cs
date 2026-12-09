@@ -34,6 +34,11 @@
 //    once, once a dive (fanfarePlayed), the crabs strike up a fanfare for them, ta-ta-ta-taaa, as for somebody
 //    important arriving in the park, and they are inspired by it: a random inspiration that can come to them now, if
 //    they have none already (InspirationHandler), and OS_PitThought_Fanfare (+3) whether or not. ErrorOnce 81224212.
+//  - THE EUPHONIUM WHALE'S SONG (round 917). When a diver comes within WhaleReach of the euphonium whale, once a dive
+//    (euphoniumSang), it sings round the bandstand in a voice so low and warm that everyone in the park sits down
+//    where they are: every hunt on the layer ends (RecoverFromState), every diver on the layer gets SongRest rest and
+//    SongJoy recreation and OS_PitThought_Euphonium (+4), and the colony learns a tune from it for each diver within
+//    WhaleReach, a fresh one if any (PitLog.tunesHeard): the quickest way through the sixteen. ErrorOnce 81224213.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +65,7 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_CornetCrab";
         public const float FanfareReach = 4f;
         public const int FanfareCrabs = 2;
+        public const float WhaleReach = 8f, SongRest = 0.25f, SongJoy = 0.25f;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -96,6 +102,7 @@ namespace OpenSeas
             SheetMusic(map, mem);
             if (!mem.gatesLocked) Gates(map, mem);
             if (!mem.fanfarePlayed) Fanfare(map, mem);
+            if (!mem.euphoniumSang) Euphonium(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -321,6 +328,42 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Fanfare");
                 MoteMaker.ThrowText(p.DrawPos, map, "*ta-ta-ta-taaa!*", 5f);
                 Messages.Message(n + " cornet crabs came scuttling out from under the folding chairs of the drowned park as " + p.LabelShort + " went by, and lined up, and struck up a fanfare for them, ta-ta-ta-taaa, very brassy and a little out of tune, as for somebody important arriving in the park" + (inspired != null ? "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it inspired (" + inspired + ")." : "; and " + p.LabelShort + ", who has never had a fanfare in their life, came away from it walking taller."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        // ---------------------------------------------------------------- the euphonium whale's song (round 917)
+        static void Euphonium(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.euphoniumSang = true;
+                int ended = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!Hunting(a)) continue;
+                    try { a.MentalState.RecoverFromState(); ended++; }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Euphonium: " + e, 81224213); } catch { } }
+                }
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += SongRest;
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += SongJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Euphonium");
+                }
+                PitLog log = PitLog.Get;
+                var learned = new List<string>();
+                foreach (Pawn p in near)
+                {
+                    int i = Pick();
+                    if (log != null && !log.tunesHeard.Contains(Tune(i))) { log.tunesHeard.Add(Tune(i)); learned.Add(Tune(i)); }
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a long low note*", 6f);
+                Messages.Message("The euphonium whale came round the drowned bandstand, very slowly, and sang, in a voice so low and warm and silver that everyone in the park sat down where they were to listen, on the grass, on the steps, on the folding chairs" + (ended > 0 ? ", and " + (ended == 1 ? "the one thing that was hunting lay down too" : "the " + ended + " things that were hunting lay down too") : "") + ". " + (learned.Count > 0 ? "There were tunes in it the colony had never heard: " + string.Join(", ", learned.ToArray()) + ". (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "Nobody could have said what it was; only that they knew it."), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

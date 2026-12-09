@@ -19727,4 +19727,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 917: the euphonium whale's song (PitBandstand) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Euphonium</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the euphonium whale sang</label>
+        <description>A great silver whale sang round a drowned bandstand, so low and warm that I sat down on the grass where I was, and so did everything else in the park, even the things that had been hunting us.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
