@@ -79,6 +79,12 @@ namespace OpenSeas
             { "Fish_Pit_MothJelly", Shy },                   // sea butterflies
             { "Fish_Pit_NightPorter", Grip },                // a triggerfish that hangs on
             { "Fish_Pit_WatchSnail", ShellUp },              // a brass scallop that snaps shut
+            // the drowned bathhouse (redesign round 5); the soapfish was already its own fish, the matron has her story
+            { "Fish_Pit_LoofahCrab", Curious },              // a cushion star that comes and scrubs you
+            { "Fish_Pit_TowelRay", Brood },                  // a flatworm: cut in two, both halves swim off
+            { "Fish_Pit_SteamEel", Shy },                    // a lungfish that slips back into the pipes
+            { "Fish_Pit_ScaldShark", Scald },                // a barracuda whose bite scalds
+            { "Fish_Pit_PlugSnail", ShellUp },               // a sea squirt that clenches tight
         };
 
         public static int Of(Thing t)

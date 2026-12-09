@@ -526,7 +526,7 @@ namespace OpenSeas
             return " Things come flying onto the stage at their feet: " + list + ".";
         }
 
-        // "two usherfish, a curtain jelly and a towel ray"
+        // "two usherfish, a curtain jelly and a towel flatworm"
         static string Names(List<FishPawn> house)
         {
             var count = new Dictionary<string, int>();

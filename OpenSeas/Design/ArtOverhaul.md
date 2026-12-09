@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 31 of 627.
+Done: 37 of 627.
 
 ### bonyfish (75)
 
@@ -266,7 +266,7 @@ Done: 31 of 627.
 - [x] Fish_Pit_PillarEel (redesigned)
 - [ ] Fish_Pit_RopeEel
 - [x] Fish_Pit_SockEel (redesigned)
-- [ ] Fish_Pit_SteamEel
+- [x] Fish_Pit_SteamEel (redesigned)
 - [ ] Fish_Pit_CuckooEel
 - [ ] Fish_Pit_CometEel
 - [ ] Fish_Pit_LullabyEel
@@ -300,7 +300,7 @@ Done: 31 of 627.
 - [ ] Fish_Pit_PotHermit
 - [ ] Fish_Pit_BucketCrab
 - [x] Fish_Pit_ClerkCrab (redesigned)
-- [ ] Fish_Pit_LoofahCrab
+- [x] Fish_Pit_LoofahCrab (redesigned)
 - [ ] Fish_Pit_PromptCrab
 - [ ] Fish_Pit_TickCrab
 - [ ] Fish_Pit_OrreryCrab
@@ -357,7 +357,7 @@ Done: 31 of 627.
 - [ ] Fish_Pit_PaperArgonaut
 - [ ] Fish_Pit_ClockworkSnail
 - [x] Fish_Pit_WatchSnail (redesigned)
-- [ ] Fish_Pit_PlugSnail
+- [x] Fish_Pit_PlugSnail (redesigned)
 - [ ] Fish_Pit_FootlightSnail
 - [ ] Fish_Pit_HourglassSnail
 - [ ] Fish_Pit_MoonSnail
@@ -489,7 +489,7 @@ Done: 31 of 627.
 - [ ] Fish_Pit_EveningRay
 - [x] Fish_Pit_RoseRay (redesigned)
 - [ ] Fish_Pit_CuratorRay
-- [ ] Fish_Pit_TowelRay
+- [x] Fish_Pit_TowelRay (redesigned)
 - [ ] Fish_Pit_PendulumRay
 - [ ] Fish_Pit_ChartRay
 - [ ] Fish_Pit_EnvelopeRay
@@ -508,7 +508,7 @@ Done: 31 of 627.
 - [ ] Fish_Pit_BloombackDugong
 - [ ] Fish_Pit_StellerSeaCow
 - [ ] Fish_Pit_AuroraSiren
-- [ ] Fish_Pit_BathMatron
+- [x] Fish_Pit_BathMatron (redesigned)
 - [ ] Fish_Pit_Nursemaid
 - [ ] Fish_Pit_SeaElephant
 - [ ] Fish_Pit_Lifeguard
@@ -628,7 +628,7 @@ Done: 31 of 627.
 - [x] Fish_Pit_BrineShark (redesigned)
 - [ ] Fish_Pit_PennyShark
 - [x] Fish_Pit_NightPorter (redesigned)
-- [ ] Fish_Pit_ScaldShark
+- [x] Fish_Pit_ScaldShark (redesigned)
 - [ ] Fish_Pit_Understudy
 - [ ] Fish_Pit_RatchetShark
 - [ ] Fish_Pit_EclipseShark

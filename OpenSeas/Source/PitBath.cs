@@ -4,23 +4,23 @@
 //  - THE HOT POOLS. By day, a diver standing in or beside one of the pools (within a step) soaks: their wounds close a
 //    little each look (every injury heals a little, scars aside), and they come out pink and easy (+5 for half a day).
 //    The first time each dive, a message says so.
-//  - COLD AT NIGHT. From dusk the pools are cold and do nothing; the scald shark, furious about it, hunts the place
+//  - COLD AT NIGHT. From dusk the pools are cold and do nothing; the scald barracuda, furious about it, hunts the place
 //    (the night roster). A message the first night a diver stands at a cold pool.
 //  - THE BATH MATRON (round 641, Order, Matron). While the bath matron (the rare visitor) is on the layer, alive and
 //    up, she keeps order: nothing in the bathhouse turns on a diver (PitHunt.Watch stops, as for the pacemaker jelly),
 //    and anything already hunting gives it up and behaves (a message the first time). And a diver who soaks in a hot
-//    pool in her sight (within eight steps) is scrubbed, thoroughly, by a seal, which nobody forgets (+6 for three
+//    pool in her sight (within eight steps) is scrubbed, thoroughly, by a hippopotamus, which nobody forgets (+6 for three
 //    days, in place of the plain hot bath).
 //  - BATH SALTS (round 642, CompUseEffect_PitBathSalts, Washroom). The soapfish's lather, scraped off and dried, is bath
-//    salts (OS_PitBathSalts: three from every soapfish butchered, PitKeepsakes; two from a loofah crab's sponge). A
+//    salts (OS_PitBathSalts: three from every soapfish butchered, PitKeepsakes; two from a loofah star's skin). A
 //    colonist can take a long soak with a handful, anywhere at home (an hour): a good deal of recreation, a little rest,
 //    and the bathhouse comes back to them (+4 for a day). And a jar of them in reach of a sushi bar and the washroom
 //    smells of the drowned bathhouse: a little better review ("the washroom smelled of hot water and soap").
-//  - THE TOWEL RAY (round 643, Towel). While a diver soaks by day, a towel ray nearby (within twelve steps) comes over
+//  - THE TOWEL FLATWORM (round 643, Towel). While a diver soaks by day, a towel flatworm nearby (within twelve steps) comes over
 //    and waits by the pool. When the diver climbs out (within an hour of soaking, and within three steps of a towel
-//    ray), it wraps itself round them: any cold they had (hypothermia) is mostly gone, and they are wrapped in a warm
+//    flatworm), it wraps itself round them: any cold they had (hypothermia) is mostly gone, and they are wrapped in a warm
 //    towel at the bottom of the sea (+3), once a soak.
-//  - PULLING THE PLUG (round 644, Plug). At night, a diver who comes within a step of a plug snail sitting in a cold
+//  - PULLING THE PLUG (round 644, Plug). At night, a diver who comes within a step of a plug sea squirt sitting in a cold
 //    pool's plughole (the snail within two steps of the pool) pulls it out, and the pool drains, gurgling, into
 //    somewhere, and shows what has fallen into it over the years: a little silver, a bathhouse token or two (gold), and,
 //    one time in three, a ring somebody lost in the bath (Swallowed.RingName, the ring a sushi bar can give back to a
@@ -69,7 +69,7 @@ namespace OpenSeas
         public const string Key = "Bath", Pool = "OS_PitFeature_HotPool";
         public const float Heal = 0.12f, Reach = 1.9f;
 
-        public const string MatronDef = "Fish_Pit_BathMatron";
+        public const string MatronDef = "Fish_Pit_BathMatron";     // a hippopotamus since redesign 5 (a seal before)
 
         // the bath matron, alive and up on the bathhouse, or null
         public static FishPawn Matron(Map map)
@@ -111,7 +111,7 @@ namespace OpenSeas
                 if (pool == null)
                 {
                     try { Towel(p, map); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel ray: " + e, 81224035); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel flatworm: " + e, 81224035); }
                     continue;
                 }
                 if (night)
@@ -130,7 +130,7 @@ namespace OpenSeas
                 Soak(p);
                 soaked[p.thingIDNumber] = Find.TickManager.TicksGame;
                 try { Fetch(p, map); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel ray: " + e, 81224035); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel flatworm: " + e, 81224035); }
                 if (matron != null && matron.Position.InHorDistOf(p.Position, 8f) && GenSight.LineOfSight(matron.Position, p.Position, map))
                 {
                     PitThoughts.Give(p, "OS_PitThought_Scrubbed");
@@ -192,7 +192,7 @@ namespace OpenSeas
             return best;
         }
 
-        // a soaking diver: a towel ray comes over and waits
+        // a soaking diver: a towel flatworm comes over and waits
         static void Fetch(Pawn p, Map map)
         {
             FishPawn ray = TowelNear(p, map, 12f);
@@ -204,7 +204,7 @@ namespace OpenSeas
             ray.jobs.StartJob(job, JobCondition.InterruptForced);
         }
 
-        // out of the pool: the towel ray wraps itself round them
+        // out of the pool: the towel flatworm wraps itself round them
         static void Towel(Pawn p, Map map)
         {
             int at;
@@ -296,7 +296,7 @@ namespace OpenSeas
 
         public const string PlugDef = "Fish_Pit_PlugSnail";
 
-        // at night: a plug snail in a cold pool's plughole, pulled out (round 644)
+        // at night: a plug sea squirt in a cold pool's plughole, pulled out (round 644)
         static void Plug(Pawn p, Thing pool, Map map, PitMapMemory mem)
         {
             if (mem.drained.Count >= 3 || mem.drained.Contains(pool.thingIDNumber)) return;
@@ -322,7 +322,7 @@ namespace OpenSeas
             }
             FleckMaker.WaterSplash(pool.DrawPos, map, 2.5f, 4f);
             MoteMaker.ThrowText(pool.DrawPos, map, "glug", 3f);
-            Messages.Message(p.LabelShort + " has pulled a plug snail out of a cold pool's plughole, and the pool has drained, gurgling, into somewhere far below. On the tiles at the bottom: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " has pulled a plug sea squirt out of a cold pool's plughole, and the pool has drained, gurgling, into somewhere far below. On the tiles at the bottom: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // anything hunting gives it up while she is here

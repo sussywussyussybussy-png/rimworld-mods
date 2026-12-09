@@ -11,7 +11,7 @@
 // Round 602, roe: the asphalt sturgeon gives six jars of pitch caviar, and the egg mother ten of mother's roe: luxury
 // food eaten raw (a treat, and worth a great deal to traders).
 // Round 606: the stockpot turtle gives what was simmering in its shell: four fine meals and two lavish ones.
-// Round 642: the soapfish and the loofah crab give bath salts (OS_PitBathSalts).
+// Round 642: the soapfish and the loofah star give bath salts (OS_PitBathSalts).
 // Round 627: the turnkey crab gives up its key (OS_PitTankKey), which opens a dry tank on the upturned aquarium.
 // Not tested in the game. C# 5.
 using System;
@@ -37,7 +37,7 @@ namespace OpenSeas
                 // round 619: the coins in the penny shark's stomach, some with nothing on them yet
                 case "Fish_Pit_PennyShark": Add(made, ThingDefOf.Silver, 15); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 2); break;
                 case "Fish_Pit_PennyTurtle": Add(made, ThingDefOf.Silver, 60); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 3); break;
-                // round 642: the soapfish's lather and the loofah crab's sponge, dried: bath salts
+                // round 642: the soapfish's lather and the loofah star's skin, dried: bath salts
                 case "Fish_Pit_Soapfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 3); break;
                 case "Fish_Pit_LoofahCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 2); break;
                 // round 668: the cogfish's brass teeth, which come away as cogs

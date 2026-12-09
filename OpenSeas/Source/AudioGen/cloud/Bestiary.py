@@ -1096,3 +1096,142 @@ def unclaimed_walrus(p, side):
             p.part(tube([(s * 0.06, 0.64), (s * 0.07, 0.92)], [0.028, 0.014]), tusk, rim=0.04)
             p.eye(s * 0.1, 0.44, 0.02, OL, False)
 make('Fish_Pit_UnclaimedWhale', unclaimed_walrus, 0.5)
+
+# ------------------------------------------------------------------ redesign 5 (9 Dec): the drowned bathhouse
+def loofah_star(p, side):
+    # a cushion star: puffed into a soft pentagon, pale cream, nubbled all over like a dried loofah
+    skin, nub, edge = C('ecdcb4'), C('d2bc8c'), C('c8a878')
+    rnd = __import__('random').Random(151)
+    pent = lambda r, e: ell(0, 0, r - e, r - e, -math.pi / 2, 80, bump=lambda a: 1 + 0.13 * math.cos(5 * a))
+    if side:
+        nubs = [(rnd.uniform(-0.55, 0.55), rnd.uniform(-0.2, 0.04)) for i in range(50)]
+        p.part(ell(0, 0.05, 0.62, 0.26, 0, 72, math.pi, 2 * math.pi) + [(0.62, 0.1), (-0.62, 0.1)], skin, lambda d, p: [p.dot(x, y, 0.016, nub, d) for x, y in nubs], rim=0.04)
+        p.line([(-0.6, 0.08), (0.6, 0.08)], edge, 6)
+    else:
+        nubs = [(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6)) for i in range(120)]
+        def deco(d, p):
+            for x, y in nubs: p.dot(x, y, 0.017, nub, d)
+            for k in range(5):
+                a = -math.pi / 2 + k * 2 * math.pi / 5
+                p.line([(0.08 * math.cos(a), 0.08 * math.sin(a)), (0.55 * math.cos(a), 0.55 * math.sin(a))], lit(skin, 0.2), 10, d)
+        p.part(pent(0.6, 0), skin, deco, rim=0.04)
+        p.dot(0, 0, 0.04, edge)
+make('Fish_Pit_LoofahCrab', loofah_star)
+
+def towel_flatworm(p, side):
+    # a flatworm broad and thin as a bath towel: white, thick and nubbled, ruffled at the edges, two little tentacle folds
+    skin, nub, ruffle = C('f4f2ec'), C('dcd8cc'), C('e8e4da')
+    rnd = __import__('random').Random(161)
+    if side:
+        out = [(-0.75 + 1.5 * u, -0.03 - 0.04 * math.sin(u * math.pi) + 0.03 * math.sin(u * 30)) for u in [i / 60.0 for i in range(61)]]
+        out += [(0.75 - 1.5 * u, 0.04 + 0.02 * math.sin(u * 30)) for u in [i / 60.0 for i in range(61)]]
+        p.part(out, skin, rim=0.04)
+        p.part(tube([(0.68, -0.04), (0.74, -0.12)], [0.025, 0.015]), skin, rim=0.04)
+    else:
+        edge = ell(0, 0, 0.5, 0.78, 0, 140, bump=lambda a: 1 + 0.035 * math.sin(a * 13))
+        nubs = [(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.65, 0.65)) for i in range(90)]
+        def deco(d, p):
+            for x, y in nubs:
+                if x * x / 0.18 + y * y / 0.5 < 0.85: p.dot(x, y, 0.014, nub, d)
+            p.line(ell(0, 0, 0.44, 0.71, 0, 120, bump=lambda a: 1 + 0.035 * math.sin(a * 13)) + [(0.44, 0.0)], ruffle, 6, d)
+        p.part(edge, skin, deco, rim=0.03)
+        for s in (-1, 1):
+            p.part(ell(s * 0.08, 0.68, 0.05, 0.07, s * 0.4), ruffle, rim=0.04)
+            p.dot(s * 0.05, 0.6, 0.012, OL)
+make('Fish_Pit_TowelRay', towel_flatworm)
+
+def steam_lungfish(p, side):
+    # a lungfish: long grey eel-shaped body, a long tapering tail fin fringe, four thread-thin fins, a blunt head
+    skin, spot, fin, steam = C('7c8278'), C('5e6458'), C('9aa092', 200), C('f0f0f0', 70)
+    rnd = __import__('random').Random(171)
+    if side:
+        sp = path(lambda u: (-0.85 + 1.6 * u, 0.1 * math.sin(u * math.pi * 1.6)), 40)
+    else:
+        sp = path(lambda u: (0.2 * math.sin(u * math.pi * 1.6), -0.85 + 1.6 * u), 40)
+    rr = [0.015 + 0.08 * min(1.0, u * 2.2) * (1 - 0.15 * u) for u in [i / 39.0 for i in range(40)]]
+    for i in (24, 12):
+        x, y = sp[i]
+        for s in ((1,) if side else (-1, 1)):
+            if side: p.line(path(lambda u: (x - 0.2 * u, y + rr[i] + 0.15 * u), 6), fin, 4)
+            else: p.line(path(lambda u: (x + s * (rr[i] + 0.15 * u), y - 0.2 * u), 6), fin, 4)
+    p.part(tube(sp, [r + 0.03 for r in rr[:-1]] + [0.02]), fin, ol=True, rim=0.04)
+    spots = [sp[i] for i in range(6, 38, 3)]
+    p.part(tube(sp, rr), skin, lambda d, p: [p.dot(x + rnd.uniform(-0.02, 0.02), y + rnd.uniform(-0.02, 0.02), 0.018, spot, d) for x, y in spots], rim=0.04)
+    hx, hy = sp[-1]
+    if side: p.dot(hx - 0.03, hy - 0.03, 0.013, OL)
+    else:
+        for s in (-1, 1): p.dot(hx + s * 0.04, hy - 0.03, 0.012, OL)
+    for i in range(5): p.dot(hx - 0.1 - i * 0.1 + rnd.uniform(-0.05, 0.05), hy - 0.2 - i * 0.05, 0.04 + i * 0.01, steam)
+make('Fish_Pit_SteamEel', steam_lungfish)
+
+def scald_barracuda(p, side):
+    # a barracuda straight as a pipe, boiled pink-red, darker bars, an underslung jaw full of fangs, two small dorsals
+    skin, bar, fin, tooth = C('e0705a'), C('b84a3c'), C('c85a48'), C('fbf6ee')
+    B = Body(-0.72, 0.92, lambda t: 0.03 + 0.09 * blob(t, 0.55, 0.5), lambda t: 0.03 + 0.08 * blob(t, 0.55, 0.5), lambda t: 0.03 + 0.07 * blob(t, 0.55, 0.5))
+    caudal(p, side, B, 'fork', fin, 0.7)
+    dorsal(p, side, B, 0.55, 0.62, 0.1, fin, 'tri')
+    dorsal(p, side, B, 0.22, 0.3, 0.08, fin, 'tri')
+    dorsal(p, side, B, 0.22, 0.3, 0.07, fin, 'tri', where='bot')
+    side_fin(p, side, B, 0.7, 0.1, fin)
+    def deco(d, p):
+        M = B.M(side)
+        for t in [0.15 + k * 0.08 for k in range(8)]:
+            if side: p.line([M(t, -0.9), M(t + 0.03, 0.1)], bar, 7, d)
+            else:
+                for s in (-1, 1): p.line([M(t, s * 0.95), M(t + 0.03, s * 0.3)], bar, 6, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco, rim=0.04)
+    if side:
+        p.part([(0.78, 0.0), (0.98, 0.03), (0.78, 0.07)], skin, rim=0.04)
+        for k in range(5): p.line([(0.74 + k * 0.045, 0.0), (0.745 + k * 0.045, -0.035)], tooth, 4)
+        p.eye(0.76, -0.035, 0.022)
+    else:
+        for s in (-1, 1): p.eye(s * 0.05, 0.78, 0.018)
+make('Fish_Pit_ScaldShark', scald_barracuda)
+
+def plug_seasquirt(p, side):
+    # a sea squirt: a squat black rubbery barrel the size of a bath plug, two short spouts on top, a holdfast foot
+    skin, spout, rim_c = C('26242a'), C('3a3640'), C('5a5662')
+    if side:
+        p.part(ell(0, 0.28, 0.3, 0.06), rim_c, rim=0.04)
+        p.part(tube([(0, 0.26), (0, -0.2)], [0.26, 0.22]), skin, lambda d, p: p.line([(-0.12, -0.15), (-0.1, 0.2)], lit(skin, 0.15), 8, d), rim=0.04)
+        for x, a in ((-0.1, -0.2), (0.12, 0.25)):
+            p.part(tube([(x, -0.3), (x + 0.4 * a, -0.48)], [0.07, 0.055]), spout, rim=0.04)
+            p.part(ell(x + 0.4 * a, -0.5, 0.055, 0.025, a), C('120f14'), rim=0.02)
+    else:
+        p.part(ell(0, 0, 0.32, 0.32), skin, lambda d, p: p.line(ell(0, 0, 0.27, 0.27, 0, 40, 3.6, 5.2), lit(skin, 0.15), 8, d), rim=0.04)
+        for x, y in ((-0.12, 0.08), (0.12, -0.08)):
+            p.part(ell(x, y, 0.09, 0.09), spout, rim=0.04)
+            p.part(ell(x, y, 0.05, 0.05, bump=lambda a: 1 + 0.25 * math.cos(4 * a)), C('120f14'), rim=0.02)
+make('Fish_Pit_PlugSnail', plug_seasquirt)
+
+def bath_hippo(p, side):
+    # a vast old grey hippopotamus, pink about the ears, eyes and mouth, whiskered; no legs
+    skin, pink, whisk = C('8e8a96'), C('e0a0a0'), C('3a3640')
+    if side:
+        merged(p, [
+            lambda e: ell(-0.12, 0.04, 0.6 - e, 0.3 - e, 0.0, 96),
+            lambda e: ell(0.46, 0.02, 0.3 - e, 0.22 - e, 0.05, 64),
+            lambda e: ell(0.62, 0.1, 0.2 - e, 0.16 - e, 0.0, 48),
+        ], skin, lambda d, p: p.line([(-0.6, 0.18), (0.4, 0.2)], lit(skin, 0.12), 14, d))
+        p.part(ell(-0.74, 0.0, 0.05, 0.03, 0.5), skin, rim=0.04)
+        p.part(ell(0.42, -0.2, 0.045, 0.04), pink, rim=0.04)
+        p.part(ell(0.5, -0.14, 0.04, 0.035), lit(skin, 0.1), rim=0.04)
+        p.eye(0.5, -0.15, 0.022, OL, False)
+        p.part(ell(0.78, -0.02, 0.06, 0.04), lit(skin, 0.1), rim=0.04)
+        p.dot(0.8, -0.03, 0.014, OL)
+        p.line([(0.5, 0.2), (0.78, 0.18)], pink, 6)
+        for k in range(4): p.dot(0.66 + k * 0.04, 0.1, 0.008, whisk)
+    else:
+        merged(p, [
+            lambda e: ell(0, -0.14, 0.4 - e, 0.6 - e, 0.0, 96),
+            lambda e: ell(0, 0.48, 0.25 - e, 0.2 - e, 0.0, 64),
+            lambda e: ell(0, 0.66, 0.22 - e, 0.14 - e, 0.0, 48),
+        ], skin)
+        p.part(ell(0, -0.76, 0.03, 0.06), skin, rim=0.04)
+        for s in (-1, 1):
+            p.part(ell(s * 0.16, 0.36, 0.05, 0.045), pink, rim=0.04)
+            p.part(ell(s * 0.1, 0.45, 0.045, 0.04), lit(skin, 0.1), rim=0.04)
+            p.eye(s * 0.1, 0.45, 0.02, OL, False)
+            p.dot(s * 0.08, 0.74, 0.02, OL)
+            for k in range(3): p.dot(s * (0.12 + k * 0.03), 0.66, 0.008, whisk)
+make('Fish_Pit_BathMatron', bath_hippo, 0.5)

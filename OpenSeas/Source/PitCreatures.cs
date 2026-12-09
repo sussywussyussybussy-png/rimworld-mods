@@ -494,12 +494,12 @@ namespace OpenSeas
                 case "Fish_Pit_WatchSnail": return i == 0 ? "valves" : "mantle";
                 case "Fish_Pit_UnclaimedWhale": return i == 0 ? "tusks" : "flippers";
                 case "Fish_Pit_Soapfish": return i == 0 ? "mouth" : "fins";
-                case "Fish_Pit_LoofahCrab": return i == 0 ? "claws" : "legs";
-                case "Fish_Pit_TowelRay": return i == 0 ? "barb" : "wings";
-                case "Fish_Pit_SteamEel": return i == 0 ? "mouth" : "tail";
-                case "Fish_Pit_ScaldShark": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_PlugSnail": return i == 0 ? "foot" : "shell";
-                case "Fish_Pit_BathMatron": return i == 0 ? "jaws" : "flippers";
+                case "Fish_Pit_LoofahCrab": return i == 0 ? "stomach" : "tube feet";
+                case "Fish_Pit_TowelRay": return i == 0 ? "pharynx" : "ruffles";
+                case "Fish_Pit_SteamEel": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_ScaldShark": return i == 0 ? "fangs" : "tail";
+                case "Fish_Pit_PlugSnail": return i == 0 ? "siphons" : "tunic";
+                case "Fish_Pit_BathMatron": return i == 0 ? "jaws" : "bulk";
                 case "Fish_Pit_Usherfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_CurtainJelly": return i == 0 ? "bell" : "fringe";
                 case "Fish_Pit_PromptCrab": return i == 0 ? "claws" : "legs";
