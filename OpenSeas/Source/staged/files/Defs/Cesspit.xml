@@ -17895,4 +17895,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 859: the bell from the drowned hotel's front desk, given at check-out (PitHotel, Building_PitServiceBell); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitServiceBell</defName>
+    <label>the drowned hotel's service bell</label>
+    <description>A brass service bell, the round domed kind with a button on top, on a little stand of dark mahogany with a brass plate: RING FOR SERVICE. Every diver who went down to the drowned grand hotel rang it; when the colony held the keys to all sixteen rooms, the night manager, a great silver grouper in a tailcoat, gave it to them at check-out.\n\nEvery evening it rings by itself, and dinner is served beside it: a fine meal, and now and then a lavish one, unless there are two there already. Everyone in its room is glad to hear it.</description>
+    <thingClass>OpenSeas.Building_PitServiceBell</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitServiceBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_CheckedOut</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>checked out</label>
+        <description>They say the night manager of the drowned hotel came out from behind the desk at last, a great silver grouper in a tailcoat, and showed us the bill, and it was paid. We have the bell from the desk now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>checked out</label>
+        <description>A great silver grouper in a tailcoat came out from behind the front desk of the drowned hotel and showed us the bill for every night we ever spent there, and it was paid, and it hoped we had enjoyed our stay. We did. We really did.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_DinnerIsServed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dinner is served</label>
+        <description>The bell from the drowned hotel rang by itself this evening and there was dinner beside it, hot. Nobody cooked it. Nobody has to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

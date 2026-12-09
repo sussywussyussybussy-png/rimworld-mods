@@ -179,10 +179,13 @@ What it means for the build:
     finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), the drowned photographer's studio
     (840, built, `PitStudio.cs`; 840 a portrait as they never were; 841 the flashbulb jellies' flash; 842 a darkroom cuttle fixes and frames a photograph; 843 the sepia whale's old photograph; 844 a group photograph round a tripod crab; 845 the shutter shark hunts in the flash; 846 sepia snails fade clothes to vintage; 847 the negative squid turns a diver into a negative; 848 framed portraits watch the diners at the sushi bar;
-    finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), and next **the drowned grand hotel**
-    (850, being built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab; still to come: a lobby with a brass bell on the front desk and room keys on hooks, each key opening a room on the layer;
-    bellhop crabs, room-service jellies and doorman snails by day, sleepwalker squid, chambermaid cuttles and the do-not-disturb shark
-    by night; the honeymoon whale, rare).
+    finished in 849 when the photographer came out from under the cloth and took one last photograph of everyone), the drowned grand hotel
+    (850, built, `PitHotel.cs`; 850 ring for service, a key to a room that is not there; 851 room service under a silver dome; 852 the chambermaid's turndown and a do-not-disturb sign; 853 sleepwalkers, who walk a diver into a room that is there for a moment; 854 ringing twice, a fruit basket by day and the do-not-disturb shark by night; 855 the doorman snail holds the revolving door against hunters; 856 the honeymoon whale, a second honeymoon for a couple; 857 the guest book, which has the dead in it, checked in; 858 lost luggage carried by a bellhop crab;
+    finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
+    and next **the drowned roller rink** (860: a maple floor gone soft, a skate-hire counter with pairs of old skates on pigeonholes, a rink organ;
+    roller crabs on little wheels, disco-ball jellies and the organist snail by day; by night skate-key eels, couples-skate seahorses and the speed-skate
+    shark, which hunts in circles; the mirrorball whale, rare; ideas: hire a pair of skates (divers move faster), the couples' skate, the hokey-cokey,
+    the organ plays a diver's song, a rink-side snack bar, finished at 869 with the last skate, lights down).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -976,6 +979,7 @@ What it means for the build:
 - - A guest book at the front desk that signs itself with a diver's name; lost luggage (a trunk of somebody's clothes); the finale at 859 when all 16 keys are held: check-out, the bill, and a gift for home.
 - - Lost luggage: a bellhop crab drags a trunk of a dead colonist's things; the finale at 859 when all 16 keys are held: check-out at the desk, the bill (paid in keys), and a gift for home (a bell for the colony's own table that summons a meal once a day).
 - - The finale at 859: all 16 keys held, check-out at the front desk: the hotel's bill, the shark and every hunter stand down, and a gift for home: a brass service bell for the colony that rings up a meal once a day.
+- - Next stratum, 860: the drowned roller rink: hire a pair of skates, the couples' skate, the hokey-cokey, the speed-skate shark hunting in circles, the mirrorball whale.
 
 ## Done
 
@@ -2630,3 +2634,6 @@ Room service: by day a room-service jelly that comes within 2 cells of a diver c
 
 ### Round 858, lost luggage
 - 858: by day a bellhop crab brings a diver a suitcase from lost property: one good piece of clothing; the tag a stranger's (+1), or sometimes a colonist who died, the sort of thing they wore (+3).
+
+### Round 859, check-out
+- 859: check-out, the hotel finished: with all 16 room keys held, the night manager (a silver grouper in a tailcoat) presents the bill, paid in keys; every hunt ends and the hotel hunts no more; +6/+3; the bell from the desk for home (new art), which rings every evening and dinner is served.

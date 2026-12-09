@@ -51,6 +51,15 @@
 //    clothing (Luggage, quality Good). The tag is a stranger's (Guests) with a room: OS_PitThought_LostLuggage stage 0
 //    (+1); or, sometimes (DeadLine), the name of a colonist who died (PitStage.Mourned), and it is the sort of thing
 //    they wore: stage 1 (+3).
+//  - CHECK-OUT (round 859, the hotel finished). When the colony holds the keys to all sixteen rooms (PitLog.roomKeys),
+//    the next time a diver is on the layer the night manager comes out from behind the front desk: a great silver
+//    grouper in a tailcoat of gill frills, with a pen. It presents the bill, which is paid in keys (every room key the
+//    divers there carry goes back on its hook), and wishes them a safe journey home. Every hunt on the layer ends; every
+//    colonist has OS_PitThought_CheckedOut (+6 there, +3 elsewhere); a letter; and a diver is given the brass bell from
+//    the desk, OS_PitServiceBell (Building_PitServiceBell, new art): every evening at BellHour it rings by itself and
+//    dinner is served beside it, a fine meal (a lavish one every BellLavishEvery'th), unless BellKeep meals are there
+//    already, and everyone awake in its room has OS_PitThought_DinnerIsServed (+2). From then on nothing hunts in the
+//    hotel (PitHotel.CheckedOut, in PitHunt). PitLog.hotelCheckedOut. ErrorOnce 81224186.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -84,6 +93,7 @@ namespace OpenSeas
         public const float WhaleReach = 5f;
         public const int SuiteTicks = 5000, SuiteRoom = 6;
         public const float DeadLine = 0.4f, LuggageReach = 2f;
+        public const string BellDef = "OS_PitServiceBell";
         public static readonly string[] Luggage = { "Apparel_Duster", "Apparel_CollarShirt", "Apparel_BowlerHat", "Apparel_HatTop", "Apparel_Pants", "Apparel_Beret", "Apparel_Parka" };
         public static readonly string[] Guests = { "Mrs. Ambrose Pell", "the Colonel", "Miss Ottoline Weir", "a Mr. Smith", "the Countess", "Dr. and Mrs. Quill", "the Reverend Haddow", "Mr. Fenwick, travelling in buttons" };
 
@@ -116,6 +126,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.hotelCheckedOut && fin.roomKeys.Count >= Rooms.Length) { CheckOut(map, fin); return; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(DeskDef);
             if (def == null) return;
             Service(map, mem);
@@ -353,6 +365,50 @@ namespace OpenSeas
             Messages.Message(a.LabelShort + " and " + b.LabelShort + " came across the lobby of the drowned grand hotel together and the honeymoon whale turned, pink and slow and enormous, and looked at them, and was so plainly happy for them that they were, for a while, married again, for the first time: newlyweds, shy, in a hotel. A key came down to them on a ribbon of bubbles: " + suite + ". Through its keyhole: " + Inside(SuiteRoom) + ". Somebody had already hung DO NOT DISTURB on both of them." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // ---------------------------------------------------------------- check-out (round 859)
+        static void CheckOut(Map map, PitLog log)
+        {
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            log.hotelCheckedOut = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.InMentalState && f.MentalState != null) f.MentalState.RecoverFromState();
+            }
+            int paid = 0;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.inventory == null) continue;
+                var keys = new List<Thing>();
+                foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == KeyDef) keys.Add(t);
+                foreach (Thing t in keys) { paid += t.stackCount; t.Destroy(DestroyMode.Vanish); }
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_CheckedOut", c.Map == map ? 1 : 0);
+            ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DeskDef);
+            if (dd != null) foreach (Thing d in map.listerThings.ThingsOfDef(dd)) MoteMaker.ThrowText(d.DrawPos, map, "*ding*", 6f);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(BellDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("Check-out", col + " holds the keys to every room in the drowned grand hotel now, all sixteen of them, from Room 1 to the Penthouse: the bath still steaming, the letter half written, the chair that does not turn round, the honeymoon suite.\n\nAnd then, for the first time, somebody came out from behind the front desk. The night manager: a great silver grouper, old and grave, in a tailcoat of gill frills, with a pen behind its fin. It looked over the divers and opened the ledger and wrote, slowly, and turned the ledger round, and it was the bill. Every night anyone from " + col + " ever spent there, every meal under a silver dome, every chocolate on every pillow, every basket of fruit, and at the bottom, in red: Paid.\n\nIt held out its fin for the keys. " + (paid > 0 ? "The divers had " + paid + " between them, and it hung them back on their hooks one by one, and every hook had a key on it again." : "The divers had none on them, and it did not seem to mind; every hook had a key on it already.") + " Then it lifted the brass bell off the desk, the one every diver had rung, and put it in " + by.LabelShort + "'s hands, and said, quite clearly: we do hope you enjoyed your stay.\n\nThe lights in the lobby went down, one chandelier at a time, and the revolving door turned once, by itself, to let them out.\n\nAt home, every evening, the bell rings by itself, and dinner is served.\n\nThe hotel is closed for the season. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool CheckedOut(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.hotelCheckedOut;
+        }
+
         // ---------------------------------------------------------------- lost luggage (round 858)
         static void LostLuggage(Map map, PitMapMemory mem)
         {
@@ -530,6 +586,61 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The bell from the drowned hotel's front desk, at home (round 859): every evening at BellHour it rings and dinner is served.
+    public class Building_PitServiceBell : Building
+    {
+        public const int BellHour = 19, BellKeep = 2, BellLavishEvery = 7;
+        public const float BellReach = 2f;
+        int lastDay = -1, meals;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osServiceBellDay", -1);
+            Scribe_Values.Look(ref meals, "osServiceBellMeals", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != BellHour) return;
+                lastDay = day;
+                MoteMaker.ThrowText(DrawPos, Map, "*ding*", 4f);
+                ThingDef fine = ThingDefOf.MealFine, lavish = DefDatabase<ThingDef>.GetNamedSilentFail("MealLavish");
+                int there = 0;
+                foreach (Thing t in Map.listerThings.ThingsOfDef(fine)) if (t.Position.InHorDistOf(Position, BellReach)) there += t.stackCount;
+                if (lavish != null) foreach (Thing t in Map.listerThings.ThingsOfDef(lavish)) if (t.Position.InHorDistOf(Position, BellReach)) there += t.stackCount;
+                if (there >= BellKeep) return;
+                meals++;
+                ThingDef md = lavish != null && meals % BellLavishEvery == 0 ? lavish : fine;
+                GenPlace.TryPlaceThing(ThingMaker.MakeThing(md), Position, Map, ThingPlaceMode.Near);
+                Room room = this.GetRoom();
+                var there2 = new List<string>();
+                if (room != null && !room.PsychologicallyOutdoors)
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (!p.Awake() || p.GetRoom() != room) continue;
+                        PitThoughts.Give(p, "OS_PitThought_DinnerIsServed");
+                        there2.Add(p.LabelShort);
+                    }
+                Messages.Message("The bell from the drowned hotel rang by itself, and dinner is served beside it: " + md.label + "." + (there2.Count > 0 ? " " + string.Join(", ", there2.ToArray()) + (there2.Count == 1 ? " was" : " were") + " there to hear it." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the hotel's service bell: " + e, 81224186); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Room keys from the drowned hotel: " + (log != null ? log.roomKeys.Count : 0) + " of " + PitHotel.Rooms.Length + "\nGuests in the guest book: " + (log != null ? log.guestBook.Count : 0) + "\nDinners served: " + meals;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }
