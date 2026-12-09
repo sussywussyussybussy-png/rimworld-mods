@@ -361,6 +361,13 @@ namespace OpenSeas
             { "Fish_Pit_WheyEel", Shy },                     // a tadpole keeps away
             { "Fish_Pit_ButterCuttle", Mend },               // squirrels tend each other
             { "Fish_Pit_MilkmaidShark", Leech },             // an assassin bug drains
+            // the drowned ropewalk (redesign 45)
+            { "Fish_Pit_HempCrab", Alarm },                  // a prairie dog barks and the town goes down
+            { "Fish_Pit_TwineJelly", Shy },                  // an opossum keeps away
+            { "Fish_Pit_OakumSnail", ShellUp },              // an ovenbird shuts itself in its oven
+            { "Fish_Pit_HawserEel", Mend },                  // muskoxen tend each other
+            { "Fish_Pit_KnotCuttle", Curious },              // a raven comes to look
+            { "Fish_Pit_RopemakerShark", Grip },             // a python's coils hold
         };
 
         public static int Of(Thing t)

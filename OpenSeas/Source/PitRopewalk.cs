@@ -1,56 +1,57 @@
 // THE DROWNED ROPEWALK (round 1080), a stratum below the unbottom. A ropewalk sunk whole: the long low shed a quarter of
 // a mile end to end, the spinning wheel at the top, the hooks of the jack and the sledge, the hemp in hanks, the tar
 // kettle, a floor of old tarred boards (OS_PitRopewalkBoards), and along the wall on the pegs (OS_PitFeature_RopeCoil)
-// sixteen coils of rope made to order for somebody and never collected, each with a brown paper tag. By day hemp crabs,
-// twine jellies and oakum snails; at night hawser eels, knot cuttles, and the ropemaker shark, which hunts, walking
-// backwards down the shed. Very rarely the bell whale.
+// sixteen coils of rope made to order for somebody and never collected, each with a brown paper tag. By day hemp prairie dogs,
+// twine opossums and oakum ovenbirds; at night hawser muskoxen, knot ravens, and the ropemaker python, which hunts,
+// paying itself out down the shed. Very rarely the bell triceratops.
+// Redesign 45 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A COIL LAID OUT (round 1080). A diver who stands at the rope pegs (within Reach) LayLooks looks, once a dive each
 //    (laidOutBy), reads the tag on one of Coils, one the colony has not laid out yet if any (PitLog.coilsLaidOut), and
 //    takes it down and lays it out at last, the whole length of the shed, for whoever ordered it, and it is sound end
 //    to end, not a strand slack. LayJoy recreation and OS_PitThought_LaidOut (+3). The first coil the colony ever lays
 //    out, the spinning wheel at the top of the walk turns once by itself and every hook on the jack spins.
 //    ErrorOnce 81224338 (the tick hook in PitHunt).
-//  - Spinning a yarn (round 1081). By day a diver who comes within YarnReach of a hemp crab, once a dive each
+//  - Spinning a yarn (round 1081). By day a diver who comes within YarnReach of a hemp prairie dog, once a dive each
 //    (spunBy), falls into the spinners' rhythm beside it, feeding out yarn and walking backwards, and the way spinners
 //    did, starts spinning a yarn as well, a long tale that goes on as long as the walk: YarnXp Social experience and
 //    OS_PitThought_SpunAYarn (+2), and every other awake colonist within YarnHear of them hears it, YarnJoy recreation
 //    and OS_PitThought_HeardAYarn (+2). (The stage teaches Social by performing; this is the shared tale.)
 //    ErrorOnce 81224339.
-//  - Bundled (round 1082). By day a diver who comes within BindReach of a twine jelly, once a dive each (boundBy), has
-//    its trailing twine wind round everything they carry and bind it into neat tight bundles, the way a carrier ties
+//  - Bundled (round 1082). By day a diver who comes within BindReach of a twine opossum, once a dive each (boundBy), has
+//    its tail wind round everything they carry and bind it into neat tight bundles, the way a carrier ties
 //    up parcels, so it all sits snug and they can carry far more: OS_PitBundled for a good while (CarryingCapacity
 //    +BindCarry, in the hediff). Long enough to bring a full load home. ErrorOnce 81224340.
 //  - Sealed tight (round 1083). By day a diver carrying anything that rots (food, a catch) who comes within SealReach
-//    of an oakum snail, once a dive each (sealedBy), has it crawl over their pack and stop up every gap with tarry
+//    of an oakum ovenbird, once a dive each (sealedBy), has it plaster over their pack and stop up every gap with tarry
 //    oakum, the way the ropewalk packed rope for a long voyage, and whatever was going off inside is sealed tight and
 //    fresh again: every rottable thing they carry has its rot set back to nothing. OS_PitThought_SealedTight (+1). A
 //    diver with nothing to seal is passed by and can come back. (The salt cathedral keeps whatever lies on its floor;
 //    this freshens what a diver carries, once.) ErrorOnce 81224341.
-//  - Hauled in (round 1084). At night a hawser eel within HawserReach of a downed colonist, once a dive for each
-//    diver (hauledInBy), takes hold of them the way a hawser takes a ship and hauls them in, hand over hand, the
+//  - Hauled in (round 1084). At night a hawser muskox within HawserReach of a downed colonist, once a dive for each
+//    diver (hauledInBy), takes hold of them the way the herd draws a calf into the ring and brings them in, step by step, the
 //    length of the shed to the nearest colonist still on their feet, and leaves them at their side. The garage's
 //    inner-tube moose gets a downed diver up; this one brings them to a friend. OS_PitThought_HauledIn (+2) for the one
 //    hauled, once they come round. No one standing, no haul. ErrorOnce 81224342.
-//  - A knot to remember by (round 1085). At night a diver who comes within KnotReach of a knot cuttle, once a dive each
-//    (knottedBy), watches it tie its arms in a knot they have never seen, and ties the same knot in the corner of their
+//  - A knot to remember by (round 1085). At night a diver who comes within KnotReach of a knot raven, once a dive each
+//    (knottedBy), watches it tie a knot they have never seen with its beak and feet, and ties the same knot in the corner of their
 //    handkerchief, the old way of making sure a thing is not forgotten, and for a good while they forget nothing they
 //    learn: OS_PitKnotToRemember (GlobalLearningFactor +0.3, in the hediff). Long enough to take home and use there.
 //    ErrorOnce 81224343.
-//  - Wound up (round 1086), the ropewalk's danger. The ropemaker shark, when it is hunting and not stunned, walks
-//    backwards past the nearest diver within WindReach paying out yarn the way the spinners did, and winds them up in
-//    it, round and round, like a spindle: OS_PitWoundUp for a short while (moving and manipulation well down), and it
-//    does not come back to them for WindCool ticks (woundUpAt, per shark). A diver who has a knot to remember by (the
-//    knot cuttle, round 1085) knows how the yarn is laid and slips straight out of it. ErrorOnce 81224344.
+//  - Wound up (round 1086), the ropewalk's danger. The ropemaker python, when it is hunting and not stunned, pays
+//    itself out past the nearest diver within WindReach the way the spinners paid out yarn, and winds them up in
+//    its coils, round and round, like a spindle: OS_PitWoundUp for a short while (moving and manipulation well down), and it
+//    does not come back to them for WindCool ticks (woundUpAt, per snake). A diver who has a knot to remember by (the
+//    knot raven, round 1085) knows how the coils are laid and slips straight out of them. ErrorOnce 81224344.
 //  - Knocking-off time (round 1087). At KnockOffHour (six in the evening), once a dive (knockedOff), if any awake
 //    diver is within KnockReach of the rope pegs: the bell at the gate rings for knocking-off time, the big wheel stops,
 //    and every diver there downs tools: KnockRest rest and KnockJoy recreation, any yarn they were wound up in falls
 //    away (OS_PitWoundUp gone), OS_PitThought_KnockingOff (+3); one more coil is laid out for the log
-//    (PitLog.coilsLaidOut), the last job of the day; and every ropemaker shark on the layer stops hunting and goes
+//    (PitLog.coilsLaidOut), the last job of the day; and every ropemaker python on the layer stops hunting and goes
 //    home with the spinners. ErrorOnce 81224345.
-//  - The bell whale (round 1088). The first time in a dive a standing diver comes within WhaleReach of it (bellSeen),
+//  - The bell triceratops (round 1088). The first time in a dive a standing diver comes within WhaleReach of it (bellSeen),
 //    it turns, and somewhere far above a bell rings once, and every coil on the pegs shivers on its peg: every colonist
 //    on the layer takes a coil down and lays it out (PitLog.coilsLaidOut; each joins laidOutBy so the pegs are done
-//    with them this dive), with LayJoy recreation and OS_PitThought_LaidOut, and every ropemaker shark stops hunting
+//    with them this dive), with LayJoy recreation and OS_PitThought_LaidOut, and every ropemaker python stops hunting
 //    and stands still to listen. ErrorOnce 81224346.
 //  - The last coil (round 1089, the finale). When every coil is laid out (PitLog.coilsLaidOut reaches Coils.Length),
 //    the next time divers are on the layer the coil that was still on the jack on the night the water came, half laid,
@@ -192,7 +193,7 @@ namespace OpenSeas
                     heard.Add(o.LabelShort);
                 }
                 MoteMaker.ThrowText(c.DrawPos, map, "*and then, you'll never guess*", 4f);
-                Messages.Message(p.LabelShort + " fell in beside a hemp crab at the top of the drowned ropewalk, feeding out yarn and walking slowly backwards down the walk in time with it, the way the spinners went, and the way the spinners did, started spinning a yarn as they went, a long one, that went on as long as the walk." + (heard.Count > 0 ? " " + heard.ToCommaList(true) + (heard.Count == 1 ? " was" : " were") + " near enough to hear every word of it." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " fell in beside a hemp prairie dog chattering at the top of the drowned ropewalk, feeding out yarn and walking slowly backwards down the walk in time with its calls, the way the spinners went, and the way the spinners did, started spinning a yarn as they went, a long one, that went on as long as the walk." + (heard.Count > 0 ? " " + heard.ToCommaList(true) + (heard.Count == 1 ? " was" : " were") + " near enough to hear every word of it." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -212,7 +213,7 @@ namespace OpenSeas
                 mem.boundBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(j.DrawPos, map, "*tied up neat*", 4f);
-                Messages.Message("A twine jelly drifted past " + p.LabelShort + " in the drowned ropewalk, and its long brown threads wound round everything " + p.LabelShort + " was carrying and bound it all up in neat tight bundles, the way the carrier ties up parcels at the ropewalk gate, so it all sits snug. " + p.LabelShort + " can carry a great deal more, for a good while: long enough to bring a full load home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A twine opossum came across " + p.LabelShort + " in the drowned ropewalk, and its long bare tail wound round everything " + p.LabelShort + " was carrying and bound it all up in neat tight bundles, the way the carrier ties up parcels at the ropewalk gate, so it all sits snug. " + p.LabelShort + " can carry a great deal more, for a good while: long enough to bring a full load home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -244,7 +245,7 @@ namespace OpenSeas
                 for (int i = 0; i < going.Count; i++) going[i].RotProgress = 0f;
                 PitThoughts.Give(p, "OS_PitThought_SealedTight");
                 MoteMaker.ThrowText(s.DrawPos, map, "*stopped up tight*", 4f);
-                Messages.Message("An oakum snail crawled up over " + p.LabelShort + "'s pack in the drowned ropewalk and stopped up every gap in it with dark tarry oakum, the way the ropewalk packed a coil for a long voyage, and whatever " + p.LabelShort + " was carrying that had begun to go off is sealed tight and fresh again, as if it had only just been packed (" + going.Count + (going.Count == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("An oakum ovenbird hopped up onto " + p.LabelShort + "'s pack in the drowned ropewalk and plastered up every gap in it with dark tarry oakum, the way it plasters its oven, the way the ropewalk packed a coil for a long voyage, and whatever " + p.LabelShort + " was carrying that had begun to go off is sealed tight and fresh again, as if it had only just been packed (" + going.Count + (going.Count == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -272,8 +273,8 @@ namespace OpenSeas
                 mem.hauledInBy.Add(d.thingIDNumber);
                 d.Position = to; d.Notify_Teleported(true, true);
                 PitThoughts.Give(d, "OS_PitThought_HauledIn");
-                MoteMaker.ThrowText(d.DrawPos, map, "*hand over hand*", 4f);
-                Messages.Message("A hawser eel found " + d.LabelShort + " down on the boards of the drowned ropewalk, and took hold of them the way a hawser takes a ship, and hauled them in, hand over hand, the length of the shed, and laid them down at " + friend.LabelShort + "'s side.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(d.DrawPos, map, "*step by step*", 4f);
+                Messages.Message("A hawser muskox found " + d.LabelShort + " down on the boards of the drowned ropewalk, and took them by the collar the way the herd draws a calf into the ring, and brought them in, step by heavy step, the length of the shed, and laid them down at " + friend.LabelShort + "'s side.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -296,7 +297,7 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 string k = Knots.RandomElement();
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + k + "*", 4f);
-                Messages.Message(p.LabelShort + " watched a knot cuttle by the knotting bench in the drowned ropewalk tie its arms in " + k + ", slowly, so it could be followed, and tied the same knot in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For a good while, " + p.LabelShort + " will forget nothing they learn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " watched a knot raven on the knotting bench in the drowned ropewalk tie " + k + " in a rope's end with its beak and feet, slowly, so it could be followed, and tied the same knot in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For a good while, " + p.LabelShort + " will forget nothing they learn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -333,7 +334,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*ting*", 6f);
-            Find.LetterStack.ReceiveLetter("The last coil", col + " has laid out every coil on the pegs of the drowned ropewalk now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Coils.Length - 2) + "'s, and seen every one of them sound end to end, collected at last, late as it was.\n\nAll but one, it seemed: the rope that was still on the jack on the night the water came, half laid, with no tag on it yet. When " + names.ToCommaList(true) + " came down, it had been finished in the night by nobody, laid up hard and true the whole length of the walk, and coiled down neatly on the boards, and it had a brown paper tag on it at last, written in the ropemaker's square hand: " + col + ". Tied to its end was the little brass bell off the ropewalk gate.\n\nThe ropemaker shark stood still at the bottom of the walk and did not hunt anyone. The big wheel at the top turned once more, slowly, and stopped. Somewhere far above, a bell rang once. And the ropewalk went quiet for good, and " + by.LabelShort + " untied the little bell and brought it up.\n\nAt home, every evening at six, the hour the ropewalk knocked off, it rings by itself for knocking-off time.\n\nThe ropewalk is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last coil", col + " has laid out every coil on the pegs of the drowned ropewalk now, from " + Whose(0) + "'s, for " + ForWhat(0) + ", to " + Whose(Coils.Length - 2) + "'s, and seen every one of them sound end to end, collected at last, late as it was.\n\nAll but one, it seemed: the rope that was still on the jack on the night the water came, half laid, with no tag on it yet. When " + names.ToCommaList(true) + " came down, it had been finished in the night by nobody, laid up hard and true the whole length of the walk, and coiled down neatly on the boards, and it had a brown paper tag on it at last, written in the ropemaker's square hand: " + col + ". Tied to its end was the little brass bell off the ropewalk gate.\n\nThe ropemaker python lay coiled still at the bottom of the walk and did not hunt anyone. The big wheel at the top turned once more, slowly, and stopped. Somewhere far above, a bell rang once. And the ropewalk went quiet for good, and " + by.LabelShort + " untied the little bell and brought it up.\n\nAt home, every evening at six, the hour the ropewalk knocked off, it rings by itself for knocking-off time.\n\nThe ropewalk is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -345,7 +346,7 @@ namespace OpenSeas
             return log != null && log.ropewalkClosed;
         }
 
-        // ---------------------------------------------------------------- the bell whale (round 1088)
+        // ---------------------------------------------------------------- the bell triceratops (round 1088)
         static void BellWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -372,10 +373,10 @@ namespace OpenSeas
                 foreach (Pawn s in PitLido.Alive(map, SharkDef))
                 {
                     if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
-                    MoteMaker.ThrowText(s.DrawPos, map, "*stands still to listen*", 4f);
+                    MoteMaker.ThrowText(s.DrawPos, map, "*lies still to listen*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a bell, far above*", 6f);
-                Messages.Message("The bell whale came down the length of the drowned ropewalk, vast and dark gold and mottled green like a church bell that has hung out in the weather, and as it turned, somewhere far above, a bell rang once, and every coil on the pegs shivered on its peg as if somebody had pulled on the end of it. Everyone down there took one down and laid it out at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : "") + (off > 0 ? " And the ropemaker shark stopped walking backwards and stood still to listen." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The bell triceratops came down the length of the drowned ropewalk, vast and dark gold and mottled green like a church bell that has hung out in the weather, its great frill flared like a bell's mouth, and as it turned, somewhere far above, a bell rang once, and every coil on the pegs shivered on its peg as if somebody had pulled on the end of it. Everyone down there took one down and laid it out at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : "") + (off > 0 ? " And the ropemaker python stopped winding and lay still to listen." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -414,10 +415,10 @@ namespace OpenSeas
             }
             Thing at = Near(pegs, hands[0].Position, KnockReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*knocking-off time*", 5f);
-            Messages.Message("Six o'clock in the drowned ropewalk, and the bell at the gate rings for knocking-off time: the big wheel at the top of the walk slows and stops, and the yarn hangs still down the whole length of the shed. " + names.ToCommaList(true) + " downed tools with the spinners, and somebody laid out one last coil before the light went, the last job of the day: " + Whose(i) + "'s, for " + ForWhat(i) + "." + (isNew ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : "") + (off > 0 ? " And the ropemaker shark stopped walking backwards and went home with the spinners, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Six o'clock in the drowned ropewalk, and the bell at the gate rings for knocking-off time: the big wheel at the top of the walk slows and stops, and the yarn hangs still down the whole length of the shed. " + names.ToCommaList(true) + " downed tools with the spinners, and somebody laid out one last coil before the light went, the last job of the day: " + Whose(i) + "'s, for " + ForWhat(i) + "." + (isNew ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : "") + (off > 0 ? " And the ropemaker python stopped winding and went home with the spinners, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // ---------------------------------------------------------------- wound up (round 1086, the ropemaker shark's danger)
+        // ---------------------------------------------------------------- wound up (round 1086, the ropemaker python's danger)
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
 
         static void Wind(Map map, PitMapMemory mem)
@@ -447,14 +448,14 @@ namespace OpenSeas
                 if (knot != null && d.health.hediffSet.HasHediff(knot))
                 {
                     MoteMaker.ThrowText(d.DrawPos, map, "*slipped the knot*", 4f);
-                    Messages.Message("The ropemaker shark walked backwards past " + d.LabelShort + " down the drowned ropewalk, paying out yarn, and wound it round them, and " + d.LabelShort + " slipped straight out of it: they have a knot in their handkerchief from the knot cuttle, and know how the yarn is laid. The shark walked on, winding nothing.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The ropemaker python paid itself out past " + d.LabelShort + " down the drowned ropewalk, and wound its coils round them, and " + d.LabelShort + " slipped straight out of them: they have a knot in their handkerchief from the knot raven, and know how the coils are laid. The python slid on, winding nothing.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 Hediff old = d.health.hediffSet.GetFirstHediffOfDef(wound);
                 if (old != null) d.health.RemoveHediff(old);
                 d.health.AddHediff(wound);
                 MoteMaker.ThrowText(d.DrawPos, map, "*wound up*", 4f);
-                Messages.Message("The ropemaker shark walked backwards past " + d.LabelShort + " down the drowned ropewalk, paying out yarn the way the spinners did, and wound them up in it, round and round like a spindle, arms and all. " + d.LabelShort + " can hardly move until it works loose. (A diver with a knot to remember by, from the knot cuttle, would have slipped out of it.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("The ropemaker python paid itself out past " + d.LabelShort + " down the drowned ropewalk, the way the spinners paid out yarn, and wound them up in its coils, round and round like a spindle, arms and all. " + d.LabelShort + " can hardly move until it works loose. (A diver with a knot to remember by, from the knot raven, would have slipped out of them.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 

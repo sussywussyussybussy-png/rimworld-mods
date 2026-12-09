@@ -258,14 +258,14 @@ namespace OpenSeas
         public List<int> curdedBy = new List<int>();                            // round 1073: divers who have watched a curd porcupine set the milk, this dive
         public List<int> creamedBy = new List<int>();                           // round 1072: divers who have watched a cream skylark rise, this dive
         public List<int> churnedBy = new List<int>();                           // round 1071: divers who have turned the churn with a churn bustard, this dive
-        public bool bellSeen;                                                   // round 1088: the bell whale has been, this dive
+        public bool bellSeen;                                                   // round 1088: the bell triceratops has been, this dive
         public bool knockedOff;                                                 // round 1087: the ropewalk's knocking-off bell has rung, this dive
-        public Dictionary<int, int> woundUpAt = new Dictionary<int, int>();     // round 1086: ropemaker shark -> tick it last wound a diver up
+        public Dictionary<int, int> woundUpAt = new Dictionary<int, int>();     // round 1086: ropemaker python -> tick it last wound a diver up
         public List<int> knottedBy = new List<int>();                           // round 1085: divers who have tied a knot to remember by, this dive
-        public List<int> hauledInBy = new List<int>();                          // round 1084: downed divers a hawser eel has hauled in, this dive
-        public List<int> sealedBy = new List<int>();                            // round 1083: divers an oakum snail has sealed a pack for, this dive
-        public List<int> boundBy = new List<int>();                             // round 1082: divers a twine jelly has bundled up, this dive
-        public List<int> spunBy = new List<int>();                              // round 1081: divers who have spun a yarn by a hemp crab, this dive
+        public List<int> hauledInBy = new List<int>();                          // round 1084: downed divers a hawser muskox has brought in, this dive
+        public List<int> sealedBy = new List<int>();                            // round 1083: divers an oakum ovenbird has sealed a pack for, this dive
+        public List<int> boundBy = new List<int>();                             // round 1082: divers a twine opossum has bundled up, this dive
+        public List<int> spunBy = new List<int>();                              // round 1081: divers who have spun a yarn by a hemp prairie dog, this dive
         public List<int> cooedBy = new List<int>();                             // round 1114: divers called home by a cooing eel, this dive
         public List<int> ringedBy = new List<int>();                            // round 1113: divers who have handled a ring snail, this dive
         public List<int> featheredBy = new List<int>();                         // round 1112: divers brushed by a down jelly, this dive

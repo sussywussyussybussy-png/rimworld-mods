@@ -365,6 +365,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - squirrel (red squirrel; the sugar glider and colugo are the gliders): butter squirrel (dairy)
 - assassin bug: milkmaid assassin bug (dairy)
 - aurochs (the wild cow of the old world): herd aurochs (dairy)
+- prairie dog (a ground squirrel; the butter squirrel is a tree squirrel, a different body): hemp prairie dog (ropewalk)
+- opossum: twine opossum (ropewalk)
+- ovenbird (hornero): oakum ovenbird (ropewalk)
+- muskox: hawser muskox (ropewalk)
+- raven: knot raven (ropewalk)
+- python (reticulated; the cobra, rattlesnake and sea snake are the other snakes): ropemaker python (ropewalk)
+- triceratops (a horned dinosaur; the engine stegosaurus is the plated one): bell triceratops (ropewalk)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -434,7 +441,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned smithy** (redesign 42): anvil bellbird (Alarm), bellows prairie chicken (Dazzle), horseshoe gecko (Shed), tongs dobsonfly (Grip), quench desman (Chill), farrier rattlesnake (Venom), shire brontotherium (rare)
 - [x] **the drowned brewery** (redesign 43): cask bowerbird (Dazzle), froth cockatoo (Alarm), malt aphid (Brood), bung nuthatch (Curious), copper snub-nosed monkey (Scald), drayman lammergeier (Grip), vat glyptodon (rare)
 - [x] **the drowned dairy** (redesign 44): churn bustard (Dazzle), cream skylark (Alarm), curd porcupine (Spines), whey tadpole (Shy), butter squirrel (Mend), milkmaid assassin bug (Leech), herd aurochs (rare)
-- [ ] **the drowned ropewalk** (Ropewalk): HempCrab (hemp crab), TwineJelly (twine jelly), OakumSnail (oakum snail), HawserEel (hawser eel), KnotCuttle (knot cuttle), RopemakerShark (ropemaker shark), BellWhale (bell whale)
+- [x] **the drowned ropewalk** (redesign 45): hemp prairie dog (Alarm), twine opossum (Shy), oakum ovenbird (ShellUp), hawser muskox (Mend), knot raven (Curious), ropemaker python (Grip), bell triceratops (rare)
 - [ ] **the drowned apiary** (Apiary): CombCrab (comb crab), SmokeJelly (smoke jelly), PropolisSnail (propolis snail), DroneEel (drone eel), SwarmCuttle (swarm cuttle), QueenShark (queen shark), HiveWhale (hive whale)
 - [ ] **the drowned canal lock** (Canal): WindlassCrab (windlass crab), SluiceJelly (sluice jelly), PuddleSnail (puddle snail), LeggerEel (legger eel), TillerCuttle (tiller cuttle), PaddleShark (paddle shark), PaintedWhale (painted whale)
 - [ ] **the drowned pigeon loft** (Loft): GritCrab (grit crab), DownJelly (down jelly), RingSnail (ring snail), CooingEel (cooing eel), BasketCuttle (basket cuttle), PeregrineShark (peregrine shark), HomingWhale (homing whale)

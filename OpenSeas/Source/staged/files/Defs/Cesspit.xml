@@ -12861,8 +12861,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HempCrab</defName>
-    <label>hemp crab</label>
-    <description>A squat crab the dull straw-gold of raw hemp, its shell mottled with darker fibres, that sits at the top of the drowned ropewalk by day and works its claws over and over, the way a spinner feeds out yarn from the hank round their waist.\n\nFound nowhere but the cesspit. Sweet and a little grassy. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <label>hemp prairie dog</label>
+    <description>A prairie dog, a plump short-tailed ground squirrel, straw-gold like hemp in the hank, that sits up on its haunches at the top of the drowned ropewalk by day and talks, chattering and chirping and barking in a long run of little calls that go on and on and that its neighbours answer; a prairie dog has a word for everything it sees, and a diver who falls in beside one, feeding out yarn and walking backwards down the walk in time with it, starts spinning a yarn the same. Startle one and it barks, and every prairie dog on the layer goes down its hole.\n\nFound nowhere but the cesspit. Rich and gamey. Found nowhere but the drowned ropewalk, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HempCrab</texPath>
     </graphicData>
@@ -12873,8 +12873,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TwineJelly</defName>
-    <label>twine jelly</label>
-    <description>A pale tan jelly with long brown threads trailing under it, twisted together in pairs and threes like twine, that drifts down the length of the drowned ropewalk by day.\n\nFound nowhere but the cesspit. Light and clean. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <label>twine opossum</label>
+    <description>An opossum, a grizzled grey-and-white pouched animal the size of a cat, with a pointed white face, black ears, and a long bare scaly tail it can curl round and hold things with; it gathers up whatever it finds and carries it home in bundles, wound round and round with its tail like a parcel tied with twine, and one that comes across a diver in the drowned ropewalk will bind up everything they carry the same way, in neat tight bundles, so it all sits snug. It keeps away from anything that comes near.\n\nFound nowhere but the cesspit. Greasy and strong. Found nowhere but the drowned ropewalk, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TwineJelly</texPath>
     </graphicData>
@@ -12885,8 +12885,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OakumSnail</defName>
-    <label>oakum snail</label>
-    <description>A snail with a dark, sticky-looking shell the brown-black of oakum, ringed with tow-coloured bands, that creeps along the posts of the drowned ropewalk by day, and where it has been every crack is stopped up tight.\n\nFound nowhere but the cesspit. Smoky and rich. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <label>oakum ovenbird</label>
+    <description>An ovenbird, a hornero, a plain rufous-brown thrush-sized bird with a pale throat, that builds a round oven of mud and fibre with a doorway and a wall inside, and plasters every crack in it until no draught gets through; in the drowned ropewalk by day it works with the dark tarry oakum off the floor, and one that comes across a diver's pack will plaster up every gap in it the same, the way the ropewalk packed rope for a long voyage, and whatever was going off inside is sealed tight and fresh again. Hurt one and it goes into its oven and stops the door.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned ropewalk, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OakumSnail</texPath>
     </graphicData>
@@ -12897,8 +12897,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HawserEel</defName>
-    <label>hawser eel</label>
-    <description>A long thick eel the grey-brown of an old hawser, banded paler in a slow twist along its whole length like the lay of a rope, with a ragged crest down its back like frayed strands, that hauls itself along the floor of the drowned ropewalk at night.\n\nFound nowhere but the cesspit. Firm and meaty. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <label>hawser muskox</label>
+    <description>A muskox, a stocky shaggy beast with a long skirt of dark brown hair hanging almost to the ground like teased-out hemp, a pale saddle, and heavy horns that meet in a boss over the brow and curve down and out like a pair of hooks, that walks the drowned ropewalk at night; when one of its own is down, a muskox herd draws it into the middle of the ring, and one that finds a diver down on the boards takes hold of them and brings them in, step by heavy step, the length of the shed to whoever is still on their feet. They tend to each other, and to their own hurt.\n\nFound nowhere but the cesspit. Rich and fatty. Found nowhere but the drowned ropewalk, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HawserEel</texPath>
     </graphicData>
@@ -12909,8 +12909,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KnotCuttle</defName>
-    <label>knot cuttle</label>
-    <description>A cuttlefish the colour of new manila rope, banded darker, that hangs by the knotting bench of the drowned ropewalk at night with its arms tied in a different knot every time anybody looks.\n\nFound nowhere but the cesspit. Mild and sweet. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <label>knot raven</label>
+    <description>A raven, the biggest of the crows, glossy black all over with a purple sheen, a heavy beak and a shaggy throat, that sits on the knotting bench of the drowned ropewalk at night and works at the ends of rope with its beak and feet, tying and untying, slowly, knots nobody living has seen; a raven forgets nothing, not a face nor a place nor a trick, and a diver who watches one tie a knot and ties the same in the corner of their handkerchief will forget nothing they learn either, for a while. It comes to look at anything new.\n\nFound nowhere but the cesspit. Tough and dark. Found nowhere but the drowned ropewalk, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnotCuttle</texPath>
     </graphicData>
@@ -12921,8 +12921,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RopemakerShark</defName>
-    <label>ropemaker shark</label>
-    <description>A long brown-grey shark the colour of old tarred rope, with a paler belly and dark-tipped fins, that hunts the drowned ropewalk at night walking backwards down the shed the way the spinners did, and whoever it catches is wound up in the yarn.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned ropewalk, below the unbottom.</description>
+    <label>ropemaker python</label>
+    <description>A reticulated python, the longest snake there is, hemp-brown and straw netted all over with dark lines and pale-edged diamonds like the strands of a laid rope, a long head with a dark line from the eye, that hunts the drowned ropewalk at night, paying itself out down the length of the shed the way the spinners paid out yarn walking backwards, and winds a diver up in its coils, round and round like a spindle, arms and all. A diver with a knot to remember by knows how the coils are laid and slips out of them.\n\nFound nowhere but the cesspit. Lean and white. Found nowhere but the drowned ropewalk, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RopemakerShark</texPath>
     </graphicData>
@@ -12933,8 +12933,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BellWhale</defName>
-    <label>bell whale</label>
-    <description>A vast whale the dark gold of old bell metal, paler underneath and mottled green like a church bell that has hung out in the weather, very rarely in the drowned ropewalk, and when it turns, somewhere far above, a bell rings once.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned ropewalk, very rarely, below the unbottom.</description>
+    <label>bell triceratops</label>
+    <description>A triceratops, a great three-horned beast of the old world long gone, as big as an elephant, with a parrot's beak, two long horns over its eyes and a short one on its nose, and behind its head a great round frill flared like the mouth of a bell, its whole hide dark gold and mottled verdigris green like a church bell that has hung out in the weather; very rarely it comes down the length of the drowned ropewalk, and as it turns, somewhere far above, a bell rings once.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned ropewalk, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellWhale</texPath>
     </graphicData>
@@ -23063,7 +23063,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitWoundUp</defName>
     <label>wound up in yarn</label>
-    <description>The ropemaker shark in the drowned ropewalk walked backwards past this one paying out yarn, and wound them up in it like a spindle, arms and all. They can hardly move until it works loose.</description>
+    <description>The ropemaker python in the drowned ropewalk paid itself out past this one, and wound them up in its coils like a spindle, arms and all. They can hardly move until it works loose.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.75, 0.62, 0.42)</defaultLabelColor>
     <isBad>true</isBad>
@@ -23092,7 +23092,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitKnotToRemember</defName>
     <label>a knot to remember by</label>
-    <description>A knot cuttle in the drowned ropewalk tied a knot this one had never seen, and they tied the same in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For now they forget nothing they learn. The knot will work loose in a while.</description>
+    <description>A knot raven in the drowned ropewalk tied a knot this one had never seen, and they tied the same in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For now they forget nothing they learn. The knot will work loose in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.72, 0.47)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23130,7 +23130,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>sealed tight</label>
-        <description>An oakum snail stopped up every gap in my pack in the drowned ropewalk, and what was going off in there is fresh again.</description>
+        <description>An oakum ovenbird plastered up every gap in my pack in the drowned ropewalk, and what was going off in there is fresh again.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -23138,7 +23138,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitBundled</defName>
     <label>bundled</label>
-    <description>A twine jelly in the drowned ropewalk bound up everything this one carries in neat tight bundles, so it all sits snug and they can carry a great deal more. The twine will work loose in a while.</description>
+    <description>A twine opossum in the drowned ropewalk bound up everything this one carries in neat tight bundles, so it all sits snug and they can carry a great deal more. The twine will work loose in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.82, 0.7, 0.5)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23164,7 +23164,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>spun a yarn</label>
-        <description>I walked backwards down the drowned ropewalk beside a hemp crab, feeding out yarn like a spinner, and spun a yarn all the way down. It was a good one.</description>
+        <description>I walked backwards down the drowned ropewalk beside a hemp prairie dog, feeding out yarn like a spinner, and spun a yarn all the way down. It was a good one.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
