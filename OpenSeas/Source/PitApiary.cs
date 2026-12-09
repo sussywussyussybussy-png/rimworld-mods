@@ -29,6 +29,12 @@
 //    they grow comes on the better for it, as if the bees had been at it: OS_PitPollinated for a good while
 //    (PlantHarvestYield +0.15, in the hediff), and HumJoy recreation. Long enough to bring home to the fields. (The
 //    greenhouse teaches Plants; this is a better harvest.) ErrorOnce 81224352.
+//  - Gathered in (round 1095). At night a diver who comes within GatherReach of a swarm cuttle, once a dive each
+//    (gatheredBy), has it gather in everything lying loose round about the way a swarm gathers in at dusk: up to
+//    GatherMax loose things (items, not bodies) within GatherRange of the cuttle and not already at the diver's feet are
+//    brought in and set down round them, ready to carry. OS_PitThought_GatheredIn (+1). Nothing lying about, nothing
+//    gathered, and the diver can come back. (The hall's sexton crabs carry the carcasses off to a heap; this brings the
+//    loose things to the diver.) ErrorOnce 81224353.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -49,6 +55,9 @@ namespace OpenSeas
         public const float PolishReach = 1.9f;
         public const string HumDef = "Fish_Pit_DroneEel", PollinatedDef = "OS_PitPollinated";
         public const float HumReach = 2.5f, HumJoy = 0.05f;
+        public const string GatherDef = "Fish_Pit_SwarmCuttle";
+        public const float GatherReach = 1.9f, GatherRange = 10f;
+        public const int GatherMax = 12;
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -92,6 +101,8 @@ namespace OpenSeas
             {
                 try { Hum(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Hum: " + e, 81224352); } catch { } }
+                try { Gather(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Gather: " + e, 81224353); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SkepDef);
             if (def == null) return;
@@ -199,6 +210,46 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += HumJoy;
                 MoteMaker.ThrowText(e.DrawPos, map, "*mmmmmmm*", 4f);
                 Messages.Message("A drone eel slid past " + p.LabelShort + " through the walled garden of the drowned apiary, humming, deep and low, the sound of a hive at work over a field in flower on a hot afternoon, and " + p.LabelShort + " went away humming it too. For a good while, whatever they grow will come on the better for it, as if the bees had been at it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- gathered in (round 1095)
+        static void Gather(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.gatheredBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, GatherDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, GatherReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                var loose = new List<Thing>();
+                List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver);
+                for (int i = 0; i < all.Count && loose.Count < GatherMax; i++)
+                {
+                    Thing t = all[i];
+                    if (!t.Spawned || t.def.category != ThingCategory.Item || t is Corpse) continue;
+                    if (!t.Position.InHorDistOf(c.Position, GatherRange) || t.Position.InHorDistOf(p.Position, 1.9f)) continue;
+                    loose.Add(t);
+                }
+                if (loose.Count == 0) continue;
+                mem.gatheredBy.Add(p.thingIDNumber);
+                int moved = 0;
+                IntVec3 at = p.Position;
+                for (int i = 0; i < loose.Count; i++)
+                {
+                    Thing t = loose[i];
+                    IntVec3 cell;
+                    if (!CellFinder.TryFindRandomCellNear(at, map, 3, x => x != at && x.Standable(map) && x.GetFirstItem(map) == null, out cell)) break;
+                    t.DeSpawn();
+                    GenSpawn.Spawn(t, cell, map);
+                    moved++;
+                }
+                if (moved == 0) continue;
+                PitThoughts.Give(p, "OS_PitThought_GatheredIn");
+                MoteMaker.ThrowText(c.DrawPos, map, "*gathered in*", 4f);
+                Messages.Message("A swarm cuttle hanging in the lime trees of the drowned apiary stirred as " + p.LabelShort + " came under it, and everything lying loose round about came in to it the way a swarm gathers in at dusk, and settled round " + p.LabelShort + "'s feet, ready to carry (" + moved + (moved == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

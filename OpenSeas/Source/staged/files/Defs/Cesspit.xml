@@ -23064,6 +23064,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GatheredIn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gathered in</label>
+        <description>A swarm cuttle in the drowned apiary gathered in everything lying loose and settled it round my feet, like a swarm coming in at dusk.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitPollinated</defName>
     <label>humming like a hive</label>
