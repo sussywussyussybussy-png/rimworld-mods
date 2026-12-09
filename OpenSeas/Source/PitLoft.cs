@@ -23,6 +23,11 @@
 //    (ringedBy), finds it on the landing board and picks it up the way a fancier picks up a bird to ring it, both hands
 //    round it, gentle and sure, its weight just so, and their hands remember: OS_PitFanciersHands for a good while
 //    (TameAnimalChance +0.15 and TrainAnimalChance +0.15, in the hediff), and animals take to them. ErrorOnce 81224371.
+//  - Called home (round 1114). At night a diver who comes within CooReach of a cooing eel, once a dive each (cooedBy),
+//    hears its call, low and soft, the call the birds make in the loft at dusk to bring the stragglers in, and it calls
+//    them home too: they think of home and the people in it. CooJoy recreation and OS_PitThought_CalledHome (+3, two
+//    days). And everyone else on the layer within CooCarry of them hears it too, faintly, and has the thought as well.
+//    (No stat: the stragglers' call is for the heart.) ErrorOnce 81224372.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -41,6 +46,8 @@ namespace OpenSeas
         public const float DownReach = 1.9f;
         public const string RingSnailDef = "Fish_Pit_RingSnail", HandsDef = "OS_PitFanciersHands";
         public const float RingReach = 1.9f;
+        public const string CooDef = "Fish_Pit_CooingEel";
+        public const float CooReach = 2.5f, CooCarry = 8f, CooJoy = 0.1f;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -79,6 +86,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Down: " + e, 81224370); } catch { } }
                 try { Ring(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Ring: " + e, 81224371); } catch { } }
+            }
+            else
+            {
+                try { Coo(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Coo: " + e, 81224372); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
             if (def == null) return;
@@ -156,6 +168,32 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(s.DrawPos, map, "*gently, gently*", 4f);
                 Messages.Message(p.LabelShort + " found a ring snail on the landing board of the drowned pigeon loft and picked it up the way a fancier picks up a bird to ring it, both hands round it, gentle and sure, its weight just so, and turned it to the light to read the number on its shell, and set it down again. Their hands remember it, and for a good while animals will take to " + p.LabelShort + ": a fancier's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- called home (round 1114)
+        static void Coo(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.cooedBy.Contains(p.thingIDNumber)) continue;
+                if (eels == null) { eels = PitLido.Alive(map, CooDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, CooReach)) { e = eels[i]; break; }
+                if (e == null) continue;
+                mem.cooedBy.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CooJoy;
+                PitThoughts.Give(p, "OS_PitThought_CalledHome");
+                var others = new List<string>();
+                foreach (Pawn o in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (o == p || o.Downed || !o.Awake() || !o.Position.InHorDistOf(p.Position, CooCarry)) continue;
+                    PitThoughts.Give(o, "OS_PitThought_CalledHome");
+                    others.Add(o.LabelShort);
+                }
+                MoteMaker.ThrowText(e.DrawPos, map, "*coo-roo, coo-roo*", 5f);
+                Messages.Message(p.LabelShort + " heard a cooing eel call in the dark of the drowned pigeon loft, low and soft, coo-roo, coo-roo, the call the birds make in the loft at dusk to bring the stragglers in, and it called " + p.LabelShort + " home too: they stood still and thought of home, and the people in it." + (others.Count > 0 ? " " + others.ToCommaList(true) + " heard it too, faintly, and thought the same." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -23607,6 +23607,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1110: the drowned pigeon loft (PitLoft) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CalledHome</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>called home</label>
+        <description>In the dark of the drowned pigeon loft a cooing eel called, coo-roo, coo-roo, the call the birds make at dusk to bring the stragglers in, and I thought of home, and the people in it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitFanciersHands</defName>
     <label>a fancier's hands</label>
