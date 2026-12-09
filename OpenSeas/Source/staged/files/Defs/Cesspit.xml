@@ -20042,6 +20042,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Printworks</li>
     </genSteps>
   </MapGeneratorDef>
+  <!-- round 931: forewarned by the type crabs (PitPrinter) -->
+  <HediffDef>
+    <defName>OS_PitForewarned</defName>
+    <label>forewarned</label>
+    <description>The type crabs in the drowned printing works spelt it out for them in lead letters on the floor, LOOK OUT, and the name of what was coming. They are watching for it now, and quick on their feet. It will wear off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.85, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.6</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <!-- round 920: the drowned telephone exchange (PitExchange) -->
   <!-- round 929: a candlestick telephone from the drowned exchange, given at the last call (PitExchange, Building_PitHomeTelephone); not built, only given -->
   <ThingDef ParentName="BuildingBase">

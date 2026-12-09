@@ -10,6 +10,11 @@
 //    printed: one of Headlines, one the colony has not printed yet if any (PitLog.headlinesPrinted). They ink it and
 //    pull the bar, and the press prints it, at last, and they read what it said underneath. PrintJoy recreation and
 //    OS_PitThought_Printed (+3).
+//  - LOOK OUT (round 931). When something is hunting within TypeWatch of a diver and a type crab is within TypeReach
+//    of them, once a dive each crab (typeUsed), the type crabs about come scuttling with their lead letters and set
+//    them down on the boards in front of the diver, back to front as type is, spelling LOOK OUT and the hunter's name.
+//    The hunter is pointed out in a warning, anything hidden is revealed (PitAmbush.Reveal), and the diver, forewarned,
+//    is quicker on their feet for a while: OS_PitForewarned, a hediff that wears off. ErrorOnce 81224223.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +28,8 @@ namespace OpenSeas
         public const string Key = "Printworks", PressDef = "OS_PitFeature_PrintingPress", Floor = "OS_PitPrintworksBoards", WhaleDef = "Fish_Pit_BroadsheetWhale";
         public const float Reach = 1.5f, PrintJoy = 0.15f;
         public const int PressLooks = 3;
+        public const string CrabDef = "Fish_Pit_TypeCrab", ForewarnedDef = "OS_PitForewarned";
+        public const float TypeReach = 4f, TypeWatch = 14f;
 
         // "HEADLINE|what it said underneath": sixteen headlines set in type for the edition the water stopped.
         public static readonly string[] Headlines =
@@ -54,6 +61,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            LookOut(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -92,6 +100,46 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Printed");
             MoteMaker.ThrowText(press.DrawPos, map, "*" + Headline(i) + "*", 5f);
             Messages.Message(p.LabelShort + " stood at an iron press in the drowned printing works and found a headline still locked in the forme, set in type on the night the water came and never printed. " + p.LabelShort + " inked it and laid a sheet of soaked paper over it and pulled the bar, and the press printed it, at last: " + Headline(i) + ", " + Under(i) + "." + (isNew ? " (" + log.headlinesPrinted.Count + " of " + Headlines.Length + " headlines.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- look out (round 931)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void LookOut(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = PitLido.Alive(map, CrabDef);
+            if (crabs.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in crabs)
+            {
+                if (mem.typeUsed.Contains(c.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, TypeReach)) { d = p; break; }
+                if (d == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn f = null;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(d.Position, TypeWatch)) { f = hunters[i]; break; }
+                if (f == null) continue;
+                mem.typeUsed.Add(c.thingIDNumber);
+                try
+                {
+                    PitAmbush.Reveal(f);
+                    HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ForewarnedDef);
+                    if (hd != null && d.health != null && !d.health.hediffSet.HasHediff(hd)) d.health.AddHediff(hd);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.LookOut: " + e, 81224223); } catch { } }
+                string name = f.LabelShort.ToUpperInvariant();
+                MoteMaker.ThrowText(c.DrawPos, map, "*LOOK OUT: " + name + "*", 6f);
+                Messages.Message("The type crabs in the drowned printing works came scuttling up to " + d.LabelShort + " with their lead letters and set them down on the boards in a line, back to front as type is, and " + d.LabelShort + " read it the right way round: LOOK OUT, " + name + ". It was there, coming. " + d.LabelShort + " is forewarned, and quicker on their feet for a while.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

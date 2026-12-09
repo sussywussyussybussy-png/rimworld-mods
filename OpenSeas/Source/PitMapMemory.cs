@@ -221,6 +221,7 @@ namespace OpenSeas
         public Dictionary<int, int> holdUntil = new Dictionary<int, int>();     // round 922: hunter -> on hold until (tick)
         public List<int> crossedUsed = new List<int>();                         // round 921: cord jellies that have crossed a hunter's line, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
+        public List<int> typeUsed = new List<int>();                            // round 931: type crabs that have spelt out a warning, this dive
         public List<int> pressedBy = new List<int>();                           // divers who have printed a headline, this dive
         public List<int> calledFor = new List<int>();                           // divers who have put a call through, this dive
         public Dictionary<int, int> requestNear = new Dictionary<int, int>();   // round 910: diver -> looks at the bandstand
@@ -725,6 +726,8 @@ namespace OpenSeas
             if (pressNear == null) pressNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref pressedBy, "osPressedBy", LookMode.Value);
             if (pressedBy == null) pressedBy = new List<int>();
+            Scribe_Collections.Look(ref typeUsed, "osTypeUsed", LookMode.Value);
+            if (typeUsed == null) typeUsed = new List<int>();
             Scribe_Collections.Look(ref crossedUsed, "osCrossedUsed", LookMode.Value);
             if (crossedUsed == null) crossedUsed = new List<int>();
             Scribe_Collections.Look(ref holdUsed, "osHoldUsed", LookMode.Value);
