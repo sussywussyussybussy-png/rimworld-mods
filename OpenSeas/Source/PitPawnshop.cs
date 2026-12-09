@@ -17,6 +17,10 @@
 //    (Worth, market value). A diver worth less than CheapBelow is not worth its trouble, and it sees them only CheapSight
 //    as well; a diver worth more than DearAbove it wants, and sees DearSight as well. The first time it prices each diver
 //    in a dive (brokerValued) the player is told which, so a diver can go down with little on them.
+//  - THE LEDGER SNAIL (round 963). A diver who has redeemed a pledge this dive (redeemedWhat remembers which) and comes
+//    within SnailReach of a ledger snail, once a dive each (ledgerRead), reads in its trail, which runs like a column of
+//    figures, what became of the one who pawned it: one of Became, always kinder than the pawning. LedgerJoy and
+//    OS_PitThought_WhatBecame (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -34,6 +38,8 @@ namespace OpenSeas
         public const float GrilleReach = 1.5f, GrilleBite = 2.5f;
         public const int GrilleStun = 240, GrilleCool = 1500;
         public const string SharkDef = "Fish_Pit_BrokerShark";
+        public const string SnailDef = "Fish_Pit_LedgerSnail";
+        public const float SnailReach = 1.5f, LedgerJoy = 0.1f;
         public const float CheapBelow = 400f, DearAbove = 2500f, CheapSight = 0.3f, DearSight = 1.5f;
 
         // "what was pawned|by whom, and why": sixteen pledges on the shelves that nobody ever came back for.
@@ -57,6 +63,27 @@ namespace OpenSeas
             "the broker's own keys|left on the counter on the night the water came, with the shop unlocked, and a note: back soon"
         };
 
+        // what became of each one who pawned a pledge, in the same order as Pledges
+        public static readonly string[] Became =
+        {
+            "the baby grew up to be a doctor herself, and never charged anybody who could not pay",
+            "he played on the pier every summer for forty years, on a borrowed fiddle, and was happy",
+            "the stone is still there, and he lies beside his brother under it",
+            "that Saturday he was married, in a borrowed coat, and never needed the old one again",
+            "he built half the houses in the other town, and a little one for himself, with a porch",
+            "the boy walked to school in the boots every day, and later walked all the way round the world",
+            "he was never on time again, and found he liked it, and took up fishing",
+            "she married the man who wrote them, in the end, and they laughed about the pawnshop all their lives",
+            "the boy came home a captain, with another sea chest, full",
+            "the widow got a live one, a linnet, and it sang every morning until she was ninety",
+            "she danced barefoot, and had the best night of her life",
+            "the comet came, and he saw it with his bare eyes from a hill, and said it was better that way",
+            "her son was cleared, and bought her a new mangle with his first wages",
+            "her mother got well, and the little girl grew up and kept a toyshop, and never sold a china doll to anybody who could not love it",
+            "she married somebody else years later, in blue, and was glad of it",
+            "the broker never came back, but the ledger says, in another hand, that the shop was left open for anyone who needed it"
+        };
+
         public static string What(int i) { string s = Pledges[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Why(int i) { string s = Pledges[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
@@ -71,6 +98,7 @@ namespace OpenSeas
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
             if (counters.Count == 0) return;
             Grille(map, mem, counters);
+            LedgerSnails(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.redeemedBy.Contains(p.thingIDNumber)) continue;
@@ -98,6 +126,8 @@ namespace OpenSeas
         static void Redeem(Pawn p, Thing counter, Map map)
         {
             int i = Pick();
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null) mem.redeemedWhat[p.thingIDNumber] = i;
             PitLog log = PitLog.Get;
             bool isNew = log != null && !log.pledgesRedeemed.Contains(What(i));
             if (isNew) log.pledgesRedeemed.Add(What(i));
@@ -133,6 +163,28 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.Grille: " + e, 81224243); } catch { } }
                 MoteMaker.ThrowText(a.DrawPos, map, "*CLANG*", 4f);
                 Messages.Message("Something hunting came for " + d.LabelShort + " at the counter of the drowned pawnshop, and got the brass grille in its teeth instead, as a good many people must once have wanted to, and hung there off it, stunned.", new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the ledger snail (round 963)
+        static void LedgerSnails(Map map, PitMapMemory mem)
+        {
+            if (mem.redeemedWhat.Count == 0) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int i;
+                if (p.Downed || mem.ledgerRead.Contains(p.thingIDNumber) || !mem.redeemedWhat.TryGetValue(p.thingIDNumber, out i)) continue;
+                if (i < 0 || i >= Became.Length) continue;
+                Pawn s = null;
+                for (int k = 0; k < snails.Count; k++) if (snails[k].Position.InHorDistOf(p.Position, SnailReach)) { s = snails[k]; break; }
+                if (s == null) continue;
+                mem.ledgerRead.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LedgerJoy;
+                PitThoughts.Give(p, "OS_PitThought_WhatBecame");
+                MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
+                Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

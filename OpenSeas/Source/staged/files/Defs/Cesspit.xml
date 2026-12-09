@@ -20265,6 +20265,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WhatBecame</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>what became of them</label>
+        <description>A ledger snail in the drowned pawnshop showed me, at the foot of its column, what became of the one who pawned the thing I redeemed. It came out all right for them, in the end. Better than all right.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <GenStepDef>
     <defName>OS_CesspitLayer9_Pawnshop</defName>
     <order>10</order>

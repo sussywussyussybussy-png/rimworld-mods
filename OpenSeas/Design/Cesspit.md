@@ -202,10 +202,10 @@ What it means for the build:
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
     the drowned fire station (950, built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; 953 the hose: a hose squid near a diver with something hunting close washes the hunter back the length of an engine, stunned; 954 the ember: a diver who stays by an ember cuttle warms their hands at it; 955 up the ladder: a diver at an engine when something hunts them climbs out of reach; 956 the hydrant: a diver turns a hydrant crab on and the floor round it floods, and what hunts wades slow through it; 957 the helmet and the buckets: a helmet jelly settles on a diver's head (brave as the watch), and divers round a bucket snail pass it down the line; 958 the engine whale goes out through the station as an engine to a call, and every diver thanks a rescue from a page in its wake;
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
-    **the drowned pawnshop** (960, being built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille: a diver at the counter is behind the brass grille, and what hunts them bites the brass instead and hangs off it, stunned, though not more than once in a while; 962 the broker's eye: the broker shark prices a diver by what they have on and about them, hardly looks at one worth too little and watches for one worth a lot; still to come: three brass balls over the door gone green, a counter with a brass grille,
+    **the drowned pawnshop** (960, being built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille: a diver at the counter is behind the brass grille, and what hunts them bites the brass instead and hangs off it, stunned, though not more than once in a while; 962 the broker's eye: the broker shark prices a diver by what they have on and about them, hardly looks at one worth too little and watches for one worth a lot; 963 the ledger snail: a diver who has redeemed a pledge reads in a ledger snail's trail what became of the one who pawned it, always kinder than the pawning; still to come: three brass balls over the door gone green, a counter with a brass grille,
     shelves to the ceiling of things pledged and never redeemed, each with a pledge ticket tied on with string, and the broker's ledger
     open on the counter; by day ticket crabs, a ledger snail, and a three-ball jelly like the sign over the door; by night a grille eel,
-    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: the ledger snail, which shows what became of the one who pawned a thing; the back room; the
+    a tallow cuttle like a candle-end, and the broker shark, which hunts; very rarely the pledge whale. Ideas: the back room; the
     three-ball jelly, which juggles; the pledge whale; finished at 969 when all sixteen are redeemed, and something redeemed for home).
     Strike as built and add more.
 
@@ -1206,6 +1206,8 @@ What it means for the build:
 - The pledge book: a page torn from the ledger, carried home, that lists what the colony itself might one day pawn.
 - Pawning: a diver can pawn something at the counter for a handful of drowned coins, and the ticket, redeemed at the next dive, gets it back with a little more.
 - The broker's loupe: a ledger snail's eye that lets a diver see the true price of every creature on the layer.
+- The back-room safe: a diver who has read three endings in one dive knows the combination (the three dates), and the safe holds what the broker kept for himself.
+- The shop bell: when the last pledge is redeemed, the bell over the door rings sixteen times, once for each who came back.
 
 ## Done
 
@@ -3277,3 +3279,8 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
   - Above DearAbove (2500) it sees them DearSight (1.5) as well.
 - The first time it prices each diver in a dive (mem.brokerValued, saved as osBrokerValued), the price shows over the shark and a message says which band they fall in. So a player can send a diver down with little on them.
 - Not tested in the game. Worth is worked out on every check; it is a few sums over a short list.
+
+### Round 963, the drowned pawnshop, the ledger snail
+- `PitPawnshop.LedgerSnails`: Redeem now remembers which pledge each diver redeemed (mem.redeemedWhat). A diver who has redeemed one this dive and comes within SnailReach (1.5) of a ledger snail, once a dive each (mem.ledgerRead), reads in its trail what became of the one who pawned it.
+- That is one of 16 `Became` lines, in the same order as Pledges, and always kinder than the pawning. The diver gets LedgerJoy (0.1) and OS_PitThought_WhatBecame (+2). "*carried forward*" and a message.
+- Not tested in the game.
