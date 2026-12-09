@@ -11290,7 +11290,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CoughDropSnail</defName>
     <label>cough-drop snail</label>
-    <description>A little snail with a glossy shell the colour of a cough drop, red-brown with an amber band, that creeps along the drowned chemist's shop's drawers by day, and smells strongly of menthol.\n\nFound nowhere but the cesspit. Sweet, and it clears the head. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <description>A little snail with a glossy shell the colour of a cough drop, red-brown with an amber band, that creeps along the drowned chemist's shop's drawers by day, and smells strongly of menthol. A breath of it clears a diver's head of whatever was bothering them.\n\nFound nowhere but the cesspit. Sweet, and it clears the head. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoughDropSnail</texPath>
     </graphicData>
@@ -19095,6 +19095,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>leeched</label>
         <description>A squid like a chemist's leech fastened on my arm in the drowned chemist's shop and drew the sickness out of me, some of the way. I feel better. I also shudder whenever I think about it.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ClearHead</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a clear head</label>
+        <description>I breathed in the menthol off a snail in the drowned chemist's shop and my head cleared. Something was bothering me. I cannot remember what.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>

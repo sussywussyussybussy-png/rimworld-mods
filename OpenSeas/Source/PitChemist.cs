@@ -17,6 +17,9 @@
 //    PestleWatch has the cuttle take its teeth to the mortar, as it does everything, and grind them down blunt: its hunt
 //    is over (RecoverFromState) and it will not hunt again this dive (ground; PitChemist.Blunted, per hunter, in
 //    PitHunt). Each cuttle grinds once a dive (pestleUsed). ErrorOnce 81224201.
+//  - A CLEAR HEAD (round 893). By day a diver with a bad memory on their mind who comes within DropReach of a cough-drop
+//    snail, once a dive (cleared), breathes the menthol off it and their head clears: the worst bad mood memory they
+//    have (not a social one) is gone, and OS_PitThought_ClearHead (+1). A diver with nothing on their mind may come back.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -35,6 +38,8 @@ namespace OpenSeas
         public const float LeechReach = 2f, LeechDraw = 0.3f;
         public const string CuttleDef = "Fish_Pit_PestleCuttle";
         public const float PestleReach = 3f, PestleWatch = 12f;
+        public const string SnailDef = "Fish_Pit_CoughDropSnail";
+        public const float DropReach = 1.5f;
 
         // "name|what it is for": sixteen remedies for things nobody has ever had.
         public static readonly string[] Remedies =
@@ -67,6 +72,7 @@ namespace OpenSeas
             if (mem == null) return;
             Leech(map, mem);
             GroundDown(map, mem);
+            ClearHead(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -83,6 +89,37 @@ namespace OpenSeas
                 mem.dispenseNear.Remove(p.thingIDNumber);
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a clear head (round 893)
+        static void ClearHead(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.cleared.Contains(p.thingIDNumber) || p.needs == null || p.needs.mood == null) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, DropReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                MemoryThoughtHandler mh = p.needs.mood.thoughts.memories;
+                Thought_Memory worst = null;
+                float least = 0f;
+                foreach (Thought_Memory m in mh.Memories)
+                {
+                    if (m is Thought_MemorySocial) continue;
+                    float o = m.MoodOffset();
+                    if (o < least) { least = o; worst = m; }
+                }
+                if (worst == null) continue;
+                mem.cleared.Add(p.thingIDNumber);
+                string what = worst.LabelCap;
+                mh.RemoveMemory(worst);
+                PitThoughts.Give(p, "OS_PitThought_ClearHead");
+                MoteMaker.ThrowText(s.DrawPos, map, "*menthol*", 4f);
+                Messages.Message(p.LabelShort + " bent down by a cough-drop snail on the drawers of the drowned chemist's shop and breathed in, without meaning to, and the menthol went up behind their eyes, sharp and cold and clean, and their head cleared. They cannot now remember what it was that was bothering them (it was \"" + what + "\").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
