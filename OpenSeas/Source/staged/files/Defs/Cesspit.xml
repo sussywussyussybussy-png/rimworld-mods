@@ -11026,7 +11026,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DiscoBallJelly</defName>
     <label>disco-ball jelly</label>
-    <description>A round silver jelly, silver as a mirrorball, with a bright light at its heart, that drifts high over the drowned roller rink by day, turning, slowly, throwing spots of light across the floor.\n\nFound nowhere but the cesspit. Light and fizzy; it tastes of a Saturday night. Found nowhere but the drowned roller rink, below the unbottom.</description>
+    <description>A round silver jelly, silver as a mirrorball, with a bright light at its heart, that drifts high over the drowned roller rink by day, turning, slowly, throwing spots of light across the floor. Gather under one with company and the organ strikes up the hokey-cokey, and the spots go round so fast that nothing that hunts can see straight.\n\nFound nowhere but the cesspit. Light and fizzy; it tastes of a Saturday night. Found nowhere but the drowned roller rink, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DiscoBallJelly</texPath>
     </graphicData>
@@ -18175,6 +18175,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>they played my song</label>
         <description>A snail at the organ of a drowned roller rink played the song I went round to when I was small. I went round to it again. All the way. Without holding on.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HokeyCokey</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>did the hokey-cokey</label>
+        <description>We did the hokey-cokey on the floor of a drowned roller rink with the crabs, under a jelly like a mirrorball. In, out, shake it all about. I am a grown adult. It was wonderful.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

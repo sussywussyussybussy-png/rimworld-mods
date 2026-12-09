@@ -166,6 +166,8 @@ namespace OpenSeas
         public Dictionary<int, int> lapUntil = new Dictionary<int, int>();    // diver -> left alone by the speed-skate shark until (tick)
         public List<int> keyTightened = new List<int>();                        // round 863: divers a skate-key cuttle has gone over, this dive
         public List<int> songPlayed = new List<int>();                          // round 864: divers the organist snail has played their song for, this dive
+        public bool hokeyDone;                                                  // round 865: the hokey-cokey has been, this dive
+        public int hokeyUntil;                                                  // the hunters are dazzled until (tick)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -579,6 +581,8 @@ namespace OpenSeas
             if (keyTightened == null) keyTightened = new List<int>();
             Scribe_Collections.Look(ref songPlayed, "osSongPlayed", LookMode.Value);
             if (songPlayed == null) songPlayed = new List<int>();
+            Scribe_Values.Look(ref hokeyDone, "osHokeyDone", false);
+            Scribe_Values.Look(ref hokeyUntil, "osHokeyUntil", 0);
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

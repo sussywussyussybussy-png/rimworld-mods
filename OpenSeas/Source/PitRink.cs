@@ -26,6 +26,11 @@
 //    (songPlayed), plays their song on the rink organ: one of Tunes, named for their childhood (their backstory's
 //    title, or "a child" if none), the one they went round to as a child; they go round to it once more. Recreation
 //    +SongJoy; OS_PitThought_TheirSong (+3). Each diver's song goes in PitLog.songsPlayed ("name|tune"), for the end.
+//  - THE HOKEY-COKEY (round 865). By day, when HokeyDivers divers or more are within HokeyReach of a disco-ball jelly,
+//    once a dive (hokeyDone), the organ strikes up the hokey-cokey and the whole floor joins in: in, out, in, out, shake
+//    it all about, and turn around. For HokeyTicks (hokeyUntil) every hunter on the layer, dazzled by the spinning
+//    spots, sees HokeySight as far (PitRink.Dazzled, in PitHunt's sight). Every diver within HokeyReach * 2 has
+//    OS_PitThought_HokeyCokey (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,6 +53,9 @@ namespace OpenSeas
         public const float KeyReach = 2f, KeyBelow = 0.95f;
         public const string OrganistDef = "Fish_Pit_OrganistSnail";
         public const float OrganReach = 4f, SongJoy = 0.3f;
+        public const string DiscoDef = "Fish_Pit_DiscoBallJelly";
+        public const float HokeyReach = 5f, HokeySight = 0.5f;
+        public const int HokeyDivers = 2, HokeyTicks = 2500;
         // what the organ plays: "{0}" is the diver's childhood, with "a" or "an"
         public static readonly string[] Tunes =
         {
@@ -91,6 +99,7 @@ namespace OpenSeas
             if (!mem.couplesSkated) CouplesSkate(map, mem);
             SkateKey(map, mem);
             TheirSong(map, mem);
+            if (!mem.hokeyDone) Hokey(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -177,6 +186,40 @@ namespace OpenSeas
                 Messages.Message("The lights in the drowned roller rink went down to one pink spot, and the organ slowed, and the couples-skate squid came gliding up to " + a.LabelShort + " and " + b.LabelShort + " arm in arm and parted, and took one each, and the four of them went round the rink together, slowly, the squid on the outside, " + a.LabelShort + " and " + b.LabelShort + " in the middle, holding hands" + (lovers ? ", as they have before, and will again." : ", which they had not meant to do, and did not let go of.") + " Couples only.", new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // ---------------------------------------------------------------- the hokey-cokey (round 865)
+        static void Hokey(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            foreach (Pawn j in PitLido.Alive(map, DiscoDef))
+            {
+                int n = 0;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(j.Position, HokeyReach)) n++;
+                if (n < HokeyDivers) continue;
+                mem.hokeyDone = true;
+                mem.hokeyUntil = Find.TickManager.TicksGame + HokeyTicks;
+                var danced = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || !p.Position.InHorDistOf(j.Position, HokeyReach * 2f)) continue;
+                    PitThoughts.Give(p, "OS_PitThought_HokeyCokey");
+                    danced.Add(p.LabelShort);
+                }
+                MoteMaker.ThrowText(j.DrawPos, map, "*knees bend, arms stretch*", 5f);
+                Messages.Message("The organ in the drowned roller rink struck up the hokey-cokey, and the disco-ball jelly over the floor began to turn, and " + string.Join(", ", danced.ToArray()) + " found they were doing it: in, out, in, out, shake it all about, and turn around, roller crabs and all. The spots of light went whirling round the walls, and for an hour nothing on the layer that hunts can see straight.", new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        // the hunters, dazzled by the spinning spots after the hokey-cokey
+        public static bool Dazzled(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && Find.TickManager.TicksGame < mem.hokeyUntil;
         }
 
         // ---------------------------------------------------------------- their song (round 864)
