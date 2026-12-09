@@ -43,6 +43,11 @@
 //    wax figure within SealReach they press it to the faded card at the figure's feet, as you would seal a letter, and
 //    when they lift it the card has come up clear: a figure named, one the colony has not named yet if any
 //    (PitLog.figuresNamed), and OS_PitThought_Named.
+//  - THE EFFIGY (round 948). The first time a diver comes within WhaleReach of the effigy whale in a dive (effigySeen),
+//    it goes by along the gallery so slowly and so still that it might have been made, and as it passes every figure it
+//    goes by turns its head to watch it, and the faded cards at their feet come up clear in its pale light: every diver
+//    on the layer reads one, one each, one the colony has not named yet if any (the quickest way through the sixteen).
+//    NameJoy and OS_PitThought_Named for each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -73,6 +78,7 @@ namespace OpenSeas
         public const float EyesReach = 6f;
         public const string SnailDef = "Fish_Pit_SealSnail";
         public const float SnailReach = 1.5f, SealReach = 8f;
+        public const float WhaleReach = 6f;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -106,6 +112,7 @@ namespace OpenSeas
             if (mem == null) return;
             if (PitBiomes.NightNow()) { Likeness(map, mem); Mould(map, mem); }
             if (!mem.curtainWarned) CurtainWarn(map, mem);
+            if (!mem.effigySeen) Effigy(map, mem);
             if (!mem.softDone && GenLocalDate.HourOfDay(map) == SoftHour) SoftWax(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
@@ -192,6 +199,33 @@ namespace OpenSeas
                 PitThoughts.Give(diver, "OS_PitThought_MyFace");
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
                 Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the effigy (round 948)
+        static void Effigy(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.effigySeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.figuresNamed.Contains(Name(i));
+                    if (isNew) log.figuresNamed.Add(Name(i));
+                    read.Add(p.LabelShort + " read " + Name(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += NameJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Named");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the effigy*", 6f);
+                Messages.Message("The effigy whale went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
