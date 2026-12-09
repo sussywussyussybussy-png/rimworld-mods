@@ -230,7 +230,7 @@ namespace OpenSeas
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
-        public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin crabs back up, this dive
+        public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin cranes back up, this dive
         public List<int> shownTheWay = new List<int>();                         // round 988: divers a starch cuttle has shown back to a ward bed, this dive
         public bool linenSeen;                                                  // round 987: the linen whale has made up every bed, this dive
         public List<int> dripUsed = new List<int>();                            // round 986: drip eels that have put a hunter under, this dive
@@ -238,10 +238,10 @@ namespace OpenSeas
         public List<int> visitedBy = new List<int>();                           // round 985: divers somebody came to visit at a ward bed, this dive
         public int offDutyAt = -1;                                              // round 984: the hour the night sister goes off duty, read off a chart, this dive (-1: not known)
         public bool offDutyDone;                                                // round 984: the night sister has gone off duty, this dive
-        public bool perfectSeen;                                                // round 977: the perfect-game whale has rolled the length of the alley, this dive
-        public Dictionary<int, int> rolledAt = new Dictionary<int, int>();      // round 976: strike shark -> tick it last rolled past a diver
-        public List<int> shodBy = new List<int>();                              // round 975: divers a shoe jelly has settled on, this dive
-        public List<int> scoredBy = new List<int>();                            // round 974: divers a score cuttle has shown the colony's score, this dive
+        public bool perfectSeen;                                                // round 977: the perfect-game uintatherium has rolled the length of the alley, this dive
+        public Dictionary<int, int> rolledAt = new Dictionary<int, int>();      // round 976: strike buffalo -> tick it last rolled past a diver
+        public List<int> shodBy = new List<int>();                              // round 975: divers a shoe shrew has curled round, this dive
+        public List<int> scoredBy = new List<int>();                            // round 974: divers a score numbat has shown the colony's score, this dive
         public List<int> gustHeard = new List<int>();                           // round 998: days of the dive the anemometer gust has carried divers
         public bool chartDrawn;                                                 // round 997: an isobar eel has drawn the weather chart, this dive
         public bool rainbowSeen;                                                // round 996: the rainbow whale has gone over the weather station, this dive
@@ -381,9 +381,9 @@ namespace OpenSeas
         public List<int> tuckedIn = new List<int>();                            // round 982: downed divers the night sister has looked in on at a ward bed, this dive
         public List<int> screenedFor = new List<int>();                         // round 981: divers the screens have been drawn round at a ward bed, this dive
         public List<int> dischargedBy = new List<int>();                        // divers who have discharged a patient, this dive
-        public List<int> returnedTo = new List<int>();                          // round 973: divers a ball snail has come back up the return to, this dive
-        public List<int> pinsDown = new List<int>();                            // round 972: tenpin crabs knocked down in a strike, this dive
-        public List<int> gutterUsed = new List<int>();                          // round 971: gutter eels that have sent a hunter down the gutter, this dive
+        public List<int> returnedTo = new List<int>();                          // round 973: divers a ball dung beetle has come back up the return to, this dive
+        public List<int> pinsDown = new List<int>();                            // round 972: tenpin cranes knocked down in a strike, this dive
+        public List<int> gutterUsed = new List<int>();                          // round 971: gutter coypus that have sent a hunter down the gutter, this dive
         public List<int> bowledBy = new List<int>();                            // divers who have bowled a last frame, this dive
         public Dictionary<int, int> pawnNear = new Dictionary<int, int>();      // round 960: diver -> looks at the pawnshop counter
         public Dictionary<int, int> grilleBit = new Dictionary<int, int>();     // round 961: hunter -> tick it last bit the pawnshop grille

@@ -284,6 +284,13 @@ namespace OpenSeas
             { "Fish_Pit_GrilleEel", Shy },                   // a bongo is gone between the shelves
             { "Fish_Pit_TallowCuttle", Dazzle },             // a midshipman's lights all flash at once
             { "Fish_Pit_BrokerShark", Ink },                 // a skua spatters you
+            // the drowned bowling alley (redesign 34)
+            { "Fish_Pit_TenpinCrab", Alarm },                // a crane bugles the alley awake
+            { "Fish_Pit_BallSnail", ShellUp },               // a dung beetle lies still as a stone
+            { "Fish_Pit_ShoeJelly", Venom },                 // a shrew's bite
+            { "Fish_Pit_GutterEel", Grip },                  // a coypu's orange teeth hold on
+            { "Fish_Pit_ScoreCuttle", Curious },             // a numbat comes to see who is bowling
+            { "Fish_Pit_StrikeShark", Spines },              // a buffalo's horns toss what touches it
         };
 
         public static int Of(Thing t)

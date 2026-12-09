@@ -4598,3 +4598,12 @@ golden lion tamarins that curl up and juggle like the sign over the door, a gril
 grille, a tallow midshipman whose button lights shine down like a candle-end on dropped coins, a broker skua that prices
 what it hunts (the hunter), and, very rarely, a pledge brachiosaurus counting the top shelves. Every feature works as
 before; the defNames stay. Ways: Leech, Grip, Alarm, Shy, Dazzle, Ink.
+
+### Redesign 34 (9 Dec), the drowned bowling alley made over
+
+The bowling alley's crab, snail, jelly, eel, cuttle, shark and whale are now tenpin cranes standing in rows at the lane
+ends like pins (a strike knocks them all down), a ball dung beetle rolling its ball up the ball return, shoe shrews that
+curl round a diver's feet like hired shoes, a gutter coypu that shoves a hunter into the gutter, a score numbat whose
+white back stripes keep the colony's score like chalk tallies, a strike Cape buffalo that charges like a ball and cannot
+turn (the hunter), and, very rarely, a perfect-game uintatherium making one perfect roll. Every feature works as before;
+the defNames stay. Ways: Alarm, ShellUp, Venom, Grip, Curious, Spines.

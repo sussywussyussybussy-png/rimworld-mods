@@ -11937,8 +11937,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TenpinCrab</defName>
-    <label>tenpin crab</label>
-    <description>A small white crab on bright red legs, white and red like a tenpin, that stands in rows at the far ends of the lanes of the drowned bowling alley by day, very still, and falls over when anything rolls near.\n\nFound nowhere but the cesspit. Sweet and white. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <label>tenpin crane</label>
+    <description>A red-crowned crane, tall and snow-white, with a bare red crown on its head, a black throat and a band of black low on the neck like the stripe on a tenpin, that stands at the far ends of the lanes of the drowned bowling alley by day in rows, very still and very upright, just where the pins would stand. When something hunting comes barrelling into a row of them they all go down at once, with a crash of wings, and so does it. Knocked down, they wait to be stood back up. Startle one and it bugles the whole alley awake.\n\nFound nowhere but the cesspit. Lean and dark. Found nowhere but the drowned bowling alley, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TenpinCrab</texPath>
     </graphicData>
@@ -11949,8 +11949,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BallSnail</defName>
-    <label>ball snail</label>
-    <description>A snail with a round glossy black shell like a bowling ball, that rolls slowly along the ball return of the drowned bowling alley by day.\n\nFound nowhere but the cesspit. Tender, a little smoky. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <label>ball dung beetle</label>
+    <description>A dung beetle, a scarab, round and glossy black as a bowling ball, with a flat toothed head like a shovel and strong spiny legs, that rolls a ball bigger than itself about the drowned bowling alley by day, backwards, head down, and up the ball return; whatever goes down a lane it brings back up the return in the end, and a diver who sees it come rumbling up to them gets back what they lost on the way down. Hurt it and it tucks its legs in and lies still as a stone.\n\nFound nowhere but the cesspit. Do not eat dung beetles. Found nowhere but the drowned bowling alley, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BallSnail</texPath>
     </graphicData>
@@ -11961,8 +11961,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShoeJelly</defName>
-    <label>shoe jelly</label>
-    <description>A two-toned jelly, red and cream like a pair of hired bowling shoes, that drifts among the pigeonholes of the drowned bowling alley by day, trailing its tentacles like laces.\n\nFound nowhere but the cesspit. Light and faintly sweet. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <label>shoe shrew</label>
+    <description>A shrew, a tiny, busy, pointed-nosed thing, red-brown above and cream below like a hired bowling shoe, that lives in the pigeonholes of the drowned bowling alley where the shoes were kept and runs about the boards by day in twos and fours. A pair of them will run up and curl round a diver's feet, one on each, a size too big as hired shoes always are, and the diver is light and quiet on the boards in them; anything hunting on the lanes will hardly hear them coming. Its bite is a little venomous, as some shrews' are.\n\nFound nowhere but the cesspit. Too small to bother with. Found nowhere but the drowned bowling alley, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShoeJelly</texPath>
     </graphicData>
@@ -11973,8 +11973,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GutterEel</defName>
-    <label>gutter eel</label>
-    <description>A long dark eel barred with pale bands like the boards across a lane, that lies in the gutters of the drowned bowling alley at night and lets nothing that falls in get out again in a hurry.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <label>gutter coypu</label>
+    <description>A coypu, a great brown water rat as big as a dog, with webbed hind feet, a long round scaly tail, white whiskers and big bright orange front teeth, that swims along the gutters of the drowned bowling alley at night as it would along a ditch. When something is hunting a diver near the gutter it comes up under it and shoves it in, and the thing goes the way a bad ball goes, the whole length of the alley and out of sight among the pins at the far end. A gutter ball. Corner one and its orange teeth hold on.\n\nFound nowhere but the cesspit. Rich and dark, like hare. Found nowhere but the drowned bowling alley, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GutterEel</texPath>
     </graphicData>
@@ -11985,8 +11985,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ScoreCuttle</defName>
-    <label>score cuttle</label>
-    <description>A slate-grey cuttlefish banded with white like chalk marks on a scoreboard, that comes out at night in the drowned bowling alley and changes its bands, slowly, as if keeping score.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <label>score numbat</label>
+    <description>A numbat, a little marsupial anteater with a pointed nose, a long sticky tongue and a bushy tail, grey in front going to rust at the back, and across its back a row of white stripes like chalk tally marks, which it changes, slowly, as if keeping score; in the drowned bowling alley at night it comes up to a diver and they can read the colony's score off its back, for everything seen to down here, ever. It comes to see who is bowling.\n\nFound nowhere but the cesspit. Lean, and tastes of termites. Found nowhere but the drowned bowling alley, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScoreCuttle</texPath>
     </graphicData>
@@ -11997,8 +11997,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StrikeShark</defName>
-    <label>strike shark</label>
-    <description>A heavy black shark with a glossy hide and a red belly, that hunts the drowned bowling alley at night and comes straight down the lanes at whatever it is after, like a ball at the pins.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned bowling alley, below the unbottom.</description>
+    <label>strike Cape buffalo</label>
+    <description>A Cape buffalo, black and massive, round in the body as a bowling ball and as heavy, with great horns that meet in a boss across its forehead like a helmet, that hunts the drowned bowling alley at night and comes at what it hunts the way a ball comes down a lane, straight and heavy and all at once; and like a ball it cannot turn: a diver on the move can step aside, and it goes straight on past them into whatever is there. A diver who stands still is a pin. Anything that strikes at it gets the horns.\n\nFound nowhere but the cesspit. Strong, dark, a little tough. Found nowhere but the drowned bowling alley, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StrikeShark</texPath>
     </graphicData>
@@ -12009,8 +12009,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PerfectGameWhale</defName>
-    <label>perfect-game whale</label>
-    <description>A vast whale, polished pale as maple lanes and spotted with red, very rarely in the drowned bowling alley, which goes the whole length of the alley in one long, straight, perfect roll.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned bowling alley, very rarely, below the unbottom.</description>
+    <label>perfect-game uintatherium</label>
+    <description>A uintatherium, a great beast of the old world long gone, as big as an elephant and as heavy, maple-pale and spotted red like an old ball, with six blunt knobs on top of its long head in pairs, short sabre tusks and heavy stub legs, very rarely in the drowned bowling alley, going the whole length of it in one long, straight, perfect roll, so that every pin at the end of every lane goes down at once.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned bowling alley, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PerfectGameWhale</texPath>
     </graphicData>
@@ -21527,8 +21527,8 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThoughtDef>
   <HediffDef>
     <defName>OS_PitShod</defName>
-    <label>wearing a shoe jelly</label>
-    <description>A shoe jelly in the drowned bowling alley settled on this one's feet like a pair of hired bowling shoes, red and cream, a size too big. Light and quiet on the boards: anything hunting on the lanes hardly hears them coming. It will drift off in a while.</description>
+    <label>wearing shoe shrews</label>
+    <description>A pair of shoe shrews in the drowned bowling alley curled round this one's feet like a pair of hired bowling shoes, red and cream, a size too big. Light and quiet on the boards: anything hunting on the lanes hardly hears them coming. It will drift off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.35, 0.3)</defaultLabelColor>
     <isBad>false</isBad>
@@ -21554,17 +21554,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>on the scoreboard</label>
-        <description>A score cuttle in the drowned bowling alley showed me the colony's score, chalked on its back. It is a start.</description>
+        <description>A score numbat in the drowned bowling alley showed me the colony's score, chalked on its back. It is a start.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
       <li>
         <label>a good score</label>
-        <description>A score cuttle in the drowned bowling alley showed me the colony's score, chalked on its back, for everything we have seen to down there. A good score, and climbing.</description>
+        <description>A score numbat in the drowned bowling alley showed me the colony's score, chalked on its back, for everything we have seen to down there. A good score, and climbing.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
       <li>
         <label>a score to be proud of</label>
-        <description>A score cuttle in the drowned bowling alley showed me the colony's score, chalked on its back, for everything we have seen to down there. A score to be proud of.</description>
+        <description>A score numbat in the drowned bowling alley showed me the colony's score, chalked on its back, for everything we have seen to down there. A score to be proud of.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -21576,7 +21576,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>it came back</label>
-        <description>A ball snail came rolling up the ball return to me in the drowned bowling alley, and what I had lost on the way down came back with it. Whatever goes down comes back up, in the end.</description>
+        <description>A ball dung beetle came rolling its ball up the ball return to me in the drowned bowling alley, and what I had lost on the way down came back with it. Whatever goes down comes back up, in the end.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

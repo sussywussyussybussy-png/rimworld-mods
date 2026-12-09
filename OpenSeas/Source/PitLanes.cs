@@ -1,44 +1,46 @@
 // THE DROWNED BOWLING ALLEY (round 970), a stratum below the unbottom. A bowling alley sunk whole: long maple lanes gone
 // dull under the water (OS_PitLanesMaple), gutters either side, pins still standing at the far ends, a ball return, racks
 // of balls, hired shoes in pigeonholes, and over every lane a scoreboard with an unfinished game chalked on it
-// (OS_PitFeature_BowlingLane). By day tenpin crabs, ball snails and shoe jellies; at night gutter eels, score cuttles
-// banded like chalk, and the strike shark, which hunts. Very rarely the perfect-game whale, maple-pale, spotted red.
+// (OS_PitFeature_BowlingLane). By day tenpin cranes, ball dung beetles and shoe shrews; at night gutter coypus, score
+// numbats banded like chalk, and the strike Cape buffalo, which hunts. Very rarely the perfect-game uintatherium,
+// maple-pale, spotted red.
+// Redesign 34 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - THE LAST FRAME (round 970). A diver who stands at the head of a lane (within Reach) LaneLooks looks, once a dive each
 //    (bowledBy), finds a ball on the approach and an unfinished game on the scoreboard over it, one of Games, one the
 //    colony has not finished yet if any (PitLog.gamesFinished), and bowls the last frame of it, the frame the water
 //    stopped, and gets whoever it was what they needed. FrameJoy recreation and OS_PitThought_LastFrame (+3).
-//  - THE GUTTER (round 971). A gutter eel within GutterReach of something hunting a diver (a diver within GutterDanger of
-//    it), once a dive each eel (gutterUsed), knocks it into the gutter, and it goes the way a bad ball goes, the whole
+//  - THE GUTTER (round 971). A gutter coypu within GutterReach of something hunting a diver (a diver within GutterDanger of
+//    it), once a dive each coypu (gutterUsed), shoves it into the gutter, and it goes the way a bad ball goes, the whole
 //    length of the alley and out of sight among the pins at the far end: it is put down beside the lane farthest from
 //    that diver, stunned for GutterStun ticks. A gutter ball.
-//  - STRIKE (round 972). Tenpin crabs stand in rows like pins. When something hunting comes within StrikeReach of
+//  - STRIKE (round 972). Tenpin cranes stand in rows like pins. When something hunting comes within StrikeReach of
 //    StrikePins or more of them standing together (none of them knocked down yet this dive, pinsDown), they all go down
 //    with a crash, and so does it, and so does everything else hunting within StrikeScatter: stunned for StrikeStun
 //    ticks. Every diver within StrikeCheer sees it and gets StrikeJoy recreation. STRIKE.
 //  - THE BALL RETURN (round 973). Whatever goes down a lane comes back up the return in the end. A diver who comes within
-//    ReturnReach of a ball snail, once a dive each (returnedTo), watches it come rolling up the return to them, and with
+//    ReturnReach of a ball dung beetle, once a dive each (returnedTo), watches it come rolling its ball up the return to them, and with
 //    it what they had lost on the way down: ReturnBlood off any blood loss, ReturnRest rest, and their breath back
 //    (OS_PitThought_CameBack, +2).
-//  - THE SCOREBOARD (round 974). A score cuttle within ScoreReach of a diver, once a dive each diver (scoredBy), changes
-//    its chalk bands, slowly, and keeps the colony's score: one for every game finished, pledge redeemed, rescue thanked,
+//  - THE SCOREBOARD (round 974). A score numbat within ScoreReach of a diver, once a dive each diver (scoredBy), changes
+//    the chalk bands on its back, slowly, and keeps the colony's score: one for every game finished, pledge redeemed, rescue thanked,
 //    figure named, headline printed, call put through, skate hired, flavour tasted, sock paired and room key found, ever,
 //    and ten for every stratum the colony has finished below the unbottom (ColonyScore). The diver reads it and is glad:
 //    OS_PitThought_OnTheBoard, stage by score (+1 under ScoreGood, +2 under ScoreGreat, +3 above).
-//  - HIRED SHOES (round 975). A shoe jelly within ShoeReach of a diver, once a dive each diver (shodBy), settles on their
+//  - HIRED SHOES (round 975). A shoe shrew within ShoeReach of a diver, once a dive each diver (shodBy), curls round their
 //    feet like a pair of hired bowling shoes, red and cream: OS_PitShod for a while, light on the boards (MoveSpeed +0.3)
 //    and quiet on them, so that anything hunting on the lanes sees a shod diver only ShodSight as well (Shod, a seen
 //    multiplier in PitHunt).
-//  - THE STRIKE SHARK (round 976). The strike shark comes at what it hunts the way a ball comes down a lane, straight and
+//  - THE STRIKE BUFFALO (round 976). The strike Cape buffalo comes at what it hunts the way a ball comes down a lane, straight and
 //    heavy and all at once, and like a ball it cannot turn. When it comes within RollReach of a diver who is on the move,
 //    the diver steps aside, and it goes straight on past them RollPast cells and into whatever is there, stunned for
-//    RollStun ticks. A diver who stands still is a pin. Each shark only once every RollCool ticks (rolledAt).
-//  - THE PERFECT GAME (round 977). The first time a diver comes within WhaleReach of the perfect-game whale in a dive
+//    RollStun ticks. A diver who stands still is a pin. Each buffalo only once every RollCool ticks (rolledAt).
+//  - THE PERFECT GAME (round 977). The first time a diver comes within WhaleReach of the perfect-game uintatherium in a dive
 //    (perfectSeen), it goes the whole length of the alley in one long, straight, perfect roll, and every pin at the end of
 //    every lane goes down at once, and every scoreboard chalks up a strike in its last frame: every diver on the layer
 //    reads one, one each, one the colony has not finished yet if any (the quickest way through the sixteen), and
 //    finishes it. FrameJoy and OS_PitThought_LastFrame for each.
 //  - SETTING UP (round 978). Nobody reset the pins on the night the water came. A diver who comes within SetReach of a
-//    tenpin crab knocked down in a strike (pinsDown), once a dive each diver (pinsSet), stands it and every other
+//    tenpin crane knocked down in a strike (pinsDown), once a dive each diver (pinsSet), stands it and every other
 //    knocked-down one within SetGather of it back up in a triangle, as the pin boys did, and they stay: they can take
 //    another strike. SetJoy recreation.
 //  - THE LAST GAME (round 979, the bowling alley finished). When the colony has finished all sixteen games
@@ -192,7 +194,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last game*", 6f);
-            Find.LetterStack.ReceiveLetter("The last game", col + " has finished every game on the scoreboards of the drowned bowling alley now, from the Tuesday ladies' league final to the county champion's record, and bowled the last frame of every one of them, the frame the water stopped, and got whoever it was what they needed.\n\nAnd when " + names.ToCommaList(true) + " came down, every pin on every lane stood up at once, with a sound like a whole alley taking a breath, and every scoreboard was wiped clean, as they are at closing. All but the last one: the game of the night the water came, whose name had been rubbed out. On that one, slowly, in chalk, somebody wrote a name in again, and it was " + col + "'s, and under it, in every frame, a strike.\n\nThe strike shark lay along the end of the farthest lane like a ball in the return and did not move. The shoe jellies hung in their pigeonholes. And in the rack where the balls are kept there was a little set of skittles that had not been there before, nine pins and a ball on a board, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, whoever is about plays a game.\n\nThe bowling alley is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last game", col + " has finished every game on the scoreboards of the drowned bowling alley now, from the Tuesday ladies' league final to the county champion's record, and bowled the last frame of every one of them, the frame the water stopped, and got whoever it was what they needed.\n\nAnd when " + names.ToCommaList(true) + " came down, every pin on every lane stood up at once, with a sound like a whole alley taking a breath, and every scoreboard was wiped clean, as they are at closing. All but the last one: the game of the night the water came, whose name had been rubbed out. On that one, slowly, in chalk, somebody wrote a name in again, and it was " + col + "'s, and under it, in every frame, a strike.\n\nThe strike Cape buffalo lay down at the end of the farthest lane like a ball in the return and did not move. The shoe shrews curled up asleep in their pigeonholes. And in the rack where the balls are kept there was a little set of skittles that had not been there before, nine pins and a ball on a board, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, whoever is about plays a game.\n\nThe bowling alley is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -226,7 +228,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LastFrame");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a perfect game*", 6f);
-                Messages.Message("The perfect-game whale went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The perfect-game uintatherium went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -276,7 +278,7 @@ namespace OpenSeas
                 }
                 catch (Exception ex) { try { Log.ErrorOnce("[Open Seas] PitLanes.Gutters: " + ex, 81224250); } catch { } }
                 MoteMaker.ThrowText(lane.DrawPos, map, "*gutter ball*", 5f);
-                Messages.Message("A gutter eel in the drowned bowling alley got under what was hunting " + d.LabelShort + " and knocked it into the gutter, and it went the way a bad ball goes, the whole length of the alley and out of sight among the pins at the far end, and lay there, stunned. A gutter ball.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A gutter coypu in the drowned bowling alley came up under what was hunting " + d.LabelShort + " and shoved it into the gutter, and it went the way a bad ball goes, the whole length of the alley and out of sight among the pins at the far end, and lay there, stunned. A gutter ball.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -308,7 +310,7 @@ namespace OpenSeas
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                     if (!p.Downed && p.Position.InHorDistOf(a.Position, StrikeCheer)) { if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += StrikeJoy; saw.Add(p.LabelShort); }
                 MoteMaker.ThrowText(a.DrawPos, map, "*STRIKE!*", 6f);
-                Messages.Message("Something hunting in the drowned bowling alley came barrelling into " + hit.Count + " tenpin crabs standing in a row, and they all went down with a crash like a whole frame of pins, and so did it" + (stunned > 1 ? ", and so did everything else hunting near it" : "") + ". STRIKE." + (saw.Count > 0 ? " " + saw.ToCommaList(true) + " saw it, and could not help cheering." : ""), new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("Something hunting in the drowned bowling alley came barrelling into " + hit.Count + " tenpin cranes standing in a row, and they all went down with a crash of wings like a whole frame of pins, and so did it" + (stunned > 1 ? ", and so did everything else hunting near it" : "") + ". STRIKE." + (saw.Count > 0 ? " " + saw.ToCommaList(true) + " saw it, and could not help cheering." : ""), new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -330,7 +332,7 @@ namespace OpenSeas
                     if (mem.pinsDown.Contains(c.thingIDNumber) && c.Position.InHorDistOf(first.Position, SetGather)) { mem.pinsDown.Remove(c.thingIDNumber); n++; }
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += SetJoy;
                 MoteMaker.ThrowText(first.DrawPos, map, "*set up*", 4f);
-                Messages.Message(p.LabelShort + " stood " + (n == 1 ? "a tenpin crab" : n + " tenpin crabs") + " back up in the drowned bowling alley, in a triangle, the way the pin boys did, since nobody reset the pins on the night the water came. " + (n == 1 ? "It stays" : "They stay") + " standing, ready for the next thing to come barrelling through.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " stood " + (n == 1 ? "a tenpin crane" : n + " tenpin cranes") + " back up in the drowned bowling alley, in a triangle, the way the pin boys did, since nobody reset the pins on the night the water came. " + (n == 1 ? "It stays" : "They stay") + " standing, ready for the next thing to come barrelling through.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -356,7 +358,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.BallReturn: " + e, 81224252); } catch { } }
                 PitThoughts.Give(p, "OS_PitThought_CameBack");
                 MoteMaker.ThrowText(b.DrawPos, map, "*rumble*", 4f);
-                Messages.Message("A ball snail in the drowned bowling alley came rolling up the ball return to " + p.LabelShort + ", rumbling, the way the balls always come back, and with it came what " + p.LabelShort + " had lost on the way down: " + (blood ? "some of the blood, " : "") + "their breath, and their nerve. Whatever goes down comes back up the return, in the end.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A ball dung beetle in the drowned bowling alley came rolling its ball up the ball return to " + p.LabelShort + ", rumbling, the way the balls always come back, and with it came what " + p.LabelShort + " had lost on the way down: " + (blood ? "some of the blood, " : "") + "their breath, and their nerve. Whatever goes down comes back up the return, in the end.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -392,7 +394,7 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_OnTheBoard", stage);
                 string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + score + "*", 5f);
-                Messages.Message("A score cuttle in the drowned bowling alley changed its chalk bands for " + p.LabelShort + ", slowly, the way a scoreboard is kept, and they read the colony's score off its back: " + col + ", " + score + ". One for every game finished and pledge redeemed and rescue thanked and all the rest of it, down here, ever, and ten for every place below the unbottom the colony has seen to the end. " + (stage == 2 ? "A score to be proud of." : stage == 1 ? "A good score, and climbing." : "A start."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A score numbat in the drowned bowling alley changed the chalk bands on its back for " + p.LabelShort + ", slowly, the way a scoreboard is kept, and they read the colony's score off its back: " + col + ", " + score + ". One for every game finished and pledge redeemed and rescue thanked and all the rest of it, down here, ever, and ten for every place below the unbottom the colony has seen to the end. " + (stage == 2 ? "A score to be proud of." : stage == 1 ? "A good score, and climbing." : "A start."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -413,11 +415,11 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.Shoes: " + e, 81224253); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*size nine*", 4f);
-                Messages.Message("A shoe jelly in the drowned bowling alley drifted down and settled on " + p.LabelShort + "'s feet like a pair of hired bowling shoes, red and cream, a size too big, as they always are. " + p.LabelShort + " is light and quiet on the boards in them, for a while: anything hunting on the lanes will hardly hear them coming.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A pair of shoe shrews in the drowned bowling alley ran up and curled round " + p.LabelShort + "'s feet, one on each, like a pair of hired bowling shoes, red and cream, a size too big, as they always are. " + p.LabelShort + " is light and quiet on the boards in them, for a while: anything hunting on the lanes will hardly hear them coming.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // ---------------------------------------------------------------- the strike shark (round 976)
+        // ---------------------------------------------------------------- the strike buffalo (round 976)
         static void RollPastThem(Map map, PitMapMemory mem)
         {
             List<Pawn> sharks = PitLido.Alive(map, StrikeSharkDef);
@@ -451,7 +453,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.RollPastThem: " + e, 81224254); } catch { } }
                 MoteMaker.ThrowText(d.DrawPos, map, "*whoosh*", 4f);
-                Messages.Message("The strike shark came at " + d.LabelShort + " the way a ball comes down a lane, straight and heavy and all at once, and " + d.LabelShort + ", who was on the move, stepped aside, and it went straight on past them and into whatever was there, CRASH, and lay among it, stunned. A ball cannot turn. (A diver who stands still is a pin.)", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The strike Cape buffalo came at " + d.LabelShort + " the way a ball comes down a lane, straight and heavy and all at once, and " + d.LabelShort + ", who was on the move, stepped aside, and it went straight on past them and into whatever was there, CRASH, and lay among it, stunned. A ball cannot turn. (A diver who stands still is a pin.)", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

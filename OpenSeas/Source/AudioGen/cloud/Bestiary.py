@@ -6319,3 +6319,157 @@ def pledge_brachiosaurus(p, side):
         p.part(ell(0, 0.64, 0.05, 0.07), green, rim=0.02)
         for s in (-1, 1): p.eye(s * 0.03, 0.66, 0.01, C('1a1a1a'))
 make('Fish_Pit_PledgeWhale', pledge_brachiosaurus, 0.6)
+
+# ------------------------------------------------------------------ redesign 34 (9 Dec): the drowned bowling alley
+def tenpin_crane(p, side):
+    # a red-crowned crane: tall, upright and snow-white, a long neck with a black throat and a black band low on it like
+    # a tenpin's stripe, a red crown, a long pale bill, black tail plumes; long stub legs
+    white, black, red, billc, leg = C('f6f6f2'), C('1e1e20'), C('d02828'), C('c8c0a0'), C('3a3a3a')
+    if side:
+        stubs(p, [(-0.04, 0.36)], [(0.04, 0.35)], leg, (0.03, 0.16))
+        p.part([(-0.24, 0.04), (-0.4, 0.12), (-0.36, 0.0), (-0.22, -0.04)], black, rim=0.02)
+        merged(p, [lambda e: ell(-0.04, 0.06, 0.22 - e, 0.14 - e, -0.2, 80), lambda e: tube([(0.12, -0.02), (0.16, -0.3), (0.2, -0.5)], [0.06 - e, 0.04 - e, 0.035 - e])], white,
+               lambda d, p: p.line([(0.13, -0.16), (0.17, -0.2)], black, 18, d))
+        p.part(ell(0.22, -0.54, 0.06, 0.045), black, rim=0.02)
+        p.part(ell(0.21, -0.58, 0.035, 0.02), red, rim=0.01)
+        p.part([(0.27, -0.56), (0.44, -0.52), (0.27, -0.51)], billc, rim=0.012)
+        p.eye(0.23, -0.55, 0.011, C('e8e8e8'))
+    else:
+        stubs(p, [(-0.08, 0.0), (0.08, 0.0)], [], leg, (0.03, 0.04))
+        p.part([(-0.1, -0.2), (0, -0.4), (0.1, -0.2)], black, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.15 - e, 0.22 - e, 0, 80), lambda e: tube([(0, 0.16), (0, 0.36)], [0.05 - e, 0.04 - e])], white,
+               lambda d, p: p.line([(-0.05, 0.24), (0.05, 0.24)], black, 16, d))
+        p.part(ell(0, 0.4, 0.05, 0.06), black, lambda d, p: p.dot(0, 0.41, 0.025, red, d), rim=0.02)
+        p.part([(-0.015, 0.45), (0, 0.6), (0.015, 0.45)], billc, rim=0.012)
+make('Fish_Pit_TenpinCrab', tenpin_crane, 0.55)
+
+def ball_dung_beetle(p, side):
+    # a dung beetle: a round glossy black scarab with a flat toothed shovel head and spiny stub legs, rolling a dark
+    # ball bigger than itself
+    black, sheen, ball, ballhi, leg = C('16161a'), C('4a4a58'), C('5a4430'), C('7a6248'), C('2a2a2e')
+    if side:
+        p.part(ell(-0.28, 0.0, 0.2, 0.2), ball, lambda d, p: p.line(ell(-0.3, -0.04, 0.12, 0.1, 0, 14, 3.4, 4.6), ballhi, 8, d), rim=0.03)
+        stubs(p, [(-0.02, 0.14), (0.12, 0.14)], [(0.2, 0.12)], leg, (0.02, 0.04))
+        merged(p, [lambda e: ell(0.08, 0.04, 0.16 - e, 0.11 - e, 0, 80), lambda e: [(0.2, -0.02 + e), (0.34 - e, 0.04), (0.2, 0.1 - e)]], black,
+               lambda d, p: p.line(ell(0.06, 0.02, 0.1, 0.06, 0, 14, 3.5, 4.8), sheen, 10, d))
+        p.line([(-0.06, 0.08), (-0.1, 0.04)], leg, 8)
+    else:
+        p.part(ell(0, -0.32, 0.18, 0.18), ball, lambda d, p: p.line(ell(-0.03, -0.35, 0.1, 0.1, 0, 14, 2.0, 3.4), ballhi, 8, d), rim=0.03)
+        stubs(p, [(s * 0.15, y) for y in (-0.06, 0.06) for s in (-1, 1)], [], leg, (0.04, 0.02))
+        for s in (-1, 1): p.line([(s * 0.1, -0.12), (s * 0.12, -0.2)], leg, 8)
+        merged(p, [lambda e: ell(0, 0.0, 0.14 - e, 0.17 - e, 0, 80), lambda e: [(-0.12 + e, 0.12), (0, 0.3 - e), (0.12 - e, 0.12)]], black,
+               lambda d, p: [p.line([(0, -0.15), (0, 0.12)], sheen, 4, d), p.line(ell(-0.05, -0.02, 0.06, 0.1, 0, 12, 1.8, 3.4), sheen, 8, d)])
+        for k in (-1, 0, 1): p.line([(k * 0.06, 0.26), (k * 0.07, 0.3)], leg, 6)
+make('Fish_Pit_BallSnail', ball_dung_beetle, 0.45)
+
+def shoe_shrew(p, side):
+    # a shrew: tiny and busy, red-brown above and cream below like a hired bowling shoe, a long pointed whiskery nose,
+    # tiny eyes and ears, a thin tail; stub feet
+    red, cream, dark, nose = C('a84a2a'), C('f0e4c8'), C('3a1a10'), C('d89080')
+    if side:
+        p.part(tube([(-0.2, 0.04), (-0.4, 0.06)], [0.025, 0.015]), red, rim=0.02)
+        stubs(p, [(-0.1, 0.12), (0.08, 0.12)], [], cream, (0.03, 0.025))
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.2 - e, 0.1 - e, 0, 80), lambda e: [(0.14, -0.06 + e), (0.36 - e, 0.02), (0.14, 0.08 - e)]], red,
+               lambda d, p: [p.part(ell(0.0, 0.08, 0.16, 0.04), cream, None, 0.0), p.line([(-0.16, 0.06), (0.24, 0.06)], cream, 10, d)])
+        p.dot(0.36, 0.02, 0.014, nose)
+        for k in range(2): p.line([(0.32, 0.02), (0.42, -0.02 + 0.04 * k)], cream, 2)
+        p.eye(0.18, -0.02, 0.01, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.2), (0, -0.42)], [0.025, 0.015]), red, rim=0.02)
+        stubs(p, [(-0.1, -0.08), (0.1, -0.08), (-0.1, 0.08), (0.1, 0.08)], [], cream, (0.025, 0.03))
+        merged(p, [lambda e: ell(0, -0.02, 0.11 - e, 0.2 - e, 0, 80), lambda e: [(-0.07 + e, 0.14), (0, 0.36 - e), (0.07 - e, 0.14)]], red,
+               lambda d, p: p.line([(0, -0.18), (0, 0.16)], cream, 10, d))
+        p.dot(0, 0.36, 0.014, nose)
+        for s in (-1, 1): p.eye(s * 0.04, 0.18, 0.01, C('0a0a0a'))
+make('Fish_Pit_ShoeJelly', shoe_shrew, 0.4)
+
+def gutter_coypu(p, side):
+    # a coypu: a big brown water rodent, a blunt head with white whiskers and big bright orange front teeth, small ears,
+    # a long round scaly tail; webbed stub feet
+    brown, dark, tail, orange, white = C('6a5038'), C('4a3424'), C('8a7a6a'), C('f08020'), C('ece8e0')
+    if side:
+        p.part(tube([(-0.3, 0.08), (-0.52, 0.14), (-0.7, 0.12)], [0.04, 0.03, 0.015]), tail, lambda d, p: [p.line([(x, 0.08), (x, 0.17)], dark, 3, d) for x in (-0.4, -0.48, -0.56, -0.64)], rim=0.02)
+        stubs(p, [(-0.18, 0.2), (0.12, 0.2)], [(-0.1, 0.19), (0.18, 0.19)], dark, (0.05, 0.035))
+        merged(p, [lambda e: ell(-0.04, 0.06, 0.3 - e, 0.16 - e, 0, 80), lambda e: ell(0.28, 0.02, 0.13 - e, 0.11 - e)], brown)
+        p.part(ell(0.22, -0.08, 0.035, 0.03), dark, rim=0.015)
+        p.part([(0.38, 0.06), (0.42, 0.06), (0.42, 0.13), (0.38, 0.13)], orange, rim=0.01)
+        for k in range(3): p.line([(0.38, 0.03), (0.52, -0.02 + 0.04 * k)], white, 3)
+        p.dot(0.41, 0.0, 0.016, C('2a1a10'))
+        p.eye(0.32, -0.03, 0.014, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.3), (0.04, -0.52), (0, -0.7)], [0.04, 0.03, 0.015]), tail, rim=0.02)
+        stubs(p, [(-0.17, -0.16), (0.17, -0.16), (-0.17, 0.1), (0.17, 0.1)], [], dark, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.3, 0.12 - e, 0.12 - e)], brown)
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.36, 0.03, 0.03), dark, rim=0.015)
+            p.eye(s * 0.06, 0.34, 0.013, C('0a0a0a'))
+            p.line([(s * 0.04, 0.42), (s * 0.16, 0.46)], white, 3)
+        p.part([(-0.03, 0.42), (0.03, 0.42), (0.03, 0.47), (-0.03, 0.47)], orange, rim=0.01)
+make('Fish_Pit_GutterEel', gutter_coypu, 0.5)
+
+def score_numbat(p, side):
+    # a numbat: small and slender, grey at the front going to rust at the back, a pointed nose with a dark stripe through
+    # the eye, a row of white stripes across the back like chalk tally marks, a bushy tail; stub legs
+    grey, rust, white, dark = C('a0644a'), C('b05a30'), C('f4f0e8'), C('2a1a14')
+    if side:
+        p.part(tube([(-0.24, 0.0), (-0.42, -0.1), (-0.52, -0.22)], [0.05, 0.07, 0.06]), grey, lambda d, p: p.line([(-0.3, -0.04), (-0.5, -0.2)], C('6a5a50'), 12, d), rim=0.03)
+        stubs(p, [(-0.14, 0.16), (0.1, 0.16)], [(-0.06, 0.15), (0.16, 0.15)], dark, (0.03, 0.04))
+        merged(p, [lambda e: ell(-0.02, 0.04, 0.24 - e, 0.12 - e, 0, 80), lambda e: [(0.18, -0.06 + e), (0.4 - e, 0.04), (0.18, 0.1 - e)]], grey,
+               lambda d, p: [p.part(ell(-0.12, 0.04, 0.14, 0.1), rust, None, 0.0)] + [p.line([(x, -0.07), (x - 0.01, 0.06)], white, 6, d) for x in (-0.22, -0.16, -0.1, -0.04, 0.02)])
+        p.line([(0.16, 0.0), (0.34, 0.02)], dark, 5)
+        p.eye(0.24, 0.0, 0.012, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.24), (0.04, -0.44), (0, -0.58)], [0.05, 0.07, 0.05]), grey, rim=0.03)
+        stubs(p, [(-0.14, -0.12), (0.14, -0.12), (-0.14, 0.1), (0.14, 0.1)], [], dark, (0.04, 0.03))
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.24 - e, 0, 80), lambda e: [(-0.08 + e, 0.18), (0, 0.42 - e), (0.08 - e, 0.18)]], grey,
+               lambda d, p: [p.part(ell(0, -0.12, 0.1, 0.13), rust, None, 0.0)] + [p.line([(-0.11, y), (0.11, y)], white, 6, d) for y in (-0.2, -0.14, -0.08, -0.02, 0.04)])
+        for s in (-1, 1): p.line([(s * 0.03, 0.18), (s * 0.06, 0.32)], dark, 4); p.eye(s * 0.045, 0.24, 0.011, C('0a0a0a'))
+make('Fish_Pit_ScoreCuttle', score_numbat, 0.5)
+
+def strike_cape_buffalo(p, side):
+    # a Cape buffalo: massive, black and round in the body like a bowling ball, great horns meeting in a boss across the
+    # forehead and sweeping down and up, drooping ears; heavy stub legs
+    black, sheen, horn, boss = C('1e1c1c'), C('3e3a3a'), C('6a6258'), C('8a8070')
+    if side:
+        p.part(tube([(-0.36, -0.02), (-0.46, 0.14)], [0.03, 0.02]), black, rim=0.02)
+        stubs(p, [(-0.26, 0.26), (0.12, 0.26)], [(-0.18, 0.25), (0.2, 0.25)], black, (0.06, 0.08))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.34 - e, 0.22 - e, 0, 80), lambda e: ell(0.32, 0.06, 0.12 - e, 0.12 - e)], black,
+               lambda d, p: p.line(ell(-0.08, 0.0, 0.24, 0.14, 0, 18, 3.6, 5.2), sheen, 14, d))
+        p.part([(0.22, -0.08), (0.36, -0.1), (0.44, -0.02), (0.48, -0.12), (0.4, -0.16), (0.24, -0.14)], horn, rim=0.02)
+        p.part(ell(0.3, -0.1, 0.06, 0.04), boss, rim=0.015)
+        p.part(ell(0.24, 0.0, 0.05, 0.025, 0.5), black, rim=0.015)
+        p.eye(0.36, 0.02, 0.014, C('8a2a1a'))
+        p.dot(0.43, 0.12, 0.02, sheen)
+    else:
+        p.part(tube([(0, -0.38), (0, -0.52)], [0.03, 0.02]), black, rim=0.02)
+        stubs(p, [(-0.22, -0.2), (0.22, -0.2), (-0.22, 0.14), (0.22, 0.14)], [], black, (0.07, 0.07))
+        merged(p, [lambda e: ell(0, -0.04, 0.24 - e, 0.36 - e, 0, 80), lambda e: ell(0, 0.36, 0.11 - e, 0.12 - e)], black,
+               lambda d, p: p.line([(0, -0.3), (0, 0.2)], sheen, 16, d))
+        p.part([(-0.24, 0.4), (-0.3, 0.28), (-0.2, 0.32), (0, 0.4), (0.2, 0.32), (0.3, 0.28), (0.24, 0.4), (0, 0.46)], horn, rim=0.02)
+        p.part(ell(0, 0.42, 0.1, 0.04), boss, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.06, 0.36, 0.013, C('8a2a1a'))
+make('Fish_Pit_StrikeShark', strike_cape_buffalo, 0.6)
+
+def perfect_game_uintatherium(p, side):
+    # a uintatherium: a huge heavy body like a rhino's, maple-pale spotted red like an old ball, a long head with three
+    # pairs of blunt knobs along the top, short downward sabre tusks; heavy stub legs
+    maple, spot, dark, knob, tusk = C('e0c8a0'), C('b83a28'), C('8a7050'), C('c8a878'), C('f4f0e0')
+    rnd = __import__('random').Random(3407)
+    if side:
+        p.part(tube([(-0.4, 0.0), (-0.5, 0.12)], [0.03, 0.02]), dark, rim=0.02)
+        stubs(p, [(-0.28, 0.28), (0.14, 0.28)], [(-0.2, 0.27), (0.22, 0.27)], dark, (0.07, 0.09))
+        merged(p, [lambda e: ell(-0.06, 0.06, 0.38 - e, 0.22 - e, 0, 80), lambda e: [(0.22, -0.08 + e), (0.5 - e, -0.02 + e), (0.54 - e, 0.1), (0.3, 0.16 - e)]], maple,
+               lambda d, p: [p.dot(rnd.uniform(-0.38, 0.24), rnd.uniform(-0.1, 0.22), rnd.uniform(0.02, 0.035), spot, d) for _ in range(14)])
+        for x, h in ((0.28, 0.08), (0.38, 0.06), (0.48, 0.05)):
+            p.part(ell(x, -0.06 - h * 0.5, 0.025, h), knob, rim=0.012)
+        p.part([(0.46, 0.1), (0.44, 0.24), (0.42, 0.11)], tusk, rim=0.01)
+        p.eye(0.4, 0.02, 0.012, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.38), (0, -0.5)], [0.03, 0.02]), dark, rim=0.02)
+        stubs(p, [(-0.24, -0.2), (0.24, -0.2), (-0.24, 0.14), (0.24, 0.14)], [], dark, (0.08, 0.07))
+        merged(p, [lambda e: ell(0, -0.04, 0.24 - e, 0.38 - e, 0, 80), lambda e: [(-0.1 + e, 0.3), (-0.08 + e, 0.6 - e), (0.08 - e, 0.6 - e), (0.1 - e, 0.3)]], maple,
+               lambda d, p: [p.dot(rnd.uniform(-0.2, 0.2), rnd.uniform(-0.34, 0.24), rnd.uniform(0.02, 0.035), spot, d) for _ in range(14)])
+        for s in (-1, 1):
+            for y in (0.36, 0.46, 0.56): p.dot(s * 0.06, y, 0.03, knob)
+            p.eye(s * 0.09, 0.42, 0.011, C('1a1a1a'))
+make('Fish_Pit_PerfectGameWhale', perfect_game_uintatherium, 0.6)

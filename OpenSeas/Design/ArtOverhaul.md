@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 233 of 627.
+Done: 240 of 627.
 
 ### bonyfish (75)
 
@@ -148,7 +148,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_DripJelly
 - [x] Fish_Pit_HelmetJelly
 - [x] Fish_Pit_ThreeBallJelly
-- [ ] Fish_Pit_ShoeJelly
+- [x] Fish_Pit_ShoeJelly
 - [ ] Fish_Pit_BandageJelly
 - [ ] Fish_Pit_WindsockJelly
 - [ ] Fish_Pit_BuntingJelly
@@ -278,7 +278,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_TurnstileEel (redesigned)
 - [x] Fish_Pit_MeteorEel (redesigned)
 - [x] Fish_Pit_GrilleEel
-- [ ] Fish_Pit_GutterEel
+- [x] Fish_Pit_GutterEel
 - [ ] Fish_Pit_DripEel
 - [ ] Fish_Pit_IsobarEel
 - [ ] Fish_Pit_RibbonEel
@@ -331,7 +331,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_WickCrab
 - [x] Fish_Pit_HydrantCrab
 - [x] Fish_Pit_TicketCrab
-- [ ] Fish_Pit_TenpinCrab
+- [x] Fish_Pit_TenpinCrab
 - [ ] Fish_Pit_BedpanCrab
 - [ ] Fish_Pit_BarometerCrab
 - [ ] Fish_Pit_StampCrab
@@ -383,7 +383,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_SealSnail
 - [x] Fish_Pit_BucketSnail
 - [x] Fish_Pit_LedgerSnail
-- [ ] Fish_Pit_BallSnail
+- [x] Fish_Pit_BallSnail
 - [ ] Fish_Pit_ThermometerSnail
 - [ ] Fish_Pit_RainGaugeSnail
 - [ ] Fish_Pit_BallotSnail
@@ -424,7 +424,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_LikenessCuttle
 - [x] Fish_Pit_EmberCuttle
 - [x] Fish_Pit_TallowCuttle
-- [ ] Fish_Pit_ScoreCuttle
+- [x] Fish_Pit_ScoreCuttle
 - [ ] Fish_Pit_StarchCuttle
 - [ ] Fish_Pit_CloudCuttle
 - [ ] Fish_Pit_MinuteCuttle
@@ -660,7 +660,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_CurtainShark
 - [x] Fish_Pit_AlarmShark
 - [x] Fish_Pit_BrokerShark
-- [ ] Fish_Pit_StrikeShark
+- [x] Fish_Pit_StrikeShark
 - [ ] Fish_Pit_NightSisterShark
 - [ ] Fish_Pit_SquallShark
 - [ ] Fish_Pit_MayorShark
@@ -709,7 +709,7 @@ Done: 233 of 627.
 - [x] Fish_Pit_EffigyWhale
 - [x] Fish_Pit_EngineWhale
 - [x] Fish_Pit_PledgeWhale
-- [ ] Fish_Pit_PerfectGameWhale
+- [x] Fish_Pit_PerfectGameWhale
 - [ ] Fish_Pit_LinenWhale
 - [ ] Fish_Pit_RainbowWhale
 - [ ] Fish_Pit_ChainOfOfficeWhale

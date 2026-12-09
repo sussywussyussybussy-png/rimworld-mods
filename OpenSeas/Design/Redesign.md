@@ -288,6 +288,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - midshipman (a toadfish with photophores): tallow midshipman (pawnshop)
 - skua (a pirate seabird): broker skua (pawnshop)
 - brachiosaurus (a sauropod): pledge brachiosaurus (pawnshop)
+- crane (red-crowned crane): tenpin crane (lanes)
+- dung beetle (a scarab; the fourth beetle, a rolling body): ball dung beetle (lanes)
+- shrew (a tiny insectivore): shoe shrew (lanes)
+- coypu (nutria, a big water rodent): gutter coypu (lanes)
+- numbat (a banded marsupial anteater): score numbat (lanes)
+- Cape buffalo (a wild cattle): strike Cape buffalo (lanes)
+- uintatherium (a six-knobbed giant mammal): perfect-game uintatherium (lanes)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -346,7 +353,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned waxworks** (redesign 31, 9 Dec): wick candlefish (Dazzle), drip mealybug (Shy), seal hyrax (Curious), mould house martin (Alarm), likeness shield bug (Venom), curtain Tasmanian devil (hunter, Leech), effigy moa (rare).
 - [x] **the drowned fire station** (redesign 32, 9 Dec): hydrant barrel sponge (Spines), helmet hornbill (Alarm), bucket quokka (Curious), hose spitting cobra (Venom), ember binturong (Scald), alarm terror bird (hunter, Grip), engine stegosaurus (rare).
 - [x] **the drowned pawnshop** (redesign 33, 9 Dec): ticket tick (Leech), ledger antlion (Grip), three-ball golden lion tamarin (Alarm), grille bongo (Shy; was an eel), tallow midshipman (Dazzle), broker skua (hunter, Ink), pledge brachiosaurus (rare).
-- [ ] **the drowned bowling alley** (Lanes): TenpinCrab (tenpin crab), BallSnail (ball snail), ShoeJelly (shoe jelly), GutterEel (gutter eel), ScoreCuttle (score cuttle), StrikeShark (strike shark), PerfectGameWhale (perfect-game whale)
+- [x] **the drowned bowling alley** (redesign 34, 9 Dec): tenpin crane (Alarm), ball dung beetle (ShellUp), shoe shrew (Venom), gutter coypu (Grip; was an eel), score numbat (Curious), strike Cape buffalo (hunter, Spines), perfect-game uintatherium (rare).
 - [ ] **the drowned cottage hospital** (Hospital): BedpanCrab (bedpan crab), ThermometerSnail (thermometer snail), BandageJelly (bandage jelly), DripEel (drip eel), StarchCuttle (starch cuttle), NightSisterShark (night-sister shark), LinenWhale (linen whale)
 - [ ] **the drowned weather station** (Weather): BarometerCrab (barometer crab), RainGaugeSnail (rain-gauge snail), WindsockJelly (windsock jelly), IsobarEel (isobar eel), CloudCuttle (cloud cuttle), SquallShark (squall shark), RainbowWhale (rainbow whale)
 - [ ] **the drowned town hall** (TownHall): StampCrab (stamp crab), BallotSnail (ballot snail), BuntingJelly (bunting jelly), RibbonEel (ribbon eel), MinuteCuttle (minute cuttle), MayorShark (mayor shark), ChainOfOfficeWhale (chain-of-office whale)
