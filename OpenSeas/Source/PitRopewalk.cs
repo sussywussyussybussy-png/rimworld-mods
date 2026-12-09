@@ -31,6 +31,11 @@
 //    length of the shed to the nearest colonist still on their feet, and leaves them at their side. The garage's
 //    inner-tube jelly gets a downed diver up; this one brings them to a friend. OS_PitThought_HauledIn (+2) for the one
 //    hauled, once they come round. No one standing, no haul. ErrorOnce 81224342.
+//  - A knot to remember by (round 1085). At night a diver who comes within KnotReach of a knot cuttle, once a dive each
+//    (knottedBy), watches it tie its arms in a knot they have never seen, and ties the same knot in the corner of their
+//    handkerchief, the old way of making sure a thing is not forgotten, and for a good while they forget nothing they
+//    learn: OS_PitKnotToRemember (GlobalLearningFactor +0.3, in the hediff). Long enough to take home and use there.
+//    ErrorOnce 81224343.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -51,6 +56,8 @@ namespace OpenSeas
         public const float SealReach = 1.9f;
         public const string HawserDef = "Fish_Pit_HawserEel";
         public const float HawserReach = 2.5f;
+        public const string KnotDef = "Fish_Pit_KnotCuttle", RememberDef = "OS_PitKnotToRemember";
+        public const float KnotReach = 1.9f;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -94,6 +101,8 @@ namespace OpenSeas
             {
                 try { HaulIn(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.HaulIn: " + e, 81224342); } catch { } }
+                try { Knot(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Knot: " + e, 81224343); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
             if (def == null) return;
@@ -219,6 +228,29 @@ namespace OpenSeas
                 PitThoughts.Give(d, "OS_PitThought_HauledIn");
                 MoteMaker.ThrowText(d.DrawPos, map, "*hand over hand*", 4f);
                 Messages.Message("A hawser eel found " + d.LabelShort + " down on the boards of the drowned ropewalk, and took hold of them the way a hawser takes a ship, and hauled them in, hand over hand, the length of the shed, and laid them down at " + friend.LabelShort + "'s side.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- a knot to remember by (round 1085)
+        static readonly string[] Knots = { "a sheepshank", "a carrick bend", "a monkey's fist", "a Turk's head", "a rolling hitch", "a figure of eight", "a bowline on the bight", "a fisherman's bend" };
+
+        static void Knot(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(RememberDef);
+            if (hd == null) return;
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.knottedBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, KnotDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, KnotReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.knottedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                string k = Knots.RandomElement();
+                MoteMaker.ThrowText(c.DrawPos, map, "*" + k + "*", 4f);
+                Messages.Message(p.LabelShort + " watched a knot cuttle by the knotting bench in the drowned ropewalk tie its arms in " + k + ", slowly, so it could be followed, and tied the same knot in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For a good while, " + p.LabelShort + " will forget nothing they learn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
