@@ -127,6 +127,7 @@ namespace OpenSeas
             // Fish_Pit_BarnacleTurtle is a barnacle desmostylus and Fish_Pit_WreckWraith a wreck potoo since redesign 62 (9 Dec).
             new PitBiome(6, 1, "Graveyard", "the ship graveyard", "Wrecks. Every boat that ever went down the cesspit seems to have ended here, in heaps and in rows, with the weed growing through them.",
                 A("Fish_Pit_BarnacleTurtle", "Fish_Pit_GoliathGrouper", "Fish_Pit_Shipworm"), A("Fish_Pit_WreckConger", "Fish_Pit_WreckWraith", "Fish_Pit_GhostNet")),
+            // the kraken's garden kept all its creatures in the redesign; they got their ways in redesign 63 (9 Dec).
             new PitBiome(6, 2, "Kraken", "the kraken's garden", "Tentacles as thick as trees curl up out of the floor, and none of them seems to belong to anything that can be seen.",
                 A("Fish_Pit_Krakenling", "Fish_Pit_SpermWhale", "Fish_Pit_FlamboyantCuttle"), A("Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_HumboldtSquid")),
             new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.",

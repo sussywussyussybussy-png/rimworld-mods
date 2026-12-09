@@ -570,6 +570,13 @@ namespace OpenSeas
             { "Fish_Pit_Shipworm", Brood },                  // the young bore on out of the dead one's tunnel
             { "Fish_Pit_WreckConger", Grip },                // it takes hold of who looks inside, and pulls
             { "Fish_Pit_WreckWraith", Shy },                 // still as wood, then gone
+            // redesign 63 (9 Dec): the kraken's garden (all kept: the kraken and its young, the sperm whale, the flamboyant
+            // cuttlefish and the two hunting squid are the first of their kinds; the colossal squid's way is the hunt)
+            { "Fish_Pit_Krakenling", Ink },                  // a puff of ink, and it is back among the great tentacles
+            { "Fish_Pit_SpermWhale", Mend },                 // the others ring a hurt one, heads out, and nurse it
+            { "Fish_Pit_FlamboyantCuttle", Venom },          // its flesh is poison, and so is its bite
+            { "Fish_Pit_Kraken", Grip },                     // the arms close, and hold
+            { "Fish_Pit_HumboldtSquid", Dazzle },            // the pack flashes red and white
         };
 
         public static int Of(Thing t)

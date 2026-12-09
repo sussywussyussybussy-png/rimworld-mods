@@ -545,7 +545,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the brine lake (redesign 60, 9 Dec): brine fire ant (Venom; was the brine shrimp, a copy of the frost krill), coelacanth (ShellUp), brine sanderling (Shy; was the brine crab), brine leech (Leech), goblin shark (Grip), brine basilisk (Ink: a slap of brine; was the brine skater, a ray)
 - [x] the sponge cathedral (redesign 61, 9 Dec): lattice carrier shell (ShellUp; was the lattice crab, a copy of the coral-backed crab; a sea snail that glues glass sponge onto its shell), sea pig (Alarm), basket shrimp (Mend: the pair), glass octopus (Shy), deep angler (none: the hunt), glass rockfish (Spines)
 - [x] the ship graveyard (redesign 62, 9 Dec): barnacle desmostylus (Spines: the barnacles cut; was the barnacle turtle, a copy of the turtles), goliath grouper (Curious), shipworm (Brood), wreck conger (Grip), wreck potoo (Shy; was the wreck wraith, a ray), ghost net (none: its tangle, PitStings, is its way)
-- [ ] the kraken's garden: krakenling, sperm whale, flamboyant cuttlefish, kraken, colossal squid, humboldt squid
+- [x] the kraken's garden (redesign 63, 9 Dec; all kept, the first of their kinds): krakenling (Ink), sperm whale (Mend: the ring round a hurt one), flamboyant cuttlefish (Venom: poison flesh), kraken (Grip), colossal squid (none: the hunt), humboldt squid (Dazzle: the pack flashes)
 - [ ] the pearl beds: pearl starfish, sea otter, pearlfish, pearl nautilus, oarfish, money cowrie
 - [ ] the prism caves: prism mantis shrimp, prism parrotfish, mandarinfish, comb jelly, glass squid, crystal jelly
 - [ ] the fossil bed: trilobite, feather star, cladoselache, mosasaur, xiphactinus, leedsichthys

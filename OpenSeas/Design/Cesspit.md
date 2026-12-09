@@ -4837,3 +4837,10 @@ strike it and the barnacles cut (Spines). The wreck wraith, a ray, is now the wr
 sits upright on the broken masts by day looking like a snapped spar, and sails out at night with eyes that shine cold
 blue, wailing; come close and it is gone (Shy). The goliath grouper comes to boom at visitors (Curious), the shipworm's
 young bore on out of a dead one's tunnel (Brood), the wreck conger grips (Grip); the ghost net's tangle is its way.
+
+### Redesign 63 (9 Dec), the kraken's garden
+
+All six kept, each the first of its kind; only ways. The krakenling inks and is back among the great tentacles (Ink);
+sperm whales ring a hurt one, heads out, and nurse it (Mend); the flamboyant cuttlefish's flesh is poison, and so is
+its bite (Venom); the kraken's arms close and hold (Grip); the humboldt squid pack flashes red and white (Dazzle); the
+colossal squid's way is the hunt.
