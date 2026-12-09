@@ -200,13 +200,12 @@ What it means for the build:
     finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home),
     the drowned waxworks (940, built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; 944 the wax going soft at midday, the hunters stuck in it and the figures slumped so nobody passes for one; 945 a mould squid setting a hunter fast in a plaster cast; 946 the figures' glass eyes, which all turn to look at whatever starts a hunt, and forewarn the diver; 947 a seal snail pressed to a figure's faded card, which comes up clear; 948 the effigy whale going by, which every figure turns to watch, so that every diver reads a card;
     finished in 949 with the last figure, whose face was one of the colony's, and a little wax figure of that diver for home), and next
-    **the drowned fire station** (950, being built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; 953 the hose: a hose squid near a diver with something hunting close washes the hunter back the length of an engine, stunned; 954 the ember: a diver who stays by an ember cuttle warms their hands at it, the cold of the deep goes out of them, and they are warmed (+2); still to come: a fire station sunk whole, red quarry tiles, a brass pole coming down
+    **the drowned fire station** (950, being built, `PitFireStation.cs`; 950 a rescue from the day book that nobody was ever thanked for, thanked at last; 951 down the brass pole: a diver who has thanked a rescue is one of the watch, and once a dive, when something hunts them, is down the pole and by the engine farthest from it; 952 the bell goes: the first time in a dive the alarm shark turns on a diver it sets the great bell going, and every other hunter goes to it, to the far end of the station; 953 the hose: a hose squid near a diver with something hunting close washes the hunter back the length of an engine, stunned; 954 the ember: a diver who stays by an ember cuttle warms their hands at it, the cold of the deep goes out of them, and they are warmed (+2); 955 up the ladder: a diver at an engine when something hunts them climbs out of reach, the hunters close by circle below stunned, and nothing turns on them for a while as long as they stay at the engines; still to come: a fire station sunk whole, red quarry tiles, a brass pole coming down
     through a hole in the ceiling from the dormitory above, a fire engine with its ladder up and its brass all gone green, hoses in coils,
     buckets on hooks, helmets on pegs, a great alarm bell on the wall and the day book open on the watch-room desk; by day hydrant crabs,
     a helmet jelly like a brass fireman's helmet, and a bucket snail; by night a hose squid, an ember cuttle that glows like a coal, and
     the alarm shark, which hunts; very rarely the engine whale, red and brass. Ideas: sixteen rescues in the day book;
-    the
-    ladder up out of reach; finished at 959 with the last rescue, and a little brass fire bell for home).
+    finished at 959 with the last rescue, and a little brass fire bell for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1190,6 +1189,8 @@ What it means for the build:
 - The ladder rescue: a downed diver near an engine is carried up the ladder out of reach by the ghost of the watch until they get up.
 - The station stove: a cold iron stove in the watch room that an ember cuttle will crawl into and light, and then every diver in the room is warm.
 - The kettle: on the stove, a kettle a diver can fill and make tea with, the last tea of the watch.
+- The turntable ladder: an engine whose ladder swings round, so a diver up it can be set down on the far side of a wall.
+- The night watch board: chalked with who is on tonight; a diver who writes their own name on it is counted as one of the watch without thanking a rescue.
 
 ## Done
 
@@ -3198,3 +3199,7 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
 ### Round 954, the drowned fire station, the ember
 - `PitFireStation.Embers`: a diver who stays within EmberReach (2) of an ember cuttle for EmberLooks (2) looks, once a dive each (mem.emberNear, mem.warmedBy, saved as osEmberNear and osWarmedBy), warms their hands at it. EmberWarm (0.4) comes off any hypothermia, they get EmberComfort (0.3) comfort, a fire glow, "*warm*", and OS_PitThought_Warmed (+2 for a day). ErrorOnce 81224237.
 - Not tested in the game: the comfort need and the fire-glow fleck.
+
+### Round 955, the drowned fire station, up the ladder
+- `PitFireStation.Ladders`: a diver at a fire engine (within Reach 2) when something hunting comes within LadderDanger (6), once a dive each (mem.ladderUsed, saved as osLadderUsed), goes up the ladder. For LadderTicks (1500), saved in mem.ladderUntil as osLadderUntil, the per-pair skip `UpTheLadder(d, map)` in PitHunt stops anything turning to hunt them while they stay at an engine. The hunters close by circle below, stunned for LadderStun (400) ticks. "*up the ladder*" and a message. ErrorOnce 81224238.
+- Not tested in the game. A fish that is already hunting the diver keeps hunting them once its stun is over; the ladder only stops new hunts.

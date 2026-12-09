@@ -291,6 +291,7 @@ namespace OpenSeas
                     if (PitExchange.Engaged(d, map)) continue;              // the diver's line is engaged (round 927)
                     if (PitWaxworks.Still(d, f, map)) continue;             // taken for a wax figure (round 941)
                     if (PitWaxworks.Candlelit(d, f, map)) continue;         // the curtain shark will not come near a wick crab's glow (round 943)
+                    if (PitFireStation.UpTheLadder(d, map)) continue;       // up an engine's ladder, out of reach (round 955)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

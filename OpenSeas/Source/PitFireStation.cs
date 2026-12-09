@@ -23,6 +23,10 @@
 //  - THE EMBER (round 954). A diver who stays within EmberReach of an ember cuttle for EmberLooks looks, once a dive each
 //    (warmedBy), warms their hands at it as at the station's stove: the cold of the deep goes out of them (EmberWarm off
 //    any hypothermia), EmberComfort comfort, and OS_PitThought_Warmed (+2). The cuttle glows brighter while it does it.
+//  - UP THE LADDER (round 955). A diver at a fire engine (within Reach) when something hunting comes within LadderDanger
+//    of them, once a dive each (ladderUsed), goes up the engine's ladder out of reach: for LadderTicks, so long as they
+//    stay at an engine, nothing turns to hunt them (UpTheLadder, a per-pair skip in PitHunt), and what was already
+//    hunting close by circles below, unable to reach, stunned for LadderStun ticks.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -44,6 +48,8 @@ namespace OpenSeas
         public const string EmberDef = "Fish_Pit_EmberCuttle";
         public const float EmberReach = 2f, EmberWarm = 0.4f, EmberComfort = 0.3f;
         public const int EmberLooks = 2;
+        public const float LadderDanger = 6f;
+        public const int LadderTicks = 1500, LadderStun = 400;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -82,6 +88,7 @@ namespace OpenSeas
             DownThePole(map, mem, engines);
             Hoses(map, mem);
             Embers(map, mem);
+            Ladders(map, mem, engines);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -245,6 +252,46 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*warm*", 4f);
                 Messages.Message(p.LabelShort + " crouched by an ember cuttle in the drowned fire station and held out their hands to it, as the watch must have held theirs out to the station stove on cold nights, and the cuttle glowed up like a coal when it was blown on" + (wasCold ? ", and the cold of the deep went out of " + p.LabelShort + "'s fingers" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- up the ladder (round 955)
+        static void Ladders(Map map, PitMapMemory mem, List<Thing> engines)
+        {
+            List<Pawn> hunters = null;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.ladderUsed.Contains(p.thingIDNumber)) continue;
+                Thing eng = Near(engines, p.Position, Reach);
+                if (eng == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                List<Pawn> close = new List<Pawn>();
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Spawned && hunters[i].Position.InHorDistOf(p.Position, LadderDanger)) close.Add(hunters[i]);
+                if (close.Count == 0) continue;
+                mem.ladderUsed.Add(p.thingIDNumber);
+                mem.ladderUntil[p.thingIDNumber] = now + LadderTicks;
+                try { foreach (Pawn h in close) if (h.stances != null) h.stances.stunner.StunFor(LadderStun, p, false, false); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Ladders: " + e, 81224238); } catch { } }
+                MoteMaker.ThrowText(eng.DrawPos, map, "*up the ladder*", 4f);
+                Messages.Message("Something came hunting for " + p.LabelShort + " at a fire engine in the drowned fire station, and " + p.LabelShort + " went up the engine's ladder, rung over rung, out of reach, and " + (close.Count == 1 ? "it circled" : "they circled") + " below, unable to get at them. For a while, so long as " + p.LabelShort + " stays at the engines, nothing will think to hunt them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool UpTheLadder(Pawn d, Map map)
+        {
+            if (d == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            if (mem == null || !mem.ladderUntil.TryGetValue(d.thingIDNumber, out until) || Find.TickManager.TicksGame >= until) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(EngineDef);
+            return def != null && Near(map.listerThings.ThingsOfDef(def), d.Position, Reach) != null;
         }
 
         // ---------------------------------------------------------------- the bell goes (round 952)

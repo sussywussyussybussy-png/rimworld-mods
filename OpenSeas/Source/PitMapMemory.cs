@@ -234,6 +234,8 @@ namespace OpenSeas
         public List<int> hoseUsed = new List<int>();                            // round 953: hose squids that have turned the hose on a hunter, this dive
         public Dictionary<int, int> emberNear = new Dictionary<int, int>();     // round 954: diver -> looks at an ember cuttle
         public List<int> warmedBy = new List<int>();                            // divers who have warmed their hands at an ember cuttle, this dive
+        public List<int> ladderUsed = new List<int>();                          // round 955: divers who have gone up an engine's ladder, this dive
+        public Dictionary<int, int> ladderUntil = new Dictionary<int, int>();   // diver -> tick until which they are up the ladder
         public bool alarmRung;                                                  // round 952: the alarm shark has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
@@ -764,6 +766,10 @@ namespace OpenSeas
             if (emberNear == null) emberNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref warmedBy, "osWarmedBy", LookMode.Value);
             if (warmedBy == null) warmedBy = new List<int>();
+            Scribe_Collections.Look(ref ladderUsed, "osLadderUsed", LookMode.Value);
+            if (ladderUsed == null) ladderUsed = new List<int>();
+            Scribe_Collections.Look(ref ladderUntil, "osLadderUntil", LookMode.Value, LookMode.Value);
+            if (ladderUntil == null) ladderUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);
