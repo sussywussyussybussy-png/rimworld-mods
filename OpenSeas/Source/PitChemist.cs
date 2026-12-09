@@ -24,6 +24,10 @@
 //    is lit right through with its green and keeps the colour for TintTicks (tintedUntil): they look, to anything
 //    hunting by the carboys' coloured light, like one more pool of it on the floor, and are seen only TintSight as far
 //    (PitChemist.Tinted, per pair, in PitHunt's seen).
+//  - THE RIGHT DRAWER (round 895). When a diver comes within WhaleReach of the apothecary whale, once a dive
+//    (rightDrawer), it goes along the wall of drawers looking for the right one for each diver within WhaleReach, and
+//    finds it: each of them is given a remedy, a fresh one if any (PitLog.remediesGiven), an OS_PitRemedy, and
+//    OS_PitThought_RightDrawer (+4). It is the quickest way through the sixteen.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +51,7 @@ namespace OpenSeas
         public const string JellyDef = "Fish_Pit_CarboyJelly";
         public const float TintReach = 2f, TintSight = 0.5f;
         public const int TintTicks = 30000;
+        public const float WhaleReach = 6f;
 
         // "name|what it is for": sixteen remedies for things nobody has ever had.
         public static readonly string[] Remedies =
@@ -81,6 +86,7 @@ namespace OpenSeas
             GroundDown(map, mem);
             ClearHead(map, mem);
             Tint(map, mem);
+            if (!mem.rightDrawer) RightDrawer(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -97,6 +103,37 @@ namespace OpenSeas
                 mem.dispenseNear.Remove(p.thingIDNumber);
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the right drawer (round 895)
+        static void RightDrawer(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.rightDrawer = true;
+                PitLog log = PitLog.Get;
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(RemedyDef);
+                var given = new List<string>();
+                int fresh = 0;
+                foreach (Pawn p in near)
+                {
+                    int i = Pick();
+                    if (log != null && !log.remediesGiven.Contains(Remedy(i))) { log.remediesGiven.Add(Remedy(i)); fresh++; }
+                    if (td != null)
+                    {
+                        Thing t = ThingMaker.MakeThing(td);
+                        if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                    }
+                    PitThoughts.Give(p, "OS_PitThought_RightDrawer");
+                    given.Add(Remedy(i) + " for " + p.LabelShort);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the right drawer*", 6f);
+                Messages.Message("The apothecary whale came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its great pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
