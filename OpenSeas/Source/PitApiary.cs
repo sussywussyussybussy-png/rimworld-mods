@@ -46,6 +46,12 @@
 //    TellJoy recreation, any stings soothed (OS_PitStungAllOver gone), OS_PitThought_ToldTheBees (+3); one more jar is
 //    opened for the log (PitLog.jarsOpened), for the news; and every queen shark on the layer goes back to the hive and
 //    stops hunting. ErrorOnce 81224355.
+//  - The hive whale (round 1098). The first time in a dive a standing diver comes within WhaleReach of it (hiveSeen),
+//    it turns slowly over the walled garden, straw-gold and humming like a whole hive at once, and the skeps all answer
+//    it; every colonist on the layer takes a jar down off the bench and opens it at last (one for the log each,
+//    PitLog.jarsOpened, a new one if any are left; jarOpenedBy, so the skeps' own jar is theirs already this dive),
+//    OpenJoy recreation, OS_PitThought_JarOpened, and any stings are soothed (OS_PitStungAllOver gone). The queen
+//    sharks go back to the hive and stop hunting. ErrorOnce 81224356.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -56,7 +62,7 @@ namespace OpenSeas
     public static class PitApiary
     {
         public const string Key = "Apiary", SkepDef = "OS_PitFeature_Skep", Floor = "OS_PitApiaryPaths", WhaleDef = "Fish_Pit_HiveWhale";
-        public const float Reach = 2.5f, OpenJoy = 0.15f;
+        public const float Reach = 2.5f, OpenJoy = 0.15f, WhaleReach = 6f;
         public const int OpenLooks = 2;
         public const string CombDef = "Fish_Pit_CombCrab", BusyDef = "OS_PitBusyAsABee";
         public const float CombReach = 1.9f;
@@ -120,6 +126,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Hum: " + e, 81224352); } catch { } }
                 try { Gather(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Gather: " + e, 81224353); } catch { } }
+            }
+            if (!mem.hiveSeen)
+            {
+                try { HiveWhale(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.HiveWhale: " + e, 81224356); } catch { } }
             }
             try { Sting(map, mem); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Sting: " + e, 81224354); } catch { } }
@@ -363,6 +374,47 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(SmokedDef);
             return hd != null && d.health.hediffSet.HasHediff(hd) ? SmokeSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- the hive whale (round 1098)
+        static void HiveWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.hiveSeen = true;
+                PitLog log = PitLog.Get;
+                HediffDef stung = DefDatabase<HediffDef>.GetNamedSilentFail(StungDef);
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.jarsOpened.Contains(Whose(i));
+                    if (isNew) log.jarsOpened.Add(Whose(i));
+                    if (!mem.jarOpenedBy.Contains(p.thingIDNumber)) mem.jarOpenedBy.Add(p.thingIDNumber);
+                    mem.skepNear.Remove(p.thingIDNumber);
+                    done.Add(p.LabelShort + " opened " + Whose(i) + "'s" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += OpenJoy;
+                    if (stung != null && p.health != null)
+                    {
+                        Hediff h = p.health.hediffSet.GetFirstHediffOfDef(stung);
+                        if (h != null) p.health.RemoveHediff(h);
+                    }
+                    PitThoughts.Give(p, "OS_PitThought_JarOpened");
+                }
+                int off = 0;
+                foreach (Pawn s in PitLido.Alive(map, SharkDef))
+                {
+                    if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*back to the hive*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the whole hive, humming*", 6f);
+                Messages.Message("The hive whale came over the wall of the drowned apiary, vast and straw-gold and banded like a skep, and as it turned slowly above the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen shark turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         static int Pick()
