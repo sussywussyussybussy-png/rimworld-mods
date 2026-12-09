@@ -41,6 +41,8 @@ Drawing checks (the user sent back the first dryer bear because it read as a she
 what the animal is (a bear's shoulder hump, long head and thick clawed legs; not a woolly oval on sticks). Use
 `merged(...)` in Bestiary.py so a body built of several parts has one outline, put legs under the body, give fur
 strokes that follow the body (not little "^" marks, which read as wool), and look at it big before committing.
+No legs or feet (the user, 9 Dec: "RimWorld animals don't have legs"): bodies only, the way the game draws its
+animals. The dryer bear lost its legs and paws.
 
 One floor a round, all seven (a creature that is already its own animal, like the fallen stars' sea angel, is kept). Compile, commit, push.
 

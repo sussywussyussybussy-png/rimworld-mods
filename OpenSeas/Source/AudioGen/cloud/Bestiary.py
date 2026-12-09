@@ -568,7 +568,7 @@ def merged(p, parts, col, deco=None, rim=0.04, inset=0.014):
 
 def dryer_bear(p, side):
     # a big bear, a polar bear's build: long heavy body, a hump of muscle at the shoulders, a long neck and narrow head,
-    # small round ears, a black nose; thick legs on broad paws with dark claws; thick cream fur, shaggy at the belly
+    # small round ears, a black nose; no legs (RimWorld's animals are drawn without them); thick cream fur, shaggy at the belly
     fur, far, shade, nose = C('f0e6cc'), C('d4c6a4'), C('c9b892'), C('2e2622')
     shag = lambda a: 1.0 + 0.03 * math.sin(a * 19) + 0.015 * math.sin(a * 41)
     strokes = []
@@ -579,24 +579,7 @@ def dryer_bear(p, side):
                 L = rnd.uniform(0.05, 0.08)
                 p.line([(x, y), (x - L * 0.5, y + L * 0.25), (x - L, y + L * 0.2)], shade, 4, dd)
         return d
-    def leg(pts, radii, col, clawdir):
-        # a thick leg ending in a broad paw, one body with it, and four dark claws on the paw's front edge
-        (px, py), (qx, qy) = pts[-2], pts[-1]
-        ax, ay = qx - px, qy - py
-        m = math.hypot(ax, ay) or 1.0
-        ux, uy = ax / m, ay / m
-        merged(p, [lambda e: tube(pts, [r - e for r in radii]),
-                   lambda e: ell(qx + ux * 0.02, qy + uy * 0.02, radii[-1] * 1.25 - e, radii[-1] * 0.8 - e, math.atan2(uy, ux) + math.pi / 2)], col)
-        cx, cy = clawdir
-        for k in range(4):
-            o = (k - 1.5) * radii[-1] * 0.55
-            bx, by = qx + ux * (radii[-1] * 0.7) - uy * o, qy + uy * (radii[-1] * 0.7) + ux * o
-            p.line([(bx, by), (bx + cx * 0.04, by + cy * 0.04)], nose, 5)
     if side:
-        for x0, x1 in ((-0.42, -0.38), (0.12, 0.2)):
-            leg([(x0 + 0.05, 0.05), (x1 + 0.02, 0.25), (x1 + 0.05, 0.38)], [0.12, 0.1, 0.085], far, (1, 0.25))
-        for x0, x1 in ((-0.5, -0.47), (0.05, 0.11)):
-            leg([(x0, 0.02), (x0 + 0.01, 0.24), (x1, 0.4)], [0.14, 0.11, 0.09], fur, (1, 0.25))
         pts = [(rnd.uniform(-0.55, 0.25), rnd.uniform(-0.18, 0.08)) for i in range(16)]
         merged(p, [
             lambda e: ell(-0.15, 0.0, 0.5 - e, 0.22 - e, 0.0, 120, bump=lambda a: shag(a) + (0.09 * abs(math.sin(a * 22)) if math.sin(a) > 0.35 else 0.0)),  # body, shaggy at the belly
@@ -616,9 +599,6 @@ def dryer_bear(p, side):
         p.eye(0.66, -0.09, 0.02, nose, False)
     else:
         pts = [(rnd.uniform(-0.2, 0.2), rnd.uniform(-0.5, 0.25)) for i in range(16)]
-        for s in (-1, 1):
-            leg([(s * 0.16, 0.12), (s * 0.32, 0.22), (s * 0.42, 0.34)], [0.12, 0.1, 0.085], fur, (s * 0.5, 1))
-            leg([(s * 0.16, -0.42), (s * 0.3, -0.52), (s * 0.4, -0.6)], [0.13, 0.105, 0.09], fur, (s * 0.5, -1))
         merged(p, [
             lambda e: ell(0.0, -0.16, 0.27 - e, 0.48 - e, 0.0, 96, bump=shag),                   # body
             lambda e: ell(0.0, 0.14, 0.24 - e, 0.2 - e, 0.0, 64, bump=shag),                      # shoulders
