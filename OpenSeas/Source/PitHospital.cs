@@ -49,6 +49,16 @@
 //    within StarchDanger of them, and not already by a ward bed, once a dive each (shownTheWay), is shown briskly to
 //    the nearest bed (a Goto beside it), where the screens (981), the night sister (982) and the drowned visitors (985)
 //    look after patients.
+//  - THE LAST PATIENT (round 989, the hospital finished). When the colony has discharged all sixteen patients
+//    (PitLog.patientsDischarged), the next time a diver is on the layer the last chart, the one with a bed number and
+//    nothing else, has a name on it at last, in the rounder hand: the night sister's own. She was admitted on the night
+//    the water came and would not leave her ward. Somebody has written DISCHARGED, WELL under it. Every hunt on the layer
+//    ends; every diver there has their recreation filled; every colonist has OS_PitThought_LastPatient (+6 there, +3
+//    elsewhere); a letter; and the diver who came in first is given her lamp, OS_PitHomeNightLamp
+//    (Building_PitHomeNightLamp, new art, a warm glow): every night at LampHour it is carried round, and everyone asleep
+//    in its room is looked in on (OS_PitThought_LookedInOn, +2), and anyone hurt among them sleeps a little better
+//    (LampRest). From then on nothing hunts in the hospital (PitHospital.Closed, in PitHunt). PitLog.hospitalClosed.
+//    ErrorOnce 81224263.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -77,6 +87,7 @@ namespace OpenSeas
         public const float DripReach = 2.5f, DripDanger = 9f;
         public const string StarchDef = "Fish_Pit_StarchCuttle";
         public const float StarchReach = 3f, StarchDanger = 10f;
+        public const string HomeDef = "OS_PitHomeNightLamp";
         public const float VisitJoy = 0.15f;
         public static readonly string[] Visitors =
         {
@@ -120,6 +131,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.hospitalClosed && fin.patientsDischarged.Count >= Patients.Length) { LastPatient(map, fin); return; }
             if (!mem.linenSeen) LinenWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return;
@@ -197,6 +210,47 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return 1f;
             return Near(map.listerThings.ThingsOfDef(def), d.Position, ScreenReach) != null ? ScreenSight : 1f;
+        }
+
+        // ---------------------------------------------------------------- the last patient (round 989)
+        static void LastPatient(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.hospitalClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.LastPatient: " + e, 81224263); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastPatient", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last patient*", 6f);
+            Find.LetterStack.ReceiveLetter("The last patient", col + " has discharged every patient in the drowned cottage hospital now, from the farmer's boy with the broken arm to the little girl who swallowed a button, and written DISCHARGED, WELL at the foot of every chart, as the doctor never got to, and every bed is made up and empty.\n\nAll but one. When " + names.ToCommaList(true) + " came down, the last chart, the one with a bed number and nothing else, had a name on it at last, in the rounder hand, the one that took the last temperature every night: the night sister's own. She was admitted on the night the water came, it said, and would not leave her ward. And under it, in another hand, somebody had written DISCHARGED, WELL.\n\nThe night-sister shark went once down the whole length of the ward, looking in on every empty bed, and then went off duty, for good. And on the matron's desk her lamp was left burning, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every night, it goes round, and looks in on whoever is asleep.\n\nThe hospital is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.hospitalClosed;
         }
 
         // ---------------------------------------------------------------- the night round (round 988)
@@ -453,6 +507,58 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The night sister's lamp, given at the last patient (round 989).
+    public class Building_PitHomeNightLamp : Building
+    {
+        public const int LampHour = 23;
+        public const float LampRest = 0.1f;
+        int lastDay = -1, nights, lookedIn;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeNightLampDay", -1);
+            Scribe_Values.Look(ref nights, "osHomeNightLampNights", 0);
+            Scribe_Values.Look(ref lookedIn, "osHomeNightLampLookedIn", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != LampHour) return;
+                lastDay = day;
+                nights++;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                var there = new List<string>();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_LookedInOn");
+                    if (p.health != null && p.health.summaryHealth != null && p.health.summaryHealth.SummaryHealthPercent < 0.999f && p.needs != null && p.needs.rest != null)
+                        p.needs.rest.CurLevel += LampRest;
+                    there.Add(p.LabelShort);
+                }
+                if (there.Count == 0) return;
+                lookedIn += there.Count;
+                MoteMaker.ThrowText(DrawPos, Map, "*looking in*", 4f);
+                Messages.Message("The night sister's lamp from the drowned cottage hospital went round at eleven, as it does, and looked in on " + string.Join(", ", there.ToArray()) + ", asleep.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the night sister's lamp: " + e, 81224263); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Nights it has gone round: " + nights + "\nSleepers looked in on: " + lookedIn;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -20662,6 +20662,71 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 989: the night sister's lamp, given at the last patient (PitHospital, Building_PitHomeNightLamp); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeNightLamp</defName>
+    <label>night sister's lamp</label>
+    <description>A small brass hand lamp with a glass chimney and a ring to carry it by, the kind a night sister carries down a dark ward, still burning with a warm low light that needs no fuel: the lamp left on the matron's desk of the drowned cottage hospital on the night the last patient was discharged.\n\nEvery night at eleven it goes round, and looks in on everyone asleep in its room, and anyone hurt among them sleeps a little better.</description>
+    <thingClass>OpenSeas.Building_PitHomeNightLamp</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeNightLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>2</Mass>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastPatient</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last patient</label>
+        <description>They say the last patient in the drowned cottage hospital was the night sister herself, who would not leave her ward, and she has been discharged, well, and gone off duty for good. Her lamp is here now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last patient</label>
+        <description>The last chart had her name on it, the night sister's, in her own round hand, and DISCHARGED, WELL under it. I watched her go down the ward one last time, looking in on every empty bed.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LookedInOn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked in on</label>
+        <description>Somebody looked in on me in the night with a lamp. I didn't wake, but I knew.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 979: the alley's skittles, given at the last game (PitLanes, Building_PitHomeSkittles); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeSkittles</defName>

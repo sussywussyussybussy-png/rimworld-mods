@@ -220,6 +220,7 @@ namespace OpenSeas
             if (PitBallroom.Slow(map)) return;       // a slow number in the drowned ballroom (round 772)
             if (PitSchool.Detention(map)) return;    // detention in the drowned school (round 791)
             if (PitHospital.Visiting(map)) return;   // visiting hours in the drowned cottage hospital (round 985)
+            if (PitHospital.Closed(map)) return;     // the drowned cottage hospital after the last patient (round 989)
             if (PitLanes.Closed(map)) return;        // the drowned bowling alley after the last game (round 979)
             if (PitPawnshop.Closed(map)) return;     // the drowned pawnshop after the last pledge (round 969)
             if (PitFireStation.Closed(map)) return;  // the drowned fire station after the last rescue (round 959)
