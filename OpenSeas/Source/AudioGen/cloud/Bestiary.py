@@ -12535,3 +12535,261 @@ def aurora_starfish(p, side):
             a = -math.pi / 2 + k * 2 * math.pi / 5
             p.shine(0.3 * math.cos(a), -0.3 * math.sin(a), 0.03, glow)
 make('Fish_Pit_AuroraStar', aurora_starfish)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 7 (9 Dec): the first of each kind
+def _octopus(p, side, skin, mantle=(0.24, 0.18), reach=0.6, curl=0.6, w=0.05, arm_deco=None, mantle_deco=None, eye=None, arm_col=None, rim=0.03):
+    # an octopus: from the side its mantle leads up and forward and its arms trail behind; from above the arms spread in
+    # a ring. arm_deco(pts) draws on each arm (lights, suckers); eye=(col, r)
+    ac = arm_col or skin
+    if side:
+        for k in range(5):
+            y0 = -0.06 + k * 0.05
+            pts = path(lambda u, k=k: (0.0 - reach * u, y0 + 0.14 * math.sin(u * 4 + k) * u), 20)
+            p.part(tube(pts, taper(20, w, w * 0.25)), dim(ac, 0.06 * (k % 2)), ol=False, rim=0.0)
+            if arm_deco: arm_deco(pts)
+        p.part(ell(0.2, -0.04, mantle[0], mantle[1], -0.25), skin, mantle_deco, rim=rim)
+        if eye: p.dot(0.1, 0.06, eye[1], eye[0], ol=OL); p.dot(0.1, 0.06, eye[1] * 0.45, C('1a1a1a'))
+    else:
+        for k in range(8):
+            a = k * math.pi / 4 + 0.2
+            pts = path(lambda u, a=a: ((0.16 + reach * 0.85 * u) * math.cos(a + curl * u), (0.16 + reach * 0.85 * u) * math.sin(a + curl * u)), 18)
+            p.part(tube(pts, taper(18, w, w * 0.25)), ac, ol=False, rim=0.0)
+            if arm_deco: arm_deco(pts)
+        p.part(ell(0, 0, mantle[1] + 0.02, mantle[0] - 0.02), skin, mantle_deco, rim=rim)
+        if eye:
+            for s in (-1, 1): p.dot(s * 0.12, 0.12, eye[1], eye[0], ol=OL); p.dot(s * 0.12, 0.12, eye[1] * 0.45, C('1a1a1a'))
+
+def lava_newt(p, side):
+    # a lava newt: a long black newt as long as a dog, its skin cracked all over with glowing orange, a flattened tail with
+    # a crest, frilly red feathery gills fanning from either side of its head; stub legs
+    skin, crack, gill = C('1e1a1a'), C('f8801e'), C('e83a2a')
+    def cracks(d, p, pts):
+        import random
+        r = random.Random(163)
+        for i in range(20):
+            x, y = r.choice(pts); dx, dy = r.uniform(-0.05, 0.05), r.uniform(-0.04, 0.04)
+            p.line([(x * 0.85, y * 0.6), (x * 0.85 + dx, y * 0.6 + dy), (x * 0.85 + dx * 1.6, y * 0.6 - dy * 0.5)], crack, 3, d)
+    if side:
+        stubs(p, [(-0.1, 0.1), (0.22, 0.1)], [(-0.05, 0.09), (0.27, 0.09)], skin, (0.035, 0.05))
+        tail = path(lambda u: (-0.2 - 0.6 * u, 0.02 - 0.05 * math.sin(u * 3)), 16)
+        p.part(tube(tail, taper(16, 0.08, 0.02)), skin, lambda d, p: cracks(d, p, [(x / 0.85, y / 0.6) for (x, y) in tail]), rim=0.03)
+        body = ell(0.06, 0.0, 0.3, 0.09)
+        p.part(body, skin, lambda d, p: cracks(d, p, body), rim=0.03)
+        for k in range(3): p.part(tube([(0.36, -0.04), (0.32 - k * 0.04, -0.16 - k * 0.02)], [0.02, 0.012]), gill, ol=False, rim=0.0)
+        p.part(ell(0.42, -0.01, 0.1, 0.07), skin, rim=0.03)
+        p.dot(0.46, -0.04, 0.016, crack, ol=OL)
+    else:
+        stubs(p, [(sx * 0.14, y) for sx in (-1, 1) for y in (-0.16, 0.18)], [], skin, (0.06, 0.035))
+        p.part(tube([(0, -0.24), (0.03, -0.5), (0, -0.82)], [0.07, 0.05, 0.015]), skin, lambda d, p: cracks(d, p, [(0, -0.3 / 0.6), (0, -0.6 / 0.6)]), rim=0.03)
+        body = ell(0, 0.04, 0.11, 0.3)
+        p.part(body, skin, lambda d, p: cracks(d, p, [(x / 0.85, y / 0.6) for (x, y) in body]), rim=0.03)
+        for s in (-1, 1):
+            for k in range(3): p.part(tube([(s * 0.08, 0.34), (s * (0.2 + k * 0.03), 0.38 - k * 0.06)], [0.02, 0.012]), gill, ol=False, rim=0.0)
+        p.part(ell(0, 0.4, 0.1, 0.1), skin, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.06, 0.44, 0.016, crack, ol=OL)
+make('Fish_Pit_LavaNewt', lava_newt)
+
+def tar_beetle(p, side):
+    # a tar diving beetle: a smooth glossy blue-black oval beetle with a pale yellow rim round its wing cases, and two long
+    # flat hairy oar-legs at the back it rows with; the rest of its legs stubs
+    shell, rim_, oar, hair, hi = C('1a2030'), C('d8c060'), C('2a3040'), C('8a90a0'), C('6a80b0')
+    if side:
+        stubs(p, [(0.1, 0.12), (0.22, 0.12)], [(0.16, 0.11)], shell, (0.025, 0.035))
+        p.part(tube([(-0.12, 0.1), (-0.36, 0.2), (-0.5, 0.18)], [0.02, 0.03, 0.02]), oar, lambda d, p: [p.line([(x, 0.2), (x - 0.02, 0.26)], hair, 2, d) for x in (-0.3, -0.36, -0.42, -0.48)], rim=0.02)
+        p.part(ell(0.0, 0.0, 0.34, 0.14, bump=lambda t: 1.0 if math.sin(t) < 0 else 0.6), shell, lambda d, p: (p.line([(-0.32, 0.03), (0.3, 0.03)], rim_, 3, d), p.line([(-0.2, -0.1), (0.1, -0.12)], hi, 4, d)), rim=0.03)
+        p.part(ell(0.36, 0.02, 0.07, 0.06), shell, rim=0.03)
+        p.dot(0.38, 0.0, 0.014, C('4a4030'))
+    else:
+        stubs(p, [(sx * 0.2, y) for sx in (-1, 1) for y in (0.16, 0.28)], [], shell, (0.05, 0.025))
+        for s in (-1, 1):
+            p.part(tube([(s * 0.16, -0.06), (s * 0.4, -0.2), (s * 0.52, -0.34)], [0.02, 0.035, 0.025]), oar, lambda d, p, s=s: [p.line([(s * x, -0.2 - (x - 0.4) * 0.9), (s * (x + 0.05), -0.24 - (x - 0.4) * 0.9)], hair, 2, d) for x in (0.36, 0.42, 0.48)], rim=0.02)
+        p.part(ell(0, -0.04, 0.2, 0.34), shell, lambda d, p: (p.line([(0, -0.36), (0, 0.22)], C('0e1018'), 3, d), p.line([(-0.1, -0.2), (-0.12, 0.1)], hi, 5, d)), rim=0.03)
+        p.line(path(lambda u: (0.2 * math.cos(u * 2 * math.pi), -0.04 + 0.34 * math.sin(u * 2 * math.pi)), 40), rim_, 3)
+        p.part(ell(0, 0.34, 0.1, 0.07), shell, rim=0.03)
+make('Fish_Pit_TarBeetle', tar_beetle)
+
+def tar_crocodile(p, side):
+    # a tar crocodile (a sea crocodile of long ago, a metriorhynchid): a sleek pitch-black crocodile with long narrow toothed
+    # jaws, four paddle flippers instead of legs, and a shark-like fin at the end of its tail; tar drips glossy on its back
+    skin, belly, gloss, tooth = C('1e1c1a'), C('4a4238'), C('5a5a68'), C('e8e0d0')
+    if side:
+        p.part([(-0.62, 0.0), (-0.84, -0.18), (-0.78, 0.02), (-0.84, 0.16)], skin, rim=0.03)
+        p.part(tube([(-0.62, 0.0), (-0.3, 0.0)], [0.02, 0.08]), skin, rim=0.03)
+        for (x, y) in ((-0.2, 0.08), (0.14, 0.08)): p.part([(x, y), (x - 0.16, y + 0.12), (x - 0.22, y + 0.1), (x - 0.06, y)], skin, rim=0.03)
+        p.part(ell(-0.04, 0.0, 0.32, 0.1), skin, lambda d, p: (p.part(ell(-0.04, 0.06, 0.28, 0.035), belly, ol=False, rim=0.0), p.line([(-0.3, -0.07), (0.2, -0.08)], gloss, 3, d)), rim=0.03)
+        p.part([(0.24, -0.06), (0.72, -0.02), (0.74, 0.02), (0.24, 0.06)], skin, rim=0.03)
+        for k in range(8): p.line([(0.34 + k * 0.05, 0.01), (0.345 + k * 0.05, 0.04)], tooth, 2)
+        p.dot(0.32, -0.06, 0.02, C('d8b040'), ol=OL)
+    else:
+        p.part([(0, -0.62), (-0.16, -0.82), (0, -0.76), (0.16, -0.82)], skin, rim=0.03)
+        p.part(tube([(0, -0.62), (0, -0.3)], [0.02, 0.08]), skin, rim=0.03)
+        for s in (-1, 1):
+            for y in (-0.16, 0.14): p.part([(s * 0.08, y), (s * 0.3, y - 0.1), (s * 0.32, y - 0.14), (s * 0.08, y - 0.06)], skin, rim=0.03)
+        p.part(ell(0, -0.02, 0.11, 0.32), skin, lambda d, p: p.line([(0, -0.3), (0, 0.26)], gloss, 3, d), rim=0.03)
+        p.part([(-0.05, 0.28), (-0.025, 0.74), (0.025, 0.74), (0.05, 0.28)], skin, rim=0.03)
+        for s in (-1, 1): p.dot(s * 0.05, 0.3, 0.02, C('d8b040'), ol=OL)
+make('Fish_Pit_TarCroc', tar_crocodile)
+
+def glass_octopus(p, side):
+    # a glass octopus: an octopus so clear it is barely there, only its outline faintly blue-white, its two silver eyes
+    # and a small dark spindle of gut showing inside the mantle
+    skin, eye, gut = C('d4e6f2'), C('e8eef4'), C('5a4a5a')
+    _octopus(p, side, skin, mantle=(0.24, 0.16), reach=0.6, w=0.04, eye=(eye, 0.04),
+             mantle_deco=lambda d, p: p.part(ell(0.24 if side else 0.0, -0.04 if side else -0.02, 0.07, 0.03, -0.25) if side else ell(0, -0.02, 0.03, 0.07), gut, ol=False, rim=0.0))
+make('Fish_Pit_GlassOctopus', glass_octopus)
+
+def krakenling(p, side):
+    # a krakenling: a small red octopus, knobbly, with pale suckers along its arms and big gold eyes, exactly like a very
+    # small kraken (everyone hopes it is not)
+    skin, sucker, eye = C('c8322a'), C('f8c8b0'), C('f0c040')
+    def suckers(pts):
+        for (x, y) in pts[2:16:3]: p.dot(x, y, 0.012, sucker)
+    _octopus(p, side, skin, mantle=(0.2, 0.15), reach=0.48, w=0.04, eye=(eye, 0.04), arm_deco=suckers,
+             mantle_deco=lambda d, p: [p.dot(x, y, 0.018, dim(skin, 0.25), d) for (x, y) in ((0.18, -0.12), (0.26, -0.06), (0.12, -0.04))] if side else [p.dot(x, y, 0.018, dim(skin, 0.25), d) for (x, y) in ((-0.06, -0.1), (0.06, -0.04), (0.0, 0.06))])
+make('Fish_Pit_Krakenling', krakenling)
+
+def kraken(p, side):
+    # the kraken: an octopus bigger than a boat, dark red, heavy-mantled, with rows of gold lights along every arm and a
+    # huge cold gold eye
+    skin, light, eye = C('6a1418'), C('f8c040'), C('f0b020')
+    def lights(pts):
+        for (x, y) in pts[2:17:2]: p.dot(x, y, 0.016, light)
+    _octopus(p, side, skin, mantle=(0.3, 0.22), reach=0.62, w=0.07, eye=(eye, 0.06), arm_deco=lights,
+             mantle_deco=lambda d, p: [p.line([(x, -0.18), (x + 0.02, 0.1)], dim(skin, 0.3), 3, d) for x in (0.12, 0.22, 0.32)] if side else None)
+make('Fish_Pit_Kraken', kraken, 0.36)
+
+def trilobite(p, side):
+    # a trilobite: an oval ridged brown shell in three lobes running head to tail, a half-moon head shield with crescent
+    # eyes and long cheek spines sweeping back, and a fringed tail plate
+    shell, ridge, eye, spine = C('8a6a4a'), C('5a4430'), C('2a2a30'), C('7a5a3a')
+    if side:
+        p.part(ell(0.0, 0.04, 0.42, 0.12, bump=lambda t: 1.0 if math.sin(t) < 0 else 0.35), shell, lambda d, p: [p.line([(x, -0.06), (x, 0.06)], ridge, 3, d) for x in (-0.3, -0.22, -0.14, -0.06, 0.02, 0.1, 0.18)], rim=0.03)
+        p.part([(0.28, 0.06), (0.0, 0.08), (-0.3, 0.1), (0.0, 0.1)], spine, rim=0.02)
+        p.part(ell(0.3, -0.02, 0.04, 0.05), eye, rim=0.02)
+    else:
+        for s in (-1, 1): p.part([(s * 0.22, 0.24), (s * 0.3, -0.06), (s * 0.24, 0.2)], spine, rim=0.02)
+        def deco(d, p):
+            for x in (-0.08, 0.08): p.line([(x, -0.36), (x, 0.18)], ridge, 3, d)
+            for y in [-0.3 + k * 0.06 for k in range(9)]: p.line([(-0.2, y), (0.2, y)], ridge, 2, d)
+        p.part(ell(0, -0.06, 0.22, 0.34), shell, deco, rim=0.03)
+        p.part(ell(0, 0.26, 0.24, 0.13, a0=0.0, a1=math.pi) + [(-0.24, 0.26)], shell, lambda d, p: p.line([(0, 0.26), (0, 0.36)], ridge, 3, d), rim=0.03)
+        for s in (-1, 1): p.part(ell(s * 0.1, 0.3, 0.035, 0.02, s * 0.5), eye, rim=0.02)
+make('Fish_Pit_Trilobite', trilobite)
+
+def mimic_octopus(p, side):
+    # a mimic octopus: a slender sand-coloured octopus banded in brown and white along its long thin arms, here spread
+    # out flat like a lionfish's fins, with its eyes up on little stalks
+    skin, band, eye = C('d8c09a'), C('6a4a2a'), C('2a2a2a')
+    def bands(pts):
+        for i in range(2, len(pts) - 2, 3): p.dot(pts[i][0], pts[i][1], 0.022, band)
+    _octopus(p, side, skin, mantle=(0.18, 0.12), reach=0.72, curl=0.15, w=0.035, eye=(C('e8d8b8'), 0.03), arm_deco=bands,
+             mantle_deco=lambda d, p: [p.dot(x, y, 0.02, band, d) for (x, y) in ((0.16, -0.1), (0.24, -0.02), (0.1, 0.0))] if side else [p.dot(x, y, 0.02, band, d) for (x, y) in ((-0.05, -0.08), (0.05, 0.0), (0.0, 0.08))])
+make('Fish_Pit_MimicOctopus', mimic_octopus)
+
+def ocean_sunfish(p, side):
+    # an ocean sunfish (a mola): a huge flat grey disc of a fish that is all head and no tail, with a tall fin above and
+    # below like two blades, a short scalloped clavus where the tail should be, a small mouth and a small eye
+    skin, belly, fin, clav = C('8a949c'), C('c8ccd0'), C('6a747c'), C('7a848c')
+    if side:
+        p.part([(0.06, -0.24), (-0.06, -0.62), (-0.2, -0.62), (-0.18, -0.24)], fin, rim=0.03)
+        p.part([(0.06, 0.24), (-0.06, 0.62), (-0.2, 0.62), (-0.18, 0.24)], fin, rim=0.03)
+        p.part(ell(-0.36, 0.0, 0.08, 0.3, bump=lambda t: 1 + 0.08 * math.sin(10 * t)), clav, rim=0.03)
+        p.part(ell(0.0, 0.0, 0.42, 0.36), skin, lambda d, p: (p.part(ell(0.04, 0.12, 0.34, 0.18), belly, ol=False, rim=0.0), [p.dot(x, y, 0.018, C('a8b0b8'), d) for (x, y) in ((-0.2, -0.1), (-0.1, -0.2), (0.0, -0.1), (0.1, -0.22))]), rim=0.03)
+        p.dot(0.32, -0.04, 0.03, C('1a1a1a'), ol=OL)
+        p.dot(0.41, 0.04, 0.02, C('3a2a2a'))
+        p.part(ell(0.18, 0.04, 0.05, 0.03, 0.4), fin, rim=0.02)
+    else:
+        p.part(ell(0, -0.34, 0.08, 0.06), clav, rim=0.03)
+        p.part(ell(0, 0.0, 0.1, 0.38), skin, rim=0.03)
+        for s in (-1, 1): p.part(ell(s * 0.12, 0.1, 0.05, 0.03, s * 0.4), fin, rim=0.02); p.dot(s * 0.07, 0.28, 0.022, C('1a1a1a'), ol=OL)
+make('Fish_Pit_Mola', ocean_sunfish, 0.42)
+
+def anomalocaris(p, side):
+    # anomalocaris: a long red segmented body edged with rippling swimming flaps down both sides, a fan tail of long
+    # blades, big stalked eyes, and two spiked curling grasping arms in front of a round toothed mouth
+    skin, flap, spike, eye = C('c84a3a'), C('e8806a'), C('f0d0b0'), C('1a1a1a')
+    def arm(pts):
+        p.part(tube(pts, taper(len(pts), 0.03, 0.018)), skin, rim=0.02)
+        for (x, y) in pts[1::2]: p.line([(x, y), (x + 0.0, y + 0.05)], spike, 3)
+    if side:
+        for k in range(3): p.part([(-0.4, 0.0), (-0.62, -0.12 + k * 0.1), (-0.58, -0.06 + k * 0.1)], flap, rim=0.02)
+        for i in range(9): p.part(ell(-0.32 + i * 0.075, 0.07, 0.045, 0.03, 0.4), flap, rim=0.02)
+        p.part(ell(0.0, 0.0, 0.42, 0.08), skin, lambda d, p: [p.line([(x, -0.07), (x, 0.07)], dim(skin, 0.25), 2, d) for x in [-0.32 + k * 0.075 for k in range(9)]], rim=0.03)
+        p.part(tube([(0.3, -0.04), (0.38, -0.12)], [0.012, 0.012]), skin, rim=0.02); p.dot(0.39, -0.13, 0.03, eye, ol=C('e0e0d0'))
+        arm(path(lambda u: (0.42 + 0.18 * math.sin(u * 2.2), 0.04 + 0.16 * (1 - math.cos(u * 2.2))), 10))
+    else:
+        for k in range(3): p.part([(0.0, -0.4), (-0.12 + k * 0.12, -0.64), (-0.06 + k * 0.12, -0.6)], flap, rim=0.02)
+        for s in (-1, 1):
+            for i in range(9): p.part(ell(s * 0.13, -0.32 + i * 0.075, 0.07, 0.035, s * 0.3), flap, rim=0.02)
+        p.part(ell(0, 0, 0.09, 0.42), skin, lambda d, p: [p.line([(-0.08, y), (0.08, y)], dim(skin, 0.25), 2, d) for y in [-0.32 + k * 0.075 for k in range(9)]], rim=0.03)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.06, 0.32), (s * 0.18, 0.38)], [0.012, 0.012]), skin, rim=0.02); p.dot(s * 0.19, 0.39, 0.03, eye, ol=C('e0e0d0'))
+            arm(path(lambda u, s=s: (s * (0.04 + 0.12 * math.sin(u * 2.2)), 0.42 + 0.14 * (1 - math.cos(u * 2.2))), 10))
+make('Fish_Pit_Anomalocaris', anomalocaris)
+
+def chain_siphon(p, side):
+    # a chain siphon (a siphonophore): hundreds of little clear bells strung along one long thread, each with a violet
+    # light at its heart and short stinging threads hanging from it
+    thread, bell, light, sting = C('d8c8e8'), C('dce8f4'), C('a870f0'), C('c8b8e0')
+    spine = path(lambda u: (-0.82 + 1.64 * u, 0.1 * math.sin(u * 7)), 40) if side else path(lambda u: (0.1 * math.sin(u * 7), -0.82 + 1.64 * u), 40)
+    p.line(spine, thread, 3)
+    for i in range(2, 40, 3):
+        x, y = spine[i]
+        if side:
+            for dy in (0.04, 0.07): p.line([(x, y + 0.03), (x - 0.02, y + 0.1 + dy)], sting, 1)
+        else:
+            for dx in (0.04, 0.07): p.line([(x + 0.03, y), (x + 0.1 + dx, y - 0.02)], sting, 1)
+        p.part(ell(x, y, 0.035, 0.035), bell, rim=0.02)
+        p.dot(x, y, 0.014, light)
+    x, y = spine[-1]
+    p.part(ell(x, y, 0.06, 0.05), bell, rim=0.02); p.shine(x, y, 0.03, light)
+make('Fish_Pit_ChainSiphon', chain_siphon)
+
+def sea_pig(p, side):
+    # a sea pig: a plump translucent-pink sea cucumber the size of a loaf, with soft fleshy horns waving on its back, a
+    # ring of little feeding tentacles at its front, and fat little tube-feet stubs below
+    skin, horn, tent = C('f0a0b0'), C('f8c0cc'), C('e88098')
+    if side:
+        stubs(p, [(-0.24, 0.16), (-0.08, 0.17), (0.08, 0.17), (0.24, 0.16)], [(-0.16, 0.15), (0.0, 0.15), (0.16, 0.15)], dim(skin, 0.06), (0.03, 0.045))
+        for (x, a) in ((0.06, 0.2), (0.14, -0.1), (0.22, 0.3)): p.part(tube([(x, -0.1), (x + 0.04 * math.sin(a * 5), -0.24), (x + 0.06, -0.3)], [0.04, 0.03, 0.02]), horn, ol=False, rim=0.0)
+        p.part(ell(0.0, 0.02, 0.36, 0.15, bump=lambda t: 1.0 if math.sin(t) < 0 else 0.85), skin, lambda d, p: p.part(ell(-0.04, -0.04, 0.22, 0.05), lit(skin, 0.15), ol=False, rim=0.0), rim=0.03)
+        for k in range(4): p.dot(0.38, -0.03 + k * 0.03, 0.02, tent)
+    else:
+        stubs(p, [(sx * 0.17, y) for sx in (-1, 1) for y in (-0.22, -0.07, 0.08, 0.22)], [], dim(skin, 0.06), (0.06, 0.045))
+        p.part(ell(0, 0, 0.16, 0.36), skin, rim=0.03)
+        for (x, y) in ((-0.06, 0.16), (0.06, 0.08), (0.0, 0.0), (-0.05, -0.08)): p.part(ell(x, y, 0.035, 0.035), horn, rim=0.02)
+        for k in range(6):
+            a = math.pi * 0.2 + k * math.pi * 0.12
+            p.dot(0.1 * math.cos(a), 0.36 + 0.06 * math.sin(a), 0.022, tent)
+make('Fish_Pit_SeaPig', sea_pig)
+
+def sea_angel(p, side):
+    # a sea angel: a tiny clear creature like a candle flame, pointed at the tail and round at the head, with two clear
+    # wings it beats to fly through the water and a glowing orange heart showing through it
+    body, wing, heart, edge = C('dceef8'), C('c8e0f0'), C('f88a2a'), C('a8c8e0')
+    if side:
+        p.part([(0.0, -0.06), (-0.04, -0.36), (0.12, -0.3), (0.06, -0.06)], wing, lambda d, p: p.line([(0.02, -0.08), (0.04, -0.3)], edge, 2, d), rim=0.02)
+        p.part(ell(-0.04, 0.0, 0.32, 0.1, bump=lambda t: 1.0) if False else [(0.28, 0.0), (0.22, -0.08), (0.1, -0.1), (-0.1, -0.06), (-0.36, 0.0), (-0.1, 0.06), (0.1, 0.1), (0.22, 0.08)], body, rim=0.03)
+        p.shine(0.06, 0.0, 0.05, heart); p.dot(0.06, 0.0, 0.025, heart)
+        p.part([(0.0, 0.06), (-0.04, 0.32), (0.12, 0.28), (0.06, 0.06)], wing, rim=0.02)
+    else:
+        for s in (-1, 1): p.part([(s * 0.06, 0.06), (s * 0.4, 0.16), (s * 0.36, -0.04), (s * 0.06, -0.02)], wing, lambda d, p, s=s: p.line([(s * 0.08, 0.02), (s * 0.36, 0.08)], edge, 2, d), rim=0.02)
+        p.part([(0.0, 0.3), (-0.08, 0.22), (-0.1, 0.08), (-0.06, -0.12), (0.0, -0.38), (0.06, -0.12), (0.1, 0.08), (0.08, 0.22)], body, rim=0.03)
+        p.shine(0, 0.06, 0.05, heart); p.dot(0, 0.06, 0.025, heart)
+make('Fish_Pit_SeaAngel', sea_angel)
+
+def dust_bear(p, side):
+    # a dust bear: a giant tardigrade, a plump pale segmented barrel the size of a sheep with a round sucking mouth at the
+    # front and eight stubby clawed legs, four pairs, in a row underneath; wrinkled and soft
+    skin, fold, claw, mouth = C('e0d4c0'), C('b8a890'), C('6a5a48'), C('8a6a5a')
+    if side:
+        stubs(p, [(-0.3, 0.16), (-0.1, 0.18), (0.1, 0.18), (0.28, 0.16)], [(-0.22, 0.15), (-0.02, 0.16), (0.18, 0.16), (0.34, 0.14)], skin, (0.045, 0.06))
+        for x in (-0.3, -0.1, 0.1, 0.28): p.line([(x - 0.02, 0.24), (x + 0.03, 0.26)], claw, 3)
+        p.part(ell(0.0, 0.0, 0.42, 0.18), skin, lambda d, p: [p.line(path(lambda u, x=x: (x + 0.02 * math.sin(u * 3), -0.17 + 0.34 * u), 8), fold, 3, d) for x in (-0.26, -0.12, 0.02, 0.16, 0.3)], rim=0.03)
+        p.part(ell(0.42, 0.02, 0.06, 0.06), skin, lambda d, p: p.dot(0.45, 0.02, 0.025, mouth, d), rim=0.03)
+        p.dot(0.34, -0.06, 0.012, C('3a2a2a'))
+    else:
+        stubs(p, [(sx * 0.2, y) for sx in (-1, 1) for y in (-0.26, -0.09, 0.08, 0.24)], [], skin, (0.05, 0.04))
+        p.part(ell(0, 0, 0.2, 0.42), skin, lambda d, p: [p.line([(-0.19, y), (0.19, y)], fold, 3, d) for y in (-0.26, -0.12, 0.02, 0.16, 0.3)], rim=0.03)
+        p.part(ell(0, 0.44, 0.07, 0.05), skin, lambda d, p: p.dot(0, 0.46, 0.025, mouth, d), rim=0.03)
+make('Fish_Pit_DustBear', dust_bear)

@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs).
 
-Done: 496 of 627.
+Done: 510 of 627.
 
 ### bonyfish (75)
 
@@ -187,28 +187,28 @@ Done: 496 of 627.
 - [x] Fish_Pit_CobbleCrab
 - [x] Fish_Pit_AuroraStar
 - [x] Fish_Pit_CinderCrab
-- [ ] Fish_Pit_LavaNewt
-- [ ] Fish_Pit_TarBeetle
-- [ ] Fish_Pit_TarCroc
+- [x] Fish_Pit_LavaNewt
+- [x] Fish_Pit_TarBeetle
+- [x] Fish_Pit_TarCroc
 - [x] Fish_Pit_LatticeCrab
-- [ ] Fish_Pit_GlassOctopus
+- [x] Fish_Pit_GlassOctopus
 - [x] Fish_Pit_BarnacleTurtle
-- [ ] Fish_Pit_Krakenling
-- [ ] Fish_Pit_Kraken
+- [x] Fish_Pit_Krakenling
+- [x] Fish_Pit_Kraken
 - [x] Fish_Pit_PearlStar
-- [ ] Fish_Pit_Trilobite
+- [x] Fish_Pit_Trilobite
 - [x] Fish_Pit_CometCrab (redesigned)
 - [x] Fish_Pit_StarWhale (redesigned)
 - [x] Fish_Pit_BoneScorpion
 - [x] Fish_Pit_MoonSpider
 - [x] Fish_Pit_MawNewt
-- [ ] Fish_Pit_MimicOctopus
-- [ ] Fish_Pit_Mola
-- [ ] Fish_Pit_Anomalocaris
-- [ ] Fish_Pit_ChainSiphon
-- [ ] Fish_Pit_SeaPig
-- [ ] Fish_Pit_SeaAngel
-- [ ] Fish_Pit_DustBear
+- [x] Fish_Pit_MimicOctopus
+- [x] Fish_Pit_Mola
+- [x] Fish_Pit_Anomalocaris
+- [x] Fish_Pit_ChainSiphon
+- [x] Fish_Pit_SeaPig
+- [x] Fish_Pit_SeaAngel
+- [x] Fish_Pit_DustBear
 - [x] Fish_Pit_MarbleCrab
 - [x] Fish_Pit_PageLouse
 - [x] Fish_Pit_BrassCrab
