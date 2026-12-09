@@ -4607,3 +4607,12 @@ curl round a diver's feet like hired shoes, a gutter coypu that shoves a hunter 
 white back stripes keep the colony's score like chalk tallies, a strike Cape buffalo that charges like a ball and cannot
 turn (the hunter), and, very rarely, a perfect-game uintatherium making one perfect roll. Every feature works as before;
 the defNames stay. Ways: Alarm, ShellUp, Venom, Grip, Curious, Spines.
+
+### Redesign 35 (9 Dec), the drowned cottage hospital made over
+
+The hospital's crab, snail, jelly, eel, cuttle, shark and whale are now a bedpan spoonbill (its spoon bill white enamel
+rimmed blue), a thermometer tarsier climbing the bed charts slow as mercury, bandage webspinners that spin silk round a
+bleeding diver, a drip mosquito that hangs from the drip stands and puts a hunter under with its needle, a starch
+mountain goat on its night round shooing divers back to bed, a night-sister fossa that hunts the wards and keeps them
+(the hunter), and, very rarely, a linen chalicothere making up every bed with its hooked claws. Every feature works as
+before; the defNames stay. Ways: Shy, Curious, Mend, Numb, Alarm, Leech.

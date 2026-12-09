@@ -1,9 +1,10 @@
 // THE DROWNED COTTAGE HOSPITAL (round 980), a stratum below the unbottom. A small country hospital sunk whole: long wards
 // of iron beds made up with drowned sheets (OS_PitFeature_WardBed), screens on wheels, drip stands, a matron's desk, a
 // dispensary of brown bottles, green-and-cream linoleum (OS_PitHospitalLino), and at the foot of every bed a chart with a
-// name on it, a patient who was in that bed on the night the water came and never went home. By day bedpan crabs,
-// thermometer snails and bandage jellies; at night drip eels, starch cuttles, and the night-sister shark, which hunts.
-// Very rarely the linen whale, white as a starched sheet.
+// name on it, a patient who was in that bed on the night the water came and never went home. By day bedpan spoonbills,
+// thermometer tarsiers and bandage webspinners; at night drip mosquitoes, starch mountain goats, and the night-sister
+// fossa, which hunts. Very rarely the linen chalicothere, white as a starched sheet.
+// Redesign 35 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - DISCHARGED (round 980). A diver who sits by a ward bed (within Reach) BedLooks looks, once a dive each (dischargedBy),
 //    reads the chart at its foot, one of Patients, one the colony has not discharged yet if any
 //    (PitLog.patientsDischarged), and writes DISCHARGED, WELL under it, as the doctor never got to. DischargeJoy
@@ -12,19 +13,19 @@
 //    health) and comes within ScreenReach of a ward bed has the screens drawn round them, as round a patient, and
 //    anything hunting on the layer sees them only ScreenSight as well while they stay there (Screened, a seen
 //    multiplier in PitHunt). The first time each dive for each diver (screenedFor), "*screens drawn*" and a message.
-//  - THE NIGHT SISTER LOOKS IN (round 982). The night-sister shark hunts the wards, but she keeps them too: while one is
+//  - THE NIGHT SISTER LOOKS IN (round 982). The night-sister fossa hunts the wards, but she keeps them too: while one is
 //    alive on the layer, a diver lying downed within BedSide of a ward bed is a patient, and nothing on the layer starts
 //    to hunt them (LooksIn, a per-pair skip in PitHunt). The first time each dive a downed diver lies by a bed with a
 //    night sister about (tuckedIn), she looks in, and everything already hunting within ShooReach of them is shooed off,
 //    stunned for ShooStun ticks, and the diver is tucked in (OS_PitThought_TuckedIn, +2).
-//  - BOUND UP (round 983). A bandage jelly within BandageReach of a diver who is bleeding, once a dive each diver
-//    (boundUp), winds its long pale ribbons round the place, firm, like a field dressing: OS_PitBandaged for a while,
+//  - BOUND UP (round 983). A bandage webspinner within BandageReach of a diver who is bleeding, once a dive each diver
+//    (boundUp), spins its pale silk round the place from its front feet, firm, like a field dressing: OS_PitBandaged for a while,
 //    bleeding halved and pain halved, so they can keep going. It does not tend the wound (the tailor's shears tailorbird
 //    does that, round 906); it only holds them together until they are home.
-//  - OFF DUTY (round 984). A thermometer snail within ThermoReach of a diver, once a dive (offDutyAt, -1 until then),
+//  - OFF DUTY (round 984). A thermometer tarsier within ThermoReach of a diver, once a dive (offDutyAt, -1 until then),
 //    climbs the chart at the foot of the nearest bed and reads the night's temperatures off it, every one taken at the
 //    same hours, and the last one each night in another hand: so the divers learn the hour the night sister goes off
-//    duty (OffFrom to OffTo, one hour of them a dive). From that hour until dawn (OffUntil) the night-sister shark does
+//    duty (OffFrom to OffTo, one hour of them a dive). From that hour until dawn (OffUntil) the night-sister fossa does
 //    not start to hunt anyone (OffDuty, a per-pair skip in PitHunt); and the first time that hour comes in the dive
 //    (offDutyDone), every night sister that is hunting gives it up and goes off down the ward. Nobody who did not read
 //    the chart knows the hour, so she keeps it only once it is known.
@@ -34,18 +35,18 @@
 //    a ward bed in visiting hours, once a dive each (visitedBy), has somebody come and sit with them, one of Visitors, as
 //    though they were the patient: VisitJoy recreation, OS_PitThought_Visited (+3), and the paper bag of fruit left on
 //    the locker, VisitFruit berries.
-//  - PUT UNDER (round 986). A drip eel hangs from a drip stand like the line from a bottle. When something hunting comes
-//    within DripReach of one with a diver within DripDanger of it, the eel, once a dive each (dripUsed), drops on it and
-//    puts the line in, and it goes under: the game's own anaesthetic (HediffDefOf.Anesthetic), so it lies down asleep for
+//  - PUT UNDER (round 986). A drip mosquito hangs from a drip stand like the line from a bottle. When something hunting comes
+//    within DripReach of one with a diver within DripDanger of it, the mosquito, once a dive each (dripUsed), drops on it and
+//    puts its needle in, and it goes under: the game's own anaesthetic (HediffDefOf.Anesthetic), so it lies down asleep for
 //    a while, where a diver can deal with it or go round. It does not slow or stun it as the wax and the hydrants do: it
 //    puts it out.
-//  - THE LINEN WHALE (round 987). The first time a diver comes within WhaleReach of the linen whale in a dive
+//  - THE LINEN CHALICOTHERE (round 987). The first time a diver comes within WhaleReach of the linen chalicothere in a dive
 //    (linenSeen), it goes down the wards so slowly that every bed it passes is made up fresh behind it, the sheets
 //    turned down with hospital corners, and every chart at every foot is turned to a clean page: every diver on the
 //    layer reads one, one each, one the colony has not discharged yet if any (the quickest way through the sixteen),
 //    and signs it off. DischargeJoy and OS_PitThought_Discharged for each.
-//  - THE NIGHT ROUND (round 988). A starch cuttle at night glides down the middle of the wards as a nurse does on her
-//    round, and a diver out of their place is put back in it: a diver within StarchReach of one, with something hunting
+//  - THE NIGHT ROUND (round 988). A starch mountain goat at night walks down the middle of the wards as a nurse does on
+//    her round, and a diver out of their place is put back in it: a diver within StarchReach of one, with something hunting
 //    within StarchDanger of them, and not already by a ward bed, once a dive each (shownTheWay), is shown briskly to
 //    the nearest bed (a Goto beside it), where the screens (981), the night sister (982) and the drowned visitors (985)
 //    look after patients.
@@ -241,7 +242,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last patient*", 6f);
-            Find.LetterStack.ReceiveLetter("The last patient", col + " has discharged every patient in the drowned cottage hospital now, from the farmer's boy with the broken arm to the little girl who swallowed a button, and written DISCHARGED, WELL at the foot of every chart, as the doctor never got to, and every bed is made up and empty.\n\nAll but one. When " + names.ToCommaList(true) + " came down, the last chart, the one with a bed number and nothing else, had a name on it at last, in the rounder hand, the one that took the last temperature every night: the night sister's own. She was admitted on the night the water came, it said, and would not leave her ward. And under it, in another hand, somebody had written DISCHARGED, WELL.\n\nThe night-sister shark went once down the whole length of the ward, looking in on every empty bed, and then went off duty, for good. And on the matron's desk her lamp was left burning, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every night, it goes round, and looks in on whoever is asleep.\n\nThe hospital is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last patient", col + " has discharged every patient in the drowned cottage hospital now, from the farmer's boy with the broken arm to the little girl who swallowed a button, and written DISCHARGED, WELL at the foot of every chart, as the doctor never got to, and every bed is made up and empty.\n\nAll but one. When " + names.ToCommaList(true) + " came down, the last chart, the one with a bed number and nothing else, had a name on it at last, in the rounder hand, the one that took the last temperature every night: the night sister's own. She was admitted on the night the water came, it said, and would not leave her ward. And under it, in another hand, somebody had written DISCHARGED, WELL.\n\nThe night-sister fossa went once down the whole length of the ward, looking in on every empty bed, and then went off duty, for good. And on the matron's desk her lamp was left burning, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every night, it goes round, and looks in on whoever is asleep.\n\nThe hospital is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -289,11 +290,11 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.NightRound: " + e, 81224262); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*back to bed*", 4f);
-                Messages.Message("A starch cuttle came gliding down the middle of the dark ward of the drowned cottage hospital on its night round, crisp and white as a nurse's cap, and found " + p.LabelShort + " out of their place with something hunting them, and put them back in it: it shooed them, briskly, the way a nurse does, to the nearest bed, where patients are looked after.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A starch mountain goat came clattering down the middle of the dark ward of the drowned cottage hospital on its night round, crisp and white as a nurse's cap, its beard like a starched bib, and found " + p.LabelShort + " out of their place with something hunting them, and put them back in it: it shooed them, briskly, the way a nurse does, to the nearest bed, where patients are looked after.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
-        // ---------------------------------------------------------------- the linen whale (round 987)
+        // ---------------------------------------------------------------- the linen chalicothere (round 987)
         static void LinenWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -315,7 +316,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Discharged");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*fresh sheets*", 6f);
-                Messages.Message("The linen whale went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The linen chalicothere went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -347,7 +348,7 @@ namespace OpenSeas
                 try { h.health.AddHediff(HediffDefOf.Anesthetic); }
                 catch (Exception ex) { try { Log.ErrorOnce("[Open Seas] PitHospital.PutUnder: " + ex, 81224261); } catch { } }
                 MoteMaker.ThrowText(h.DrawPos, map, "*count back from ten*", 5f);
-                Messages.Message("A drip eel let go of its drip stand in the drowned cottage hospital and dropped on " + h.LabelShort + " as it came for " + d.LabelShort + ", and put the line in, quick and neat, as a line goes into the back of a hand, and " + h.LabelShort + " went slow, and slower, and lay down on the linoleum, and went under. It will sleep a while.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A drip mosquito let go of its drip stand in the drowned cottage hospital and dropped on " + h.LabelShort + " as it came for " + d.LabelShort + ", and put its needle in, quick and neat, as a line goes into the back of a hand, and " + h.LabelShort + " went slow, and slower, and lay down on the linoleum, and went under. It will sleep a while.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -411,7 +412,7 @@ namespace OpenSeas
                 if (s == null) continue;
                 mem.offDutyAt = Rand.RangeInclusive(OffFrom, OffTo);
                 MoteMaker.ThrowText(s.DrawPos, map, "*" + mem.offDutyAt + " a.m.*", 5f);
-                Messages.Message("A thermometer snail climbed the chart at the foot of a bed in the drowned cottage hospital while " + p.LabelShort + " watched, slow as mercury going up, and stopped against the night's temperatures: taken every two hours, the same hand every time, and then the last one every night at " + mem.offDutyAt + " in the morning in a different, rounder hand. That is when the night sister goes off duty. From " + mem.offDutyAt + " until dawn, the night-sister shark will not start on anyone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A thermometer tarsier climbed the chart at the foot of a bed in the drowned cottage hospital while " + p.LabelShort + " watched, slow as mercury going up, and stopped against the night's temperatures: taken every two hours, the same hand every time, and then the last one every night at " + mem.offDutyAt + " in the morning in a different, rounder hand. That is when the night sister goes off duty. From " + mem.offDutyAt + " until dawn, the night-sister fossa will not start on anyone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -461,7 +462,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.BindUp: " + e, 81224258); } catch { } }
                 MoteMaker.ThrowText(j.DrawPos, map, "*bound up*", 4f);
-                Messages.Message("A bandage jelly drifted down the ward of the drowned cottage hospital to " + p.LabelShort + ", who was bleeding, and wound its long pale ribbons round the place, round and round and firm, like a field dressing done by somebody who has done a great many, and tucked the end in. It will not mend anything; but it will hold " + p.LabelShort + " together until they are home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A bandage webspinner ran down the ward of the drowned cottage hospital to " + p.LabelShort + ", who was bleeding, and spun its pale silk round the place from its front feet, round and round and firm, like a field dressing done by somebody who has done a great many, and tucked the end in. It will not mend anything; but it will hold " + p.LabelShort + " together until they are home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

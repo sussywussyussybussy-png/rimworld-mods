@@ -12021,8 +12021,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BedpanCrab</defName>
-    <label>bedpan crab</label>
-    <description>A flat, wide crab with a shell white as an enamel bedpan and legs the blue of its chipped rim, that shuffles under the iron beds of the drowned cottage hospital by day and keeps the floor of the ward clean.\n\nFound nowhere but the cesspit. Sweet and clean-tasting. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <label>bedpan spoonbill</label>
+    <description>A spoonbill, a tall rose-pink wading bird with a bare black face, a little crest at the back and a long flat bill that ends in a broad round spoon, white enamel and rimmed with blue like a hospital bedpan, that walks the green-and-cream linoleum of the drowned cottage hospital by day sweeping its bill from side to side through the water as a nurse sweeps under the beds. It is shy and flies off down the ward if you come near.\n\nFound nowhere but the cesspit. Lean, a little fishy. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BedpanCrab</texPath>
     </graphicData>
@@ -12033,8 +12033,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThermometerSnail</defName>
-    <label>thermometer snail</label>
-    <description>A snail with a round, glassy shell with a red line running round the inside of it like the mercury in a thermometer, that climbs the bed rails of the drowned cottage hospital by day, slowly, as if taking a temperature.\n\nFound nowhere but the cesspit. Tender, faintly sharp. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <label>thermometer tarsier</label>
+    <description>A tarsier, a tiny brown primate no bigger than your fist, with enormous round eyes each as big as its brain, long thin fingers with round pads, long hind legs and a long thin bare tail with a tuft at the end, that clings upright to the charts at the foot of the beds of the drowned cottage hospital and climbs them slowly, slow as mercury going up a thermometer, stopping against the night's temperatures as if it were reading them; a diver who watches it learns the hour the night sister goes off duty. It turns its head right round to look at whoever is watching.\n\nFound nowhere but the cesspit. Too small to bother with. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThermometerSnail</texPath>
     </graphicData>
@@ -12045,8 +12045,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BandageJelly</defName>
-    <label>bandage jelly</label>
-    <description>A pale grey jelly with a warm light at its heart, trailing long pale ribbons of tentacle like unrolled bandages, that drifts down the wards of the drowned cottage hospital by day and winds itself gently round anything hurt.\n\nFound nowhere but the cesspit. Light and soothing. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <label>bandage webspinner</label>
+    <description>A webspinner, a little slender pale insect with swollen front feet full of silk glands, that lives in silk tunnels in the folds of the drowned sheets of the cottage hospital and comes out by day in fours and tens; one that finds a diver bleeding runs to the place and spins its pale silk round it from its front feet, round and round and firm, like a field dressing done by somebody who has done a great many, and tucks the end in. It mends nothing; it holds them together until they are home. Its own tunnels mend themselves overnight.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BandageJelly</texPath>
     </graphicData>
@@ -12057,8 +12057,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DripEel</defName>
-    <label>drip eel</label>
-    <description>A long, pale, glassy blue eel banded with white like the marks on a drip bag, that hangs from the old drip stands of the drowned cottage hospital at night.\n\nFound nowhere but the cesspit. Firm and clean. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <label>drip mosquito</label>
+    <description>A mosquito, a big pale one, as long as your finger, with banded legs and a proboscis as fine as a needle, that hangs at night from the drip stands of the drowned cottage hospital as still as the line from a bottle. When something comes hunting a diver near it, it lets go and drops on the hunter and puts its needle in, quick and neat, as a line goes into the back of a hand, and what it puts in is an anaesthetic: the hunter goes slow, and slower, and lies down on the linoleum, and goes under. Its bite numbs.\n\nFound nowhere but the cesspit. Do not eat mosquitoes. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DripEel</texPath>
     </graphicData>
@@ -12069,8 +12069,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StarchCuttle</defName>
-    <label>starch cuttle</label>
-    <description>A stiff white cuttlefish with fins folded and crisp like the corners of a starched nurse's cap, that comes out at night in the drowned cottage hospital and glides down the middle of the wards without a sound.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <label>starch mountain goat</label>
+    <description>A mountain goat, white all over and shaggy, crisp as starch, with a long white beard like a starched bib, short black dagger horns and black hooves, that comes out at night in the drowned cottage hospital and walks briskly down the middle of the dark wards as a nurse does on her round, clattering a little on the linoleum. A diver it finds out of their place with something hunting them it shoos, briskly, the way a nurse does, back to the nearest bed, where patients are looked after. Startle it and it gives a bleat that wakes the ward.\n\nFound nowhere but the cesspit. Strong and gamey. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarchCuttle</texPath>
     </graphicData>
@@ -12081,8 +12081,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightSisterShark</defName>
-    <label>night-sister shark</label>
-    <description>A long navy-blue shark with a white belly like a starched apron and the tips of its fins red, that hunts the drowned cottage hospital at night, up and down the wards, looking in on every bed.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
+    <label>night-sister fossa</label>
+    <description>A fossa, long and sleek and low, russet-brown, with a small round head, round ears, a long tail as long as her body and claws she can climb anything with, that hunts the dark wards of the drowned cottage hospital at night; but she keeps the wards, too, as the night sister did: a diver lying downed by a ward bed is a patient, and she looks in on them and tucks them in and shoos everything else away. She goes off duty at the same hour every night, and the charts say which. Her bite goes deep and drains.\n\nFound nowhere but the cesspit. Lean and dark. Found nowhere but the drowned cottage hospital, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightSisterShark</texPath>
     </graphicData>
@@ -12093,8 +12093,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LinenWhale</defName>
-    <label>linen whale</label>
-    <description>A vast whale, white as a starched sheet and faintly spotted grey like old linen, very rarely in the drowned cottage hospital, which goes down the wards so slowly that every bed it passes is made up fresh behind it.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned cottage hospital, very rarely, below the unbottom.</description>
+    <label>linen chalicothere</label>
+    <description>A chalicothere, a great beast of the old world long gone, with the long head of a horse, a back sloping down from high shoulders like a gorilla's, and on its long front legs great hooked claws it walks on its knuckles to keep sharp, white all over as a starched sheet; very rarely it goes down the wards of the drowned cottage hospital so slowly that it seems not to move at all, and with those claws, as delicate as a nurse's fingers, every bed it passes is made up fresh behind it, the sheets turned down with hospital corners.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned cottage hospital, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LinenWhale</texPath>
     </graphicData>
@@ -21623,8 +21623,8 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThingDef>
   <HediffDef>
     <defName>OS_PitBandaged</defName>
-    <label>bound up by a bandage jelly</label>
-    <description>A bandage jelly in the drowned cottage hospital wound its long pale ribbons round this one where they were bleeding, firm, like a field dressing. It holds them together: they bleed half as much and it hurts half as much. It mends nothing. It will drift off in a while.</description>
+    <label>bound up by a bandage webspinner</label>
+    <description>A bandage webspinner in the drowned cottage hospital spun its pale silk round this one where they were bleeding, firm, like a field dressing. It holds them together: they bleed half as much and it hurts half as much. It mends nothing. It will drift off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.86, 0.76)</defaultLabelColor>
     <isBad>false</isBad>

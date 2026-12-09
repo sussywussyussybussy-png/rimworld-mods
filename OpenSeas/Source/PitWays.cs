@@ -291,6 +291,13 @@ namespace OpenSeas
             { "Fish_Pit_GutterEel", Grip },                  // a coypu's orange teeth hold on
             { "Fish_Pit_ScoreCuttle", Curious },             // a numbat comes to see who is bowling
             { "Fish_Pit_StrikeShark", Spines },              // a buffalo's horns toss what touches it
+            // the drowned cottage hospital (redesign 35)
+            { "Fish_Pit_BedpanCrab", Shy },                  // a spoonbill flies off down the ward
+            { "Fish_Pit_ThermometerSnail", Curious },        // a tarsier turns its head right round to look
+            { "Fish_Pit_BandageJelly", Mend },               // a webspinner's tunnels mend overnight
+            { "Fish_Pit_DripEel", Numb },                    // a mosquito's anaesthetic
+            { "Fish_Pit_StarchCuttle", Alarm },              // a goat's bleat wakes the ward
+            { "Fish_Pit_NightSisterShark", Leech },          // a fossa's bite drains
         };
 
         public static int Of(Thing t)

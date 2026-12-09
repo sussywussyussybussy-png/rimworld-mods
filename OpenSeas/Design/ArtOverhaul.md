@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 240 of 627.
+Done: 247 of 627.
 
 ### bonyfish (75)
 
@@ -149,7 +149,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_HelmetJelly
 - [x] Fish_Pit_ThreeBallJelly
 - [x] Fish_Pit_ShoeJelly
-- [ ] Fish_Pit_BandageJelly
+- [x] Fish_Pit_BandageJelly
 - [ ] Fish_Pit_WindsockJelly
 - [ ] Fish_Pit_BuntingJelly
 - [ ] Fish_Pit_InnerTubeJelly
@@ -279,7 +279,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_MeteorEel (redesigned)
 - [x] Fish_Pit_GrilleEel
 - [x] Fish_Pit_GutterEel
-- [ ] Fish_Pit_DripEel
+- [x] Fish_Pit_DripEel
 - [ ] Fish_Pit_IsobarEel
 - [ ] Fish_Pit_RibbonEel
 - [ ] Fish_Pit_DipstickEel
@@ -332,7 +332,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_HydrantCrab
 - [x] Fish_Pit_TicketCrab
 - [x] Fish_Pit_TenpinCrab
-- [ ] Fish_Pit_BedpanCrab
+- [x] Fish_Pit_BedpanCrab
 - [ ] Fish_Pit_BarometerCrab
 - [ ] Fish_Pit_StampCrab
 - [ ] Fish_Pit_SpannerCrab
@@ -384,7 +384,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_BucketSnail
 - [x] Fish_Pit_LedgerSnail
 - [x] Fish_Pit_BallSnail
-- [ ] Fish_Pit_ThermometerSnail
+- [x] Fish_Pit_ThermometerSnail
 - [ ] Fish_Pit_RainGaugeSnail
 - [ ] Fish_Pit_BallotSnail
 - [ ] Fish_Pit_SumpSnail
@@ -425,7 +425,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_EmberCuttle
 - [x] Fish_Pit_TallowCuttle
 - [x] Fish_Pit_ScoreCuttle
-- [ ] Fish_Pit_StarchCuttle
+- [x] Fish_Pit_StarchCuttle
 - [ ] Fish_Pit_CloudCuttle
 - [ ] Fish_Pit_MinuteCuttle
 - [ ] Fish_Pit_GoggleCuttle
@@ -661,7 +661,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_AlarmShark
 - [x] Fish_Pit_BrokerShark
 - [x] Fish_Pit_StrikeShark
-- [ ] Fish_Pit_NightSisterShark
+- [x] Fish_Pit_NightSisterShark
 - [ ] Fish_Pit_SquallShark
 - [ ] Fish_Pit_MayorShark
 - [ ] Fish_Pit_TowTruckShark
@@ -710,7 +710,7 @@ Done: 240 of 627.
 - [x] Fish_Pit_EngineWhale
 - [x] Fish_Pit_PledgeWhale
 - [x] Fish_Pit_PerfectGameWhale
-- [ ] Fish_Pit_LinenWhale
+- [x] Fish_Pit_LinenWhale
 - [ ] Fish_Pit_RainbowWhale
 - [ ] Fish_Pit_ChainOfOfficeWhale
 - [ ] Fish_Pit_CharabancWhale

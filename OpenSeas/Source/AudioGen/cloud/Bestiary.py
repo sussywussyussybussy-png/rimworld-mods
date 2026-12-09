@@ -6473,3 +6473,164 @@ def perfect_game_uintatherium(p, side):
             for y in (0.36, 0.46, 0.56): p.dot(s * 0.06, y, 0.03, knob)
             p.eye(s * 0.09, 0.42, 0.011, C('1a1a1a'))
 make('Fish_Pit_PerfectGameWhale', perfect_game_uintatherium, 0.6)
+
+# ------------------------------------------------------------------ redesign 35 (9 Dec): the drowned cottage hospital
+def bedpan_spoonbill(p, side):
+    # a spoonbill: a tall rose-pink wading bird, a bare black face, a little crest at the back of the head, and a long flat
+    # bill ending in a broad round spoon, white enamel rimmed with blue like a bedpan; long dark stub legs
+    white, black, enamel, rim_, leg = C('f0b0c0'), C('2a2a2c'), C('f4f6f8'), C('3a6ab0'), C('a03a4a')
+    if side:
+        stubs(p, [(-0.04, 0.34)], [(0.04, 0.33)], leg, (0.025, 0.14))
+        merged(p, [lambda e: ell(-0.06, 0.06, 0.24 - e, 0.13 - e, -0.15, 80), lambda e: tube([(0.12, 0.0), (0.18, -0.24), (0.22, -0.4)], [0.05 - e, 0.04 - e, 0.035 - e])], white)
+        p.part([(0.16, -0.42), (0.06, -0.46), (0.16, -0.38)], white, rim=0.015)
+        p.part(ell(0.24, -0.42, 0.05, 0.04), white, lambda d, p: p.dot(0.26, -0.42, 0.025, black, d), rim=0.02)
+        p.part([(0.28, -0.44), (0.46, -0.4), (0.46, -0.38), (0.28, -0.4)], C('5a5a5a'), rim=0.01)
+        p.part(ell(0.5, -0.39, 0.05, 0.03), enamel, lambda d, p: p.line(ell(0.5, -0.39, 0.045, 0.026, 0, 16), rim_, 5, d), rim=0.012)
+        p.eye(0.25, -0.43, 0.01, C('c82020'))
+    else:
+        stubs(p, [(-0.08, 0.0), (0.08, 0.0)], [], leg, (0.03, 0.04))
+        p.part([(-0.1, -0.2), (0, -0.36), (0.1, -0.2)], white, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.04, 0.14 - e, 0.22 - e, 0, 80), lambda e: tube([(0, 0.16), (0, 0.32)], [0.045 - e, 0.035 - e])], white)
+        p.part(ell(0, 0.36, 0.05, 0.06), white, lambda d, p: p.dot(0, 0.38, 0.03, black, d), rim=0.02)
+        p.part([(-0.015, 0.42), (-0.015, 0.56), (0.015, 0.56), (0.015, 0.42)], C('5a5a5a'), rim=0.01)
+        p.part(ell(0, 0.6, 0.05, 0.05), enamel, lambda d, p: p.line(ell(0, 0.6, 0.045, 0.045, 0, 16), rim_, 5, d), rim=0.012)
+make('Fish_Pit_BedpanCrab', bedpan_spoonbill, 0.55)
+
+def thermometer_tarsier(p, side):
+    # a tarsier: tiny and brown, enormous round amber eyes, big thin ears, long thin fingers with round pads, long hind
+    # legs folded (stubs here), and a long thin bare tail with a tuft at the end, a fine red line down it like mercury
+    fur, pale, ear, eye, red = C('9a7a58'), C('c8b090'), C('b89a80'), C('d89a30'), C('c83030')
+    if side:
+        p.line(path(lambda u: (-0.14 - 0.1 * u, 0.12 + 0.4 * u), 12), C('8a6a50'), 6)
+        p.line(path(lambda u: (-0.14 - 0.1 * u, 0.12 + 0.36 * u), 10), red, 2)
+        p.part(ell(-0.24, 0.54, 0.03, 0.05), fur, rim=0.015)
+        stubs(p, [(-0.04, 0.2)], [(0.04, 0.2)], pale, (0.06, 0.03))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.12 - e, 0.17 - e, 0.2, 80), lambda e: ell(0.08, -0.18, 0.11 - e, 0.1 - e)], fur)
+        p.part(ell(0.02, -0.3, 0.04, 0.06, -0.3), ear, rim=0.015)
+        p.dot(0.14, -0.18, 0.05, eye); p.dot(0.15, -0.18, 0.025, C('0a0a0a'))
+        p.line([(0.08, 0.0), (0.18, -0.02), (0.22, 0.02)], pale, 5)
+    else:
+        p.line(path(lambda u: (0.04 * math.sin(u * 3), -0.16 - 0.44 * u), 12), C('8a6a50'), 6)
+        p.part(ell(0, -0.62, 0.03, 0.05), fur, rim=0.015)
+        stubs(p, [(-0.12, -0.08), (0.12, -0.08), (-0.1, 0.1), (0.1, 0.1)], [], pale, (0.04, 0.04))
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.16 - e, 0, 80), lambda e: ell(0, 0.2, 0.12 - e, 0.1 - e)], fur)
+        for s in (-1, 1):
+            p.part(ell(s * 0.12, 0.26, 0.04, 0.06, s * 0.4), ear, rim=0.015)
+            p.dot(s * 0.05, 0.22, 0.045, eye); p.dot(s * 0.05, 0.22, 0.022, C('0a0a0a'))
+make('Fish_Pit_ThermometerSnail', thermometer_tarsier, 0.45)
+
+def bandage_webspinner(p, side):
+    # a webspinner: a tiny slender pale insect, swollen silk-spinning front feet, a strand of pale silk wound behind it,
+    # short feelers; stub legs
+    body, feet, silk, dark = C('d8c8b0'), C('f0e8d8'), C('f8f4ec', 220), C('8a7a68')
+    if side:
+        p.line(path(lambda u: (-0.5 + 0.3 * u, 0.06 + 0.04 * math.sin(u * 20)), 30), silk, 5)
+        stubs(p, [(-0.06, 0.06), (0.06, 0.06)], [], dark, (0.02, 0.03))
+        merged(p, [lambda e: tube([(-0.26, 0.02), (0.0, 0.0), (0.18, -0.01)], [0.04 - e, 0.05 - e, 0.04 - e])], body,
+               lambda d, p: [p.line([(x, -0.04), (x, 0.04)], dark, 3, d) for x in (-0.2, -0.14, -0.08, -0.02)])
+        p.part(ell(0.18, 0.06, 0.05, 0.035), feet, rim=0.015)
+        p.line([(0.2, -0.03), (0.34, -0.1)], dark, 4)
+        p.eye(0.21, -0.02, 0.01, C('1a1a1a'))
+    else:
+        p.line(path(lambda u: (0.04 * math.sin(u * 20), -0.6 + 0.3 * u), 30), silk, 5)
+        stubs(p, [(s * 0.07, y) for y in (-0.06, 0.04) for s in (-1, 1)], [], dark, (0.03, 0.02))
+        merged(p, [lambda e: tube([(0, -0.3), (0, 0.0), (0, 0.22)], [0.04 - e, 0.05 - e, 0.04 - e])], body,
+               lambda d, p: [p.line([(-0.04, y), (0.04, y)], dark, 3, d) for y in (-0.22, -0.15, -0.08)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.09, 0.16, 0.045, 0.04), feet, rim=0.015)
+            p.line([(s * 0.02, 0.26), (s * 0.1, 0.4)], dark, 4)
+make('Fish_Pit_BandageJelly', bandage_webspinner, 0.4)
+
+def drip_mosquito(p, side):
+    # a mosquito: a big pale one, a slender banded body, narrow clear wings, long banded stub legs, a fine needle of a
+    # proboscis, feathery feelers
+    body, band, wing, leg, needle = C('c8c0b0'), C('5a5048'), C('dce6ec', 230), C('8a8070'), C('3a3430')
+    if side:
+        p.part([(-0.02, -0.06), (-0.4, -0.22), (-0.42, -0.16), (-0.02, -0.02)], wing, rim=0.012)
+        for x in (-0.08, 0.02, 0.1): p.line([(x, 0.02), (x - 0.06, 0.2), (x - 0.1, 0.36)], leg, 5)
+        p.part(tube([(-0.38, 0.06), (-0.16, 0.02), (0.06, -0.02)], [0.03, 0.04, 0.05]), body, lambda d, p: [p.line([(x, -0.02), (x, 0.08)], band, 5, d) for x in (-0.32, -0.26, -0.2)], rim=0.015)
+        p.part(ell(0.12, -0.04, 0.05, 0.045), body, rim=0.015)
+        p.line([(0.16, -0.03), (0.42, 0.06)], needle, 3)
+        p.line([(0.15, -0.07), (0.26, -0.16)], C('a89a88'), 4)
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.03, 0.06), (s * 0.18, -0.28), (s * 0.12, -0.3), (s * 0.02, 0.0)], wing, rim=0.012)
+            for y, a in ((0.08, 0.3), (0.02, 0.0), (-0.04, -0.3)): p.line([(s * 0.03, y), (s * 0.22, y + a * 0.3), (s * 0.34, y + a * 0.6)], leg, 5)
+        p.part(tube([(0, -0.34), (0, -0.06), (0, 0.1)], [0.03, 0.04, 0.05]), body, lambda d, p: [p.line([(-0.03, y), (0.03, y)], band, 5, d) for y in (-0.28, -0.22, -0.16)], rim=0.015)
+        p.part(ell(0, 0.16, 0.045, 0.045), body, rim=0.015)
+        p.line([(0, 0.2), (0, 0.46)], needle, 3)
+        for s in (-1, 1): p.line([(s * 0.02, 0.2), (s * 0.1, 0.3)], C('a89a88'), 4)
+make('Fish_Pit_DripEel', drip_mosquito, 0.45)
+
+def starch_mountain_goat(p, side):
+    # a mountain goat: white and shaggy, crisp as starch, a hump of shoulder, a long white beard like a starched bib,
+    # short black dagger horns, black eyes and nose; black hoofed stubs
+    white, shade, black = C('f4f2ec'), C('d8d4c8'), C('1e1e20')
+    if side:
+        p.part(tube([(-0.32, -0.02), (-0.38, 0.06)], [0.03, 0.025]), white, rim=0.02)
+        stubs(p, [(-0.24, 0.26), (0.12, 0.26)], [(-0.16, 0.25), (0.2, 0.25)], black, (0.045, 0.09))
+        merged(p, [lambda e: [(-0.34 + e, 0.0), (-0.2, -0.1 + e), (0.08, -0.16 + e), (0.22 - e, -0.08), (0.24 - e, 0.12), (0.1, 0.2 - e), (-0.3, 0.18 - e)],
+                   lambda e: ell(0.3, -0.12, 0.1 - e, 0.08 - e, 0.3)], white,
+               lambda d, p: [p.line([(x, 0.06), (x - 0.02, 0.2)], shade, 6, d) for x in (-0.24, -0.14, -0.04, 0.06, 0.16)])
+        p.part([(0.3, -0.06), (0.34, 0.1), (0.38, -0.04)], white, rim=0.015)
+        p.part([(0.26, -0.18), (0.22, -0.32), (0.28, -0.2)], black, rim=0.012)
+        p.dot(0.4, -0.06, 0.014, black)
+        p.eye(0.31, -0.14, 0.012, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.34), (0, -0.42)], [0.03, 0.025]), white, rim=0.02)
+        stubs(p, [(-0.15, -0.2), (0.15, -0.2), (-0.15, 0.12), (0.15, 0.12)], [], black, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.32 - e, 0, 80), lambda e: ell(0, 0.34, 0.08 - e, 0.11 - e)], white,
+               lambda d, p: [p.line([(x, -0.3), (x, 0.2)], shade, 6, d) for x in (-0.1, 0.0, 0.1)])
+        for s in (-1, 1):
+            p.part([(s * 0.03, 0.34), (s * 0.06, 0.22), (s * 0.06, 0.34)], black, rim=0.012)
+            p.eye(s * 0.055, 0.38, 0.012, C('0a0a0a'))
+        p.dot(0, 0.45, 0.014, black)
+make('Fish_Pit_StarchCuttle', starch_mountain_goat, 0.55)
+
+def night_sister_fossa(p, side):
+    # a fossa: long, sleek and low, russet-brown, paler beneath, a small round head with round ears, a long tail as long
+    # as its body; stub legs
+    russet, pale, dark = C('9a5a30'), C('c89a70'), C('4a2a18')
+    if side:
+        p.part(tube([(-0.3, 0.04), (-0.56, 0.1), (-0.78, 0.04)], [0.04, 0.035, 0.025]), russet, rim=0.03)
+        stubs(p, [(-0.2, 0.18), (0.12, 0.18)], [(-0.12, 0.17), (0.2, 0.17)], dark, (0.035, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.3 - e, 0.11 - e, 0, 80), lambda e: ell(0.3, -0.02, 0.1 - e, 0.08 - e)], russet,
+               lambda d, p: p.line([(-0.28, 0.1), (0.26, 0.06)], pale, 10, d))
+        p.part(ell(0.26, -0.1, 0.035, 0.035), russet, lambda d, p: p.dot(0.26, -0.1, 0.018, dark, d), rim=0.015)
+        p.dot(0.4, 0.0, 0.016, dark)
+        p.eye(0.32, -0.04, 0.014, C('c89020'))
+    else:
+        p.part(tube([(0, -0.3), (0.06, -0.56), (0, -0.78)], [0.04, 0.035, 0.025]), russet, rim=0.03)
+        stubs(p, [(-0.12, -0.18), (0.12, -0.18), (-0.12, 0.12), (0.12, 0.12)], [], dark, (0.04, 0.04))
+        merged(p, [lambda e: ell(0, -0.02, 0.11 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.32, 0.09 - e, 0.1 - e)], russet)
+        for s in (-1, 1):
+            p.part(ell(s * 0.08, 0.38, 0.035, 0.035), russet, lambda d, p, s=s: p.dot(s * 0.08, 0.38, 0.018, dark, d), rim=0.015)
+            p.eye(s * 0.04, 0.35, 0.013, C('c89020'))
+        p.dot(0, 0.42, 0.014, dark)
+make('Fish_Pit_NightSisterShark', night_sister_fossa, 0.55)
+
+def linen_chalicothere(p, side):
+    # a chalicothere: a long horse-like head, high shoulders and a back sloping down to the hips, long front legs with
+    # great hooked claws curled under (knuckle-walking), white all over as a starched sheet; heavy stub legs
+    white, shade, claw, dark = C('f2efe6'), C('d4cfc0'), C('5a5048'), C('8a8070')
+    if side:
+        p.part(tube([(-0.38, 0.1), (-0.48, 0.18)], [0.03, 0.02]), white, rim=0.02)
+        stubs(p, [(-0.28, 0.3)], [(-0.2, 0.29)], dark, (0.06, 0.07))
+        stubs(p, [(0.12, 0.3)], [(0.2, 0.29)], dark, (0.06, 0.12))
+        for x in (0.14, 0.22): p.line([(x - 0.03, 0.38), (x + 0.03, 0.42), (x + 0.06, 0.36)], claw, 7)
+        merged(p, [lambda e: [(-0.4 + e, 0.12), (-0.3, 0.0 + e), (0.0, -0.16 + e), (0.2 - e, -0.2 + e), (0.28 - e, -0.04), (0.2, 0.22 - e), (-0.32, 0.22 - e)],
+                   lambda e: tube([(0.2, -0.12), (0.36, -0.22), (0.5, -0.18)], [0.08 - e, 0.06 - e, 0.05 - e])], white,
+               lambda d, p: [p.line([(x, -0.08), (x - 0.04, 0.18)], shade, 8, d) for x in (-0.2, -0.06, 0.08)])
+        p.part(ell(0.38, -0.3, 0.03, 0.05, -0.3), white, rim=0.015)
+        p.dot(0.54, -0.16, 0.016, dark)
+        p.eye(0.42, -0.24, 0.012, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.36), (0.04, -0.48)], [0.03, 0.02]), white, rim=0.02)
+        stubs(p, [(-0.2, -0.22), (0.2, -0.22), (-0.22, 0.16), (0.22, 0.16)], [], dark, (0.07, 0.07))
+        for s in (-1, 1): p.line([(s * 0.26, 0.2), (s * 0.3, 0.26), (s * 0.26, 0.3)], claw, 7)
+        merged(p, [lambda e: ell(0, -0.04, 0.22 - e, 0.34 - e, 0, 80), lambda e: tube([(0, 0.28), (0, 0.56)], [0.08 - e, 0.06 - e])], white,
+               lambda d, p: [p.line([(-0.2, y), (0.2, y)], shade, 8, d) for y in (-0.2, -0.06, 0.08)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.07, 0.42, 0.03, 0.045), white, rim=0.015)
+            p.eye(s * 0.05, 0.48, 0.011, C('1a1a1a'))
+make('Fish_Pit_LinenWhale', linen_chalicothere, 0.6)
