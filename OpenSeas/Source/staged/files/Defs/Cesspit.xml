@@ -6945,8 +6945,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PageLouse</defName>
-    <label>page louse</label>
-    <description>A pale silver louse as long as an arm that eats the drowned library's books by day, slowly, from the spines in. What it has eaten it seems to remember: it always goes to the same shelves.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>page cockroach</label>
+    <description>A cockroach as long as an arm, flat and glossy, silver-brown like old paper and old leather, with a broad shield over its head, wing-cases meeting down its back and long feelers that never stop moving. It lives in the drowned library's shelves and eats the books by day, starting at the spines, for the paste and the glue in the bindings, so that whole rows stand with their spines gone and their pages loose. Turn a light on a shelf of them and they all go at once, every way, over each other and into the dark.\n\nFound nowhere but the cesspit. Eaten fried where nothing else is; it tastes of the library.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PageLouse</texPath>
     </graphicData>
@@ -7101,8 +7101,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShelfMoray</defName>
-    <label>shelf moray</label>
-    <description>A moray the colour of old paper, with brown blots on it like foxing, that lies behind the drowned library's books by day where nobody can see it, and comes out of the shelves at night for whatever is reading.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>shelf book scorpion</label>
+    <description>Not a scorpion: no tail and no sting, but a pear-shaped banded body, a small head and two long arms held out in front ending in big dark pincers with venom in their tips. Its kind are small enough to live inside old books and eat the lice there; this one is as long as a leg and paper-coloured, and it lives behind the books on the drowned library's shelves. At night it comes out between the volumes to hunt the cockroaches and the quillfish, and divers who reach for a book.\n\nFound nowhere but the cesspit. There is meat in the arms, like crab; the pincer tips are cut off first.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShelfMoray</texPath>
     </graphicData>
@@ -7977,8 +7977,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Archivist</defName>
-    <label>archivist turtle</label>
-    <description>A slow brown turtle with a flat shell that goes up and down the drowned library's aisles by day carrying fallen books on its back, and pushes them back onto the shelves with its head. Nobody knows what order it keeps them in, but it is always the same one.\n\nFound nowhere but the cesspit. Rich, dark meat; but who would eat the librarian?</description>
+    <label>archivist giant anteater</label>
+    <description>A big shaggy grey animal with a long tube of a snout, a black stripe edged in white running back over its shoulder, a huge bushy flag of a tail, and great curled fore-claws that it walks on its knuckles to keep sharp. It walks the drowned library's aisles by day, slowly, and where a book has fallen it noses it up onto its back, where its kind carry their young, and carries it a long way, and puts it down somewhere else; nobody has worked out where it thinks they go. It is gentle, but cornered it rears up on its hind legs and hugs with those claws, and that kills.\n\nFound nowhere but the cesspit. Dark meat with a sour, ant-eaten taste.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Archivist</texPath>
     </graphicData>
@@ -7989,8 +7989,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CandleJelly</defName>
-    <label>candle jelly</label>
-    <description>A small jelly with a warm yellow light at its top like a candle flame, that drifts slowly along the drowned library's shelves at night, stopping at one book, then another, as if someone were reading by it.\n\nFound nowhere but the cesspit. Crisp and sweet; the light goes out slowly on the plate, like a candle.</description>
+    <label>candle honeyguide</label>
+    <description>A small plain bird, olive-brown with a pale throat, white in its outer tail, a short stout bill and a little yellow patch at the shoulder like a candle flame. It eats wax, which almost nothing else can: it goes along the drowned library's shelves at night from one old candle stub to the next, peering at each shelf as it passes as if reading the spines. It likes people, because people bring candles, and it follows divers about calling, and leads them, if they will follow, to where the old candle-boxes are.\n\nFound nowhere but the cesspit. Tiny; it tastes faintly of wax.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandleJelly</texPath>
     </graphicData>

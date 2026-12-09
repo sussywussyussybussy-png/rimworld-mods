@@ -650,6 +650,15 @@ namespace OpenSeas
             { "Fish_Pit_Batfish", Curious },                 // it walks over on its fins to look
             { "Fish_Pit_HallWarden", Grip },                 // the bone-cracking jaws hold
             { "Fish_Pit_Sexton", Mend },                     // the colony tends its own
+            // redesign 73 (9 Dec): the drowned library (the page louse, the archivist turtle, the shelf moray and the candle
+            // jelly, copies of the ember isopod, the turtles, the night moray and the jellies, are now a page cockroach, an
+            // archivist giant anteater, a shelf book scorpion (still comes out of the books, PitAmbush; the ambush is its
+            // way; still hunts the page creatures, PitHunt) and a candle honeyguide; the quillfish and ink squid kept)
+            { "Fish_Pit_PageLouse", Alarm },                 // they all go at once, every way
+            { "Fish_Pit_Quillfish", Shy },                   // it slips between the pages
+            { "Fish_Pit_Archivist", Grip },                  // it rears up and hugs with those claws
+            { "Fish_Pit_InkSquid", Ink },                    // a cloud of ink, like a spilt well
+            { "Fish_Pit_CandleJelly", Curious },             // it follows divers about, calling
         };
 
         public static int Of(Thing t)

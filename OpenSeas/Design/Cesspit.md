@@ -4932,3 +4932,16 @@ at night in the pose of the old stone baboons, and has whoever passes (still the
 sexton crab is now the sexton naked mole-rat: dog-sized, hairless, almost blind, its colony sweeping the hall at night
 and dragging the dead off to the heap (still PitTidy); the colony tends its own (Mend). The batfish walks over on its
 fins to look (Curious).
+
+### Redesign 73 (9 Dec), the drowned library
+
+Four copies remade. The page louse, a copy of the ember isopod, is now the page cockroach: arm-long, flat, the colour of
+old paper and leather, eating the books from the spines in for the paste; light a shelf and they all go at once
+(Alarm). The archivist turtle is now the archivist giant anteater: shaggy grey, tube-snouted, flag-tailed, carrying
+fallen books on its back as its kind carry their young, to somewhere only it knows; cornered, it rears and hugs with its
+claws (Grip). The shelf moray is now the shelf book scorpion: a leg-long paper-coloured pseudoscorpion, no tail, no
+sting, venomous pincers, that hides behind the books and comes out of the shelves at night (still the ambush, PitAmbush,
+now "A book scorpion comes out of the books beside..."; still hunts the page cockroaches and the quillfish, PitHunt).
+The candle jelly is now the candle honeyguide: a small olive bird with a flame-yellow shoulder that eats wax, going from
+candle stub to candle stub along the shelves at night, and follows divers about (Curious). The quillfish slips between
+the pages (Shy); the ink squid spills its ink (Ink).

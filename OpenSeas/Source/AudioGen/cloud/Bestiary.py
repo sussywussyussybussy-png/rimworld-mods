@@ -9860,3 +9860,97 @@ def sexton_naked_mole_rat(p, side):
         p.part([(-0.025, 0.29), (0.025, 0.29), (0.02, 0.34), (-0.02, 0.34)], tooth, rim=0.0)
         for s in (-1, 1): p.dot(s * 0.03, 0.26, 0.006, C('3a2020'))
 make('Fish_Pit_Sexton', sexton_naked_mole_rat, 0.75)
+
+# ------------------------------------------------------------------ redesign 73 (9 Dec): the drowned library
+def page_cockroach(p, side):
+    # a cockroach, arm-long: a flat oval body, a broad head-shield hiding the head, glossy wing-cases meeting down the
+    # middle, long whipping feelers and two short tail-feelers; silver-brown like old paper and leather; stubs
+    shell, shield, seam, feel, dark = C('9a7a58'), C('b89a74'), C('5a4430'), C('6a5038'), C('3a2a1c')
+    if side:
+        stubs(p, [(-0.1, 0.06), (0.02, 0.06), (0.12, 0.06)], [(-0.05, 0.055), (0.07, 0.055), (0.16, 0.055)], dark, (0.02, 0.03))
+        p.part([(-0.28, 0.04), (-0.24, -0.04), (-0.06, -0.08), (0.12, -0.06), (0.18, 0.04)], shell, lambda d, p: p.line([(-0.24, 0.0), (0.12, -0.04)], C('c0a07a'), 4, d), rim=0.01)
+        p.part(ell(0.2, 0.0, 0.06, 0.05), shield, rim=0.01)
+        p.line([(0.24, -0.02), (0.36, -0.1), (0.46, -0.08)], feel, 2)
+        p.line([(-0.28, 0.02), (-0.36, -0.02)], feel, 2)
+    else:
+        stubs(p, [(-0.11, -0.08), (0.11, -0.08), (-0.12, 0.0), (0.12, 0.0), (-0.11, 0.08), (0.11, 0.08)], [], dark, (0.04, 0.018))
+        for s in (-1, 1): p.line([(s * 0.02, -0.24), (s * 0.06, -0.34)], feel, 2)
+        p.part(ell(0, -0.04, 0.11, 0.21), shell, lambda d, p: (p.line([(0, 0.08), (0, -0.24)], seam, 2, d), [p.line([(s * 0.05, 0.0), (s * 0.06, -0.18)], C('c0a07a'), 3, d) for s in (-1, 1)]), rim=0.012)
+        p.part(ell(0, 0.14, 0.1, 0.07), shield, rim=0.01)
+        for s in (-1, 1): p.line([(s * 0.03, 0.2), (s * 0.12, 0.36), (s * 0.16, 0.46)], feel, 2)
+make('Fish_Pit_PageLouse', page_cockroach, 0.7)
+
+def archivist_giant_anteater(p, side):
+    # a giant anteater: a long tube of a snout, a shaggy grey body with a black stripe edged white running back from the
+    # chest over the shoulder, a huge bushy flag of a tail, big curled fore-claws it walks on its knuckles over; on its
+    # back, a few fallen books it carries as it would carry its young; stubs
+    grey, stripe, edge, tailc, dark = C('9a948a'), C('1e1c1a'), C('ece8e0'), C('6a645a'), C('3a3630')
+    books = (C('8a2a2a'), C('2a4a6a'), C('6a5a2a'))
+    if side:
+        stubs(p, [(-0.18, 0.14), (0.12, 0.14)], [(-0.12, 0.135), (0.17, 0.135)], dark, (0.035, 0.05))
+        p.part([(-0.24, -0.02), (-0.5, -0.16), (-0.62, -0.02), (-0.5, 0.1), (-0.26, 0.06)], tailc,
+               lambda d, p: [p.line([(-0.3, y), (-0.56, y * 1.6)], C('8a8478'), 2, d) for y in (-0.04, 0.0, 0.04)], rim=0.01)
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.22 - e, 0.12 - e), lambda e: tube([(0.12, -0.02), (0.32, 0.02), (0.5, 0.05)], [0.07 - e, 0.035 - e, 0.016])], grey,
+               None)
+        p.part([(0.17, 0.06), (0.04, -0.03), (-0.14, -0.1), (-0.1, -0.05), (0.05, 0.03), (0.14, 0.1)], edge, rim=0.0)
+        p.part([(0.16, 0.06), (0.04, -0.01), (-0.12, -0.07), (-0.1, -0.05), (0.05, 0.02), (0.14, 0.08)], stripe, rim=0.0)
+        for k, (x, h) in enumerate(((-0.16, 0.08), (-0.08, 0.1), (0.0, 0.07))):
+            p.part([(x - 0.035, -0.1), (x + 0.035, -0.1), (x + 0.035, -0.1 - h), (x - 0.035, -0.1 - h)], books[k], rim=0.006)
+        p.part(ell(0.17, -0.06, 0.02, 0.025), grey, rim=0.006)
+        p.eye(0.22, -0.01, 0.008, C('101010'))
+    else:
+        stubs(p, [(-0.13, -0.14), (0.13, -0.14), (-0.13, 0.1), (0.13, 0.1)], [], dark, (0.05, 0.035))
+        p.part([(-0.02, -0.2), (-0.16, -0.36), (0.0, -0.58), (0.16, -0.36), (0.02, -0.2)], tailc, rim=0.01)
+        merged(p, [lambda e: ell(0, -0.04, 0.12 - e, 0.22 - e), lambda e: tube([(0, 0.14), (0, 0.32), (0, 0.5)], [0.07 - e, 0.035 - e, 0.016])], grey,
+               None)
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.12), (s * 0.11, 0.1), (s * 0.09, -0.08), (s * 0.05, -0.06)], edge, rim=0.0)
+            p.part([(s * 0.065, 0.11), (s * 0.1, 0.1), (s * 0.085, -0.07), (s * 0.06, -0.05)], stripe, rim=0.0)
+        for k, (y, w) in enumerate(((-0.12, 0.06), (-0.04, 0.07), (0.04, 0.05))):
+            p.part([(-w, y - 0.03), (w, y - 0.03), (w, y + 0.03), (-w, y + 0.03)], books[k], rim=0.006)
+        for s in (-1, 1): p.eye(s * 0.035, 0.2, 0.008, C('101010'))
+make('Fish_Pit_Archivist', archivist_giant_anteater, 0.85)
+
+def shelf_book_scorpion(p, side):
+    # a book scorpion (a pseudoscorpion): no tail and no sting; a pear-shaped, banded hind body, a small head-shield, and
+    # two long arms held out in front ending in big pincers, venom in their tips; paper-coloured, the pincers darker; stubs
+    paper, band, arm, claw, dark = C('d8c8a0'), C('a8946c'), C('c0a878'), C('7a5a3a'), C('5a4a30')
+    if side:
+        stubs(p, [(-0.1, 0.07), (0.0, 0.07), (0.08, 0.07)], [(-0.05, 0.065), (0.04, 0.065), (0.12, 0.065)], dark, (0.02, 0.03))
+        p.part(ell(-0.12, 0.0, 0.17, 0.08, 0.05, 50), paper, lambda d, p: [p.line([(x, -0.07), (x + 0.01, 0.07)], band, 3, d) for x in (-0.24, -0.17, -0.1, -0.03)], rim=0.01)
+        p.part(ell(0.08, -0.01, 0.07, 0.06), paper, rim=0.01)
+        p.part(tube([(0.1, -0.02), (0.24, -0.08), (0.36, -0.06)], [0.045, 0.04, 0.035]), arm, rim=0.008)
+        p.part([(0.34, -0.1), (0.48, -0.1), (0.5, -0.07), (0.42, -0.06), (0.48, -0.03), (0.36, -0.02)], claw, rim=0.008)
+        p.dot(0.1, -0.05, 0.008, C('101010'))
+    else:
+        stubs(p, [(-0.1, -0.02), (0.1, -0.02), (-0.11, 0.04), (0.11, 0.04), (-0.1, 0.1), (0.1, 0.1)], [], dark, (0.04, 0.016))
+        p.part(ell(0, -0.16, 0.12, 0.2, 0, 50), paper, lambda d, p: [p.line([(-0.11, y), (0.11, y)], band, 3, d) for y in (-0.06, -0.12, -0.18, -0.24, -0.3)], rim=0.01)
+        p.part(ell(0, 0.08, 0.08, 0.08), paper, rim=0.01)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.06, 0.1), (s * 0.2, 0.2), (s * 0.18, 0.34)], [0.045, 0.04, 0.035]), arm, rim=0.008)
+            p.part([(s * 0.12, 0.32), (s * 0.16, 0.48), (s * 0.2, 0.5), (s * 0.22, 0.42), (s * 0.26, 0.48), (s * 0.25, 0.34)], claw, rim=0.008)
+        for s in (-1, 1): p.dot(s * 0.03, 0.12, 0.008, C('101010'))
+make('Fish_Pit_ShelfMoray', shelf_book_scorpion, 0.7)
+
+def candle_honeyguide(p, side):
+    # a honeyguide: a small plain olive-brown bird with a pale throat, a short stout bill, white in the outer tail, and a
+    # little yellow patch at the shoulder like a candle flame; it eats wax
+    olive, pale, flame, white, bill = C('7a7058'), C('d8d0b8'), C('f0c040'), C('f4f2ec'), C('3a3428')
+    if side:
+        stubs(p, [(0.0, 0.1)], [(0.04, 0.095)], C('5a5448'), (0.016, 0.025))
+        p.part([(-0.12, -0.01), (-0.34, -0.02), (-0.34, 0.04), (-0.12, 0.04)], olive, lambda d, p: p.line([(-0.16, 0.03), (-0.32, 0.03)], white, 4, d), rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.01, 0.15 - e, 0.09 - e, -0.05, 60), lambda e: ell(0.13, -0.05, 0.065 - e, 0.06 - e)], olive,
+               lambda d, p: p.line([(0.1, 0.0), (0.16, -0.02)], pale, 8, d))
+        p.part([(0.02, -0.06), (-0.2, -0.02), (-0.02, 0.03), (0.08, -0.01)], C('6a6048'), rim=0.008)
+        p.part(ell(0.03, -0.04, 0.03, 0.022), flame, rim=0.0)
+        p.part([(0.18, -0.06), (0.24, -0.05), (0.18, -0.035)], bill, rim=0.0)
+        p.eye(0.14, -0.06, 0.009, C('101010'))
+    else:
+        stubs(p, [(-0.04, 0.0), (0.04, 0.0)], [], C('5a5448'), (0.02, 0.02))
+        p.part([(-0.05, -0.14), (-0.06, -0.32), (0.06, -0.32), (0.05, -0.14)], olive, lambda d, p: [p.line([(s * 0.05, -0.16), (s * 0.055, -0.3)], white, 3, d) for s in (-1, 1)], rim=0.008)
+        p.part(ell(0, -0.02, 0.1, 0.15), olive, rim=0.012)
+        for s in (-1, 1): p.part(ell(s * 0.07, 0.04, 0.025, 0.022), flame, rim=0.0)
+        p.part(ell(0, 0.13, 0.06, 0.06), olive, rim=0.01)
+        p.part([(-0.015, 0.18), (0, 0.23), (0.015, 0.18)], bill, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.03, 0.14, 0.008, C('101010'))
+make('Fish_Pit_CandleJelly', candle_honeyguide, 0.7)

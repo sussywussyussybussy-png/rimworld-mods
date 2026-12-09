@@ -321,7 +321,7 @@ namespace OpenSeas
                 case "Fish_Pit_MosaicFish": return i == 0 ? "beak" : "feet";
                 case "Fish_Pit_PlinthOctopus": return i == 0 ? "teeth" : "hands";
                 case "Fish_Pit_Quillfish": return i == 0 ? "nib" : "fins";
-                case "Fish_Pit_ShelfMoray": return i == 0 ? "jaws" : "coils";
+                case "Fish_Pit_ShelfMoray": return i == 0 ? "pincers" : "jaws";
                 case "Fish_Pit_GlassSnail": return i == 0 ? "rasp" : "foot";
                 case "Fish_Pit_Lighteater": return i == 0 ? "mouth" : "fronds";
                 case "Fish_Pit_RustStar": return i == 0 ? "arms" : "mouth";
@@ -394,8 +394,8 @@ namespace OpenSeas
                 case "Fish_Pit_WhiteCell": return i == 0 ? "engulf" : "pseudopod";
                 case "Fish_Pit_Batfish": return i == 0 ? "lips" : "fins";
                 case "Fish_Pit_Sexton": return i == 0 ? "teeth" : "claws";
-                case "Fish_Pit_Archivist": return i == 0 ? "beak" : "flippers";
-                case "Fish_Pit_CandleJelly": return i == 0 ? "threads" : "bell";
+                case "Fish_Pit_Archivist": return i == 0 ? "claws" : "tongue";
+                case "Fish_Pit_CandleJelly": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_Jewelfish": return i == 0 ? "nip" : "fins";
                 case "Fish_Pit_GlassEel": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_Clapper": return i == 0 ? "mouth" : "fins";

@@ -471,7 +471,7 @@ namespace OpenSeas
             { "Fish_Pit_AuroraOrca", new[] { "hunting belugas", "Fish_Pit_Beluga" } },
             { "Fish_Pit_SeaOtter", new[] { "cracking shells", "Fish_Pit_Cowrie", "Fish_Pit_Nautilus" } },     // the pearl starfish is an oystercatcher since redesign 64; the cowrie takes its place
             { "Fish_Pit_SpermWhale", new[] { "hunting squid", "Fish_Pit_Krakenling", "Fish_Pit_HumboldtSquid" } },     // the cloak squid is a bat since redesign 59, the glass squid a springhare since 65; the humboldt squid takes its place
-            { "Fish_Pit_ShelfMoray", new[] { "hunting", "Fish_Pit_PageLouse", "Fish_Pit_Quillfish" } },
+            { "Fish_Pit_ShelfMoray", new[] { "hunting", "Fish_Pit_PageLouse", "Fish_Pit_Quillfish" } },     // a book scorpion since redesign 73, after the page cockroaches
             { "Fish_Pit_SixgillShark", new[] { "hunting", "Fish_Pit_FrostHake", "Fish_Pit_Lumenfish", "Fish_Pit_GhostSole" } },
         };
 

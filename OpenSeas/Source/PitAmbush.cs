@@ -162,7 +162,7 @@ namespace OpenSeas
                 case "Fish_Pit_PlinthOctopus": return "The statue beside " + who + " moves: it was a plinth baboon." + knew;
                 case "Fish_Pit_BobbitWorm": return "The sand at " + who + "'s feet opens: a bobbit worm, its jaws as wide as a door." + knew;
                 case "Fish_Pit_TarCroc": return "A log in the tar beside " + who + " opens its jaws: it was a tar croc." + knew;
-                case "Fish_Pit_ShelfMoray": return "A shelf moray comes out of the books beside " + who + "." + knew;
+                case "Fish_Pit_ShelfMoray": return "A book scorpion comes out of the books beside " + who + "." + knew;
                 case "Fish_Pit_Dragonfish": return "Two red lights in the dark: a dragonfish has been watching " + who + ", and it is coming.";
             }
             return null;

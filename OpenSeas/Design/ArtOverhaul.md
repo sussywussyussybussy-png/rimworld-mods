@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 378 of 627.
+Done: 382 of 627.
 
 ### bonyfish (75)
 
@@ -109,7 +109,7 @@ Done: 378 of 627.
 - [ ] Fish_Pit_GhostNet
 - [ ] Fish_Pit_CrystalJelly
 - [ ] Fish_Pit_WhiteCell
-- [ ] Fish_Pit_CandleJelly
+- [x] Fish_Pit_CandleJelly
 - [ ] Fish_Pit_ImmortalJelly
 - [ ] Fish_Pit_PhantomJelly
 - [ ] Fish_Pit_DriftingEye
@@ -208,7 +208,7 @@ Done: 378 of 627.
 - [ ] Fish_Pit_SeaAngel
 - [ ] Fish_Pit_DustBear
 - [x] Fish_Pit_MarbleCrab
-- [ ] Fish_Pit_PageLouse
+- [x] Fish_Pit_PageLouse
 - [ ] Fish_Pit_BrassCrab
 - [x] Fish_Pit_PulseCrab
 - [x] Fish_Pit_PlinthOctopus
@@ -223,7 +223,7 @@ Done: 378 of 627.
 - [ ] Fish_Pit_TongueBiter
 - [x] Fish_Pit_ToothHermit
 - [x] Fish_Pit_Sexton
-- [ ] Fish_Pit_Archivist
+- [x] Fish_Pit_Archivist
 - [ ] Fish_Pit_PortholeOctopus
 - [ ] Fish_Pit_CrownedCrab
 - [ ] Fish_Pit_GlassStag
@@ -249,7 +249,7 @@ Done: 378 of 627.
 - [ ] Fish_Pit_Bloodworm
 - [ ] Fish_Pit_HelmetEel
 - [x] Fish_Pit_VeinEel
-- [ ] Fish_Pit_ShelfMoray
+- [x] Fish_Pit_ShelfMoray
 - [ ] Fish_Pit_PompeiiWorm
 - [ ] Fish_Pit_BobbitWorm
 - [ ] Fish_Pit_PitchLamprey
