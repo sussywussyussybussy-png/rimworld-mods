@@ -19,6 +19,11 @@
 //    a while, and while it lasts the queen shark finds them hard to tell from the smoke (seen x SmokeSight in PitHunt,
 //    PitApiary.Smoked, the queen shark only). Any queen shark already hunting within SmokeCalm of them when the smoke
 //    goes up is calmed at once and leaves off. ErrorOnce 81224350.
+//  - Polished (round 1093). By day a diver who comes within PolishReach of a propolis snail, once a dive each
+//    (polishedBy), has it creep over them the way it creeps over the hive boxes, and where it has been they shine, the
+//    deep glossy shine of old wood rubbed with propolis and beeswax: OS_PitPolished for a good while (PawnBeauty +1, in
+//    the hediff), so people look at them twice. (The launderette mends clothes and the barber hones blades; this
+//    polishes the diver.) ErrorOnce 81224351.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -35,6 +40,8 @@ namespace OpenSeas
         public const float CombReach = 1.9f;
         public const string SmokeDef = "Fish_Pit_SmokeJelly", SmokedDef = "OS_PitSmoked", SharkDef = "Fish_Pit_QueenShark";
         public const float SmokeReach = 1.9f, SmokeSight = 0.4f, SmokeCalm = 10f;
+        public const string PolishDef = "Fish_Pit_PropolisSnail", PolishedDef = "OS_PitPolished";
+        public const float PolishReach = 1.9f;
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -71,6 +78,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Comb: " + e, 81224349); } catch { } }
                 try { Smoke(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Smoke: " + e, 81224350); } catch { } }
+                try { Polish(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Polish: " + e, 81224351); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SkepDef);
             if (def == null) return;
@@ -137,6 +146,26 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(j.DrawPos, map, "*a puff of smoke*", 4f);
                 Messages.Message("A smoke jelly drifted round " + p.LabelShort + " between the hives of the drowned apiary and wreathed them in its cool grey smoke, the beekeeper's smoke that calms a hive before it is opened. For a while the queen shark will hardly tell " + p.LabelShort + " from the smoke." + (calmed > 0 ? " And the queen shark, which had been hunting close by, breathed it in and went quiet, and left off." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- polished (round 1093)
+        static void Polish(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PolishedDef);
+            if (hd == null) return;
+            List<Pawn> snails = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.polishedBy.Contains(p.thingIDNumber)) continue;
+                if (snails == null) { snails = PitLido.Alive(map, PolishDef); if (snails.Count == 0) return; }
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, PolishReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.polishedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(s.DrawPos, map, "*a deep shine*", 4f);
+                Messages.Message("A propolis snail crept up over " + p.LabelShort + " in the drowned apiary the way it creeps over the hive boxes, slow and thorough, and where it had been " + p.LabelShort + " shone, the deep glossy shine of old wood rubbed with propolis and beeswax. For a good while, people will look at them twice.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

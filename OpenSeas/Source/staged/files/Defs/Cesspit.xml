@@ -23065,6 +23065,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
   <HediffDef>
+    <defName>OS_PitPolished</defName>
+    <label>polished</label>
+    <description>A propolis snail in the drowned apiary crept over this one, and where it had been they shine, the deep glossy shine of old wood rubbed with propolis and beeswax. People look at them twice. It will dull in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.3, 0.18)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PawnBeauty>1</PawnBeauty>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
     <defName>OS_PitSmoked</defName>
     <label>smoked</label>
     <description>A smoke jelly in the drowned apiary wreathed this one in its cool grey smoke, the beekeeper's smoke that calms a hive. The queen shark can hardly tell them from the smoke. It will clear in a while.</description>
