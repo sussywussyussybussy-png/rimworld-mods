@@ -223,6 +223,8 @@ namespace OpenSeas
                 A("Fish_Pit_PillCrab", "Fish_Pit_CarboyJelly", "Fish_Pit_CoughDropSnail"), A("Fish_Pit_LeechSquid", "Fish_Pit_PestleCuttle", "Fish_Pit_PoisonShark")),
             new PitBiome(9, -1, "Tailor", "the drowned tailor's shop", "A tailor's shop, sunk whole: honey-coloured boards dusted with chalk, bolts of cloth stacked to the ceiling in every colour gone grey with the water, tailor's dummies standing about in half-finished suits with the tacking still in, long cutting tables with chalk and shears and a pattern book laid out on them, tape measures hanging from every hook, and at the back a fitting room with a curtain and a three-way mirror. Somewhere a sewing machine runs for a moment, and stops.",
                 A("Fish_Pit_PinCrab", "Fish_Pit_TapeJelly", "Fish_Pit_ThimbleSnail"), A("Fish_Pit_ShearsSquid", "Fish_Pit_ChalkCuttle", "Fish_Pit_NeedleShark")),
+            new PitBiome(9, -1, "Bandstand", "the drowned bandstand", "A park, sunk whole: long dark municipal grass with the mower's stripes still in it, flower beds gone to weed, a park keeper's hut, a little lake with a boathouse, and in the middle a round cast-iron bandstand with a striped roof and a weathervane, rows of folding chairs facing it, and music stands on it with the sheet music still clipped on and lifting in the current. Now and then, from nowhere, the band plays a few bars, and stops, and somebody coughs.",
+                A("Fish_Pit_CornetCrab", "Fish_Pit_SheetMusicJelly", "Fish_Pit_BenchSnail"), A("Fish_Pit_BatonSquid", "Fish_Pit_CymbalCuttle", "Fish_Pit_TubaShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -410,6 +412,7 @@ namespace OpenSeas
             { "Barber", "Fish_Pit_HotTowelWhale" },
             { "Chemist", "Fish_Pit_ApothecaryWhale" },
             { "Tailor", "Fish_Pit_BoltWhale" },
+            { "Bandstand", "Fish_Pit_EuphoniumWhale" },
         };
 
         // The rare visitor of this place, or null.

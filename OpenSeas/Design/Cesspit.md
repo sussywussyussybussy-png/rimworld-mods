@@ -192,11 +192,11 @@ What it means for the build:
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home),
     the drowned tailor's shop (900, built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; 908 the bolt whale unrolling, a length of cloth by every diver and a suit hung up for each;
     finished in 909 with the last suit, cut to a pattern with no name against it, and one of the tailor's dummies for home), and next **the drowned bandstand**
-    (910, out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
+    (910, being built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; still to come: out of the shops at last and into a drowned park: a round cast-iron bandstand with a striped roof and a weathervane, rows of folding
     chairs facing it on grass gone to weed, music stands with their sheet music still clipped on and lifting in the current, a park keeper's hut,
     flower beds, and a little lake with a boathouse; by day cornet crabs with brass bells for shells, a sheet-music jelly ruled with staves, and a
     park-bench snail; by night a baton squid, a cymbal cuttle and the tuba shark, which hunts to the oom-pah; very rarely the euphonium whale.
-    Ideas: a tune a dive from the bandstand, sixteen tunes the band plays that the colony learns one by one, the cymbal clash that stuns the
+    Ideas: sixteen tunes the band plays that the colony learns one by one, the cymbal clash that stuns the
     hunters, the conductor's baton keeping everyone in time, a request slipped to the band, the interval, deckchairs for hire with a ticket, the
     sheet music that a diver can take home and play, the park keeper locking the gates at dusk, finished at 919 with the band's last tune, and a
     music stand or a little bandstand bell for home).
@@ -1059,6 +1059,9 @@ What it means for the build:
 - Next stratum (910): the drowned bandstand, in a drowned park. It has a cast-iron bandstand, folding chairs, music stands and a boathouse on a little lake.
 - Its creatures are cornet crabs, a sheet-music jelly, a park-bench snail, a baton squid, a cymbal cuttle, the tuba shark and, rarely, the euphonium whale.
 - The band plays sixteen tunes. A cymbal clash stuns the hunters. It finishes at 919 with the band's last tune.
+- The cymbal cuttle's crash stuns the hunters. The baton squid keeps everyone in time. You can hear the tuba shark's oom-pah coming. Deckchairs for hire. The interval, with ices.
+- Sheet music to take home. The park keeper locks the gates at dusk. The cornet crabs' fanfare. The euphonium whale's song.
+- The finale at 919: The Last Tune.
 
 ## Done
 
@@ -2882,3 +2885,8 @@ The last suit: once all sixteen suits have been measured, the next time a diver 
 Every hunt ends. Everything they're wearing is mended to full and made one quality better, up to legendary. Everyone gets a two-stage mood boost, and a letter arrives.
 The tailor's dummy (OS_PitHomeDummy, new art) goes home with them. Every morning at 7 everyone awake in its room straightens up in front of it, their most worn garment is mended a little (10%), and they get mood +2.
 After that nothing in the tailor's shop hunts again (PitTailor.Closed). The drowned tailor's shop is finished.
+
+### Round 910, The drowned bandstand
+A new stratum, the drowned bandstand (PitBandstand.cs): a drowned park with long dark grass and a round cast-iron bandstand with a striped roof and music stands (new feature art in three colours).
+Its creatures (new art): cornet crabs, a sheet-music jelly and a park-bench snail by day; a baton squid, a cymbal cuttle and the tuba shark by night; very rarely the euphonium whale.
+A tune: a diver who waits at the bandstand steps, as if making a request, has the band strike up, though there's nobody on the bandstand. It plays one of sixteen tunes, and everyone on the layer gets recreation and mood +3. The colony keeps track of the tunes it has heard.

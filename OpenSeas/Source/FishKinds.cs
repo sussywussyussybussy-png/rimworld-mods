@@ -637,6 +637,13 @@ namespace OpenSeas
                 case "Fish_Pit_ChalkCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A chalk-white, blue-banded cuttle that draws lines across the drowned tailor's floor at night.");
                 case "Fish_Pit_NeedleShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A silver, needle-snouted, red-tipped shark that hunts the drowned tailor's shop at night.");
                 case "Fish_Pit_BoltWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast tweed-brown, herringbone-mottled whale, very rarely among the drowned tailor's shelves.");
+                case "Fish_Pit_CornetCrab": return T(0.2f, 0.5f, 1.0f, 2, 5, false, 0.1f, 2f, FishGrade.Blade, "A brass-shelled crab that hoots like a cornet, among the drowned bandstand's chairs by day.");
+                case "Fish_Pit_SheetMusicJelly": return T(0.05f, 0.3f, 0.6f, 4, 10, false, 0f, 1f, FishGrade.Blade, "A cream jelly ruled like sheet music, on the drowned bandstand's music stands by day.");
+                case "Fish_Pit_BenchSnail": return T(0.2f, 0.5f, 0.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A park-bench-green, slat-banded snail at the drowned park's flower beds by day.");
+                case "Fish_Pit_BatonSquid": return T(0.3f, 0.9f, 1.6f, 1, 3, false, 0.1f, 3f, FishGrade.Harpoon, "A black squid with white baton arms, beating time in the drowned bandstand at night.");
+                case "Fish_Pit_CymbalCuttle": return T(0.3f, 0.8f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A shining gold cymbal of a cuttle that crashes in the drowned bandstand at night.");
+                case "Fish_Pit_TubaShark": return T(1.0f, 1.8f, 2.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A brass shark with a tuba's coil on its flank, that hunts the drowned park at night to an oom-pah.");
+                case "Fish_Pit_EuphoniumWhale": return T(2.4f, 3.6f, 0.8f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast silver-plated, dappled whale, very rarely singing round the drowned bandstand.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

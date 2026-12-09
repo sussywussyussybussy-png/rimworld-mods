@@ -11431,6 +11431,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CornetCrab</defName>
+    <label>cornet crab</label>
+    <description>A small crab with a shell of polished brass, round and bright as the bell of a cornet, that potters about between the folding chairs of the drowned bandstand by day and makes a little hoot when it is trodden near.\n\nFound nowhere but the cesspit. Sweet, with a brassy edge. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CornetCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SheetMusicJelly</defName>
+    <label>sheet-music jelly</label>
+    <description>A pale cream jelly ruled across with fine dark lines like a page of sheet music, with dark little spots on the lines like notes, that drifts about the drowned bandstand by day and settles on the music stands.\n\nFound nowhere but the cesspit. Light, and it goes down in four-four time. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SheetMusicJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BenchSnail</defName>
+    <label>park-bench snail</label>
+    <description>A slow snail with a shell the dark green of a park bench, banded with slats the colour of old varnished wood, that creeps along the edges of the drowned park's flower beds by day and never seems to get anywhere.\n\nFound nowhere but the cesspit. Tender; take your time over it. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BenchSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BatonSquid</defName>
+    <label>baton squid</label>
+    <description>A black squid with two long white arms held out in front like a conductor's batons, that comes out at night in the drowned bandstand and beats time on the water to a band that nobody else can hear.\n\nFound nowhere but the cesspit. Firm; keep strict time cooking it. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BatonSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CymbalCuttle</defName>
+    <label>cymbal cuttle</label>
+    <description>A gold cuttlefish, flat and shining like a cymbal, banded with darker gold, that comes out at night in the drowned bandstand and sometimes claps its fins together with a crash.\n\nFound nowhere but the cesspit. Clean and firm, with a ring to it. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CymbalCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TubaShark</defName>
+    <label>tuba shark</label>
+    <description>A big brass-coloured shark with a pale belly and dark-tipped fins, with a coil of darker tubing whorled on its flank like a tuba's, that hunts the drowned park at night to a slow oom-pah, oom-pah that it makes itself.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned bandstand, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TubaShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EuphoniumWhale</defName>
+    <label>euphonium whale</label>
+    <description>A vast silver-plated whale, pale-bellied and dappled with soft light like a polished euphonium, very rarely in the drowned park, which sings round the bandstand in a voice so low and warm that everyone who hears it sits down.\n\nFound nowhere but the cesspit. Tender and mellow. Found nowhere but the drowned bandstand, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EuphoniumWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -19518,4 +19602,56 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 910: the drowned bandstand (PitBandstand) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bandstand</defName>
+    <label>drowned bandstand</label>
+    <description>A round cast-iron bandstand on a stone base with steps up to it, slender iron columns, a striped roof with a scalloped valance and a little gilt weathervane, and inside it music stands with the sheet music still clipped on, lifting in the current.\n\nA diver who stands at the steps and waits, as if making a request, has the band strike up, though there is nobody on the bandstand; and everyone in the park hears it. A different tune for every request; the colony remembers every one it has heard.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bandstand</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ATune</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the band played</label>
+        <description>The band on a drowned bandstand played a tune for us, though there was nobody on the bandstand. I can still hum it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Bandstand</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitParkLawn</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Bandstand</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Bandstand</defName>
+    <label>the drowned bandstand</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>10</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Bandstand</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>

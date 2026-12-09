@@ -210,6 +210,8 @@ namespace OpenSeas
         public List<int> weighed = new List<int>();                             // round 896: divers a pill crab has brought a fortune card, this dive
         public List<int> draught = new List<int>();                             // round 897: divers served a sleeping draught at the night bell, this dive
         public bool carboyDusk;                                                 // round 898: the carboys' light has lain across the floor at dusk, this dive
+        public Dictionary<int, int> requestNear = new Dictionary<int, int>();   // round 910: diver -> looks at the bandstand
+        public List<int> requestedBy = new List<int>();                         // divers who have had a tune played, this dive
         public Dictionary<int, int> fittingNear = new Dictionary<int, int>();   // round 900: diver -> looks at a cutting table
         public List<int> fittedFor = new List<int>();                           // divers given a fitting, this dive
         public List<int> chalkUsed = new List<int>();                           // round 901: chalk cuttles that have drawn a line, this dive
@@ -693,6 +695,10 @@ namespace OpenSeas
             if (turnNear == null) turnNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref turned, "osTurned", LookMode.Value);
             if (turned == null) turned = new List<int>();
+            Scribe_Collections.Look(ref requestNear, "osRequestNear", LookMode.Value, LookMode.Value);
+            if (requestNear == null) requestNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref requestedBy, "osRequestedBy", LookMode.Value);
+            if (requestedBy == null) requestedBy = new List<int>();
             Scribe_Collections.Look(ref fittingNear, "osFittingNear", LookMode.Value, LookMode.Value);
             if (fittingNear == null) fittingNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref fittedFor, "osFittedFor", LookMode.Value);
