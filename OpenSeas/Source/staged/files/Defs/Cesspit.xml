@@ -10870,7 +10870,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SepiaSnail</defName>
     <label>sepia snail</label>
-    <description>A snail in every shade of brown, faded at the edges like an old photograph, that creeps along the drowned photographer's studio's frames by day and leaves everything it passes over a little browner and a little older.\n\nFound nowhere but the cesspit. Mellow and dark; tastes of the past. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <description>A snail in every shade of brown, faded at the edges like an old photograph, that creeps along the drowned photographer's studio's frames by day and leaves everything it passes over a little browner and a little older. Let it creep over your clothes and the plainest thing you wear comes out vintage: worn, and a step finer.\n\nFound nowhere but the cesspit. Mellow and dark; tastes of the past. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaSnail</texPath>
     </graphicData>
@@ -17497,6 +17497,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>in the photograph with me</label>
         <baseOpinionOffset>5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Vintage</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>vintage</label>
+        <description>A snail crept over my clothes in the drowned studio and they came out faded, brown and cream, like something out of an old photograph. They look better. Everything looks better old.</description>
+        <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

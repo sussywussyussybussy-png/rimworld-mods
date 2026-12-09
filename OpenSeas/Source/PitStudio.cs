@@ -35,6 +35,10 @@
 //    flash's message says so when one heard it. Since the jellies are day life and the sharks night life and they only
 //    meet in the changeover hours, a camera's flash counts too: a diver who sits for a portrait at night sets off the
 //    afterglow (shutterUntil), and the shutter sharks come looking.
+//  - VINTAGE (round 846). By day a sepia snail that comes within SnailReach of a diver, once a dive each (sepiaFaded),
+//    creeps over the plainest thing they are wearing that has a quality (the lowest quality, Legendary excepted) and
+//    fades it to sepia: it is a step finer (quality +1), as old things are, and older (VintageWear of its hit points
+//    gone). OS_PitThought_Vintage (+1). A diver wearing nothing it can fade is only crept over.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -61,6 +65,8 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_ShutterShark";
         public const int ShutterTicks = 1500;
         public const float ShutterSight = 2f;
+        public const string SnailDef = "Fish_Pit_SepiaSnail";
+        public const float SnailReach = 1.5f, VintageWear = 0.15f;
 
         // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
         public static readonly string[] Portraits =
@@ -97,6 +103,7 @@ namespace OpenSeas
             Darkroom(map, mem);
             Sepia(map, mem);
             if (!mem.groupTaken) Group(map, mem);
+            Vintage(map, mem);
             List<Thing> cameras = map.listerThings.ThingsOfDef(def);
             if (cameras.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -273,6 +280,40 @@ namespace OpenSeas
                 MoteMaker.ThrowText(crabs[c].DrawPos, map, "*nobody move*", 5f);
                 Messages.Message("A tripod crab in the drowned studio braced its long legs and went very still, and somehow " + string.Join(", ", names.ToArray()) + " were all standing round it, and somehow they knew to go still too, and they held it, a long time, the way people used to have to, nobody breathing, until something far off said, there. Each of them found a photograph in their pack afterwards, all of them together, standing very straight, not smiling, in a studio none of them would ever have chosen. They look like a family.", new LookTargets(divers[0]), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- vintage (round 846)
+        static void Vintage(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.apparel == null || mem.sepiaFaded.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, SnailReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.sepiaFaded.Add(p.thingIDNumber);
+                Apparel plain = null;
+                CompQuality pq = null;
+                foreach (Apparel a in p.apparel.WornApparel)
+                {
+                    CompQuality q = a.TryGetComp<CompQuality>();
+                    if (q == null || q.Quality >= QualityCategory.Legendary) continue;
+                    if (pq == null || q.Quality < pq.Quality) { plain = a; pq = q; }
+                }
+                MoteMaker.ThrowText(s.DrawPos, map, "*fading*", 3f);
+                if (plain == null)
+                {
+                    Messages.Message("A sepia snail crept slowly over " + p.LabelShort + " in the drowned studio, and everything it passed over went a little brown, a little faded, and then, when it had gone, came back.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                pq.SetQuality(pq.Quality + 1, ArtGenerationContext.Colony);
+                if (plain.def.useHitPoints) plain.HitPoints = Math.Max(1, plain.HitPoints - (int)(plain.MaxHitPoints * VintageWear));
+                PitThoughts.Give(p, "OS_PitThought_Vintage");
+                Messages.Message("A sepia snail crept slowly over " + p.LabelShort + "'s " + plain.def.label + " in the drowned studio, and where it went the colour went brown and cream and soft, like something in an old photograph, and when it had gone it stayed that way: older, a little worn, and somehow finer than it was (" + pq.Quality.GetLabel() + " now). Vintage.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
