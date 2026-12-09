@@ -48,6 +48,15 @@
 //    a slate down and does a job (a slate each into slatesDone; smithedBy; SmithJoy and OS_PitThought_Smithed). Every
 //    hot shoe comes off (OS_PitHotShod), and every farrier shark on the layer comes out of its hunt to stand and shoe
 //    the whale instead, the work it was made for. One message. ErrorOnce 81224317.
+//  - The last job (round 1059, the finale). When every slate is done (PitLog.slatesDone reaches Slates.Length), the next
+//    time divers are on the layer the last slate, chalked up on the night the water came, has been done in the night by
+//    nobody: a horseshoe on the anvil, still warm, with the colony's name punched round it where the nail holes are, and
+//    the slate wiped. Every hunter on the layer recovers, every diver there has their recreation filled and is
+//    remembered (PitLog.smithyCrew), every colonist has OS_PitThought_LastSlate (+6 there, +3 at home), and a letter tells
+//    it. The horseshoe is given to one of them, minified, as OS_PitHomeHorseshoe (Building_PitHomeHorseshoe: every
+//    morning at DoorHour, the hour the smithy door opened, everyone awake in its room has OS_PitThought_Horseshoe, +3 for
+//    the smithy's crew and +2 for the rest). Then the smithy is closed (PitLog.smithyClosed; Closed, a hush in PitHunt).
+//    ErrorOnce 81224318.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -57,6 +66,7 @@ namespace OpenSeas
 {
     public static class PitSmithy
     {
+        public const string HomeDef = "OS_PitHomeHorseshoe";
         public const string Key = "Smithy", AnvilDef = "OS_PitFeature_Anvil", Floor = "OS_PitSmithyCobbles", WhaleDef = "Fish_Pit_ShireWhale";
         public const float WhaleReach = 6f;
         public const float Reach = 2.5f, SmithJoy = 0.15f;
@@ -107,6 +117,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.smithyClosed && fin.slatesDone.Count >= Slates.Length) { LastJob(map, fin); return; }
             if (!mem.shireSeen)
             {
                 try { Shire(map, mem); }
@@ -256,6 +268,51 @@ namespace OpenSeas
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        // ---------------------------------------------------------------- the last job (round 1059, the finale)
+        static void LastJob(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.smithyClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.LastJob: " + e, 81224318); } catch { } }
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there)
+            {
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+                names.Add(p.LabelShort);
+                if (!log.smithyCrew.Contains(p.LabelShort)) log.smithyCrew.Add(p.LabelShort);
+            }
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastSlate", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*one last ring*", 6f);
+            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 1) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier shark lay along the cold forge and did not hunt anyone. The tongs eels lay still on the rack. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.smithyClosed;
+        }
 
         // ---------------------------------------------------------------- the shire whale (round 1058)
         static void Shire(Map map, PitMapMemory mem)
@@ -471,6 +528,52 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- the horseshoe, at home (round 1059)
+    public class Building_PitHomeHorseshoe : Building
+    {
+        public const int DoorHour = 6;
+        int lastDay = -1, mornings;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomeHorseshoeDay", -1);
+            Scribe_Values.Look(ref mornings, "osHomeHorseshoeMornings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != DoorHour) return;
+                lastDay = day;
+                mornings++;
+                MoteMaker.ThrowText(DrawPos, Map, "*catches the light*", 4f);
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                PitLog log = PitLog.Get;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.GetRoom() != room) continue;
+                    bool crew = log != null && log.smithyCrew.Contains(p.LabelShort);
+                    PitThoughts.Give(p, "OS_PitThought_Horseshoe", crew ? 1 : 0);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the smithy's horseshoe: " + e, 81224318); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string mine = "Mornings it has caught the light: " + mornings + (log != null ? "\nThe smithy's crew: " + log.smithyCrew.Count : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -22170,6 +22170,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1059: the smithy's horseshoe, given at the last job (PitSmithy, Building_PitHomeHorseshoe); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomeHorseshoe</defName>
+    <label>smithy horseshoe</label>
+    <description>A new black iron horseshoe, with the colony's name punched round it in little letters between the nail holes: the last job on the slates of the drowned smithy, chalked up on the night the water came and done in the night by nobody, found still warm on the anvil on the day the smithy went quiet for good.\n\nHung the right way up so the luck does not run out, it catches the light every morning at the hour the smithy door opened, and whoever is about in its room is the better for it, the more so if they were there for the last job.</description>
+    <thingClass>OpenSeas.Building_PitHomeHorseshoe</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomeHorseshoe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>5</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>600</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastSlate</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last slate</label>
+        <description>They say the last job on the slates in the drowned smithy was done in the night by nobody, a horseshoe with our name on it, and the anvil rang one last time. The shoe is here now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last slate</label>
+        <description>The last slate, chalked up on the night the water came, had been done in the night, and there was a horseshoe on the anvil still warm, with our name punched round it. The anvil rang one last long note. Every job done.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Horseshoe</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the smithy horseshoe</label>
+        <description>The horseshoe from the drowned smithy caught the light this morning, hung the right way up so the luck stays in.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the smithy horseshoe</label>
+        <description>The horseshoe from the drowned smithy caught the light this morning, at the hour the smithy opened. I was there for the last job, when it was still warm on the anvil.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1049: the pottery's handprint jug, given at the last firing (PitPottery, Building_PitHomeHandprintJug); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeHandprintJug</defName>
