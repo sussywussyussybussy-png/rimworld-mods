@@ -11278,7 +11278,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CarboyJelly</defName>
     <label>carboy jelly</label>
-    <description>A round jelly glowing green right through, like the coloured water in a chemist's carboy with the sun behind it, that hangs in the drowned chemist's shop's window by day and throws green light across the floor.\n\nFound nowhere but the cesspit. Light, and faintly minty. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <description>A round jelly glowing green right through, like the coloured water in a chemist's carboy with the sun behind it, that hangs in the drowned chemist's shop's window by day and throws green light across the floor. A diver it shines through stays faintly green till the next day, and is hard to tell from a pool of the light.\n\nFound nowhere but the cesspit. Light, and faintly minty. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CarboyJelly</texPath>
     </graphicData>

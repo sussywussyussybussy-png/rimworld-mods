@@ -188,7 +188,7 @@ What it means for the build:
     finished in 879 with the last flavour, from a seventeenth tub with no card, and the parlour's soda fountain for home),
     the drowned barber's shop (880, built, `PitBarber.cs`; 880 a haircut in a style nobody asks for by name, which really is a new style; 881 the cut-throat shark seen coming in the mirrors; 882 the strop squid strops a diver's blade; 883 lathered by a lather crab, too slippery to catch; 884 the hot-towel whale, which sends the hunters to sleep; 885 the quiff cuttle combs a fresh haircut into a quiff; 886 a moustache waxed to points; 887 a pole jelly takes a hunter up the pole for ever; 888 "Next!", a second cut from the back;
     finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home), and next **the drowned chemist's shop**
-    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
+    (890, being built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; still to come: a dark wooden shop with drawers to the ceiling, each with a little porcelain label, carboys of coloured
     water in the window, green and red and blue, that still throw coloured light across the floor, a brass weighing machine you stand on, and a
     dispensing counter with a bell, and behind it the pestle and mortar, and rows of jars of things nobody can name;
     by day pill crabs, a carboy jelly glowing green, and a cough-drop snail; by night a leech squid, a pestle cuttle and the poison shark, which
@@ -1024,6 +1024,7 @@ What it means for the build:
 - The weighing machine that tells a diver's weight and their fortune. The carboys' coloured light, which hides a diver in a pool of colour. The pestle cuttle grinding a hunter's teeth down. The cough-drop snail clearing a diver's head. The apothecary whale, which finds the right drawer. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
 - The weighing machine that tells a diver's weight and their fortune. The carboys' coloured light, which hides a diver in a pool of colour. The cough-drop snail clearing a diver's head. The pill crab. The apothecary whale, which finds the right drawer. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
 - The weighing machine that tells a diver's weight and their fortune. The carboys' coloured light, which hides a diver in a pool of colour. The pill crab. The apothecary whale, which finds the right drawer for a diver's own complaint. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
+- The weighing machine that tells a diver's weight and their fortune. The pill crab, which brings a diver the right pill. The apothecary whale, which finds the right drawer for a diver's own complaint. A finale at 899 when every remedy has been given, with a carboy of coloured water for home.
 
 ## Done
 
@@ -2785,3 +2786,6 @@ A hunter that comes within three cells of a pestle cuttle while a diver is nearb
 
 ### Round 893, A clear head
 By day, a diver with a bad memory on their mind who comes within one and a half cells of a cough-drop snail breathes in the menthol, and their head clears, once a dive. The worst bad mood memory they have (not one about another person) is gone, and they get a +1 mood thought. A diver with nothing on their mind is left alone and can come back later. The snail's description now mentions it.
+
+### Round 894, In a pool of colour
+By day, a diver who comes within two cells of a carboy jelly is lit right through with its green and stays faintly green until the next day, once a dive. To the poison shark, which hunts by the carboys' coloured light, they look like one more pool of it on the floor, so hunters see them only half as far. The jelly's description now mentions it.

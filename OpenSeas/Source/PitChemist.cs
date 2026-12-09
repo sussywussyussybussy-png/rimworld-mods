@@ -20,6 +20,10 @@
 //  - A CLEAR HEAD (round 893). By day a diver with a bad memory on their mind who comes within DropReach of a cough-drop
 //    snail, once a dive (cleared), breathes the menthol off it and their head clears: the worst bad mood memory they
 //    have (not a social one) is gone, and OS_PitThought_ClearHead (+1). A diver with nothing on their mind may come back.
+//  - IN A POOL OF COLOUR (round 894). By day a diver who comes within TintReach of a carboy jelly, once a dive (tinted),
+//    is lit right through with its green and keeps the colour for TintTicks (tintedUntil): they look, to anything
+//    hunting by the carboys' coloured light, like one more pool of it on the floor, and are seen only TintSight as far
+//    (PitChemist.Tinted, per pair, in PitHunt's seen).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,6 +44,9 @@ namespace OpenSeas
         public const float PestleReach = 3f, PestleWatch = 12f;
         public const string SnailDef = "Fish_Pit_CoughDropSnail";
         public const float DropReach = 1.5f;
+        public const string JellyDef = "Fish_Pit_CarboyJelly";
+        public const float TintReach = 2f, TintSight = 0.5f;
+        public const int TintTicks = 30000;
 
         // "name|what it is for": sixteen remedies for things nobody has ever had.
         public static readonly string[] Remedies =
@@ -73,6 +80,7 @@ namespace OpenSeas
             Leech(map, mem);
             GroundDown(map, mem);
             ClearHead(map, mem);
+            Tint(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -90,6 +98,35 @@ namespace OpenSeas
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
             }
+        }
+
+        // ---------------------------------------------------------------- in a pool of colour (round 894)
+        static void Tint(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.tinted.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, TintReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.tinted.Add(p.thingIDNumber);
+                mem.tintedUntil[p.thingIDNumber] = Find.TickManager.TicksGame + TintTicks;
+                MoteMaker.ThrowText(p.DrawPos, map, "*green*", 4f);
+                Messages.Message("A carboy jelly drifted down through the drowned chemist's shop and hung for a moment right in front of " + p.LabelShort + ", and its green light went straight through them, as it goes through the water in the carboys, and stayed there. They are green now, faintly, all over, like a pool of the carboys' light on the floor, and will be until tomorrow. Anything that hunts by that light will take them for one more pool of it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Tinted(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.tintedUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- a clear head (round 893)
