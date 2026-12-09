@@ -23064,6 +23064,32 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1090: the drowned apiary (PitApiary) -->
+  <HediffDef>
+    <defName>OS_PitStungAllOver</defName>
+    <label>stung all over</label>
+    <description>The queen shark in the drowned apiary came alongside this one with the whole hive behind it, and they were stung all over, hands and face and neck. Sore and swollen, eyes half shut. It will go down.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.45, 0.35)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.15</painOffset>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
   <ThoughtDef>
     <defName>OS_PitThought_GatheredIn</defName>
     <durationDays>1</durationDays>

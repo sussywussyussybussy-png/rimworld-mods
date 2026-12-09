@@ -35,6 +35,11 @@
 //    brought in and set down round them, ready to carry. OS_PitThought_GatheredIn (+1). Nothing lying about, nothing
 //    gathered, and the diver can come back. (The hall's sexton crabs carry the carcasses off to a heap; this brings the
 //    loose things to the diver.) ErrorOnce 81224353.
+//  - Stung all over (round 1096), the apiary's danger. The queen shark, when it is hunting and not stunned, comes up
+//    alongside the nearest diver within StingReach and the whole hive comes with it, and they are stung all over:
+//    OS_PitStungAllOver for a while (sore and swollen: pain, and sight a little down), and it does not come back to
+//    them for StingCool ticks (stungAt, per shark). A diver smoked by a smoke jelly (OS_PitSmoked, round 1092) is spared:
+//    smoked bees do not sting. ErrorOnce 81224354.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -58,6 +63,9 @@ namespace OpenSeas
         public const string GatherDef = "Fish_Pit_SwarmCuttle";
         public const float GatherReach = 1.9f, GatherRange = 10f;
         public const int GatherMax = 12;
+        public const string StungDef = "OS_PitStungAllOver";
+        public const float StingReach = 2.5f;
+        public const int StingCool = 3000;
 
         // "whose it was|what it was put by for"
         public static readonly string[] Jars = {
@@ -104,6 +112,8 @@ namespace OpenSeas
                 try { Gather(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Gather: " + e, 81224353); } catch { } }
             }
+            try { Sting(map, mem); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.Sting: " + e, 81224354); } catch { } }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SkepDef);
             if (def == null) return;
             List<Thing> skeps = map.listerThings.ThingsOfDef(def);
@@ -250,6 +260,47 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_GatheredIn");
                 MoteMaker.ThrowText(c.DrawPos, map, "*gathered in*", 4f);
                 Messages.Message("A swarm cuttle hanging in the lime trees of the drowned apiary stirred as " + p.LabelShort + " came under it, and everything lying loose round about came in to it the way a swarm gathers in at dusk, and settled round " + p.LabelShort + "'s feet, ready to carry (" + moved + (moved == 1 ? " thing" : " things") + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- stung all over (round 1096, the queen shark's danger)
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
+
+        static void Sting(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef stung = DefDatabase<HediffDef>.GetNamedSilentFail(StungDef);
+            if (stung == null) return;
+            HediffDef smoked = DefDatabase<HediffDef>.GetNamedSilentFail(SmokedDef);
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.stungAt.TryGetValue(s.thingIDNumber, out at) && now - at < StingCool) continue;
+                Pawn d = null; float best = StingReach * StingReach + 0.01f;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || p.health == null) continue;
+                    float dd = p.Position.DistanceToSquared(s.Position);
+                    if (dd <= best) { best = dd; d = p; }
+                }
+                if (d == null) continue;
+                mem.stungAt[s.thingIDNumber] = now;
+                if (smoked != null && d.health.hediffSet.HasHediff(smoked))
+                {
+                    MoteMaker.ThrowText(d.DrawPos, map, "*smoked bees do not sting*", 4f);
+                    Messages.Message("The queen shark came up alongside " + d.LabelShort + " in the drowned apiary with the whole hive humming behind it, and the hive smelled the smoke on them and went quiet, and not one of them stung: " + d.LabelShort + " was smoked by a smoke jelly, and smoked bees do not sting. The queen shark turned away.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                Hediff old = d.health.hediffSet.GetFirstHediffOfDef(stung);
+                if (old != null) d.health.RemoveHediff(old);
+                d.health.AddHediff(stung);
+                MoteMaker.ThrowText(d.DrawPos, map, "*stung all over*", 4f);
+                Messages.Message("The queen shark came up alongside " + d.LabelShort + " in the drowned apiary, and the whole hive came with it, roaring, and " + d.LabelShort + " was stung all over before they could get away, hands and face and neck. They are sore and swollen, and their eyes half shut. (A diver smoked by a smoke jelly would not have been stung.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 
