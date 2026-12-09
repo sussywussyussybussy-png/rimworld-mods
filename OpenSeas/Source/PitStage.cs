@@ -449,7 +449,7 @@ namespace OpenSeas
             return dead.Count == 0 ? null : dead[Rand.Range(0, dead.Count)];
         }
 
-        public const string DivaDef = "Fish_Pit_Diva";
+        public const string DivaDef = "Fish_Pit_Diva";   // the diva indri (redesign 91; was a great pale singing whale)
 
         // the diva, alive on the layer, or null (round 652)
         static FishPawn Diva(Map map)

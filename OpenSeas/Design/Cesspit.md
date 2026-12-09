@@ -5131,3 +5131,10 @@ round slow sunfish after the mola (the snowball sunfish, the egg mother). Same d
 - The tusk whale was a second mottled grey narwhal after the astronomer. It is the frost muskrat: a stocky brown
   water rat whose family lives under the ice grotto's roof and comes up by day to breathe at the air in the cracks;
   still Alarm (one is hurt and the rest are gone under the ice), and its fur is worth a great deal (teeth, claws).
+
+## Redesign 91: the diva indri
+
+- The diva was a second great pale whale with long white flippers that sings, like the mourning whale. She is the
+  diva indri: the biggest lemur, black and white with a teddy-bear face and green eyes, who very rarely climbs onto
+  the drowned theatre's stage, holds out her long arms and sings the wailing song indris sing in duets. The duet
+  (PitStage) works as before: a diver who bows while she is there sings with her (hands, teeth).

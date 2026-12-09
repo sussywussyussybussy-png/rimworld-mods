@@ -15044,3 +15044,81 @@ def aurora_orca(p, side):
     else:
         for s in (-1, 1): p.part(ell(*(M(0.8, s * 0.7) + (0.04, 0.1))), green, rim=0.02)
 make('Fish_Pit_AuroraOrca', aurora_orca, 0.42)
+
+# ------------------------------------------------------------------ art overhaul, art-only round 17 (9 Dec): the last whales; one remade (redesign 91)
+def sperm_whale(p, side):
+    # a sperm whale: a wrinkled grey whale whose head is a great square battering ram a third of its length, a narrow
+    # lower jaw beneath it lined with teeth, a low hump for a back fin, scarred all over with round sucker marks
+    skin, scar, tooth = C('5a5a60'), C('a8a8b0'), C('f4f0e4')
+    def deco(d, p, M):
+        for (t, v) in ((0.82, -0.4), (0.74, 0.1), (0.88, 0.3), (0.6, -0.6), (0.68, 0.4), (0.92, -0.2)): p.part(ell(*(M(t, v) + (0.022, 0.022))), scar, ol=False, rim=0.0)
+        for k in range(6): p.line([M(0.1 + k * 0.06, -0.3), M(0.1 + k * 0.06, 0.3)], dim(skin, 0.15), 2, d)
+    M = _whale(p, side, skin, None, L=0.64, D=0.15, peak=0.86, fluke=1.0, flipper=0.6, dorsal=0.05, dorsal_t=0.34, mouth=0.0, deco=deco,
+               top_deco=lambda d, p, M: [p.part(ell(*(M(t, v) + (0.02, 0.02))), scar, ol=False, rim=0.0) for (t, v) in ((0.8, -0.4), (0.86, 0.4), (0.7, 0.1))])
+    if side:
+        x0, y0 = M(1.0, 0.0)[0], M(0.9, 1.0)[1]
+        p.part([(x0 - 0.4, y0 - 0.02), (x0 - 0.06, y0 - 0.02), (x0 - 0.08, y0 + 0.02), (x0 - 0.4, y0 + 0.02)], C('d8d8dc'), rim=0.02)
+        for k in range(6): x = x0 - 0.36 + k * 0.05; p.part([(x, y0 - 0.02), (x + 0.012, y0 - 0.05), (x + 0.024, y0 - 0.02)], tooth, ol=False, rim=0.0)
+make('Fish_Pit_SpermWhale', sperm_whale, 0.38)
+
+def bowhead(p, side):
+    # a bowhead whale: a great round black whale with no back fin at all, a white chin, and a huge head arched like a
+    # bow, its mouth a long curve, the skull it breaks ice with from below
+    black, white = C('1e2026'), C('eceef0')
+    M = _whale(p, side, black, None, L=0.64, D=0.19, peak=0.6, fluke=1.1, flipper=0.7, mouth=0.0)
+    if side:
+        p.part(ell(*(M(0.9, 0.75) + (0.09, 0.035, -0.25))), white, rim=0.02)
+        p.line(path(lambda u: (M(0.7 + 0.3 * u, 0)[0], M(0.7, 0)[1] - 0.06 * math.sin(u * math.pi) + 0.02 * u), 12), C('5a5e68'), 3)
+        x, y = M(0.72, 0.15); p.dot(x, y, 0.014, C('8a8e98'))
+make('Fish_Pit_Bowhead', bowhead, 0.38)
+
+def ghost_whale(p, side):
+    # a ghost whale: a pale cold whale you can see through, faint blue-white, with the shape of its own bones showing
+    # inside it, as large as the whale fall it circles
+    ghost, bone = C('c8dcec'), C('f4f8fc')
+    def bones(d, p, M):
+        p.line([M(0.1, 0.0), M(0.95, 0.0)], bone, 4, d)
+        for k in range(8): t = 0.4 + k * 0.05; p.line([M(t, -0.1), M(t - 0.03, 0.7)], bone, 2, d)
+        p.part(ell(*(M(0.92, 0.0) + (0.08, 0.05))), bone, ol=False, rim=0.0)
+    def tbones(d, p, M):
+        p.line([M(0.1, 0.0), M(0.95, 0.0)], bone, 4, d)
+        for k in range(8):
+            t = 0.4 + k * 0.05
+            for s in (-1, 1): p.line([M(t, 0.0), M(t - 0.03, s * 0.8)], bone, 2, d)
+    _whale(p, side, ghost, None, L=0.66, D=0.15, dorsal=0.05, dorsal_t=0.3, flipper=1.2, mouth=0.2, deco=bones, top_deco=tbones, eye_col=C('5a7a9a'))
+make('Fish_Pit_GhostWhale', ghost_whale, 0.36)
+
+def blue_whale(p, side):
+    # a blue whale: the biggest thing that ever lived, long and slender, blue-grey mottled pale, a broad flat head, a
+    # tiny back fin far back, and pleated grooves down its throat that swell as it gulps
+    blue, mot, groove = C('5a7088'), C('8aa0b4'), C('c8d4dc')
+    def deco(d, p, M):
+        _rnd_dots(p, d, M, 30, 13, 0.012, 0.024, mot, 0.1, 0.9, 0.9)
+        for k in range(6): p.line([M(0.96, 0.4 + k * 0.1), M(0.6, 0.5 + k * 0.08)], groove, 2, d)
+    _whale(p, side, blue, None, L=0.72, D=0.12, peak=0.66, dorsal=0.04, dorsal_t=0.22, flipper=0.9, mouth=0.3, deco=deco,
+           top_deco=lambda d, p, M: _rnd_dots(p, d, M, 30, 13, 0.012, 0.024, mot, 0.1, 0.9, 0.9))
+make('Fish_Pit_BlueWhale', blue_whale, 0.36)
+
+def diva_indri(p, side):
+    # a diva indri (redesign 91; was the diva, a whale): the biggest lemur, black and white like a dress for the opera,
+    # a round teddy-bear face with tufted ears and great green eyes, long arms held out to sing, stub legs, hardly a tail
+    black, white, green, face = C('1e1e22'), C('f0eee8'), C('8ae07a'), C('2a2a2e')
+    if side:
+        stubs(p, [(-0.06, 0.3)], [(0.02, 0.29)], black, (0.05, 0.05))
+        p.part(ell(-0.02, 0.06, 0.14, 0.24), black, lambda d, p: p.part(ell(0.02, 0.1, 0.08, 0.16), white, ol=False, rim=0.0), rim=0.03)
+        p.part(tube([(0.04, -0.08), (0.22, -0.16), (0.36, -0.26)], [0.04, 0.035, 0.03]), white, ol=False, rim=0.0)
+        p.part(ell(0.38, -0.28, 0.035, 0.03), black, rim=0.02)
+        p.part(ell(0.04, -0.24, 0.1, 0.09), black, lambda d, p: p.part(ell(0.08, -0.22, 0.06, 0.06), face, ol=False, rim=0.0), rim=0.03)
+        for (x, y) in ((-0.02, -0.33), (0.04, -0.34)): p.part(ell(x, y, 0.03, 0.03), black, rim=0.02)
+        p.dot(0.1, -0.25, 0.022, green, ol=OL); p.dot(0.11, -0.25, 0.01, C('101010'))
+        p.part(ell(0.14, -0.2, 0.025, 0.018), black, rim=0.02)
+        for k in range(3): p.line([(0.2 + k * 0.05, -0.34 - k * 0.04), (0.24 + k * 0.05, -0.38 - k * 0.04)], C('f8e8a8'), 3)
+    else:
+        stubs(p, [(sx * 0.1, -0.2) for sx in (-1, 1)], [], black, (0.05, 0.05))
+        for s in (-1, 1):
+            p.part(tube([(s * 0.1, 0.06), (s * 0.28, 0.14), (s * 0.44, 0.2)], [0.04, 0.035, 0.03]), white, ol=False, rim=0.0)
+            p.part(ell(s * 0.46, 0.21, 0.035, 0.03), black, rim=0.02)
+        p.part(ell(0, 0.0, 0.15, 0.22), black, lambda d, p: p.part(ell(0, -0.02, 0.1, 0.14), white, ol=False, rim=0.0), rim=0.03)
+        p.part(ell(0, 0.26, 0.1, 0.09), black, lambda d, p: p.part(ell(0, 0.28, 0.07, 0.06), face, ol=False, rim=0.0), rim=0.03)
+        for s in (-1, 1): p.part(ell(s * 0.09, 0.2, 0.03, 0.03), black, rim=0.02); p.dot(s * 0.04, 0.3, 0.02, green, ol=OL)
+make('Fish_Pit_Diva', diva_indri)

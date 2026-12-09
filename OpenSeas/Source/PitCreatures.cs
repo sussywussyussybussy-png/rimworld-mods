@@ -506,7 +506,7 @@ namespace OpenSeas
                 case "Fish_Pit_GhostLightJelly": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_Understudy": return i == 0 ? "fangs" : "claws";
                 case "Fish_Pit_FootlightSnail": return i == 0 ? "mandibles" : "lantern";
-                case "Fish_Pit_Diva": return i == 0 ? "jaws" : "flukes";
+                case "Fish_Pit_Diva": return i == 0 ? "hands" : "teeth";
                 case "Fish_Pit_Cogfish": return i == 0 ? "radula" : "shell";
                 case "Fish_Pit_TickCrab": return i == 0 ? "mouthparts" : "shell";
                 case "Fish_Pit_PendulumRay": return i == 0 ? "arms" : "stalk";

@@ -460,7 +460,7 @@ namespace OpenSeas
             { "Aquarium", "Fish_Pit_CuratorRay" },   // a curator ibis since redesign 87 (was a ray, the fifth rare great ray)
             { "Lost", "Fish_Pit_UnclaimedWhale" },
             { "Bath", "Fish_Pit_BathMatron" },
-            { "Stage", "Fish_Pit_Diva" },
+            { "Stage", "Fish_Pit_Diva" },   // a diva indri since redesign 91 (was a singing whale, a copy of the mourning whale)
             { "Clock", "Fish_Pit_Grandfather" },
             { "Stars", "Fish_Pit_Astronomer" },
             { "Nursery", "Fish_Pit_Nursemaid" },

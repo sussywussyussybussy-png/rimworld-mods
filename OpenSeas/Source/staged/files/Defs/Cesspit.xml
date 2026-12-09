@@ -1134,7 +1134,7 @@
     <stages>
       <li>
         <label>sang with the diva</label>
-        <description>I was on the drowned stage, and a great pale whale came up out of the dark beside me and sang, and I sang with her. I did not know I knew the words. The whole house was crying. So was I.</description>
+        <description>I was on the drowned stage, and a great black-and-white lemur climbed up out of the dark beside me, held out her arms and sang, and I sang with her. I did not know I knew the words. The whole house was crying. So was I.</description>
         <baseMoodEffect>10</baseMoodEffect>
       </li>
     </stages>
@@ -1146,7 +1146,7 @@
     <stages>
       <li>
         <label>heard the diva's song</label>
-        <description>At sunset someone sang a song they learned at the bottom of the sea, from a whale. It had no words I knew and I understood every one of them.</description>
+        <description>At sunset someone sang a song they learned at the bottom of the sea, from a lemur. It had no words I knew and I understood every one of them.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
@@ -9321,8 +9321,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Diva</defName>
-    <label>diva</label>
-    <description>A great whale as pale as a powdered face, with long white flippers she holds out as she sings, who very rarely comes to the drowned theatre and sings. Everything in the place stops to listen, and some of the creatures weep.\n\nFound nowhere but the cesspit. Rich, pale and fine; there is a great deal of her. Found nowhere but the drowned theatre, very rarely, below the unbottom.</description>
+    <label>diva indri</label>
+    <description>An indri: the biggest of the lemurs, as tall as a child, black and white like a dress for the opera, with a round teddy-bear face, tufted ears, great green eyes, long arms and long legs and hardly any tail. Very rarely she comes to the drowned theatre, climbs up onto the stage, holds her long arms out, and sings: a long wailing song that rises and falls and carries through the water, the kind indris sing to each other in duets. Everything in the place stops to listen, and some of the creatures weep. Whoever answers her, she sings with.\n\nFound nowhere but the cesspit. Fine, pale and sweet; there is not much of her, and it seems a shame. Found nowhere but the drowned theatre, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Diva</texPath>
     </graphicData>

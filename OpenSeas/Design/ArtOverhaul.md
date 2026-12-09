@@ -21,7 +21,9 @@ Round 15 (9 Dec): the mosasaur, liopleurodon, pearl nautilus, ember isopod, feat
 
 Round 16 (9 Dec): the last sharks and the first whales. A new whale body (tail flukes edge-on from the side and spread from above, flippers, a back fin or none): the mourning whale (slate, white flippers and belly, pale tear-streaks), the beluga (white, a bulging melon, a smile) and the aurora orca (black, white flank and belly patches, green eye patches, a tall back fin). On the shark body: the scarred megalodon, the pink goblin shark with its blade snout, the sixgill with its green eyes and one back fin set far back, the cookiecutter with its dark collar and green belly, and the lantern whale shark spotted blue. Drawn on their own: the ichthyosaur (needle snout, ringed eye, crescent tail), the chimaera (huge green eyes, wing fins, whip tail), the spotted horn shark with its fin spines, and cladoselache. Two were look-alikes and were remade first (redesign 90): the barnacle shark, a second giant diver-hunting shark after the megalodon, is now the barnacle bison, and the tusk whale, a second narwhal after the astronomer, is now the frost muskrat. In code the AI showpieces were drawn too; the user was not asked to pay for any generation.
 
-Done: 622 of 627.
+Round 17 (9 Dec), the last: the sperm whale (a battering-ram head, a narrow toothed jaw, sucker scars), the bowhead (finless, an arched head, a white chin), the ghost whale (pale and see-through, its bones showing) and the blue whale (long, mottled, throat grooves). One look-alike was remade first (redesign 91): the diva, a second long-flippered singing whale after the mourning whale, is now the diva indri, who still sings the duet. Every creature now has its new drawing; next come the Home gifts and items (CesspitArt.py).
+
+Done: 627 of 627.
 
 ### bonyfish (75)
 
@@ -687,13 +689,13 @@ Done: 622 of 627.
 - [x] Fish_Pit_Tuskwhale
 - [x] Fish_Pit_Beluga
 - [x] Fish_Pit_AuroraOrca
-- [ ] Fish_Pit_SpermWhale
-- [ ] Fish_Pit_Bowhead
+- [x] Fish_Pit_SpermWhale
+- [x] Fish_Pit_Bowhead
 - [x] Fish_Pit_CloudWhale
-- [ ] Fish_Pit_GhostWhale
-- [ ] Fish_Pit_BlueWhale
+- [x] Fish_Pit_GhostWhale
+- [x] Fish_Pit_BlueWhale
 - [x] Fish_Pit_UnclaimedWhale (redesigned)
-- [ ] Fish_Pit_Diva
+- [x] Fish_Pit_Diva
 - [x] Fish_Pit_CalliopeWhale (redesigned)
 - [x] Fish_Pit_NightMail (redesigned)
 - [x] Fish_Pit_CraterWhale (redesigned)
