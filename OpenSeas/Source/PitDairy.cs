@@ -32,6 +32,11 @@
 //    smoothed over and gone; OS_PitThought_SmoothAsButter (+2). A diver with no grudge is passed by and can come
 //    back later. (The chemist's cough-drop snail clears a worry, never a grudge; this clears only a grudge.)
 //    ErrorOnce 81224333.
+//  - Milked dry (round 1076), the dairy's danger. The milkmaid shark, when it is hunting and not stunned, comes up
+//    alongside the nearest diver within MilkReach and milks them the way a milkmaid strips a cow, steady and patient,
+//    until they are milked dry: rest -MilkRest and OS_PitMilkedDry for a while (moving and manipulation down), then it
+//    lets them go and does not come back to them for MilkCool ticks (milkedAt, per shark). A diver set firm by a curd
+//    snail (OS_PitSetFirm, round 1073) is spared: set curd will not come through the cloth. ErrorOnce 81224334.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -54,6 +59,9 @@ namespace OpenSeas
         public const float WheyReach = 1.9f, WheyRest = 0.2f;
         public const string ButterDef = "Fish_Pit_ButterCuttle";
         public const float ButterReach = 1.9f;
+        public const string SharkDef = "Fish_Pit_MilkmaidShark", DryDef = "OS_PitMilkedDry";
+        public const float MilkReach = 2.5f, MilkRest = 0.3f;
+        public const int MilkCool = 3000;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -100,6 +108,8 @@ namespace OpenSeas
                 try { Butter(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Butter: " + e, 81224333); } catch { } }
             }
+            try { Milk(map, mem); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Milk: " + e, 81224334); } catch { } }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -237,6 +247,50 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " watched a butter cuttle in the drowned dairy smooth itself down over the old butter-worker, slow and soft, the way the butter-hands smooth a pat flat, and something in " + p.LabelShort + " smoothed over the same way: the grudge they had been keeping against " + who + " (\"" + what + "\") has gone smooth as butter, and they cannot find the edge of it now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
+
+        // ---------------------------------------------------------------- milked dry (round 1076)
+        static void Milk(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef dry = DefDatabase<HediffDef>.GetNamedSilentFail(DryDef);
+            HediffDef firm = DefDatabase<HediffDef>.GetNamedSilentFail(FirmDef);
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < sharks.Count; k++)
+            {
+                Pawn s = sharks[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.milkedAt.TryGetValue(s.thingIDNumber, out at) && now - at < MilkCool) continue;
+                Pawn d = null; float best = MilkReach * MilkReach + 0.01f;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || p.health == null) continue;
+                    float dd = p.Position.DistanceToSquared(s.Position);
+                    if (dd <= best) { best = dd; d = p; }
+                }
+                if (d == null) continue;
+                mem.milkedAt[s.thingIDNumber] = now;
+                if (firm != null && d.health.hediffSet.HasHediff(firm))
+                {
+                    MoteMaker.ThrowText(d.DrawPos, map, "*set firm*", 4f);
+                    Messages.Message("The milkmaid shark came up alongside " + d.LabelShort + " in the drowned dairy, patient as a milkmaid on her stool, and set to work, and got nothing: " + d.LabelShort + " was set firm by a curd snail, and set curd will not come through the cloth. It gave up and slid away.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (d.needs != null && d.needs.rest != null) d.needs.rest.CurLevel = Math.Max(0f, d.needs.rest.CurLevel - MilkRest);
+                if (dry != null)
+                {
+                    Hediff old = d.health.hediffSet.GetFirstHediffOfDef(dry);
+                    if (old != null) d.health.RemoveHediff(old);
+                    d.health.AddHediff(dry);
+                }
+                MoteMaker.ThrowText(d.DrawPos, map, "*milked dry*", 4f);
+                Messages.Message("The milkmaid shark came up alongside " + d.LabelShort + " in the drowned dairy and milked them, steady and patient, the way a milkmaid strips a cow at dawn, until there was nothing left: " + d.LabelShort + " is milked dry, worn out and slow and clumsy with it. (A diver set firm by a curd snail would have given it nothing.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+            }
+        }
+
+        static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
 
         static int Pick()
         {
