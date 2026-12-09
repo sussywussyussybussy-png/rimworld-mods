@@ -21096,6 +21096,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_LaunchParty</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a launching party</label>
+        <description>We held a launching party at the slip of the drowned boatyard at high water: knocked out the chocks together, broke a bottle over her bow and named her, and down she went, with everybody cheering.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Launched</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

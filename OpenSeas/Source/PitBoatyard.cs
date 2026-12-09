@@ -25,6 +25,11 @@
 //  - Showing true (round 1024). The plumb-line cuttle hangs dead straight down, like a plumb bob, and shows true for
 //    anyone who looks. A diver within PlumbReach of one, once a dive each (trueBy), lines their eye up with it and
 //    keeps the line: OS_PitTrue for a while (a steadier aim). ErrorOnce 81224288.
+//  - The launching party (round 1025). At high water, PartyHour, once a dive (launchParty): if PartyCrowd or more
+//    standing divers are within PartyReach of a slipway, they hold a launching party there. Together they launch a
+//    boat off the board (Pick, the log, so it counts toward the last launch), one of them breaks a bottle over her bow
+//    and names her, and all of them have PartyJoy recreation and OS_PitThought_LaunchParty (+4). Divers elsewhere on the
+//    layer miss it: unlike the town hall's fete, you have to be at the slip.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -47,6 +52,8 @@ namespace OpenSeas
         public const int ShaveStun = 120, ShaveCool = 2500;
         public const string PlumbDef = "Fish_Pit_PlumbLineCuttle", TrueDef = "OS_PitTrue";
         public const float PlumbReach = 2f;
+        public const int PartyHour = 11, PartyCrowd = 2;
+        public const float PartyReach = 6f, PartyJoy = 0.2f;
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -86,6 +93,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
             if (slips.Count == 0) return;
+            if (!mem.launchParty && GenLocalDate.HourOfDay(map) == PartyHour) LaunchParty(map, mem, slips);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.launchedBy.Contains(p.thingIDNumber)) continue;
@@ -98,6 +106,35 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the launching party (round 1025)
+        static void LaunchParty(Map map, PitMapMemory mem, List<Thing> slips)
+        {
+            for (int k = 0; k < slips.Count; k++)
+            {
+                Thing slip = slips[k];
+                var guests = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Awake() && p.Position.InHorDistOf(slip.Position, PartyReach)) guests.Add(p);
+                if (guests.Count < PartyCrowd) continue;
+                mem.launchParty = true;
+                int i = Pick();
+                PitLog log = PitLog.Get;
+                bool isNew = log != null && !log.boatsLaunched.Contains(Name(i));
+                if (isNew) log.boatsLaunched.Add(Name(i));
+                var names = new List<string>();
+                foreach (Pawn p in guests)
+                {
+                    names.Add(p.LabelShort);
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += PartyJoy;
+                    PitThoughts.Give(p, "OS_PitThought_LaunchParty");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*hooray!*", 3f);
+                }
+                Pawn by = guests.RandomElement();
+                MoteMaker.ThrowText(slip.DrawPos, map, "*smash*", 5f);
+                Messages.Message("High water at the drowned boatyard, eleven o'clock, and " + names.ToCommaList(true) + " were at the slip for it, so they held a launching party. They knocked out the chocks together, and " + by.LabelShort + " broke a bottle over her bow and said: I name this boat " + Name(i) + ", and may God bless her and all who sail in her. And down the slip she went, built for " + ForWhom(i) + ", with everybody cheering." + (isNew ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : ""), new LookTargets(slip), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
