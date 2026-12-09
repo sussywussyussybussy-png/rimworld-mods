@@ -396,6 +396,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - glass lizard (a legless lizard whose tail breaks off): ghost glass lizard (glass forest)
 - guineafowl (helmeted): cobble guineafowl (sunken city)
 - flying dragon (draco, a gliding lizard): gargoyle flying dragon (sunken city)
+- mayfly: glimmer mayfly (aurora shelf)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -480,7 +481,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - shrimp swarms (feelers/feelers): frost krill keeps; ghost shrimp (done, redesign 50), brimstone shrimp, brine shrimp are remade.
 - starfish: aurora starfish keeps; mirror starfish, pearl starfish, rust star are remade.
 - sea spiders: giant sea spider keeps; choir sea spider, moon sea spider are remade.
-- small lit squid in shoals: firefly squid keeps; glimmer squid, glass squid are remade.
+- small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
 - cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid, prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder, brine, lattice,
   crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
@@ -513,9 +514,9 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the whale fall (redesign 52, 9 Dec; all kept): mourning whale (Mend), sleeper shark (Chill), squat lobster (Shed; attacks now long claws and spines, unlike the crabs), grave hagfish (Ink: its slime), megalodon (Grip), rattail (Shy)
 - [x] the brinicle field (redesign 52; all kept): frostshell turtle (ShellUp, from the ice grotto), frost ray (Shy), crocodile icefish (Chill), rime serpent (Venom), leopard seal (Grip), giant sea spider (Leech)
 - [x] the twilight shelf (redesign 52; all kept): frost hake (Alarm), ghost sole (Ink: silt), hatchetfish (Shy), lamp-jaw (Grip), lumenfish (Dazzle), sixgill shark (none: the hunt is its way)
-- [ ] the jellyfish bloom: lantern jelly, ocean sunfish, man o' war, lion's mane jelly, box jelly, leatherback
-- [ ] the amber trench: amber ammonite, anomalocaris, orthocone, ironclaw sea scorpion, ichthyosaur, liopleurodon
-- [ ] the aurora shelf: aurora starfish, beluga, bowhead whale, aurora longneck, aurora orca, glimmer squid
+- [x] the jellyfish bloom (redesign 53, 9 Dec; all kept): lantern jelly (Zap), ocean sunfish (Curious), man o' war (Spines: touch it and it stings), lion's mane (Numb), box jelly (Venom), leatherback (Grip)
+- [x] the amber trench (redesign 53; all kept): amber ammonite (ShellUp), anomalocaris (Grip), orthocone (Ink), ironclaw sea scorpion (Venom), ichthyosaur (Alarm), liopleurodon (none: the hunt)
+- [x] the aurora shelf (redesign 53): aurora starfish (Shed), beluga (Curious), bowhead whale (Shy), aurora longneck (Grip), aurora orca (none: the pack hunt), glimmer mayfly (Dazzle; was the glimmer squid, a copy of the firefly squid; still gives the sea-sparkle thought)
 - [ ] the brine vents: ash tetra, boiling bream, pompeii worm, vent eel, ember goby, yeti crab
 - [ ] the lava gardens: cinder crab, ember isopod, pumice puffer, lava newt, magma wyrm, obsidian ray
 - [ ] the tar pits: tar diving beetle, pitch conch, spike-toothed salmon, tar crocodile, basilosaurus, pitch lamprey

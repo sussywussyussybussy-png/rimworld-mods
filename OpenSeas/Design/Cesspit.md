@@ -4741,3 +4741,14 @@ its attacks are now long claws and spines), the hagfish slimes, the megalodon gr
 brinicle field: the frost ray lies hidden, the icefish chills, the rime serpent's bite is venomous, the leopard seal
 grips and shakes, the giant sea spider drinks. The twilight shelf: the hake school scatters, the ghost sole puffs silt,
 the hatchetfish keep off, the lamp-jaw's teeth hold, the lumenfish flashes.
+
+### Redesign 53 (9 Dec), the jellyfish bloom, the amber trench and the aurora shelf
+
+The jellyfish bloom and the amber trench hold the first of their kinds and are kept, with ways: the lantern jelly's
+threads sting a diver near it, the ocean sunfish comes to look, the man o' war stings the hand that hits it, the lion's
+mane numbs, the box jelly's venom, the leatherback grips; the ammonite shuts up in its shell, the anomalocaris's arms
+grip, the orthocone inks, the sea scorpion's tail spike is venomous, the ichthyosaur pod scatters. On the aurora shelf
+the glimmer squid (a lit squid shoal like the firefly squid) is now the glimmer mayfly: a hand-long pale gold mayfly
+with tall clear wings veined green to violet, whose swarms rise off the shelf at night like a little aurora (it still
+gives the sea-sparkle thought, PitThoughts.Sparkle); caught in a lamp the swarm dazzles (Dazzle). The starfish sheds an
+arm, the beluga comes to look, the bowhead sinks away, the longneck grips.
