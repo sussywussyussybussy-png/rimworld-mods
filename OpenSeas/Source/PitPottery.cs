@@ -38,6 +38,12 @@
 //    a sagger (OS_PitInSagger, round 1045): then it does not get through. Unlike the launderette's press ray, which
 //    burns the one diver it catches, this is round the shark like an oven. The first of a dive gets a message
 //    (heatShown). ErrorOnce 81224305.
+//  - Sitting up with the kiln (round 1047). At FiringHour, once a dive (nightFiring), if any diver is within
+//    FiringReach of a kiln, the kiln lights itself for a firing and they sit up with it as the potters did, feeding it
+//    and watching the colours in the spy-hole: one of Pots is fired for the log (PitLog.potsFired), every diver there
+//    has FiringJoy recreation, FiringWarm rest and OS_PitThought_NightFiring (+4), and every kiln shark on the layer
+//    comes and lies along the warm bricks like a cat by a stove and stops hunting (RecoverFromState). One diver is
+//    enough. ErrorOnce 81224306.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -63,6 +69,8 @@ namespace OpenSeas
         public const string KilnSharkDef = "Fish_Pit_KilnShark";
         public const float HeatReach = 3f, HeatBurn = 3f;
         public const int HeatCool = 1200;
+        public const int FiringHour = 22;
+        public const float FiringReach = 6f, FiringJoy = 0.2f, FiringWarm = 0.15f;
 
         // "whose order|what it was for"
         public static readonly string[] Pots = {
@@ -102,6 +110,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
             if (kilns.Count == 0) return;
+            if (!mem.nightFiring && GenLocalDate.HourOfDay(map) == FiringHour) NightFiring(map, mem, kilns);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.firedBy.Contains(p.thingIDNumber)) continue;
@@ -115,6 +124,38 @@ namespace OpenSeas
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- sitting up with the kiln (round 1047)
+        static void NightFiring(Map map, PitMapMemory mem, List<Thing> kilns)
+        {
+            var guests = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(kilns, p.Position, FiringReach) != null) guests.Add(p);
+            if (guests.Count == 0) return;
+            mem.nightFiring = true;
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.potsFired.Contains(Whose(i));
+            if (isNew) log.potsFired.Add(Whose(i));
+            var names = new List<string>();
+            foreach (Pawn p in guests)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FiringJoy;
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += FiringWarm;
+                PitThoughts.Give(p, "OS_PitThought_NightFiring");
+            }
+            int lay = 0;
+            foreach (Pawn s in PitLido.Alive(map, KilnSharkDef))
+            {
+                try { if (s.MentalState != null) { s.MentalState.RecoverFromState(); lay++; } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.NightFiring: " + e, 81224306); } catch { } }
+                MoteMaker.ThrowText(s.DrawPos, map, "*lies by the kiln*", 3f);
+            }
+            Thing at = Near(kilns, guests[0].Position, FiringReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*the kiln is lit*", 5f);
+            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (lay > 0 ? " And the kiln shark came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the kiln's breath (round 1046)

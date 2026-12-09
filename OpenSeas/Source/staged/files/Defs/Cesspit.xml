@@ -21309,6 +21309,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
+    <defName>OS_PitThought_NightFiring</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sat up with the kiln</label>
+        <description>The bottle kiln in the drowned pottery lit itself at night, and we sat up with it the way the potters did, feeding it and watching the colours in the spy-hole, telling stories. The kiln shark lay by the warm bricks like a cat. In the morning there was a pot fired.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Handprint</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
