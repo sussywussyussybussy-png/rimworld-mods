@@ -223,6 +223,7 @@ namespace OpenSeas
                     if (PitCinema.Seated(d, map)) continue;                 // shown to a seat by the usherette (round 811)
                     if (PitCinema.InTheirSeat(d, f, map)) continue;         // the late show shark lets the seated watch (round 814)
                     if (PitToyshop.Cracking(f, map)) continue;              // the nutcracker shark is busy with a nut (round 825)
+                    if (PitToyshop.Escorted(d, map)) continue;              // an escort of tin soldier crabs (round 826)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

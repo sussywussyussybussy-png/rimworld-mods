@@ -30,6 +30,9 @@
 //    greenhouse, or any raw fruit, vegetable or seed food) who comes within NutReach of a nutcracker shark not already
 //    busy gives it one: it stops hunting and cracks it, and for CrackTicks does not start after anyone
 //    (PitToyshop.Cracking, in PitHunt; nutcracking, shark id -> until). First time each dive, OS_PitThought_FedTheNutcracker (+2).
+//  - AN ESCORT (round 826). By day, a diver who comes within SoldierReach of a tin soldier crab, once a dive each
+//    (escortGiven), is saluted, and the tin soldiers fall in behind them for EscortTicks (escorted, diver -> until):
+//    while escorted no hunter starts after them (PitToyshop.Escorted, in PitHunt). OS_PitThought_Escorted (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -45,6 +48,9 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string SoldierDef = "Fish_Pit_TinSoldierCrab";
+        public const float SoldierReach = 2f;
+        public const int EscortTicks = 2500;
         public const string NutcrackerDef = "Fish_Pit_NutcrackerShark", SunflowerSeedsDef = "OS_PitSunflowerSeeds";
         public const float NutReach = 3f;
         public const int CrackTicks = 2500;
@@ -109,6 +115,7 @@ namespace OpenSeas
             Picked(map, mem);
             JackInTheBox(map, mem);
             Nutcracker(map, mem);
+            Escort(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -196,6 +203,45 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- an escort (round 826)
+        static void Escort(Map map, PitMapMemory mem)
+        {
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int until;
+                if (mem.escorted.TryGetValue(p.thingIDNumber, out until) && now < until && Rand.Chance(0.05f))
+                    MoteMaker.ThrowText(p.DrawPos, map, "*left, right, left*", 2f);
+            }
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> soldiers = PitLido.Alive(map, SoldierDef);
+            if (soldiers.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.escortGiven.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < soldiers.Count; i++) if (soldiers[i].Position.InHorDistOf(p.Position, SoldierReach)) { s = soldiers[i]; break; }
+                if (s == null) continue;
+                mem.escortGiven.Add(p.thingIDNumber);
+                mem.escorted[p.thingIDNumber] = now + EscortTicks;
+                int n = 0;
+                foreach (Pawn o in soldiers) if (o.Position.InHorDistOf(s.Position, 8f)) n++;
+                PitThoughts.Give(p, "OS_PitThought_Escorted");
+                MoteMaker.ThrowText(s.DrawPos, map, "*salutes*", 4f);
+                Messages.Message("A tin soldier crab on the drowned toyshop's floor stopped in front of " + p.LabelShort + ", stiffly, and raised one red claw in a salute, and turned about, and " + (n > 1 ? "the " + n + " of them fell in behind " + p.LabelShort + " in a line" : "it fell in behind " + p.LabelShort) + ", marching. For an hour " + p.LabelShort + " has an escort, and nothing in here will start after them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Escorted(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.escorted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- a nut for the nutcracker (round 825)

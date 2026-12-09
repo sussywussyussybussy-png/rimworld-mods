@@ -175,7 +175,7 @@ What it means for the build:
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; still to come: the penny arcade, a dolls' house with lights on inside).
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; still to come: the penny arcade, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -883,6 +883,9 @@ What it means for the build:
 - The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
 - Tin soldier crabs: by day they drill in lines; a diver who stands at the end of one gets a salute, and hunters keep away from a diver with an escort.
 - The finale at 829: every toy wound, and the toyshop's owner, an old clockmaker of a creature, comes down the stairs at closing time.
+- The penny arcade at the back: a coin buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case who tells a colonist's fortune).
+- Marble jellies roll underfoot: a diver who steps among them slips, and loses their marbles (a little consciousness for a while), or wins one.
+- The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
 
 ## Done
 
@@ -2427,3 +2430,8 @@ Memory: mem.jackSprung (squid ids). The squid's description now says every hunte
 A nut for the nutcracker (PitToyshop.Nutcracker): a diver carrying something to crack (sunflower seeds from the drowned greenhouse first, else any raw fruit, vegetable or seed food in their inventory) who comes within 3 cells of a nutcracker shark that is not already busy gives it one, which is used up.
 The shark stops hunting and cracks it, and for an hour (2500 ticks) starts after nobody (PitToyshop.Cracking, a per-pair skip in PitHunt). It can be fed again once it has finished. The first time each diver does it in a dive, "fed the nutcracker" (OS_PitThought_FedTheNutcracker, +2) and a message.
 Memory: mem.nutcracking (shark id -> until), nutFed. The shark's description now says to hold out a nut.
+
+### Round 826, a tin soldier escort
+An escort (PitToyshop.Escort): by day, a diver who comes within 2 cells of a tin soldier crab, once a dive each, is saluted, and the tin soldiers nearby fall in behind them. For an hour (2500 ticks) no hunter starts after that diver (PitToyshop.Escorted, a per-pair skip in PitHunt); now and then "left, right, left" floats over them.
+"A tin soldier escort" (OS_PitThought_Escorted, +2, a day). The escort counts down at night too, but only day crabs give one. Memory: mem.escorted (diver -> until), escortGiven.
+The tin soldier crab's description now says it salutes divers and escorts them.

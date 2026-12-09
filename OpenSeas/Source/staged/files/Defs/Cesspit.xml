@@ -10678,7 +10678,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TinSoldierCrab</defName>
     <label>tin soldier crab</label>
-    <description>A small crab enamelled red with yellow spots like brass buttons, on stiff blue legs, like a tin soldier's coat and trousers, that marches up and down the drowned toyshop's shelves by day in a stiff straight line, and turns about smartly at the end.\n\nFound nowhere but the cesspit. Crisp and a little tinny. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <description>A small crab enamelled red with yellow spots like brass buttons, on stiff blue legs, like a tin soldier's coat and trousers, that marches up and down the drowned toyshop's shelves by day in a stiff straight line, and turns about smartly at the end. It salutes a diver who comes up to it, and falls in behind them, and nothing hunts a diver with an escort.\n\nFound nowhere but the cesspit. Crisp and a little tinny. Found nowhere but the drowned toyshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TinSoldierCrab</texPath>
     </graphicData>
@@ -16583,6 +16583,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Escorted</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a tin soldier escort</label>
+        <description>A crab like a tin soldier saluted me in the drowned toyshop, and then a whole line of them marched behind me, left, right, left, wherever I went. Nothing came near. I've never felt so important.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_FedTheNutcracker</defName>
     <durationDays>2</durationDays>
