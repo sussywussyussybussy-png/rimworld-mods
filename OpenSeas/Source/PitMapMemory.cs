@@ -212,6 +212,7 @@ namespace OpenSeas
         public bool carboyDusk;                                                 // round 898: the carboys' light has lain across the floor at dusk, this dive
         public Dictionary<int, int> requestNear = new Dictionary<int, int>();   // round 910: diver -> looks at the bandstand
         public List<int> requestedBy = new List<int>();                         // divers who have had a tune played, this dive
+        public List<int> sheetGiven = new List<int>();                          // round 914: divers a sheet-music jelly has left a page for, this dive
         public List<int> oompahHeard = new List<int>();                         // round 913: divers who have heard the tuba shark coming, this dive
         public List<int> batonUsed = new List<int>();                           // round 912: baton squid that have beaten time, this dive
         public List<int> crashUsed = new List<int>();                           // round 911: cymbal cuttles that have crashed, this dive
@@ -708,6 +709,8 @@ namespace OpenSeas
             if (batonUsed == null) batonUsed = new List<int>();
             Scribe_Collections.Look(ref oompahHeard, "osOompahHeard", LookMode.Value);
             if (oompahHeard == null) oompahHeard = new List<int>();
+            Scribe_Collections.Look(ref sheetGiven, "osSheetGiven", LookMode.Value);
+            if (sheetGiven == null) sheetGiven = new List<int>();
             Scribe_Collections.Look(ref fittingNear, "osFittingNear", LookMode.Value, LookMode.Value);
             if (fittingNear == null) fittingNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref fittedFor, "osFittedFor", LookMode.Value);

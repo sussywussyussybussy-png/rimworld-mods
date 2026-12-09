@@ -19677,4 +19677,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </HediffDef>
+  <!-- round 914: a page of sheet music from a sheet-music jelly (PitBandstand) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSheetMusic</defName>
+    <label>drowned sheet music</label>
+    <description>A page of band music, the part for second cornet, damp and a little foxed, with a title at the top in a careful hand and five staves of notes. A sheet-music jelly left it behind in the drowned park. Whoever reads it finds they can hum the tune, though they have never heard it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSheetMusic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>

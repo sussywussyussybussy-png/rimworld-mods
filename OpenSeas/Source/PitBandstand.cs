@@ -21,6 +21,10 @@
 //    that is hunting comes within OompahHear of a diver, once a dive each diver (oompahHeard), they hear it coming,
 //    oom-pah, oom-pah, out of the dark, and know exactly where it is (a warning that points at it), and step lively
 //    to the beat without meaning to: OS_PitInTime, as from a baton squid.
+//  - SHEET MUSIC (round 914). By day a diver who comes within PageReach of a sheet-music jelly, once a dive each
+//    (sheetGiven), has the jelly settle on them for a moment and slide off again, and leave behind it a page of sheet
+//    music, the part for second cornet, damp and a little foxed: one of Tunes, one the colony has not heard yet if any,
+//    which the colony learns from it (PitLog.tunesHeard), and OS_PitSheetMusic in their pocket (new art), to take home.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -41,6 +45,8 @@ namespace OpenSeas
         public const float BatonReach = 4f;
         public const string SharkDef = "Fish_Pit_TubaShark";
         public const float OompahHear = 16f;
+        public const string JellyDef = "Fish_Pit_SheetMusicJelly", SheetDef = "OS_PitSheetMusic";
+        public const float PageReach = 1.5f;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -74,6 +80,7 @@ namespace OpenSeas
             Crash(map, mem);
             InTime(map, mem);
             Oompah(map, mem);
+            SheetMusic(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -204,6 +211,34 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*oom-pah, oom-pah*", 5f);
                     Messages.Message(p.LabelShort + " heard it before they saw it: oom-pah, oom-pah, slow and heavy, out of the dark of the drowned park, getting nearer. The tuba shark is hunting, and it cannot stop making the noise; they know exactly where it is, and they have started stepping lively to the beat without meaning to.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 }
+            }
+        }
+
+        // ---------------------------------------------------------------- sheet music (round 914)
+        static void SheetMusic(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> jellies = PitLido.Alive(map, JellyDef);
+            if (jellies.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sheetGiven.Contains(p.thingIDNumber)) continue;
+                Pawn j = null;
+                for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(p.Position, PageReach)) { j = jellies[i]; break; }
+                if (j == null) continue;
+                mem.sheetGiven.Add(p.thingIDNumber);
+                int k = Pick();
+                PitLog log = PitLog.Get;
+                bool isNew = log != null && !log.tunesHeard.Contains(Tune(k));
+                if (isNew) log.tunesHeard.Add(Tune(k));
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(SheetDef);
+                if (td != null)
+                {
+                    Thing t = ThingMaker.MakeThing(td);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                MoteMaker.ThrowText(j.DrawPos, map, "*a page*", 4f);
+                Messages.Message("A sheet-music jelly drifted down onto " + p.LabelShort + " in the drowned park and settled on them for a moment, like a page blown off a music stand, and slid off again; and it left behind it a real page, damp and a little foxed, the part for second cornet of " + Tune(k) + ", " + What(k) + ". " + (isNew ? "Nobody in the colony had heard it before; now somebody can hum it. (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "The colony knows that one already, but it is nice to have it written down."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
