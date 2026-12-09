@@ -34,6 +34,9 @@
 //    is still looking at something: while anything on the layer is hunting, a diver who has heard that piece of the
 //    shed's advice (PitLog.shedAdvice holds LookingAdvice) leaves it be for the dive; one who has not cuts it anyway, has "cut a
 //    sunflower that was looking" (OS_PitThought_CutALookingSunflower, -3), and the hunter it was looking at comes for them (its enemyTarget; ErrorOnce 81224167).
+//  - A GARNISH FROM THE SEED TRAY (round 806). A sushi bar with a seed tray within its stock radius garnishes every
+//    plate with something that came up in it: GarnishStars, and GarnishPerSprout more for each packet that has come
+//    up (at most GarnishMax), and the review names one (PitGreenhouse.Garnish, a bar hook in SushiBar.cs).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -123,6 +126,28 @@ namespace OpenSeas
         public const float SunflowerReach = 4f;
         public const string SeedsDef = "OS_PitSunflowerSeeds";
         public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14;
+        public const float GarnishStars = 0.04f, GarnishPerSprout = 0.004f, GarnishMax = 0.1f;
+
+        // How each packet's harvest goes on a plate at the sushi bar (the same order as Seeds).
+        public static readonly string[] Garnishes =
+        {
+            "a sweet pea flower on every plate, which nobody ate",
+            "a sliver of the glowing marrow, kept back from the cook for once",
+            "a leaf of salt lettuce under the fish, so no salt was wanted",
+            "half a warm moon tomato",
+            "a bell foxglove in a glass on the counter, ringing very quietly, and on no account in the food",
+            "the patient onion, which turned up exactly when it was needed",
+            "a curl of weeping runner bean hanging off the edge of every plate",
+            "a sprig of sailor's parsley, and the diners all looked at the door",
+            "glass radishes, so clear the fish showed through them",
+            "midsummer peas, sown and picked between one morning and the next",
+            "a whisper cabbage leaf, and the diners talked more quietly than usual",
+            "a pink stalk of deep rhubarb in a little glass jar",
+            "red, gold and white chard, put on when nobody was looking",
+            "a tideflower, open, though there is no sea for miles",
+            "stillwater mint, which by the end of the evening was in everything",
+            "sunflower seeds scattered on top, and everyone faced the door",
+        };
 
         // What each packet does when it comes up in the seed tray at home (the same order as Seeds).
         public static readonly string[] Sprouts =
@@ -269,6 +294,25 @@ namespace OpenSeas
                 }
                 Messages.Message("Every sunflower in the drowned greenhouse has turned at once, with a dry rustle, the great heads swinging round together on their stalks, to face the same way: towards the " + f.LabelNoCount + ", which has started hunting.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
             }
+        }
+
+        // ---------------------------------------------------------------- a garnish from the seed tray (round 806)
+        public static float Garnish(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TrayDef);
+            if (def == null) return 0f;
+            PitLog log = PitLog.Get;
+            if (log == null || log.seedsSprouted.Count == 0) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                int k = IndexOf(log.seedsSprouted[Rand.Range(0, log.seedsSprouted.Count)]);
+                why += ", and there was " + (k >= 0 && k < Garnishes.Length ? Garnishes[k] : "something from the seed tray on every plate") + ", grown from a packet out of the drowned greenhouse";
+                return Math.Min(GarnishMax, GarnishStars + GarnishPerSprout * log.seedsSprouted.Count);
+            }
+            return 0f;
         }
 
         // ---------------------------------------------------------------- sunflower seeds (round 805)

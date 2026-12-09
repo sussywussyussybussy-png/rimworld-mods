@@ -5111,7 +5111,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitSeedTray</defName>
     <label>seed tray</label>
-    <description>A wooden seed tray full of dark damp compost, with a white label stick pushed in at one end, and in rows, little seedlings of every green, and one, at the end, that is paler than the others and very faintly glowing. It was under the colony's first seed packet on a potting bench in the drowned greenhouse.\n\nEvery few days, in the morning, the next of the colony's seed packets comes up in it, and does something strange, and leaves a little harvest. Everyone in its room is glad.</description>
+    <description>A wooden seed tray full of dark damp compost, with a white label stick pushed in at one end, and in rows, little seedlings of every green, and one, at the end, that is paler than the others and very faintly glowing. It was under the colony's first seed packet on a potting bench in the drowned greenhouse.\n\nEvery few days, in the morning, the next of the colony's seed packets comes up in it, and does something strange, and leaves a little harvest. Everyone in its room is glad. Set within reach of a sushi bar, what comes up garnishes the plates, and the reviews are better for every packet that has come up.</description>
     <thingClass>OpenSeas.Building_PitSeedTray</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSeedTray</texPath>
