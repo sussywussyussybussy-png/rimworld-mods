@@ -37,6 +37,11 @@
 //    until they are milked dry: rest -MilkRest and OS_PitMilkedDry for a while (moving and manipulation down), then it
 //    lets them go and does not come back to them for MilkCool ticks (milkedAt, per shark). A diver set firm by a curd
 //    snail (OS_PitSetFirm, round 1073) is spared: set curd will not come through the cloth. ErrorOnce 81224334.
+//  - The milking hour (round 1077). At MilkingHour (five in the morning), once a dive (milkingDone), if any awake
+//    diver is within MilkingReach of the cheese press: the dairy wakes for the morning milking, and every diver there
+//    is given a cup of milk warm from the pail (MilkingFood food, MilkingRest rest, the milked-dry condition gone)
+//    and OS_PitThought_MilkingHour (+4), one more cheese is unwrapped for the log (PitLog.cheesesUnwrapped), and every
+//    milkmaid shark on the layer goes off to the milking and stops hunting. ErrorOnce 81224335.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -62,6 +67,8 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_MilkmaidShark", DryDef = "OS_PitMilkedDry";
         public const float MilkReach = 2.5f, MilkRest = 0.3f;
         public const int MilkCool = 3000;
+        public const int MilkingHour = 5;
+        public const float MilkingReach = 6f, MilkingFood = 0.25f, MilkingRest = 0.15f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -114,6 +121,11 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
             if (presses.Count == 0) return;
+            if (!mem.milkingDone && GenLocalDate.HourOfDay(map) == MilkingHour)
+            {
+                try { MilkingTime(map, mem, presses); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.MilkingTime: " + e, 81224335); } catch { } }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.unwrappedBy.Contains(p.thingIDNumber)) continue;
@@ -288,6 +300,43 @@ namespace OpenSeas
                 MoteMaker.ThrowText(d.DrawPos, map, "*milked dry*", 4f);
                 Messages.Message("The milkmaid shark came up alongside " + d.LabelShort + " in the drowned dairy and milked them, steady and patient, the way a milkmaid strips a cow at dawn, until there was nothing left: " + d.LabelShort + " is milked dry, worn out and slow and clumsy with it. (A diver set firm by a curd snail would have given it nothing.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the milking hour (round 1077)
+        static void MilkingTime(Map map, PitMapMemory mem, List<Thing> presses)
+        {
+            var hands = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && p.Awake() && Near(presses, p.Position, MilkingReach) != null) hands.Add(p);
+            if (hands.Count == 0) return;
+            mem.milkingDone = true;
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.cheesesUnwrapped.Contains(Whose(i));
+            if (isNew) log.cheesesUnwrapped.Add(Whose(i));
+            HediffDef dry = DefDatabase<HediffDef>.GetNamedSilentFail(DryDef);
+            var names = new List<string>();
+            foreach (Pawn p in hands)
+            {
+                names.Add(p.LabelShort);
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += MilkingFood;
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += MilkingRest;
+                if (dry != null && p.health != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(dry);
+                    if (h != null) p.health.RemoveHediff(h);
+                }
+                PitThoughts.Give(p, "OS_PitThought_MilkingHour");
+            }
+            int off = 0;
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                MoteMaker.ThrowText(s.DrawPos, map, "*off to the milking*", 3f);
+            }
+            Thing at = Near(presses, hands[0].Position, MilkingReach);
+            MoteMaker.ThrowText(at.DrawPos, map, "*the milking hour*", 5f);
+            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid shark went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }

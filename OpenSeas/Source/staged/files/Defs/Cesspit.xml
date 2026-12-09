@@ -22476,6 +22476,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1070: the drowned dairy (PitDairy) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MilkingHour</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the milking hour</label>
+        <description>I was up for the milking hour in the drowned dairy, and somebody gave me a cup of milk still warm from the pail. Nothing tastes like that.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <HediffDef>
     <defName>OS_PitMilkedDry</defName>
     <label>milked dry</label>
