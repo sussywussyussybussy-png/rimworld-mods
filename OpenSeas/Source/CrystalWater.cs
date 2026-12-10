@@ -11,9 +11,9 @@
 // With RimWorld: Waves loaded, the fish and the light on the sand are drawn in Waves' underwater render queue
 // (WavesApi.UnderwaterQueue, read by reflection), so Waves' own foam and light pass over them. The crystal water is
 // itself the game's shallow ocean made over (Cesspit.cs), so Waves sees it as sea.
-// Also: floating crystals drifting round the whirlpool on the current, each glowing its own slowly turning colour, and
-// sinking into the mouth while others drift in; jellyfish and rays; kelp and seagrass in the shallows only (some kelp with floating tops)
-// and seagrass in the shallows; and now and then a shark that rises from the mouth, cruises, and goes back down.
+// Also: floating crystals drifting round the whirlpool on the current over the shallows only, each glowing its own
+// slowly turning colour; jellyfish and rays; kelp and seagrass in the shallows only (some kelp with floating tops);
+// and now and then a shark that rises from the mouth, cruises, and goes back down.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -435,7 +435,7 @@ namespace OpenSeas
             bool ok = false;
             for (int i = 0; i < 30 && !ok; i++)
             {
-                int b = Rand.Chance(0.7f) ? 0 : 1;
+                int b = 0;                                          // the shallows only (the user, 10 Dec: no crystals in the deep water)
                 if (!RandomIn(b, out at)) continue;
                 ok = !atEdge || (at - mouth).magnitude > midR * 0.8f;
             }
@@ -453,18 +453,15 @@ namespace OpenSeas
                 {
                     Vector2 out_ = c.pos - mouth;
                     float d = Mathf.Max(0.5f, out_.magnitude);
-                    Vector2 round = new Vector2(-out_.y, out_.x) / d;            // round the whirlpool, and a little in
-                    Vector2 want = round * (0.22f + 3f / d) - out_ / d * (0.05f + 1.5f / d);
+                    Vector2 round = new Vector2(-out_.y, out_.x) / d;            // round the whirlpool, wandering a little in and out
+                    Vector2 want = round * (0.22f + 3f / d) + out_ / d * (Mathf.PerlinNoise(clock * 0.04f, c.phase) - 0.5f) * 0.3f;
                     c.vel = Vector2.Lerp(c.vel, want, dt * 0.5f);
                     Vector2 np = c.pos + c.vel * dt;
-                    if (Band(C(np)) < 0) c.vel = -c.vel * 0.5f; else c.pos = np;
+                    if (Band(C(np)) == 0) c.pos = np;
+                    else if (Band(C(np)) > 0) c.vel = round * c.vel.magnitude + out_ / d * 0.25f;     // the deep water's edge: turned back out along it
+                    else c.vel = -c.vel * 0.5f;
                     c.turn += c.spin * dt;
                     c.fade = Mathf.Min(1f, c.fade + dt * 0.3f);
-                    if (d < CesspitWhirl.Radius * 0.55f)
-                    {
-                        c.fade -= dt * 0.9f;            // sinking into the mouth
-                        if (c.fade <= 0f) { Crystal n = NewCrystal(mouth, true); if (n != null) crystals[i] = n; else crystals.RemoveAt(i); continue; }
-                    }
                 }
                 if (!view.Contains(C(c.pos))) continue;
                 Color col = Color.HSVToRGB((c.hue + clock * 0.015f) % 1f, 0.6f, 1f);
