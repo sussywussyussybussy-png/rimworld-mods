@@ -271,7 +271,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>OS_Gun_FishNet</defName>
     <label>small-net gun</label>
-    <description>A stubby gas gun that throws a weighted net. Small fish that are already down come up in it, alive and furious.</description>
+    <description>A stubby gas gun that throws a weighted net. Small fish come up in it alive and furious; bigger ones tear through it.</description>
     <graphicData>
       <texPath>OpenSeas/LiveFish/NetGun</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -320,6 +320,80 @@
       </li>
     </tools>
   </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt">
+    <defName>OS_HandNet</defName>
+    <label>hand net</label>
+    <description>A weighted net on a short pole. Small fish are scooped up in it whole; anything bigger ends up wearing it.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/HandNet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Medieval</techLevel>
+    <soundInteract>Standard_Drop</soundInteract>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <statBases>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>1.1</Mass>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>30</Cloth>
+      <WoodLog>15</WoodLog>
+      <Steel>5</Steel>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>hoop</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>4</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_Tangled</defName>
+    <label>tangled in a net</label>
+    <description>Caught in a weighted net: every step drags and every swing snags.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.8, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.45</postFactor>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <postFactor>0.7</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="OpenSeas.HediffCompProperties_Tangled" />
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_AquaLasso</defName>

@@ -328,26 +328,20 @@ namespace OpenSeas
                 if (meant != null && meant.Spawned && meant.Position == ExactPosition.ToIntVec3()) f = meant;
             }
             Pawn by = launcher as Pawn;
-            if (f != null && f.Downed && PitCatch.Small(f) && !PitCatch.Lassoed(f) && by != null)
+            // a fish is never wounded by the net (the user, 10 Dec): a small one comes up in it, down or not, and a
+            // bigger one tears through it unhurt
+            if (f != null && !f.Dead && f.Spawned)
             {
-                Map map = Map;
-                Vector3 at = f.DrawPos;
-                string label = f.LabelShort;
-                if (PitCatch.Bag(f, by))
+                if (by != null && PitCatch.Small(f) && !PitCatch.Lassoed(f))
                 {
-                    MoteMaker.ThrowText(at, map, "Netted: " + label, new Color(0.75f, 0.95f, 1f), 2.5f);
-                    base.Impact(null, blockedByShield);
-                    return;
+                    Map map = Map;
+                    Vector3 at = f.DrawPos;
+                    string label = f.LabelShort;
+                    if (PitCatch.Bag(f, by)) MoteMaker.ThrowText(at, map, "Netted: " + label, new Color(0.75f, 0.95f, 1f), 2.5f);
                 }
-            }
-            if (f != null && !f.Downed && !f.Dead && f.Spawned)
-            {
-                if (PitCatch.Small(f) && f.stances != null && f.stances.stunner != null)       // still swimming: the net tangles it for a few seconds
-                {
-                    f.stances.stunner.StunFor(Rand.Range(150, 260), by, false, false);
-                    MoteMaker.ThrowText(f.DrawPos, f.Map, "Tangled", new Color(0.75f, 0.95f, 1f), 2f);
-                }
-                else MoteMaker.ThrowText(f.DrawPos, f.Map, "Tears through the net", new Color(0.9f, 0.8f, 0.7f), 2f);
+                else if (!f.Downed) MoteMaker.ThrowText(f.DrawPos, f.Map, "Tears through the net", new Color(0.9f, 0.8f, 0.7f), 2f);
+                base.Impact(null, blockedByShield);
+                return;
             }
             base.Impact(hitThing, blockedByShield);
         }
