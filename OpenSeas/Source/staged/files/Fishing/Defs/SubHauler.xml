@@ -110,16 +110,13 @@
       </li>
     </components>
     <comps>
+      <!-- no CompProperties_Glower: Vehicle Interior Framework's glower patch casts every glower's parent to its portal building, and on a vehicle that throws mid-spawn (the user, 10 Dec: the interface vanished on selecting the sub) -->
       <li Class="Vehicles.CompProperties_FueledTravel">
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>10</fuelConsumptionRate>
         <fuelCapacity>100</fuelCapacity>
         <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
-      </li>
-      <li Class="CompProperties_Glower">
-        <glowRadius>4</glowRadius>
-        <glowColor>(255,236,160,0)</glowColor>
       </li>
     </comps>
   </Vehicles.VehicleDef>
