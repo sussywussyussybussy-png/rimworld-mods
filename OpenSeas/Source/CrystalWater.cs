@@ -11,6 +11,9 @@
 // With RimWorld: Waves loaded, the fish and the light on the sand are drawn in Waves' underwater render queue
 // (WavesApi.UnderwaterQueue, read by reflection), so Waves' own foam and light pass over them. The crystal water is
 // itself the game's shallow ocean made over (Cesspit.cs), so Waves sees it as sea.
+// Also: floating crystals drifting round the whirlpool on the current, each glowing its own slowly turning colour, and
+// sinking into the mouth while others drift in; jellyfish and rays; kelp rising from beneath (some with floating tops)
+// and seagrass in the shallows; and now and then a shark that rises from the mouth, cruises, and goes back down.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -25,13 +28,23 @@ namespace OpenSeas
     {
         class Swimmer
         {
-            public int kind;            // 0 glass dart, 1 ribbon-eel, 2 warden
+            public int kind;            // 0 glass dart, 1 ribbon-eel, 2 warden, 3 jellyfish, 4 ray
+            public int band = -1;       // the depth it keeps to, if not the one its kind is named for
+            public Color col;
+            public int Home { get { return band >= 0 ? band : kind; } }
             public Vector2 pos, vel, aim, offset, lastGood;
             public float size, speed, phase, orbit, scared;
             public Swimmer leader;
         }
         struct Ring { public Vector2 at; public float born, life, r0, r1, alpha; }
         struct Patch { public Vector2 at; public float size, turn, phase, strength; }
+        class Crystal { public Vector2 pos, vel; public float size, turn, spin, phase, hue, fade; }
+        class Kelp { public Vector2 at; public float len, turn, phase; public bool grass, floater; }
+        List<Crystal> crystals;
+        List<Kelp> kelps;
+        class Shark { public Vector2 pos, vel, aim; public float size, until, fade; public int stage; }      // stage 0 rising, 1 roaming, 2 going down
+        Shark shark;
+        float nextShark = 45f;
 
         List<Swimmer> fish;
         readonly List<Ring> rings = new List<Ring>();
@@ -42,7 +55,7 @@ namespace OpenSeas
         float deepR = 20f, midR = 50f;
         readonly List<Vector2> wading = new List<Vector2>();        // anyone in the water in view, this frame: the fish scatter from them
 
-        static Material dartMat, eelMat, wardenMat, ringMat, glintMat, causticMat;
+        static Material dartMat, eelMat, wardenMat, ringMat, glintMat, causticMat, jellyMat, rayMat, haloMat, crystalMat, kelpMat, kelpTopMat, sharkMat;
         static MaterialPropertyBlock block;
         static int underQueue = -2;
 
@@ -62,13 +75,16 @@ namespace OpenSeas
                 Vector2 mouth = V(CesspitWhirl.Center(map).ToVector3Shifted());
 
                 DrawPatches(view, day);
+                DrawKelp(view, day, dt);
                 Swells(mouth, dt);
                 Rises(view, dt);
                 Glints(view, day, dt);
                 DrawRings(view);
                 Waders(view);
+                Sharks(mouth, view, dt);
                 foreach (Swimmer s in fish) Move(s, mouth, dt);
                 foreach (Swimmer s in fish) DrawFish(s, view, day);
+                Crystals(mouth, view, day, dt);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crystal water's drawing: " + e, 81224610); }
         }
@@ -124,7 +140,7 @@ namespace OpenSeas
             Vector2 mouth = V(CesspitWhirl.Center(map).ToVector3Shifted());
             Vector2 at;
             // glass darts, in schools
-            int schools = Mathf.Clamp(count[0] / 1100, 3, 14);
+            int schools = Mathf.Clamp(count[0] / 750, 4, 22);
             for (int k = 0; k < schools; k++)
             {
                 if (!RandomIn(0, out at)) break;
@@ -146,6 +162,49 @@ namespace OpenSeas
                     float a = Rand.Range(0f, 6.283f);
                     Vector2 p = mouth + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * orbit;
                     fish.Add(new Swimmer { kind = 2, pos = p, aim = p, lastGood = p, size = Rand.Range(3.4f, 4.8f), speed = Rand.Range(0.45f, 0.7f) * (Rand.Bool ? 1f : -1f), phase = a, orbit = orbit });
+                }
+            // jellyfish, drifting by their pulses, in the shallows and the deeper band, each its own soft colour
+            Color[] jellyHues = { new Color(1f, 0.75f, 0.9f), new Color(0.75f, 0.85f, 1f), new Color(0.8f, 1f, 0.9f), new Color(1f, 0.92f, 0.7f), new Color(0.88f, 0.75f, 1f) };
+            int jellies = Mathf.Clamp((count[0] + count[1]) / 1400, 4, 16);
+            for (int k = 0; k < jellies; k++)
+            {
+                int b = count[1] > 0 && Rand.Chance(0.45f) ? 1 : 0;
+                if (!RandomIn(b, out at)) continue;
+                int group = Rand.Chance(0.3f) ? Rand.RangeInclusive(2, 4) : 1;
+                Color hue = jellyHues[Rand.Range(0, jellyHues.Length)];
+                for (int g = 0; g < group; g++)
+                {
+                    Vector2 p = at + Rand.InsideUnitCircle * 1.5f;
+                    fish.Add(new Swimmer { kind = 3, band = b, pos = p, aim = p, lastGood = at, size = Rand.Range(0.5f, 0.95f), speed = Rand.Range(0.18f, 0.32f), phase = Rand.Range(0f, 100f), col = hue });
+                }
+            }
+            // rays, gliding long ways, mostly over the deeper band
+            int rays = Mathf.Clamp((count[0] + count[1]) / 3500, 2, 7);
+            for (int k = 0; k < rays; k++)
+            {
+                int b = count[1] > 0 && Rand.Chance(0.65f) ? 1 : 0;
+                if (RandomIn(b, out at)) fish.Add(new Swimmer { kind = 4, band = b, pos = at, aim = at, lastGood = at, size = Rand.Range(1.4f, 2.4f), speed = Rand.Range(0.9f, 1.4f), phase = Rand.Range(0f, 100f) });
+            }
+            // floating crystals and kelp
+            crystals = new List<Crystal>();
+            int many = Mathf.Clamp((count[0] + count[1] + count[2]) / 1600, 8, 32);
+            for (int k = 0; k < many; k++) { Crystal c = NewCrystal(mouth, false); if (c != null) crystals.Add(c); }
+            kelps = new List<Kelp>();
+            for (int x = 5; x < map.Size.x; x += 11)
+                for (int z = 5; z < map.Size.z; z += 11)
+                {
+                    IntVec3 c0 = new IntVec3(x + Rand.Range(-4, 5), 0, z + Rand.Range(-4, 5));
+                    int b = Band(c0);
+                    if (b < 0 || b == 2 || Rand.Value > (b == 1 ? 0.30f : 0.16f)) continue;
+                    bool grass = b == 0 && Rand.Chance(0.55f);        // in the shallows, mostly low seagrass; kelp in the deeper band
+                    int n = grass ? Rand.RangeInclusive(5, 9) : Rand.RangeInclusive(3, 6);
+                    float lean = Rand.Range(0f, 360f);
+                    for (int i = 0; i < n; i++)
+                    {
+                        Vector2 at2 = new Vector2(c0.x + 0.5f, c0.z + 0.5f) + Rand.InsideUnitCircle * (grass ? 1.3f : 1.8f);
+                        if (Band(C(at2)) != b) continue;
+                        kelps.Add(new Kelp { at = at2, len = grass ? Rand.Range(0.5f, 0.95f) : Rand.Range(1.8f, 3.4f), turn = lean + Rand.Range(-35f, 35f), phase = Rand.Range(0f, 50f), grass = grass, floater = !grass && Rand.Chance(0.35f) });
+                    }
                 }
             // light on the sand: scattered patches in the shallows, fewer in the deeper band, none in the depths
             for (int x = 3; x < map.Size.x; x += 8)
@@ -176,22 +235,22 @@ namespace OpenSeas
             if (s.leader == null && (aim - s.pos).sqrMagnitude < 1.5f)
             {
                 Vector2 next;
-                float reach = s.kind == 0 ? 12f : 9f;
-                if (RandomNear(s.pos, reach, s.kind, out next)) s.aim = next;
+                float reach = s.kind == 0 ? 12f : s.kind == 3 ? 5f : s.kind == 4 ? 15f : 9f;
+                if (RandomNear(s.pos, reach, s.Home, out next)) s.aim = next;
             }
             Vector2 want = aim - s.pos;
-            float spd = s.speed * (s.kind == 0 ? 0.75f + 0.5f * Mathf.PerlinNoise(clock * 0.9f, s.phase) : 1f);
+            float spd = s.speed * (s.kind == 0 ? 0.75f + 0.5f * Mathf.PerlinNoise(clock * 0.9f, s.phase) : s.kind == 3 ? 0.3f + 1.2f * Mathf.Max(0f, Mathf.Sin(clock * 2.2f + s.phase)) : 1f);
             if (s.leader != null) spd = Mathf.Min(spd * 1.4f, want.magnitude * 2f + 0.3f);
             if (s.scared > clock) spd *= 2.2f;
             Vector2 desired = want.sqrMagnitude > 0.0001f ? want.normalized * spd : Vector2.zero;
-            s.vel = Vector2.Lerp(s.vel, desired, Mathf.Clamp01(dt * (s.kind == 0 ? 3.5f : 1.2f)));
+            s.vel = Vector2.Lerp(s.vel, desired, Mathf.Clamp01(dt * (s.kind == 0 ? 3.5f : s.kind == 3 ? 0.8f : 1.2f)));
             Vector2 np = s.pos + s.vel * dt;
-            if (Band(C(np)) != s.kind)
+            if (Band(C(np)) != s.Home)
             {
                 // the edge of its depth: back the way it came, and somewhere else to go
                 s.vel = (s.lastGood - s.pos).normalized * spd * 0.5f;
                 np = s.pos + s.vel * dt;
-                if (s.leader == null) { Vector2 next; if (RandomNear(s.lastGood, 6f, s.kind, out next)) s.aim = next; }
+                if (s.leader == null) { Vector2 next; if (RandomNear(s.lastGood, 6f, s.Home, out next)) s.aim = next; }
             }
             else s.lastGood = np;
             s.pos = np;
@@ -213,7 +272,7 @@ namespace OpenSeas
         // silver by day as they turn), and comes back to its own ways once clear.
         void Scatter(Swimmer s, float dt)
         {
-            if (s.kind == 2 || wading.Count == 0) return;
+            if (s.kind == 2 || s.kind == 3 || wading.Count == 0) return;
             float reach = s.kind == 0 ? 2.6f : 2f;
             for (int i = 0; i < wading.Count; i++)
             {
@@ -266,11 +325,29 @@ namespace OpenSeas
                 Draw(eelMat, new Vector3(s.pos.x, baseY + 0.002f, s.pos.y), Quaternion.AngleAxis(heading + wig, Vector3.up),
                     new Vector3(s.size * 0.32f, 1f, s.size * (1f + 0.06f * Mathf.Sin(clock * 3f + s.phase + 1.5f))), new Color(0.04f, 0.2f, 0.22f, 0.42f));
             }
-            else
+            else if (s.kind == 2)
             {
                 float wig = Mathf.Sin(clock * 0.8f + s.size) * 4f;
                 Draw(wardenMat, new Vector3(s.pos.x, baseY + 0.0015f, s.pos.y), Quaternion.AngleAxis(heading + wig, Vector3.up),
                     new Vector3(s.size * 0.8f, 1f, s.size), new Color(0.01f, 0.07f, 0.09f, 0.30f));
+            }
+            else if (s.kind == 3)
+            {
+                // a jellyfish: its bell pulses, its trailing threads behind it; by night it glows its own colour
+                float p = 0.5f + 0.5f * Mathf.Sin(clock * 2.2f + s.phase);
+                Quaternion q = Quaternion.AngleAxis(heading, Vector3.up);
+                Draw(jellyMat, new Vector3(s.pos.x, baseY + 0.0035f, s.pos.y), q, new Vector3(s.size * (0.85f + 0.22f * p), 1f, s.size * (1.1f - 0.12f * p)), new Color(s.col.r, s.col.g, s.col.b, 0.38f + 0.12f * p));
+                if (day < 0.5f)
+                    Draw(haloMat, new Vector3(s.pos.x, baseY + 0.0045f, s.pos.y), Quaternion.identity, Vector3.one * s.size * 2.6f, new Color(s.col.r, s.col.g, s.col.b, (0.5f - day) * (0.25f + 0.2f * p)));
+            }
+            else
+            {
+                // a ray, gliding, its wings rising and falling
+                float flap = Mathf.Sin(clock * 2.6f + s.phase);
+                Quaternion q = Quaternion.AngleAxis(heading, Vector3.up);
+                Vector3 scale = new Vector3(s.size * (0.78f + 0.22f * flap), 1f, s.size);
+                if (day > 0.25f && s.Home == 0) Draw(rayMat, new Vector3(s.pos.x + 0.3f, baseY + 0.001f, s.pos.y - 0.4f), q, scale, new Color(0f, 0.05f, 0.05f, 0.18f * day));
+                Draw(rayMat, new Vector3(s.pos.x, baseY + 0.0025f, s.pos.y), q, scale, new Color(0.08f, 0.16f, 0.16f, s.Home == 0 ? 0.5f : 0.38f));
             }
         }
 
@@ -350,6 +427,188 @@ namespace OpenSeas
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, q, scale), m, 0, null, 0, block);
         }
 
+        // ---- floating crystals: they drift on the slow current round the whirlpool, each glowing its own colour, the
+        //      colours slowly turning; one drawn into the mouth sinks from sight and another drifts in from the edge
+        Crystal NewCrystal(Vector2 mouth, bool atEdge)
+        {
+            Vector2 at = Vector2.zero;
+            bool ok = false;
+            for (int i = 0; i < 30 && !ok; i++)
+            {
+                int b = Rand.Chance(0.7f) ? 0 : 1;
+                if (!RandomIn(b, out at)) continue;
+                ok = !atEdge || (at - mouth).magnitude > midR * 0.8f;
+            }
+            if (!ok) return null;
+            return new Crystal { pos = at, size = Rand.Range(0.35f, 0.7f), turn = Rand.Range(0f, 360f), spin = Rand.Range(-12f, 12f), phase = Rand.Range(0f, 50f), hue = Rand.Value, fade = atEdge ? 0f : 1f };
+        }
+
+        void Crystals(Vector2 mouth, CellRect view, float day, float dt)
+        {
+            float y = AltitudeLayer.TerrainScatter.AltitudeFor() + 0.007f;
+            for (int i = crystals.Count - 1; i >= 0; i--)
+            {
+                Crystal c = crystals[i];
+                if (dt > 0f)
+                {
+                    Vector2 out_ = c.pos - mouth;
+                    float d = Mathf.Max(0.5f, out_.magnitude);
+                    Vector2 round = new Vector2(-out_.y, out_.x) / d;            // round the whirlpool, and a little in
+                    Vector2 want = round * (0.22f + 3f / d) - out_ / d * (0.05f + 1.5f / d);
+                    c.vel = Vector2.Lerp(c.vel, want, dt * 0.5f);
+                    Vector2 np = c.pos + c.vel * dt;
+                    if (Band(C(np)) < 0) c.vel = -c.vel * 0.5f; else c.pos = np;
+                    c.turn += c.spin * dt;
+                    c.fade = Mathf.Min(1f, c.fade + dt * 0.3f);
+                    if (d < CesspitWhirl.Radius * 0.55f)
+                    {
+                        c.fade -= dt * 0.9f;            // sinking into the mouth
+                        if (c.fade <= 0f) { Crystal n = NewCrystal(mouth, true); if (n != null) crystals[i] = n; else crystals.RemoveAt(i); continue; }
+                    }
+                }
+                if (!view.Contains(C(c.pos))) continue;
+                Color col = Color.HSVToRGB((c.hue + clock * 0.015f) % 1f, 0.6f, 1f);
+                float bob = 1f + 0.06f * Mathf.Sin(clock * 1.7f + c.phase);
+                float a = c.fade;
+                // its light on the water round it, stronger in the dark
+                Draw(haloMat, new Vector3(c.pos.x, y - 0.001f, c.pos.y), Quaternion.identity, Vector3.one * c.size * 7f * (0.9f + 0.1f * bob),
+                    new Color(col.r, col.g, col.b, a * (0.10f + 0.22f * (1f - day)) * (0.85f + 0.15f * Mathf.Sin(clock * 2.3f + c.phase))));
+                Draw(crystalMat, new Vector3(c.pos.x, y, c.pos.y), Quaternion.AngleAxis(c.turn, Vector3.up), new Vector3(c.size * 0.7f, 1f, c.size) * bob,
+                    new Color(Mathf.Lerp(col.r, 1f, 0.45f), Mathf.Lerp(col.g, 1f, 0.45f), Mathf.Lerp(col.b, 1f, 0.45f), a * 0.9f));
+                if (Rand.Value < dt * 0.6f && day > 0.2f) glints.Add(new Ring { at = c.pos + Rand.InsideUnitCircle * c.size * 0.3f, born = clock, life = 0.5f, r0 = c.size * 1.2f, alpha = 0.8f });
+            }
+        }
+
+        // ---- now and then a shark (the user, 10 Dec: "an occasional shark that swims about and then goes deep down and
+        //      disappears"): it rises out of the whirlpool's mouth, cruises the crystal water a while, the small fish
+        //      scattering from it, then turns back to the mouth and sinks from sight. Some minutes later, another.
+        void Sharks(Vector2 mouth, CellRect view, float dt)
+        {
+            if (shark == null)
+            {
+                if (dt <= 0f || clock < nextShark) return;
+                float a = Rand.Range(0f, 6.283f);
+                Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                shark = new Shark { pos = mouth + dir * CesspitWhirl.Radius * 0.4f, vel = dir * 0.8f, aim = mouth + dir * (deepR + 10f), size = Rand.Range(3f, 4.2f), stage = 0, fade = 0f };
+            }
+            Shark s = shark;
+            if (dt > 0f)
+            {
+                if (s.stage == 0)
+                {
+                    s.fade = Mathf.Min(1f, s.fade + dt * 0.35f);
+                    if (s.fade >= 1f) { s.stage = 1; s.until = clock + Rand.Range(50f, 100f); }
+                }
+                else if (s.stage == 1)
+                {
+                    if ((s.aim - s.pos).sqrMagnitude < 4f || Band(C(s.aim)) < 0)
+                    {
+                        Vector2 next;
+                        for (int i = 0; i < 12; i++) { next = s.pos + Rand.InsideUnitCircle * 26f; if (Band(C(next)) >= 0) { s.aim = next; break; } }
+                    }
+                    if (clock > s.until) { s.stage = 2; s.aim = mouth; }
+                }
+                else
+                {
+                    s.aim = mouth;
+                    if ((s.pos - mouth).magnitude < CesspitWhirl.Radius * 0.6f)
+                    {
+                        s.fade -= dt * 0.4f;
+                        if (s.fade <= 0f) { shark = null; nextShark = clock + Rand.Range(120f, 300f); return; }
+                    }
+                }
+                float spd = s.stage == 2 ? 2.1f : 1.6f;
+                Vector2 want = s.aim - s.pos;
+                Vector2 desired = want.sqrMagnitude > 0.0001f ? want.normalized * spd : s.vel;
+                s.vel = Vector2.Lerp(s.vel, desired, Mathf.Clamp01(dt * 0.7f));
+                Vector2 np = s.pos + s.vel * dt;
+                if (Band(C(np)) < 0) { s.vel = -s.vel * 0.3f; s.aim = mouth; } else s.pos = np;
+            }
+            if (s.fade > 0.3f && wading.Count < 30) wading.Add(s.pos);           // the small fish flee it as they flee waders
+            if (!view.Contains(C(s.pos))) return;
+            float heading = s.vel.sqrMagnitude > 0.0001f ? Mathf.Atan2(s.vel.x, s.vel.y) * Mathf.Rad2Deg : 0f;
+            float wig = Mathf.Sin(clock * 3.2f) * 7f;
+            float sink = s.stage == 2 ? 0.55f + 0.45f * s.fade : 0.7f + 0.3f * s.fade;     // smaller as it goes down
+            Draw(sharkMat, new Vector3(s.pos.x, AltitudeLayer.TerrainScatter.AltitudeFor() + 0.0018f, s.pos.y), Quaternion.AngleAxis(heading + wig, Vector3.up),
+                new Vector3(s.size * 0.62f, 1f, s.size) * sink, new Color(0.03f, 0.08f, 0.1f, 0.5f * s.fade));
+        }
+
+        // A shark from above, snout up: long and slim, widest at the shoulders, a pointed snout, smallish pectoral fins
+        // curving back, a little pair of fins behind, and a crescent tail.
+        static Texture2D SharkTex(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            float soft = 2f / n;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f, au = Mathf.Abs(u), a = 0f;
+                    float body = 0f;
+                    if (v > -0.62f && v < 0.98f)
+                    {
+                        float s = (v + 0.62f) / 1.6f;                                   // 0 at the tail's root, 1 at the snout
+                        float w = s < 0.62f ? 0.035f + 0.125f * Mathf.Pow(s / 0.62f, 1.3f) : 0.16f * Mathf.Pow(Mathf.Cos((s - 0.62f) / 0.38f * Mathf.PI * 0.5f), 0.6f);
+                        body = w;
+                        a = Mathf.Max(a, Mathf.Clamp01((w - au) / soft));
+                    }
+                    // pectoral fins: from the shoulders, curving out and back to a point
+                    if (v > -0.12f && v < 0.3f)
+                    {
+                        float f = (0.3f - v) / 0.42f;                                   // 0 at the root's front, 1 at the tip
+                        float outer = 0.14f + 0.36f * Mathf.Pow(f, 0.8f);
+                        float inner = 0.14f + 0.36f * Mathf.Pow(Mathf.Clamp01((f - 0.45f) / 0.55f), 1.6f);   // its trailing edge
+                        float fa = au < outer && au > inner - 0.2f ? Mathf.Clamp01((outer - au) / soft) : 0f;
+                        if (f > 0.45f) fa *= Mathf.Clamp01((au - inner) / soft + (au < 0.16f ? 1f : 0f));
+                        a = Mathf.Max(a, fa);
+                    }
+                    // the small pair behind
+                    if (v > -0.42f && v < -0.28f)
+                    {
+                        float f = (-0.28f - v) / 0.14f;
+                        a = Mathf.Max(a, Mathf.Clamp01((0.06f + 0.1f * f - au) / soft) * Mathf.Clamp01((1f - f) / 0.3f));
+                    }
+                    // the tail: a crescent
+                    if (v <= -0.56f && v > -1f)
+                    {
+                        float s = (-0.56f - v) / 0.44f;
+                        float w = 0.035f + 0.3f * s;
+                        float notch = 0.26f * s * s;
+                        float ta = Mathf.Clamp01((w - au) / soft);
+                        if (s > 0.3f && au < notch) ta *= Mathf.Clamp01((au - notch * 0.8f) / soft);
+                        a = Mathf.Max(a, ta);
+                    }
+                    px[y * n + x] = new Color(1f, 1f, 1f, a);
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // ---- kelp rising from beneath, swaying in the current, some with their tops floating; seagrass in the shallows
+        void DrawKelp(CellRect view, float day, float dt)
+        {
+            float y = AltitudeLayer.TerrainScatter.AltitudeFor() + 0.0012f;
+            foreach (Kelp k in kelps)
+            {
+                if (!view.Contains(C(k.at))) continue;
+                float sway = Mathf.Sin(clock * (k.grass ? 1.3f : 0.7f) + k.phase) * (k.grass ? 10f : 14f) + Mathf.Sin(clock * 0.31f + k.phase * 0.5f) * 6f;
+                float ang = k.turn + sway;
+                Vector3 dir = Quaternion.AngleAxis(ang, Vector3.up) * Vector3.forward;
+                Vector3 bottom = new Vector3(k.at.x, y, k.at.y);
+                Vector3 mid = bottom + dir * k.len * 0.5f;
+                Color green = k.grass ? new Color(0.30f, 0.52f, 0.30f, 0.55f) : new Color(0.24f, 0.38f, 0.18f, 0.62f);
+                Draw(kelpMat, mid, Quaternion.AngleAxis(ang, Vector3.up), new Vector3(k.len * (k.grass ? 0.5f : 0.42f), 1f, k.len), green);
+                if (k.floater)
+                {
+                    Vector3 tip = bottom + dir * k.len;
+                    tip.y = AltitudeLayer.TerrainScatter.AltitudeFor() + 0.0085f;
+                    Draw(kelpTopMat, tip, Quaternion.AngleAxis(ang + Mathf.Sin(clock * 0.5f + k.phase) * 20f, Vector3.up), Vector3.one * (0.9f + k.len * 0.25f),
+                        new Color(0.48f, 0.58f, 0.26f, 0.85f));
+                }
+            }
+        }
+
         // ---- the pictures, made once
         static int UnderQueue()
         {
@@ -390,12 +649,186 @@ namespace OpenSeas
             causticMat = Mat(CausticTex(128), true);
             ringMat = Mat(RingTex(256), false);
             glintMat = Mat(GlintTex(32), false);
+            jellyMat = Mat(JellyTex(64), true);
+            rayMat = Mat(RayTex(64), true);
+            haloMat = Mat(HaloTex(64), false);
+            crystalMat = Mat(CrystalTex(64), false);
+            kelpMat = Mat(KelpTex(48, 128), true);
+            kelpTopMat = Mat(KelpTopTex(64), false);
+            sharkMat = Mat(SharkTex(128), true);
         }
 
         static Texture2D New(int n)
         {
             Texture2D t = new Texture2D(n, n, TextureFormat.RGBA32, false);
             t.wrapMode = TextureWrapMode.Clamp;
+            return t;
+        }
+
+        static Texture2D NewWH(int w, int h)
+        {
+            Texture2D t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            t.wrapMode = TextureWrapMode.Clamp;
+            return t;
+        }
+
+        // A jellyfish from above, its bell up the picture: a round bell with a brighter rim and four inner loops, and
+        // thin wavy threads trailing down.
+        static Texture2D JellyTex(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f, a = 0f;
+                    float bu = u, bv = v - 0.3f, d = Mathf.Sqrt(bu * bu + bv * bv);
+                    if (d < 0.62f) a = 0.45f + 0.5f * Mathf.Clamp01((d - 0.42f) / 0.2f);          // the bell, brighter at its rim
+                    a *= Mathf.Clamp01((0.62f - d) / 0.05f + 0.0f) > 0f ? Mathf.Clamp01((0.62f - d) / 0.05f) : 0f;
+                    for (int k = 0; k < 4; k++)                                                    // its four inner loops
+                    {
+                        float ang = k * 1.5708f + 0.785f;
+                        float lx = bu - Mathf.Cos(ang) * 0.2f, ly = bv - Mathf.Sin(ang) * 0.2f;
+                        float ld = Mathf.Sqrt(lx * lx + ly * ly);
+                        a = Mathf.Max(a, Mathf.Clamp01(1f - Mathf.Abs(ld - 0.1f) / 0.035f) * 0.9f);
+                    }
+                    if (v < -0.25f)                                                                 // the trailing threads
+                        for (int k = -2; k <= 2; k++)
+                        {
+                            float cx = k * 0.17f + Mathf.Sin(v * 9f + k * 1.7f) * 0.05f;
+                            float th = Mathf.Clamp01(1f - Mathf.Abs(u - cx) / 0.025f) * Mathf.Clamp01((v + 1f) / 0.5f);
+                            a = Mathf.Max(a, th * 0.7f);
+                        }
+                    px[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(a));
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // A ray from above, nose up: a broad diamond of wing, rounded, with a thin whip of a tail.
+        static Texture2D RayTex(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            float soft = 2.5f / n;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f, au = Mathf.Abs(u), a = 0f;
+                    if (v > -0.35f && v < 0.75f)
+                    {
+                        float s = (v + 0.35f) / 1.1f;                       // 0 at the back, 1 at the nose
+                        float w = 0.95f * Mathf.Sin(Mathf.Pow(s, 0.7f) * Mathf.PI) * (s < 0.55f ? 1f : 1f - (s - 0.55f) * 0.9f);
+                        a = Mathf.Clamp01((w - au) / soft);
+                    }
+                    if (v <= -0.3f && v > -0.98f) a = Mathf.Max(a, Mathf.Clamp01((0.03f - au) / soft) * Mathf.Clamp01((v + 0.98f) / 0.2f));
+                    px[y * n + x] = new Color(1f, 1f, 1f, a);
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // A soft round glow.
+        static Texture2D HaloTex(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float d2 = dx * dx + dy * dy;
+                    px[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(Mathf.Exp(-d2 * 4.5f) - 0.011f));
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // A crystal from above: a long six-sided point, its facets light and dark (the colour tints it).
+        static Texture2D CrystalTex(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            float soft = 2f / n;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f, au = Mathf.Abs(u);
+                    float w = Mathf.Abs(v) < 0.45f ? 0.55f : 0.55f * (1f - (Mathf.Abs(v) - 0.45f) / 0.5f);
+                    float a = Mathf.Clamp01((w - au) / soft);
+                    float shade = u < -0.18f ? 0.62f : u > 0.18f ? 0.82f : 1f;                   // three facets
+                    if (v > 0.45f) shade *= 1.1f; else if (v < -0.45f) shade *= 0.75f;          // lit tip, dim foot
+                    float edge = Mathf.Clamp01(1f - Mathf.Abs(au - 0.18f) / 0.02f) * 0.25f;      // bright ridges
+                    float c = Mathf.Clamp01(shade + edge);
+                    px[y * n + x] = new Color(c, c, c, a);
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // A kelp frond up the picture: a wavy stem thinning to the tip, with long blades off it to either side in turn,
+        // each angled up the stem. Worked in pixels, the picture being tall and narrow.
+        static Texture2D KelpTex(int w, int h)
+        {
+            Texture2D t = NewWH(w, h);
+            Color[] px = new Color[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float X = x + 0.5f, Y = y + 0.5f, v = Y / h;
+                    float cx = w * 0.5f + Mathf.Sin(v * 9f) * w * 0.08f;
+                    float stem = Mathf.Clamp01((1.4f + 1.4f * (1f - v) - Mathf.Abs(X - cx)) / 0.8f);
+                    float blade = 0f, shade = 0.8f;
+                    for (int i = 0; i < 7; i++)
+                    {
+                        float by = h * (0.12f + i * 0.12f);
+                        if (by > h * 0.92f) break;
+                        float side = i % 2 == 0 ? 1f : -1f;
+                        float bx = w * 0.5f + Mathf.Sin(by / h * 9f) * w * 0.08f;
+                        float len = w * 0.62f * (1.08f - by / h), wid = w * 0.11f * (1.05f - by / h * 0.5f);
+                        float dx = side * 0.78f, dy = 0.63f;
+                        float px_ = X - bx, py = Y - by;
+                        float along = (px_ * dx + py * dy) / len, across = Mathf.Abs(px_ * dy - py * dx);
+                        if (along <= 0f || along >= 1f) continue;
+                        float half = wid * Mathf.Sin(along * Mathf.PI) * (1f - along * 0.3f);
+                        float b = Mathf.Clamp01((half - across) / 0.9f);
+                        if (b > blade) { blade = b; shade = 0.7f + 0.3f * (1f - across / Mathf.Max(0.5f, half)); }
+                    }
+                    float a = Mathf.Max(stem, blade * 0.9f) * Mathf.Clamp01((h - Y) / (h * 0.05f));
+                    float c = stem >= blade ? 0.95f : shade;
+                    px[y * w + x] = new Color(c, c, c, Mathf.Clamp01(a));
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // A kelp top floating at the surface: broad leaves spread round a few round floats.
+        static Texture2D KelpTopTex(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f, a = 0f, c = 0.8f;
+                    float r = Mathf.Sqrt(u * u + v * v), th = Mathf.Atan2(v, u);
+                    float leaf = 0.55f + 0.35f * Mathf.Abs(Mathf.Sin(th * 2.5f));          // five leaves out from the middle
+                    a = Mathf.Clamp01((leaf - r) / 0.06f) * 0.85f;
+                    for (int k = 0; k < 3; k++)                                             // its floats
+                    {
+                        float bx = u - Mathf.Cos(k * 2.09f + 0.4f) * 0.16f, by = v - Mathf.Sin(k * 2.09f + 0.4f) * 0.16f;
+                        float bd = Mathf.Sqrt(bx * bx + by * by);
+                        if (bd < 0.13f) { a = 1f; c = 1f - bd * 1.5f; }
+                    }
+                    px[y * n + x] = new Color(c, c, c, a);
+                }
+            t.SetPixels(px);
+            t.Apply();
             return t;
         }
 
