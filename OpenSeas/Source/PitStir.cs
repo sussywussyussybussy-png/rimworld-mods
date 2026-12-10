@@ -19,6 +19,7 @@ using Verse;
 //  - Round 15: ink clouds bloom in the kraken's water; the maw breathes in and out.
 //  - Round 16: will-o'-wisps wander the dark places.
 //  - Round 17: marine snow sinks slowly through the water from layer 3 down.
+//  - Round 19: bells, notes and drops send rings of light spreading out (bell field, bandstand, bath).
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -32,6 +33,7 @@ namespace OpenSeas
         string place;
         List<Vector3> wisps;
         List<float> heading;
+        readonly List<KeyValuePair<Vector3, int>> rings = new List<KeyValuePair<Vector3, int>>();
 
         // round 7: what hangs in the water of each place. 1 steam, 2 glints, 3 murk, 4 rime, 5 dust; 0 nothing more
         static int Air(string key)
@@ -142,6 +144,29 @@ namespace OpenSeas
                 }
             // the place's own air (round 7)
             if (air < 0) { place = SafeKey(); air = Air(place); }
+            // round 19: ripples. In the bell field a bell rings now and then, on the bandstand a note sounds, in the bath
+            // a drop falls: a ring of light spreads out from it and fades
+            if ((place == "BellField" || place == "Bandstand" || place == "Bath") && Rand.Chance(0.07f) && rings.Count < 6)
+            {
+                Vector3 at = IntVec3.Invalid.ToVector3();
+                List<Thing> seen = new List<Thing>();
+                foreach (Thing t in features) if (t.Spawned && view.Contains(t.Position)) seen.Add(t);
+                if (seen.Count > 0) at = seen.RandomElement().DrawPos;
+                else { IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1)); if (c.InBounds(map)) at = c.ToVector3Shifted(); }
+                if (at.x >= 0f) rings.Add(new KeyValuePair<Vector3, int>(at, now));
+            }
+            for (int r = rings.Count - 1; r >= 0; r--)
+            {
+                float rad = (now - rings[r].Value) / 30f * 1.4f + 0.8f;
+                if (rad > 9f) { rings.RemoveAt(r); continue; }
+                int dots = Mathf.Clamp((int)(rad * 3f), 6, 24);
+                for (int k = 0; k < dots; k++)
+                {
+                    Vector3 p = rings[r].Key + Vector3Utility.FromAngleFlat(k * 360f / dots) * rad;
+                    IntVec3 c = p.ToIntVec3();
+                    if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(p, map, Mathf.Lerp(0.9f, 0.3f, rad / 9f));
+                }
+            }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
             if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
             {
