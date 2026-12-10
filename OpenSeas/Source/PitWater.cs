@@ -26,6 +26,7 @@ namespace OpenSeas
         readonly List<Bit> snow = new List<Bit>();
         readonly List<Bit> pops = new List<Bit>();         // a burst bubble: a ring widening and fading
         readonly List<Vector3> movers = new List<Vector3>();  // where something is swimming through, this frame
+        readonly Dictionary<int, Vector3> subWas = new Dictionary<int, Vector3>();   // a sub-hauler's last place, to see it moving (it has no pather)
         readonly List<Bit> vortex = new List<Bit>();          // layer 1: the whirlpool above, bubbles spiralling down into the middle
         readonly List<IntVec3> vents = new List<IntVec3>();
         readonly Dictionary<int, float> nextBreath = new Dictionary<int, float>();
@@ -299,6 +300,17 @@ namespace OpenSeas
             {
                 Pawn p = all[i];
                 if (p.Dead || !view.Contains(p.Position)) continue;
+                if (PitSub.Is(p))         // the sub-hauler: a stream of bubbles off its propeller while it goes, a hum of them while it idles
+                {
+                    Vector3 was, now = p.DrawPos;
+                    bool going = subWas.TryGetValue(p.thingIDNumber, out was) && (now - was).sqrMagnitude > 0.0001f;
+                    subWas[p.thingIDNumber] = now;
+                    Vector3 back = going ? (was - now).normalized : -p.Rotation.FacingCell.ToVector3();
+                    if (going && movers.Count < 40) movers.Add(now);
+                    if (Rand.Value < dt * (going ? 14f : 2f))
+                        Bubble(now + back * Rand.Range(1.3f, 1.8f) + new Vector3(Rand.Range(-0.25f, 0.25f), 0f, Rand.Range(-0.25f, 0.25f)), Rand.Range(0.07f, 0.16f), Rand.Range(0.9f, 1.8f));
+                    continue;
+                }
                 if (p.pather != null && p.pather.Moving && movers.Count < 40)
                 {
                     movers.Add(p.DrawPos);
