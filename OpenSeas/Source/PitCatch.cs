@@ -175,6 +175,11 @@ namespace OpenSeas
                     if (f == null || f.Destroyed || f.Dead) { fish.RemoveAt(i); holders.RemoveAt(i); continue; }
                     if (by == null || by.Destroyed || by.Dead || by.Downed || !by.Spawned || !f.Spawned || by.Map != f.Map) { Untie(i, "The rope slips"); continue; }
                     if (Find.TickManager.TicksGame % 120 == 0) Keep(f);
+                    if (Rand.Chance(0.04f))         // it fights the rope now and then
+                    {
+                        FleckMaker.ThrowAirPuffUp(f.DrawPos, f.Map);
+                        if (Rand.Chance(0.3f)) MoteMaker.ThrowText(f.DrawPos, f.Map, "thrashes", new Color(0.8f, 0.9f, 1f), 1.6f);
+                    }
                     if (f.Position.DistanceTo(by.Position) <= 2.2f) continue;
                     IntVec3 c = Behind(by, f.Map);
                     if (!c.IsValid) continue;
@@ -209,7 +214,12 @@ namespace OpenSeas
                 if (f == null || by == null || !f.Spawned || !by.Spawned || f.Map != m || by.Map != m) continue;
                 Vector3 a = by.DrawPos, b = f.DrawPos;
                 a.y = b.y = AltitudeLayer.MoteLow.AltitudeFor();
-                GenDraw.DrawLineBetween(a, b, rope, 0.07f);
+                // a wet rope sags and sways between them
+                Vector3 d = b - a;
+                Vector3 side = new Vector3(-d.z, 0f, d.x).normalized;
+                Vector3 mid = (a + b) * 0.5f + side * Mathf.Sin(Time.realtimeSinceStartup * 2.6f + i * 1.7f) * Mathf.Min(0.25f, d.magnitude * 0.12f);
+                GenDraw.DrawLineBetween(a, mid, rope, 0.07f);
+                GenDraw.DrawLineBetween(mid, b, rope, 0.07f);
             }
         }
 
