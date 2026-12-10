@@ -20,6 +20,7 @@ using Verse.AI;
 // Round 3 (React): they notice the divers: small fish startle, predators circle, giants come to look.
 // Round 4 (Scavenge): a dead creature draws the small fry and the predators round it.
 // Round 5 (Current): where the water runs, creatures travel mostly with the current.
+// Round 6 (Court): two of a kind that keep to themselves meet now and then and linger together.
 //
 // Not tested in the game. C# 5.
 
@@ -62,6 +63,7 @@ namespace OpenSeas
 
             HashSet<Pawn> reacted = React(now);
             Scavenge(reacted);
+            Court(reacted, now);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -180,6 +182,50 @@ namespace OpenSeas
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
             }
+        }
+
+        // ---- round 6: courting. Two idle creatures of a kind that does not shoal, within CourtReach of each other,
+        // now and then swim to meet, a heart between them, and linger there a while (their next trip put off). Each
+        // courts at most once a day.
+        public const float CourtReach = 12f;
+        readonly Dictionary<Pawn, int> courted = new Dictionary<Pawn, int>();
+
+        void Court(HashSet<Pawn> done, int now)
+        {
+            if (!Rand.Chance(0.25f)) return;
+            List<FishPawn> loners = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
+                int last;
+                if (courted.TryGetValue(f, out last) && now - last < GenDate.TicksPerDay) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null || info.kind == null || info.kind.wildGroupSize.max >= 3) continue;
+                loners.Add(f);
+            }
+            for (int i = 0; i < loners.Count; i++)
+                for (int k = i + 1; k < loners.Count; k++)
+                {
+                    FishPawn a = loners[i], b = loners[k];
+                    if (a.def != b.def || done.Contains(a) || done.Contains(b)) continue;
+                    if (!a.Position.InHorDistOf(b.Position, CourtReach) || a.Position.InHorDistOf(b.Position, 2f) || !Rand.Chance(0.3f)) continue;
+                    IntVec3 meet = new IntVec3((a.Position.x + b.Position.x) / 2, 0, (a.Position.z + b.Position.z) / 2);
+                    IntVec3 ma = IntVec3.Invalid, mb = IntVec3.Invalid;
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(meet, 2.5f, true))
+                    {
+                        if (!c.InBounds(map) || !c.Standable(map)) continue;
+                        if (!ma.IsValid) { if (a.CanReach(c, PathEndMode.OnCell, Danger.Some)) ma = c; }
+                        else if (c != ma && c.AdjacentTo8Way(ma) && b.CanReach(c, PathEndMode.OnCell, Danger.Some)) { mb = c; break; }
+                    }
+                    if (!mb.IsValid) continue;
+                    Go(a, ma); Go(b, mb);
+                    done.Add(a); done.Add(b);
+                    courted[a] = now; courted[b] = now;
+                    nextTrip[a] = now + 250 * 8; nextTrip[b] = now + 250 * 8;
+                    if (meet.ShouldSpawnMotesAt(map)) FleckMaker.ThrowMetaIcon(meet, map, FleckDefOf.Heart);
+                }
+            if (courted.Count > 400) courted.Clear();
         }
 
         // ---- round 4: scavengers. A dead creature on a layer draws the small fry and the predators near it (within
