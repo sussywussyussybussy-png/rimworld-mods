@@ -254,6 +254,34 @@ namespace OpenSeas
                         for (int s = 0; s < Rand.Range(3, 8); s++) if (Chance(0.8f)) p.Rock((at + d * s).ToIntVec3());
                     }
                     break;
+                case "Vents":
+                    // round 100: chimneys: little rings of rock round a hollow of the low floor, a gap on one side
+                    for (int k = 0; k < (p.W * p.H) / 1800; k++)
+                    {
+                        Vector3 at = new Vector3(Rand.Range(10f, p.W - 10f), 0f, Rand.Range(10f, p.H - 10f));
+                        if (p.Solid(at.ToIntVec3()) || p.Middle(at.ToIntVec3())) continue;
+                        p.Floor(at.ToIntVec3(), p.lo);
+                        p.Ring(at, 1.5f, 1, 1.5f, delegate(IntVec3 c) { p.Rock(c); });
+                    }
+                    break;
+                case "WhaleFall":
+                    // round 101: the bones are furred with mats of the low floor where the bone-eaters work
+                    ThingDef bone = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib");
+                    if (bone != null)
+                        foreach (Thing t in p.map.listerThings.ThingsOfDef(bone))
+                            if (Chance(0.3f)) p.Disc(t.Position.ToVector3Shifted(), Rand.Range(1.2f, 2.2f), delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.lo); });
+                    break;
+                case "Ice":
+                    // round 102: pressure ridges: rows of broken ice-rock heaved up across the layer, one way
+                    float ridge = Rand.Range(0f, 180f);
+                    for (int k = 0; k < (p.W + p.H) / 40; k++)
+                    {
+                        Vector3 a = new Vector3(Rand.Range(10f, p.W - 10f), 0f, Rand.Range(10f, p.H - 10f));
+                        Vector3 d = Vector3Utility.FromAngleFlat(ridge + Rand.Range(-15f, 15f));
+                        float len = Rand.Range(12f, 30f);
+                        for (float u = 0f; u < len; u += 1f) if (Chance(0.55f)) p.Rock((a + d * u + Vector3Utility.FromAngleFlat(ridge + 90f) * Rand.Range(-0.6f, 0.6f)).ToIntVec3());
+                    }
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
