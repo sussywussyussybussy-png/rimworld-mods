@@ -94,7 +94,9 @@ namespace OpenSeas
             Map m = Find.AnyPlayerHomeMap;
             if (m != null && m.Tile.Valid) return m.Tile;
             List<Settlement> ss = Find.WorldObjects.Settlements;
-            for (int i = 0; i < ss.Count; i++) if (ss[i].Faction == Faction.OfPlayer) return ss[i].Tile;
+            // (asked without Faction.OfPlayer: while a new world is made there is no player faction yet, and that logs an
+            // error for every settlement)
+            for (int i = 0; i < ss.Count; i++) if (ss[i].Faction != null && ss[i].Faction.IsPlayer) return ss[i].Tile;
             return PlanetTile.Invalid;
         }
 
