@@ -21,6 +21,7 @@ using Verse.AI;
 // Round 4 (Scavenge): a dead creature draws the small fry and the predators round it.
 // Round 5 (Current): where the water runs, creatures travel mostly with the current.
 // Round 6 (Court): two of a kind that keep to themselves meet now and then and linger together.
+// Round 8: a predator on the hunt startles the small fry as a diver does.
 //
 // Not tested in the game. C# 5.
 
@@ -115,7 +116,11 @@ namespace OpenSeas
             var done = new HashSet<Pawn>();
             List<Pawn> divers = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Dead && p.RaceProps.Humanlike) divers.Add(p);
-            if (divers.Count == 0) return done;
+            // round 8: a predator on the hunt frightens the small fry as a diver does
+            List<Pawn> threats = new List<Pawn>(divers);
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                if (p is FishPawn && !p.Dead && (p.CurJobDef == JobDefOf.PredatorHunt || p.MentalStateDef == MentalStateDefOf.ManhunterPermanent || p.MentalStateDef == MentalStateDefOf.Manhunter)) threats.Add(p);
+            if (threats.Count == 0) return done;
             List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
             for (int i = 0; i < all.Count; i++)
             {
@@ -131,19 +136,27 @@ namespace OpenSeas
                     float dist = (divers[d].Position - f.Position).LengthHorizontal;
                     if (dist < best) { best = dist; near = divers[d]; }
                 }
-                if (near == null) continue;
-                if (!predator && info.size < 0.8f && best <= StartleReach)
+                Pawn fear = null; float fearAt = 999f;
+                for (int d = 0; d < threats.Count; d++)
+                {
+                    if (threats[d] == f || threats[d].def == f.def) continue;
+                    float dist = (threats[d].Position - f.Position).LengthHorizontal;
+                    if (dist < fearAt) { fearAt = dist; fear = threats[d]; }
+                }
+                if (near == null && fear == null) continue;
+                if (!predator && info.size < 0.8f && fear != null && fearAt <= StartleReach + (fear.RaceProps.Humanlike ? 0f : 1.5f))
                 {
                     // the whole of its kind near it scatters with it
                     for (int k = 0; k < all.Count; k++)
                     {
                         FishPawn o = all[k] as FishPawn;
                         if (o == null || o.def != f.def || done.Contains(o) || !Idle(o) || !o.Position.InHorDistOf(f.Position, 8f)) continue;
-                        Flee(o, near.Position);
+                        Flee(o, fear.Position);
                         done.Add(o);
                     }
                     continue;
                 }
+                if (near == null) continue;
                 if (predator && !hunter && best <= CircleReach && best > 3f && Rand.Chance(0.3f))
                 {
                     Vector3 from = (f.Position - near.Position).ToVector3();
