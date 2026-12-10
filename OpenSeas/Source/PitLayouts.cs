@@ -598,6 +598,17 @@ namespace OpenSeas
                     }
                 p.Slot((v + side * 6f).ToIntVec3());
             }
+            // round 62: the skull, past the last vertebra: a round of bone (rock) open at the jaw, two eye hollows of
+            // the low floor in it, and loose bones scattered round the whole beast
+            Vector3 skull = spineMid + dir * (half + 9f);
+            p.Ring(skull, 7f, 1, 4f, delegate(IntVec3 c) { p.Rock(c); });
+            for (int s = -1; s <= 1; s += 2) p.Disc(skull + side * s * 2.6f + dir * 1.5f, 1.4f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
+            p.Slot(skull.ToIntVec3());
+            for (int k = 0; k < 12; k++)
+            {
+                IntVec3 c = (spineMid + dir * Rand.Range(-half, half) + side * Rand.Range(-30f, 30f)).ToIntVec3();
+                if (rib != null && p.In(c) && !p.Middle(c) && c.GetEdifice(p.map) == null && c.Standable(p.map)) GenSpawn.Spawn(rib, c, p.map);
+            }
             p.Rim(4f);
         }
 
@@ -685,6 +696,8 @@ namespace OpenSeas
                 bool odd = s % 2 == 1;
                 p.Line(p.MidV + dir * (odd ? 10f + step : 12f), p.MidV + dir * p.Reach, 1f, delegate(IntVec3 c) { if (!Chance(0.08f)) p.Solid(c, built); });
                 for (int r = 1; r <= rings; r++) p.Slot((p.MidV + Vector3Utility.FromAngleFlat(a + 180f / spokes) * (10f + (r - 0.5f) * step)).ToIntVec3());
+                // round 61: posts stand here and there just inside each ring, between the spokes
+                for (int r = 1; r <= rings; r++) if (Chance(0.35f)) Post(p, (p.MidV + Vector3Utility.FromAngleFlat(a + 90f / spokes) * (10f + r * step - 1.6f)).ToIntVec3());
             }
             p.Rim(3f);
         }

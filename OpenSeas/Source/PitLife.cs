@@ -37,6 +37,7 @@ using Verse.AI;
 // Round 46: a creature below half its health hides against rock and rests.
 // Round 57: small grazers stop to nibble at plants beside them.
 // Round 60: hunters creep up on small fish, then dart in.
+// Round 63: at dawn the small fry gather under the hole.
 //
 // Not tested in the game. C# 5.
 
@@ -84,6 +85,7 @@ namespace OpenSeas
             Young(reacted);
             Graze(reacted);
             Stalk(reacted);
+            Dawn(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -383,6 +385,28 @@ namespace OpenSeas
                     Dash(h, mark.Position);
                     Flee(mark, h.Position);
                     done.Add(mark);
+                }
+            }
+        }
+
+        // ---- round 63: dawn. In the hour after 5 in the morning the small fry drift in under the hole, where the first
+        // light comes down, and mill about there before the day scatters them.
+        void Dawn(HashSet<Pawn> done)
+        {
+            if (GenLocalDate.HourOfDay(map) != 5) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander || !Rand.Chance(0.3f)) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null || info.size >= 0.8f || f.Position.InHorDistOf(map.Center, 10f)) continue;
+                for (int t = 0; t < 5; t++)
+                {
+                    IntVec3 c = map.Center + GenRadial.RadialPattern[Rand.Range(9, 80)] ;
+                    if (!c.InBounds(map) || !c.Standable(map) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(f, c);
+                    done.Add(f);
+                    break;
                 }
             }
         }
