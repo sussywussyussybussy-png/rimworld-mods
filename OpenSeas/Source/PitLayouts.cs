@@ -225,6 +225,35 @@ namespace OpenSeas
                             if (p.In(c) && !p.Solid(c) && Chance(0.5f)) p.Floor(c, p.lo);
                         }
                     break;
+                case "City":
+                case "TownHall":
+                    // round 97: lamp posts along the streets, on a regular spacing, never on a house
+                    for (int lz = 8; lz < p.H - 8; lz += 9)
+                        for (int lx = 8; lx < p.W - 8; lx += 9)
+                        {
+                            IntVec3 c = new IntVec3(lx, 0, lz);
+                            if (c.GetTerrain(p.map) == p.hi && !p.Solid(c) && Chance(0.6f)) Post(p, c);
+                        }
+                    break;
+                case "Lava":
+                    // round 98: columns of black basalt stand along the lava rivers
+                    foreach (IntVec3 c in p.map.AllCells)
+                    {
+                        if (!Chance(0.012f) || p.Solid(c) || c.GetTerrain(p.map) == (p.pool ?? p.lo)) continue;
+                        bool bank = false;
+                        for (int k = 0; k < 8 && !bank; k++) { IntVec3 o = c + GenAdj.AdjacentCells[k]; bank = o.InBounds(p.map) && o.GetTerrain(p.map) == (p.pool ?? p.lo); }
+                        if (bank) p.Disc(p.V(c), Rand.Range(0.6f, 1.3f), delegate(IntVec3 d) { if (d.GetTerrain(p.map) != (p.pool ?? p.lo)) p.Rock(d); });
+                    }
+                    break;
+                case "Brinicle":
+                    // round 99: brinicles: thin spires of ice-rock hanging down in lines, each tapering off
+                    for (int k = 0; k < (p.W * p.H) / 2500; k++)
+                    {
+                        Vector3 at = new Vector3(Rand.Range(10f, p.W - 10f), 0f, Rand.Range(10f, p.H - 10f));
+                        Vector3 d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                        for (int s = 0; s < Rand.Range(3, 8); s++) if (Chance(0.8f)) p.Rock((at + d * s).ToIntVec3());
+                    }
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
