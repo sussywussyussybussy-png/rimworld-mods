@@ -36,6 +36,7 @@ using Verse.AI;
 // Round 43: a small fish bolting sets off small fish of other kinds beside it.
 // Round 46: a creature below half its health hides against rock and rests.
 // Round 57: small grazers stop to nibble at plants beside them.
+// Round 60: hunters creep up on small fish, then dart in.
 //
 // Not tested in the game. C# 5.
 
@@ -82,6 +83,7 @@ namespace OpenSeas
             Wounded(reacted, now);
             Young(reacted);
             Graze(reacted);
+            Stalk(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -340,6 +342,48 @@ namespace OpenSeas
                 if (plant.Position.ShouldSpawnMotesAt(map))
                     for (int k = 0; k < 3; k++)
                         FleckMaker.ThrowDustPuffThick(plant.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map, 0.3f, new Color(0.45f, 0.8f, 0.4f, 0.7f));
+            }
+        }
+
+        // ---- round 60: stalking. Now and then a hunter picks out a small fish within 10: it creeps up slowly, and once
+        // within 3.5 it darts in and the little one bolts.
+        void Stalk(HashSet<Pawn> done)
+        {
+            List<FishPawn> prey = new List<FishPawn>(), hunters = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || !Idle(f)) continue;
+                if (f.RaceProps.predator) { if (Rand.Chance(0.25f)) hunters.Add(f); continue; }
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info != null && info.size < 0.5f) prey.Add(f);
+            }
+            foreach (FishPawn h in hunters)
+            {
+                FishPawn mark = null; float best = 10f;
+                foreach (FishPawn q in prey)
+                {
+                    if (done.Contains(q) || q.def == h.def) continue;
+                    float d = (q.Position - h.Position).LengthHorizontal;
+                    if (d < best) { best = d; mark = q; }
+                }
+                if (mark == null || !h.CanReach(mark.Position, PathEndMode.Touch, Danger.Some)) continue;
+                done.Add(h);
+                if (best > 3.5f)
+                {
+                    IntVec3 c = mark.Position + (h.Position - mark.Position).ClampMagnitude(3);
+                    if (!c.InBounds(map) || !c.Standable(map)) c = mark.Position;
+                    if (fleeing.Contains(h)) continue;
+                    Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
+                    j.locomotionUrgency = LocomotionUrgency.Amble;
+                    h.jobs.StartJob(j, JobCondition.InterruptForced);
+                }
+                else
+                {
+                    Dash(h, mark.Position);
+                    Flee(mark, h.Position);
+                    done.Add(mark);
+                }
             }
         }
 

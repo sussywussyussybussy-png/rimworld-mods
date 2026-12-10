@@ -661,6 +661,7 @@ namespace OpenSeas
                 p.Solid(c, built);
                 if (!built) p.Solid(c + IntVec3.North, false);
                 if (i % 140 == 70) p.Slot((p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * (r + pitch)).ToIntVec3());
+                if (i % 140 == 0 && pitch >= 5f) Post(p, (p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * (r + pitch * 0.5f)).ToIntVec3());      // round 59: posts down the path
             }
             p.Rim(3f);
         }
@@ -926,6 +927,17 @@ namespace OpenSeas
                     }
                     for (int a = 1; a < cell; a++) for (int b = 1; b < cell; b++) p.Floor(new IntVec3(x0 + a, 0, z0 + b), p.main);
                     if (Chance(0.6f)) p.Slot(new IntVec3(x0 + 1 + Rand.Range(0, Mathf.Max(1, cell - 2)), 0, z0 + 1));
+                }
+            // round 58: the dead ends (a cell with one way out) are little alcoves of the low floor, most with something
+            // left in them
+            for (int i = 0; i < nx; i++)
+                for (int j = 0; j < nz; j++)
+                {
+                    int ways = (eastOpen[i, j] ? 1 : 0) + (i > 0 && eastOpen[i - 1, j] ? 1 : 0) + (northOpen[i, j] ? 1 : 0) + (j > 0 && northOpen[i, j - 1] ? 1 : 0);
+                    if (ways != 1) continue;
+                    int x0 = area.minX + i * cell, z0 = area.minZ + j * cell;
+                    for (int a = 1; a < cell; a++) for (int b = 1; b < cell; b++) p.Floor(new IntVec3(x0 + a, 0, z0 + b), p.lo);
+                    if (Chance(0.7f)) p.Slot(new IntVec3(x0 + cell / 2, 0, z0 + cell / 2));
                 }
             // a way in on each side
             for (int s = 0; s < 4; s++)
