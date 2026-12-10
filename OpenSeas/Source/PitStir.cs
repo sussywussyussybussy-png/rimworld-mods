@@ -22,6 +22,7 @@ using Verse;
 //  - Round 19: bells, notes and drops send rings of light spreading out (bell field, bandstand, bath).
 //  - Round 21: ember cracks glow and spit sparks; sulphur flats breathe yellow fumes.
 //  - Round 22: star floor, coins, ice and glass glint; aurora silt glows; tar burps; brine and kelp beds bubble.
+//  - Round 23: big creatures on the move leave a wake of bubbles.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -133,6 +134,18 @@ namespace OpenSeas
                         if (Rand.Chance(0.06f)) Bubbles(at, 2 + Rand.Range(0, 3));
                         break;
                 }
+            }
+            // round 23: wakes. A creature of size 1 and up on the move leaves bubbles behind it, more the bigger and faster
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.pather == null || !f.pather.Moving || !view.Contains(f.Position)) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null || info.size < 1f) continue;
+                bool fast = f.CurJob != null && f.CurJob.locomotionUrgency == Verse.AI.LocomotionUrgency.Sprint;
+                if (!Rand.Chance(Mathf.Min(0.9f, 0.2f * info.size * (fast ? 2f : 1f)))) continue;
+                Vector3 back = f.DrawPos - f.Rotation.FacingCell.ToVector3() * Mathf.Min(info.size * 0.5f, 2f);
+                if (back.ShouldSpawnMotesAt(map)) FleckMaker.ThrowAirPuffUp(back + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map);
             }
             // deep down (layer 5 and below) the creatures glow faintly now and then, the bigger ones more often
             if (depth >= 5)
