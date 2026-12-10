@@ -156,6 +156,19 @@ namespace OpenSeas
                 int e = Mathf.Min(Mathf.Min(c.x, W - 1 - c.x), Mathf.Min(c.z, H - 1 - c.z));
                 if (e < thick + (float)rim.GetValue(c.x, 0, c.z) * 3f && rock != null && c.GetEdifice(map) == null) GenSpawn.Spawn(rock, c, map);
             }
+            // round 51: spurs of rock run in from the rim here and there, tapering, so the edge is a coast and not a wall
+            int spurs = (W + H) / 25;
+            for (int k = 0; k < spurs; k++)
+            {
+                int side = Rand.Range(0, 4);
+                Vector3 at = side == 0 ? new Vector3(Rand.Range(8f, W - 8f), 0f, 1f) : side == 1 ? new Vector3(Rand.Range(8f, W - 8f), 0f, H - 2f)
+                    : side == 2 ? new Vector3(1f, 0f, Rand.Range(8f, H - 8f)) : new Vector3(W - 2f, 0f, Rand.Range(8f, H - 8f));
+                float ang = (side == 0 ? 0f : side == 1 ? 180f : side == 2 ? 90f : 270f) + Rand.Range(-30f, 30f);
+                Vector3 dir = Vector3Utility.FromAngleFlat(ang);
+                float len = Rand.Range(6f, 14f);
+                for (float u = 0f; u < len; u += 0.7f)
+                    Disc(at + dir * u, Mathf.Lerp(1.6f, 0.4f, u / len), delegate(IntVec3 c) { Rock(c); });
+            }
         }
 
         public void NoiseFloor(float freq)
