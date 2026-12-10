@@ -337,6 +337,8 @@ namespace OpenSeas
                 {
                     movers.Add(p.DrawPos);
                     if (Rand.Value < dt * 2.5f) Bubble(p.DrawPos + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(-0.1f, 0.2f)), Rand.Range(0.06f, 0.12f), Rand.Range(0.8f, 1.6f));     // a swimmer's wake
+                    if (p.RaceProps != null && p.RaceProps.Humanlike && Rand.Value < dt * 0.9f)      // a diver's feet kick up the silt
+                        try { FleckMaker.ThrowDustPuffThick(p.DrawPos + new Vector3(Rand.Range(-0.15f, 0.15f), 0f, -0.35f), map, Rand.Range(0.45f, 0.8f), new Color(0.5f, 0.55f, 0.48f, 0.45f)); } catch (Exception) { }
                 }
                 float due;
                 if (!nextBreath.TryGetValue(p.thingIDNumber, out due)) { nextBreath[p.thingIDNumber] = clock + Rand.Range(0.5f, 4f); continue; }
