@@ -67,6 +67,19 @@ namespace OpenSeas
         }
     }
 
+    // The chill, scald and crush ease only once the diver is out of the layers. While they are down, the fading fought
+    // the slow build of mild water (0.0015 a degree a step against 0.006 a step of fading), so the hediff fell to nothing
+    // and came back every few seconds.
+    public class HediffComp_PitEase : HediffComp_SeverityPerDay
+    {
+        public override float SeverityChangePerDay()
+        {
+            Pawn p = Pawn;
+            if (p != null && p.Spawned && CesspitLayers.DepthOf(p.Map) >= 1) return 0f;
+            return base.SeverityChangePerDay();
+        }
+    }
+
     public static class CesspitBody
     {
         public const int BaseAir = 10000;

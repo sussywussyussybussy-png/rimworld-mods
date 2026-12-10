@@ -2677,6 +2677,7 @@
     <everCurableByItem>false</everCurableByItem>
     <comps>
       <li Class="HediffCompProperties_SeverityPerDay">
+        <compClass>OpenSeas.HediffComp_PitEase</compClass>
         <severityPerDay>-0.6</severityPerDay>
       </li>
     </comps>
@@ -2762,6 +2763,7 @@
     <everCurableByItem>false</everCurableByItem>
     <comps>
       <li Class="HediffCompProperties_SeverityPerDay">
+        <compClass>OpenSeas.HediffComp_PitEase</compClass>
         <severityPerDay>-1.5</severityPerDay>
       </li>
     </comps>
@@ -2844,6 +2846,7 @@
     <everCurableByItem>false</everCurableByItem>
     <comps>
       <li Class="HediffCompProperties_SeverityPerDay">
+        <compClass>OpenSeas.HediffComp_PitEase</compClass>
         <severityPerDay>-1.5</severityPerDay>
       </li>
     </comps>
