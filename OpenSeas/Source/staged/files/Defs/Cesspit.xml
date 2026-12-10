@@ -3154,7 +3154,7 @@
       </bodyPartGroups>
       <layers>
         <li>Middle</li>
-        <li>Outer</li>
+        <li>Shell</li>
       </layers>
       <tags>
         <li>OS_PitGear</li>
@@ -3223,7 +3223,7 @@
       </bodyPartGroups>
       <layers>
         <li>Middle</li>
-        <li>Outer</li>
+        <li>Shell</li>
       </layers>
       <tags>
         <li>OS_PitGear</li>
@@ -3293,7 +3293,7 @@
       </bodyPartGroups>
       <layers>
         <li>Middle</li>
-        <li>Outer</li>
+        <li>Shell</li>
       </layers>
       <tags>
         <li>OS_PitGear</li>
