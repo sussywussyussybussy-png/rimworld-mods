@@ -30,6 +30,7 @@ using Verse;
 //  - Round 36: lightning in the weather station, rain in the drowned sky. Round 38: a huge shadow passes in the leviathan's water.
 //  - Round 39: at the faster game speeds these are looked at less often. Round 40: rainbow sparkle in the glass and prism places.
 //  - Round 42: spokes of light turn round the mill's wheels. Round 44: on the underside of the sea the bubbles fall.
+//  - Round 45: hunters' eyes glint at night. Round 47: a fixed starfield twinkles in the star places.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -45,6 +46,7 @@ namespace OpenSeas
         List<float> heading;
         List<Vector3> spots;
         List<float> spotHeading;
+        List<IntVec3> starfield;
         int shadowAt = -1;
         Vector3 shadowFrom, shadowDir;
         readonly List<KeyValuePair<Vector3, int>> rings = new List<KeyValuePair<Vector3, int>>();
@@ -307,6 +309,33 @@ namespace OpenSeas
                     float spin = (now * 0.8f + t.thingIDNumber * 37f) % 90f;
                     for (int s = 0; s < 4; s++) Hand(map, view, t.DrawPos, spin + s * 90f, 3.2f, 0.6f, 1f);
                 }
+            // round 45: at night the eyes of the creatures that hunt divers catch the light: a pair of small glints at
+            // the head now and then. Round 47: in the star places a fixed field of stars twinkles, a few at a time.
+            if (PitLife.Night())
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f == null || f.Dead || f.Fish == null || !view.Contains(f.Position) || !Rand.Chance(0.25f)) continue;
+                    if (PitCreatures.Sight(f.Fish.defName, true) <= 0f) continue;
+                    Vector3 face = f.DrawPos + f.Rotation.FacingCell.ToVector3() * 0.35f;
+                    Vector3 side = new Vector3(f.Rotation.FacingCell.z, 0f, -f.Rotation.FacingCell.x) * 0.12f;
+                    if (face.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowLightningGlow(face + side, map, 0.25f); FleckMaker.ThrowLightningGlow(face - side, map, 0.25f); }
+                }
+            if (place == "Stars" || place == "Planetarium" || place == "Starfall")
+            {
+                if (starfield == null)
+                {
+                    starfield = new List<IntVec3>();
+                    Rand.PushState(map.uniqueID);
+                    for (int k = 0; k < map.Area / 120; k++) starfield.Add(CellFinder.RandomCell(map));
+                    Rand.PopState();
+                }
+                for (int k = 0; k < 5 && starfield.Count > 0; k++)
+                {
+                    IntVec3 s = starfield.RandomElement();
+                    if (view.Contains(s) && s.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(s.ToVector3Shifted(), map, Rand.Range(0.3f, 0.6f));
+                }
+            }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
             if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
             {

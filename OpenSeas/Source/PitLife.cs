@@ -34,6 +34,7 @@ using Verse.AI;
 // Round 37: a diver arriving down the hole sends up bubbles and scatters the small fry.
 // Round 41: the young keep close behind a grown one of their kind.
 // Round 43: a small fish bolting sets off small fish of other kinds beside it.
+// Round 46: a creature below half its health hides against rock and rests.
 //
 // Not tested in the game. C# 5.
 
@@ -76,6 +77,7 @@ namespace OpenSeas
 
             HashSet<Pawn> reacted = React(now);
             Arrivals(reacted);
+            Wounded(reacted, now);
             Young(reacted);
             Scavenge(reacted);
             Court(reacted, now);
@@ -287,6 +289,26 @@ namespace OpenSeas
                 if (!c.InBounds(map) || !c.Standable(map) || !y.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
                 Go(y, c);
                 done.Add(y);
+            }
+        }
+
+        // ---- round 46: the wounded. A creature at less than half its health gets out of the way: it tucks in against
+        // rock near it and stays there a long while, as the small fry do at night.
+        void Wounded(HashSet<Pawn> done, int now)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || f.health == null || f.health.summaryHealth.SummaryHealthPercent >= 0.5f || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
+                if (Snug(f.Position)) { done.Add(f); nextTrip[f] = now + 250 * 12; continue; }
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 10f, false))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || !Snug(c) || !Rand.Chance(0.25f) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(f, c);
+                    done.Add(f);
+                    nextTrip[f] = now + 250 * 12;
+                    break;
+                }
             }
         }
 
