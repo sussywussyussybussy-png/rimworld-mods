@@ -377,6 +377,7 @@ namespace OpenSeas
             float outer = p.Reach * size * 2f, inner = 15f;
             float[] ways = new float[causeways];
             for (int i = 0; i < causeways; i++) ways[i] = Rand.Range(0f, 360f);
+            List<Vector3> islets = new List<Vector3>();
             foreach (IntVec3 c in p.map.AllCells)
             {
                 Vector3 d = p.V(c) - p.MidV;
@@ -388,6 +389,15 @@ namespace OpenSeas
                 if (way) { p.Floor(c, p.hi); continue; }
                 p.Floor(c, p.pool ?? p.lo);
                 if (r > outer - 1.5f && Chance(0.06f)) p.Slot(c);
+                if (r > inner + 6f && r < outer - 5f && Chance(0.004f)) islets.Add(p.V(c));      // round 53
+            }
+            // round 53: small islets out in the lake, a rock or two on each, one in three with something on it
+            foreach (Vector3 v in islets)
+            {
+                float ir = Rand.Range(1.8f, 3.5f);
+                p.Disc(v, ir, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                if (Chance(0.7f)) p.Disc(v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (ir * 0.5f), 0.8f, delegate(IntVec3 c) { p.Rock(c); });
+                if (Chance(0.33f)) p.Slot(v.ToIntVec3());
             }
             p.Rim(4f);
         }
@@ -426,6 +436,12 @@ namespace OpenSeas
                     if (rows && (z / spacing) % 4 == 3) { p.Slot(new IntVec3(x, 0, z)); continue; }      // an aisle every fourth row
                     if (!rows && Chance(0.12f)) { p.Slot(new IntVec3(x, 0, z)); continue; }               // a clearing
                     Vector3 c = new Vector3(x + jx, 0f, z + jz);
+                    if (Chance(0.08f))                    // round 54: a pillar fallen, lying in a line of broken rock
+                    {
+                        Vector3 fd = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                        for (float u = 0f; u < spacing * 0.9f; u += 1f) if (Chance(0.75f)) p.Rock((c + fd * u).ToIntVec3());
+                        continue;
+                    }
                     p.Disc(c, thick * Rand.Range(0.6f, 1.2f), delegate(IntVec3 cell) { p.Rock(cell); });
                 }
             p.Rim(3f);
@@ -465,6 +481,13 @@ namespace OpenSeas
                 p.Disc(c, r, delegate(IntVec3 cell) { p.Floor(cell, pooled ? (p.pool ?? p.lo) : p.lo); });
                 p.Ring(c, r + 0.6f, gaps, 2.5f, delegate(IntVec3 cell) { p.Rock(cell); });
                 if (r > 2.5f) p.Ring(c, r + 1.6f, gaps, 3f, delegate(IntVec3 cell) { if (Chance(0.4f)) p.Rock(cell); });
+                // round 52: rays of thrown-out stone run off from the rim, and a big crater has a peak in its middle
+                for (int ray = Rand.Range(3, 7); ray > 0; ray--)
+                {
+                    Vector3 rd = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                    for (float u = r + 2.5f; u < r * 2.2f + 4f; u += 1.3f) if (Chance(0.45f)) p.Rock((c + rd * u).ToIntVec3());
+                }
+                if (r > 7f) p.Disc(c + new Vector3(2.5f, 0f, 0f), 1.3f, delegate(IntVec3 cell) { p.Rock(cell); });
                 p.Slot(c.ToIntVec3());
             }
             p.Rim(4f);
