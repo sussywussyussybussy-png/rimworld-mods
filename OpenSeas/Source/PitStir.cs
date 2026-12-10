@@ -15,6 +15,7 @@ using Verse;
 //  - Each place has its own air (round 7): steam where it is hot, glints where it is starry, murk in the dead places,
 //    rime where it is cold, floating dust in the busy ones.
 //  - Round 11: the lighthouse sweeps a beam round from the middle; the aurora hangs waving ribbons of light.
+//  - Round 12: the heart beats; the clock keeps the hour with two hands of light; stars streak across the starry places.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -50,6 +51,17 @@ namespace OpenSeas
             return 0;
         }
 
+
+        // a line of light from the middle at an angle (0 is north, clockwise), for the clock's hands
+        static void Hand(Map map, CellRect view, float ang, float reach, float size)
+        {
+            Vector3 o = map.Center.ToVector3Shifted(), dir = Vector3Utility.FromAngleFlat(ang);
+            for (float r = 3f; r < reach; r += 2f)
+            {
+                IntVec3 c = (o + dir * r).ToIntVec3();
+                if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, size);
+            }
+        }
         string SafeKey()
         {
             try { return GenStep_CesspitLayer.LayoutKey(map); } catch (Exception) { return null; }
@@ -136,6 +148,37 @@ namespace OpenSeas
                     IntVec3 c = (o + dir * r).ToIntVec3();
                     if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map))
                         FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, Mathf.Lerp(1.8f, 0.7f, r / reach));
+                }
+            }
+            // round 12: the heart beats (two pulses, a rest); the clock's two hands keep the hour; stars fall streaking
+            else if (place == "Heart")
+            {
+                int beat = (now / 30) % 5;
+                if (beat == 0 || beat == 1)
+                {
+                    Vector3 o = map.Center.ToVector3Shifted();
+                    float r = beat == 0 ? 7f : 10f;
+                    for (int k = 0; k < 10; k++)
+                    {
+                        IntVec3 c = (o + Vector3Utility.FromAngleFlat(k * 36f + beat * 18f) * r).ToIntVec3();
+                        if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, beat == 0 ? 2.2f : 1.4f);
+                    }
+                }
+            }
+            else if (place == "Clock")
+            {
+                float hours = (Find.TickManager.TicksAbs % GenDate.TicksPerDay) / (float)GenDate.TicksPerHour;
+                Hand(map, view, (hours % 12f) / 12f * 360f, Mathf.Min(map.Size.x, map.Size.z) * 0.22f, 1.6f);
+                Hand(map, view, (hours % 1f) * 360f, Mathf.Min(map.Size.x, map.Size.z) * 0.38f, 1.1f);
+            }
+            else if ((place == "Starfall" || place == "Stars") && Rand.Chance(0.12f))
+            {
+                Vector3 s = new Vector3(Rand.Range(view.minX, view.maxX + 1), 0f, Rand.Range(view.minZ, view.maxZ + 1));
+                Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(120f, 150f));
+                for (int k = 0; k < 7; k++)
+                {
+                    IntVec3 c = (s + dir * k * 1.2f).ToIntVec3();
+                    if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, Mathf.Lerp(1.6f, 0.3f, k / 6f));
                 }
             }
             else if (place == "Aurora")
