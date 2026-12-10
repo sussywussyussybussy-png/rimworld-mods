@@ -83,11 +83,34 @@ namespace OpenSeas
         // A fish killed by the net's blow is not killed (FishPawn.Kill asks): it is caught, or tangled.
         public static bool Spares(Pawn fish, DamageInfo? d)
         {
-            if (fish == null || !d.HasValue) return false;
+            if (fish == null || !fish.Spawned) return false;
             Pawn by; ThingWithComps net;
-            if (!ByNet(d.Value, out by, out net)) return false;
-            Struck(fish, by, net);
+            if (d.HasValue && ByNet(d.Value, out by, out net)) { Struck(fish, by, net); return true; }
+            // a death with no blow named (an animated execution, say): one beside it swinging a hand net at it
+            by = Swinger(fish);
+            if (by == null) return false;
+            Struck(fish, by, by.equipment.Primary);
             return true;
+        }
+
+        static Pawn Swinger(Pawn fish)
+        {
+            Map m = fish.Map;
+            int now = Find.TickManager.TicksGame;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(fish.Position, 2.9f, true))
+            {
+                if (!c.InBounds(m)) continue;
+                List<Thing> things = c.GetThingList(m);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Pawn p = things[i] as Pawn;
+                    if (p == null || p == fish || p.equipment == null || p.equipment.Primary == null || p.equipment.Primary.def.defName != NetDef) continue;
+                    bool atIt = p.CurJob != null && p.CurJob.targetA.Thing == fish;
+                    if (!atIt && p.mindState != null && p.mindState.lastAttackedTarget.Thing == fish && now - p.mindState.lastAttackTargetTick < 180) atIt = true;
+                    if (atIt) return p;
+                }
+            }
+            return null;
         }
 
         // What the net does to the one it lands on; true if no harm is to be done (the blow is the net's alone).
