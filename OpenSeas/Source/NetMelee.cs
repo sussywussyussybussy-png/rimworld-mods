@@ -2,11 +2,15 @@
 // drawn over them, slowing them until they are downed) and insta-catches small fish. If it happens to be used to tangle
 // something then it is used up immediately"). A melee weapon: a blow that lands
 //  - on a small fish that can be kept alive catches it outright, a live fish in the pack (the net is kept);
+//  - on any other fish never hurts it: a bigger one is tangled like anyone else (the user: "too big of a fish to
+//    capture... it's meant to tangle");
 //  - on anything else that is up and not already in a net throws the net over it: OS_Tangled slows its moving and its
 //    hands and a net is drawn over it (NetTangleDrawer) until it goes down (or struggles free after a day). The net
 //    stays on it, so the hand net is gone from its holder's hands.
 //  - on one already in a net, or down, is a plain light blow.
-// What a blow does is done on the next tick (Pending), not inside the attack itself.
+// What a blow does is done on the next tick (Pending), not inside the attack itself. It is caught at the game's melee
+// attack, at the damage itself (Take_Pre: Melee Animation's duels and executions do not go through the first), and
+// at a fish's own damage and death (FishPawn).
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -32,6 +36,8 @@ namespace OpenSeas
             var m = AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget");
             if (m == null) { Log.Warning("[Open Seas] the hand net: no melee damage method to patch."); return; }
             h.Patch(m, new HarmonyMethod(typeof(NetMelee), "Melee_Pre"));
+            var take = AccessTools.Method(typeof(Thing), "TakeDamage", new[] { typeof(DamageInfo) });
+            if (take != null) h.Patch(take, new HarmonyMethod(typeof(NetMelee), "Take_Pre"));
             notes.Add("hand net: on");
         }
 
@@ -41,18 +47,66 @@ namespace OpenSeas
             {
                 ThingWithComps net = __instance.EquipmentSource;
                 if (net == null || net.def.defName != NetDef) return true;
-                Pawn by = __instance.CasterPawn, p = target.Thing as Pawn;
-                if (by == null || p == null || p.Dead || !p.Spawned) return true;
-                bool fish = p is FishPawn && PitCatch.Small(p) && !PitCatch.Lassoed(p) && LiveFish.LiveOf(((FishPawn)p).Fish) != null;
-                if (!fish && (p.Downed || Tangled == null || p.health.hediffSet.HasHediff(Tangled))) return true;
-                for (int i = 0; i < pending.Count; i++) if (pending[i].target == p) { __result = new DamageWorker.DamageResult(); return false; }
-                Blow b = new Blow(); b.by = by; b.target = p; b.net = net; b.fish = fish;
-                pending.Add(b);
+                if (!Struck(target.Thing as Pawn, __instance.CasterPawn, net)) return true;
                 __result = new DamageWorker.DamageResult();
                 return false;
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hand net: " + e, 81224533); return true; }
         }
+
+        // The same at the damage itself, for blows that do not come through the game's own melee attack (Melee
+        // Animation's duels and executions): a blow from the hand net does the net's work and no harm.
+        static bool Take_Pre(Thing __instance, DamageInfo dinfo, ref DamageWorker.DamageResult __result)
+        {
+            Pawn p = __instance as Pawn;
+            if (p == null || dinfo.Instigator == null && dinfo.Weapon == null) return true;
+            try
+            {
+                Pawn by; ThingWithComps net;
+                if (!ByNet(dinfo, out by, out net) || !Struck(p, by, net)) return true;
+                __result = new DamageWorker.DamageResult();
+                return false;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hand net's blow: " + e, 81224535); return true; }
+        }
+
+        // Is this the hand net's blow? Its weapon is the net, or it is a blow from one holding the net.
+        public static bool ByNet(DamageInfo d, out Pawn by, out ThingWithComps net)
+        {
+            by = d.Instigator as Pawn;
+            net = by != null && by.equipment != null ? by.equipment.Primary : null;
+            if (net != null && net.def.defName != NetDef) net = null;
+            if (d.Weapon != null) return d.Weapon.defName == NetDef;
+            return net != null && d.Def != null && !d.Def.isRanged && !d.Def.isExplosive;
+        }
+
+        // A fish killed by the net's blow is not killed (FishPawn.Kill asks): it is caught, or tangled.
+        public static bool Spares(Pawn fish, DamageInfo? d)
+        {
+            if (fish == null || !d.HasValue) return false;
+            Pawn by; ThingWithComps net;
+            if (!ByNet(d.Value, out by, out net)) return false;
+            Struck(fish, by, net);
+            return true;
+        }
+
+        // What the net does to the one it lands on; true if no harm is to be done (the blow is the net's alone).
+        //  - a small fish that can be kept alive is caught;
+        //  - anyone else up and not in a net already is tangled (and the net stays on them);
+        //  - a fish is never hurt by the net; anyone else already in it, or down, takes a plain light blow.
+        public static bool Struck(Pawn p, Pawn by, ThingWithComps net)
+        {
+            if (p == null || by == null || p.Dead || !p.Spawned) return false;
+            bool isFish = p is FishPawn;
+            bool catchIt = isFish && PitCatch.Small(p) && !PitCatch.Lassoed(p) && LiveFish.LiveOf(((FishPawn)p).Fish) != null;
+            bool tangle = !catchIt && !p.Downed && Tangled != null && !p.health.hediffSet.HasHediff(Tangled) && !(isFish && PitCatch.Lassoed(p));
+            if (!catchIt && !tangle) return isFish;
+            for (int i = 0; i < pending.Count; i++) if (pending[i].target == p) return true;
+            Blow b = new Blow(); b.by = by; b.target = p; b.net = net; b.fish = catchIt;
+            pending.Add(b);
+            return true;
+        }
+
 
         // From NetTangleDrawer's tick (any map; the list is shared, so whichever map ticks first does it).
         public static void Pending()
@@ -76,9 +130,11 @@ namespace OpenSeas
                     p.health.AddHediff(Tangled);
                     MoteMaker.ThrowText(p.DrawPos, p.Map, "Tangled", new Color(0.9f, 0.85f, 0.6f), 2.5f);
                     FleckMaker.ThrowDustPuff(p.Position, p.Map, 1f);
-                    if (b.net != null && !b.net.Destroyed && b.by.equipment != null && b.by.equipment.Primary == b.net)
+                    ThingWithComps net = b.net;
+                    if (net == null && b.by.equipment != null && b.by.equipment.Primary != null && b.by.equipment.Primary.def.defName == NetDef) net = b.by.equipment.Primary;
+                    if (net != null && !net.Destroyed && b.by.equipment != null && b.by.equipment.Primary == net)
                     {
-                        b.by.equipment.DestroyEquipment(b.net);
+                        b.by.equipment.DestroyEquipment(net);
                         if (b.by.Faction != null && b.by.Faction.IsPlayer)
                             Messages.Message(b.by.LabelShortCap + "'s hand net is left on " + p.LabelShort + ".", p, MessageTypeDefOf.NeutralEvent, false);
                     }

@@ -238,6 +238,8 @@ namespace OpenSeas
         {
             base.PreApplyDamage(ref dinfo, out absorbed);
             if (!absorbed && PitCatch.Lassoed(this)) { absorbed = true; return; }        // on a lasso, kept alive (PitCatch.cs)
+            Pawn netBy; ThingWithComps netOf;
+            if (!absorbed && NetMelee.ByNet(dinfo, out netBy, out netOf)) { NetMelee.Struck(this, netBy, netOf); absorbed = true; return; }     // the hand net never hurts a fish (NetMelee.cs)
             if (!absorbed) PitWays.Before(this, ref dinfo);       // the redesign's ways (PitWays.cs): shut up in its shell
             if (absorbed || Fish == null || Fish.defName != "Fish_Pit_StoneCarp" || !Spawned || pather == null || pather.Moving) return;
             absorbed = true;
@@ -254,6 +256,7 @@ namespace OpenSeas
         public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null)
         {
             if (PitCatch.Lassoed(this)) return;                     // on a lasso, kept alive (PitCatch.cs)
+            if (NetMelee.Spares(this, dinfo)) return;               // the hand net catches or tangles, never kills (NetMelee.cs)
             PitWays.OnDeath(this);                                  // its young swim free (PitWays.cs)
             try { PitAmbush.Reveal(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
