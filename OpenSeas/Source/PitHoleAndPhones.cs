@@ -9,6 +9,7 @@
 //    backwards; in the drowned railway station a few big station clocks, slow, all agreeing with each other.
 //  - SCONCES on the drowned grand hotel's walls: brass lamps with glass shades, glowing warm and flickering, now
 //    and then one guttering almost out and catching again.
+//  - THE BREWERY'S CASKS SEEP: now and then one lets a thin trail of amber bubbles up from its bung.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -33,6 +34,10 @@ namespace OpenSeas
         float ringUntil;
         List<Clock> clocks;
         List<Vector3> sconces;
+        struct Seep { public Vector3 at; public float age, life, size, sway; }
+        readonly List<Seep> seeps = new List<Seep>();
+        List<Thing> casks;
+        float nextCask;
 
         static Material spiralA, spiralB, glowMat, dotMat, crankMat, rotaryMat, ringMat, faceMat, handMat, sconceMat;
         static MaterialPropertyBlock block;
@@ -53,6 +58,7 @@ namespace OpenSeas
                 if (cd != null && cd.layer == map && cd.biome == PitExchange.Key) Phones(view, dt);
                 if (cd != null && cd.layer == map && (cd.biome == "Clock" || cd.biome == "Station")) Clocks(view, cd.biome == "Station");
                 if (cd != null && cd.layer == map && cd.biome == "Hotel") Sconces(view);
+                if (cd != null && cd.layer == map && cd.biome == PitBrewery.Key) Casks(view, dt);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hole and the exchange's telephones: " + e, 81224640); }
         }
@@ -293,6 +299,42 @@ namespace OpenSeas
             t.SetPixels(px);
             t.Apply();
             return t;
+        }
+
+        // ---- the brewery's casks seep: now and then one in view lets a thin trail of amber bubbles up from its bung,
+        //      drifting a little as they rise and fade
+        void Casks(CellRect view, float dt)
+        {
+            if (casks == null || Find.TickManager.TicksGame % 600 == 0)
+            {
+                casks = new List<Thing>();
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(PitBrewery.CaskDef);
+                if (d != null) casks.AddRange(map.listerThings.ThingsOfDef(d));
+            }
+            if (dt > 0f && clock >= nextCask && casks.Count > 0)
+            {
+                nextCask = clock + Rand.Range(0.15f, 0.5f);
+                Thing c = casks[Rand.Range(0, casks.Count)];
+                if (c.Spawned && view.Contains(c.Position) && seeps.Count < 90)
+                {
+                    Vector3 bung = c.TrueCenter() + new Vector3(Rand.Range(-0.12f, 0.12f), 0f, 0.2f);
+                    int n = Rand.RangeInclusive(3, 7);
+                    for (int i = 0; i < n; i++)
+                        seeps.Add(new Seep { at = bung, age = -i * 0.22f, life = Rand.Range(2.2f, 3.6f), size = Rand.Range(0.06f, 0.13f), sway = Rand.Range(0f, 6f) });
+                }
+            }
+            float y = AltitudeLayer.MoteOverhead.AltitudeFor();
+            for (int i = seeps.Count - 1; i >= 0; i--)
+            {
+                Seep s = seeps[i];
+                s.age += dt;
+                if (s.age >= s.life) { seeps.RemoveAt(i); continue; }
+                seeps[i] = s;
+                if (s.age < 0f) continue;
+                float f = s.age / s.life;
+                Vector3 p = new Vector3(s.at.x + Mathf.Sin(s.age * 2.4f + s.sway) * 0.12f * f, y, s.at.z + s.age * 0.55f);
+                Draw(dotMat, p, 0f, s.size * (1f + f * 0.6f) * 2.2f, new Color(1f, 0.78f, 0.3f, 0.75f * (1f - f) * Mathf.Clamp01(s.age * 4f)));
+            }
         }
 
         static void Draw(Material m, Vector3 at, float angle, float size, Color col)
