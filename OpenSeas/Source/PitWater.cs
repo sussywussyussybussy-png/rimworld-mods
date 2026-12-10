@@ -24,6 +24,7 @@ namespace OpenSeas
         readonly List<Bit> bubbles = new List<Bit>();
         readonly List<Bit> snow = new List<Bit>();
         readonly List<Bit> pops = new List<Bit>();         // a burst bubble: a ring widening and fading
+        readonly List<Vector3> movers = new List<Vector3>();  // where something is swimming through, this frame
         readonly List<IntVec3> vents = new List<IntVec3>();
         readonly Dictionary<int, float> nextBreath = new Dictionary<int, float>();
         float clock, scrollA, scrollB;
@@ -252,11 +253,13 @@ namespace OpenSeas
                 if (view.Contains(vents[i]) && Rand.Value < dt * 5f)
                     Bubble(vents[i].ToVector3Shifted() + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 0f), Rand.Range(0.1f, 0.32f), Rand.Range(2.5f, 4.5f));
             // breath
+            movers.Clear();
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
                 Pawn p = all[i];
                 if (p.Dead || !view.Contains(p.Position)) continue;
+                if (p.pather != null && p.pather.Moving && movers.Count < 40) movers.Add(p.DrawPos);
                 float due;
                 if (!nextBreath.TryGetValue(p.thingIDNumber, out due)) { nextBreath[p.thingIDNumber] = clock + Rand.Range(0.5f, 4f); continue; }
                 if (clock < due) continue;
@@ -286,6 +289,15 @@ namespace OpenSeas
                 Bit s = snow[i];
                 s.at.z -= s.speed * dt;
                 s.at.x += Mathf.Sin(clock * 0.7f + s.phase) * 0.15f * dt;
+                // the specks part round anything swimming through them, and swirl a little behind it
+                for (int m = 0; m < movers.Count; m++)
+                {
+                    float dx = s.at.x - movers[m].x, dz = s.at.z - movers[m].z, d2 = dx * dx + dz * dz;
+                    if (d2 > 1.6f || d2 < 0.0001f) continue;
+                    float d = Mathf.Sqrt(d2), push = (1.3f - d) * 1.8f * dt;
+                    s.at.x += dx / d * push - dz / d * push * 0.5f;
+                    s.at.z += dz / d * push + dx / d * push * 0.5f;
+                }
                 if (s.at.z < view.minZ || s.at.x < view.minX - 1 || s.at.x > view.maxX + 1 || s.at.z > view.maxZ + 2)
                     s.at = new Vector3(Rand.Range(view.minX, view.maxX + 1f), 0f, s.at.z < view.minZ ? view.maxZ + 1f : Rand.Range(view.minZ, view.maxZ + 1f));
             }
