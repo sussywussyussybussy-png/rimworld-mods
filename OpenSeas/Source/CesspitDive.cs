@@ -1,8 +1,9 @@
 // DIVING THE CESSPIT
 //
 // The cesspit's crystal water has its own way down, apart from the sea floor mods' (Diving.cs never offers itself
-// here: crystal water is not the sea's). A colonist standing in crystal water on the cesspit's surface has one
-// button, "Dive into the cesspit", which takes them (and every selected colonist standing in it) to layer 1. There
+// here: crystal water is not the sea's). A colonist in the great whirlpool in the middle of the surface (CesspitWhirl) has one
+// button, "Dive into the cesspit", which takes them (and every selected colonist in it) to layer 1; elsewhere in the crystal
+// water they get "Swim to the whirlpool". There
 // is no choice of where: the cesspit has only its own layers.
 //
 // A layer is a pocket map made fresh each time it is entered and taken away as soon as no colonist is left in it:
@@ -25,6 +26,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 using Verse.Noise;
 
 namespace OpenSeas
@@ -635,7 +637,13 @@ namespace OpenSeas
 
         static bool InCrystal(Pawn p)
         {
-            return Diving.Diver(p) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map);
+            return Diving.Diver(p) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map) && CesspitWhirl.In(p.Position, p.Map);
+        }
+
+        // in the crystal water but not in the whirlpool: the only way down is in the middle
+        static bool OutsideWhirl(Pawn p)
+        {
+            return Diving.Diver(p) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map) && !CesspitWhirl.In(p.Position, p.Map);
         }
 
         static bool Below(Pawn p, CesspitDive d)
@@ -764,7 +772,8 @@ namespace OpenSeas
                     if (p.Map != from || d.WaitLeft(p) > 0) continue;
                     try
                     {
-                        IntVec3 at = Spot(surface, Scale(p.Position, from, surface), true);
+                        IntVec3 at = CesspitWhirl.SpotIn(surface);         // up out of the whirlpool
+                        if (!at.IsValid) at = Spot(surface, Scale(p.Position, from, surface), true);
                         if (at.IsValid) Move(p, surface, at);
                     }
                     catch (Exception e) { Log.Error("[Open Seas] surfacing from the cesspit: " + e); }
@@ -954,11 +963,31 @@ namespace OpenSeas
                         if (d.WaitLeft(o) > 0) { c.Disable(o.LabelShort + " is still getting their breath: " + Mathf.CeilToInt(d.WaitLeft(o) / 60f) + "s. The party comes up together."); break; }
                 return c;
             }
+            if (OutsideWhirl(p))
+            {
+                var swim = new Command_Action
+                {
+                    defaultLabel = "Swim to the whirlpool",
+                    defaultDesc = "The only way down into the cesspit is the great whirlpool in the middle of the crystal water. Every selected colonist in the crystal water swims to it; once in it, they can dive.",
+                    icon = Icon(true),
+                    action = delegate
+                    {
+                        if (!FirstPress()) return;
+                        foreach (Pawn x in Chosen(p, OutsideWhirl))
+                        {
+                            IntVec3 to = CesspitWhirl.SpotIn(x.Map);
+                            if (to.IsValid) x.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobTag.Misc);
+                        }
+                    }
+                };
+                if (d.Layer != null && d.depth > 1) swim.Disable("The party is down in " + CesspitLayers.Label(d.depth) + ". Nobody can reach them until they come back up to layer 1.");
+                return swim;
+            }
             if (!InCrystal(p)) return null;
             var dive = new Command_Action
             {
                 defaultLabel = "Dive into the cesspit",
-                defaultDesc = "Go down through the crystal water to the cesspit's first layer, " + CesspitLayers.Name(1) + ". Every selected colonist standing in crystal water goes too.\n\nNothing down there is kept: the layer is made new on the way down and is gone once nobody is left in it. A diver needs a minute after arriving before they can surface.\n\nNobody breathes down there: a diver has about four hours of air, plus what their gear carries, used faster the deeper they go. Out of air, they drown. Past the pressure they can stand, the water starts to crush them.\n\n" + CesspitBody.Status(p, 1),
+                defaultDesc = "Go down the whirlpool to the cesspit's first layer, " + CesspitLayers.Name(1) + ". Every selected colonist in the whirlpool goes too.\n\nNothing down there is kept: the layer is made new on the way down and is gone once nobody is left in it. A diver needs a minute after arriving before they can surface.\n\nNobody breathes down there: a diver has about four hours of air, plus what their gear carries, used faster the deeper they go. Out of air, they drown. Past the pressure they can stand, the water starts to crush them.\n\n" + CesspitBody.Status(p, 1),
                 icon = Icon(true),
                 action = delegate
                 {
