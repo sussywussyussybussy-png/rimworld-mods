@@ -238,7 +238,10 @@ namespace OpenSeas
             {
                 Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
                 FishGrade.Give(p, grade, look);
-                GenSpawn.Spawn(p, at, map, Rot4.Random);
+                IntVec3 spot;              // they scatter a little as they go, each with a splash
+                if (i == 0 || !CellFinder.TryFindRandomCellNear(at, map, 2, x => x.Standable(map), out spot)) spot = at;
+                GenSpawn.Spawn(p, spot, map, Rot4.Random);
+                try { FleckMaker.WaterSplash(spot.ToVector3Shifted(), map, Rand.Range(0.8f, 1.4f), 3f); } catch (Exception) { }
             }
             MoteMaker.ThrowText(at.ToVector3Shifted(), map, n > 1 ? "Released x" + n : "Released", new Color(0.75f, 0.95f, 1f), 2.5f);
         }
