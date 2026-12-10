@@ -65,7 +65,7 @@ namespace OpenSeas
             if (Current.ProgramState != ProgramState.Playing || Current.Game == null || RimWorld.Planet.WorldRendererUtility.WorldRendered) return null;
             Map m = Find.CurrentMap;
             int depth = m == null ? -1 : CesspitLayers.DepthOf(m);
-            if (depth < 0) return null;
+            if (depth <= 0) return null;          // the cesspit's surface keeps the game's own music
             string place = "surface";
             if (depth > 0) try { PitBiome b = PitBiomes.Of(depth); if (b != null && b.key != null) place = b.key; } catch (Exception) { }
             Map dm = CesspitDiving.Surface() ?? m;

@@ -876,8 +876,7 @@ namespace OpenSeas
             r.label = label;
             r.description = (fish.description.NullOrEmpty() ? "A " + label + "." : fish.description)
                 + (t.about == null ? "" : "\n\n" + t.about)
-                + (PitCreatures.Sight(fish.defName, false) > 0f ? "\n\nIt hunts divers: one it sees within " + PitCreatures.Sight(fish.defName, false).ToString("0") + " cells (" + PitCreatures.Sight(fish.defName, true).ToString("0") + " at night) it turns on and hunts until one of them is dead." : "")
-                + "\n\nAlive, it is the same " + label + " that comes up on a line; butchered, it gives " + label + " and nothing else. Best taken by " + FishGrade.MethodLabel(t.method) + ": killed that way its flesh keeps the quality of its rarity.";
+                + (PitCreatures.Sight(fish.defName, false) > 0f ? "\n\nIt hunts divers: one it sees within " + PitCreatures.Sight(fish.defName, false).ToString("0") + " cells (" + PitCreatures.Sight(fish.defName, true).ToString("0") + " at night) it turns on and hunts until one of them is dead." : "");
             r.generated = true;
             r.shortHash = 0;
             r.ClearCachedData();

@@ -22,7 +22,7 @@ namespace OpenSeas
             if (key == null) return null;
             Texture2D t;
             if (own.TryGetValue(key, out t)) return t;
-            try { t = MakeOwn(key); }
+            try { lastPx = null; t = MakeOwn(key); if (t != null) Patches(key, lastPx); }      // and its patches, from the same pixels
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a place's own overlay (" + key + "): " + e, 81224301); t = null; }
             own[key] = t;
             return t;
@@ -191,6 +191,7 @@ namespace OpenSeas
             Texture2D t = NewTex();
             Color32[] px = new Color32[N * N];
             for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(a[i]) * 255f));
+            lastPx = px;
             t.SetPixels32(px);
             t.Apply(false, true);
             return t;

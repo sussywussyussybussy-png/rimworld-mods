@@ -29,6 +29,9 @@ namespace OpenSeas
         public float aScale, bScale;
         public Vector2 aDrift, bDrift;
         public Material tintMat, vigMat, aMat, bMat;
+        public Material[] patchMats;     // the place's own pattern, in patches (PitFilterPatches.cs)
+        public int patchDepth = -1;
+        public bool patched;
     }
 
     public class MapComponent_PitFilter : MapComponent
@@ -244,12 +247,20 @@ namespace OpenSeas
             float qw = R - L, qh = T - B;
 
             Quad(f.tintMat, c, qw, qh, y);
-            if (f.b != PitMotif.None) Motif(f.bMat, f.b, f.bScale, f.bDrift, f.bCol, c, qw, qh, y + 0.01f, 1.9f);
-            if (f.a != PitMotif.None) Motif(f.aMat, f.a, f.aScale, f.aDrift, f.aCol, c, qw, qh, y + 0.02f, 0f);
+            if (f.b != PitMotif.None) Motif(f.bMat, f.b, f.bScale, f.bDrift, Lit(f.b, f.bCol, depth), c, qw, qh, y + 0.01f, 1.9f);
+            if (f.patched) DrawPatches(map, f, depth, L, R, B, T, y + 0.02f);
+            else if (f.a != PitMotif.None) Motif(f.aMat, f.a, f.aScale, f.aDrift, Lit(f.a, f.aCol, depth), c, qw, qh, y + 0.02f, 0f);
             // the dark edge stays the screen's: the part of it that falls on the map
             f.vigMat.mainTextureScale = new Vector2(qw / w, qh / h);
             f.vigMat.mainTextureOffset = new Vector2((L - camL) / w, (B - camB) / h);
             Quad(f.vigMat, c, qw, qh, y + 0.03f);
+        }
+
+        // Light in the water (caustics, rays, glints) fades the deeper the layer.
+        static Color Lit(PitMotif kind, Color col, int depth)
+        {
+            if (kind == PitMotif.Caustic || kind == PitMotif.Rays || kind == PitMotif.Sparkle) col.a *= Mathf.Clamp(1.1f - depth * 0.08f, 0.3f, 1f);
+            return col;
         }
 
         static void Quad(Material m, Vector3 c, float w, float h, float y)
@@ -298,6 +309,7 @@ namespace OpenSeas
                 f.aMat = MotifMat(f.a, f.aCol);
                 f.aMat.mainTexture = o;
                 f.aScale = Mathf.Max(f.aScale, 16f);
+                f.patched = Patches(f.key, null) != null;          // laid in patches, not over every inch (PitFilterPatches.cs)
             }
         }
 
@@ -351,6 +363,7 @@ namespace OpenSeas
             for (int y = 0; y < N; y++)
                 for (int x = 0; x < N; x++)
                     px[y * N + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(fn((float)x / N, (float)y / N)) * 255f));
+            lastPx = px;
             t.SetPixels32(px);
             t.Apply(false, true);
             return t;
@@ -403,6 +416,7 @@ namespace OpenSeas
             Texture2D t = NewTex();
             Color32[] px = new Color32[N * N];
             for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(a[i]) * 255f));
+            lastPx = px;
             t.SetPixels32(px);
             t.Apply(false, true);
             return t;
@@ -471,6 +485,7 @@ namespace OpenSeas
                     float a = Mathf.Pow(Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((d - 0.3f) / 0.7f)), 1.3f);
                     px[y * M + x] = new Color32(255, 255, 255, (byte)(a * 255f));
                 }
+            lastPx = px;
             t.SetPixels32(px);
             t.Apply(false, true);
             return t;
