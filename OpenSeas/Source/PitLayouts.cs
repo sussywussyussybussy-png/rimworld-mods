@@ -347,6 +347,27 @@ namespace OpenSeas
                         else if (Chance(0.8f)) p.Floor(c, p.hi);
                     });
                     break;
+                case "Graveyard":
+                case "Boatyard":
+                    // round 109: anchors lie about among the wrecks: a shank, a stock across its top, two flukes
+                    for (int k = 0; k < (p.W * p.H) / 6000; k++)
+                    {
+                        IntVec3 a = new IntVec3(Rand.Range(12, p.W - 12), 0, Rand.Range(12, p.H - 12));
+                        if (p.Middle(a) || p.Solid(a)) continue;
+                        Rot4 r = Rot4.Random;
+                        IntVec3 up = r.FacingCell, side = r.RighthandCell;
+                        for (int s = 0; s < 5; s++) p.Wall(a + up * s);                                  // the shank
+                        for (int s = -2; s <= 2; s++) p.Wall(a + up * 4 + side * s);                      // the stock
+                        p.Wall(a + side); p.Wall(a - side); p.Wall(a + side * 2 + up); p.Wall(a - side * 2 + up);   // the flukes
+                    }
+                    break;
+                case "Fossil":
+                    // round 110: old bones weathered out of the canyon floor here and there
+                    ThingDef fossil = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib");
+                    if (fossil != null)
+                        foreach (IntVec3 c in p.map.AllCells)
+                            if (Chance(0.004f) && p.In(c) && !p.Middle(c) && c.GetEdifice(p.map) == null && c.Standable(p.map)) GenSpawn.Spawn(fossil, c, p.map);
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;

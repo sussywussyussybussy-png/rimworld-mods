@@ -212,6 +212,17 @@ namespace OpenSeas
                 if (f.health.hediffSet.BleedRateTotal <= 0.01f || !f.DrawPos.ShouldSpawnMotesAt(map)) continue;
                 FleckMaker.ThrowDustPuffThick(f.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map, Rand.Range(0.5f, 1f), new Color(0.6f, 0.08f, 0.08f, 0.45f));
             }
+            // round 111: at night the greatest creatures sing: a ring of faint light goes out from them now and then
+            if (PitLife.Night(map))
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f == null || f.Dead || !view.Contains(f.Position) || !Rand.Chance(0.02f)) continue;
+                    FishInfo info = FishKinds.OfRace(f.def);
+                    if (info == null || info.size < 3f) continue;
+                    float rr = Rand.Range(2.5f, 4f);
+                    for (int a = 0; a < 360; a += 30) { Vector3 v = f.DrawPos + Vector3Utility.FromAngleFlat(a) * rr; if (v.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(v, map, 0.5f); }
+                }
             // round 93: a giant lying still breathes out now and then, a tall column of bubbles rising off it
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
