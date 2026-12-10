@@ -24,6 +24,7 @@ using Verse.AI;
 // Round 8: a predator on the hunt startles the small fry as a diver does.
 // Round 10 (Ride): little fish tuck in beside a gentle giant and go where it goes.
 // Round 13 (Shelter): at night the small fry tuck in against rock and stay put till morning.
+// Round 14: at night the predators prowl the layer, far and often.
 //
 // Not tested in the game. C# 5.
 
@@ -71,6 +72,7 @@ namespace OpenSeas
             Shelter(reacted, now);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
+            bool night = Night();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
@@ -99,6 +101,7 @@ namespace OpenSeas
                             if (!led.Contains(all[k]) && all[k].Position.InHorDistOf(f.Position, ShoalReach)) { shoal.Add(all[k]); led.Add(all[k]); }
                         Lead(f, shoal, now);
                     }
+                    else if (night && f.RaceProps.predator) Trip(f, PatrolTrip, now, 2, 5);      // round 14: at night the predators prowl far and often
                     else if (info.size >= PatrolSize) Trip(f, PatrolTrip, now, 6, 14);
                     else Trip(f, PotterTrip, now, 3, 8);
                 }
