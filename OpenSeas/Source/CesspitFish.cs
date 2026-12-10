@@ -86,7 +86,7 @@ namespace OpenSeas
         {
             if (map == null || !c.InBounds(map)) return false;
             TerrainDef t = c.GetTerrain(map);
-            return t != null && t.defName == Cesspit.WaterDef;
+            return t != null && (t.defName == Cesspit.WaterDef || t.defName == Cesspit.MidDef || t.defName == Cesspit.DeepDef);     // any depth of it
         }
 
         // The fish that swim on this map of the cesspit; null if it is not the cesspit.
