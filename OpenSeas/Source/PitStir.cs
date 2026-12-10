@@ -25,6 +25,7 @@ using Verse;
 //  - Round 23: big creatures on the move leave a wake of bubbles.
 //  - Round 24: the divers breathe out bubbles. Round 26: petals drift in the gardens, pollen in the apiary and greenhouse.
 //  - Round 29: from layer 5 down a big swimmer's wake glows.
+//  - Round 31: pale shafts of light fall in the two shallowest layers.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -155,6 +156,13 @@ namespace OpenSeas
                     FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, pollen ? Rand.Range(0.3f, 0.5f) : Rand.Range(0.4f, 0.7f),
                         pollen ? new Color(1f, 0.85f, 0.2f, 0.7f) : new Color(1f, 0.6f, 0.75f, 0.75f));
                 }
+            }
+            // round 31: light shafts. In the two shallowest layers, broad pale columns of light fall here and there, slowly
+            if (depth <= 2 && Rand.Chance(0.12f))
+            {
+                IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                if (c.InBounds(map) && c.ShouldSpawnMotesAt(map))
+                    for (int k = 0; k < 3; k++) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted() + new Vector3(0f, 0f, k * 1.3f), map, Rand.Range(2.4f, 3.4f));
             }
             // round 23: wakes. A creature of size 1 and up on the move leaves bubbles behind it, more the bigger and faster
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)

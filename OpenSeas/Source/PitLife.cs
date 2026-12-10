@@ -29,6 +29,7 @@ using Verse.AI;
 // Round 20: creatures that are no predators often make for the plants, so the weed beds and gardens teem.
 // Round 25: a shoal setting off flashes silver as it turns.
 // Round 28: big predators of a kind keep apart by day.
+// Round 30: by day the hunters lie up against rock and wait. Round 32: tiny fish come close to a diver keeping still.
 //
 // Not tested in the game. C# 5.
 
@@ -76,6 +77,7 @@ namespace OpenSeas
             Shelter(reacted, now);
             Play(reacted, now);
             Spread(reacted);
+            Lurk(reacted, now);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             bool night = Night();
@@ -157,7 +159,8 @@ namespace OpenSeas
                     if (dist < fearAt) { fearAt = dist; fear = threats[d]; }
                 }
                 if (near == null && fear == null) continue;
-                if (!predator && info.size < 0.8f && fear != null && fearAt <= StartleReach + (fear.RaceProps.Humanlike ? 0f : 1.5f))
+                if (!predator && info.size < 0.8f && fear != null && fearAt <= StartleReach + (fear.RaceProps.Humanlike ? 0f : 1.5f)
+                    && (!fear.RaceProps.Humanlike || (fear.pather != null && fear.pather.Moving) || fearAt <= 1.9f))      // round 32: a diver keeping still only frightens what is right beside them
                 {
                     // the whole of its kind near it scatters with it
                     for (int k = 0; k < all.Count; k++)
@@ -168,6 +171,12 @@ namespace OpenSeas
                         done.Add(o);
                     }
                     continue;
+                }
+                // round 32: tiny fish come close to a diver who keeps still, and hover a little way off
+                if (!predator && info.size < 0.3f && near != null && best <= 9f && best > 2.5f && near.pather != null && !near.pather.Moving && Rand.Chance(0.25f))
+                {
+                    IntVec3 c = near.Position + GenRadial.RadialPattern[Rand.Range(9, 25)];
+                    if (c.InBounds(map) && c.Standable(map) && f.CanReach(c, PathEndMode.OnCell, Danger.Some)) { Go(f, c); done.Add(f); continue; }
                 }
                 if (near == null) continue;
                 if (predator && !hunter && best <= CircleReach && best > 3f && Rand.Chance(0.3f))
@@ -207,6 +216,29 @@ namespace OpenSeas
                 if (f.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(f.DrawPos, map); FleckMaker.ThrowAirPuffUp(f.DrawPos + new Vector3(0.2f, 0f, 0.2f), map); }
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
+            }
+        }
+
+        // ---- round 30: lurkers. By day, predators that hunt divers on sight (PitCreatures' hunters) often lie up against
+        // rock or a wall near them and wait there, still, for something to come by.
+        void Lurk(HashSet<Pawn> done, int now)
+        {
+            if (Night()) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || !f.RaceProps.predator || f.Fish == null || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
+                if (PitCreatures.Sight(f.Fish.defName, false) <= 0f) continue;
+                if (Snug(f.Position)) { if (Rand.Chance(0.8f)) { done.Add(f); nextTrip[f] = now + 250 * 8; } continue; }
+                if (!Rand.Chance(0.3f)) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 10f, false))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || !Snug(c) || !Rand.Chance(0.2f) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(f, c);
+                    done.Add(f);
+                    nextTrip[f] = now + 250 * 8;
+                    break;
+                }
             }
         }
 
