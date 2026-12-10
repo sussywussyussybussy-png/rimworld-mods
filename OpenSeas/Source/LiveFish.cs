@@ -448,10 +448,11 @@ namespace OpenSeas
         {
             base.CompTickRare();
             int now = Find.TickManager.TicksGame;
+            try { Stir(); } catch (Exception) { }
             if (next < 0) { next = now + Props.interval; return; }
             if (now < next) return;
             next = now + Props.interval;
-            try { Breed(); }
+            try { Breed(); Stir(); Stir(); Stir(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a fish farm breeding: " + e, 81224314); }
         }
 
@@ -459,6 +460,24 @@ namespace OpenSeas
         {
             if (next < 0) return null;
             return "Next brood in " + Mathf.Max(0, next - Find.TickManager.TicksGame).ToStringTicksToPeriod() + ".";
+        }
+
+        // The water stirs where fish are kept: a bubble or two over a cell with live fish in it.
+        void Stir()
+        {
+            Building_Storage farm = parent as Building_Storage;
+            if (farm == null || !farm.Spawned || farm.Map != Find.CurrentMap) return;
+            List<IntVec3> cells = farm.AllSlotCellsList();
+            for (int i = 0; i < cells.Count; i++)
+            {
+                List<Thing> here = cells[i].GetThingList(farm.Map);
+                for (int k = 0; k < here.Count; k++)
+                    if (LiveFish.IsLive(here[k].def) && Rand.Chance(0.5f))
+                    {
+                        FleckMaker.ThrowAirPuffUp(cells[i].ToVector3Shifted() + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), farm.Map);
+                        break;
+                    }
+            }
         }
 
         void Breed()
