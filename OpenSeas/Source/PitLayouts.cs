@@ -359,7 +359,7 @@ namespace OpenSeas
                 float v = (float)n.GetValue(c.x, 0, c.z);
                 if (v > open) p.Rock(c);
                 else if (v > open - 0.12f && Chance(0.04f)) p.Rock(c);                  // round 73: stalagmites near the walls
-                else if (v < open - 0.75f) p.Floor(c, p.pool ?? p.lo);                  // round 73: still pools in the widest halls
+                else if (v < open - 0.45f) p.Floor(c, p.pool ?? p.lo);                  // round 73: still pools in the widest halls
             }
             p.Rim(4f);
             foreach (IntVec3 c in p.map.AllCells)
@@ -678,10 +678,17 @@ namespace OpenSeas
             }
             // round 62: the skull, past the last vertebra: a round of bone (rock) open at the jaw, two eye hollows of
             // the low floor in it, and loose bones scattered round the whole beast
-            Vector3 skull = spineMid + dir * (half + 9f);
-            p.Ring(skull, 7f, 1, 4f, delegate(IntVec3 c) { p.Rock(c); });
-            for (int s = -1; s <= 1; s += 2) p.Disc(skull + side * s * 2.6f + dir * 1.5f, 1.4f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
-            p.Slot(skull.ToIntVec3());
+            // (drawn back towards the spine until it sits clear of the rim; a way opened from it to the last vertebra)
+            float sd = half + 9f;
+            while (sd > half + 2f && !p.In((spineMid + dir * (sd + 12f)).ToIntVec3())) sd -= 1f;
+            if (p.In((spineMid + dir * (sd + 8f)).ToIntVec3()))
+            {
+                Vector3 skull = spineMid + dir * sd;
+                p.Ring(skull, 7f, 1, 4f, delegate(IntVec3 c) { p.Rock(c); });
+                p.Line(skull, spineMid + dir * (half - 2f), 2.5f, delegate(IntVec3 c) { if (p.In(c) && !p.Middle(c)) p.Clear(c); });
+                for (int s = -1; s <= 1; s += 2) p.Disc(skull + side * s * 2.6f + dir * 1.5f, 1.4f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
+                p.Slot(skull.ToIntVec3());
+            }
             for (int k = 0; k < 12; k++)
             {
                 IntVec3 c = (spineMid + dir * Rand.Range(-half, half) + side * Rand.Range(-30f, 30f)).ToIntVec3();
@@ -753,7 +760,7 @@ namespace OpenSeas
                 p.Solid(c, built);
                 if (!built) p.Solid(c + IntVec3.North, false);
                 if (i % 140 == 70) p.Slot((p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * (r + pitch)).ToIntVec3());
-                if (i % 140 == 0 && pitch >= 5f) Post(p, (p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * (r + pitch * 0.5f)).ToIntVec3());      // round 59: posts down the path
+                if (i % 140 == 0 && pitch >= 3f) Post(p, (p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * (r + pitch * 0.5f)).ToIntVec3());      // round 59: posts down the path
             }
             p.Rim(3f);
         }
@@ -1312,7 +1319,7 @@ namespace OpenSeas
                     for (int s = 0; s < depth; s++) p.Wall(k < 2 ? a + new IntVec3(0, 0, s) : a + new IntVec3(s, 0, 0));
                 }
                 p.Slot(inner.CenterCell);
-                if (inner.Width >= 9 && inner.Height >= 9) Fountain(p, inner.CenterCell);      // round 65: a well in the yard
+                if (inner.Width >= 11 && inner.Height >= 11) Fountain(p, inner.CenterCell);      // round 65: a well in the yard
                 p.Slot(new IntVec3(inner.CenterCell.x, 0, outer.minZ + depth / 2));
                 p.Slot(new IntVec3(inner.CenterCell.x, 0, outer.maxZ - depth / 2));
             }

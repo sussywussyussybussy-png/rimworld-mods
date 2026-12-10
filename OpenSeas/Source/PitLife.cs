@@ -375,12 +375,12 @@ namespace OpenSeas
                     float d = (q.Position - h.Position).LengthHorizontal;
                     if (d < best) { best = d; mark = q; }
                 }
-                if (mark == null || !h.CanReach(mark.Position, PathEndMode.Touch, Danger.Some)) continue;
+                if (mark == null || fleeing.Contains(h) || !h.CanReach(mark.Position, PathEndMode.Touch, Danger.Some)) continue;
                 done.Add(h);
                 if (best > 3.5f)
                 {
                     IntVec3 c = mark.Position + (h.Position - mark.Position).ClampMagnitude(3);
-                    if (!c.InBounds(map) || !c.Standable(map)) c = mark.Position;
+                    if (!c.InBounds(map) || !c.Standable(map) || !h.CanReach(c, PathEndMode.OnCell, Danger.Some)) c = mark.Position;
                     if (fleeing.Contains(h)) continue;
                     Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
                     j.locomotionUrgency = LocomotionUrgency.Amble;
@@ -405,7 +405,7 @@ namespace OpenSeas
                 FishPawn f = x as FishPawn;
                 if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander || !Rand.Chance(0.3f)) continue;
                 FishInfo info = FishKinds.OfRace(f.def);
-                if (info == null || info.size >= 0.8f || f.Position.InHorDistOf(map.Center, 10f)) continue;
+                if (info == null || info.size >= 0.8f || f.Position.InHorDistOf(map.Center, 10f) || !f.Position.InHorDistOf(map.Center, 40f)) continue;
                 for (int t = 0; t < 5; t++)
                 {
                     IntVec3 c = map.Center + GenRadial.RadialPattern[Rand.Range(9, 80)] ;
@@ -450,7 +450,11 @@ namespace OpenSeas
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
-                if (f != null && !done.Contains(f) && f.RaceProps.predator && Idle(f)) hunters.Add(f);
+                if (f == null || done.Contains(f) || !f.RaceProps.predator || !Idle(f) || courted.ContainsKey(f)) continue;
+                if (f.ageTracker == null || f.ageTracker.CurLifeStageIndex != f.RaceProps.lifeStageAges.Count - 1) continue;      // grown ones only
+                FishInfo fi = FishKinds.OfRace(f.def);
+                if (fi != null && fi.kind != null && fi.kind.wildGroupSize.max > 1) continue;      // kinds that live in pairs or packs share
+                hunters.Add(f);
             }
             for (int i = 0; i < hunters.Count; i++)
                 for (int k = i + 1; k < hunters.Count; k++)
