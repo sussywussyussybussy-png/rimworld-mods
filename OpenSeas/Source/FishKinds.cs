@@ -953,8 +953,9 @@ namespace OpenSeas
             }
             k.lifeStages.Add(ls);
             k.modExtensions = pKind.modExtensions == null ? null : new List<DefModExtension>(pKind.modExtensions);
-            // Ocean Floor brings sea life onto its sea floors from this note on a kind
-            if (oceanFloor != null)
+            // Ocean Floor brings sea life onto its sea floors from this note on a kind; the cesspit's own fish never get it
+            if (oceanFloor != null && CesspitFish.IsPitFish(fish) && k.modExtensions != null) k.modExtensions.RemoveAll(delegate(DefModExtension e) { return e != null && oceanFloor.IsInstanceOfType(e); });
+            if (oceanFloor != null && !CesspitFish.IsPitFish(fish))
             {
                 try
                 {

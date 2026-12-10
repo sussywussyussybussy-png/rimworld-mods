@@ -423,6 +423,450 @@ namespace OpenSeas
                     // the dance floor: a chequer of the high and the main floor under the middle of the hall
                     p.Disc(p.MidV, 22f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, ((c.x / 2) + (c.z / 2)) % 2 == 0 ? p.hi : p.main); });
                     break;
+                // ---- the rest of the places' own structures
+                case "Barber":
+                    // shop floors chequered black and white, a striped pole at each
+                    for (int k = 0; k < 3; k++) { Vector3 at = PlaceSpot(p, 14, 10f); Chequer(p, at, 4.5f); Post(p, (at + new Vector3(4f, 0f, 0f)).ToIntVec3()); }
+                    break;
+                case "Bath":
+                    // the plunge pool: a round pool, a ring of columns round it
+                    { Vector3 at = PlaceSpot(p, 16, 12f); if (p.pool != null) Pad(p, at, 3.5f, p.pool); Pad(p, at, 0f, p.hi); Posts(p, at, 5.5f, 8, 0f); }
+                    break;
+                case "BellField":
+                    // bell frames: two posts with the bell's hollow between
+                    for (int k = 0; k < 6; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 12, 8f), side = Vector3Utility.FromAngleFlat(Rand.Range(0, 2) * 90f);
+                        Post(p, (at + side * 2f).ToIntVec3()); Post(p, (at - side * 2f).ToIntVec3()); Pad(p, at, 1.2f, p.lo);
+                    }
+                    break;
+                case "Bloom":
+                    // flower beds: petals of the high floor round a dark heart
+                    for (int k = 0; k < 6; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 12, 8f);
+                        for (int q = 0; q < 5; q++) Pad(p, at + Vector3Utility.FromAngleFlat(q * 72f) * 2.2f, 1.3f, p.hi);
+                        Pad(p, at, 1.1f, p.lo);
+                    }
+                    break;
+                case "Bone":
+                    // ribcages: two rows of curved ribs
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 16, 12f), up = Vector3Utility.FromAngleFlat(Rand.Range(0, 4) * 90f), side = new Vector3(up.z, 0f, -up.x);
+                        for (int s = -3; s <= 3; s++) { p.Rock((at + up * (s * 2f) + side * 3f).ToIntVec3()); p.Rock((at + up * (s * 2f) - side * 3f).ToIntVec3()); }
+                    }
+                    break;
+                case "Brewery":
+                    // brewing vats: rings of wall with a gap, the wort inside
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        if (p.pool != null) Pad(p, at, 1.6f, p.pool);
+                        p.Ring(at, 2.6f, 1, 2f, delegate(IntVec3 c) { p.Wall(c); });
+                    }
+                    break;
+                case "BrineLake":
+                    // a jetty out over the lake, posts down its sides
+                    {
+                        Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), side = new Vector3(dir.z, 0f, -dir.x);
+                        Vector3 a = p.MidV + dir * (p.Reach * 0.9f), b = p.MidV + dir * (p.keep + p.Reach * 0.25f);
+                        p.Line(a, b, 2.5f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+                        for (float u = 0f; u < (a - b).magnitude; u += 4f) { Post(p, (b + dir * u + side * 2.2f).ToIntVec3()); Post(p, (b + dir * u - side * 2.2f).ToIntVec3()); }
+                    }
+                    break;
+                case "Canal":
+                    // mooring bollards along the water's edge
+                    if (p.pool != null)
+                        foreach (IntVec3 c in p.map.AllCells)
+                        {
+                            if (!Chance(0.015f) || c.GetTerrain(p.map) != p.pool) continue;
+                            IntVec3 n = c + GenAdj.CardinalDirections[Rand.Range(0, 4)];
+                            if (n.InBounds(p.map) && n.GetTerrain(p.map) != p.pool && !p.Solid(n)) Post(p, n);
+                        }
+                    break;
+                case "Chemist":
+                    // the green cross: a great plus of the high floor
+                    {
+                        Vector3 at = PlaceSpot(p, 16, 12f);
+                        Strip(p, at + new Vector3(-6f, 0f, 0f), at + new Vector3(6f, 0f, 0f), 3f, p.hi);
+                        Strip(p, at + new Vector3(0f, 0f, -6f), at + new Vector3(0f, 0f, 6f), 3f, p.hi);
+                    }
+                    break;
+                case "Curtain":
+                    // tassels: a row of posts hung across the far side
+                    for (int x = 10; x < p.W - 10; x += 5) Post(p, new IntVec3(x, 0, p.mid.z + (int)(p.Reach * 0.7f)));
+                    break;
+                case "Dairy":
+                    // milking stalls: short walls in a row, open at the front
+                    for (int k = 0; k < 2; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 18, 12f);
+                        for (int s = -3; s <= 3; s++) for (int d = 0; d < 3; d++) p.Wall((at + new Vector3(s * 3f, 0f, d)).ToIntVec3());
+                        PadRect(p, RectAt(at + new Vector3(0f, 0f, 1f), 20, 4), p.hi);
+                    }
+                    break;
+                case "Dark":
+                    // sinkholes where even the dark is darker
+                    for (int k = 0; k < 8; k++) Pad(p, PlaceSpot(p, 10, 8f), Rand.Range(2f, 3.2f), p.lo);
+                    break;
+                case "DrownedSky":
+                    // fallen clouds: heaped banks of the high floor
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        for (int q = 0; q < 4; q++) Pad(p, at + new Vector3(Rand.Range(-4f, 4f), 0f, Rand.Range(-2f, 2f)), Rand.Range(2f, 3.2f), p.hi);
+                    }
+                    break;
+                case "Exchange":
+                    // the trading pit: rings stepping down to a dark floor, columns round it
+                    { Vector3 at = PlaceSpot(p, 20, 16f); Pad(p, at, 8f, p.hi); Pad(p, at, 5f, p.main); Pad(p, at, 2.5f, p.lo); Posts(p, at, 9f, 8, 0f); }
+                    break;
+                case "Fair":
+                    // the helter-skelter: a little tower, its slide winding round it
+                    {
+                        Vector3 at = PlaceSpot(p, 16, 14f);
+                        for (float a = 0f; a < 720f; a += 6f) Pad(p, at + Vector3Utility.FromAngleFlat(a) * (3f + a / 240f), 0.7f, p.hi);
+                        p.Ring(at, 1.8f, 1, 1.5f, delegate(IntVec3 c) { p.Wall(c); });
+                    }
+                    break;
+                case "FireStation":
+                    // the drill yard and the hose tower
+                    {
+                        Vector3 at = PlaceSpot(p, 20, 16f);
+                        PadRect(p, RectAt(at, 14, 9), p.hi);
+                        Hut(p, at + new Vector3(9f, 0f, 0f), 4, 4, 1, 0f);
+                    }
+                    break;
+                case "Garage":
+                    // inspection pits: long dark slots in the floor
+                    for (int k = 0; k < 6; k++) { Vector3 at = PlaceSpot(p, 12, 8f); PadRect(p, Chance(0.5f) ? RectAt(at, 2, 6) : RectAt(at, 6, 2), p.lo); }
+                    break;
+                case "Glass":
+                    // cracks running through the glass floor
+                    for (int k = 0; k < 10; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 10, 8f), d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                        Strip(p, at, at + d * 5f, 1f, p.lo);
+                        Strip(p, at + d * 5f, at + d * 5f + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 3f, 1f, p.lo);
+                    }
+                    break;
+                case "GlassGarden":
+                    // the old glasshouse frames, mostly fallen
+                    for (int k = 0; k < 3; k++) { Vector3 at = PlaceSpot(p, 16, 12f); p.Box(RectAt(at, 9, 6), true, p.hi, 2, 0.6f); }
+                    break;
+                case "Greenhouse":
+                    // water tanks between the beds, a post at each corner
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 12, 8f);
+                        if (p.pool != null) Pad(p, at, 1.4f, p.pool);
+                        Posts(p, at, 2.6f, 4, 45f);
+                    }
+                    break;
+                case "Hall":
+                    // the long carpet up to the hole
+                    {
+                        Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(0, 4) * 90f);
+                        Strip(p, p.MidV + dir * (p.Reach * 0.9f), p.MidV + dir * (p.keep + 1f), 3f, p.hi);
+                    }
+                    break;
+                case "Heart":
+                    // arteries running out from the heart
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 dir = Vector3Utility.FromAngleFlat(k * 90f + Rand.Range(-25f, 25f));
+                        Strip(p, p.MidV + dir * (p.keep + 1f), p.MidV + dir * (p.Reach * 0.9f), 2.5f, p.pool != null ? p.pool : p.lo);
+                    }
+                    break;
+                case "Hollow":
+                    // echo stones, each in a ring of the high floor
+                    for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 2f, p.hi); p.Rock(at.ToIntVec3()); }
+                    break;
+                case "Hotel":
+                    // the lobby: a wide floor, columns down it
+                    {
+                        Vector3 at = PlaceSpot(p, 20, 16f);
+                        PadRect(p, RectAt(at, 14, 10), p.hi);
+                        for (int s = -1; s <= 1; s += 2) for (int q = -1; q <= 1; q++) Post(p, (at + new Vector3(q * 4f, 0f, s * 3f)).ToIntVec3());
+                    }
+                    break;
+                case "Kitchen":
+                    // tiled floors, chequered
+                    for (int k = 0; k < 2; k++) Chequer(p, PlaceSpot(p, 16, 12f), 7f);
+                    break;
+                case "Kraken":
+                    // sucker marks along the arms' paths
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        float a = Rand.Range(0f, 360f);
+                        for (int s = 0; s < 7; s++) { at += Vector3Utility.FromAngleFlat(a) * 3f; a += Rand.Range(-25f, 25f); Pad(p, at, 1.4f - s * 0.12f, p.lo); }
+                    }
+                    break;
+                case "Lanes":
+                    // the pins: triangles of ten posts
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        for (int row = 0; row < 4; row++) for (int q = 0; q <= row; q++) Post(p, (at + new Vector3((q - row / 2f) * 2f, 0f, row * 2f)).ToIntVec3());
+                    }
+                    break;
+                case "Launderette":
+                    // spilled suds: puddles with a pale rim
+                    for (int k = 0; k < 6; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 2.2f, p.hi); if (p.pool != null) Pad(p, at, 1.3f, p.pool); }
+                    break;
+                case "Leviathan":
+                    // a trail of shed scales
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        float a = Rand.Range(0f, 360f);
+                        for (int s = 0; s < 14; s++) { at += Vector3Utility.FromAngleFlat(a) * 2.5f; a += Rand.Range(-15f, 15f); Pad(p, at, 1f, p.hi); }
+                    }
+                    break;
+                case "Lido":
+                    // sunbathing terraces
+                    for (int k = 0; k < 4; k++) PadRect(p, RectAt(PlaceSpot(p, 14, 10f), 8, 3), p.hi);
+                    break;
+                case "Lighthouse":
+                    // the keeper's cottage
+                    Hut(p, PlaceSpot(p, 14, 14f), 8, 6, 1, 0.1f);
+                    break;
+                case "Loft":
+                    // trapdoors: dark squares framed in the high floor
+                    for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); PadRect(p, RectAt(at, 4, 4), p.hi); PadRect(p, RectAt(at, 2, 2), p.lo); }
+                    break;
+                case "Lost":
+                    // signposts at the ways through, each on a patch of the high floor
+                    for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 10, 8f); Pad(p, at, 1.5f, p.hi); Post(p, at.ToIntVec3()); }
+                    break;
+                case "Maw":
+                    // teeth round the throat, gaps left to reach it
+                    p.Ring(p.MidV, p.keep + 2.5f, 3, 4f, delegate(IntVec3 c) { if (Chance(0.6f)) p.Rock(c); });
+                    break;
+                case "Menagerie":
+                    // cages, their bars half fallen
+                    for (int k = 0; k < 4; k++) Hut(p, PlaceSpot(p, 14, 12f), 5, 5, 1, 0.3f);
+                    break;
+                case "Mirror":
+                    // a long still reflecting pool, a post at each end
+                    if (p.pool != null)
+                    {
+                        Vector3 at = PlaceSpot(p, 18, 14f);
+                        PadRect(p, RectAt(at, 16, 4), p.pool);
+                        Post(p, (at + new Vector3(-9.5f, 0f, 0f)).ToIntVec3()); Post(p, (at + new Vector3(9.5f, 0f, 0f)).ToIntVec3());
+                    }
+                    break;
+                case "Nursery":
+                    // the sandpit, posts round it
+                    { Vector3 at = PlaceSpot(p, 14, 12f); Pad(p, at, 4f, p.hi); Posts(p, at, 5.5f, 6, 0f); }
+                    break;
+                case "Orchard":
+                    // the orchard pond
+                    Fountain(p, PlaceSpot(p, 14, 12f).ToIntVec3());
+                    break;
+                case "Parlour":
+                    // little round tables
+                    for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 1.6f, p.hi); Post(p, at.ToIntVec3()); }
+                    break;
+                case "Pawnshop":
+                    // the counter, and three balls over the door
+                    for (int k = 0; k < 2; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        for (int s = -4; s <= 4; s++) p.Wall((at + new Vector3(s, 0f, 0f)).ToIntVec3());
+                        Posts(p, at + new Vector3(0f, 0f, 4f), 1.6f, 3, 90f);
+                    }
+                    break;
+                case "Pearl":
+                    // oyster beds: clusters of little dark hollows
+                    for (int k = 0; k < 5; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 12, 8f);
+                        for (int q = 0; q < 5; q++) Pad(p, at + new Vector3(Rand.Range(-3f, 3f), 0f, Rand.Range(-3f, 3f)), 0.9f, p.lo);
+                    }
+                    break;
+                case "Planetarium":
+                    // stars set into the floor under the dome
+                    for (int k = 0; k < 120; k++)
+                    {
+                        IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(p.keep + 3f, p.Reach * 0.7f)).ToIntVec3();
+                        if (c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi);
+                    }
+                    break;
+                case "Post":
+                    // pillar boxes about the sorting floor
+                    for (int k = 0; k < 10; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 1f, p.hi); Post(p, at.ToIntVec3()); }
+                    break;
+                case "Pottery":
+                    // kilns: big domes of wall, two mouths, ash inside
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 12f);
+                        Pad(p, at, 2.4f, p.lo);
+                        p.Ring(at, 3.4f, 2, 2f, delegate(IntVec3 c) { p.Wall(c); });
+                    }
+                    break;
+                case "Printworks":
+                    // spilt ink
+                    for (int k = 0; k < 8; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 12, 8f);
+                        for (int q = 0; q < 3; q++) Pad(p, at + new Vector3(Rand.Range(-2f, 2f), 0f, Rand.Range(-2f, 2f)), Rand.Range(0.8f, 1.8f), p.lo);
+                    }
+                    break;
+                case "Prism":
+                    // seven columns in a ring round the hole, one for each colour
+                    Posts(p, p.MidV, p.keep + 7f, 7, Rand.Range(0f, 360f));
+                    break;
+                case "Reef":
+                    // coral heads: knots of rock in pale sand
+                    for (int k = 0; k < 10; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 2.4f, p.hi); p.Disc(at, 1.2f, delegate(IntVec3 c) { p.Rock(c); }); }
+                    break;
+                case "Rink":
+                    // the skate-hire hut by the edge
+                    Hut(p, PlaceSpot(p, 12, p.Reach * 0.6f), 6, 5, 1, 0f);
+                    break;
+                case "Ropewalk":
+                    // the walk itself: one long straight strip, rope posts beside it
+                    {
+                        int zr = p.H / 4;
+                        Strip(p, new Vector3(8f, 0f, zr), new Vector3(p.W - 8f, 0f, zr), 2f, p.hi);
+                        for (int x = 10; x < p.W - 10; x += 6) Post(p, new IntVec3(x, 0, zr + 2));
+                    }
+                    break;
+                case "Salt":
+                    // salt pans: pale squares split by dark lines
+                    for (int k = 0; k < 6; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        PadRect(p, RectAt(at, 7, 5), p.hi);
+                        Strip(p, at + new Vector3(0f, 0f, -2.5f), at + new Vector3(0f, 0f, 2.5f), 1f, p.lo);
+                    }
+                    break;
+                case "School":
+                    // the playground, a hopscotch drawn on it
+                    {
+                        Vector3 at = PlaceSpot(p, 20, 16f);
+                        PadRect(p, RectAt(at, 16, 10), p.hi);
+                        for (int s = 0; s < 8; s++) if (s % 3 != 2) p.Floor((at + new Vector3(-5f + s, 0f, 0f)).ToIntVec3(), p.lo);
+                    }
+                    break;
+                case "Smithy":
+                    // quenching troughs
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 12, 8f);
+                        PadRect(p, RectAt(at, 6, 3), p.hi);
+                        if (p.pool != null) PadRect(p, RectAt(at, 4, 1), p.pool);
+                    }
+                    break;
+                case "Sponges":
+                    // sponge stalks in dark hollows
+                    for (int k = 0; k < 12; k++) { Vector3 at = PlaceSpot(p, 10, 8f); Pad(p, at, 1.8f, p.lo); p.Rock(at.ToIntVec3()); }
+                    break;
+                case "Stage":
+                    // the proscenium: two wings of wall either side of the opening
+                    {
+                        int zs2 = p.mid.z + (int)(p.Reach * 0.6f);
+                        for (int x = 7; x < 25; x++) { p.Wall(new IntVec3(p.mid.x - x, 0, zs2)); p.Wall(new IntVec3(p.mid.x + x, 0, zs2)); }
+                    }
+                    break;
+                case "Starfall":
+                    // meteorites, each in a scorch
+                    for (int k = 0; k < 5; k++) { Vector3 at = PlaceSpot(p, 14, 10f); Pad(p, at, 4f, p.lo); p.Disc(at, 1.4f, delegate(IntVec3 c) { p.Rock(c); }); }
+                    break;
+                case "Stars":
+                    // a constellation drawn on the floor
+                    {
+                        Vector3 at = PlaceSpot(p, 20, 14f), last = at;
+                        for (int s = 0; s < 6; s++)
+                        {
+                            Vector3 next = last + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(4f, 7f);
+                            Strip(p, last, next, 1f, p.hi); Pad(p, next, 1f, p.hi); last = next;
+                        }
+                    }
+                    break;
+                case "Store":
+                    // display plinths
+                    for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); PadRect(p, RectAt(at, 3, 3), p.hi); Post(p, at.ToIntVec3()); }
+                    break;
+                case "Studio":
+                    // the sound stage: one great room, its walls half down
+                    Hut(p, PlaceSpot(p, 22, 22f), 18, 12, 2, 0.25f);
+                    break;
+                case "Tailor":
+                    // dressmaker's dummies, each on a little round of the high floor
+                    for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 1.3f, p.hi); Post(p, at.ToIntVec3()); }
+                    break;
+                case "Tar":
+                    // tar pits, a broken ring of rock round each
+                    for (int k = 0; k < 5; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        Pad(p, at, Rand.Range(2f, 3f), p.lo);
+                        p.Ring(at, 3.6f, 3, 2f, delegate(IntVec3 c) { if (Chance(0.6f)) p.Rock(c); });
+                    }
+                    break;
+                case "Toyshop":
+                    // a toy railway: a ring of track
+                    for (int k = 0; k < 2; k++) p.Ring(PlaceSpot(p, 16, 12f), 6f, 0, 0f, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi); });
+                    break;
+                case "Twilight":
+                    // long shadows, all thrown the same way
+                    {
+                        Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                        for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Post(p, at.ToIntVec3()); Strip(p, at + dir, at + dir * 7f, 1f, p.lo); }
+                    }
+                    break;
+                case "Unbottom":
+                    // crevasses: long jagged rifts
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 16, 12f);
+                        float a = Rand.Range(0f, 360f);
+                        for (int s = 0; s < 4; s++) { Vector3 next = at + Vector3Utility.FromAngleFlat(a) * Rand.Range(4f, 7f); Strip(p, at, next, 2f, p.lo); at = next; a += Rand.Range(-50f, 50f); }
+                    }
+                    break;
+                case "Underside":
+                    // hull plates, riveted at the corners
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f);
+                        PadRect(p, RectAt(at, 8, 5), p.hi);
+                        Post(p, (at + new Vector3(-4f, 0f, -2.5f)).ToIntVec3()); Post(p, (at + new Vector3(3f, 0f, -2.5f)).ToIntVec3());
+                        Post(p, (at + new Vector3(-4f, 0f, 2f)).ToIntVec3()); Post(p, (at + new Vector3(3f, 0f, 2f)).ToIntVec3());
+                    }
+                    break;
+                case "Waxworks":
+                    // rope barriers: rows of little posts
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 10f), d = Vector3Utility.FromAngleFlat(Rand.Range(0, 2) * 90f);
+                        for (int s = -3; s <= 3; s++) Post(p, (at + d * (s * 2f)).ToIntVec3());
+                    }
+                    break;
+                case "Weather":
+                    // the weather station: a compass cross, a post at each point
+                    {
+                        Vector3 at = PlaceSpot(p, 16, 12f);
+                        Strip(p, at + new Vector3(-5f, 0f, 0f), at + new Vector3(5f, 0f, 0f), 1f, p.hi);
+                        Strip(p, at + new Vector3(0f, 0f, -5f), at + new Vector3(0f, 0f, 5f), 1f, p.hi);
+                        Posts(p, at, 6f, 4, 0f); Post(p, at.ToIntVec3());
+                    }
+                    break;
+                case "Wishes":
+                    // the wishing well, coins glinting round it
+                    {
+                        Vector3 at = PlaceSpot(p, 14, 12f);
+                        Fountain(p, at.ToIntVec3());
+                        for (int q = 0; q < 20; q++)
+                        {
+                            IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(3.5f, 6f)).ToIntVec3();
+                            if (c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi);
+                        }
+                    }
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
@@ -1057,6 +1501,47 @@ namespace OpenSeas
 
         // round 48: a fountain: a basin of the pool floor in a low ring broken in two places (the feature, if one lands
         // on the square's slot, stands in the middle of it)
+        // ---- small helpers for the places' own structures
+        // a spot on open ground, at least away from the hole and margin in from the edge
+        static Vector3 PlaceSpot(PitPlan p, int margin, float away)
+        {
+            for (int t = 0; t < 40; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(margin, Mathf.Max(margin + 1, p.W - margin)), 0, Rand.Range(margin, Mathf.Max(margin + 1, p.H - margin)));
+                if (!c.InHorDistOf(p.mid, p.keep + away) && !p.Solid(c)) return p.V(c);
+            }
+            return p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Mathf.Min(p.keep + away, p.Reach * 0.8f);
+        }
+        static void Pad(PitPlan p, Vector3 at, float r, TerrainDef t)
+        {
+            p.Disc(at, r, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, t); });
+        }
+        static CellRect RectAt(Vector3 at, int w, int h) { return new CellRect(Mathf.FloorToInt(at.x) - w / 2, Mathf.FloorToInt(at.z) - h / 2, w, h); }
+        static void PadRect(PitPlan p, CellRect r, TerrainDef t)
+        {
+            foreach (IntVec3 c in r) if (c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, t);
+        }
+        static void Posts(PitPlan p, Vector3 at, float r, int n, float turn)
+        {
+            for (int k = 0; k < n; k++) Post(p, (at + Vector3Utility.FromAngleFlat(turn + k * 360f / n) * r).ToIntVec3());
+        }
+        static void Chequer(PitPlan p, Vector3 at, float r)
+        {
+            p.Disc(at, r, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, ((c.x / 2) + (c.z / 2)) % 2 == 0 ? p.hi : p.main); });
+        }
+        // a small built room, cleared first, with doors
+        static void Hut(PitPlan p, Vector3 at, int w, int h, int doors, float broken)
+        {
+            CellRect r = RectAt(at, w, h);
+            foreach (IntVec3 c in r) if (c.InBounds(p.map) && !p.Middle(c)) p.Clear(c);
+            p.Box(r, true, p.hi, doors, broken);
+            p.Slot(r.CenterCell);
+        }
+        static void Strip(PitPlan p, Vector3 a, Vector3 b, float width, TerrainDef t)
+        {
+            p.Line(a, b, width, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, t); });
+        }
+
         static void Fountain(PitPlan p, IntVec3 at)
         {
             Vector3 v = p.V(at);
