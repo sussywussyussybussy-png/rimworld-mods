@@ -22,6 +22,7 @@ using Verse.AI;
 // Round 5 (Current): where the water runs, creatures travel mostly with the current.
 // Round 6 (Court): two of a kind that keep to themselves meet now and then and linger together.
 // Round 8: a predator on the hunt startles the small fry as a diver does.
+// Round 10 (Ride): little fish tuck in beside a gentle giant and go where it goes.
 //
 // Not tested in the game. C# 5.
 
@@ -65,6 +66,7 @@ namespace OpenSeas
             HashSet<Pawn> reacted = React(now);
             Scavenge(reacted);
             Court(reacted, now);
+            Ride(reacted);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -194,6 +196,39 @@ namespace OpenSeas
                 if (f.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(f.DrawPos, map); FleckMaker.ThrowAirPuffUp(f.DrawPos + new Vector3(0.2f, 0f, 0.2f), map); }
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
+            }
+        }
+
+        // ---- round 10: riders. Little fish (smaller than RiderSize) that are no predators and do not shoal keep close
+        // to a gentle giant (size 2 and up, no predator) within RideReach: they tuck in beside it and go where it goes.
+        public const float RiderSize = 0.45f, RideReach = 10f;
+
+        void Ride(HashSet<Pawn> done)
+        {
+            List<FishPawn> giants = new List<FishPawn>(), small = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Faction != null || f.RaceProps.predator) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null) continue;
+                if (info.size >= 2f) giants.Add(f);
+                else if (info.size < RiderSize && info.kind != null && info.kind.wildGroupSize.max < 3 && !done.Contains(f) && Idle(f)) small.Add(f);
+            }
+            if (giants.Count == 0) return;
+            foreach (FishPawn f in small)
+            {
+                FishPawn g = null; float best = RideReach;
+                foreach (FishPawn o in giants)
+                {
+                    float d = (o.Position - f.Position).LengthHorizontal;
+                    if (d < best) { best = d; g = o; }
+                }
+                if (g == null || best < 2.5f || !Rand.Chance(0.5f)) continue;
+                IntVec3 c = g.Position + GenRadial.RadialPattern[Rand.Range(9, 25)];
+                if (!c.InBounds(map) || !c.Standable(map) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                Go(f, c);
+                done.Add(f);
             }
         }
 
