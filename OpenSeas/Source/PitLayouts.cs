@@ -64,7 +64,9 @@ namespace OpenSeas
         {
             if (!c.InBounds(map)) return;
             Building b = c.GetEdifice(map);
-            if (b != null) b.Destroy(DestroyMode.Vanish);
+            if (b == null) return;
+            if (b.def.destroyable) b.Destroy(DestroyMode.Vanish);
+            else b.DeSpawn(DestroyMode.Vanish);       // a wreck and the like can't be destroyed: lift it out of the way instead
         }
 
         public bool Solid(IntVec3 c)
