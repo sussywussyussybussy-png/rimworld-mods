@@ -23,6 +23,7 @@ using Verse.AI;
 // Round 6 (Court): two of a kind that keep to themselves meet now and then and linger together.
 // Round 8: a predator on the hunt startles the small fry as a diver does.
 // Round 10 (Ride): little fish tuck in beside a gentle giant and go where it goes.
+// Round 13 (Shelter): at night the small fry tuck in against rock and stay put till morning.
 //
 // Not tested in the game. C# 5.
 
@@ -67,6 +68,7 @@ namespace OpenSeas
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
+            Shelter(reacted, now);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -197,6 +199,50 @@ namespace OpenSeas
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
             }
+        }
+
+        // ---- round 13: night shelter. From 10 at night to 5 in the morning (the game's clock, as on the surface), small
+        // creatures that are no predators tuck in against rock or a wall near them (within 8) and stay put a while; by
+        // day they go about again. Shoals shelter too, each fish on its own.
+        public static bool Night()
+        {
+            int h = (int)((Find.TickManager.TicksAbs % GenDate.TicksPerDay) / GenDate.TicksPerHour);
+            return h >= 22 || h < 5;
+        }
+
+        void Shelter(HashSet<Pawn> done, int now)
+        {
+            if (!Night()) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null || info.size >= 0.8f) continue;
+                if (Snug(f.Position)) { done.Add(f); nextTrip[f] = now + 250 * 6; continue; }       // already tucked in: stay
+                if (!Rand.Chance(0.4f)) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 8f, false))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || !Snug(c) || !Rand.Chance(0.25f)) continue;
+                    if (!f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(f, c);
+                    done.Add(f);
+                    nextTrip[f] = now + 250 * 6;
+                    break;
+                }
+            }
+        }
+
+        bool Snug(IntVec3 c)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                IntVec3 n = c + GenAdj.AdjacentCells[i];
+                if (!n.InBounds(map)) return true;
+                Building b = n.GetEdifice(map);
+                if (b != null && b.def.passability == Traversability.Impassable) return true;
+            }
+            return false;
         }
 
         // ---- round 10: riders. Little fish (smaller than RiderSize) that are no predators and do not shoal keep close
