@@ -1072,6 +1072,9 @@ namespace OpenSeas
                 foreach (int s in new[] { -1, 1 }) p.Line(c - dir * len / 2f + side * s * beam / 2f, c - dir * len / 2f, 1f, delegate(IntVec3 cell) { p.Wall(cell); });
                 p.Slot((c + side * (beam / 2f + 2.5f)).ToIntVec3());
                 if (!keelsUp) p.Slot(c.ToIntVec3());
+                // round 50: the mast, fallen across the seabed off one side, in broken lengths
+                Vector3 mastDir = Vector3Utility.FromAngleFlat(rowAng + 90f + Rand.Range(-35f, 35f)) * (Chance(0.5f) ? 1f : -1f);
+                for (float m = beam / 2f + 1f; m < beam / 2f + len * 0.6f; m += 1f) if (Chance(0.7f)) p.Wall((c + dir * (len * 0.1f) + mastDir * m).ToIntVec3());
             }
             p.stuff = keep;
             p.Rim(4f);
@@ -1091,7 +1094,7 @@ namespace OpenSeas
                     int ak = Mathf.Abs(k);
                     if (ak <= width / 2) p.Floor(c, p.pool ?? p.lo);
                     else if (ak == width / 2 + 1) { if (t % 17 != 0) p.Rock(c); }                     // the bank, with steps down
-                    else p.Floor(c, p.hi);                                                              // the towpath
+                    else { p.Floor(c, p.hi); if (ak == width / 2 + 3 && t % 12 == 6) Post(p, c); }        // the towpath, with mooring posts (round 50)
                 }
             int pitch = length / (locks + 1);
             for (int l = 1; l <= locks; l++)
