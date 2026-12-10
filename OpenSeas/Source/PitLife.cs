@@ -26,6 +26,7 @@ using Verse.AI;
 // Round 13 (Shelter): at night the small fry tuck in against rock and stay put till morning.
 // Round 14: at night the predators prowl the layer, far and often.
 // Round 18 (Play): by day, sociable mid-sized creatures chase one another.
+// Round 20: creatures that are no predators often make for the plants, so the weed beds and gardens teem.
 //
 // Not tested in the game. C# 5.
 
@@ -468,6 +469,21 @@ namespace OpenSeas
 
         bool Destination(Pawn p, FloatRange far, out IntVec3 dest)
         {
+            // round 20: grazers. A creature that is no predator often makes for the weed, the kelp, the plants: a trip
+            // ends beside one of them within its reach, so the gardens and the beds of weed are where the life is
+            if (!p.RaceProps.predator && Rand.Chance(0.4f))
+            {
+                List<Thing> plants = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant);
+                for (int t = 0; t < 10 && plants.Count > 0; t++)
+                {
+                    Thing pl = plants.RandomElement();
+                    if (!pl.Spawned || !pl.Position.InHorDistOf(p.Position, far.max) || pl.Position.InHorDistOf(p.Position, 3f)) continue;
+                    IntVec3 c = pl.Position + GenAdj.AdjacentCellsAndInside[Rand.Range(0, 9)];
+                    if (!c.InBounds(map) || !c.Standable(map) || !p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    dest = c;
+                    return true;
+                }
+            }
             for (int t = 0; t < 14; t++)
             {
                 // in a place with a current, most trips go with it (round 5)
