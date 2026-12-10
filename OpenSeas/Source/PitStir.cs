@@ -27,6 +27,7 @@ using Verse;
 //  - Round 29: from layer 5 down a big swimmer's wake glows.
 //  - Round 31: pale shafts of light fall in the two shallowest layers.
 //  - Round 34: spotlights sweep the stage, ballroom, cinema, fair, lanes and rink.
+//  - Round 36: lightning in the weather station, rain in the drowned sky. Round 38: a huge shadow passes in the leviathan's water.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -42,6 +43,8 @@ namespace OpenSeas
         List<float> heading;
         List<Vector3> spots;
         List<float> spotHeading;
+        int shadowAt = -1;
+        Vector3 shadowFrom, shadowDir;
         readonly List<KeyValuePair<Vector3, int>> rings = new List<KeyValuePair<Vector3, int>>();
 
         // round 7: what hangs in the water of each place. 1 steam, 2 glints, 3 murk, 4 rime, 5 dust; 0 nothing more
@@ -233,6 +236,49 @@ namespace OpenSeas
                     if (!view.Contains(s.ToIntVec3()) || !s.ShouldSpawnMotesAt(map)) continue;
                     FleckMaker.ThrowLightningGlow(s, map, 2.2f);
                     FleckMaker.ThrowLightningGlow(s + new Vector3(0.6f, 0f, 0.3f), map, 1.4f);
+                }
+            }
+            // round 36: weather. Lightning flashes now and then in the weather station's water; rain streaks down through
+            // the drowned sky
+            if (place == "Weather" && Rand.Chance(0.03f))
+            {
+                IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                if (c.InBounds(map) && c.ShouldSpawnMotesAt(map))
+                    for (int k = 0; k < 4; k++) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted() + new Vector3(Rand.Range(-3f, 3f), 0f, Rand.Range(-3f, 3f)), map, Rand.Range(5f, 8f));
+            }
+            else if (place == "DrownedSky")
+                for (int k = 0; k < 6; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                    FleckCreationData d = FleckMaker.GetDataStatic(c.ToVector3Shifted(), map, FleckDefOf.AirPuff, Rand.Range(0.2f, 0.35f));
+                    d.velocityAngle = 180f + Rand.Range(-5f, 5f);
+                    d.velocitySpeed = Rand.Range(3f, 4.5f);
+                    map.flecks.CreateFleck(d);
+                }
+            // round 38: in the leviathan's water, now and then something huge passes far below: a long dark shadow that
+            // slides across the layer and is gone
+            if (place == "Leviathan")
+            {
+                if (shadowAt < 0 && Rand.Chance(0.004f))
+                {
+                    shadowAt = now;
+                    bool horiz = Rand.Bool;
+                    shadowFrom = horiz ? new Vector3(-10f, 0f, Rand.Range(map.Size.z * 0.2f, map.Size.z * 0.8f)) : new Vector3(Rand.Range(map.Size.x * 0.2f, map.Size.x * 0.8f), 0f, -10f);
+                    shadowDir = horiz ? new Vector3(1f, 0f, Rand.Range(-0.2f, 0.2f)).normalized : new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 1f).normalized;
+                }
+                if (shadowAt >= 0)
+                {
+                    Vector3 head = shadowFrom + shadowDir * ((now - shadowAt) / 30f * 0.8f);
+                    if ((now - shadowAt) > 30 * (map.Size.x + map.Size.z) / 0.8f) shadowAt = -1;
+                    else
+                        for (int k = 0; k < 7; k++)
+                        {
+                            Vector3 p = head - shadowDir * (k * 2.2f);
+                            IntVec3 c = p.ToIntVec3();
+                            if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map))
+                                FleckMaker.ThrowDustPuffThick(p, map, Mathf.Lerp(6f, 3f, k / 6f), new Color(0.02f, 0.03f, 0.05f, 0.35f));
+                        }
                 }
             }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer

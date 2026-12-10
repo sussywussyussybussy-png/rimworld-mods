@@ -31,6 +31,7 @@ using Verse.AI;
 // Round 28: big predators of a kind keep apart by day.
 // Round 30: by day the hunters lie up against rock and wait. Round 32: tiny fish come close to a diver keeping still.
 // Round 33: a fresh kill sets predators rushing in. Round 35: at night the gentle giants rest.
+// Round 37: a diver arriving down the hole sends up bubbles and scatters the small fry.
 //
 // Not tested in the game. C# 5.
 
@@ -72,6 +73,7 @@ namespace OpenSeas
             if (gone != null) foreach (Pawn p in gone) nextTrip.Remove(p);
 
             HashSet<Pawn> reacted = React(now);
+            Arrivals(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -219,6 +221,32 @@ namespace OpenSeas
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
             }
+        }
+
+        // ---- round 37: arrivals. A person who has just come down the hole (standing within 3 of it, not seen here at the
+        // last look) sends up a burst of bubbles, and the small creatures near the hole scatter.
+        readonly HashSet<Pawn> seenPeople = new HashSet<Pawn>();
+
+        void Arrivals(HashSet<Pawn> done)
+        {
+            List<Pawn> now = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned) if (!p.Dead && p.RaceProps.Humanlike) now.Add(p);
+            foreach (Pawn p in now)
+            {
+                if (seenPeople.Contains(p) || !p.Position.InHorDistOf(map.Center, 3f)) continue;
+                if (p.Position.ShouldSpawnMotesAt(map)) for (int k = 0; k < 6; k++) FleckMaker.ThrowAirPuffUp(p.DrawPos + new Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.6f, 0.6f)), map);
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || !f.Position.InHorDistOf(p.Position, 12f)) continue;
+                    FishInfo info = FishKinds.OfRace(f.def);
+                    if (info == null || info.size >= 0.8f) continue;
+                    Flee(f, p.Position);
+                    done.Add(f);
+                }
+            }
+            seenPeople.Clear();
+            foreach (Pawn p in now) seenPeople.Add(p);
         }
 
         // ---- round 30: lurkers. By day, predators that hunt divers on sight (PitCreatures' hunters) often lie up against
