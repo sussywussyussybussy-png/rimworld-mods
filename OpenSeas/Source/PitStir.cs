@@ -212,6 +212,14 @@ namespace OpenSeas
                 if (f.health.hediffSet.BleedRateTotal <= 0.01f || !f.DrawPos.ShouldSpawnMotesAt(map)) continue;
                 FleckMaker.ThrowDustPuffThick(f.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map, Rand.Range(0.5f, 1f), new Color(0.6f, 0.08f, 0.08f, 0.45f));
             }
+            // round 93: a giant lying still breathes out now and then, a tall column of bubbles rising off it
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.pather == null || f.pather.Moving || !view.Contains(f.Position) || !Rand.Chance(0.03f)) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info != null && info.size >= 2f) Bubbles(f.DrawPos + new Vector3(0f, 0f, 0.5f), 7);
+            }
             // deep down (layer 5 and below) the creatures glow faintly now and then, the bigger ones more often
             if (depth >= 5)
                 foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -465,6 +473,26 @@ namespace OpenSeas
                         if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map) && Rand.Chance(0.6f)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, 0.9f);
                     }
                 }
+                // round 91: in the menagerie pairs of eyes shine out of the dark corners by the cage walls; along the
+                // canal the water spills and bubbles where it runs deep
+                if (place == "Menagerie" && Rand.Chance(0.5f))
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (c.InBounds(map) && c.Standable(map) && c.ShouldSpawnMotesAt(map) && PitLife.Snug(map, c))
+                    {
+                        FleckMaker.ThrowLightningGlow(c.ToVector3Shifted() + new Vector3(-0.15f, 0f, 0f), map, 0.25f);
+                        FleckMaker.ThrowLightningGlow(c.ToVector3Shifted() + new Vector3(0.15f, 0f, 0f), map, 0.25f);
+                    }
+                }
+                if (place == "Canal")
+                    for (int k = 0; k < 4; k++)
+                    {
+                        IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                        if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                        TerrainDef t = c.GetTerrain(map);
+                        if (t == null || t.passability == Traversability.Impassable || !(t.defName.Contains("Water") || t.defName.Contains("Pool") || t.defName.Contains("Brine"))) continue;
+                        Bubbles(c.ToVector3Shifted(), 2);
+                    }
                 if (place == "FireStation" && now % 900 < 30)
                 {
                     float ang = ((now / 900) % 30) * 12f;      // a little further round each flash

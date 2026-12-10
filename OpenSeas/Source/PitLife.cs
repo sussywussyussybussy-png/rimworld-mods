@@ -40,6 +40,7 @@ using Verse.AI;
 // Round 63: at dawn the small fry gather under the hole.
 // Round 72: hunters make for a creature that is bleeding.
 // Round 80: rival hunters of one kind chase each other off.
+// Round 92: small fish come over to look at the layer's own things.
 //
 // Not tested in the game. C# 5.
 
@@ -90,6 +91,7 @@ namespace OpenSeas
             Blood(reacted);
             Stalk(reacted);
             Dawn(reacted);
+            Curious(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -462,6 +464,35 @@ namespace OpenSeas
                 }
         }
 
+        // ---- round 92: curiosity. Now and then a small fish that is no hunter goes over to look at one of the
+        // layer's own things (a feature) within 14, and hangs about it a moment.
+        void Curious(HashSet<Pawn> done)
+        {
+            if (curiousFeatures == null || Find.TickManager.TicksGame - curiousAt > 2500)
+            {
+                curiousAt = Find.TickManager.TicksGame;
+                curiousFeatures = new List<Thing>();
+                foreach (Thing t in map.listerThings.AllThings)
+                    if (t.def.defName.StartsWith("OS_PitFeature_", StringComparison.Ordinal)) curiousFeatures.Add(t);
+            }
+            if (curiousFeatures.Count == 0) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander || !Rand.Chance(0.08f)) continue;
+                Thing near = null;
+                foreach (Thing t in curiousFeatures)
+                    if (t.Spawned && t.Position.InHorDistOf(f.Position, 14f) && !t.Position.InHorDistOf(f.Position, 2.5f)) { near = t; break; }
+                if (near == null) continue;
+                IntVec3 c = near.Position + GenRadial.RadialPattern[Rand.Range(9, 25)];
+                if (!c.InBounds(map) || !c.Standable(map) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                Go(f, c);
+                done.Add(f);
+            }
+        }
+        List<Thing> curiousFeatures;
+        int curiousAt;
+
         // ---- round 30: lurkers. By day, predators that hunt divers on sight (PitCreatures' hunters) often lie up against
         // rock or a wall near them and wait there, still, for something to come by.
         void Lurk(HashSet<Pawn> done, int now)
@@ -591,7 +622,9 @@ namespace OpenSeas
             }
         }
 
-        bool Snug(IntVec3 c)
+        bool Snug(IntVec3 c) { return Snug(map, c); }
+
+        public static bool Snug(Map map, IntVec3 c)
         {
             for (int i = 0; i < 8; i++)
             {
