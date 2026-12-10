@@ -41,6 +41,7 @@ using Verse.AI;
 // Round 72: hunters make for a creature that is bleeding.
 // Round 80: rival hunters of one kind chase each other off.
 // Round 92: small fish come over to look at the layer's own things.
+// Round 114: tiny fish clean the big creatures lying still.
 //
 // Not tested in the game. C# 5.
 
@@ -92,6 +93,7 @@ namespace OpenSeas
             Stalk(reacted);
             Dawn(reacted);
             Curious(reacted);
+            Cleaners(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -496,6 +498,34 @@ namespace OpenSeas
         }
         List<Thing> curiousFeatures;
         int curiousAt;
+
+        // ---- round 114: cleaners. A tiny fish (under 0.3) within 10 of a big creature lying still (1.5 and up) goes
+        // to its side and stays there a while, picking it clean.
+        void Cleaners(HashSet<Pawn> done)
+        {
+            List<FishPawn> big = new List<FishPawn>(), tiny = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Faction != null) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null) continue;
+                if (info.size >= 1.5f && f.pather != null && !f.pather.Moving) big.Add(f);
+                else if (info.size < 0.3f && !done.Contains(f) && !f.RaceProps.predator && Idle(f) && Rand.Chance(0.2f)) tiny.Add(f);
+            }
+            if (big.Count == 0) return;
+            foreach (FishPawn t in tiny)
+                foreach (FishPawn b in big)
+                {
+                    if (!b.Position.InHorDistOf(t.Position, 10f)) continue;
+                    if (b.Position.InHorDistOf(t.Position, 1.5f)) { Hold(t, Rand.Range(400, 900)); done.Add(t); break; }      // there: stay and pick
+                    IntVec3 c = b.Position + GenAdj.AdjacentCells[Rand.Range(0, 8)];
+                    if (!c.InBounds(map) || !c.Standable(map) || !t.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(t, c);
+                    done.Add(t);
+                    break;
+                }
+        }
 
         // ---- round 30: lurkers. By day, predators that hunt divers on sight (PitCreatures' hunters) often lie up against
         // rock or a wall near them and wait there, still, for something to come by.

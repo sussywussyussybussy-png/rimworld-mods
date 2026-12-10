@@ -368,6 +368,19 @@ namespace OpenSeas
                         foreach (IntVec3 c in p.map.AllCells)
                             if (Chance(0.004f) && p.In(c) && !p.Middle(c) && c.GetEdifice(p.map) == null && c.Standable(p.map)) GenSpawn.Spawn(fossil, c, p.map);
                     break;
+                case "Clock":
+                    // round 112: the hour marks: twelve columns round the face, the twelve, three, six and nine doubled
+                    for (int h = 0; h < 12; h++)
+                    {
+                        Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(h * 30f) * (p.Reach - 7f);
+                        Post(p, at.ToIntVec3());
+                        if (h % 3 == 0) Post(p, (at + Vector3Utility.FromAngleFlat(h * 30f) * 1.5f).ToIntVec3());
+                    }
+                    break;
+                case "Mill":
+                    // round 113: the millpond where the millrace ends, by the mill
+                    if (p.pool != null) p.Disc(p.MidV + new Vector3(14f, 0f, 14f), 5f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.pool); } });
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
