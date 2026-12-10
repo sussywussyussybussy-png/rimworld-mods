@@ -341,10 +341,12 @@ namespace OpenSeas
                 float due;
                 if (!nextBreath.TryGetValue(p.thingIDNumber, out due)) { nextBreath[p.thingIDNumber] = clock + Rand.Range(0.5f, 4f); continue; }
                 if (clock < due) continue;
-                nextBreath[p.thingIDNumber] = clock + Rand.Range(2.5f, 5.5f);
-                Vector3 head = p.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.35f);
-                int k = Rand.Range(3, 7);
-                for (int q = 0; q < k; q++) Bubble(head + new Vector3(Rand.Range(-0.12f, 0.12f), 0f, q * 0.12f), Rand.Range(0.07f, 0.17f), Rand.Range(1.2f, 2.4f));
+                float body = Mathf.Clamp(p.BodySize, 0.15f, 8f), rs = Mathf.Sqrt(body);           // breath by size: big things breathe slow, deep gusts; small fish quick little puffs
+                nextBreath[p.thingIDNumber] = clock + Rand.Range(2.5f, 5.5f) * Mathf.Clamp(0.6f + 0.35f * body, 0.5f, 3f) * (p.Downed ? 1.8f : 1f);
+                Vector3 head = p.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.35f * Mathf.Clamp(rs, 0.6f, 2.2f));
+                int k = Mathf.Clamp(Mathf.RoundToInt(Rand.Range(3, 7) * Mathf.Clamp(rs, 0.5f, 2.4f)), 2, 16);
+                float bs = Mathf.Clamp(rs, 0.45f, 2.2f);
+                for (int q = 0; q < k; q++) Bubble(head + new Vector3(Rand.Range(-0.12f, 0.12f) * bs, 0f, q * 0.12f * bs), Rand.Range(0.07f, 0.17f) * bs, Rand.Range(1.2f, 2.4f) * Mathf.Clamp(rs, 0.8f, 1.6f));
             }
             if (nextBreath.Count > 600) nextBreath.Clear();
             // rise, wobble, burst
