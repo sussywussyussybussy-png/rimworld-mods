@@ -174,7 +174,6 @@ namespace OpenSeas
         public void NoiseFloor(float freq)
         {
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
-            List<Vector3> stacks = new List<Vector3>();
             foreach (IntVec3 c in map.AllCells)
             {
                 float d = (float)n.GetValue(c.x, 0, c.z);
@@ -310,7 +309,6 @@ namespace OpenSeas
         {
             p.NoiseFloor(0.05f);
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
-            List<Vector3> stacks = new List<Vector3>();
             foreach (IntVec3 c in p.map.AllCells)
                 if ((float)n.GetValue(c.x, 0, c.z) > open) p.Rock(c);
             p.Rim(4f);
@@ -556,6 +554,9 @@ namespace OpenSeas
                     float z = z0 + Mathf.Sin(x * freq + phase) * amp;
                     if (gap) { if (x % 6 == 3) p.Slot(new IntVec3(x, 0, Mathf.RoundToInt(z))); continue; }
                     p.Rock(new IntVec3(x, 0, Mathf.RoundToInt(z)));
+                    float crest = Mathf.Sin(x * freq + phase);      // round 70: thicker at the crests, the floor scoured under them
+                    if (crest > 0.85f) p.Rock(new IntVec3(x, 0, Mathf.RoundToInt(z) + 1));
+                    if (crest < -0.6f && Chance(0.6f)) p.Floor(new IntVec3(x, 0, Mathf.RoundToInt(z) - Rand.Range(1, 3)), p.lo);
                 }
             }
             p.Rim(3f);
@@ -565,7 +566,6 @@ namespace OpenSeas
         static void Mirror(PitPlan p, int folds, float freq)
         {
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
-            List<Vector3> stacks = new List<Vector3>();
             Perlin f = new Perlin(freq * 1.5f, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
             float wedge = 360f / folds;
             foreach (IntVec3 c in p.map.AllCells)
@@ -904,6 +904,8 @@ namespace OpenSeas
             for (int k = spacing; k < across - 2; k += spacing)
             {
                 int gapAt = Rand.Range(10, Mathf.Max(11, length - 10));
+                for (int end = 0; end < 2; end++)      // round 71: a post at each end of the row
+                    Post(p, alongX ? new IntVec3(area.minX + (end == 0 ? 2 : length - 3), 0, area.minZ + k) : new IntVec3(area.minX + k, 0, area.minZ + (end == 0 ? 2 : length - 3)));
                 for (int t = 3; t < length - 3; t++)
                 {
                     IntVec3 c = alongX ? new IntVec3(area.minX + t, 0, area.minZ + k) : new IntVec3(area.minX + k, 0, area.minZ + t);
@@ -1137,6 +1139,7 @@ namespace OpenSeas
                 foreach (float row in new[] { 1.25f, 1.45f, 1.65f })
                     if (Mathf.Abs(e - row) < 0.015f && !way && Chance(0.8f)) p.Wall(c);
                 if (Mathf.Abs(e - 0.9f) < 0.01f && Chance(0.08f)) p.Slot(c);
+                if (e < 0.9f && (Mathf.Abs(d.x) < 0.6f || Mathf.Abs(d.magnitude - b * 0.35f) < 0.6f)) p.Floor(c, p.hi);      // round 71: the centre line and circle
             }
             p.Rim(3f);
         }

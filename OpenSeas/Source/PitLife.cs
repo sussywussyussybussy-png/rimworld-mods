@@ -38,6 +38,7 @@ using Verse.AI;
 // Round 57: small grazers stop to nibble at plants beside them.
 // Round 60: hunters creep up on small fish, then dart in.
 // Round 63: at dawn the small fry gather under the hole.
+// Round 72: hunters make for a creature that is bleeding.
 //
 // Not tested in the game. C# 5.
 
@@ -84,6 +85,7 @@ namespace OpenSeas
             Wounded(reacted, now);
             Young(reacted);
             Graze(reacted);
+            Blood(reacted);
             Stalk(reacted);
             Dawn(reacted);
             Scavenge(reacted);
@@ -406,6 +408,31 @@ namespace OpenSeas
                     if (!c.InBounds(map) || !c.Standable(map) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
                     Go(f, c);
                     done.Add(f);
+                    break;
+                }
+            }
+        }
+
+        // ---- round 72: blood in the water. A hunter within 18 of a creature that is bleeding turns and makes for it.
+        void Blood(HashSet<Pawn> done)
+        {
+            List<FishPawn> bleeding = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.health != null && f.health.hediffSet.BleedRateTotal > 0.01f) bleeding.Add(f);
+            }
+            if (bleeding.Count == 0) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn h = x as FishPawn;
+                if (h == null || done.Contains(h) || !h.RaceProps.predator || !Idle(h) || !Rand.Chance(0.6f)) continue;
+                foreach (FishPawn b in bleeding)
+                {
+                    if (b == h || b.def == h.def || !b.Position.InHorDistOf(h.Position, 18f) || b.Position.InHorDistOf(h.Position, 2f)) continue;
+                    if (!h.CanReach(b.Position, PathEndMode.Touch, Danger.Some)) continue;
+                    Go(h, b.Position);
+                    done.Add(h);
                     break;
                 }
             }
