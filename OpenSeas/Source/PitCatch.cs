@@ -183,6 +183,7 @@ namespace OpenSeas
                     if (f.Position.DistanceTo(by.Position) <= 2.2f) continue;
                     IntVec3 c = Behind(by, f.Map);
                     if (!c.IsValid) continue;
+                    try { FleckMaker.ThrowDustPuffThick(f.DrawPos, f.Map, Rand.Range(0.8f, 1.3f), new Color(0.55f, 0.6f, 0.5f, 0.6f)); } catch (Exception) { }      // silt off where it was dragged from
                     f.Position = c;
                     f.Notify_Teleported(false, true);
                 }
