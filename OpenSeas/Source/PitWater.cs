@@ -23,6 +23,7 @@ namespace OpenSeas
         class Bit { public Vector3 at; public float size, life, max, phase, wob, speed; }
         readonly List<Bit> bubbles = new List<Bit>();
         readonly List<Bit> snow = new List<Bit>();
+        readonly List<Bit> pops = new List<Bit>();         // a burst bubble: a ring widening and fading
         readonly List<IntVec3> vents = new List<IntVec3>();
         readonly Dictionary<int, float> nextBreath = new Dictionary<int, float>();
         float clock, scrollA, scrollB;
@@ -210,6 +211,15 @@ namespace OpenSeas
                 b.at.y = by;
                 Draw(bubbleMat, b.at, b.size, b.size, 0f, new Color(1f, 1f, 1f, a));
             }
+            for (int i = pops.Count - 1; i >= 0; i--)
+            {
+                Bit q = pops[i];
+                q.life += dt;
+                if (q.life >= q.max) { pops.RemoveAt(i); continue; }
+                float f = q.life / q.max;
+                q.at.y = by;
+                Draw(bubbleMat, q.at, q.size * (1f + f * 1.4f), q.size * (1f + f * 1.4f), 0f, new Color(1f, 1f, 1f, (1f - f) * 0.6f));
+            }
             float sy = AltitudeLayer.Weather.AltitudeFor() + 0.02f;
             for (int i = 0; i < snow.Count; i++)
             {
@@ -261,7 +271,7 @@ namespace OpenSeas
             {
                 Bit b = bubbles[i];
                 b.life += dt;
-                if (b.life >= b.max) { bubbles.RemoveAt(i); continue; }
+                if (b.life >= b.max) { if (pops.Count < 60 && b.size > 0.12f) pops.Add(new Bit { at = b.at, size = b.size, life = 0f, max = 0.3f }); bubbles.RemoveAt(i); continue; }
                 b.at.z += b.speed * dt;
                 b.at.x += Mathf.Sin(clock * 4f + b.phase) * b.wob * dt;
                 b.size *= 1f + 0.06f * dt;
