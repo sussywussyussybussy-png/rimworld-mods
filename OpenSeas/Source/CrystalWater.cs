@@ -195,9 +195,9 @@ namespace OpenSeas
                 {
                     IntVec3 c0 = new IntVec3(x + Rand.Range(-4, 5), 0, z + Rand.Range(-4, 5));
                     int b = Band(c0);
-                    if (b != 0 || Rand.Value > 0.18f) continue;                 // the shallows only: none in the deep crystal water (the user, 10 Dec)
+                    if (b != 0 || Rand.Value > 0.07f) continue;                 // the shallows only: none in the deep crystal water (the user, 10 Dec)
                     bool grass = Rand.Chance(0.55f);                    // mostly low seagrass, some kelp
-                    int n = grass ? Rand.RangeInclusive(5, 9) : Rand.RangeInclusive(3, 6);
+                    int n = grass ? Rand.RangeInclusive(3, 6) : Rand.RangeInclusive(2, 4);         // thinned (the user, 10 Dec)
                     float lean = Rand.Range(0f, 360f);
                     for (int i = 0; i < n; i++)
                     {
