@@ -594,6 +594,13 @@ namespace OpenSeas
                 else if (v > 0.22f && v < 0.24f && Mathf.Abs(sx) < 1f) p.Slot(c);
                 else if (Mathf.Abs(v - 0.1f) < 0.004f) p.Slot(c);
             }
+            // round 79: the symmetry marked out: posts on every fold line at two distances from the middle, or for a
+            // plain mirror, a strip of the high floor down the axis
+            if (folds == 2) p.Line(new Vector3(p.mid.x + 0.5f, 0f, 4f), new Vector3(p.mid.x + 0.5f, 0f, p.H - 4f), 1f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.hi); });
+            else
+                for (int k = 0; k < folds; k++)
+                    foreach (float r in new[] { 14f, 24f })
+                        Post(p, (p.MidV + Vector3Utility.FromAngleFlat(k * wedge) * r).ToIntVec3());
             p.Rim(3f);
         }
 

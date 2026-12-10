@@ -39,6 +39,7 @@ using Verse.AI;
 // Round 60: hunters creep up on small fish, then dart in.
 // Round 63: at dawn the small fry gather under the hole.
 // Round 72: hunters make for a creature that is bleeding.
+// Round 80: rival hunters of one kind chase each other off.
 //
 // Not tested in the game. C# 5.
 
@@ -85,6 +86,7 @@ namespace OpenSeas
             Wounded(reacted, now);
             Young(reacted);
             Graze(reacted);
+            Rivals(reacted);
             Blood(reacted);
             Stalk(reacted);
             Dawn(reacted);
@@ -436,6 +438,28 @@ namespace OpenSeas
                     break;
                 }
             }
+        }
+
+        // ---- round 80: rivals. Two hunters of the same kind that come within 5 of each other do not share: the
+        // bigger (or the first) rushes the other, which makes off.
+        void Rivals(HashSet<Pawn> done)
+        {
+            List<FishPawn> hunters = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !done.Contains(f) && f.RaceProps.predator && Idle(f)) hunters.Add(f);
+            }
+            for (int i = 0; i < hunters.Count; i++)
+                for (int k = i + 1; k < hunters.Count; k++)
+                {
+                    FishPawn a = hunters[i], b = hunters[k];
+                    if (a.def != b.def || done.Contains(a) || done.Contains(b) || !a.Position.InHorDistOf(b.Position, 5f) || !Rand.Chance(0.5f)) continue;
+                    if (b.BodySize > a.BodySize) { FishPawn t = a; a = b; b = t; }
+                    Dash(a, b.Position);
+                    Flee(b, a.Position, false);
+                    done.Add(a); done.Add(b);
+                }
         }
 
         // ---- round 30: lurkers. By day, predators that hunt divers on sight (PitCreatures' hunters) often lie up against

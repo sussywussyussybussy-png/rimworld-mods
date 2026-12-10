@@ -353,6 +353,22 @@ namespace OpenSeas
                     if (view.Contains(s) && s.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(s.ToVector3Shifted(), map, Rand.Range(0.3f, 0.6f));
                 }
             }
+            // round 81: from the fourth layer down, faint lichen glows on the rock faces: a few soft blue-green points
+            // on the edges of the stone, here and there across the screen
+            if (depth >= 4)
+                for (int k = 0; k < 4; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.Standable(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                    IntVec3 wall = IntVec3.Invalid;
+                    for (int d = 0; d < 4 && !wall.IsValid; d++)
+                    {
+                        IntVec3 o = c + GenAdj.CardinalDirections[d];
+                        if (o.InBounds(map) && o.Impassable(map)) wall = o;
+                    }
+                    if (!wall.IsValid) continue;
+                    FleckMaker.ThrowDustPuffThick((c.ToVector3Shifted() + wall.ToVector3Shifted()) * 0.5f, map, Rand.Range(0.3f, 0.5f), new Color(0.3f, 1f, 0.8f, 0.5f));
+                }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
             if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
             {
