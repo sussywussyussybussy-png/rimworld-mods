@@ -14,6 +14,7 @@ using Verse;
 //  - From layer 5 down, the creatures on screen glow faintly now and then (round 4).
 //  - Each place has its own air (round 7): steam where it is hot, glints where it is starry, murk in the dead places,
 //    rime where it is cold, floating dust in the busy ones.
+//  - Round 11: the lighthouse sweeps a beam round from the middle; the aurora hangs waving ribbons of light.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -24,6 +25,7 @@ namespace OpenSeas
         enum Stir { Bubbles, Steam, Sparks, Glow }
 
         int pit = -1, depth, air = -1;
+        string place;
 
         // round 7: what hangs in the water of each place. 1 steam, 2 glints, 3 murk, 4 rime, 5 dust; 0 nothing more
         static int Air(string key)
@@ -122,7 +124,31 @@ namespace OpenSeas
                     if (Rand.Chance(0.03f + 0.02f * Mathf.Min(size, 3f))) FleckMaker.ThrowLightningGlow(f.DrawPos, map, Mathf.Clamp(size * 0.8f, 0.4f, 2f));
                 }
             // the place's own air (round 7)
-            if (air < 0) air = Air(SafeKey());
+            if (air < 0) { place = SafeKey(); air = Air(place); }
+            // round 11: the lighthouse's beam sweeps round from the middle; the aurora hangs ribbons of light that wave
+            if (place == "Lighthouse")
+            {
+                float ang = (now * 0.4f) % 360f;
+                Vector3 o = map.Center.ToVector3Shifted(), dir = Vector3Utility.FromAngleFlat(ang);
+                float reach = Mathf.Min(map.Size.x, map.Size.z) * 0.5f;
+                for (float r = 4f; r < reach; r += 3f)
+                {
+                    IntVec3 c = (o + dir * r).ToIntVec3();
+                    if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map))
+                        FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, Mathf.Lerp(1.8f, 0.7f, r / reach));
+                }
+            }
+            else if (place == "Aurora")
+                for (int band = 0; band < 3; band++)
+                {
+                    float z0 = map.Size.z * (0.25f + 0.25f * band);
+                    for (int x = view.minX; x <= view.maxX; x += 3)
+                    {
+                        if (!Rand.Chance(0.45f)) continue;
+                        IntVec3 c = new IntVec3(x, 0, Mathf.RoundToInt(z0 + Mathf.Sin(x * 0.09f + now * 0.0025f + band * 2.1f) * 7f));
+                        if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, Rand.Range(0.8f, 1.4f));
+                    }
+                }
             if (air > 0)
                 for (int k = 0; k < 2; k++)
                 {
