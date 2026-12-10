@@ -232,13 +232,24 @@ namespace OpenSeas
             Camera cam = Find.Camera;
             if (cam == null) return;
             float h = cam.orthographicSize * 2.1f, w = cam.orthographicSize * 2.1f * cam.aspect;
-            Vector3 c = cam.transform.position;
+            Vector3 cc = cam.transform.position;
             float y = AltitudeLayer.Weather.AltitudeFor();
 
-            Quad(f.tintMat, c, w, h, y);
-            if (f.b != PitMotif.None) Motif(f.bMat, f.b, f.bScale, f.bDrift, f.bCol, c, w, h, y + 0.01f, 1.9f);
-            if (f.a != PitMotif.None) Motif(f.aMat, f.a, f.aScale, f.aDrift, f.aCol, c, w, h, y + 0.02f, 0f);
-            Quad(f.vigMat, c, w, h, y + 0.03f);
+            // only over the map itself (the user, 9 Dec: the filters ran out past the map's edge): the camera's view cut
+            // to the map's bounds
+            float camL = cc.x - w / 2f, camB = cc.z - h / 2f;
+            float L = Mathf.Max(camL, 0f), R = Mathf.Min(camL + w, map.Size.x), B = Mathf.Max(camB, 0f), T = Mathf.Min(camB + h, map.Size.z);
+            if (R <= L || T <= B) return;
+            Vector3 c = new Vector3((L + R) / 2f, 0f, (B + T) / 2f);
+            float qw = R - L, qh = T - B;
+
+            Quad(f.tintMat, c, qw, qh, y);
+            if (f.b != PitMotif.None) Motif(f.bMat, f.b, f.bScale, f.bDrift, f.bCol, c, qw, qh, y + 0.01f, 1.9f);
+            if (f.a != PitMotif.None) Motif(f.aMat, f.a, f.aScale, f.aDrift, f.aCol, c, qw, qh, y + 0.02f, 0f);
+            // the dark edge stays the screen's: the part of it that falls on the map
+            f.vigMat.mainTextureScale = new Vector2(qw / w, qh / h);
+            f.vigMat.mainTextureOffset = new Vector2((L - camL) / w, (B - camB) / h);
+            Quad(f.vigMat, c, qw, qh, y + 0.03f);
         }
 
         static void Quad(Material m, Vector3 c, float w, float h, float y)
