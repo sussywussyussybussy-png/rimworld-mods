@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LIVE FISH (Source\LiveFish.cs) and catching them alive in the cesspit (Source\PitCatch.cs). -->
+<Defs>
+
+  <ThingCategoryDef>
+    <defName>OS_LiveFish</defName>
+    <label>live fish</label>
+    <parent>Root</parent>
+  </ThingCategoryDef>
+
+  <JobDef>
+    <defName>OS_StockCage</defName>
+    <driverClass>OpenSeas.JobDriver_StockCage</driverClass>
+    <reportString>putting fish in TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>OS_LassoFish</defName>
+    <driverClass>OpenSeas.JobDriver_Lasso</driverClass>
+    <reportString>lassoing TargetA.</reportString>
+  </JobDef>
+
+  <HediffDef>
+    <defName>OS_Lassoed</defName>
+    <label>lassoed</label>
+    <description>Bound in a wet rope and towed along.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95,0.85,0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== cages ===== -->
+
+  <ThingDef Name="OS_FishPenBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <rotatable>false</rotatable>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>OS_LiveFish</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>OS_LiveFish</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FishPenBase">
+    <defName>OS_FishJar</defName>
+    <label>fish jar</label>
+    <description>A thick glass jar of sea water under a wire lid, for the small fry.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/FishJar</texPath>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>700</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Beauty>3</Beauty>
+    </statBases>
+    <building>
+      <maxItemsInCell>3</maxItemsInCell>
+    </building>
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <maxSize>0.35</maxSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FishPenBase">
+    <defName>OS_FishCage</defName>
+    <label>fish cage</label>
+    <description>A wire cage sunk in a trough of sea water, room enough for a tuna to turn round in.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/FishCage</texPath>
+      <drawSize>(2.1,1.1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <costList>
+      <Steel>45</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>1400</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Beauty>2</Beauty>
+    </statBases>
+    <building>
+      <maxItemsInCell>2</maxItemsInCell>
+    </building>
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <maxSize>1.0</maxSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FishPenBase">
+    <defName>OS_SharkPen</defName>
+    <label>shark pen</label>
+    <description>A flooded pen behind heavy steel bars, built for sharks and anything else with that many teeth.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/SharkPen</texPath>
+      <drawSize>(2.15,2.15)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <costList>
+      <Steel>110</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+    </statBases>
+    <building>
+      <maxItemsInCell>1</maxItemsInCell>
+    </building>
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <maxSize>2.5</maxSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FishPenBase">
+    <defName>OS_LeviathanPen</defName>
+    <label>leviathan pen</label>
+    <description>A great flooded basin of riveted plate, deep enough to keep the biggest things that swim.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/LeviathanPen</texPath>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <costList>
+      <Steel>240</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>6000</WorkToBuild>
+      <MaxHitPoints>400</MaxHitPoints>
+    </statBases>
+    <building>
+      <maxItemsInCell>1</maxItemsInCell>
+    </building>
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <maxSize>99</maxSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FishPenBase">
+    <defName>OS_PitCage</defName>
+    <label>sealed pit cage</label>
+    <description>A riveted tank of the cesspit's own black water, sealed against the air. Nothing from the pit lives long in anything else.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/PitCage</texPath>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>6000</WorkToBuild>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <building>
+      <maxItemsInCell>2</maxItemsInCell>
+    </building>
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <pit>true</pit>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FishPenBase">
+    <defName>OS_FishFarm</defName>
+    <label>fish farm</label>
+    <description>A flooded pen of nets, reeds and feeding troughs. Fish kept together here breed, and the young are as fine as their parents.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/FishFarm</texPath>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <tickerType>Rare</tickerType>
+    <designationCategory>Production</designationCategory>
+    <costList>
+      <Steel>160</Steel>
+      <WoodLog>60</WoodLog>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>5000</WorkToBuild>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Beauty>4</Beauty>
+    </statBases>
+    <building>
+      <maxItemsInCell>2</maxItemsInCell>
+    </building>
+    <comps>
+      <li Class="OpenSeas.CompProperties_FishFarm" />
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <anyFish>true</anyFish>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ===== catching alive in the cesspit ===== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>OS_Bullet_FishNet</defName>
+    <label>fish net</label>
+    <thingClass>OpenSeas.Projectile_FishNet</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/NetShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>2</damageAmountBase>
+      <speed>34</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>OS_Gun_FishNet</defName>
+    <label>small-net gun</label>
+    <description>A stubby gas gun that throws a weighted net. Small fish that are already down come up in it, alive and furious.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/NetGun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>2.8</Mass>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.5</AccuracyMedium>
+      <AccuracyLong>0.25</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Cloth>25</Cloth>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Gunsmithing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OS_Bullet_FishNet</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>16.9</range>
+        <soundCast>Shot_Revolver</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>4</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_AquaLasso</defName>
+    <label>aqua-lasso</label>
+    <description>A coil of tarred rope with a weighted running noose that sinks true and pulls tight under water.</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/AquaLasso</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>0.6</Mass>
+      <WorkToMake>900</WorkToMake>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Items</li>
+    </thingCategories>
+    <costList>
+      <Cloth>20</Cloth>
+      <Steel>5</Steel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>OS_SubHauler</defName>
+    <label>sub-hauler</label>
+    <description>A small salvage submarine on a winch line, to haul the cesspit's great fish up alive.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <researchViewX>9.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SubHauler</defName>
+    <label>sub-hauler</label>
+    <description>A stubby salvage submarine on a gantry and winch. Built on the cesspit's surface, it goes down when a diver calls it and comes back with whatever was lying stunned in the water, alive, in a hold that never seems to fill.</description>
+    <thingClass>OpenSeas.Building_SubHauler</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/SubHauler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,2)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <designationCategory>Misc</designationCategory>
+    <costList>
+      <Steel>320</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>9000</WorkToBuild>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <researchPrerequisites>
+      <li>OS_SubHauler</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

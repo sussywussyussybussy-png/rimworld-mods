@@ -1031,7 +1031,7 @@ namespace OpenSeas
 
         static void WillTrade_Post(ThingDef td, ref bool __result)
         {
-            if (!__result && td != null && td.defName != null && (td.defName.StartsWith("OS_Dish_") || td.defName == "OS_SoySauce" || td.defName == Building_SoyCask.VintageName || td.defName == Building_SoyCask.AgedName)) __result = true;
+            if (!__result && td != null && td.defName != null && (td.defName.StartsWith("OS_Dish_") || td.defName.StartsWith(LiveFish.Prefix) || td.defName == "OS_SoySauce" || td.defName == Building_SoyCask.VintageName || td.defName == Building_SoyCask.AgedName)) __result = true;
         }
 
         // One plate has been served at some bar.

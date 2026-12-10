@@ -678,6 +678,7 @@ namespace OpenSeas
             bool selected = Find.Selector.IsSelected(p);
             Map was = p.Map; Vector3 wasAt = p.DrawPos;
             Decks.StepOnto(p, to, at);
+            try { PitCatch.Moved(p, was, to); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a lassoed fish between layers: " + e, 81224320); }      // THE LASSO (PitCatch.cs)
             try { if (Cesspit.IsSurface(was)) FleckMaker.WaterSplash(wasAt, was, 1.6f, 4f); } catch { }
             try { if (Cesspit.IsSurface(to)) FleckMaker.WaterSplash(p.DrawPos, to, 1.6f, 4f); } catch { }
             if (Cesspit.IsSurface(to)) CesspitBody.Breathe(p);

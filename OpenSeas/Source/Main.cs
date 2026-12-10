@@ -81,6 +81,8 @@ namespace OpenSeas
             Cesspit.Patch(h, notes);       // THE CESSPIT (Cesspit.cs): before the fish, so its terrain is there first
             FishKinds.Patch(h, notes);
             Specialties.Patch(h, notes);
+            try { LiveFish.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] live fish: " + e.Message); }
+            try { PitCatch.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] catching fish alive in the cesspit: " + e.Message); }
             FishGrade.Patch(h, notes);
             BarProgress.Patch(h, notes);
             Carey.Patch(h, notes);

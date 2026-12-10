@@ -106,10 +106,12 @@ namespace OpenSeas
                     c.caughtBy = who.LabelShortCap;         // THE TROPHY BOARD reads this
                     string look = FishGrade.LookLabel(c.look);
                     Messages.Message(who.LabelShortCap + " has landed a legendary fish: " + (look.Length == 0 ? "" : look + " ") + t.def.label + ". It will be talked of.", new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
-                    return;
+                    break;
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] telling of a legendary catch: " + e, 81223634); }
+            try { if (who != null && who.IsColonist) LiveFish.Caught(who, __result as List<Thing>); }      // caught alive (LiveFish.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a catch caught alive: " + e, 81224315); }
         }
 
         // whatever happened in there, nobody is remembered afterwards

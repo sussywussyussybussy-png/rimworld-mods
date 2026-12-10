@@ -1180,6 +1180,7 @@ namespace OpenSeas
 
         public override string TransformLabel(string label)
         {
+            if (!Meat && LiveFish.HasLive(parent.def)) label += " sashimi";         // the flesh of a fish that is caught alive (LiveFish.cs)
             if (Meat && grade <= FishGrade.Common) return label;
             return label + " (" + FishGrade.Words(grade, look) + ")";
         }

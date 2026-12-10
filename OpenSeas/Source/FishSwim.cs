@@ -10,8 +10,9 @@
 //  - The catch board lists what is swimming now (SwimmingLine).
 //  - They come up with the rest of the sea's life (SeaLife.cs lists each kind where its fish is caught;
 //    Surfacing.cs spawns the shoals) and go down again after a while.
-//  - A dead fish floating in the sea, where no hauler can walk, is taken aboard by whoever of yours passes
-//    within two cells of it (FishSwimMap), butchered on the spot a little less well than at a table.
+//  - A dead fish floating in the sea, where no hauler can walk, is hauled aboard whole by whoever of yours passes
+//    within two cells of it (FishSwimMap), set down beside them to be butchered at a table. What it is cut into is
+//    sashimi, more the bigger it was; a fish caught on a line is caught alive (LiveFish.cs).
 //  - AN OLDER VERSION had one kind of animal, "fish", that wore a fish item's picture. One of those left in a
 //    save is turned into the proper animal, of the same rarity, when the map next looks (Convert).
 //  - ISEKAI LEVELING: FishSwimMap is also where a sea creature's rank there is raised for its rarity, a few
@@ -144,6 +145,7 @@ namespace OpenSeas
                 Corpse c = corpses[i] as Corpse;
                 FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
                 if (f == null || !c.Spawned || c.IsForbidden(Faction.OfPlayer) || !Sea.IsSeaWater(c.Position, map) && !CesspitFish.IsCrystal(c.Position, map)) continue;
+                if (c.Position.Standable(map)) continue;          // a hauler can fetch it
                 if (takers == null) takers = Takers();
                 Pawn by = Near(takers, c.Position);
                 if (by != null) TakeAboard(by, f, c, 0.8f);
@@ -189,24 +191,24 @@ namespace OpenSeas
             return null;
         }
 
+        // The body is hauled aboard whole, beside whoever passed, to be butchered like any other (LiveFish.cs).
         void TakeAboard(Pawn by, FishPawn f, Thing gone, float efficiency)
         {
-            var got = new List<Thing>(f.ButcherProducts(by, efficiency));
-            string what = null;
-            int n = 0;
-            for (int i = 0; i < got.Count; i++)
+            Corpse c = gone as Corpse;
+            if (c == null || !c.Spawned) return;
+            IntVec3 was = c.Position;
+            Vector3 at = c.DrawPos;
+            c.DeSpawn();
+            bool placed = false;
+            try { placed = GenPlace.TryPlaceThing(c, by.Position, map, ThingPlaceMode.Near, null, delegate(IntVec3 x) { return x.Standable(map); }); }
+            catch (Exception) { }
+            if (!placed && !c.Destroyed && !c.Spawned)
             {
-                Thing t = got[i];
-                if (t == null) continue;
-                if (what == null) what = t.LabelNoCount;
-                n += t.stackCount;
                 bool carried = false;
-                try { carried = by.inventory != null && by.inventory.innerContainer.TryAdd(t); } catch (Exception) { }
-                if (!carried) GenPlace.TryPlaceThing(t, by.Position, map, ThingPlaceMode.Near);
+                if (Mover.IsVehicle(by)) try { carried = by.inventory != null && by.inventory.innerContainer.TryAdd(c); } catch (Exception) { }
+                if (!carried) { GenSpawn.Spawn(c, was, map); return; }
             }
-            Vector3 at = gone.DrawPos;
-            if (!gone.Destroyed) gone.Destroy(DestroyMode.Vanish);
-            if (what != null) MoteMaker.ThrowText(at, map, "Taken: " + what + " x" + n, new Color(0.8f, 0.95f, 1f), 3.5f);
+            MoteMaker.ThrowText(at, map, "Hauled aboard: " + f.LabelShort, new Color(0.8f, 0.95f, 1f), 3.5f);
         }
     }
 
@@ -235,6 +237,7 @@ namespace OpenSeas
         public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PreApplyDamage(ref dinfo, out absorbed);
+            if (!absorbed && PitCatch.Lassoed(this)) { absorbed = true; return; }        // on a lasso, kept alive (PitCatch.cs)
             if (!absorbed) PitWays.Before(this, ref dinfo);       // the redesign's ways (PitWays.cs): shut up in its shell
             if (absorbed || Fish == null || Fish.defName != "Fish_Pit_StoneCarp" || !Spawned || pather == null || pather.Moving) return;
             absorbed = true;
@@ -250,6 +253,7 @@ namespace OpenSeas
 
         public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null)
         {
+            if (PitCatch.Lassoed(this)) return;                     // on a lasso, kept alive (PitCatch.cs)
             PitWays.OnDeath(this);                                  // its young swim free (PitWays.cs)
             try { PitAmbush.Reveal(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
@@ -268,7 +272,7 @@ namespace OpenSeas
             var made = new List<Thing>();
             try
             {
-                int n = Mathf.Clamp(Mathf.RoundToInt(this.GetStatValue(StatDefOf.MeatAmount) * efficiency * 0.5f), 1, 60);
+                int n = Mathf.Max(1, Mathf.RoundToInt(this.GetStatValue(StatDefOf.MeatAmount) * efficiency * 0.5f));      // sashimi: the bigger the fish, the more
                 Hediff_FishGrade g = FishGrade.Of(this);
                 int rarity = g == null ? FishGrade.Common : g.Grade;
                 int quality = g == null ? FishGrade.Common : FishGrade.FleshGrade(this);
