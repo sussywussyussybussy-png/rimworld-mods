@@ -193,6 +193,14 @@ namespace OpenSeas
                 if (info.size >= 1.5f && Rand.Chance(0.4f) && back.ShouldSpawnMotesAt(map))      // round 66: the big ones stir the silt as they pass
                     FleckMaker.ThrowDustPuffThick(back + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, Mathf.Clamp(info.size * 0.5f, 0.8f, 2f), new Color(0.45f, 0.4f, 0.32f, 0.45f));
             }
+            // round 69: a creature that is bleeding leaves faint red clouds behind it in the water
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.health == null || !view.Contains(f.Position) || !Rand.Chance(0.5f)) continue;
+                if (f.health.hediffSet.BleedRateTotal <= 0.01f || !f.DrawPos.ShouldSpawnMotesAt(map)) continue;
+                FleckMaker.ThrowDustPuffThick(f.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map, Rand.Range(0.5f, 1f), new Color(0.6f, 0.08f, 0.08f, 0.45f));
+            }
             // deep down (layer 5 and below) the creatures glow faintly now and then, the bigger ones more often
             if (depth >= 5)
                 foreach (Pawn x in map.mapPawns.AllPawnsSpawned)

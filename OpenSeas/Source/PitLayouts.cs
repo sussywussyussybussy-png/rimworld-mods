@@ -174,6 +174,7 @@ namespace OpenSeas
         public void NoiseFloor(float freq)
         {
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            List<Vector3> stacks = new List<Vector3>();
             foreach (IntVec3 c in map.AllCells)
             {
                 float d = (float)n.GetValue(c.x, 0, c.z);
@@ -309,6 +310,7 @@ namespace OpenSeas
         {
             p.NoiseFloor(0.05f);
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            List<Vector3> stacks = new List<Vector3>();
             foreach (IntVec3 c in p.map.AllCells)
                 if ((float)n.GetValue(c.x, 0, c.z) > open) p.Rock(c);
             p.Rim(4f);
@@ -358,6 +360,7 @@ namespace OpenSeas
         static void Archipelago(PitPlan p, float freq, float landAt, bool rockyCores, float coreAt)
         {
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            List<Vector3> stacks = new List<Vector3>();
             foreach (IntVec3 c in p.map.AllCells)
             {
                 float v = (float)n.GetValue(c.x, 0, c.z);
@@ -365,6 +368,14 @@ namespace OpenSeas
                 else p.Floor(c, v > landAt + 0.25f ? p.hi : p.main);
                 if (rockyCores && v > landAt + coreAt) p.Rock(c);
                 else if (v > landAt && v < landAt + 0.04f && Chance(0.12f)) p.Slot(c);
+                else if (v < landAt - 0.3f && Chance(0.003f)) stacks.Add(p.V(c));      // round 67
+            }
+            // round 67: sea stacks stand alone out in the deep water, a ledge of the high floor round their feet
+            foreach (Vector3 v in stacks)
+            {
+                p.Disc(v, 2.4f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                p.Disc(v, Rand.Range(0.8f, 1.5f), delegate(IntVec3 c) { p.Rock(c); });
+                if (Chance(0.4f)) p.Slot((v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 2.2f).ToIntVec3());
             }
             p.Rim(3f);
         }
@@ -464,6 +475,11 @@ namespace OpenSeas
                 p.Line(a + side, b + side, 1f, delegate(IntVec3 c) { if (Chance(0.7f)) p.Rock(c); });
                 p.Line(a - side, b - side, 1f, delegate(IntVec3 c) { if (Chance(0.7f)) p.Rock(c); });
                 p.Slot(((a + b) * 0.5f + side * 2.5f).ToIntVec3());
+                if (len > 30f && Chance(0.6f))      // round 68: a span of the high floor bridges the crack, its lips broken there
+                {
+                    Vector3 mid = a + (b - a) * Rand.Range(0.3f, 0.7f);
+                    p.Line(mid - side * 1.6f, mid + side * 1.6f, 2f, delegate(IntVec3 c) { p.Clear(c); p.Floor(c, p.hi); });
+                }
             }
             p.Rim(4f);
         }
@@ -519,6 +535,7 @@ namespace OpenSeas
                     if (ramp) { if (x % 3 == 0) p.Slot(new IntVec3(x, 0, z + 3)); continue; }
                     p.Solid(new IntVec3(x, 0, z), built);
                     if (!built) p.Solid(new IntVec3(x, 0, z + 1), built);
+                    if (!built && Chance(0.05f)) p.Rock(new IntVec3(x + Rand.Range(-1, 2), 0, z - Rand.Range(2, 5)));      // round 68: a boulder fallen from the cliff
                 }
             }
             p.Rim(3f);
@@ -548,6 +565,7 @@ namespace OpenSeas
         static void Mirror(PitPlan p, int folds, float freq)
         {
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            List<Vector3> stacks = new List<Vector3>();
             Perlin f = new Perlin(freq * 1.5f, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
             float wedge = 360f / folds;
             foreach (IntVec3 c in p.map.AllCells)
