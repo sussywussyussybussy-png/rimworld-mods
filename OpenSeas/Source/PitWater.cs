@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -71,6 +72,7 @@ namespace OpenSeas
                 if (w != null && (w.rainRate > 0f || w.snowRate > 0f)) map.weatherManager.TransitionTo(WeatherDefOf.Clear);
             }
             catch (Exception) { }
+            if (Find.TickManager.TicksGame % 750 == 41) try { ToVents(); } catch (Exception) { }
         }
 
         // ---- paint
@@ -187,6 +189,26 @@ namespace OpenSeas
         }
 
         // ---- each frame
+        // Small fish come to feed in a vent's warm, bubbling water: now and then one idling nearby drifts over to it.
+        void ToVents()
+        {
+            if (vents.Count == 0) return;
+            IntVec3 v = vents[Rand.Range(0, vents.Count)];
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0, sent = 0; i < all.Count && sent < 2; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || f.InMentalState || f.jobs == null || !PitCatch.Small(f) || PitCatch.Lassoed(f)) continue;
+                if (f.CurJobDef != null && f.CurJobDef != JobDefOf.Wait_Wander && f.CurJobDef != JobDefOf.GotoWander && f.CurJobDef != JobDefOf.Wait) continue;
+                int d = f.Position.DistanceToSquared(v);
+                if (d > 400 || d < 4) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomCellNear(v, map, 1, x => x.Standable(map), out to)) continue;
+                f.jobs.StartJob(JobMaker.MakeJob(JobDefOf.GotoWander, to), JobCondition.InterruptOptional, null, false, true);
+                sent++;
+            }
+        }
+
         public override void MapComponentUpdate()
         {
             if (Find.CurrentMap != map || !IsLayer()) return;
