@@ -21,6 +21,7 @@ using Verse;
 //  - Round 17: marine snow sinks slowly through the water from layer 3 down.
 //  - Round 19: bells, notes and drops send rings of light spreading out (bell field, bandstand, bath).
 //  - Round 21: ember cracks glow and spit sparks; sulphur flats breathe yellow fumes.
+//  - Round 22: star floor, coins, ice and glass glint; aurora silt glows; tar burps; brine and kelp beds bubble.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -303,13 +304,37 @@ namespace OpenSeas
                 if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map)) continue;
                 TerrainDef t = c.GetTerrain(map);
                 if (t == null) continue;
-                if (t.defName == "OS_PitEmberCrack")
+                Vector3 v = c.ToVector3Shifted();
+                switch (t.defName)
                 {
-                    FleckMaker.ThrowFireGlow(c.ToVector3Shifted(), map, Rand.Range(0.5f, 0.9f));
-                    if (Rand.Chance(0.3f)) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+                    case "OS_PitEmberCrack":
+                        FleckMaker.ThrowFireGlow(v, map, Rand.Range(0.5f, 0.9f));
+                        if (Rand.Chance(0.3f)) FleckMaker.ThrowMicroSparks(v, map);
+                        break;
+                    case "OS_PitSulphur":
+                        if (Rand.Chance(0.4f)) FleckMaker.ThrowDustPuffThick(v, map, Rand.Range(1f, 1.8f), new Color(0.85f, 0.8f, 0.25f, 0.45f));
+                        break;
+                    // round 22: more floors. Star floor, coins, grotto ice and black glass catch the light; aurora silt
+                    // glows; tar burps slow black bubbles; brine shimmers; the warm red floor flushes; kelp beds bubble
+                    case "OS_PitStarFloor": case "OS_PitCoinFloor": case "OS_PitIceFloor": case "OS_PitBlackGlass":
+                        if (Rand.Chance(0.25f)) FleckMaker.ThrowLightningGlow(v, map, Rand.Range(0.25f, 0.45f));
+                        break;
+                    case "OS_PitAuroraSilt":
+                        if (Rand.Chance(0.3f)) FleckMaker.ThrowLightningGlow(v, map, Rand.Range(0.5f, 0.8f));
+                        break;
+                    case "OS_PitTar":
+                        if (Rand.Chance(0.3f)) FleckMaker.ThrowDustPuffThick(v, map, Rand.Range(0.5f, 0.9f), new Color(0.05f, 0.04f, 0.03f, 0.8f));
+                        break;
+                    case "OS_PitBrine":
+                        if (Rand.Chance(0.3f)) FleckMaker.ThrowAirPuffUp(v, map);
+                        break;
+                    case "OS_PitFlesh":
+                        if (Rand.Chance(0.15f)) FleckMaker.ThrowFireGlow(v, map, Rand.Range(0.4f, 0.7f));
+                        break;
+                    case "OS_PitKelpBed":
+                        if (Rand.Chance(0.2f)) FleckMaker.ThrowAirPuffUp(v, map);
+                        break;
                 }
-                else if (t.defName == "OS_PitSulphur" && Rand.Chance(0.4f))
-                    FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(1f, 1.8f), new Color(0.85f, 0.8f, 0.25f, 0.45f));
             }
             // round 17: marine snow. From layer 3 down, pale flecks sink slowly through the water, more the deeper it is
             if (depth >= 3)
