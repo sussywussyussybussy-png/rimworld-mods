@@ -359,7 +359,7 @@
   <ResearchProjectDef>
     <defName>OS_SubHauler</defName>
     <label>sub-hauler</label>
-    <description>A small salvage submarine on a winch line, to haul the cesspit's great fish up alive.</description>
+    <description>A small diving submarine that sails the crystal water, takes its crew down the whirlpool in dry air, and hauls the cesspit's great fish up alive.</description>
     <baseCost>1500</baseCost>
     <techLevel>Industrial</techLevel>
     <prerequisites>
@@ -369,36 +369,5 @@
     <researchViewY>6.40</researchViewY>
   </ResearchProjectDef>
 
-  <ThingDef ParentName="BuildingBase">
-    <defName>OS_SubHauler</defName>
-    <label>sub-hauler</label>
-    <description>A stubby salvage submarine on a gantry and winch. Built on the cesspit's surface, it goes down when a diver calls it and comes back with whatever was lying stunned in the water, alive, in a hold that never seems to fill.</description>
-    <thingClass>OpenSeas.Building_SubHauler</thingClass>
-    <graphicData>
-      <texPath>OpenSeas/LiveFish/SubHauler</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3.3,2.3)</drawSize>
-    </graphicData>
-    <altitudeLayer>Building</altitudeLayer>
-    <size>(3,2)</size>
-    <passability>Impassable</passability>
-    <fillPercent>0.6</fillPercent>
-    <castEdgeShadows>true</castEdgeShadows>
-    <rotatable>false</rotatable>
-    <designationCategory>Misc</designationCategory>
-    <costList>
-      <Steel>320</Steel>
-      <ComponentIndustrial>6</ComponentIndustrial>
-    </costList>
-    <statBases>
-      <WorkToBuild>9000</WorkToBuild>
-      <MaxHitPoints>500</MaxHitPoints>
-      <Flammability>0.2</Flammability>
-      <Beauty>2</Beauty>
-    </statBases>
-    <researchPrerequisites>
-      <li>OS_SubHauler</li>
-    </researchPrerequisites>
-  </ThingDef>
 
 </Defs>

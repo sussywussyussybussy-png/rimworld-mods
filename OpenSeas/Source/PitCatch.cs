@@ -9,8 +9,8 @@
 //    PreApplyDamage ask Lassoed). Each fish on a rope slows its holder by a twentieth (StatPart_Towing). It comes
 //    along when the holder goes from layer to layer (Moved, from CesspitDiving.Move); brought up to the surface, it is
 //    a live fish in the pack. If the holder goes down, the rope slips and the fish is free.
-//  - THE SUBMARINE STRIKE (OS_SubHauler, a building for the cesspit's surface, after research; Building_SubHauler,
-//    PitStrikeMap). A diver in a layer with a sub-hauler on the surface has "Call submarine strike": it marks a
+//  - THE SUBMARINE STRIKE (OS_SubHauler, a submarine you build after research and sail like any boat; PitSub,
+//    PitStrikeMap). A diver in a layer while a sub-hauler lies parked on the surface has "Call submarine strike": it marks a
 //    3x3 area. Ten seconds later the sub comes in, takes every downed fish in the area alive into its hold, and goes
 //    back up. The hold has no limit. Five minutes between strikes, per sub-hauler. On the surface the sub-hauler can
 //    let its catch out into cages.
@@ -35,6 +35,7 @@ namespace OpenSeas
         List<Pawn> fish = new List<Pawn>();
         List<Pawn> holders = new List<Pawn>();
         List<Pawn> tmpA, tmpB;
+        public Dictionary<int, int> lastStrike = new Dictionary<int, int>();        // by sub-hauler, the tick of its last strike
 
         public PitCatch(Game game) { }
 
@@ -46,6 +47,8 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.Saving) { tmpA = new List<Pawn>(fish); tmpB = new List<Pawn>(holders); }
             Scribe_Collections.Look(ref tmpA, "osLassoFish", LookMode.Reference);
             Scribe_Collections.Look(ref tmpB, "osLassoHolders", LookMode.Reference);
+            Scribe_Collections.Look(ref lastStrike, "osSubStrikes", LookMode.Value, LookMode.Value);
+            if (lastStrike == null) lastStrike = new Dictionary<int, int>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 fish = new List<Pawn>(); holders = new List<Pawn>();
@@ -162,6 +165,7 @@ namespace OpenSeas
 
         public override void GameComponentTick()
         {
+            if (Find.TickManager.TicksGame % 250 == 41) try { PitSub.Tick(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler below: " + e, 81224325); }
             if (fish.Count == 0 || Find.TickManager.TicksGame % 20 != 0) return;
             try
             {
@@ -237,6 +241,7 @@ namespace OpenSeas
 
         public static void Patch(Harmony h, List<string> notes)
         {
+            try { PitSub.PatchVehicle(h, notes); } catch (Exception e) { notes.Add("the sub-hauler's buttons NOT patched: " + e.Message); }
             notes.Add("cesspit: small-net gun, aqua-lasso and submarine strikes catch fish alive");
         }
     }
@@ -253,6 +258,12 @@ namespace OpenSeas
                 var part = new StatPart_Towing();
                 part.parentStat = s;
                 s.parts.Add(part);
+                StatDef mass = StatDefOf.Mass;
+                if (mass.parts == null) mass.parts = new List<StatPart>();
+                var hold = new StatPart_SubHold();
+                hold.parentStat = mass;
+                mass.parts.Add(hold);
+                PitSub.OpenTerrain();
             }
             catch (Exception e) { Log.Error("[Open Seas] towing a lassoed fish: " + e); }
         }
@@ -343,100 +354,244 @@ namespace OpenSeas
         }
     }
 
-    // ---- the sub-hauler: on the surface, its hold of live fish
-    public class Building_SubHauler : Building, IThingHolder
+    // ---- THE SUB-HAULER: a Vehicle Framework submarine (Fishing\Defs\SubHauler.xml), reached by reflection.
+    // It sails the crystal water like any boat, and dives down the whirlpool with everyone aboard (CesspitDiving:
+    // Diver). Aboard, nobody needs air: the crew are inside, out of the water. Below, its air plant burns fuel
+    // (Tick); when the tank runs dry, everyone aboard has to get out and swim on their own air.
+    // Parked on the surface, it answers a diver's call for a submarine strike, and its catch goes into its own hold
+    // (its cargo), where live fish weigh nothing (StatPart_SubHold). "Let the catch out" puts them in cages.
+    public static class PitSub
     {
-        ThingOwner<Thing> hold;
-        public int lastStrike = -999999;
+        public const string DefName = "OS_SubHauler";
+        const float FuelPerDay = 40f;
+        static PropertyInfo aboardP, passengersP;
+        static MethodInfo disembark, vehGizmos;
+        static bool resolved;
 
-        public Building_SubHauler() { hold = new ThingOwner<Thing>(this, false); }
-
-        public ThingOwner GetDirectlyHeldThings() { return hold; }
-        public void GetChildHolders(List<IThingHolder> outChildren) { ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings()); }
-
-        public override void ExposeData()
+        static void Resolve()
         {
-            base.ExposeData();
-            Scribe_Deep.Look(ref hold, "osHold", this);
-            Scribe_Values.Look(ref lastStrike, "osLastStrike", -999999);
-            if (hold == null) hold = new ThingOwner<Thing>(this, false);
+            if (resolved) return;
+            resolved = true;
+            Type vt = AccessTools.TypeByName("Vehicles.VehiclePawn");
+            if (vt == null) return;
+            aboardP = AccessTools.Property(vt, "AllPawnsAboard");
+            passengersP = AccessTools.Property(vt, "Passengers");
+            disembark = AccessTools.Method(vt, "DisembarkAll", Type.EmptyTypes);
+            vehGizmos = AccessTools.DeclaredMethod(vt, "GetGizmos");
         }
 
-        public int ReadyIn { get { return Mathf.Max(0, lastStrike + PitCatch.StrikeCooldown - Find.TickManager.TicksGame); } }
+        // Vehicles have a GetGizmos of their own: patched apart, and the pawn's patch leaves them alone.
+        public static MethodInfo VehicleGizmos { get { Resolve(); return vehGizmos; } }
+        public static bool LeaveVehicles { get { Resolve(); return vehGizmos != null; } }
 
-        public void Take(Thing t) { if (t != null && !hold.TryAdd(t, true)) t.Destroy(DestroyMode.Vanish); }
+        public static bool Is(Thing t) { return t != null && t.def != null && t.def.defName == DefName && Mover.IsVehicle(t); }
 
-        public override string GetInspectString()
+        public static int Crew(Pawn sub)
         {
-            string s = base.GetInspectString();
-            int n = 0;
-            for (int i = 0; i < hold.Count; i++) n += hold[i].stackCount;
-            string mine = "In the hold: " + (n == 0 ? "nothing" : n + " live fish") + "\n" + (ReadyIn > 0 ? "Next strike ready in " + ReadyIn.ToStringTicksToPeriod() : "Ready for a strike");
-            return s.NullOrEmpty() ? mine : s + "\n" + mine;
-        }
-
-        public override IEnumerable<Gizmo> GetGizmos()
-        {
-            foreach (Gizmo g in base.GetGizmos()) yield return g;
-            if (Faction != Faction.OfPlayer || hold.Count == 0) yield break;
-            var c = new Command_Action
+            Resolve();
+            try
             {
-                defaultLabel = "Let the catch out",
-                defaultDesc = "Put the live fish in the hold into cages on this map that have room for them.",
-                icon = hold[0].def.uiIcon ?? BaseContent.BadTex,
-                action = Unload,
-            };
-            yield return c;
+                PropertyInfo p = aboardP ?? passengersP;
+                var l = p == null ? null : p.GetValue(sub, null) as System.Collections.ICollection;
+                return l == null ? 0 : l.Count;
+            }
+            catch (Exception) { return 0; }
         }
 
-        void Unload()
+        static ThingComp FuelComp(Pawn sub)
+        {
+            List<ThingComp> cs = sub.AllComps;
+            for (int i = 0; cs != null && i < cs.Count; i++) if (cs[i] != null && cs[i].GetType().Name == "CompFueledTravel") return cs[i];
+            return null;
+        }
+
+        public static float Fuel(Pawn sub)
+        {
+            ThingComp c = FuelComp(sub);
+            PropertyInfo p = c == null ? null : AccessTools.Property(c.GetType(), "Fuel");
+            try { return p == null ? -1f : Convert.ToSingle(p.GetValue(c, null)); } catch (Exception) { return -1f; }
+        }
+
+        static void Burn(Pawn sub, float amount)
+        {
+            ThingComp c = FuelComp(sub);
+            MethodInfo m = c == null ? null : AccessTools.Method(c.GetType(), "ConsumeFuel", new[] { typeof(float) });
+            if (m != null) m.Invoke(c, new object[] { amount });
+        }
+
+        // Every 250 ticks (PitCatch): the air plant of every crewed sub below.
+        public static void Tick()
+        {
+            CesspitDive d = CesspitDive.Get;
+            Map layer = d == null ? null : d.Layer;
+            if (layer == null) return;
+            List<Pawn> all = new List<Pawn>(layer.mapPawns.AllPawnsSpawned);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn s = all[i];
+                if (!Is(s) || Crew(s) == 0) continue;
+                Burn(s, FuelPerDay * 250f / 60000f);
+                float f = Fuel(s);
+                if (f < 0f || f > 0.01f) continue;
+                Resolve();
+                if (disembark != null) disembark.Invoke(s, null);
+                Messages.Message("The " + s.LabelShort + " has run out of fuel: its air is gone, and everyone aboard has had to get out into the water.", s, MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // A sub-hauler of the colony's lying still on the surface, the one readiest for a strike.
+        public static Pawn ParkedOn(Map surface)
+        {
+            if (surface == null) return null;
+            Pawn best = null;
+            IReadOnlyList<Pawn> all = surface.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn s = all[i];
+                if (!Is(s) || s.Faction != Faction.OfPlayer || (s.pather != null && s.pather.Moving)) continue;
+                if (best == null || ReadyIn(s) < ReadyIn(best)) best = s;
+            }
+            return best;
+        }
+
+        public static int ReadyIn(Pawn sub)
+        {
+            PitCatch c = PitCatch.Get;
+            int last;
+            if (c == null || sub == null || !c.lastStrike.TryGetValue(sub.thingIDNumber, out last)) return 0;
+            return Mathf.Max(0, last + PitCatch.StrikeCooldown - Find.TickManager.TicksGame);
+        }
+
+        public static void Struck(Pawn sub) { PitCatch c = PitCatch.Get; if (c != null && sub != null) c.lastStrike[sub.thingIDNumber] = Find.TickManager.TicksGame; }
+
+        public static void Take(Pawn sub, Thing t)
+        {
+            if (t == null) return;
+            if (sub == null || sub.Destroyed || sub.inventory == null || !sub.inventory.innerContainer.TryAdd(t, true)) t.Destroy(DestroyMode.Vanish);
+        }
+
+        public static int Held(Pawn sub)
+        {
+            int n = 0;
+            if (sub == null || sub.inventory == null) return 0;
+            ThingOwner<Thing> h = sub.inventory.innerContainer;
+            for (int i = 0; i < h.Count; i++) if (h[i] != null && LiveFish.IsLive(h[i].def)) n += h[i].stackCount;
+            return n;
+        }
+
+        // The sub's own buttons: let the catch out (on any map with cages).
+        public static IEnumerable<Gizmo> Buttons(Pawn sub)
+        {
+            if (!Is(sub) || sub.Faction != Faction.OfPlayer || !sub.Spawned) yield break;
+            int n = Held(sub);
+            if (n > 0)
+                yield return new Command_Action
+                {
+                    defaultLabel = "Let the catch out (" + n + ")",
+                    defaultDesc = "Put the live fish in the hold into cages on this map that have room for them.",
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/Submarine", false) ?? BaseContent.BadTex,
+                    action = delegate { Unload(sub); },
+                };
+        }
+
+        static IEnumerable<Gizmo> VehGizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            List<Gizmo> mine = new List<Gizmo>();
+            try { foreach (Gizmo g in Buttons(__instance)) mine.Add(g); Command s = PitStrikeButton.For(__instance); if (s != null) mine.Add(s); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler's buttons: " + e, 81224324); }
+            for (int i = 0; i < mine.Count; i++) yield return mine[i];
+        }
+
+        public static void PatchVehicle(Harmony h, List<string> notes)
+        {
+            MethodInfo vg = VehicleGizmos;
+            if (vg != null) h.Patch(vg, null, new HarmonyMethod(typeof(PitSub), "VehGizmos_Post"));
+        }
+
+        static void Unload(Pawn sub)
         {
             int put = 0;
+            Map map = sub.Map;
             var pens = new List<Building_Storage>();
-            foreach (Building b in Map.listerBuildings.allBuildingsColonist)
+            foreach (Building b in map.listerBuildings.allBuildingsColonist)
             {
                 Building_Storage s = b as Building_Storage;
                 if (s != null && (s.def.GetModExtension<LiveFishPen>() != null || s.def.defName == "OS_FishingCrate")) pens.Add(s);
             }
+            ThingOwner<Thing> hold = sub.inventory.innerContainer;
             for (int i = hold.Count - 1; i >= 0; i--)
             {
+                if (i >= hold.Count) continue;
                 Thing t = hold[i];
+                if (t == null || !LiveFish.IsLive(t.def)) continue;
                 bool done = false;
                 for (int p = 0; p < pens.Count && !done; p++)
                 {
                     List<IntVec3> cells = pens[p].AllSlotCellsList();
                     for (int k = 0; k < cells.Count && !done; k++)
                     {
-                        if (!StoreUtility.IsGoodStoreCell(cells[k], Map, t, null, Faction.OfPlayer)) continue;
+                        if (!StoreUtility.IsGoodStoreCell(cells[k], map, t, null, Faction.OfPlayer)) continue;
                         int n = t.stackCount;
                         Thing dropped;
-                        if (hold.TryDrop(t, cells[k], Map, ThingPlaceMode.Direct, out dropped)) { put += n - (hold.Contains(t) ? t.stackCount : 0); done = !hold.Contains(t); }
+                        if (hold.TryDrop(t, cells[k], map, ThingPlaceMode.Direct, out dropped)) { put += n - (hold.Contains(t) ? t.stackCount : 0); done = !hold.Contains(t); }
                     }
                 }
             }
-            if (put > 0) Messages.Message("The sub-hauler has let " + put + " live fish out into cages.", this, MessageTypeDefOf.PositiveEvent, false);
-            else Messages.Message("No cage here has room for what is in the sub-hauler's hold.", this, MessageTypeDefOf.RejectInput, false);
+            if (put > 0) Messages.Message("The " + sub.LabelShort + " has let " + put + " live fish out into cages.", sub, MessageTypeDefOf.PositiveEvent, false);
+            else Messages.Message("No cage here has room for what is in the " + sub.LabelShort + "'s hold.", sub, MessageTypeDefOf.RejectInput, false);
         }
 
-        // The sub-hauler on the cesspit's surface, if there is one.
-        public static Building_SubHauler On(Map surface)
+        // Its way over the layers' floors as well as water: every terrain a pawn can stand on (Vehicle Framework's
+        // own costs, by reflection; if that cannot be done it keeps to water).
+        public static void OpenTerrain()
         {
-            if (surface == null) return null;
-            Building_SubHauler best = null;
-            foreach (Building b in surface.listerBuildings.allBuildingsColonist)
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(DefName);
+            if (d == null) return;
+            try
             {
-                Building_SubHauler s = b as Building_SubHauler;
-                if (s == null) continue;
-                if (best == null || s.ReadyIn < best.ReadyIn) best = s;
+                FieldInfo pf = AccessTools.Field(d.GetType(), "properties");
+                object props = pf == null ? null : pf.GetValue(d);
+                FieldInfo cf = props == null ? null : AccessTools.Field(props.GetType(), "customTerrainCosts");
+                if (cf == null) return;
+                var dict = cf.GetValue(props) as System.Collections.IDictionary;
+                if (dict == null)
+                {
+                    dict = Activator.CreateInstance(cf.FieldType) as System.Collections.IDictionary;
+                    cf.SetValue(props, dict);
+                }
+                Type vt = cf.FieldType.IsGenericType ? cf.FieldType.GetGenericArguments()[1] : typeof(int);
+                int n = 0;
+                foreach (TerrainDef t in DefDatabase<TerrainDef>.AllDefsListForReading)
+                {
+                    if (t == null || t.passability == Traversability.Impassable || dict.Contains(t)) continue;
+                    dict[t] = Convert.ChangeType(t.IsWater ? 1 : 3, vt);
+                    n++;
+                }
+                Log.Message("[Open Seas] the sub-hauler: it can go over " + n + " kinds of ground and water.");
             }
-            return best;
+            catch (Exception e) { Log.Warning("[Open Seas] the sub-hauler's way over the layers' floors: " + e.Message); }
         }
+    }
+
+    // Live fish in a sub-hauler's hold weigh nothing.
+    public class StatPart_SubHold : StatPart
+    {
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            Thing t = req.Thing;
+            if (t == null || !LiveFish.IsLive(t.def)) return;
+            Pawn_InventoryTracker inv = t.ParentHolder as Pawn_InventoryTracker;
+            if (inv != null && PitSub.Is(inv.pawn)) val = 0f;
+        }
+
+        public override string ExplanationPart(StatRequest req) { return null; }
     }
 
     // A strike under way in a layer: the mark, the sub coming in, the catch, the sub going back up.
     public class PitStrikeMap : MapComponent
     {
-        class Strike { public IntVec3 at; public int start; public Building_SubHauler sub; public bool taken; public int got; }
+        class Strike { public IntVec3 at; public int start; public Pawn sub; public bool taken; public int got; }
 
         const int Arrive = 600, Reach = 780, Leave = 900, End = 1080;
         readonly List<Strike> strikes = new List<Strike>();
@@ -446,9 +601,9 @@ namespace OpenSeas
 
         public static PitStrikeMap For(Map m) { return m == null ? null : m.GetComponent<PitStrikeMap>(); }
 
-        public void Call(IntVec3 at, Building_SubHauler sub)
+        public void Call(IntVec3 at, Pawn sub)
         {
-            sub.lastStrike = Find.TickManager.TicksGame;
+            PitSub.Struck(sub);
             strikes.Add(new Strike { at = at, start = Find.TickManager.TicksGame, sub = sub });
             Messages.Message("The sub-hauler is on its way down: ten seconds.", new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent, false);
         }
@@ -497,7 +652,7 @@ namespace OpenSeas
                 Thing l = PitCatch.LiveFrom(found[i]);
                 if (l == null) continue;
                 found[i].Destroy(DestroyMode.Vanish);
-                if (s.sub != null && !s.sub.Destroyed) s.sub.Take(l); else l.Destroy(DestroyMode.Vanish);
+                PitSub.Take(s.sub, l);
                 n++;
             }
             return n;
@@ -525,7 +680,7 @@ namespace OpenSeas
                 if (t < Reach) GenDraw.DrawFieldEdges(new List<IntVec3>(GenAdj.CellsOccupiedBy(s.at, Rot4.North, new IntVec2(3, 3))), new Color(1f, 0.85f, 0.3f, 0.8f));
                 if (t <= Arrive || t >= End) continue;
                 Vector3 p = SubPos(s, t);
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(p, Quaternion.identity, new Vector3(5f, 1f, 2.5f)), subMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(p, Quaternion.identity, new Vector3(5.25f, 1f, 3f)), subMat, 0);
             }
         }
     }
@@ -537,7 +692,8 @@ namespace OpenSeas
         {
             if (p == null || !p.Spawned || !p.IsColonistPlayerControlled) return null;
             if (CesspitLayers.DepthOf(p.Map) < 1) return null;
-            Building_SubHauler sub = Building_SubHauler.On(CesspitDiving.Surface());
+            if (PitSub.Is(p)) return null;
+            Pawn sub = PitSub.ParkedOn(CesspitDiving.Surface());
             if (sub == null) return null;
             Map map = p.Map;
             var c = new Command_Action
@@ -546,14 +702,14 @@ namespace OpenSeas
                 defaultDesc = "Mark a 3x3 area of water. Ten seconds later the sub-hauler comes down, takes every downed fish in it alive into its hold, and goes back up to the surface.",
                 icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/Submarine", false) ?? BaseContent.BadTex,
             };
-            if (sub.ReadyIn > 0) { c.Disable("The sub-hauler is ready again in " + sub.ReadyIn.ToStringTicksToPeriod() + "."); return c; }
+            if (PitSub.ReadyIn(sub) > 0) { c.Disable("The sub-hauler is ready again in " + PitSub.ReadyIn(sub).ToStringTicksToPeriod() + "."); return c; }
             c.action = delegate
             {
                 var tp = new TargetingParameters { canTargetLocations = true, canTargetPawns = true, canTargetBuildings = false, canTargetItems = false };
                 Find.Targeter.BeginTargeting(tp, delegate(LocalTargetInfo t)
                 {
                     PitStrikeMap m = PitStrikeMap.For(map);
-                    if (m != null && t.Cell.IsValid && sub.ReadyIn == 0) m.Call(t.Cell, sub);
+                    if (m != null && t.Cell.IsValid && PitSub.ReadyIn(sub) == 0) m.Call(t.Cell, sub);
                 }, (Pawn)null, null, null);
             };
             return c;

@@ -235,7 +235,7 @@ namespace OpenSeas
             for (int i = 0; i < pawns.Count; i++)
             {
                 Pawn p = pawns[i];
-                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || p.health == null) continue;
+                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || p.health == null || Mover.IsVehicle(p)) continue;      // a vehicle does not breathe; its crew are inside
                 try { One(p, use, pressure); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit, air and pressure: " + e, 81223949); }
             }

@@ -69,7 +69,7 @@ namespace OpenSeas
 
         static void Update()
         {
-            if (Current.ProgramState != ProgramState.Playing || Find.TickManager == null) { guards.Clear(); return; }
+            if (Current.ProgramState != ProgramState.Playing || Current.Game == null || Find.TickManager == null || OpenSeasMod.Settings == null) { guards.Clear(); return; }      // (no game while it is being closed)
             if (!Find.TickManager.Paused) clock += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
             KeyCode key = OpenSeasMod.Settings.parryKey;

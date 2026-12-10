@@ -321,6 +321,11 @@ namespace OpenSeas
         static IEnumerable<Gizmo> Gizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
         {
             foreach (Gizmo g in __result) yield return g;
+            if (Mover.IsVehicle(__instance))       // a vehicle: the sub-hauler's own buttons, unless its own patch gives them (PitCatch.cs)
+            {
+                if (!PitSub.LeaveVehicles) foreach (Gizmo g in PitSub.Buttons(__instance)) yield return g;
+                yield break;
+            }
             Command c = null;
             try { c = StockButton(__instance); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the live fish button: " + e, 81224312); }

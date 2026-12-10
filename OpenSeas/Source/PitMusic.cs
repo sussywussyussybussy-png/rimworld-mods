@@ -61,7 +61,7 @@ namespace OpenSeas
         // What should be playing now, or null.
         static Piece Want()
         {
-            if (Current.ProgramState != ProgramState.Playing || RimWorld.Planet.WorldRendererUtility.WorldRendered) return null;
+            if (Current.ProgramState != ProgramState.Playing || Current.Game == null || RimWorld.Planet.WorldRendererUtility.WorldRendered) return null;
             Map m = Find.CurrentMap;
             int depth = m == null ? -1 : CesspitLayers.DepthOf(m);
             if (depth < 0) return null;

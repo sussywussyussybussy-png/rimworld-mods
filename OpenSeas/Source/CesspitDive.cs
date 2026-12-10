@@ -598,6 +598,7 @@ namespace OpenSeas
             {
                 Pawn p = all[i];
                 if (p.Faction == Faction.OfPlayer && !p.Dead && p.RaceProps != null && p.RaceProps.Humanlike) return false;
+                if (p.Faction == Faction.OfPlayer && PitSub.Is(p) && PitSub.Crew(p) > 0) return false;      // a sub-hauler with people aboard
             }
             return true;
         }
@@ -624,6 +625,8 @@ namespace OpenSeas
         {
             MethodInfo giz = AccessTools.Method(typeof(Pawn), "GetGizmos");
             if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(CesspitDiving), "Gizmos_Post"));
+            MethodInfo vg = PitSub.VehicleGizmos;
+            if (vg != null) h.Patch(vg, null, new HarmonyMethod(typeof(CesspitDiving), "VehGizmos_Post"));        // the sub-hauler dives too (PitCatch.cs)
             else notes.Add("the cesspit: the colonists' buttons were not found, so nobody can dive it");
             PitLight.Patch(h, notes);       // night below (PitLight.cs)
         }
@@ -637,7 +640,7 @@ namespace OpenSeas
 
         static bool InCrystal(Pawn p)
         {
-            return Diving.Diver(p) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map) && CesspitWhirl.In(p.Position, p.Map);
+            return (Diving.Diver(p) || PitSub.Is(p)) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map) && CesspitWhirl.In(p.Position, p.Map);      // the sub-hauler dives with its crew (PitCatch.cs)
         }
 
         // in the crystal water but not in the whirlpool: the only way down is in the middle
@@ -648,7 +651,7 @@ namespace OpenSeas
 
         static bool Below(Pawn p, CesspitDive d)
         {
-            return Diving.Diver(p) && d != null && d.Layer != null && p.Map == d.Layer;
+            return (Diving.Diver(p) || PitSub.Is(p)) && d != null && d.Layer != null && p.Map == d.Layer;
         }
 
         // ---- where one comes out
@@ -1003,12 +1006,26 @@ namespace OpenSeas
         static IEnumerable<Gizmo> Gizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
         {
             foreach (Gizmo g in __result) yield return g;
+            if (Mover.IsVehicle(__instance) && PitSub.LeaveVehicles) yield break;      // a vehicle's buttons come from its own patch (VehGizmos_Post)
+            foreach (Gizmo g in Mine(__instance)) yield return g;
+        }
+
+        static IEnumerable<Gizmo> VehGizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            foreach (Gizmo g in Mine(__instance)) yield return g;
+        }
+
+        static List<Gizmo> Mine(Pawn __instance)
+        {
+            var mine = new List<Gizmo>();
             Command c = null;
             extra = null;
             try { c = ButtonFor(__instance); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
-            if (c != null) yield return c;
-            if (extra != null) yield return extra;
+            if (c != null) mine.Add(c);
+            if (extra != null) mine.Add(extra);
+            return mine;
         }
     }
 }
