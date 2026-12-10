@@ -35,6 +35,7 @@ using Verse.AI;
 // Round 41: the young keep close behind a grown one of their kind.
 // Round 43: a small fish bolting sets off small fish of other kinds beside it.
 // Round 46: a creature below half its health hides against rock and rests.
+// Round 57: small grazers stop to nibble at plants beside them.
 //
 // Not tested in the game. C# 5.
 
@@ -80,6 +81,7 @@ namespace OpenSeas
             Arrivals(reacted);
             Wounded(reacted, now);
             Young(reacted);
+            Graze(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -313,6 +315,31 @@ namespace OpenSeas
                     nextTrip[f] = now + 250 * 12;
                     break;
                 }
+            }
+        }
+
+        // ---- round 57: grazing. A small creature that is no hunter, idle beside a plant, stops to nibble at it a
+        // while: it holds still, and little green flecks drift off the plant.
+        void Graze(HashSet<Pawn> done)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander || !Rand.Chance(0.35f)) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null || info.size >= 0.8f) continue;
+                Plant plant = null;
+                for (int k = 0; k < 9 && plant == null; k++)
+                {
+                    IntVec3 c = f.Position + GenAdj.AdjacentCellsAndInside[k];
+                    if (c.InBounds(map)) plant = c.GetPlant(map);
+                }
+                if (plant == null) continue;
+                Hold(f, Rand.Range(250, 700));
+                done.Add(f);
+                if (plant.Position.ShouldSpawnMotesAt(map))
+                    for (int k = 0; k < 3; k++)
+                        FleckMaker.ThrowDustPuffThick(plant.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map, 0.3f, new Color(0.45f, 0.8f, 0.4f, 0.7f));
             }
         }
 

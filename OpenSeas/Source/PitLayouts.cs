@@ -691,6 +691,20 @@ namespace OpenSeas
         // an amphitheatre: rings of seats stepping down to the middle, each with a few ways through
         static void Terraces(PitPlan p, int step, int gaps, bool built)
         {
+            TerracesBody(p, step, gaps, built);
+            // round 56: two aisles of steps run straight down through every ring to the middle, a column at each foot
+            float a0 = Rand.Range(0f, 360f);
+            for (int s = 0; s < 2; s++)
+            {
+                Vector3 dir = Vector3Utility.FromAngleFlat(a0 + s * 180f + Rand.Range(-30f, 30f));
+                p.Line(p.MidV + dir * 11f, p.MidV + dir * p.Reach, 2f, delegate(IntVec3 c) { if (p.In(c) && !p.Middle(c) && c.DistanceToEdge(p.map) > 7) { p.Clear(c); p.Floor(c, p.lo); } });
+                Vector3 side = Vector3Utility.FromAngleFlat(a0 + s * 180f + 90f) * 2.2f;
+                Post(p, (p.MidV + dir * 10.5f + side).ToIntVec3()); Post(p, (p.MidV + dir * 10.5f - side).ToIntVec3());
+            }
+        }
+
+        static void TerracesBody(PitPlan p, int step, int gaps, bool built)
+        {
             p.NoiseFloor(0.05f);
             int ring = 0;
             for (float r = 12f; r < p.Reach; r += step, ring++)
@@ -1049,6 +1063,13 @@ namespace OpenSeas
                 p.Line(c, p.MidV, 3f, delegate(IntVec3 cell) { p.Floor(cell, p.hi); });
                 p.Disc(c, r, delegate(IntVec3 cell) { p.Floor(cell, p.main); });
                 p.Ring(c, r, 2, 2.5f, delegate(IntVec3 cell) { p.Wall(cell); });
+                // round 55: a big dome keeps a ring of columns inside its wall; one in four has fallen in on one side
+                if (r >= 7f) for (int k = 0; k < 6; k++) Post(p, (c + Vector3Utility.FromAngleFlat(k * 60f + 30f) * (r * 0.6f)).ToIntVec3());
+                if (Chance(0.25f))
+                {
+                    Vector3 fall = c + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (r * 0.55f);
+                    p.Disc(fall, r * 0.35f, delegate(IntVec3 cell) { if (Chance(0.4f)) p.Rock(cell); });
+                }
                 p.Slot(c.ToIntVec3());
             }
             p.Rim(3f);
