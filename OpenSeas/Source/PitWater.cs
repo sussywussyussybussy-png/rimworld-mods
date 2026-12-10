@@ -73,6 +73,7 @@ namespace OpenSeas
             }
             catch (Exception) { }
             if (Find.TickManager.TicksGame % 750 == 41) try { ToVents(); } catch (Exception) { }
+            if (Find.TickManager.TicksGame % 900 == 113) try { Graze(); } catch (Exception) { }
         }
 
         // ---- paint
@@ -189,6 +190,28 @@ namespace OpenSeas
         }
 
         // ---- each frame
+        // Small fish graze the floor: now and then one idling stops, noses down and nibbles, a little silt clouding up
+        // round its head, before it swims on.
+        void Graze()
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            int start = all.Count == 0 ? 0 : Rand.Range(0, all.Count);
+            for (int n = 0, done = 0; n < all.Count && done < 3; n++)
+            {
+                FishPawn f = all[(start + n) % all.Count] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || f.InMentalState || f.jobs == null || !PitCatch.Small(f) || PitCatch.Lassoed(f)) continue;
+                if (f.CurJobDef != null && f.CurJobDef != JobDefOf.Wait_Wander && f.CurJobDef != JobDefOf.GotoWander) continue;
+                if (Rand.Value < 0.5f) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.Wait);
+                j.expiryInterval = Rand.Range(90, 180);
+                f.jobs.StartJob(j, JobCondition.InterruptOptional, null, false, true);
+                Vector3 head = f.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.25f);
+                for (int k = 0; k < 2; k++)
+                    FleckMaker.ThrowDustPuffThick(head + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(-0.1f, 0.15f)), map, Rand.Range(0.35f, 0.6f), new Color(0.5f, 0.55f, 0.48f, 0.4f));
+                done++;
+            }
+        }
+
         // Small fish come to feed in a vent's warm, bubbling water: now and then one idling nearby drifts over to it.
         void ToVents()
         {
