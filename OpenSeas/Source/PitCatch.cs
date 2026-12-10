@@ -452,6 +452,7 @@ namespace OpenSeas
                 Pawn s = all[i];
                 if (!Is(s) || Crew(s) == 0) continue;
                 Burn(s, FuelPerDay * 250f / 60000f);
+                try { Startle(s); } catch (Exception) { }
                 float f = Fuel(s);
                 if (f > 10f) warned.Remove(s.thingIDNumber);
                 else if (f > 0.01f && !warned.Contains(s.thingIDNumber))        // a few hours of air left
@@ -463,6 +464,31 @@ namespace OpenSeas
                 Resolve();
                 if (disembark != null) disembark.Invoke(s, null);
                 Messages.Message("The " + s.LabelShort + " has run out of fuel: its air is gone, and everyone aboard has had to get out into the water.", s, MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // Small fish keep away from a crewed sub's lamps: those close by dart off the other way.
+        static void Startle(Pawn sub)
+        {
+            Map map = sub.Map;
+            IntVec3 at = sub.Position;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            var near = new List<Pawn>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || !PitCatch.Small(f) || PitCatch.Lassoed(f)) continue;
+                if (f.InMentalState || f.jobs == null || f.Position.DistanceToSquared(at) > 36) continue;
+                near.Add(f);
+            }
+            for (int i = 0; i < near.Count && i < 6; i++)
+            {
+                Pawn f = near[i];
+                IntVec3 away = f.Position + (f.Position - at) * 2;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomCellNear(away, map, 2, x => x.Standable(map) && x.DistanceToSquared(at) > f.Position.DistanceToSquared(at), out to)) continue;
+                f.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced, null, false, true);
+                FleckMaker.ThrowAirPuffUp(f.DrawPos, map);
             }
         }
 
