@@ -282,6 +282,42 @@ namespace OpenSeas
                         for (float u = 0f; u < len; u += 1f) if (Chance(0.55f)) p.Rock((a + d * u + Vector3Utility.FromAngleFlat(ridge + 90f) * Rand.Range(-0.6f, 0.6f)).ToIntVec3());
                     }
                     break;
+                case "Library":
+                    // round 103: shelves still stand against the stacks' walls: small bookcases of swollen wood, backs to
+                    // the wall, here and there through the maze
+                    ThingDef shelf = DefDatabase<ThingDef>.GetNamedSilentFail("BookcaseSmall");
+                    ThingDef wood = DefDatabase<ThingDef>.GetNamedSilentFail("WoodLog");
+                    if (shelf != null && wood != null && shelf.size.x == 1 && shelf.size.z == 1)
+                        foreach (IntVec3 c in p.map.AllCells)
+                        {
+                            if (!Chance(0.03f) || !p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || !c.Standable(p.map)) continue;
+                            for (int d = 0; d < 4; d++)
+                            {
+                                IntVec3 back = c + GenAdj.CardinalDirections[d];
+                                if (!p.Solid(back)) continue;
+                                GenSpawn.Spawn(ThingMaker.MakeThing(shelf, wood), c, p.map, new Rot4(d).Opposite);
+                                break;
+                            }
+                        }
+                    break;
+                case "Hospital":
+                    // round 104: the wards and the operating rooms are tiled
+                    TerrainDef tile = DefDatabase<TerrainDef>.GetNamedSilentFail("SterileTile");
+                    if (tile != null) foreach (IntVec3 c in p.Inset(10)) if (c.GetTerrain(p.map) == p.main) p.Floor(c, tile);
+                    break;
+                case "Sulphur":
+                    // round 105: crusts of the high floor round the sulphur pools
+                    if (p.pool != null)
+                        foreach (IntVec3 c in p.map.AllCells)
+                        {
+                            if (c.GetTerrain(p.map) == p.pool) continue;
+                            for (int k = 0; k < 8; k++)
+                            {
+                                IntVec3 o = c + GenAdj.AdjacentCells[k];
+                                if (o.InBounds(p.map) && o.GetTerrain(p.map) == p.pool) { p.Floor(c, p.hi); break; }
+                            }
+                        }
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
