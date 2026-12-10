@@ -318,6 +318,15 @@ namespace OpenSeas
                     return;
                 }
             }
+            if (f != null && !f.Downed && !f.Dead && f.Spawned)
+            {
+                if (PitCatch.Small(f) && f.stances != null && f.stances.stunner != null)       // still swimming: the net tangles it for a few seconds
+                {
+                    f.stances.stunner.StunFor(Rand.Range(150, 260), by, false, false);
+                    MoteMaker.ThrowText(f.DrawPos, f.Map, "Tangled", new Color(0.75f, 0.95f, 1f), 2f);
+                }
+                else MoteMaker.ThrowText(f.DrawPos, f.Map, "Tears through the net", new Color(0.9f, 0.8f, 0.7f), 2f);
+            }
             base.Impact(hitThing, blockedByShield);
         }
     }
