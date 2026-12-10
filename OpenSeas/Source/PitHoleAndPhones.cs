@@ -5,6 +5,8 @@
 //  - TELEPHONES ON THE EXCHANGE'S WALLS: here and there along the walls of the drowned telephone exchange, old wall
 //    telephones (a wooden crank set with brass bells, or a black rotary one), placed by the map itself so they are
 //    always in the same places. Now and then one in view rings: it shakes on the wall, and the ringing shows round it.
+//  - CLOCKS ON THE WALLS: in the drowned clockworks many small ones, each going its own wrong speed and some
+//    backwards; in the drowned railway station a few big station clocks, slow, all agreeing with each other.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -18,6 +20,7 @@ namespace OpenSeas
     {
         struct Phone { public Vector3 at; public int kind; public float turn; }
         struct Sink { public float angle, radius, speed, size; }
+        struct Clock { public Vector3 at; public float size, speed, start, turn; }
 
         Thing hole;
         bool looked;
@@ -26,8 +29,9 @@ namespace OpenSeas
         float clock, nextRing;
         int ringing = -1;
         float ringUntil;
+        List<Clock> clocks;
 
-        static Material spiralA, spiralB, glowMat, dotMat, crankMat, rotaryMat, ringMat;
+        static Material spiralA, spiralB, glowMat, dotMat, crankMat, rotaryMat, ringMat, faceMat, handMat;
         static MaterialPropertyBlock block;
 
         public PitHoleAndPhones(Map map) : base(map) { }
@@ -44,6 +48,7 @@ namespace OpenSeas
                 Hole(view, dt);
                 CesspitDive cd = CesspitDive.Get;
                 if (cd != null && cd.layer == map && cd.biome == PitExchange.Key) Phones(view, dt);
+                if (cd != null && cd.layer == map && (cd.biome == "Clock" || cd.biome == "Station")) Clocks(view, cd.biome == "Station");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hole and the exchange's telephones: " + e, 81224640); }
         }
@@ -135,6 +140,93 @@ namespace OpenSeas
             }
         }
 
+        // ---- clocks on the walls: in the drowned clockworks, many small ones, each going its own wrong speed and some
+        //      backwards; in the drowned railway station, a few big station clocks, all slow and all agreeing
+        void Clocks(CellRect view, bool station)
+        {
+            if (clocks == null)
+            {
+                clocks = new List<Clock>();
+                System.Random r = new System.Random(map.uniqueID * 4111 + 77);
+                IntVec3[] sides = { IntVec3.East, IntVec3.West, IntVec3.South };
+                var taken = new List<IntVec3>();
+                float gap = station ? 12f : 4.5f;
+                float start = (float)(r.NextDouble() * 360.0);
+                foreach (IntVec3 c in map.AllCells)
+                {
+                    Building e = c.GetEdifice(map);
+                    if (e == null || e is CesspitHole || e.def.passability != Traversability.Impassable || e.def.fillPercent < 0.9f) continue;
+                    if (r.NextDouble() > (station ? 0.02 : 0.045)) continue;
+                    IntVec3 side = sides[r.Next(sides.Length)];
+                    IntVec3 front = c + side;
+                    if (!front.InBounds(map) || !front.Standable(map)) continue;
+                    bool near = false;
+                    foreach (IntVec3 t in taken) if (t.InHorDistOf(c, gap)) { near = true; break; }
+                    if (near) continue;
+                    taken.Add(c);
+                    float speed = station ? 0.6f : (float)(r.NextDouble() * 50.0 + 3.0) * (r.NextDouble() < 0.3 ? -1f : 1f);
+                    clocks.Add(new Clock { at = c.ToVector3Shifted() + side.ToVector3() * 0.5f, size = station ? 1.15f : (float)(0.55 + r.NextDouble() * 0.3), speed = speed, start = station ? start : (float)(r.NextDouble() * 360.0), turn = (float)(r.NextDouble() * 8.0 - 4.0) });
+                }
+            }
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+            foreach (Clock k in clocks)
+            {
+                if (!view.Contains(k.at.ToIntVec3())) continue;
+                Vector3 at = new Vector3(k.at.x, y, k.at.z);
+                Draw(faceMat, at, k.turn, k.size, new Color(0.8f, 0.9f, 0.82f, 0.95f));
+                float minute = k.start + clock * k.speed;
+                float hour = k.start * 0.7f + clock * k.speed / 12f;
+                // the minute hand ticks round in little jumps, as a clock's does; the hour hand creeps
+                float tick = Mathf.Floor(minute / 6f) * 6f;
+                Draw(handMat, new Vector3(at.x, y + 0.001f, at.z), k.turn + hour, k.size * 0.62f, new Color(0.12f, 0.12f, 0.12f, 0.95f));
+                Draw(handMat, new Vector3(at.x, y + 0.002f, at.z), k.turn + tick, k.size * 0.86f, new Color(0.12f, 0.12f, 0.12f, 0.95f));
+            }
+        }
+
+        // a clock face: a cream dial in a dark brass rim, twelve marks, a little green with the sea
+        static Texture2D Face(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy), a = Mathf.Atan2(dy, dx);
+                    Color c = new Color(0f, 0f, 0f, 0f);
+                    if (r < 0.98f)
+                    {
+                        c = r > 0.84f ? new Color(0.42f, 0.33f, 0.16f, 1f) : new Color(0.9f, 0.87f, 0.74f, 1f);
+                        if (r > 0.94f || r > 0.84f && r < 0.87f) c = new Color(0.12f, 0.1f, 0.06f, 1f);
+                        float seg = a / 6.2832f * 12f, f = seg - Mathf.Floor(seg + 0.5f);
+                        if (r > 0.64f && r < 0.8f && Mathf.Abs(f) < 0.07f) c = new Color(0.15f, 0.14f, 0.12f, 1f);
+                        if (r < 0.06f) c = new Color(0.15f, 0.14f, 0.12f, 1f);
+                        c.a = Mathf.Clamp01((0.98f - r) / 0.03f);
+                    }
+                    px[y * n + x] = c;
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
+        // a clock hand, from the middle of the picture up toward its top, so it turns about the middle
+        static Texture2D Hand(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                    float w = v > -0.12f && v < 0.82f ? 0.07f * (1f - Mathf.Max(0f, v - 0.5f)) : 0f;
+                    px[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01((w - Mathf.Abs(u)) * n * 0.5f));
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
         static void Draw(Material m, Vector3 at, float angle, float size, Color col)
         {
             block.SetColor(ShaderPropertyIDs.Color, col);
@@ -150,6 +242,8 @@ namespace OpenSeas
             glowMat = Mat(Soft(64, 4f));
             dotMat = Mat(Soft(32, 9f));
             ringMat = Mat(Ring(64));
+            faceMat = Mat(Face(128));
+            handMat = Mat(Hand(32));
             crankMat = MaterialPool.MatFrom("OpenSeas/Cesspit/WallPhoneCrank", ShaderDatabase.Transparent);
             rotaryMat = MaterialPool.MatFrom("OpenSeas/Cesspit/WallPhoneRotary", ShaderDatabase.Transparent);
         }
