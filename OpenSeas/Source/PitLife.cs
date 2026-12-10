@@ -33,6 +33,7 @@ using Verse.AI;
 // Round 33: a fresh kill sets predators rushing in. Round 35: at night the gentle giants rest.
 // Round 37: a diver arriving down the hole sends up bubbles and scatters the small fry.
 // Round 41: the young keep close behind a grown one of their kind.
+// Round 43: a small fish bolting sets off small fish of other kinds beside it.
 //
 // Not tested in the game. C# 5.
 
@@ -207,7 +208,9 @@ namespace OpenSeas
             return done;
         }
 
-        void Flee(Pawn f, IntVec3 from)
+        void Flee(Pawn f, IntVec3 from) { Flee(f, from, true); }
+
+        void Flee(Pawn f, IntVec3 from, bool spread)
         {
             Vector3 away = (f.Position - from).ToVector3();
             if (away.sqrMagnitude < 0.01f) away = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
@@ -221,6 +224,13 @@ namespace OpenSeas
                 f.jobs.StartJob(j, JobCondition.InterruptForced);
                 if (f.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(f.DrawPos, map); FleckMaker.ThrowAirPuffUp(f.DrawPos + new Vector3(0.2f, 0f, 0.2f), map); }
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
+                if (spread) foreach (Pawn x in map.mapPawns.AllPawnsSpawned)      // round 43: the panic spreads to small things of any kind close by
+                    {
+                        FishPawn o = x as FishPawn;
+                        if (o == null || o == f || o.def == f.def || o.RaceProps.predator || !Idle(o) || o.CurJobDef == JobDefOf.GotoWander || !o.Position.InHorDistOf(f.Position, 3f) || !Rand.Chance(0.5f)) continue;
+                        FishInfo oi = FishKinds.OfRace(o.def);
+                        if (oi != null && oi.size < 0.8f) Flee(o, from, false);
+                    }
                 return;
             }
         }

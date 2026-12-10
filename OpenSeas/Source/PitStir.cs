@@ -29,6 +29,7 @@ using Verse;
 //  - Round 34: spotlights sweep the stage, ballroom, cinema, fair, lanes and rink.
 //  - Round 36: lightning in the weather station, rain in the drowned sky. Round 38: a huge shadow passes in the leviathan's water.
 //  - Round 39: at the faster game speeds these are looked at less often. Round 40: rainbow sparkle in the glass and prism places.
+//  - Round 42: spokes of light turn round the mill's wheels. Round 44: on the underside of the sea the bubbles fall.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -73,13 +74,15 @@ namespace OpenSeas
 
 
         // a line of light from the middle at an angle (0 is north, clockwise), for the clock's hands
-        static void Hand(Map map, CellRect view, float ang, float reach, float size)
+        static void Hand(Map map, CellRect view, float ang, float reach, float size) { Hand(map, view, map.Center.ToVector3Shifted(), ang, reach, size, 3f); }
+
+        static void Hand(Map map, CellRect view, Vector3 o, float ang, float reach, float size, float from)
         {
-            Vector3 o = map.Center.ToVector3Shifted(), dir = Vector3Utility.FromAngleFlat(ang);
-            for (float r = 3f; r < reach; r += 2f)
+            Vector3 dir = Vector3Utility.FromAngleFlat(ang);
+            for (float r = from; r < reach; r += Mathf.Min(2f, reach / 3f))
             {
                 IntVec3 c = (o + dir * r).ToIntVec3();
-                if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, size);
+                if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(o + dir * r, map, size);
             }
         }
         string SafeKey()
@@ -295,6 +298,15 @@ namespace OpenSeas
                     Color col = Color.HSVToRGB(hue, 0.7f, 1f); col.a = 0.6f;
                     FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.35f, 0.6f), col);
                 }
+            // round 42: the mill's wheels. Round each of the mill's own things on screen, four spokes of light turn
+            if (place == "Mill")
+                for (int i = 0; i < features.Count; i++)
+                {
+                    Thing t = features[i];
+                    if (!t.Spawned || !view.Contains(t.Position)) continue;
+                    float spin = (now * 0.8f + t.thingIDNumber * 37f) % 90f;
+                    for (int s = 0; s < 4; s++) Hand(map, view, t.DrawPos, spin + s * 90f, 3.2f, 0.6f, 1f);
+                }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
             if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
             {
@@ -488,7 +500,14 @@ namespace OpenSeas
             for (int b = 0; b < count; b++)
             {
                 Vector3 p = at + new Vector3(Rand.Range(-0.25f, 0.25f), 0f, b * 0.25f);
-                if (p.ShouldSpawnMotesAt(map)) FleckMaker.ThrowAirPuffUp(p, map);
+                if (!p.ShouldSpawnMotesAt(map)) continue;
+                if (place == "Underside")      // round 44: on the underside of the sea the bubbles fall
+                {
+                    FleckCreationData d = FleckMaker.GetDataStatic(p, map, FleckDefOf.AirPuff, Rand.Range(0.4f, 0.7f));
+                    d.velocityAngle = 180f; d.velocitySpeed = Rand.Range(0.6f, 1.1f);
+                    map.flecks.CreateFleck(d);
+                }
+                else FleckMaker.ThrowAirPuffUp(p, map);
             }
         }
     }
