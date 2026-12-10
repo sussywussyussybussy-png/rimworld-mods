@@ -24,6 +24,7 @@ using Verse;
 //  - Round 22: star floor, coins, ice and glass glint; aurora silt glows; tar burps; brine and kelp beds bubble.
 //  - Round 23: big creatures on the move leave a wake of bubbles.
 //  - Round 24: the divers breathe out bubbles. Round 26: petals drift in the gardens, pollen in the apiary and greenhouse.
+//  - Round 29: from layer 5 down a big swimmer's wake glows.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -166,6 +167,7 @@ namespace OpenSeas
                 if (!Rand.Chance(Mathf.Min(0.9f, 0.2f * info.size * (fast ? 2f : 1f)))) continue;
                 Vector3 back = f.DrawPos - f.Rotation.FacingCell.ToVector3() * Mathf.Min(info.size * 0.5f, 2f);
                 if (back.ShouldSpawnMotesAt(map)) FleckMaker.ThrowAirPuffUp(back + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map);
+                if (depth >= 5 && back.ShouldSpawnMotesAt(map) && Rand.Chance(0.5f)) FleckMaker.ThrowLightningGlow(back, map, Mathf.Clamp(info.size * 0.25f, 0.3f, 0.8f));      // round 29: deep down the wake glows
             }
             // deep down (layer 5 and below) the creatures glow faintly now and then, the bigger ones more often
             if (depth >= 5)

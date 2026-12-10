@@ -28,6 +28,7 @@ using Verse.AI;
 // Round 18 (Play): by day, sociable mid-sized creatures chase one another.
 // Round 20: creatures that are no predators often make for the plants, so the weed beds and gardens teem.
 // Round 25: a shoal setting off flashes silver as it turns.
+// Round 28: big predators of a kind keep apart by day.
 //
 // Not tested in the game. C# 5.
 
@@ -74,6 +75,7 @@ namespace OpenSeas
             Ride(reacted);
             Shelter(reacted, now);
             Play(reacted, now);
+            Spread(reacted);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             bool night = Night();
@@ -206,6 +208,33 @@ namespace OpenSeas
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
             }
+        }
+
+        // ---- round 28: elbow room. Big predators (size 1.5 and up) of the same kind that find themselves within 8 of
+        // each other by day part again: the later one sets off away from the other.
+        void Spread(HashSet<Pawn> done)
+        {
+            if (Night()) return;
+            List<FishPawn> big = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Faction != null || !f.RaceProps.predator) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info != null && info.size >= 1.5f) big.Add(f);
+            }
+            for (int i = 0; i < big.Count; i++)
+                for (int k = 0; k < i; k++)
+                {
+                    FishPawn a = big[i], b = big[k];
+                    if (a.def != b.def || done.Contains(a) || !Idle(a) || a.CurJobDef == JobDefOf.GotoWander || !a.Position.InHorDistOf(b.Position, 8f)) continue;
+                    Vector3 away = (a.Position - b.Position).ToVector3();
+                    if (away.sqrMagnitude < 0.01f) away = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                    IntVec3 c = a.Position + (away.normalized * Rand.Range(10f, 16f)).ToIntVec3();
+                    if (!c.InBounds(map) || !c.Standable(map) || !a.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(a, c);
+                    done.Add(a);
+                }
         }
 
         // ---- round 18: play. By day, mid-sized creatures that are no predators and go about in company (size 0.8 to

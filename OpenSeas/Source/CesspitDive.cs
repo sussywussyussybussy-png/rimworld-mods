@@ -360,11 +360,36 @@ namespace OpenSeas
                 if (pp != null) pp.Destroy(DestroyMode.Vanish);
                 map.terrainGrid.SetTerrain(c, lo);
             }
+            // round 27: rubble and silt fallen along the walls and rock, so the shapes look worn rather than drawn
+            try { Rubble(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout, rubble: " + e, 81229123); }
             // nothing shut in: every open part joined to the middle (PitLayouts.Connect)
             try { PitLayouts.Connect(plan); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout, joining it up: " + e, 81229122); }
             ThingDef hole = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);
             if (hole != null) GenSpawn.Spawn(hole, mid, map);
+        }
+
+        // Rubble at the feet of rock and walls: about one cell in 120 is looked at, and those against something solid
+        // (and clear of the hole) mostly get a little.
+        static void Rubble(Map map)
+        {
+            ThingDef rub = ThingDefOf.Filth_RubbleRock;
+            if (rub == null) return;
+            int tries = map.Area / 120;
+            for (int k = 0; k < tries; k++)
+            {
+                IntVec3 c = CellFinder.RandomCell(map);
+                if (!c.Standable(map) || c.InHorDistOf(map.Center, 7f) || !Rand.Chance(0.7f)) continue;
+                bool against = false;
+                for (int i = 0; i < 8 && !against; i++)
+                {
+                    IntVec3 n = c + GenAdj.AdjacentCells[i];
+                    Building b = n.InBounds(map) ? n.GetEdifice(map) : null;
+                    against = b != null && b.def.passability == Traversability.Impassable;
+                }
+                if (against) FilthMaker.TryMakeFilth(c, map, rub, Rand.RangeInclusive(1, 2));
+            }
         }
 
         // Which place this layer is: its generator's suffix (OS_CesspitLayer9_Nursery), or for a layer's first
