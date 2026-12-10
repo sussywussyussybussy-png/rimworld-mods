@@ -381,6 +381,48 @@ namespace OpenSeas
                     // round 113: the millpond where the millrace ends, by the mill
                     if (p.pool != null) p.Disc(p.MidV + new Vector3(14f, 0f, 14f), 5f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.pool); } });
                     break;
+                // rounds 115-120
+                case "Amber":
+                    // drops of amber run down the canyon walls: blobs of the high floor against the rock
+                    foreach (IntVec3 c in p.map.AllCells)
+                        if (Chance(0.006f) && p.In(c) && !p.Solid(c) && Near(p, c, 1)) p.Disc(p.V(c), Rand.Range(1f, 1.8f), delegate(IntVec3 d) { if (!p.Solid(d)) p.Floor(d, p.hi); });
+                    break;
+                case "Apiary":
+                    // the beekeeper's hut by the edge: a small broken room with one door
+                    {
+                        int hx = Chance(0.5f) ? 10 : p.W - 18, hz = Rand.Range(12, p.H - 20);
+                        CellRect hut = new CellRect(hx, hz, 7, 6);
+                        foreach (IntVec3 c in hut) p.Clear(c);
+                        p.Box(hut, true, p.hi, 1, 0.1f);
+                        p.Slot(hut.CenterCell);
+                    }
+                    break;
+                case "Aquarium":
+                    // the visitors' walk: a ring of the high floor round the middle, between the tanks
+                    p.Ring(p.MidV, 13f, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.2f, delegate(IntVec3 d) { if (!p.Solid(d)) p.Floor(d, p.hi); }); });
+                    break;
+                case "Aurora":
+                    // a ring of standing stones off to one side, under the lights
+                    {
+                        Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
+                        for (int k = 0; k < 9; k++) p.Rock((at + Vector3Utility.FromAngleFlat(k * 40f) * 6f).ToIntVec3());
+                        p.Slot(at.ToIntVec3());
+                    }
+                    break;
+                case "Bakery":
+                    // bread ovens: little domes of wall, open on one side, ash inside
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 at = new Vector3(Rand.Range(14f, p.W - 14f), 0f, Rand.Range(14f, p.H - 14f));
+                        if (p.Middle(at.ToIntVec3()) || p.Solid(at.ToIntVec3())) continue;
+                        p.Disc(at, 1.6f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.lo); });
+                        p.Ring(at, 2.4f, 1, 2f, delegate(IntVec3 c) { p.Wall(c); });
+                    }
+                    break;
+                case "Ballroom":
+                    // the dance floor: a chequer of the high and the main floor under the middle of the hall
+                    p.Disc(p.MidV, 22f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, ((c.x / 2) + (c.z / 2)) % 2 == 0 ? p.hi : p.main); });
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
