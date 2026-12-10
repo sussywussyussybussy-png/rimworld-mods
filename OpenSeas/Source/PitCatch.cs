@@ -629,11 +629,19 @@ namespace OpenSeas
                 if (!s.taken && t >= Reach)
                 {
                     s.taken = true;
+                    try                 // the grab arm bites: a cloud of silt goes up over the mark
+                    {
+                        foreach (IntVec3 c in GenAdj.CellsOccupiedBy(s.at, Rot4.North, new IntVec2(3, 3)))
+                            if (c.InBounds(map) && Rand.Chance(0.7f)) FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(1.2f, 2.2f), new Color(0.55f, 0.6f, 0.5f, 0.8f));
+                    }
+                    catch (Exception) { }
                     try { s.got = Collect(s); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the submarine strike: " + e, 81224322); }
                     string what = s.got == 0 ? "found nothing down in the marked water" : "took " + s.got + " fish alive";
                     Messages.Message("The sub-hauler " + what + ".", new TargetInfo(s.at, map), s.got > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
                 }
+                if (t < Arrive && t % 60 == 0)        // a countdown over the marked water
+                    MoteMaker.ThrowText(s.at.ToVector3Shifted() + new Vector3(0f, 0f, 1.4f), map, ((Arrive - t) / 60).ToString(), new Color(1f, 0.85f, 0.35f), 0.9f);
                 if (t > Arrive && t < End && t % 7 == 0)
                 {
                     Vector3 p = SubPos(s, t);
