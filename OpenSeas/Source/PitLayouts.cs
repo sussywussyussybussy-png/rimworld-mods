@@ -1138,14 +1138,15 @@ namespace OpenSeas
                 }
             };
             seed(p.mid);
-            for (int round = 0; round < 400; round++)
+            int from = 0;      // cells before it are joined, walled or outside: a cut only ever joins more, so the scan never goes back
+            for (int round = 0; round < 1500; round++)
             {
                 IntVec3 lost = IntVec3.Invalid;
-                for (int i = 0; i < w * h && !lost.IsValid; i += 1)
+                for (int i = from; i < w * h && !lost.IsValid; i++)
                 {
                     if (reached[i]) continue;
                     IntVec3 c = new IntVec3(i % w, 0, i / w);
-                    if (!Blocked(map, c) && p.In(c)) lost = c;
+                    if (!Blocked(map, c) && p.In(c)) { lost = c; from = i; }
                 }
                 if (!lost.IsValid) return;
                 // cut towards the middle until it meets the joined ground
