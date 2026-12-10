@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+// LIFE IN THE LAYERS, round 2: the places stir. Every 30 ticks, on the cesspit's layers, for what is on screen only:
+//
+//  - Each of the place's own things (OS_PitFeature_*) does what it would: vents, chimneys, kilns, ovens, stoves, hot
+//    pools, engines and washing machines breathe steam; anvils, switchboards, mainsprings and pumps spit sparks;
+//    crystals, starstones, prisms, glass flowers, chandeliers, projectors and siphons pulse with light; everything else
+//    (wrecks, clams, bells, bones, cradles) lets go a thread of bubbles now and then.
+//  - Bubbles come up off the floor here and there, more of them deeper down.
+//
+// What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public class PitStir : MapComponent
+    {
+        enum Stir { Bubbles, Steam, Sparks, Glow }
+
+        int pit = -1, depth;
+        readonly List<Thing> features = new List<Thing>();
+        readonly List<Stir> kinds = new List<Stir>();
+        int listedAt = -99999;
+
+        public PitStir(Map map) : base(map) { }
+
+        static Stir Kind(string defName)
+        {
+            string n = defName;
+            if (n.Contains("Vent") || n.Contains("Chimney") || n.Contains("HotPool") || n.Contains("Kiln") || n.Contains("Oven") || n.Contains("Stove")
+                || n.Contains("Engine") || n.Contains("Washing") || n.Contains("Cask") || n.Contains("Press")) return Stir.Steam;
+            if (n.Contains("Anvil") || n.Contains("Switchboard") || n.Contains("Mainspring") || n.Contains("Escalator") || n.Contains("Pump")) return Stir.Sparks;
+            if (n.Contains("Crystal") || n.Contains("Starstone") || n.Contains("Prism") || n.Contains("Flower") || n.Contains("Chandelier")
+                || n.Contains("Projector") || n.Contains("Siphon") || n.Contains("Telescope") || n.Contains("SaltPillar")) return Stir.Glow;
+            return Stir.Bubbles;
+        }
+
+        public override void MapComponentTick()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now % 30 != 13) return;
+            if (pit < 0) { try { depth = CesspitLayers.DepthOf(map); pit = depth >= 1 ? 1 : 0; } catch (Exception) { pit = 0; } }
+            if (pit == 0 || Find.CurrentMap != map) return;
+            try { Tick(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the layers stirring: " + e, 81229141); }
+        }
+
+        void Tick(int now)
+        {
+            if (now - listedAt > 2500)
+            {
+                listedAt = now;
+                features.Clear(); kinds.Clear();
+                List<Thing> all = map.listerThings.AllThings;
+                for (int i = 0; i < all.Count; i++)
+                    if (all[i].def.defName.StartsWith("OS_PitFeature_")) { features.Add(all[i]); kinds.Add(Kind(all[i].def.defName)); }
+            }
+            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
+            for (int i = 0; i < features.Count; i++)
+            {
+                Thing t = features[i];
+                if (!t.Spawned || !view.Contains(t.Position)) continue;
+                Vector3 at = t.DrawPos;
+                switch (kinds[i])
+                {
+                    case Stir.Steam:
+                        if (Rand.Chance(0.35f)) FleckMaker.ThrowSmoke(at + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.4f), map, Rand.Range(0.7f, 1.4f));
+                        break;
+                    case Stir.Sparks:
+                        if (Rand.Chance(0.12f)) FleckMaker.ThrowMicroSparks(at, map);
+                        break;
+                    case Stir.Glow:
+                        if (Rand.Chance(0.18f)) FleckMaker.ThrowLightningGlow(at, map, Rand.Range(0.9f, 1.8f));
+                        break;
+                    default:
+                        if (Rand.Chance(0.06f)) Bubbles(at, 2 + Rand.Range(0, 3));
+                        break;
+                }
+            }
+            // off the floor: more the deeper it is
+            int n = Mathf.Clamp(1 + depth / 3, 1, 5);
+            for (int k = 0; k < n; k++)
+            {
+                if (!Rand.Chance(0.5f)) continue;
+                IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                if (c.InBounds(map) && c.GetEdifice(map) == null) Bubbles(c.ToVector3Shifted(), 1 + Rand.Range(0, 2));
+            }
+        }
+
+        void Bubbles(Vector3 at, int count)
+        {
+            for (int b = 0; b < count; b++)
+            {
+                Vector3 p = at + new Vector3(Rand.Range(-0.25f, 0.25f), 0f, b * 0.25f);
+                if (p.ShouldSpawnMotesAt(map)) FleckMaker.ThrowAirPuffUp(p, map);
+            }
+        }
+    }
+}

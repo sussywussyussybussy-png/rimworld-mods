@@ -1,0 +1,248 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+// LIFE IN THE LAYERS, round 1: how the cesspit's creatures move about (the user, 9 Dec: "making mobs and layers really
+// come to life"). The layers grew to the surface's size, and an animal left to the game's own wandering only drifts
+// about where it is. Every 250 ticks, on the layers only, for wild creatures doing nothing in particular (waiting or
+// wandering: never one hunting, eating, sleeping, fleeing or held by any of the places' own rules):
+//
+//  - SHOALS. Creatures of a kind that come in groups (three or more) and are small keep together: the oldest of a
+//    group within ShoalReach leads, and every few looks it sets off somewhere ShoalTrip away; the rest go with it, each
+//    to a cell round where it is going, so the shoal moves as one. One that has strayed comes back to its leader.
+//  - PATROLS. Big creatures (size PatrolSize and up) that are on their own make long journeys across the layer,
+//    PatrolTrip away, resting a while between.
+//  - Everything else potters about a little further than the game would take it, now and then.
+//
+// Round 3 (React): they notice the divers: small fish startle, predators circle, giants come to look.
+//
+// Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public class PitLife : MapComponent
+    {
+        public const float ShoalReach = 12f, PatrolSize = 1.5f;
+        static readonly FloatRange ShoalTrip = new FloatRange(12f, 28f), PatrolTrip = new FloatRange(30f, 70f), PotterTrip = new FloatRange(6f, 14f);
+
+        int pit = -1;
+        readonly Dictionary<Pawn, int> nextTrip = new Dictionary<Pawn, int>();
+
+        public PitLife(Map map) : base(map) { }
+
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 250 != 61) return;
+            if (pit < 0) { try { pit = CesspitLayers.DepthOf(map) >= 1 ? 1 : 0; } catch (Exception) { pit = 0; } }
+            if (pit == 0) return;
+            try { Move(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] life in the layers: " + e, 81229131); }
+        }
+
+        public static bool Idle(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Dead || p.Downed || p.Faction != null || p.InMentalState || p.jobs == null) return false;
+            if (p.stances != null && p.stances.stunner != null && p.stances.stunner.Stunned) return false;
+            Job j = p.CurJob;
+            return j == null || j.def == JobDefOf.Wait_Wander || j.def == JobDefOf.Wait || j.def == JobDefOf.GotoWander;
+        }
+
+        void Move()
+        {
+            int now = Find.TickManager.TicksGame;
+            // forget the gone
+            List<Pawn> gone = null;
+            foreach (Pawn p in nextTrip.Keys) if (!p.Spawned || p.Map != map) { if (gone == null) gone = new List<Pawn>(); gone.Add(p); }
+            if (gone != null) foreach (Pawn p in gone) nextTrip.Remove(p);
+
+            HashSet<Pawn> reacted = React(now);
+            // group them: kind -> creatures
+            var byKind = new Dictionary<ThingDef, List<FishPawn>>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Faction != null || reacted.Contains(f)) continue;
+                List<FishPawn> l;
+                if (!byKind.TryGetValue(f.def, out l)) { l = new List<FishPawn>(); byKind[f.def] = l; }
+                l.Add(f);
+            }
+            foreach (KeyValuePair<ThingDef, List<FishPawn>> kv in byKind)
+            {
+                FishInfo info = FishKinds.OfRace(kv.Key);
+                if (info == null) continue;
+                List<FishPawn> all = kv.Value;
+                all.Sort(delegate(FishPawn a, FishPawn b) { return a.thingIDNumber.CompareTo(b.thingIDNumber); });
+                bool shoaling = info.kind != null && info.kind.wildGroupSize.max >= 3 && info.size < 1f;
+                var led = new HashSet<FishPawn>();
+                for (int i = 0; i < all.Count; i++)
+                {
+                    FishPawn f = all[i];
+                    if (led.Contains(f)) continue;
+                    if (shoaling)
+                    {
+                        // f leads everyone of its kind near it not already in a shoal
+                        var shoal = new List<FishPawn>();
+                        for (int k = i + 1; k < all.Count; k++)
+                            if (!led.Contains(all[k]) && all[k].Position.InHorDistOf(f.Position, ShoalReach)) { shoal.Add(all[k]); led.Add(all[k]); }
+                        Lead(f, shoal, now);
+                    }
+                    else if (info.size >= PatrolSize) Trip(f, PatrolTrip, now, 6, 14);
+                    else Trip(f, PotterTrip, now, 3, 8);
+                }
+            }
+        }
+
+        // ---- round 3: they notice the divers
+        //  - STARTLE. A small creature that does not hunt, with a diver within StartleReach, darts away (bubbles), and
+        //    the rest of its kind near it go too.
+        //  - CIRCLING. A predator that does not hunt divers on sight, with a diver within CircleReach, circles them at a
+        //    distance now and then: close enough to be unnerving, never biting unless it is hurt.
+        //  - CURIOUS GIANTS. A big creature that is no predator comes over to look at a diver within GiantReach, and
+        //    keeps alongside a little way off.
+        public const float StartleReach = 4.5f, CircleReach = 11f, GiantReach = 14f;
+        readonly HashSet<Pawn> toldCircling = new HashSet<Pawn>();
+
+        HashSet<Pawn> React(int now)
+        {
+            var done = new HashSet<Pawn>();
+            List<Pawn> divers = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Dead && p.RaceProps.Humanlike) divers.Add(p);
+            if (divers.Count == 0) return done;
+            List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || done.Contains(f) || !Idle(f) || f.Fish == null) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null) continue;
+                bool predator = f.RaceProps.predator;
+                bool hunter = PitCreatures.Sight(f.Fish.defName, false) > 0f;
+                Pawn near = null; float best = 999f;
+                for (int d = 0; d < divers.Count; d++)
+                {
+                    float dist = (divers[d].Position - f.Position).LengthHorizontal;
+                    if (dist < best) { best = dist; near = divers[d]; }
+                }
+                if (near == null) continue;
+                if (!predator && info.size < 0.8f && best <= StartleReach)
+                {
+                    // the whole of its kind near it scatters with it
+                    for (int k = 0; k < all.Count; k++)
+                    {
+                        FishPawn o = all[k] as FishPawn;
+                        if (o == null || o.def != f.def || done.Contains(o) || !Idle(o) || !o.Position.InHorDistOf(f.Position, 8f)) continue;
+                        Flee(o, near.Position);
+                        done.Add(o);
+                    }
+                    continue;
+                }
+                if (predator && !hunter && best <= CircleReach && best > 3f && Rand.Chance(0.3f))
+                {
+                    Vector3 from = (f.Position - near.Position).ToVector3();
+                    float ang = from.AngleFlat() + (f.thingIDNumber % 2 == 0 ? 55f : -55f);
+                    IntVec3 c = near.Position + (Vector3Utility.FromAngleFlat(ang) * Rand.Range(5f, 7f)).ToIntVec3();
+                    if (c.InBounds(map) && c.Standable(map) && f.CanReach(c, PathEndMode.OnCell, Danger.Some))
+                    {
+                        Go(f, c);
+                        done.Add(f);
+                        if (toldCircling.Add(f) && Rand.Chance(0.5f)) MoteMaker.ThrowText(f.DrawPos, map, "*circling*", 2.5f);
+                    }
+                    continue;
+                }
+                if (!predator && info.size >= 2f && best <= GiantReach && best > 5f && Rand.Chance(0.2f))
+                {
+                    IntVec3 c = near.Position + (Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(4f, 6f)).ToIntVec3();
+                    if (c.InBounds(map) && c.Standable(map) && f.CanReach(c, PathEndMode.OnCell, Danger.Some)) { Go(f, c); done.Add(f); }
+                }
+            }
+            return done;
+        }
+
+        void Flee(Pawn f, IntVec3 from)
+        {
+            Vector3 away = (f.Position - from).ToVector3();
+            if (away.sqrMagnitude < 0.01f) away = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+            float ang = away.AngleFlat();
+            for (int t = 0; t < 8; t++)
+            {
+                IntVec3 c = f.Position + (Vector3Utility.FromAngleFlat(ang + Rand.Range(-40f, 40f)) * Rand.Range(6f, 11f)).ToIntVec3();
+                if (!c.InBounds(map) || !c.Standable(map) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
+                j.locomotionUrgency = LocomotionUrgency.Sprint;
+                f.jobs.StartJob(j, JobCondition.InterruptForced);
+                if (f.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(f.DrawPos, map); FleckMaker.ThrowAirPuffUp(f.DrawPos + new Vector3(0.2f, 0f, 0.2f), map); }
+                nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
+                return;
+            }
+        }
+
+        void Lead(FishPawn leader, List<FishPawn> shoal, int now)
+        {
+            if (!Idle(leader)) { Gather(leader, shoal); return; }
+            int at;
+            if (nextTrip.TryGetValue(leader, out at) && now < at) { Gather(leader, shoal); return; }
+            nextTrip[leader] = now + 250 * Rand.RangeInclusive(3, 7);
+            IntVec3 dest;
+            if (!Destination(leader, ShoalTrip, out dest)) return;
+            Go(leader, dest);
+            foreach (FishPawn f in shoal)
+            {
+                if (!Idle(f)) continue;
+                IntVec3 near = dest;
+                for (int t = 0; t < 6; t++)
+                {
+                    IntVec3 c = dest + GenRadial.RadialPattern[Rand.Range(1, 25)];
+                    if (c.InBounds(map) && c.Standable(map)) { near = c; break; }
+                }
+                Go(f, near);
+            }
+        }
+
+        // strays come back to the leader
+        void Gather(FishPawn leader, List<FishPawn> shoal)
+        {
+            foreach (FishPawn f in shoal)
+            {
+                if (!Idle(f) || f.Position.InHorDistOf(leader.Position, 6f)) continue;
+                if (f.CurJobDef == JobDefOf.GotoWander) continue;
+                IntVec3 c = leader.Position + GenRadial.RadialPattern[Rand.Range(1, 25)];
+                if (c.InBounds(map) && c.Standable(map)) Go(f, c);
+            }
+        }
+
+        void Trip(FishPawn f, FloatRange far, int now, int restMin, int restMax)
+        {
+            if (!Idle(f) || f.CurJobDef == JobDefOf.GotoWander) return;
+            int at;
+            if (!nextTrip.TryGetValue(f, out at)) { nextTrip[f] = now + 250 * Rand.RangeInclusive(0, restMax); return; }
+            if (now < at) return;
+            nextTrip[f] = now + 250 * Rand.RangeInclusive(restMin, restMax);
+            IntVec3 dest;
+            if (Destination(f, far, out dest)) Go(f, dest);
+        }
+
+        bool Destination(Pawn p, FloatRange far, out IntVec3 dest)
+        {
+            for (int t = 0; t < 14; t++)
+            {
+                IntVec3 c = p.Position + (Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * far.RandomInRange).ToIntVec3();
+                if (!c.InBounds(map) || !c.Standable(map) || c.InHorDistOf(map.Center, 4f)) continue;
+                if (!p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                dest = c;
+                return true;
+            }
+            dest = IntVec3.Invalid;
+            return false;
+        }
+
+        static void Go(Pawn p, IntVec3 c)
+        {
+            Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
+            j.locomotionUrgency = LocomotionUrgency.Walk;
+            p.jobs.StartJob(j, JobCondition.InterruptForced);
+        }
+    }
+}
