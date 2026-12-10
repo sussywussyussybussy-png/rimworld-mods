@@ -7,8 +7,9 @@
 //    a downed medium fish with a lasso in the pack (one lasso a fish) to throw it. A rope is drawn between them, and
 //    the fish follows its holder, downed for good and kept alive whatever is done to it (OS_Lassoed; FishPawn.Kill and
 //    PreApplyDamage ask Lassoed). Each fish on a rope slows its holder by a twentieth (StatPart_Towing). It comes
-//    along when the holder goes from layer to layer (Moved, from CesspitDiving.Move); brought up to the surface, it is
-//    a live fish in the pack. If the holder goes down, the rope slips and the fish is free.
+//    along when the holder goes from layer to layer (Moved, from CesspitDiving.Move), up to the surface too, still on
+//    the rope; there its holder captures it from its menu (Capture: a live fish in the pack). Its menu always has "Cut
+//    off" (CutOff), and if the holder goes down the rope slips: either way the fish is free.
 //  - THE SUBMARINE STRIKE (OS_SubHauler, a submarine you build after research and sail like any boat; PitSub,
 //    PitStrikeMap). A diver in a layer while a sub-hauler lies parked on the surface has "Call submarine strike": it marks a
 //    3x3 area. Ten seconds later the sub comes in, takes every downed fish in the area alive into its hold, and goes
@@ -137,6 +138,32 @@ namespace OpenSeas
             MoteMaker.ThrowText(f.DrawPos, f.Map, "Lassoed", new Color(0.95f, 0.85f, 0.55f), 2.5f);
         }
 
+        public static Pawn HolderOf(Pawn f)
+        {
+            PitCatch c = Get;
+            int i = c == null ? -1 : c.fish.IndexOf(f);
+            return i < 0 ? null : c.holders[i];
+        }
+
+        // Cut off: the rope is cut and the fish lies free where it is.
+        public static void CutOff(Pawn f)
+        {
+            PitCatch c = Get;
+            int i = c == null ? -1 : c.fish.IndexOf(f);
+            if (i >= 0) c.Untie(i, "Cut loose");
+        }
+
+        // Capture (on the surface, from the fish's own menu): off the rope and into the holder's pack, alive.
+        public static void Capture(Pawn f, Pawn by)
+        {
+            PitCatch c = Get;
+            int i = c == null ? -1 : c.fish.IndexOf(f);
+            if (i < 0 || by == null) return;
+            c.Untie(i, null);
+            string label = f.LabelShort;
+            if (Bag(f, by)) Messages.Message(by.LabelShortCap + " has captured a live " + label + ".", by, MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void Untie(int i, string why)
         {
             Pawn f = fish[i];
@@ -234,17 +261,11 @@ namespace OpenSeas
                 if (c.holders[i] != p) continue;
                 Pawn f = c.fish[i];
                 if (f == null || f.Destroyed || f.Dead) { c.fish.RemoveAt(i); c.holders.RemoveAt(i); continue; }
-                if (Cesspit.IsSurface(to))
-                {
-                    c.Untie(i, null);
-                    string label = f.LabelShort;
-                    if (Bag(f, p)) Messages.Message(p.LabelShortCap + " has brought up a live " + label + ".", p, MessageTypeDefOf.PositiveEvent, false);
-                    continue;
-                }
                 if (f.Spawned) f.DeSpawn();
                 IntVec3 at = p.Position;
                 IntVec3 near = Behind(p, to);
                 GenSpawn.Spawn(f, near.IsValid ? near : at, to);
+                if (Cesspit.IsSurface(to)) Messages.Message(p.LabelShortCap + " has brought up a " + f.LabelShort + " on a rope: right-click it to capture it.", f, MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -339,19 +360,28 @@ namespace OpenSeas
         protected override bool Undrafted { get { return true; } }
         protected override bool Multiselect { get { return false; } }
 
-        protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
+        public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
         {
             Pawn by = context.FirstSelectedPawn;
-            if (by == null || !(clickedPawn is FishPawn) || !clickedPawn.Downed || PitCatch.Lassos(by) == 0) return null;
-            if (!PitCatch.Medium(clickedPawn)) return null;
+            if (by == null || !(clickedPawn is FishPawn)) yield break;
+            Pawn target = clickedPawn;
+            if (PitCatch.Lassoed(clickedPawn))
+            {
+                // on a rope: cut it off, always; on the surface, the one holding the rope can capture it
+                Pawn holder = PitCatch.HolderOf(clickedPawn);
+                if (holder == by && CesspitLayers.DepthOf(clickedPawn.Map) <= 0)
+                    yield return new FloatMenuOption("Capture " + clickedPawn.LabelShort, delegate { PitCatch.Capture(target, by); });
+                yield return new FloatMenuOption("Cut off " + clickedPawn.LabelShort, delegate { PitCatch.CutOff(target); });
+                yield break;
+            }
+            if (!clickedPawn.Downed || PitCatch.Lassos(by) == 0 || !PitCatch.Medium(clickedPawn)) yield break;
             string no = PitCatch.CannotLasso(by, clickedPawn);
             string label = "Lasso " + clickedPawn.LabelShort;
-            if (no != null) return new FloatMenuOption(label + " (" + no + ")", null);
-            if (!by.CanReach(clickedPawn, PathEndMode.Touch, Danger.Deadly)) return new FloatMenuOption(label + " (cannot reach)", null);
+            if (no != null) { yield return new FloatMenuOption(label + " (" + no + ")", null); yield break; }
+            if (!by.CanReach(clickedPawn, PathEndMode.Touch, Danger.Deadly)) { yield return new FloatMenuOption(label + " (cannot reach)", null); yield break; }
             JobDef jd = DefDatabase<JobDef>.GetNamedSilentFail(PitCatch.LassoJobName);
-            if (jd == null) return null;
-            Pawn target = clickedPawn;
-            return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, delegate
+            if (jd == null) yield break;
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, delegate
             {
                 by.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jd, target), JobTag.Misc);
             }), by, target);
