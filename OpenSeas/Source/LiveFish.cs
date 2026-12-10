@@ -462,7 +462,36 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             if (next < 0) return null;
-            return "Next brood in " + Mathf.Max(0, next - Find.TickManager.TicksGame).ToStringTicksToPeriod() + ".";
+            string s = "Next brood in " + Mathf.Max(0, next - Find.TickManager.TicksGame).ToStringTicksToPeriod() + ".";
+            int pairs = 0;
+            try { pairs = Groups(); } catch (Exception) { }
+            return s + "\n" + (pairs > 0 ? pairs + (pairs == 1 ? " kind of fish is" : " kinds of fish are") + " ready to breed." : "Needs two or more of the same fish, of the same rarity, to breed.");
+        }
+
+        // How many kinds of fish (by fish, rarity and look) the farm holds two or more of.
+        int Groups()
+        {
+            Building_Storage farm = parent as Building_Storage;
+            if (farm == null || !farm.Spawned) return 0;
+            var counts = new Dictionary<string, int>();
+            List<IntVec3> cells = farm.AllSlotCellsList();
+            for (int i = 0; i < cells.Count; i++)
+            {
+                List<Thing> here = cells[i].GetThingList(farm.Map);
+                for (int k = 0; k < here.Count; k++)
+                {
+                    Thing t = here[k];
+                    if (!LiveFish.IsLive(t.def)) continue;
+                    CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                    string key = t.def.defName + "/" + (g == null ? 0 : g.grade) + "/" + (g == null ? 0 : g.look);
+                    int was;
+                    counts.TryGetValue(key, out was);
+                    counts[key] = was + t.stackCount;
+                }
+            }
+            int n = 0;
+            foreach (KeyValuePair<string, int> kv in counts) if (kv.Value >= 2) n++;
+            return n;
         }
 
         // The water stirs where fish are kept: a bubble or two over a cell with live fish in it.
