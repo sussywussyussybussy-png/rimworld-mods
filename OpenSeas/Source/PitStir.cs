@@ -26,6 +26,7 @@ using Verse;
 //  - Round 24: the divers breathe out bubbles. Round 26: petals drift in the gardens, pollen in the apiary and greenhouse.
 //  - Round 29: from layer 5 down a big swimmer's wake glows.
 //  - Round 31: pale shafts of light fall in the two shallowest layers.
+//  - Round 34: spotlights sweep the stage, ballroom, cinema, fair, lanes and rink.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -39,6 +40,8 @@ namespace OpenSeas
         string place;
         List<Vector3> wisps;
         List<float> heading;
+        List<Vector3> spots;
+        List<float> spotHeading;
         readonly List<KeyValuePair<Vector3, int>> rings = new List<KeyValuePair<Vector3, int>>();
 
         // round 7: what hangs in the water of each place. 1 steam, 2 glints, 3 murk, 4 rime, 5 dust; 0 nothing more
@@ -210,6 +213,26 @@ namespace OpenSeas
                     Vector3 p = rings[r].Key + Vector3Utility.FromAngleFlat(k * 360f / dots) * rad;
                     IntVec3 c = p.ToIntVec3();
                     if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(p, map, Mathf.Lerp(0.9f, 0.3f, rad / 9f));
+                }
+            }
+            // round 34: spotlights. On the stage, in the ballroom, the cinema, the fair, the lanes and the rink, two pools of
+            // light sweep slowly about
+            if (place == "Stage" || place == "Ballroom" || place == "Cinema" || place == "Fair" || place == "Lanes" || place == "Rink")
+            {
+                if (spots == null)
+                {
+                    spots = new List<Vector3>(); spotHeading = new List<float>();
+                    for (int k = 0; k < 2; k++) { spots.Add(CellFinder.RandomCell(map).ToVector3Shifted()); spotHeading.Add(Rand.Range(0f, 360f)); }
+                }
+                for (int k = 0; k < spots.Count; k++)
+                {
+                    spotHeading[k] += Rand.Range(-12f, 12f);
+                    Vector3 s = spots[k] + Vector3Utility.FromAngleFlat(spotHeading[k]) * 0.9f;
+                    if (!s.ToIntVec3().InBounds(map) || s.ToIntVec3().DistanceToEdge(map) < 3) { spotHeading[k] += 180f; s = spots[k]; }
+                    spots[k] = s;
+                    if (!view.Contains(s.ToIntVec3()) || !s.ShouldSpawnMotesAt(map)) continue;
+                    FleckMaker.ThrowLightningGlow(s, map, 2.2f);
+                    FleckMaker.ThrowLightningGlow(s + new Vector3(0.6f, 0f, 0.3f), map, 1.4f);
                 }
             }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer

@@ -30,6 +30,7 @@ using Verse.AI;
 // Round 25: a shoal setting off flashes silver as it turns.
 // Round 28: big predators of a kind keep apart by day.
 // Round 30: by day the hunters lie up against rock and wait. Round 32: tiny fish come close to a diver keeping still.
+// Round 33: a fresh kill sets predators rushing in. Round 35: at night the gentle giants rest.
 //
 // Not tested in the game. C# 5.
 
@@ -110,6 +111,7 @@ namespace OpenSeas
                         Lead(f, shoal, now);
                     }
                     else if (night && f.RaceProps.predator) Trip(f, PatrolTrip, now, 2, 5);      // round 14: at night the predators prowl far and often
+                    else if (night && info.size >= PatrolSize) continue;      // round 35: at night the gentle giants rest where they are
                     else if (info.size >= PatrolSize) Trip(f, PatrolTrip, now, 6, 14);
                     else Trip(f, PotterTrip, now, 3, 8);
                 }
@@ -445,16 +447,18 @@ namespace OpenSeas
                 Corpse body = corpses[c] as Corpse;
                 if (body == null || !body.Spawned || body.InnerPawn == null) continue;
                 IntVec3 at = body.Position;
+                bool fresh = body.Age < 2500;      // dead less than an hour
                 for (int i = 0; i < all.Count; i++)
                 {
                     FishPawn f = all[i] as FishPawn;
                     if (f == null || done.Contains(f) || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
                     if (!f.Position.InHorDistOf(at, ScavengeReach) || f.Position.InHorDistOf(at, 2.5f)) continue;
                     FishInfo info = FishKinds.OfRace(f.def);
-                    if (info == null || !(f.RaceProps.predator || info.size < 0.8f) || !Rand.Chance(0.35f)) continue;
+                    if (info == null || !(f.RaceProps.predator || info.size < 0.8f) || !Rand.Chance(fresh && f.RaceProps.predator ? 0.8f : 0.35f)) continue;
                     IntVec3 near = at + GenRadial.RadialPattern[Rand.Range(1, 21)];
                     if (!near.InBounds(map) || !near.Standable(map) || !f.CanReach(near, PathEndMode.OnCell, Danger.Some)) continue;
-                    Go(f, near);
+                    if (fresh && f.RaceProps.predator) { Dash(f, near); if (f.Position.ShouldSpawnMotesAt(map)) FleckMaker.ThrowAirPuffUp(f.DrawPos, map); }      // round 33: a fresh kill sets off a rush
+                    else Go(f, near);
                     done.Add(f);
                 }
             }
