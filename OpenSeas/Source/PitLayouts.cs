@@ -192,6 +192,51 @@ namespace OpenSeas
         // ---------------------------------------------------------------- which shape each place has
         public static bool Lay(PitPlan p, string key)
         {
+            if (!LayBase(p, key)) return false;
+            Extras(p, key);
+            return true;
+        }
+
+        // rounds 94-96: a touch of the place itself on top of its layout
+        static void Extras(PitPlan p, string key)
+        {
+            switch (key)
+            {
+                case "Station":
+                    // the line the lit train runs along (PitStir): a cleared way the width of the layer, two rails of the
+                    // high floor, a post for a signal every so often
+                    int z = p.mid.z + p.H / 5;
+                    for (int x = 2; x < p.W - 2; x++)
+                        for (int k = -2; k <= 2; k++)
+                        {
+                            IntVec3 c = new IntVec3(x, 0, z + k);
+                            if (!p.In(c)) continue;
+                            p.Clear(c);
+                            p.Floor(c, Mathf.Abs(k) == 1 ? p.hi : p.lo);
+                        }
+                    for (int x = 12; x < p.W - 12; x += 24) Post(p, new IntVec3(x, 0, z + 4));
+                    break;
+                case "Kelp":
+                    // ripples in the sand between the rows of kelp: thin bands of the low floor
+                    for (int zz = 6; zz < p.H - 6; zz += 3)
+                        for (int x = 4; x < p.W - 4; x++)
+                        {
+                            IntVec3 c = new IntVec3(x, 0, zz + Mathf.RoundToInt(Mathf.Sin(x * 0.2f + zz) * 1.2f));
+                            if (p.In(c) && !p.Solid(c) && Chance(0.5f)) p.Floor(c, p.lo);
+                        }
+                    break;
+                case "Garden":
+                    // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
+                    Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
+                    p.Disc(g, 4.5f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.hi); });
+                    for (int k = 0; k < 6; k++) Post(p, (g + Vector3Utility.FromAngleFlat(k * 60f) * 4f).ToIntVec3());
+                    p.Slot(g.ToIntVec3());
+                    break;
+            }
+        }
+
+        static bool LayBase(PitPlan p, string key)
+        {
             switch (key)
             {
                 // the first layer, by season
