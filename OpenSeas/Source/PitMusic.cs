@@ -39,6 +39,7 @@ namespace OpenSeas
         {
             public string key;
             public int seed, root, mode, band, depth, timbre;
+            public bool rain;          // rain on the surface: a patter of drops over the water
             public float[] data;
             public int frames;
             public volatile bool done;
@@ -79,7 +80,8 @@ namespace OpenSeas
             int band = hour >= 5 && hour < 8 ? 0 : hour >= 8 && hour < 18 ? 1 : hour >= 18 && hour < 21 ? 2 : 3;
             int ph = Hash(place);
             var p = new Piece { depth = Mathf.Min(depth, 12), mode = season, band = band, root = ph % 12, timbre = (ph / 12) % 3 };
-            p.key = place + "/" + season + "/" + band + "/" + p.depth;
+            try { p.rain = depth == 0 && dm.weatherManager.curWeather.rainRate > 0.3f; } catch (Exception) { }
+            p.key = place + "/" + season + "/" + band + "/" + p.depth + (p.rain ? "/rain" : "");
             p.seed = ph ^ (season * 7919) ^ (band * 104729) ^ (p.depth * 1299709);
             return p;
         }
@@ -330,6 +332,19 @@ namespace OpenSeas
                     l[i] += lp * 0.25f * w; r[i] += rp * 0.25f * w;
                 }
             }
+
+            // rain on the surface: a patter of single drops, each a tiny bright tick
+            if (p.rain)
+                for (int d = 0, drops = (int)(L * 22); d < drops; d++)
+                {
+                    int at = rnd.Next(0, Mathf.Max(1, n - 400));
+                    float amp = 0.02f + (float)rnd.NextDouble() * 0.05f, pan = (float)rnd.NextDouble();
+                    for (int k = 0; k < 300 && at + k < N; k++)
+                    {
+                        float v = amp * Mathf.Exp(-k / 40f) * ((float)rnd.NextDouble() * 2f - 1f);
+                        l[at + k] += v * (1f - pan); r[at + k] += v * pan;
+                    }
+                }
 
             // echoes, longer at night and deeper
             float fb = Mathf.Min(0.72f, 0.42f + (p.band == 3 ? 0.15f : 0f) + p.depth * 0.02f), wet = 0.32f;
