@@ -680,7 +680,13 @@ namespace OpenSeas
                 {
                     CellRect r = new CellRect(bx, bz, block, block);
                     foreach (IntVec3 c in r.ExpandedBy(street / 2)) if (c.InBounds(p.map) && !r.Contains(c)) p.Floor(c, p.hi);   // the street
-                    if (r.Contains(p.mid) || Chance(squares)) { p.Slot(r.CenterCell); continue; }                              // a square
+                    if (r.Contains(p.mid) || Chance(squares))                                                                     // a square
+                    {
+                        p.Slot(r.CenterCell);
+                        if (!r.Contains(p.mid) && block >= 8) Fountain(p, r.CenterCell);      // round 48: with a fountain
+                        continue;
+                    }
+                    Post(p, new IntVec3(bx - street / 2 - 1, 0, bz - street / 2 - 1));          // round 48: a column at the crossing
                     // one house, or two side by side, roofless and broken
                     if (Chance(0.5f))
                     {
@@ -697,6 +703,25 @@ namespace OpenSeas
                     }
                 }
             p.Rim(4f);
+        }
+
+        // round 48: a fountain: a basin of the pool floor in a low ring broken in two places (the feature, if one lands
+        // on the square's slot, stands in the middle of it)
+        static void Fountain(PitPlan p, IntVec3 at)
+        {
+            Vector3 v = p.V(at);
+            if (p.pool != null) p.Disc(v, 2.2f, delegate(IntVec3 c) { if (c != at) p.Floor(c, p.pool); });
+            p.Ring(v, 3f, 2, 2f, delegate(IntVec3 c) { p.Wall(c); });
+        }
+
+        // a single column of the layer's own stone, or a lump of rock if there is no column to be had
+        static ThingDef column;
+        static void Post(PitPlan p, IntVec3 c)
+        {
+            if (!p.In(c) || p.Middle(c) || c.GetEdifice(p.map) != null) return;
+            if (column == null) column = DefDatabase<ThingDef>.GetNamedSilentFail("Column");
+            if (column == null || p.stuff == null) { p.Rock(c); return; }
+            GenSpawn.Spawn(ThingMaker.MakeThing(column, p.stuff), c, p.map);
         }
 
         // a cathedral or a hall: one great room, two colonnades down its length, chapels along the sides and an apse at
@@ -771,7 +796,10 @@ namespace OpenSeas
 
         static void Room(PitPlan p, CellRect r, bool doorNorth)
         {
-            foreach (IntVec3 c in r) p.Floor(c, p.main);
+            // round 48: one room in six is flooded, one in six has had its ceiling come down in lumps
+            bool flooded = p.pool != null && Chance(0.16f), fallen = !flooded && Chance(0.2f);
+            foreach (IntVec3 c in r) p.Floor(c, flooded && r.ContractedBy(1).Contains(c) ? p.pool : p.main);
+            if (fallen) for (int k = 0; k < 3; k++) p.Rock(new IntVec3(Rand.Range(r.minX + 1, r.maxX), 0, Rand.Range(r.minZ + 1, r.maxZ)));
             foreach (IntVec3 c in r.EdgeCells)
             {
                 bool door = (doorNorth ? c.z == r.maxZ : c.z == r.minZ) && Mathf.Abs(c.x - r.CenterCell.x) <= 1;
