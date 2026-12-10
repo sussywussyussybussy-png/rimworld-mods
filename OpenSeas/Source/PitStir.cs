@@ -17,6 +17,7 @@ using Verse;
 //  - Round 11: the lighthouse sweeps a beam round from the middle; the aurora hangs waving ribbons of light.
 //  - Round 12: the heart beats; the clock keeps the hour with two hands of light; stars streak across the starry places.
 //  - Round 15: ink clouds bloom in the kraken's water; the maw breathes in and out.
+//  - Round 16: will-o'-wisps wander the dark places.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -28,6 +29,8 @@ namespace OpenSeas
 
         int pit = -1, depth, air = -1;
         string place;
+        List<Vector3> wisps;
+        List<float> heading;
 
         // round 7: what hangs in the water of each place. 1 steam, 2 glints, 3 murk, 4 rime, 5 dust; 0 nothing more
         static int Air(string key)
@@ -138,6 +141,24 @@ namespace OpenSeas
                 }
             // the place's own air (round 7)
             if (air < 0) { place = SafeKey(); air = Air(place); }
+            // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
+            if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
+            {
+                if (wisps == null)
+                {
+                    wisps = new List<Vector3>(); heading = new List<float>();
+                    for (int k = 0; k < 5; k++) { wisps.Add(CellFinder.RandomCell(map).ToVector3Shifted()); heading.Add(Rand.Range(0f, 360f)); }
+                }
+                for (int k = 0; k < wisps.Count; k++)
+                {
+                    heading[k] += Rand.Range(-25f, 25f);
+                    Vector3 w = wisps[k] + Vector3Utility.FromAngleFlat(heading[k]) * 0.45f;
+                    if (!w.ToIntVec3().InBounds(map)) { w = CellFinder.RandomCell(map).ToVector3Shifted(); heading[k] = Rand.Range(0f, 360f); }
+                    wisps[k] = w;
+                    IntVec3 c = w.ToIntVec3();
+                    if (view.Contains(c) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(w, map, Rand.Range(0.5f, 0.8f));
+                }
+            }
             // round 11: the lighthouse's beam sweeps round from the middle; the aurora hangs ribbons of light that wave
             if (place == "Lighthouse")
             {
