@@ -12,7 +12,7 @@
 // (WavesApi.UnderwaterQueue, read by reflection), so Waves' own foam and light pass over them. The crystal water is
 // itself the game's shallow ocean made over (Cesspit.cs), so Waves sees it as sea.
 // Also: floating crystals drifting round the whirlpool on the current, each glowing its own slowly turning colour, and
-// sinking into the mouth while others drift in; jellyfish and rays; kelp rising from beneath (some with floating tops)
+// sinking into the mouth while others drift in; jellyfish and rays; kelp and seagrass in the shallows only (some kelp with floating tops)
 // and seagrass in the shallows; and now and then a shark that rises from the mouth, cruises, and goes back down.
 // C# 5.
 using System;
@@ -195,8 +195,8 @@ namespace OpenSeas
                 {
                     IntVec3 c0 = new IntVec3(x + Rand.Range(-4, 5), 0, z + Rand.Range(-4, 5));
                     int b = Band(c0);
-                    if (b < 0 || b == 2 || Rand.Value > (b == 1 ? 0.30f : 0.16f)) continue;
-                    bool grass = b == 0 && Rand.Chance(0.55f);        // in the shallows, mostly low seagrass; kelp in the deeper band
+                    if (b != 0 || Rand.Value > 0.18f) continue;                 // the shallows only: none in the deep crystal water (the user, 10 Dec)
+                    bool grass = Rand.Chance(0.55f);                    // mostly low seagrass, some kelp
                     int n = grass ? Rand.RangeInclusive(5, 9) : Rand.RangeInclusive(3, 6);
                     float lean = Rand.Range(0f, 360f);
                     for (int i = 0; i < n; i++)
