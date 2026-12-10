@@ -157,7 +157,7 @@ namespace OpenSeas
         static void Clear(Map map, IntVec3 c)
         {
             Building b = c.GetEdifice(map);
-            if (b != null) b.Destroy(DestroyMode.Vanish);
+            if (b != null && !(b is CesspitHole)) { if (b.def.destroyable) b.Destroy(DestroyMode.Vanish); else b.DeSpawn(DestroyMode.Vanish); }      // features that cannot be destroyed are taken away instead; never the hole
             Plant p = c.GetPlant(map);
             if (p != null) p.Destroy(DestroyMode.Vanish);
         }
