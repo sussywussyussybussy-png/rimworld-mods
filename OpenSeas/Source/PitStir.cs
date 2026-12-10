@@ -18,6 +18,7 @@ using Verse;
 //  - Round 12: the heart beats; the clock keeps the hour with two hands of light; stars streak across the starry places.
 //  - Round 15: ink clouds bloom in the kraken's water; the maw breathes in and out.
 //  - Round 16: will-o'-wisps wander the dark places.
+//  - Round 17: marine snow sinks slowly through the water from layer 3 down.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -269,6 +270,17 @@ namespace OpenSeas
                     map.flecks.CreateFleck(d);
                 }
             }
+            // round 17: marine snow. From layer 3 down, pale flecks sink slowly through the water, more the deeper it is
+            if (depth >= 3)
+                for (int k = 0; k < Mathf.Min(depth - 1, 6); k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                    FleckCreationData d = FleckMaker.GetDataStatic(c.ToVector3Shifted(), map, FleckDefOf.AirPuff, Rand.Range(0.15f, 0.3f));
+                    d.velocityAngle = 180f + Rand.Range(-15f, 15f);
+                    d.velocitySpeed = Rand.Range(0.25f, 0.5f);
+                    map.flecks.CreateFleck(d);
+                }
             // off the floor: more the deeper it is
             int n = Mathf.Clamp(1 + depth / 3, 1, 5);
             for (int k = 0; k < n; k++)
