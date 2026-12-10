@@ -172,11 +172,17 @@ namespace OpenSeas
                 }
             }
             // round 31: light shafts. In the two shallowest layers, broad pale columns of light fall here and there, slowly
-            if (depth <= 2 && Rand.Chance(0.12f))
+            bool moon = PitLife.Night(map);       // round 78: by night only a little pale moonlight comes down, in thin cold patches
+            if (depth <= 2 && Rand.Chance(moon ? 0.06f : 0.12f))
             {
                 IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
                 if (c.InBounds(map) && c.ShouldSpawnMotesAt(map))
-                    for (int k = 0; k < 3; k++) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted() + new Vector3(0f, 0f, k * 1.3f), map, Rand.Range(2.4f, 3.4f));
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Vector3 at = c.ToVector3Shifted() + new Vector3(0f, 0f, k * 1.3f);
+                        if (moon) FleckMaker.ThrowDustPuffThick(at, map, Rand.Range(1.4f, 2.2f), new Color(0.7f, 0.8f, 1f, 0.25f));
+                        else FleckMaker.ThrowLightningGlow(at, map, Rand.Range(2.4f, 3.4f));
+                    }
             }
             // round 23: wakes. A creature of size 1 and up on the move leaves bubbles behind it, more the bigger and faster
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)

@@ -343,6 +343,9 @@ namespace OpenSeas
             for (int b = 0; b < branches * worms && baseCount > 0; b++)
                 Worm(p, path[Rand.Range(0, baseCount)], Rand.Range(0f, 360f), width * 0.6f, Mathf.RoundToInt(p.Reach * 0.7f), path);
             for (int i = 0; i < path.Count; i += 9) p.Slot(path[i].ToIntVec3());
+            if (width >= 5f)      // round 76: boulders fallen into the canyon floor, off to one side so the way stays open
+                for (int i = 5; i < path.Count; i += 13)
+                    p.Disc(path[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (width * 0.3f), 0.8f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Rock(c); });
         }
 
         static void Worm(PitPlan p, Vector3 at, float heading, float width, int steps, List<Vector3> path)
@@ -1070,6 +1073,7 @@ namespace OpenSeas
                     if (islands)
                     {
                         foreach (IntVec3 c in r) p.Floor(c, p.hi);               // a display island, no walls
+                        if (size >= 5) { Post(p, new IntVec3(r.minX, 0, r.minZ)); Post(p, new IntVec3(r.maxX, 0, r.maxZ)); }      // round 77: stanchions at two corners
                         p.Slot(r.CenterCell);
                         continue;
                     }
