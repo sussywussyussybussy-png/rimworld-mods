@@ -31,6 +31,22 @@ namespace OpenSeas
         readonly Dictionary<int, float> nextBreath = new Dictionary<int, float>();
         float clock, scrollA, scrollB;
         float[] shaftX;
+        // the place's own colour in its bubbles and specks: a little of its filter's first motif colour (PitFilters)
+        Color hue = Color.white, speckHue = new Color(0.85f, 0.95f, 0.9f);
+        bool hued;
+        void Hue()
+        {
+            hued = true;
+            try
+            {
+                PitBiome b = PitBiomes.Of(depth);
+                PitFilter f = PitFilters.For(b != null ? b.key : "Unbottom");
+                Color c = new Color(f.aCol.r, f.aCol.g, f.aCol.b, 1f);
+                hue = Color.Lerp(Color.white, c, 0.35f);
+                speckHue = Color.Lerp(new Color(0.85f, 0.95f, 0.9f), c, 0.5f);
+            }
+            catch (Exception) { }
+        }
 
         public PitWater(Map map) : base(map) { }
 
@@ -180,6 +196,7 @@ namespace OpenSeas
         void Frame()
         {
             Paint();
+            if (!hued) Hue();
             float dt = Mathf.Min(Time.deltaTime, 0.1f) * Find.TickManager.TickRateMultiplier;
             if (Find.TickManager.Paused) dt = 0f;
             clock += dt;
@@ -233,7 +250,7 @@ namespace OpenSeas
                 Bit b = bubbles[i];
                 float f = b.life / b.max, a = Mathf.Clamp01(f / 0.15f) * Mathf.Clamp01((1f - f) / 0.2f) * 0.8f;
                 b.at.y = by;
-                Draw(bubbleMat, b.at, b.size, b.size, 0f, new Color(1f, 1f, 1f, a));
+                Draw(bubbleMat, b.at, b.size, b.size, 0f, new Color(hue.r, hue.g, hue.b, a));
             }
             for (int i = pops.Count - 1; i >= 0; i--)
             {
@@ -242,14 +259,14 @@ namespace OpenSeas
                 if (q.life >= q.max) { pops.RemoveAt(i); continue; }
                 float f = q.life / q.max;
                 q.at.y = by;
-                Draw(bubbleMat, q.at, q.size * (1f + f * 1.4f), q.size * (1f + f * 1.4f), 0f, new Color(1f, 1f, 1f, (1f - f) * 0.6f));
+                Draw(bubbleMat, q.at, q.size * (1f + f * 1.4f), q.size * (1f + f * 1.4f), 0f, new Color(hue.r, hue.g, hue.b, (1f - f) * 0.6f));
             }
             float sy = AltitudeLayer.Weather.AltitudeFor() + 0.02f;
             for (int i = 0; i < snow.Count; i++)
             {
                 Bit s = snow[i];
                 s.at.y = sy;
-                Draw(dotMat, s.at, s.size, s.size, 0f, new Color(0.85f, 0.95f, 0.9f, s.wob));
+                Draw(dotMat, s.at, s.size, s.size, 0f, new Color(speckHue.r, speckHue.g, speckHue.b, s.wob));
             }
         }
 
