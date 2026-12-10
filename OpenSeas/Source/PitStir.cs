@@ -31,6 +31,7 @@ using Verse;
 //  - Round 39: at the faster game speeds these are looked at less often. Round 40: rainbow sparkle in the glass and prism places.
 //  - Round 42: spokes of light turn round the mill's wheels. Round 44: on the underside of the sea the bubbles fall.
 //  - Round 45: hunters' eyes glint at night. Round 47: a fixed starfield twinkles in the star places.
+//  - Rounds 82-84: airs for the amber, kelp, reef, chemist, fire station, hospital and nursery.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -369,6 +370,41 @@ namespace OpenSeas
                     if (!wall.IsValid) continue;
                     FleckMaker.ThrowDustPuffThick((c.ToVector3Shifted() + wall.ToVector3Shifted()) * 0.5f, map, Rand.Range(0.3f, 0.5f), new Color(0.3f, 1f, 0.8f, 0.5f));
                 }
+            // rounds 82-84: places that had no air of their own.
+            //  - Amber: slow honey-gold motes hang in the water. Kelp: green flecks drift off the fronds with the current.
+            //  - Reef: puffs of reef colour, coral pink, sea blue, sun yellow. Chemist: bubbles of green and violet.
+            //  - Fire station: now and then a red flash goes round, an old alarm. Hospital and nursery: soft white light.
+            if (place != null)
+            {
+                Color tint = Color.clear; int puffs = 0; float size = 0.5f;
+                switch (place)
+                {
+                    case "Amber": tint = new Color(1f, 0.7f, 0.2f, 0.45f); puffs = 3; size = 0.45f; break;
+                    case "Kelp": tint = new Color(0.35f, 0.7f, 0.3f, 0.5f); puffs = 3; size = 0.35f; break;
+                    case "Reef":
+                        Color[] reef = { new Color(1f, 0.45f, 0.55f, 0.55f), new Color(0.3f, 0.7f, 1f, 0.55f), new Color(1f, 0.9f, 0.3f, 0.55f) };
+                        tint = reef[Rand.Range(0, reef.Length)]; puffs = 3; size = 0.4f; break;
+                    case "Chemist": tint = Rand.Bool ? new Color(0.4f, 1f, 0.3f, 0.5f) : new Color(0.7f, 0.35f, 1f, 0.5f); puffs = 2; size = 0.35f; break;
+                    case "Hospital": case "Nursery": tint = new Color(0.95f, 0.98f, 1f, 0.3f); puffs = 1; size = 1.2f; break;
+                }
+                for (int k = 0; k < puffs; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map) || !Rand.Chance(0.6f)) continue;
+                    if (place == "Kelp" && c.GetPlant(map) == null) continue;               // only off the plants
+                    FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, size * Rand.Range(0.8f, 1.2f), tint);
+                }
+                if (place == "FireStation" && now % 900 < 30)
+                {
+                    float ang = ((now / 900) % 30) * 12f;      // a little further round each flash
+                    Hand(map, view, map.Center.ToVector3Shifted(), ang, Mathf.Min(map.Size.x, map.Size.z) * 0.3f, 1.3f, 4f);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                        if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowFireGlow(c.ToVector3Shifted(), map, 1.2f);
+                    }
+                }
+            }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
             if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
             {
