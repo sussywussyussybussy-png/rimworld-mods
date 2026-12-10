@@ -16,6 +16,7 @@ using Verse;
 //    rime where it is cold, floating dust in the busy ones.
 //  - Round 11: the lighthouse sweeps a beam round from the middle; the aurora hangs waving ribbons of light.
 //  - Round 12: the heart beats; the clock keeps the hour with two hands of light; stars streak across the starry places.
+//  - Round 15: ink clouds bloom in the kraken's water; the maw breathes in and out.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -179,6 +180,32 @@ namespace OpenSeas
                 {
                     IntVec3 c = (s + dir * k * 1.2f).ToIntVec3();
                     if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, Mathf.Lerp(1.6f, 0.3f, k / 6f));
+                }
+            }
+            // round 15: somewhere in the kraken's water a cloud of ink blooms now and then; the maw breathes, the water
+            // drawn in towards the middle for a while, then blown out again
+            else if (place == "Kraken" && Rand.Chance(0.06f))
+            {
+                IntVec3 c0 = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                for (int k = 0; k < 9; k++)
+                {
+                    IntVec3 c = c0 + GenRadial.RadialPattern[Rand.Range(0, 21)];
+                    if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(1.8f, 3f), new Color(0.05f, 0.04f, 0.08f, 0.85f));
+                }
+            }
+            else if (place == "Maw")
+            {
+                bool inhale = (now / 600) % 2 == 0;          // 10 seconds in, 10 out
+                Vector3 o = map.Center.ToVector3Shifted();
+                for (int k = 0; k < 5; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map) || c.InHorDistOf(map.Center, 4f)) continue;
+                    float toMid = (o - c.ToVector3Shifted()).AngleFlat();
+                    FleckCreationData d = FleckMaker.GetDataStatic(c.ToVector3Shifted(), map, FleckDefOf.AirPuff, Rand.Range(0.5f, 0.9f));
+                    d.velocityAngle = inhale ? toMid : toMid + 180f;
+                    d.velocitySpeed = Rand.Range(1.5f, 2.6f);
+                    map.flecks.CreateFleck(d);
                 }
             }
             else if (place == "Aurora")
