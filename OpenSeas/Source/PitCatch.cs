@@ -439,6 +439,8 @@ namespace OpenSeas
         }
 
         // Every 250 ticks (PitCatch): the air plant of every crewed sub below.
+        static readonly HashSet<int> warned = new HashSet<int>();        // subs already warned of low fuel
+
         public static void Tick()
         {
             CesspitDive d = CesspitDive.Get;
@@ -451,6 +453,12 @@ namespace OpenSeas
                 if (!Is(s) || Crew(s) == 0) continue;
                 Burn(s, FuelPerDay * 250f / 60000f);
                 float f = Fuel(s);
+                if (f > 10f) warned.Remove(s.thingIDNumber);
+                else if (f > 0.01f && !warned.Contains(s.thingIDNumber))        // a few hours of air left
+                {
+                    warned.Add(s.thingIDNumber);
+                    Messages.Message("The " + s.LabelShort + "'s air plant is running low on fuel: bring it up soon, or its crew will have to swim for it.", s, MessageTypeDefOf.CautionInput, false);
+                }
                 if (f < 0f || f > 0.01f) continue;
                 Resolve();
                 if (disembark != null) disembark.Invoke(s, null);
