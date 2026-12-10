@@ -135,6 +135,10 @@
       <li>ApparelUtility</li>
     </thingCategories>
     <apparel>
+      <wornGraphicPath>OpenSeas/Worn/CrabCastanets</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <scoreOffset>3</scoreOffset>
       <careIfWornByCorpse>false</careIfWornByCorpse>

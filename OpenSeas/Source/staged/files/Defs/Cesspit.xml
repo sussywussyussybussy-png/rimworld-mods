@@ -2974,6 +2974,10 @@
       <Leather_Plain>30</Leather_Plain>
     </costList>
     <apparel>
+      <wornGraphicPath>OpenSeas/Worn/PitBladder</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
       <bodyPartGroups>
         <li>Waist</li>
       </bodyPartGroups>
@@ -3027,6 +3031,10 @@
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <apparel>
+      <wornGraphicPath>OpenSeas/Worn/PitTank</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
       <bodyPartGroups>
         <li>Waist</li>
       </bodyPartGroups>

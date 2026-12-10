@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- God (Source\God.cs). He is drawn and moved by Open Seas; these pawns are only where he can be hit and spoken to:
+       the tip of his snout and his two hands (in the third phase: his face and his shell). Like the Feeder's parts
+       they have no AI and take no damage themselves: every hit goes to his own health. -->
+
+  <ThingDef Name="OS_GodBase" ParentName="OS_FeederBase" Abstract="True">
+    <thingClass>OpenSeas.GodPart</thingClass>
+    <description>A goblin shark's long blade of a face under a nautilus's hood, in a dark pinstriped suit as wide as the map, with the shell rising over his back. He does not come into the world. He leans over the edge of it and looks down, and lays an arm along each side of it, and on one wrist there is a gold watch that he looks at more often than he looks at you. He is very polite. He owns the time.</description>
+    <statBases>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>hand</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>90</power>
+        <cooldownTime>4</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <trainability>None</trainability>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_GodBase">
+    <defName>OS_GodHead</defName>
+    <label>God</label>
+    <race>
+      <baseBodySize>200</baseBodySize>
+      <baseHealthScale>200</baseHealthScale>
+      <useMeatFrom>OS_Feeder</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_GodBase">
+    <defName>OS_GodHand</defName>
+    <label>hand of God</label>
+    <race>
+      <baseBodySize>200</baseBodySize>
+      <baseHealthScale>200</baseHealthScale>
+      <useMeatFrom>OS_Feeder</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_GodHead</defName>
+    <label>God</label>
+    <race>OS_GodHead</race>
+    <combatPower>20000</combatPower>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_GodHand</defName>
+    <label>hand of God</label>
+    <race>OS_GodHand</race>
+    <combatPower>20000</combatPower>
+  </PawnKindDef>
+
+  <!-- ============================================================ the nautilus horn -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_NautilusHorn</defName>
+    <label>nautilus horn</label>
+    <description>The shell of a nautilus as long as an arm, striped rust and cream, bored through at the tip. The King of Herrings was carrying it, to you or to somebody. It is warm. Held to the ear it does not sound like the sea: it ticks.\n\nSomeone could blow into it. Whatever answers will not be something from the sea.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/NautilusHorn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.3</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>9000</MarketValue>
+      <Mass>3</Mass>
+      <Beauty>30</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Blow into the nautilus horn</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_BlowNautilus</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ God's watch -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_GodWatch</defName>
+    <label>God's watch</label>
+    <description>A gold wristwatch on a strap of brown leather, sized for a wrist as thick as a tree when he wore it and for yours now. It keeps perfect time, because the time is kept by it.\n\nPress the crown and everything stops where it is, except whoever wears it. Press it again and the hour goes on.</description>
+    <techLevel>Archotech</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/GodWatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>60000</MarketValue>
+      <Mass>0.4</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <wornGraphicPath>OpenSeas/Worn/GodWatch</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <scoreOffset>10</scoreOffset>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>LeftHand</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompGodWatch</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ God's will -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_GodsWill</defName>
+    <label>God's will</label>
+    <description>His last will and testament: three sheets of heavy cream paper in a tidy hand, bound with the red-and-gold silk of his tie and closed with a seal of red wax pressed with a nautilus. It leaves everything to you. It also says, in a clause near the end, that he is to be called whenever you want something.\n\nLaid on the ground, it can be right-clicked at any time: he comes, and he grants what he is asked.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/GodsWill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.15</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>100000</MarketValue>
+      <Mass>0.2</Mass>
+      <Beauty>60</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompGodsWill</compClass>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(230,190,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

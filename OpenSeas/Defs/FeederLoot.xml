@@ -476,6 +476,10 @@ Whoever wears it becomes a small Feeder: plated from brow to tail, the head spre
       <li>ApparelUtility</li>
     </thingCategories>
     <apparel>
+      <wornGraphicPath>OpenSeas/Worn/LamentHorn</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <scoreOffset>4</scoreOffset>
       <careIfWornByCorpse>false</careIfWornByCorpse>
