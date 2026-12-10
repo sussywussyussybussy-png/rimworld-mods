@@ -11,6 +11,7 @@ using Verse;
 //    crystals, starstones, prisms, glass flowers, chandeliers, projectors and siphons pulse with light; everything else
 //    (wrecks, clams, bells, bones, cradles) lets go a thread of bubbles now and then.
 //  - Bubbles come up off the floor here and there, more of them deeper down.
+//  - From layer 5 down, the creatures on screen glow faintly now and then (round 4).
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -80,6 +81,16 @@ namespace OpenSeas
                         break;
                 }
             }
+            // deep down (layer 5 and below) the creatures glow faintly now and then, the bigger ones more often
+            if (depth >= 5)
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f == null || f.Dead || !view.Contains(f.Position)) continue;
+                    FishInfo info = FishKinds.OfRace(f.def);
+                    float size = info == null ? 0.5f : info.size;
+                    if (Rand.Chance(0.03f + 0.02f * Mathf.Min(size, 3f))) FleckMaker.ThrowLightningGlow(f.DrawPos, map, Mathf.Clamp(size * 0.8f, 0.4f, 2f));
+                }
             // off the floor: more the deeper it is
             int n = Mathf.Clamp(1 + depth / 3, 1, 5);
             for (int k = 0; k < n; k++)

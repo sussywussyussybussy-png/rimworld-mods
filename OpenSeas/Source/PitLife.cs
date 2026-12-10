@@ -18,6 +18,7 @@ using Verse.AI;
 //  - Everything else potters about a little further than the game would take it, now and then.
 //
 // Round 3 (React): they notice the divers: small fish startle, predators circle, giants come to look.
+// Round 4 (Scavenge): a dead creature draws the small fry and the predators round it.
 //
 // Not tested in the game. C# 5.
 
@@ -59,6 +60,7 @@ namespace OpenSeas
             if (gone != null) foreach (Pawn p in gone) nextTrip.Remove(p);
 
             HashSet<Pawn> reacted = React(now);
+            Scavenge(reacted);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -176,6 +178,35 @@ namespace OpenSeas
                 if (f.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(f.DrawPos, map); FleckMaker.ThrowAirPuffUp(f.DrawPos + new Vector3(0.2f, 0f, 0.2f), map); }
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
+            }
+        }
+
+        // ---- round 4: scavengers. A dead creature on a layer draws the small fry and the predators near it (within
+        // ScavengeReach): they come over and nose round it. Eating it is left to the game's own hunger.
+        public const float ScavengeReach = 16f;
+
+        void Scavenge(HashSet<Pawn> done)
+        {
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            if (corpses.Count == 0) return;
+            List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            for (int c = 0; c < corpses.Count && c < 12; c++)
+            {
+                Corpse body = corpses[c] as Corpse;
+                if (body == null || !body.Spawned || body.InnerPawn == null) continue;
+                IntVec3 at = body.Position;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    FishPawn f = all[i] as FishPawn;
+                    if (f == null || done.Contains(f) || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
+                    if (!f.Position.InHorDistOf(at, ScavengeReach) || f.Position.InHorDistOf(at, 2.5f)) continue;
+                    FishInfo info = FishKinds.OfRace(f.def);
+                    if (info == null || !(f.RaceProps.predator || info.size < 0.8f) || !Rand.Chance(0.35f)) continue;
+                    IntVec3 near = at + GenRadial.RadialPattern[Rand.Range(1, 21)];
+                    if (!near.InBounds(map) || !near.Standable(map) || !f.CanReach(near, PathEndMode.OnCell, Danger.Some)) continue;
+                    Go(f, near);
+                    done.Add(f);
+                }
             }
         }
 
