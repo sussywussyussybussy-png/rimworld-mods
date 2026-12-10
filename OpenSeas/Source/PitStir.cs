@@ -32,6 +32,8 @@ using Verse;
 //  - Round 42: spokes of light turn round the mill's wheels. Round 44: on the underside of the sea the bubbles fall.
 //  - Round 45: hunters' eyes glint at night. Round 47: a fixed starfield twinkles in the star places.
 //  - Rounds 82-84: airs for the amber, kelp, reef, chemist, fire station, hospital and nursery.
+//  - Rounds 85-87: confetti in the toyshop, lamplight in the parlour, spores off the sponges, glints in the aquarium,
+//    camera flashes in the studio, and a lit train running across the station.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -386,6 +388,11 @@ namespace OpenSeas
                         tint = reef[Rand.Range(0, reef.Length)]; puffs = 3; size = 0.4f; break;
                     case "Chemist": tint = Rand.Bool ? new Color(0.4f, 1f, 0.3f, 0.5f) : new Color(0.7f, 0.35f, 1f, 0.5f); puffs = 2; size = 0.35f; break;
                     case "Hospital": case "Nursery": tint = new Color(0.95f, 0.98f, 1f, 0.3f); puffs = 1; size = 1.2f; break;
+                    // rounds 85-87
+                    case "Toyshop": tint = Color.HSVToRGB(Rand.Value, 0.8f, 1f); tint.a = 0.6f; puffs = 3; size = 0.3f; break;
+                    case "Parlour": tint = new Color(1f, 0.65f, 0.35f, 0.3f); puffs = 1; size = 1.4f; break;
+                    case "Sponges": tint = new Color(1f, 0.95f, 0.6f, 0.4f); puffs = 3; size = 0.3f; break;
+                    case "Aquarium": tint = new Color(0.75f, 0.9f, 1f, 0.35f); puffs = 2; size = 0.7f; break;
                 }
                 for (int k = 0; k < puffs; k++)
                 {
@@ -393,6 +400,27 @@ namespace OpenSeas
                     if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map) || !Rand.Chance(0.6f)) continue;
                     if (place == "Kelp" && c.GetPlant(map) == null) continue;               // only off the plants
                     FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, size * Rand.Range(0.8f, 1.2f), tint);
+                }
+                // round 86: in the studio a camera flash goes off somewhere now and then
+                if (place == "Studio" && Rand.Chance(0.08f))
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, 3f); FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, 1.2f); }
+                }
+                // round 87: in the station a train's lit windows run across the layer once in a while, west to east
+                if (place == "Station")
+                {
+                    int cycle = 2400, t = now % cycle;
+                    if (t < 300)
+                    {
+                        float head = t / 300f * (map.Size.x + 30f) - 15f;
+                        int z = map.Center.z + map.Size.z / 5;
+                        for (int car = 0; car < 6; car++)
+                        {
+                            IntVec3 c = new IntVec3(Mathf.RoundToInt(head - car * 3f), 0, z);
+                            if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, car == 0 ? 2f : 1.2f);
+                        }
+                    }
                 }
                 if (place == "FireStation" && now % 900 < 30)
                 {
