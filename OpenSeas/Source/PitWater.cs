@@ -1,0 +1,299 @@
+// THE WATER OVER EVERY LAYER: what makes a layer look like the bottom of the sea, on every layer alike.
+//  - a blue-green tint over everything, deeper and darker the deeper the layer;
+//  - rippling light (caustics) playing over the floor, two nets drifting different ways, fading with depth;
+//  - slow shafts of light leaning down from far above, swaying, gone past the fifth layer;
+//  - bubbles: a fine rise everywhere, steady columns from cracks in the floor, and a puff from every colonist and
+//    creature breathing out now and then;
+//  - marine snow: pale specks sinking slowly through it all;
+//  - no rain or snow down here: the weather is kept clear (fog is let be).
+// Everything is drawn each frame within the camera's view, painted in code, and moves with the game's speed (still
+// when paused). C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitWater : MapComponent
+    {
+        int depth = -1;
+        bool layer;
+
+        class Bit { public Vector3 at; public float size, life, max, phase, wob, speed; }
+        readonly List<Bit> bubbles = new List<Bit>();
+        readonly List<Bit> snow = new List<Bit>();
+        readonly List<IntVec3> vents = new List<IntVec3>();
+        readonly Dictionary<int, float> nextBreath = new Dictionary<int, float>();
+        float clock, scrollA, scrollB;
+        float[] shaftX;
+
+        public PitWater(Map map) : base(map) { }
+
+        bool IsLayer()
+        {
+            if (depth < 0)
+            {
+                try { depth = CesspitLayers.DepthOf(map); } catch (Exception) { depth = 0; }
+                layer = depth >= 1;
+            }
+            return layer;
+        }
+
+        // ---- no rain or snow under the sea
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 250 != 41 || !IsLayer() || map.weatherManager == null) return;
+            try
+            {
+                WeatherDef w = map.weatherManager.curWeather;
+                if (w != null && (w.rainRate > 0f || w.snowRate > 0f)) map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+            }
+            catch (Exception) { }
+        }
+
+        // ---- paint
+        static Material bubbleMat, dotMat, causticMat, tintMat, shaftMat;
+        static MaterialPropertyBlock block;
+        static Mesh netMesh;
+        static int netTiles;
+        const float NetCell = 9f;
+
+        static Material Mat(Texture2D t)
+        {
+            var m = new Material(ShaderDatabase.Transparent);
+            m.mainTexture = t;
+            return m;
+        }
+
+        static Texture2D Tex(int n, Color32[] px, bool repeat, string name)
+        {
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, true);
+            t.SetPixels32(px);
+            t.wrapMode = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Trilinear;
+            t.name = name;
+            t.Apply(true, false);
+            return t;
+        }
+
+        static void Paint()
+        {
+            if (block != null) return;
+            block = new MaterialPropertyBlock();
+            // a bubble: a bright rim, a faint inside, a glint at the top left
+            int n = 64; var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f, r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = 0f;
+                    if (r < 1f)
+                    {
+                        a = 0.12f + Mathf.Clamp01(1f - Mathf.Abs(r - 0.82f) / 0.16f) * 0.85f;
+                        float gx = dx + 0.38f, gy = dy - 0.38f, g = Mathf.Sqrt(gx * gx + gy * gy);
+                        a = Mathf.Max(a, Mathf.Clamp01(1f - g / 0.2f));
+                        a *= Mathf.Clamp01((1f - r) / 0.06f);
+                    }
+                    px[y * n + x] = new Color(0.85f, 0.97f, 1f, a);
+                }
+            bubbleMat = Mat(Tex(n, px, false, "OS_PitBubble"));
+            // a soft dot, for marine snow
+            n = 32; px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f, r = Mathf.Sqrt(dx * dx + dy * dy);
+                    px[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(1f - r) * Mathf.Clamp01(1f - r));
+                }
+            dotMat = Mat(Tex(n, px, false, "OS_PitSnow"));
+            // the caustic net: the edges between cells of a wrapping Worley pattern
+            n = 128; px = new Color32[n * n];
+            var pts = new Vector2[14];
+            for (int i = 0; i < pts.Length; i++) pts[i] = new Vector2(Rand.Value, Rand.Value);
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    Vector2 q = new Vector2((x + 0.5f) / n, (y + 0.5f) / n);
+                    float f1 = 9f, f2 = 9f;
+                    for (int i = 0; i < pts.Length; i++)
+                    {
+                        float dx = Mathf.Abs(q.x - pts[i].x), dy = Mathf.Abs(q.y - pts[i].y);
+                        dx = Mathf.Min(dx, 1f - dx); dy = Mathf.Min(dy, 1f - dy);
+                        float d = Mathf.Sqrt(dx * dx + dy * dy);
+                        if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;
+                    }
+                    float line = Mathf.Clamp01(1f - (f2 - f1) / 0.07f);
+                    px[y * n + x] = new Color(0.75f, 0.95f, 1f, line * line);
+                }
+            causticMat = Mat(Tex(n, px, true, "OS_PitCaustics"));
+            // plain white, tinted when drawn
+            n = 4; px = new Color32[n * n];
+            for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, 255);
+            tintMat = Mat(Tex(n, px, false, "OS_PitTint"));
+            // a shaft of light: bright down its middle, soft at its sides and ends
+            n = 64; px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n;
+                    float a = Mathf.Clamp01(1f - Mathf.Abs(u)) * Mathf.Clamp01(1f - Mathf.Abs(u));
+                    a *= Mathf.Clamp01(v / 0.25f) * Mathf.Clamp01((1f - v) / 0.35f);
+                    px[y * n + x] = new Color(0.85f, 1f, 0.95f, a);
+                }
+            shaftMat = Mat(Tex(n, px, false, "OS_PitShaft"));
+        }
+
+        // one quad tiled many times by its UVs, for the caustic nets
+        static Mesh Net(int tiles)
+        {
+            if (netMesh != null && netTiles >= tiles) return netMesh;
+            netTiles = tiles;
+            netMesh = new Mesh();
+            netMesh.name = "OS_PitCausticNet";
+            netMesh.vertices = new Vector3[] { new Vector3(0f, 0f, 0f), new Vector3(0f, 0f, 1f), new Vector3(1f, 0f, 1f), new Vector3(1f, 0f, 0f) };
+            netMesh.uv = new Vector2[] { new Vector2(0f, 0f), new Vector2(0f, tiles), new Vector2(tiles, tiles), new Vector2(tiles, 0f) };
+            netMesh.triangles = new int[] { 0, 1, 2, 0, 2, 3 };
+            netMesh.RecalculateNormals();
+            netMesh.RecalculateBounds();
+            return netMesh;
+        }
+
+        void Draw(Material m, Vector3 at, float sx, float sz, float angle, Color c)
+        {
+            block.SetColor(ShaderPropertyIDs.Color, c);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(sx, 1f, sz)), m, 0, null, 0, block);
+        }
+
+        // ---- each frame
+        public override void MapComponentUpdate()
+        {
+            if (Find.CurrentMap != map || !IsLayer()) return;
+            try { Frame(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the water over the layers: " + e, 81224201); }
+        }
+
+        void Frame()
+        {
+            Paint();
+            float dt = Mathf.Min(Time.deltaTime, 0.1f) * Find.TickManager.TickRateMultiplier;
+            if (Find.TickManager.Paused) dt = 0f;
+            clock += dt;
+            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2).ClipInsideMap(map);
+            float deep = Mathf.Clamp01((depth - 1) / 8f);          // 0 on the first layer, 1 at the ninth and past
+
+            // the tint over everything
+            Vector3 mid = map.Center.ToVector3Shifted();
+            mid.y = AltitudeLayer.Weather.AltitudeFor() + 0.1f;
+            Draw(tintMat, mid, map.Size.x + 20f, map.Size.z + 20f, 0f, new Color(0.04f, 0.22f, 0.32f, Mathf.Lerp(0.13f, 0.32f, deep)));
+
+            // the light rippling on the floor
+            float light = Mathf.Lerp(0.30f, 0.07f, deep);
+            int tiles = Mathf.CeilToInt(Mathf.Max(map.Size.x, map.Size.z) / NetCell) + 4;
+            Mesh net = Net(tiles);
+            scrollA = (scrollA + dt * 0.35f) % NetCell;
+            scrollB = (scrollB + dt * 0.22f) % NetCell;
+            float y = AltitudeLayer.Floor.AltitudeFor() + 0.04f, size = netTiles * NetCell;
+            block.SetColor(ShaderPropertyIDs.Color, new Color(1f, 1f, 1f, light));
+            Graphics.DrawMesh(net, Matrix4x4.TRS(new Vector3(scrollA - 2f * NetCell, y, scrollA * 0.6f - 2f * NetCell), Quaternion.identity, new Vector3(size, 1f, size)), causticMat, 0, null, 0, block);
+            block.SetColor(ShaderPropertyIDs.Color, new Color(1f, 1f, 1f, light * 0.7f));
+            Graphics.DrawMesh(net, Matrix4x4.TRS(new Vector3(-scrollB - NetCell * 1.5f, y + 0.01f, scrollB * 0.9f - 2.3f * NetCell), Quaternion.identity, new Vector3(size * 1.37f, 1f, size * 1.37f)), causticMat, 0, null, 0, block);
+
+            // shafts of light from far above
+            if (depth <= 5)
+            {
+                if (shaftX == null) { shaftX = new float[7]; for (int i = 0; i < shaftX.Length; i++) shaftX[i] = Rand.Range(0f, map.Size.x); }
+                float sa = Mathf.Lerp(0.16f, 0.05f, (depth - 1) / 4f);
+                for (int i = 0; i < shaftX.Length; i++)
+                {
+                    float x = (shaftX[i] + clock * 0.4f) % (map.Size.x + 30f) - 15f;
+                    float z = map.Size.z * (0.15f + 0.7f * ((i * 0.37f) % 1f));
+                    Vector3 at = new Vector3(x, AltitudeLayer.Weather.AltitudeFor() + 0.05f + i * 0.001f, z);
+                    if (!view.ExpandedBy(25).Contains(at.ToIntVec3())) continue;
+                    float pulse = 0.6f + 0.4f * Mathf.Sin(clock * 0.3f + i * 1.7f);
+                    Draw(shaftMat, at, 4f + (i % 3) * 2f, 46f, 18f + 4f * Mathf.Sin(clock * 0.15f + i), new Color(1f, 1f, 1f, sa * pulse));
+                }
+            }
+
+            if (dt > 0f) Step(dt, view);
+            float by = AltitudeLayer.MoteOverhead.AltitudeFor();
+            for (int i = 0; i < bubbles.Count; i++)
+            {
+                Bit b = bubbles[i];
+                float f = b.life / b.max, a = Mathf.Clamp01(f / 0.15f) * Mathf.Clamp01((1f - f) / 0.2f) * 0.8f;
+                b.at.y = by;
+                Draw(bubbleMat, b.at, b.size, b.size, 0f, new Color(1f, 1f, 1f, a));
+            }
+            float sy = AltitudeLayer.Weather.AltitudeFor() + 0.02f;
+            for (int i = 0; i < snow.Count; i++)
+            {
+                Bit s = snow[i];
+                s.at.y = sy;
+                Draw(dotMat, s.at, s.size, s.size, 0f, new Color(0.85f, 0.95f, 0.9f, s.wob));
+            }
+        }
+
+        void Bubble(Vector3 at, float size, float life)
+        {
+            if (bubbles.Count >= 260) return;
+            bubbles.Add(new Bit { at = at, size = size, life = 0f, max = life, phase = Rand.Range(0f, 6.28f), wob = Rand.Range(0.2f, 0.6f), speed = Rand.Range(0.9f, 1.6f) / Mathf.Max(0.35f, size * 2.2f) * 0.5f + 0.6f });
+        }
+
+        void Step(float dt, CellRect view)
+        {
+            // where the columns rise from: cracks in the floor, picked once
+            if (vents.Count == 0)
+                for (int i = 0; i < 40 && vents.Count < 14; i++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (c.Standable(map)) vents.Add(c);
+                }
+            // the fine rise everywhere in view
+            float fine = view.Area / 400f * dt;
+            while (fine > 0f) { if (Rand.Value < fine) Bubble(new Vector3(Rand.Range(view.minX, view.maxX + 1f), 0f, Rand.Range(view.minZ, view.maxZ + 1f)), Rand.Range(0.08f, 0.2f), Rand.Range(1.5f, 3.5f)); fine -= 1f; }
+            // the columns
+            for (int i = 0; i < vents.Count; i++)
+                if (view.Contains(vents[i]) && Rand.Value < dt * 5f)
+                    Bubble(vents[i].ToVector3Shifted() + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 0f), Rand.Range(0.1f, 0.32f), Rand.Range(2.5f, 4.5f));
+            // breath
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p.Dead || !view.Contains(p.Position)) continue;
+                float due;
+                if (!nextBreath.TryGetValue(p.thingIDNumber, out due)) { nextBreath[p.thingIDNumber] = clock + Rand.Range(0.5f, 4f); continue; }
+                if (clock < due) continue;
+                nextBreath[p.thingIDNumber] = clock + Rand.Range(2.5f, 5.5f);
+                Vector3 head = p.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.35f);
+                int k = Rand.Range(3, 7);
+                for (int q = 0; q < k; q++) Bubble(head + new Vector3(Rand.Range(-0.12f, 0.12f), 0f, q * 0.12f), Rand.Range(0.07f, 0.17f), Rand.Range(1.2f, 2.4f));
+            }
+            if (nextBreath.Count > 600) nextBreath.Clear();
+            // rise, wobble, burst
+            for (int i = bubbles.Count - 1; i >= 0; i--)
+            {
+                Bit b = bubbles[i];
+                b.life += dt;
+                if (b.life >= b.max) { bubbles.RemoveAt(i); continue; }
+                b.at.z += b.speed * dt;
+                b.at.x += Mathf.Sin(clock * 4f + b.phase) * b.wob * dt;
+                b.size *= 1f + 0.06f * dt;
+            }
+            // marine snow: kept at about one speck to every fifteen cells of the view, sinking and drifting
+            int want = Mathf.Min(220, view.Area / 15);
+            while (snow.Count < want)
+                snow.Add(new Bit { at = new Vector3(Rand.Range(view.minX, view.maxX + 1f), 0f, Rand.Range(view.minZ, view.maxZ + 1f)), size = Rand.Range(0.06f, 0.16f), phase = Rand.Range(0f, 6.28f), wob = Rand.Range(0.18f, 0.42f), speed = Rand.Range(0.12f, 0.3f) });
+            if (snow.Count > want + 30) snow.RemoveRange(want, snow.Count - want);
+            for (int i = 0; i < snow.Count; i++)
+            {
+                Bit s = snow[i];
+                s.at.z -= s.speed * dt;
+                s.at.x += Mathf.Sin(clock * 0.7f + s.phase) * 0.15f * dt;
+                if (s.at.z < view.minZ || s.at.x < view.minX - 1 || s.at.x > view.maxX + 1 || s.at.z > view.maxZ + 2)
+                    s.at = new Vector3(Rand.Range(view.minX, view.maxX + 1f), 0f, s.at.z < view.minZ ? view.maxZ + 1f : Rand.Range(view.minZ, view.maxZ + 1f));
+            }
+        }
+    }
+}
