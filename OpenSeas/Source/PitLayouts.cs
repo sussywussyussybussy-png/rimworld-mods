@@ -318,6 +318,35 @@ namespace OpenSeas
                             }
                         }
                     break;
+                case "Cinema":
+                    // round 106: the screen: a long wall across the far end of the hall, a strip of the high floor before it
+                    {
+                        CellRect hall = p.Inset(10);
+                        int zs = hall.maxZ - 3;
+                        for (int x = hall.minX + 6; x <= hall.maxX - 6; x++)
+                        {
+                            IntVec3 w = new IntVec3(x, 0, zs);
+                            p.Clear(w); p.Wall(w);
+                            for (int k = 1; k <= 2; k++) { IntVec3 f = new IntVec3(x, 0, zs - k); p.Clear(f); p.Floor(f, p.hi); }
+                        }
+                    }
+                    break;
+                case "Bandstand":
+                    // round 107: the bandstand round the hole: eight posts on a ring of the high floor
+                    p.Ring(p.MidV, 10f, 0, 0f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.hi); });
+                    for (int k = 0; k < 8; k++) Post(p, (p.MidV + Vector3Utility.FromAngleFlat(k * 45f + 22.5f) * 10f).ToIntVec3());
+                    break;
+                case "Eye":
+                    // round 108: the eye's iris and pupil: a dark disc of the low floor round the hole, a ring of the high
+                    // floor round that, flecked
+                    p.Disc(p.MidV, 16f, delegate(IntVec3 c)
+                    {
+                        if (p.Solid(c)) return;
+                        float d = (p.V(c) - p.MidV).magnitude;
+                        if (d < 11f) p.Floor(c, p.lo);
+                        else if (Chance(0.8f)) p.Floor(c, p.hi);
+                    });
+                    break;
                 case "Garden":
                     // a gazebo off to one side: a round of six posts on a floor of the high floor, a feature inside
                     Vector3 g = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
