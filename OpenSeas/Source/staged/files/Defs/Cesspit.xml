@@ -13201,7 +13201,7 @@
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
-    <defName>OS_PitDish_Pattern_1</defName>
+    <defName>OS_PitDish_Pattern_One</defName>
     <label>imagined dish (first)</label>
     <description>One of the dishes Bank has imagined. This pattern is never kept: it becomes the dish of the creature it is made of.</description>
     <graphicData>
@@ -13218,7 +13218,7 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_DishBase">
-    <defName>OS_PitDish_Pattern_2</defName>
+    <defName>OS_PitDish_Pattern_Two</defName>
     <label>imagined dish (second)</label>
     <description>One of the dishes Bank has imagined. This pattern is never kept: it becomes the dish of the creature it is made of.</description>
     <graphicData>
@@ -13235,7 +13235,7 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_DishBase">
-    <defName>OS_PitDish_Pattern_3</defName>
+    <defName>OS_PitDish_Pattern_Three</defName>
     <label>imagined dish (best)</label>
     <description>One of the dishes Bank has imagined. This pattern is never kept: it becomes the dish of the creature it is made of.</description>
     <graphicData>
@@ -13271,7 +13271,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <OS_PitDish_Pattern_1>1</OS_PitDish_Pattern_1>
+      <OS_PitDish_Pattern_One>1</OS_PitDish_Pattern_One>
     </products>
     <skillRequirements>
       <Cooking>6</Cooking>
@@ -13324,7 +13324,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <OS_PitDish_Pattern_2>1</OS_PitDish_Pattern_2>
+      <OS_PitDish_Pattern_Two>1</OS_PitDish_Pattern_Two>
     </products>
     <skillRequirements>
       <Cooking>9</Cooking>
@@ -13388,7 +13388,7 @@
       </categories>
     </fixedIngredientFilter>
     <products>
-      <OS_PitDish_Pattern_3>1</OS_PitDish_Pattern_3>
+      <OS_PitDish_Pattern_Three>1</OS_PitDish_Pattern_Three>
     </products>
     <skillRequirements>
       <Cooking>12</Cooking>
