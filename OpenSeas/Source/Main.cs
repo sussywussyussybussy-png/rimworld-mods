@@ -83,6 +83,7 @@ namespace OpenSeas
             Specialties.Patch(h, notes);
             try { LiveFish.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] live fish: " + e.Message); }
             try { PitCatch.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] catching fish alive in the cesspit: " + e.Message); }
+            try { PitMusic.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] the cesspit's music: " + e.Message); }
             FishGrade.Patch(h, notes);
             BarProgress.Patch(h, notes);
             Carey.Patch(h, notes);
