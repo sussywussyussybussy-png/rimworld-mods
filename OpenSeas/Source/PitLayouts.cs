@@ -310,7 +310,12 @@ namespace OpenSeas
             p.NoiseFloor(0.05f);
             Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
             foreach (IntVec3 c in p.map.AllCells)
-                if ((float)n.GetValue(c.x, 0, c.z) > open) p.Rock(c);
+            {
+                float v = (float)n.GetValue(c.x, 0, c.z);
+                if (v > open) p.Rock(c);
+                else if (v > open - 0.12f && Chance(0.04f)) p.Rock(c);                  // round 73: stalagmites near the walls
+                else if (v < open - 0.75f) p.Floor(c, p.pool ?? p.lo);                  // round 73: still pools in the widest halls
+            }
             p.Rim(4f);
             foreach (IntVec3 c in p.map.AllCells)
                 if (!p.Solid(c) && Chance(0.004f) && Near(p, c, 1)) p.Slot(c);
@@ -875,6 +880,7 @@ namespace OpenSeas
                 }
                 // the wall between this band and the next
                 for (int x = b.minX; x <= b.maxX; x++) if (Mathf.Abs(x - spineX) > corridor / 2) p.Wall(new IntVec3(x, 0, z0 + band));
+                for (int z = z0 + 2; z < z0 + band - 1; z += 6) { Post(p, new IntVec3(spineX - corridor / 2, 0, z)); Post(p, new IntVec3(spineX + corridor / 2, 0, z)); }      // round 74: pillars down the spine corridor
             }
             p.Rim(4f);
         }

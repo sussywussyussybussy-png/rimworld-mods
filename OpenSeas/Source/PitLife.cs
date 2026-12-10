@@ -548,7 +548,12 @@ namespace OpenSeas
                 if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
                 FishInfo info = FishKinds.OfRace(f.def);
                 if (info == null || info.size >= 0.8f) continue;
-                if (Snug(f.Position)) { Hold(f, 250 * 6); done.Add(f); nextTrip[f] = now + 250 * 6; continue; }       // already tucked in: stay
+                if (Snug(f.Position))       // already tucked in: stay (round 75: and sleep, now and then a Z rising)
+                {
+                    Hold(f, 250 * 6); done.Add(f); nextTrip[f] = now + 250 * 6;
+                    if (Rand.Chance(0.3f) && f.Position.ShouldSpawnMotesAt(map)) FleckMaker.ThrowMetaIcon(f.Position, map, FleckDefOf.SleepZ);
+                    continue;
+                }
                 if (!Rand.Chance(0.4f)) continue;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 8f, false))
                 {
