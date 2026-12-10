@@ -383,7 +383,7 @@ namespace OpenSeas
         // StraightSight if they are on one; 1 for anything else.
         public static float OnTheLine(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;
+            if (d == null || f == null || map == null || PitHunt.FishName(f) != SharkDef) return 1f;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             int dx = Math.Abs(d.Position.x - f.Position.x), dz = Math.Abs(d.Position.z - f.Position.z);

@@ -370,7 +370,7 @@ namespace OpenSeas
             if (waker == null) return;
             mem.sealWoken = true;
             mem.dryerNear.Clear();
-            seal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            seal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_WokeTheSeal");
             MoteMaker.ThrowText(seal.DrawPos, map, "*HRRMPH*", 5f);
             Messages.Message(waker.LabelShort + " has gone too close to the dryer in the drowned launderette and woken the dryer bear, which was asleep in it, warm, and had been asleep for a very long time. It is not pleased. It is coming out.", new LookTargets(seal), MessageTypeDefOf.ThreatBig, false);

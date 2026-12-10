@@ -350,7 +350,7 @@ namespace OpenSeas
             for (int k = 0; k < all.Count; k++)
             {
                 FishPawn f = all[k] as FishPawn;
-                if (f == null || f.Dead || f.Downed || f.Faction != null || f.health == null || f.def.defName == SlipDef) continue;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || f.health == null || PitHunt.FishName(f) == SlipDef) continue;
                 if (f.health.hediffSet.HasHediff(hd)) continue;
                 bool near = false;
                 for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(f.Position, SlipReach)) { near = true; break; }
@@ -358,7 +358,7 @@ namespace OpenSeas
                 try { f.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Cake: " + e, 81224302); } catch { } }
                 MoteMaker.ThrowText(f.DrawPos, map, "*caked in slip*", 3f);
-                if (!mem.slipCaked && f.def.defName == "Fish_Pit_KilnShark")
+                if (!mem.slipCaked && PitHunt.FishName(f) == "Fish_Pit_KilnShark")
                 {
                     mem.slipCaked = true;
                     Messages.Message("The " + f.LabelShort + " came past the slip archerfish in the drowned pottery and they spat slip at it, a jet of it in its face, and the slip dried and caked and cracked, worst of all over its eyes. For a while it will see a diver only half as far.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);

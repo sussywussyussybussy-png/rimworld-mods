@@ -443,7 +443,7 @@ namespace OpenSeas
 
         public static float Priced(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;
+            if (d == null || f == null || map == null || PitHunt.FishName(f) != SharkDef) return 1f;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             float w = Worth(d);

@@ -481,7 +481,7 @@ namespace OpenSeas
         // ---------------------------------------------------------------- the bell goes (round 952)
         public static void BellGoes(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || f.def.defName != AlarmDef) return;
+            if (d == null || f == null || PitHunt.FishName(f) != AlarmDef) return;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);

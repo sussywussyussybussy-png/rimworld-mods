@@ -393,7 +393,7 @@ namespace OpenSeas
         // True if the hunter is the curtain Tasmanian devil and the diver is within CandleReach of a wick candlefish's glow.
         public static bool Candlelit(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || f.def.defName != SharkDef) return false;
+            if (d == null || f == null || map == null || PitHunt.FishName(f) != SharkDef) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             foreach (Pawn c in PitLido.Alive(map, CrabDef)) if (c.Position.InHorDistOf(d.Position, CandleReach)) return true;
@@ -422,7 +422,7 @@ namespace OpenSeas
         // True while a diver has stood still among the figures for StillTicks, against anything but the curtain Tasmanian devil.
         public static bool Still(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || f.def.defName == SharkDef) return false;
+            if (d == null || f == null || map == null || PitHunt.FishName(f) == SharkDef) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             if (d.pather != null && d.pather.Moving) return false;

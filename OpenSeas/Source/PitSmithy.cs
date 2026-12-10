@@ -415,7 +415,7 @@ namespace OpenSeas
 
         public static float Quenched(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || d.health == null || f.def.defName != SharkDef) return 1f;
+            if (d == null || f == null || map == null || d.health == null || PitHunt.FishName(f) != SharkDef) return 1f;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(QuenchedDef);
@@ -460,7 +460,7 @@ namespace OpenSeas
 
         public static float Shod(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || d.health == null || f.def.defName != SharkDef) return 1f;
+            if (d == null || f == null || map == null || d.health == null || PitHunt.FishName(f) != SharkDef) return 1f;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);

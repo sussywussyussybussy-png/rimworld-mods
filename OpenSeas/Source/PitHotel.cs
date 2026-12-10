@@ -254,7 +254,7 @@ namespace OpenSeas
                 return;
             }
             bool hunting = false;
-            try { hunting = shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true); }
+            try { hunting = shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.Complain: " + e, 81224184); }
             if (hunting) Messages.Message(p.LabelShort + " rang the bell on the drowned front desk again, twice, sharply, in the middle of the night, and woke the whole hotel. The do-not-disturb cassowary came round the corner with its red wattles swinging. It is coming for whoever knocked.", new LookTargets(shark), MessageTypeDefOf.ThreatBig, false);
         }

@@ -101,7 +101,7 @@ namespace OpenSeas
             {
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || f.Downed || f.Faction != null || f.InMentalState || !f.Position.InHorDistOf(at, 9f)) continue;
-                if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) n++;
+                if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true)) n++;
             }
             if (n > 0) Messages.Message("The nest's guards have seen " + by.LabelShort + ".", new LookTargets(at, map), MessageTypeDefOf.ThreatBig, false);
         }

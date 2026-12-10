@@ -92,6 +92,7 @@ namespace OpenSeas
             try { ShipFishing.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] ship fishing: " + e.Message); }
             try { CarrierLaunch.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] planes from ships' decks: " + e.Message); }
             try { SeatFire.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] shooting from seats: " + e.Message); }
+            try { Patch_FishBodyDeSpawn.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] big fish bodies: " + e.Message); }
             Log.Message("[Open Seas] " + string.Join("; ", notes.ToArray()) + ".");
         }
 

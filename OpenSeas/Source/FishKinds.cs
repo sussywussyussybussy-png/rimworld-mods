@@ -939,7 +939,8 @@ namespace OpenSeas
             var g = new GraphicData();
             g.texPath = TexFolder + fish.defName;
             g.graphicClass = info.known ? typeof(Graphic_Multi) : typeof(Graphic_FishAnimal);
-            g.drawSize = new Vector2(t.draw, t.draw);
+            float shown = info.known ? FishFill.DrawSize(fish.defName, t.draw) : t.draw;      // the picture's empty canvas allowed for (FishFill)
+            g.drawSize = new Vector2(shown, shown);
             g.shaderType = ShaderTypeDefOf.Cutout;
             ls.bodyGraphicData = g;
             if (pKind.lifeStages[0].dessicatedBodyGraphicData != null)
