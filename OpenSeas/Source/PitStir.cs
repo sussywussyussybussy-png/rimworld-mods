@@ -28,6 +28,7 @@ using Verse;
 //  - Round 31: pale shafts of light fall in the two shallowest layers.
 //  - Round 34: spotlights sweep the stage, ballroom, cinema, fair, lanes and rink.
 //  - Round 36: lightning in the weather station, rain in the drowned sky. Round 38: a huge shadow passes in the leviathan's water.
+//  - Round 39: at the faster game speeds these are looked at less often. Round 40: rainbow sparkle in the glass and prism places.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -106,6 +107,8 @@ namespace OpenSeas
         {
             int now = Find.TickManager.TicksGame;
             if (now % 30 != 13) return;
+            // round 39: at the faster speeds every 30 ticks is many more effects a second: look in less often
+            if (Find.TickManager.CurTimeSpeed >= TimeSpeed.Superfast && now % 90 != 13) return;
             if (pit < 0) { try { depth = CesspitLayers.DepthOf(map); pit = depth >= 1 ? 1 : 0; } catch (Exception) { pit = 0; } }
             if (pit == 0 || Find.CurrentMap != map) return;
             try { Tick(now); }
@@ -281,6 +284,17 @@ namespace OpenSeas
                         }
                 }
             }
+            // round 40: in the glass, the prism and the glass garden the light breaks into colours: little puffs of every
+            // hue, the colour turning slowly with the hour
+            if (place == "Glass" || place == "Prism" || place == "GlassGarden")
+                for (int k = 0; k < 3; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map) || !Rand.Chance(0.6f)) continue;
+                    float hue = ((now / 60f) * 0.01f + c.x * 0.013f + c.z * 0.007f) % 1f;
+                    Color col = Color.HSVToRGB(hue, 0.7f, 1f); col.a = 0.6f;
+                    FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.35f, 0.6f), col);
+                }
             // round 16: will-o'-wisps in the dark places, a few lights that wander slowly about the layer
             if (place == "Graveyard" || place == "Lost" || place == "Hollow" || place == "Dark" || place == "Twilight" || place == "Bone")
             {

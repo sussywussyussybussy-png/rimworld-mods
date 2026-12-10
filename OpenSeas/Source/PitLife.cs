@@ -32,6 +32,7 @@ using Verse.AI;
 // Round 30: by day the hunters lie up against rock and wait. Round 32: tiny fish come close to a diver keeping still.
 // Round 33: a fresh kill sets predators rushing in. Round 35: at night the gentle giants rest.
 // Round 37: a diver arriving down the hole sends up bubbles and scatters the small fry.
+// Round 41: the young keep close behind a grown one of their kind.
 //
 // Not tested in the game. C# 5.
 
@@ -74,6 +75,7 @@ namespace OpenSeas
 
             HashSet<Pawn> reacted = React(now);
             Arrivals(reacted);
+            Young(reacted);
             Scavenge(reacted);
             Court(reacted, now);
             Ride(reacted);
@@ -247,6 +249,35 @@ namespace OpenSeas
             }
             seenPeople.Clear();
             foreach (Pawn p in now) seenPeople.Add(p);
+        }
+
+        // ---- round 41: the young. A creature still in its first life stage keeps close to a grown one of its kind
+        // within 15, following a step or two behind.
+        void Young(HashSet<Pawn> done)
+        {
+            List<FishPawn> grown = new List<FishPawn>(), young = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Faction != null || f.ageTracker == null) continue;
+                if (f.ageTracker.CurLifeStageIndex == 0) { if (!done.Contains(f) && Idle(f)) young.Add(f); }
+                else if (f.ageTracker.CurLifeStageIndex == f.RaceProps.lifeStageAges.Count - 1) grown.Add(f);
+            }
+            foreach (FishPawn y in young)
+            {
+                FishPawn mum = null; float best = 15f;
+                foreach (FishPawn g in grown)
+                {
+                    if (g.def != y.def) continue;
+                    float d = (g.Position - y.Position).LengthHorizontal;
+                    if (d < best) { best = d; mum = g; }
+                }
+                if (mum == null || best < 2.5f) continue;
+                IntVec3 c = mum.Position + GenRadial.RadialPattern[Rand.Range(1, 9)];
+                if (!c.InBounds(map) || !c.Standable(map) || !y.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                Go(y, c);
+                done.Add(y);
+            }
         }
 
         // ---- round 30: lurkers. By day, predators that hunt divers on sight (PitCreatures' hunters) often lie up against
