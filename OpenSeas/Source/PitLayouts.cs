@@ -895,6 +895,13 @@ namespace OpenSeas
             p.Ring(p.MidV, 13f, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.5f, delegate(IntVec3 d) { p.Floor(d, p.lo); }); });
             for (int s = 0; s < (style == 2 ? 8 : 4); s++)
                 p.Line(p.MidV, p.MidV + Vector3Utility.FromAngleFlat(s * (style == 2 ? 45f : 90f)) * p.Reach * 1.5f, walk, delegate(IntVec3 c) { p.Floor(c, p.lo); });
+            // round 49: a pair of columns flanks each walk where it leaves the round walk
+            for (int s = 0; s < (style == 2 ? 8 : 4); s++)
+            {
+                float a = s * (style == 2 ? 45f : 90f);
+                Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(a) * 16.5f, side = Vector3Utility.FromAngleFlat(a + 90f) * (walk * 0.5f + 1.2f);
+                Post(p, (at + side).ToIntVec3()); Post(p, (at - side).ToIntVec3());
+            }
             int bed = style == 3 ? 16 : style == 4 ? 9 : 12;
             for (int z = 8; z + bed < p.H - 8; z += bed + walk)
                 for (int x = 8; x + bed < p.W - 8; x += bed + walk)
@@ -936,7 +943,8 @@ namespace OpenSeas
                     else
                     {
                         // a tank: glass on three sides, open on the fourth
-                        foreach (IntVec3 c in r.EdgeCells) if (c.z != r.minZ || c.x == r.minX || c.x == r.maxX) p.Wall(c);
+                        bool cracked = Chance(0.3f);      // round 49: some tanks have burst, their glass half gone
+                        foreach (IntVec3 c in r.EdgeCells) if ((c.z != r.minZ || c.x == r.minX || c.x == r.maxX) && (!cracked || Chance(0.5f))) p.Wall(c);
                         foreach (IntVec3 c in r.ContractedBy(1)) p.Floor(c, p.lo);
                         p.Slot(new IntVec3(r.CenterCell.x, 0, r.minZ - 2));
                     }
