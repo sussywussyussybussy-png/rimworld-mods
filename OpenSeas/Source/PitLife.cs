@@ -25,6 +25,7 @@ using Verse.AI;
 // Round 10 (Ride): little fish tuck in beside a gentle giant and go where it goes.
 // Round 13 (Shelter): at night the small fry tuck in against rock and stay put till morning.
 // Round 14: at night the predators prowl the layer, far and often.
+// Round 18 (Play): by day, sociable mid-sized creatures chase one another.
 //
 // Not tested in the game. C# 5.
 
@@ -70,6 +71,7 @@ namespace OpenSeas
             Court(reacted, now);
             Ride(reacted);
             Shelter(reacted, now);
+            Play(reacted, now);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
             bool night = Night();
@@ -202,6 +204,47 @@ namespace OpenSeas
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
                 return;
             }
+        }
+
+        // ---- round 18: play. By day, mid-sized creatures that are no predators and go about in company (size 0.8 to
+        // 2, groups of two or more) now and then chase one another: one dashes to where the other is, in a burst of
+        // bubbles, and the other darts off ahead of it.
+        void Play(HashSet<Pawn> done, int now)
+        {
+            if (Night() || !Rand.Chance(0.3f)) return;
+            List<FishPawn> players = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
+                FishInfo info = FishKinds.OfRace(f.def);
+                if (info == null || info.kind == null || info.size < 0.8f || info.size > 2f || info.kind.wildGroupSize.max < 2) continue;
+                players.Add(f);
+            }
+            for (int i = 0; i < players.Count; i++)
+            {
+                FishPawn a = players[i];
+                if (done.Contains(a) || !Rand.Chance(0.15f)) continue;
+                for (int k = 0; k < players.Count; k++)
+                {
+                    FishPawn b = players[k];
+                    if (b == a || b.def != a.def || done.Contains(b) || !a.Position.InHorDistOf(b.Position, 10f) || a.Position.InHorDistOf(b.Position, 2f)) continue;
+                    Vector3 away = (b.Position - a.Position).ToVector3().normalized;
+                    IntVec3 ahead = b.Position + (away * Rand.Range(5f, 9f)).ToIntVec3();
+                    if (!ahead.InBounds(map) || !ahead.Standable(map) || !b.CanReach(ahead, PathEndMode.OnCell, Danger.Some)) break;
+                    Dash(a, b.Position); Dash(b, ahead);
+                    done.Add(a); done.Add(b);
+                    if (a.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(a.DrawPos, map); FleckMaker.ThrowAirPuffUp(b.DrawPos, map); }
+                    break;
+                }
+            }
+        }
+
+        static void Dash(Pawn p, IntVec3 c)
+        {
+            Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
+            j.locomotionUrgency = LocomotionUrgency.Sprint;
+            p.jobs.StartJob(j, JobCondition.InterruptForced);
         }
 
         // ---- round 13: night shelter. From 10 at night to 5 in the morning (the game's clock, as on the surface), small
