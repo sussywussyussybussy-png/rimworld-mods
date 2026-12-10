@@ -20,6 +20,7 @@ using Verse;
 //  - Round 16: will-o'-wisps wander the dark places.
 //  - Round 17: marine snow sinks slowly through the water from layer 3 down.
 //  - Round 19: bells, notes and drops send rings of light spreading out (bell field, bandstand, bath).
+//  - Round 21: ember cracks glow and spit sparks; sulphur flats breathe yellow fumes.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -294,6 +295,21 @@ namespace OpenSeas
                     d.velocitySpeed = Rand.Range(0.8f, 1.6f);
                     map.flecks.CreateFleck(d);
                 }
+            }
+            // round 21: hot ground. Ember cracks glow and spit sparks; sulphur flats breathe yellow fumes
+            for (int k = 0; k < 8; k++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                TerrainDef t = c.GetTerrain(map);
+                if (t == null) continue;
+                if (t.defName == "OS_PitEmberCrack")
+                {
+                    FleckMaker.ThrowFireGlow(c.ToVector3Shifted(), map, Rand.Range(0.5f, 0.9f));
+                    if (Rand.Chance(0.3f)) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+                }
+                else if (t.defName == "OS_PitSulphur" && Rand.Chance(0.4f))
+                    FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(1f, 1.8f), new Color(0.85f, 0.8f, 0.25f, 0.45f));
             }
             // round 17: marine snow. From layer 3 down, pale flecks sink slowly through the water, more the deeper it is
             if (depth >= 3)
