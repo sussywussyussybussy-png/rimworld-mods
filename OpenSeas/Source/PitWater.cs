@@ -299,7 +299,11 @@ namespace OpenSeas
             {
                 Pawn p = all[i];
                 if (p.Dead || !view.Contains(p.Position)) continue;
-                if (p.pather != null && p.pather.Moving && movers.Count < 40) movers.Add(p.DrawPos);
+                if (p.pather != null && p.pather.Moving && movers.Count < 40)
+                {
+                    movers.Add(p.DrawPos);
+                    if (Rand.Value < dt * 2.5f) Bubble(p.DrawPos + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(-0.1f, 0.2f)), Rand.Range(0.06f, 0.12f), Rand.Range(0.8f, 1.6f));     // a swimmer's wake
+                }
                 float due;
                 if (!nextBreath.TryGetValue(p.thingIDNumber, out due)) { nextBreath[p.thingIDNumber] = clock + Rand.Range(0.5f, 4f); continue; }
                 if (clock < due) continue;
