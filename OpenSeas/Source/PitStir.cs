@@ -12,6 +12,8 @@ using Verse;
 //    (wrecks, clams, bells, bones, cradles) lets go a thread of bubbles now and then.
 //  - Bubbles come up off the floor here and there, more of them deeper down.
 //  - From layer 5 down, the creatures on screen glow faintly now and then (round 4).
+//  - Each place has its own air (round 7): steam where it is hot, glints where it is starry, murk in the dead places,
+//    rime where it is cold, floating dust in the busy ones.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -21,7 +23,35 @@ namespace OpenSeas
     {
         enum Stir { Bubbles, Steam, Sparks, Glow }
 
-        int pit = -1, depth;
+        int pit = -1, depth, air = -1;
+
+        // round 7: what hangs in the water of each place. 1 steam, 2 glints, 3 murk, 4 rime, 5 dust; 0 nothing more
+        static int Air(string key)
+        {
+            switch (key)
+            {
+                case "Vents": case "Lava": case "Sulphur": case "Tar": case "Bath": case "Kitchen": case "Bakery": case "Smithy":
+                case "Launderette": case "Brewery": case "Pottery": case "Dairy": case "Lido": case "Hotel":
+                    return 1;
+                case "Starfall": case "Stars": case "Planetarium": case "Aurora": case "Prism": case "Pearl": case "Wishes": case "Glass":
+                case "GlassGarden": case "Mirror": case "Ballroom": case "Cinema": case "Eye": case "Lighthouse":
+                    return 2;
+                case "Graveyard": case "Bone": case "Lost": case "Dark": case "Hollow": case "Maw": case "Fossil": case "WhaleFall":
+                case "Leviathan": case "Unbottom": case "Kraken": case "Waxworks": case "Underside":
+                    return 3;
+                case "Ice": case "Brinicle": case "Salt": case "Rink": case "BrineLake": case "Weather":
+                    return 4;
+                case "Mill": case "Printworks": case "Ropewalk": case "Tailor": case "Loft": case "Store": case "Garage": case "Boatyard":
+                case "Library": case "School": case "Barber": case "Apiary": case "Exchange": case "Pawnshop": case "Post":
+                    return 5;
+            }
+            return 0;
+        }
+
+        string SafeKey()
+        {
+            try { return GenStep_CesspitLayer.LayoutKey(map); } catch (Exception) { return null; }
+        }
         readonly List<Thing> features = new List<Thing>();
         readonly List<Stir> kinds = new List<Stir>();
         int listedAt = -99999;
@@ -90,6 +120,23 @@ namespace OpenSeas
                     FishInfo info = FishKinds.OfRace(f.def);
                     float size = info == null ? 0.5f : info.size;
                     if (Rand.Chance(0.03f + 0.02f * Mathf.Min(size, 3f))) FleckMaker.ThrowLightningGlow(f.DrawPos, map, Mathf.Clamp(size * 0.8f, 0.4f, 2f));
+                }
+            // the place's own air (round 7)
+            if (air < 0) air = Air(SafeKey());
+            if (air > 0)
+                for (int k = 0; k < 2; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map) || c.GetEdifice(map) != null || !Rand.Chance(0.6f)) continue;
+                    Vector3 v = c.ToVector3Shifted();
+                    switch (air)
+                    {
+                        case 1: FleckMaker.ThrowSmoke(v, map, Rand.Range(1.2f, 2.2f)); break;                       // hot: steam off the floor
+                        case 2: FleckMaker.ThrowLightningGlow(v, map, Rand.Range(0.3f, 0.6f)); break;              // starry: glints
+                        case 3: FleckMaker.ThrowDustPuffThick(v, map, Rand.Range(1.5f, 2.6f), new Color(0.2f, 0.22f, 0.2f, 0.5f)); break;   // dead places: murk
+                        case 4: FleckMaker.ThrowDustPuffThick(v, map, Rand.Range(0.6f, 1.1f), new Color(0.9f, 0.95f, 1f, 0.6f)); break;     // cold: drifting rime
+                        case 5: FleckMaker.ThrowDustPuffThick(v, map, Rand.Range(0.8f, 1.4f), new Color(1f, 0.85f, 0.5f, 0.5f)); break;     // warm and busy: floating dust and flour
+                    }
                 }
             // a current carries motes across the screen (round 5)
             if (PitLife.HasCurrent(map))
