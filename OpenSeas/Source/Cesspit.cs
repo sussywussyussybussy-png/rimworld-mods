@@ -250,6 +250,31 @@ namespace OpenSeas
             t.PostLoad();
         }
 
+        // The crystal water's own faint light (the user, 10 Dec: "the shallowest crystal water to give off a very small
+        // light value, so that it looks darker and darker inward towards the centre"): unseen glowers on a loose grid,
+        // OS_CrystalGlow over the shallows and the dimmer OS_CrystalGlowDim over the deeper band, none over the depths.
+        // Laid once, after Deepen; they are saved with the map.
+        public static void Light(Map map)
+        {
+            ThingDef bright = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CrystalGlow"), dim = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CrystalGlowDim");
+            if (map == null || bright == null || dim == null) return;
+            if (map.listerThings.ThingsOfDef(bright).Count > 0 || map.listerThings.ThingsOfDef(dim).Count > 0) return;
+            TerrainDef shallow = DefDatabase<TerrainDef>.GetNamedSilentFail(WaterDef), mid = DefDatabase<TerrainDef>.GetNamedSilentFail(MidDef);
+            int n = 0;
+            for (int x = 4; x < map.Size.x; x += 9)
+                for (int z = 4; z < map.Size.z; z += 9)
+                {
+                    IntVec3 c = new IntVec3(x + ((z / 9) % 2) * 4, 0, z);       // staggered rows, so there is no plain grid of light
+                    if (!c.InBounds(map)) continue;
+                    TerrainDef t = map.terrainGrid.TerrainAt(c);
+                    ThingDef d = t == shallow ? bright : t == mid ? dim : null;
+                    if (d == null) continue;
+                    GenSpawn.Spawn(ThingMaker.MakeThing(d), c, map);
+                    n++;
+                }
+            Log.Message("[Open Seas] the cesspit: its crystal water gives off a faint light from " + n + " points, darkening toward the whirlpool.");
+        }
+
         // The crystal water deepening toward the whirlpool: three bands with ragged edges, the deepest over the
         // whirlpool itself. Only shallow crystal water is touched (sand, bridges and anything built stay as they are).
         // Laid when the map is made, and on a map made before this (CesspitWhirl.FinalizeInit) once.

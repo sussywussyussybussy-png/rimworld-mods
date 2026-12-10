@@ -118,6 +118,7 @@ namespace OpenSeas
         {
             base.FinalizeInit();
             if (Cesspit.IsSurface(map)) try { Cesspit.Deepen(map); } catch (Exception e) { Log.Error("[Open Seas] the cesspit, deepening its water: " + e); }
+            if (Cesspit.IsSurface(map)) try { Cesspit.Light(map); } catch (Exception e) { Log.Error("[Open Seas] the cesspit, its water's light: " + e); }
         }
 
         public override void MapComponentUpdate()

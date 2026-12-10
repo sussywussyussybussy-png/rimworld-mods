@@ -4,6 +4,37 @@
      shallow ocean water (Cesspit.Implied_Pre), so it is not written here. -->
 <Defs>
 
+  <!-- ============================================================ the crystal water's own faint light (Cesspit.Light):
+       unseen points of it over the shallows, dimmer over the deeper band, none over the depths, so the water darkens
+       toward the whirlpool -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_CrystalGlow</defName>
+    <label>crystal water's light</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7.5</glowRadius>
+        <glowColor>(70,118,108,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_CrystalGlowDim</defName>
+    <label>crystal water's light</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(38,68,66,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- ============================================================ on the world map -->
   <WorldObjectDef>
     <defName>OS_Cesspit</defName>
