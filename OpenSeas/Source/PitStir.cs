@@ -34,6 +34,8 @@ using Verse;
 //  - Rounds 82-84: airs for the amber, kelp, reef, chemist, fire station, hospital and nursery.
 //  - Rounds 85-87: confetti in the toyshop, lamplight in the parlour, spores off the sponges, glints in the aquarium,
 //    camera flashes in the studio, and a lit train running across the station.
+//  - Rounds 88-90: the town hall's bell rings the hour, lit windows by night in the city, a chandelier in the hall, a
+//    ripple of light across the curtains.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -420,6 +422,47 @@ namespace OpenSeas
                             IntVec3 c = new IntVec3(Mathf.RoundToInt(head - car * 3f), 0, z);
                             if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, car == 0 ? 2f : 1.2f);
                         }
+                    }
+                }
+                // round 88: the town hall's bell strikes the hour: rings of light go out from the middle
+                if (place == "TownHall" && now % GenDate.TicksPerHour < 30)
+                    for (float r = 5f; r <= 17f; r += 6f)
+                        for (int a = 0; a < 360; a += 30)
+                        {
+                            Vector3 v = map.Center.ToVector3Shifted() + Vector3Utility.FromAngleFlat(a + r * 7f) * r;
+                            if (view.Contains(v.ToIntVec3()) && v.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(v, map, 0.9f);
+                        }
+                // round 89: by night in the drowned city and the town hall's square a few windows are lit: warm points
+                // beside the walls
+                if ((place == "City" || place == "TownHall") && PitLife.Night(map))
+                    for (int k = 0; k < 4; k++)
+                    {
+                        IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                        if (!c.InBounds(map) || !c.Standable(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                        for (int d = 0; d < 4; d++)
+                        {
+                            IntVec3 o = c + GenAdj.CardinalDirections[d];
+                            Building b = o.InBounds(map) ? o.GetEdifice(map) : null;
+                            if (b == null || b.def != ThingDefOf.Wall) continue;
+                            FleckMaker.ThrowDustPuffThick((c.ToVector3Shifted() + o.ToVector3Shifted()) * 0.5f, map, 0.5f, new Color(1f, 0.8f, 0.4f, 0.6f));
+                            break;
+                        }
+                    }
+                // round 90: a chandelier hangs over the middle of the great hall, its lights flickering; a curtain of
+                // light ripples slowly across the curtains
+                if (place == "Hall")
+                    for (int k = 0; k < 6; k++)
+                    {
+                        Vector3 v = map.Center.ToVector3Shifted() + Vector3Utility.FromAngleFlat(k * 60f + now * 0.2f) * 2.5f;
+                        if (Rand.Chance(0.7f) && view.Contains(v.ToIntVec3()) && v.ShouldSpawnMotesAt(map)) FleckMaker.ThrowLightningGlow(v, map, Rand.Range(0.5f, 0.8f));
+                    }
+                if (place == "Curtain")
+                {
+                    int x = Mathf.RoundToInt((now * 0.04f) % (map.Size.x + 20f)) - 10;
+                    for (int z = view.minZ; z <= view.maxZ; z += 3)
+                    {
+                        IntVec3 c = new IntVec3(x + Mathf.RoundToInt(Mathf.Sin(z * 0.15f + now * 0.004f) * 3f), 0, z);
+                        if (view.Contains(c) && c.InBounds(map) && c.ShouldSpawnMotesAt(map) && Rand.Chance(0.6f)) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, 0.9f);
                     }
                 }
                 if (place == "FireStation" && now % 900 < 30)
