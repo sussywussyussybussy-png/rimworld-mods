@@ -28,6 +28,40 @@ namespace OpenSeas
             return t;
         }
 
+        // ---- the second motif, laid out the place's own way: the same kind of thing (bubbles, motes, flakes...) but
+        // stamped with the place's own seed, number and sizes, so no two places' second patterns are the same
+        static readonly Dictionary<string, Texture2D> variants = new Dictionary<string, Texture2D>();
+
+        static Texture2D Variant(string key, PitMotif kind)
+        {
+            if (key == null) return null;
+            string id = key + "/" + (int)kind;
+            Texture2D t;
+            if (variants.TryGetValue(id, out t)) return t;
+            int h = 23;
+            for (int i = 0; i < key.Length; i++) h = h * 37 + key[i];
+            System.Random r = new System.Random(h);
+            float n = 0.6f + (float)r.NextDouble(), s = 0.7f + (float)r.NextDouble() * 0.7f;
+            int seed = r.Next(1, 100000);
+            try
+            {
+                switch (kind)
+                {
+                    case PitMotif.Bubbles: t = Stamped(seed, Mathf.RoundToInt(14 * n), 3f * s, 10f * s, Bubble); break;
+                    case PitMotif.Motes: t = Stamped(seed, Mathf.RoundToInt(40 * n), 1.5f * s, 4f * s, Mote); break;
+                    case PitMotif.Specks: t = Stamped(seed, Mathf.RoundToInt(130 * n), 0.8f * s, 1.7f * s, Speck); break;
+                    case PitMotif.Sparkle: t = Stamped(seed, Mathf.RoundToInt(16 * n), 6f * s, 13f * s, Star); break;
+                    case PitMotif.Ripples: t = Stamped(seed, Mathf.Max(3, Mathf.RoundToInt(6 * n)), 18f * s, 40f * s, Rings); break;
+                    case PitMotif.Streaks: t = Stamped(seed, Mathf.RoundToInt(28 * n), 12f * s, 32f * s, Streak); break;
+                    case PitMotif.Flakes: t = Stamped(seed, Mathf.RoundToInt(18 * n), 5f * s, 12f * s, Flake); break;
+                    default: t = null; break;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a place's second overlay (" + key + "): " + e, 81224302); t = null; }
+            variants[id] = t;
+            return t;
+        }
+
         static Texture2D MakeOwn(string key)
         {
             switch (key)

@@ -287,6 +287,8 @@ namespace OpenSeas
             f.vigMat.color = f.vig;
             f.aMat = MotifMat(f.a, f.aCol);
             f.bMat = MotifMat(f.b, f.bCol);
+            Texture2D vb = Variant(f.key, f.b);
+            if (vb != null) f.bMat.mainTexture = vb;
             // the place's own pattern takes the first motif's place (PitFilterGlyphs.cs)
             Texture2D o = Own(f.key);
             if (o != null)
