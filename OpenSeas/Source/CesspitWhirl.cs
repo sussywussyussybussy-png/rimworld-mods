@@ -6,6 +6,8 @@ using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
+using System.Collections.Generic;
 
 namespace OpenSeas
 {
@@ -133,7 +135,30 @@ namespace OpenSeas
 
         public override void MapComponentTick()
         {
-            if (!Cesspit.IsSurface(map) || Find.CurrentMap != map || Find.TickManager.TicksGame % 25 != 0) return;
+            if (!Cesspit.IsSurface(map)) return;
+            // fish near the whirlpool are caught in it: now and then an idle one is carried on round, against the clock
+            if (Find.TickManager.TicksGame % 300 == 17)
+                try
+                {
+                    Vector3 mid = Center(map).ToVector3Shifted();
+                    IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+                    for (int i = 0; i < all.Count; i++)
+                    {
+                        FishPawn f = all[i] as FishPawn;
+                        if (f == null || f.Dead || f.Faction != null || !f.Position.InHorDistOf(Center(map), Radius + 8f) || !PitLife.Idle(f) || !Rand.Chance(0.6f)) continue;
+                        FishInfo info = FishKinds.OfRace(f.def);
+                        if (info != null && info.size >= 2f) continue;          // the big ones swim against it
+                        Vector3 off = f.DrawPos - mid;
+                        float dist = Mathf.Clamp(off.MagnitudeHorizontal(), Radius - 3f, Radius + 3f);
+                        IntVec3 to = (mid + Vector3Utility.FromAngleFlat(off.AngleFlat() - Rand.Range(35f, 60f)) * dist).ToIntVec3();
+                        if (!to.InBounds(map) || !to.Standable(map) || !CesspitFish.IsCrystal(to, map)) continue;
+                        Job j = JobMaker.MakeJob(JobDefOf.GotoWander, to);
+                        j.locomotionUrgency = LocomotionUrgency.Jog;
+                        f.jobs.StartJob(j, JobCondition.InterruptForced);
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] fish in the whirlpool: " + e, 81224102); }
+            if (Find.CurrentMap != map || Find.TickManager.TicksGame % 25 != 0) return;
             try
             {
                 Vector3 v = Center(map).ToVector3Shifted() + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2f, Radius);
