@@ -4,6 +4,8 @@
 //      glass darts in the shallows, in schools, each with its shadow on the sand below by day and a faint green glow
 //      by night; ribbon-eels in the deeper band, slow and sinuous; and two or three great dim wardens circling the
 //      whirlpool's mouth far down in the depths.
+//    Darts and eels scatter from anyone wading near them, a school all together (a flash of silver by day), then
+//    go back to their own ways.
 //  - THE WATER ITSELF: slow swells running in toward the whirlpool from all round, rings where something rises, sun
 //    glints by day, and light rippling on the sand in scattered patches (never over all of it) in the shallows.
 // With RimWorld: Waves loaded, the fish and the light on the sand are drawn in Waves' underwater render queue
@@ -25,7 +27,7 @@ namespace OpenSeas
         {
             public int kind;            // 0 glass dart, 1 ribbon-eel, 2 warden
             public Vector2 pos, vel, aim, offset, lastGood;
-            public float size, speed, phase, orbit;
+            public float size, speed, phase, orbit, scared;
             public Swimmer leader;
         }
         struct Ring { public Vector2 at; public float born, life, r0, r1, alpha; }
@@ -38,6 +40,7 @@ namespace OpenSeas
         float clock, nextSwell, nextRise;
         TerrainDef shallow, mid, deep;
         float deepR = 20f, midR = 50f;
+        readonly List<Vector2> wading = new List<Vector2>();        // anyone in the water in view, this frame: the fish scatter from them
 
         static Material dartMat, eelMat, wardenMat, ringMat, glintMat, causticMat;
         static MaterialPropertyBlock block;
@@ -63,6 +66,7 @@ namespace OpenSeas
                 Rises(view, dt);
                 Glints(view, day, dt);
                 DrawRings(view);
+                Waders(view);
                 foreach (Swimmer s in fish) Move(s, mouth, dt);
                 foreach (Swimmer s in fish) DrawFish(s, view, day);
             }
@@ -167,6 +171,7 @@ namespace OpenSeas
                 s.pos = p;
                 return;
             }
+            Scatter(s, dt);
             Vector2 aim = s.leader != null ? s.leader.pos + Turn(s.offset, s.leader.vel) : s.aim;
             if (s.leader == null && (aim - s.pos).sqrMagnitude < 1.5f)
             {
@@ -177,6 +182,7 @@ namespace OpenSeas
             Vector2 want = aim - s.pos;
             float spd = s.speed * (s.kind == 0 ? 0.75f + 0.5f * Mathf.PerlinNoise(clock * 0.9f, s.phase) : 1f);
             if (s.leader != null) spd = Mathf.Min(spd * 1.4f, want.magnitude * 2f + 0.3f);
+            if (s.scared > clock) spd *= 2.2f;
             Vector2 desired = want.sqrMagnitude > 0.0001f ? want.normalized * spd : Vector2.zero;
             s.vel = Vector2.Lerp(s.vel, desired, Mathf.Clamp01(dt * (s.kind == 0 ? 3.5f : 1.2f)));
             Vector2 np = s.pos + s.vel * dt;
@@ -189,6 +195,43 @@ namespace OpenSeas
             }
             else s.lastGood = np;
             s.pos = np;
+        }
+
+        void Waders(CellRect view)
+        {
+            wading.Clear();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count && wading.Count < 30; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p is FishPawn || !view.Contains(p.Position) || Band(p.Position) < 0) continue;
+                wading.Add(V(p.DrawPos));
+            }
+        }
+
+        // A dart or an eel near someone in the water darts away from them (a school goes all together, a flash of
+        // silver by day as they turn), and comes back to its own ways once clear.
+        void Scatter(Swimmer s, float dt)
+        {
+            if (s.kind == 2 || wading.Count == 0) return;
+            float reach = s.kind == 0 ? 2.6f : 2f;
+            for (int i = 0; i < wading.Count; i++)
+            {
+                Vector2 away = s.pos - wading[i];
+                float d = away.magnitude;
+                if (d > reach || d < 0.001f) continue;
+                away /= d;
+                s.vel += away * (reach - d) * 9f * dt;
+                if (s.vel.magnitude > s.speed * 2.6f) s.vel = s.vel.normalized * s.speed * 2.6f;
+                if (s.scared < clock) s.scared = clock + 0.7f;
+                Swimmer lead = s.leader ?? s;
+                if (lead.leader == null && lead.scared < clock + 0.5f)
+                {
+                    Vector2 next;
+                    if (RandomNear(lead.pos + away * 7f, 3f, lead.kind, out next)) lead.aim = next;
+                    lead.scared = clock + 0.7f;
+                }
+            }
         }
 
         static Vector2 Turn(Vector2 v, Vector2 heading)
@@ -212,6 +255,8 @@ namespace OpenSeas
                 if (day > 0.25f)       // its shadow on the sand, the sun up
                     Draw(dartMat, new Vector3(s.pos.x + 0.22f, baseY + 0.001f, s.pos.y - 0.3f), q, scale, new Color(0f, 0.06f, 0.05f, 0.22f * day));
                 Draw(dartMat, new Vector3(s.pos.x, baseY + 0.003f, s.pos.y), q, scale, new Color(0.86f, 1f, 0.95f, 0.30f + 0.25f * day));
+                if (s.scared > clock && day > 0.3f)       // turning in a fright: a flash of silver
+                    Draw(glintMat, new Vector3(s.pos.x, baseY + 0.009f, s.pos.y), Quaternion.AngleAxis(s.phase * 30f, Vector3.up), Vector3.one * (s.size * 1.3f), new Color(1f, 1f, 1f, 0.5f * day * (s.scared - clock) / 0.7f));
                 if (day < 0.45f)       // by night a faint green glow
                     Draw(glintMat, new Vector3(s.pos.x, baseY + 0.004f, s.pos.y), Quaternion.identity, Vector3.one * (s.size * 1.6f), new Color(0.5f, 1f, 0.7f, (0.45f - day) * (0.5f + 0.5f * Mathf.Sin(clock * 2f + s.phase))));
             }
