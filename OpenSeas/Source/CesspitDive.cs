@@ -369,7 +369,7 @@ namespace OpenSeas
 
         // Which place this layer is: its generator's suffix (OS_CesspitLayer9_Nursery), or for a layer's first
         // generator the place that is that layer all year or in spring.
-        static string LayoutKey(Map map)
+        public static string LayoutKey(Map map)
         {
             if (!PitBiomes.Forced.NullOrEmpty()) return PitBiomes.Forced;
             string g = map.generatorDef == null ? null : map.generatorDef.defName;

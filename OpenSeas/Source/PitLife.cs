@@ -19,6 +19,7 @@ using Verse.AI;
 //
 // Round 3 (React): they notice the divers: small fish startle, predators circle, giants come to look.
 // Round 4 (Scavenge): a dead creature draws the small fry and the predators round it.
+// Round 5 (Current): where the water runs, creatures travel mostly with the current.
 //
 // Not tested in the game. C# 5.
 
@@ -255,11 +256,37 @@ namespace OpenSeas
             if (Destination(f, far, out dest)) Go(f, dest);
         }
 
+        // ---- round 5: currents. Places where the water runs (the kelp, the reef, the canal, the curtains...) have a
+        // current: a direction for the layer, veering slowly over the day. Creatures travel mostly with it and
+        // PitStir sends drifting motes along it.
+        static readonly HashSet<string> Running = new HashSet<string> { "Kelp", "Reef", "Curtain", "Aurora", "Canal", "Mill",
+            "Twilight", "DrownedSky", "Underside", "Weather", "Leviathan", "Sponges", "Ropewalk", "Lido", "Bath", "Launderette" };
+        static readonly Dictionary<Map, bool> running = new Dictionary<Map, bool>();      // by map, not id: ids repeat across saves
+
+        public static bool HasCurrent(Map map)
+        {
+            bool r;
+            if (running.TryGetValue(map, out r)) return r;
+            string key = null;
+            try { key = GenStep_CesspitLayer.LayoutKey(map); } catch (Exception) { }
+            r = key != null && Running.Contains(key);
+            if (running.Count > 64) running.Clear();
+            running[map] = r;
+            return r;
+        }
+
+        public static float Current(Map map)
+        {
+            return (map.uniqueID * 137 % 360) + Mathf.Sin(Find.TickManager.TicksGame / 9000f) * 35f;
+        }
+
         bool Destination(Pawn p, FloatRange far, out IntVec3 dest)
         {
             for (int t = 0; t < 14; t++)
             {
-                IntVec3 c = p.Position + (Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * far.RandomInRange).ToIntVec3();
+                // in a place with a current, most trips go with it (round 5)
+                float ang = HasCurrent(map) && Rand.Chance(0.7f) ? Current(map) + Rand.Range(-50f, 50f) : Rand.Range(0f, 360f);
+                IntVec3 c = p.Position + (Vector3Utility.FromAngleFlat(ang) * far.RandomInRange).ToIntVec3();
                 if (!c.InBounds(map) || !c.Standable(map) || c.InHorDistOf(map.Center, 4f)) continue;
                 if (!p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
                 dest = c;

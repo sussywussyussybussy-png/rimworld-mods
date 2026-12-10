@@ -91,6 +91,20 @@ namespace OpenSeas
                     float size = info == null ? 0.5f : info.size;
                     if (Rand.Chance(0.03f + 0.02f * Mathf.Min(size, 3f))) FleckMaker.ThrowLightningGlow(f.DrawPos, map, Mathf.Clamp(size * 0.8f, 0.4f, 2f));
                 }
+            // a current carries motes across the screen (round 5)
+            if (PitLife.HasCurrent(map))
+            {
+                Vector3 run = Vector3Utility.FromAngleFlat(PitLife.Current(map));
+                for (int k = 0; k < 3; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map)) continue;
+                    FleckCreationData d = FleckMaker.GetDataStatic(c.ToVector3Shifted(), map, FleckDefOf.AirPuff, Rand.Range(0.4f, 0.8f));
+                    d.velocityAngle = PitLife.Current(map) + Rand.Range(-10f, 10f);
+                    d.velocitySpeed = Rand.Range(0.8f, 1.6f);
+                    map.flecks.CreateFleck(d);
+                }
+            }
             // off the floor: more the deeper it is
             int n = Mathf.Clamp(1 + depth / 3, 1, 5);
             for (int k = 0; k < n; k++)
