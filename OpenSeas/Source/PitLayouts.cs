@@ -627,6 +627,7 @@ namespace OpenSeas
                     p.Disc(ch, p.Reach * 0.2f, delegate(IntVec3 c) { p.Clear(c); p.Floor(c, p.main); });
                     p.Line(p.MidV, ch, 4f, delegate(IntVec3 c) { p.Clear(c); });
                     p.Slot(ch.ToIntVec3());
+                    p.Ring(ch, p.Reach * 0.12f, 2, 3f, delegate(IntVec3 c) { p.Rock(c); });      // round 64: a valve in each chamber
                     for (int v = 0; v < 4; v++) Worm(p, ch, Rand.Range(0f, 360f), 2.5f, Mathf.RoundToInt(p.Reach * 0.6f), path);
                 }
                 for (int i = 0; i < path.Count; i += 15) p.Slot(path[i].ToIntVec3());
@@ -634,6 +635,8 @@ namespace OpenSeas
             else
             {
                 int arms = 8;
+                for (int a = 0; a < arms; a++)      // round 64: pools of ink between the arms
+                    p.Disc(p.MidV + Vector3Utility.FromAngleFlat(a * 360f / arms + 22.5f) * p.Reach * Rand.Range(0.35f, 0.7f), Rand.Range(2f, 4f), delegate(IntVec3 c) { p.Floor(c, p.lo); });
                 for (int a = 0; a < arms; a++)
                 {
                     float heading = a * 360f / arms + Rand.Range(-10f, 10f), curl = Rand.Bool ? 1f : -1f;
@@ -1226,6 +1229,7 @@ namespace OpenSeas
                     for (int s = 0; s < depth; s++) p.Wall(k < 2 ? a + new IntVec3(0, 0, s) : a + new IntVec3(s, 0, 0));
                 }
                 p.Slot(inner.CenterCell);
+                if (inner.Width >= 9 && inner.Height >= 9) Fountain(p, inner.CenterCell);      // round 65: a well in the yard
                 p.Slot(new IntVec3(inner.CenterCell.x, 0, outer.minZ + depth / 2));
                 p.Slot(new IntVec3(inner.CenterCell.x, 0, outer.maxZ - depth / 2));
             }

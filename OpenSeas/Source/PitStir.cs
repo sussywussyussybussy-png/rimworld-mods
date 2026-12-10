@@ -190,6 +190,8 @@ namespace OpenSeas
                 Vector3 back = f.DrawPos - f.Rotation.FacingCell.ToVector3() * Mathf.Min(info.size * 0.5f, 2f);
                 if (back.ShouldSpawnMotesAt(map)) FleckMaker.ThrowAirPuffUp(back + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.3f, 0.3f)), map);
                 if (depth >= 5 && back.ShouldSpawnMotesAt(map) && Rand.Chance(0.5f)) FleckMaker.ThrowLightningGlow(back, map, Mathf.Clamp(info.size * 0.25f, 0.3f, 0.8f));      // round 29: deep down the wake glows
+                if (info.size >= 1.5f && Rand.Chance(0.4f) && back.ShouldSpawnMotesAt(map))      // round 66: the big ones stir the silt as they pass
+                    FleckMaker.ThrowDustPuffThick(back + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, Mathf.Clamp(info.size * 0.5f, 0.8f, 2f), new Color(0.45f, 0.4f, 0.32f, 0.45f));
             }
             // deep down (layer 5 and below) the creatures glow faintly now and then, the bigger ones more often
             if (depth >= 5)
