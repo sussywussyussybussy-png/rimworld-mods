@@ -7,6 +7,8 @@
 //    always in the same places. Now and then one in view rings: it shakes on the wall, and the ringing shows round it.
 //  - CLOCKS ON THE WALLS: in the drowned clockworks many small ones, each going its own wrong speed and some
 //    backwards; in the drowned railway station a few big station clocks, slow, all agreeing with each other.
+//  - SCONCES on the drowned grand hotel's walls: brass lamps with glass shades, glowing warm and flickering, now
+//    and then one guttering almost out and catching again.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,8 +32,9 @@ namespace OpenSeas
         int ringing = -1;
         float ringUntil;
         List<Clock> clocks;
+        List<Vector3> sconces;
 
-        static Material spiralA, spiralB, glowMat, dotMat, crankMat, rotaryMat, ringMat, faceMat, handMat;
+        static Material spiralA, spiralB, glowMat, dotMat, crankMat, rotaryMat, ringMat, faceMat, handMat, sconceMat;
         static MaterialPropertyBlock block;
 
         public PitHoleAndPhones(Map map) : base(map) { }
@@ -49,6 +52,7 @@ namespace OpenSeas
                 CesspitDive cd = CesspitDive.Get;
                 if (cd != null && cd.layer == map && cd.biome == PitExchange.Key) Phones(view, dt);
                 if (cd != null && cd.layer == map && (cd.biome == "Clock" || cd.biome == "Station")) Clocks(view, cd.biome == "Station");
+                if (cd != null && cd.layer == map && cd.biome == "Hotel") Sconces(view);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hole and the exchange's telephones: " + e, 81224640); }
         }
@@ -227,6 +231,70 @@ namespace OpenSeas
             return t;
         }
 
+        // ---- sconces along the drowned grand hotel's walls: brass lamps with glass shades, still lit somehow, glowing
+        //      warm and flickering; now and then one gutters almost out and catches again
+        void Sconces(CellRect view)
+        {
+            if (sconces == null)
+            {
+                sconces = new List<Vector3>();
+                System.Random r = new System.Random(map.uniqueID * 3301 + 59);
+                IntVec3[] sides = { IntVec3.East, IntVec3.West, IntVec3.South };
+                var taken = new List<IntVec3>();
+                foreach (IntVec3 c in map.AllCells)
+                {
+                    Building e = c.GetEdifice(map);
+                    if (e == null || e is CesspitHole || e.def.passability != Traversability.Impassable || e.def.fillPercent < 0.9f) continue;
+                    if (r.NextDouble() > 0.05) continue;
+                    IntVec3 side = sides[r.Next(sides.Length)];
+                    IntVec3 front = c + side;
+                    if (!front.InBounds(map) || !front.Standable(map)) continue;
+                    bool near = false;
+                    foreach (IntVec3 t in taken) if (t.InHorDistOf(c, 6f)) { near = true; break; }
+                    if (near) continue;
+                    taken.Add(c);
+                    sconces.Add(c.ToVector3Shifted() + side.ToVector3() * 0.5f);
+                }
+            }
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+            for (int i = 0; i < sconces.Count; i++)
+            {
+                Vector3 s = sconces[i];
+                if (!view.Contains(s.ToIntVec3())) continue;
+                float flick = 0.8f + 0.2f * Mathf.PerlinNoise(clock * 3.5f, i * 1.7f);
+                float gutter = (clock * 0.05f + i * 0.137f) % 1f;          // once in a while: almost out, then back
+                if (gutter < 0.04f) flick *= 0.25f + 0.75f * Mathf.Abs(Mathf.Sin(gutter * 300f));
+                Draw(glowMat, new Vector3(s.x, y - 0.002f, s.z), 0f, 3.2f * flick, new Color(1f, 0.72f, 0.38f, 0.22f * flick));
+                Draw(sconceMat, new Vector3(s.x, y, s.z), 0f, 0.6f, new Color(1f, 1f, 1f, 0.95f));
+                Draw(glowMat, new Vector3(s.x, y + 0.001f, s.z + 0.08f), 0f, 0.55f * flick, new Color(1f, 0.85f, 0.55f, 0.8f * flick));
+            }
+        }
+
+        // a sconce: a brass back plate and arm holding a frosted glass shade up
+        static Texture2D Sconce(int n)
+        {
+            Texture2D t = New(n);
+            Color[] px = new Color[n * n];
+            Color brass = new Color(0.62f, 0.48f, 0.2f, 1f), dark = new Color(0.2f, 0.15f, 0.07f, 1f), glass = new Color(0.98f, 0.9f, 0.72f, 0.85f);
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                    Color c = new Color(0f, 0f, 0f, 0f);
+                    float plate = Mathf.Abs(u) < 0.16f && v > -0.85f && v < -0.25f ? 1f : 0f;              // the back plate
+                    float arm = Mathf.Abs(u) < 0.06f && v >= -0.3f && v < 0.05f ? 1f : 0f;                 // the arm
+                    float sx = u / 0.42f, sy = (v - 0.35f) / 0.42f;
+                    float shade = sx * sx + sy * sy * (sy < 0f ? 3f : 1f) < 1f ? 1f : 0f;                   // the glass shade, a tulip
+                    if (plate > 0f || arm > 0f) c = Mathf.Abs(u) > 0.11f || v < -0.8f ? dark : brass;
+                    if (shade > 0f) { c = glass; c.r = Mathf.Lerp(glass.r, 1f, Mathf.Clamp01(-sy)); }
+                    if (shade > 0f && sx * sx + sy * sy * (sy < 0f ? 3f : 1f) > 0.8f) c = new Color(0.55f, 0.42f, 0.18f, 1f);
+                    px[y * n + x] = c;
+                }
+            t.SetPixels(px);
+            t.Apply();
+            return t;
+        }
+
         static void Draw(Material m, Vector3 at, float angle, float size, Color col)
         {
             block.SetColor(ShaderPropertyIDs.Color, col);
@@ -244,6 +312,7 @@ namespace OpenSeas
             ringMat = Mat(Ring(64));
             faceMat = Mat(Face(128));
             handMat = Mat(Hand(32));
+            sconceMat = Mat(Sconce(64));
             crankMat = MaterialPool.MatFrom("OpenSeas/Cesspit/WallPhoneCrank", ShaderDatabase.Transparent);
             rotaryMat = MaterialPool.MatFrom("OpenSeas/Cesspit/WallPhoneRotary", ShaderDatabase.Transparent);
         }
