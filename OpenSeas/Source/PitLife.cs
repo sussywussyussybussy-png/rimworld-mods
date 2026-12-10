@@ -27,6 +27,7 @@ using Verse.AI;
 // Round 14: at night the predators prowl the layer, far and often.
 // Round 18 (Play): by day, sociable mid-sized creatures chase one another.
 // Round 20: creatures that are no predators often make for the plants, so the weed beds and gardens teem.
+// Round 25: a shoal setting off flashes silver as it turns.
 //
 // Not tested in the game. C# 5.
 
@@ -407,6 +408,12 @@ namespace OpenSeas
             IntVec3 dest;
             if (!Destination(leader, ShoalTrip, out dest)) return;
             Go(leader, dest);
+            // round 25: a shoal setting off flashes silver, each fish catching the light as it turns
+            if (leader.Position.ShouldSpawnMotesAt(map) && Rand.Chance(0.6f))
+            {
+                FleckMaker.ThrowLightningGlow(leader.DrawPos, map, 0.5f);
+                foreach (FishPawn f in shoal) if (f.Spawned && Rand.Chance(0.7f)) FleckMaker.ThrowLightningGlow(f.DrawPos, map, 0.4f);
+            }
             foreach (FishPawn f in shoal)
             {
                 if (!Idle(f)) continue;

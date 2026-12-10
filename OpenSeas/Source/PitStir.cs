@@ -23,6 +23,7 @@ using Verse;
 //  - Round 21: ember cracks glow and spit sparks; sulphur flats breathe yellow fumes.
 //  - Round 22: star floor, coins, ice and glass glint; aurora silt glows; tar burps; brine and kelp beds bubble.
 //  - Round 23: big creatures on the move leave a wake of bubbles.
+//  - Round 24: the divers breathe out bubbles. Round 26: petals drift in the gardens, pollen in the apiary and greenhouse.
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -133,6 +134,25 @@ namespace OpenSeas
                     default:
                         if (Rand.Chance(0.06f)) Bubbles(at, 2 + Rand.Range(0, 3));
                         break;
+                }
+            }
+            // round 24: the divers breathe. Every person on screen down here lets a few bubbles go now and then
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                if (x.Dead || x.RaceProps == null || !x.RaceProps.Humanlike || !view.Contains(x.Position) || !Rand.Chance(0.2f)) continue;
+                Vector3 head = x.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.35f);
+                if (head.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(head, map); if (Rand.Chance(0.4f)) FleckMaker.ThrowAirPuffUp(head + new Vector3(0.1f, 0f, 0.2f), map); }
+            }
+            // round 26: petals and pollen. Pink petals drift in the gardens and the bloom; pollen in the apiary and the greenhouse
+            if (place == "Garden" || place == "Bloom" || place == "Orchard" || place == "GlassGarden" || place == "Greenhouse" || place == "Apiary" || place == "Bandstand")
+            {
+                bool pollen = place == "Apiary" || place == "Greenhouse";
+                for (int k = 0; k < 3; k++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(view.minX, view.maxX + 1), 0, Rand.Range(view.minZ, view.maxZ + 1));
+                    if (!c.InBounds(map) || !c.ShouldSpawnMotesAt(map) || !Rand.Chance(0.6f)) continue;
+                    FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, pollen ? Rand.Range(0.3f, 0.5f) : Rand.Range(0.4f, 0.7f),
+                        pollen ? new Color(1f, 0.85f, 0.2f, 0.7f) : new Color(1f, 0.6f, 0.75f, 0.75f));
                 }
             }
             // round 23: wakes. A creature of size 1 and up on the move leaves bubbles behind it, more the bigger and faster
