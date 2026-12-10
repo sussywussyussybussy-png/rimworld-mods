@@ -187,10 +187,11 @@ namespace OpenSeas
             SlipAway(now);
             Visitor();
             int have = Count();
-            if (have >= Stock) return;
+            int stock = CesspitLayers.DepthOf(map) >= 1 ? Mathf.RoundToInt(Stock * Mathf.Clamp(map.Area / 10000f, 1f, 3f)) : Stock;      // more water, more life: the layers grew to the surface's size
+            if (have >= stock) return;
             // a fresh map is stocked all at once; after that, a shoal or a pair at a time
             int rounds = have == 0 ? 8 : PitBiomes.ChangingNow() ? 3 : 1;
-            for (int r = 0; r < rounds && have < Stock; r++)
+            for (int r = 0; r < rounds * (stock / Stock) && have < stock; r++)
             {
                 ThingDef fish = CesspitFish.Pick(map);
                 FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
@@ -198,7 +199,7 @@ namespace OpenSeas
                 IntVec3 at;
                 if (!Spot(out at)) return;
                 IntRange g = info.kind.wildGroupSize;
-                int n = Mathf.Clamp(g.max > 0 ? g.RandomInRange : 1, 1, Stock - have);
+                int n = Mathf.Clamp(g.max > 0 ? g.RandomInRange : 1, 1, stock - have);
                 for (int i = 0; i < n; i++)
                 {
                     IntVec3 c = at;

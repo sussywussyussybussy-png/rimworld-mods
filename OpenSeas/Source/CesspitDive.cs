@@ -267,15 +267,28 @@ namespace OpenSeas
             Perlin rim = new Perlin(0.08, 2.0, 0.5, 3, seed ^ 0x55, QualityMode.Medium);
             IntVec3 mid = map.Center;
             int w = map.Size.x, h = map.Size.z;
-            foreach (IntVec3 c in map.AllCells)
+            // the layers are as big as the surface now (the user, 9 Dec): what was counted for 100 x 100 grows with it
+            float grow = Mathf.Clamp(w * h / 10000f, 1f, 4f);
+            // each place's own shape (PitLayouts); the old floor of noise for anything without one
+            PitPlan plan = new PitPlan { map = map, mid = mid, W = w, H = h, main = main, hi = hi, lo = lo, rock = wallRock };
+            plan.pool = poolFloor.NullOrEmpty() ? null : T(poolFloor, null);
+            plan.stuff = DefDatabase<ThingDef>.GetNamedSilentFail("Blocks" + (wallRock == null ? "Granite" : wallRock.defName)) ?? DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
+            string key = LayoutKey(map);
+            bool laid = false;
+            try { laid = key != null && PitLayouts.Lay(plan, key); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout for " + key + ": " + e, 81229121); }
+            if (!laid)
             {
-                float d = (float)drift.GetValue(c.x, 0, c.z);
-                map.terrainGrid.SetTerrain(c, d > high ? hi : d < low ? lo : main);
-                int edge = Mathf.Min(Mathf.Min(c.x, w - 1 - c.x), Mathf.Min(c.z, h - 1 - c.z));
-                if (wallRock != null && edge < wall + (float)rim.GetValue(c.x, 0, c.z) * 4f) GenSpawn.Spawn(wallRock, c, map);
+                foreach (IntVec3 c in map.AllCells)
+                {
+                    float d = (float)drift.GetValue(c.x, 0, c.z);
+                    map.terrainGrid.SetTerrain(c, d > high ? hi : d < low ? lo : main);
+                    int edge = Mathf.Min(Mathf.Min(c.x, w - 1 - c.x), Mathf.Min(c.z, h - 1 - c.z));
+                    if (wallRock != null && edge < wall + (float)rim.GetValue(c.x, 0, c.z) * 4f) GenSpawn.Spawn(wallRock, c, map);
+                }
+                for (int k = 0; k < boulders * grow; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
+                for (int k = 0; k < spires * grow; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
             }
-            for (int k = 0; k < boulders; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
-            for (int k = 0; k < spires; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
             for (int k = 0; k < vents; k++)
             {
                 IntVec3 c0;
@@ -284,19 +297,37 @@ namespace OpenSeas
                     if (c.InBounds(map) && Rand.Chance(0.8f)) map.terrainGrid.SetTerrain(c, crust);
             }
             if (!trench.NullOrEmpty()) Trench(map, T(trench, lo));
-            for (int k = 0; k < pools; k++) Pool(map, T(poolFloor, lo), mid);
-            for (int k = 0; k < ruins; k++) Ruin(map, wallRock, T(ruinFloor, main), mid);
+            for (int k = 0; k < pools * grow; k++) Pool(map, T(poolFloor, lo), mid);
+            if (!laid) for (int k = 0; k < ruins * grow; k++) Ruin(map, wallRock, T(ruinFloor, main), mid);
             ThingDef feat = feature.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(feature);
-            if (ribcage) Ribs(map, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib") ?? feat, mid);
+            if (ribcage && !laid) Ribs(map, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib") ?? feat, mid);
+            int featureCount = features >= 10 ? Mathf.RoundToInt(features * Mathf.Min(grow, 3f)) : features;
+            int placedFeatures = 0;
+            // the shape's own places for them first, a little apart (PitLayouts' slots)
+            if (feat != null && plan.slots.Count > 0)
+            {
+                plan.slots.Shuffle();
+                List<IntVec3> used = new List<IntVec3>();
+                for (int i = 0; i < plan.slots.Count && placedFeatures < featureCount; i++)
+                {
+                    IntVec3 s = plan.slots[i];
+                    bool close = false;
+                    for (int u = 0; u < used.Count; u++) if (used[u].InHorDistOf(s, 3f)) { close = true; break; }
+                    if (close || !Fits(map, feat, s)) continue;
+                    GenSpawn.Spawn(feat, s, map);
+                    used.Add(s);
+                    placedFeatures++;
+                }
+            }
             if (feat != null)
-                for (int k = 0; k < features; )
+                for (int k = placedFeatures; k < featureCount; )
                 {
                     IntVec3 c0;
                     if (!Open(map, mid, out c0)) break;
                     int n = Rand.RangeInclusive(1, Mathf.Max(1, featureCluster));
                     foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 2.5f, true))
                     {
-                        if (n <= 0 || k >= features) break;
+                        if (n <= 0 || k >= featureCount) break;
                         if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || !Rand.Chance(0.45f)) continue;
                         GenSpawn.Spawn(feat, c, map);
                         n--; k++;
@@ -305,7 +336,7 @@ namespace OpenSeas
                 }
             ThingDef grows = plant.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(plant);
             if (grows != null)
-                for (int k = 0; k < plantPatches; k++)
+                for (int k = 0; k < plantPatches * grow; k++)
                 {
                     IntVec3 c0;
                     if (!Open(map, mid, out c0)) continue;
@@ -329,8 +360,42 @@ namespace OpenSeas
                 if (pp != null) pp.Destroy(DestroyMode.Vanish);
                 map.terrainGrid.SetTerrain(c, lo);
             }
+            // nothing shut in: every open part joined to the middle (PitLayouts.Connect)
+            try { PitLayouts.Connect(plan); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout, joining it up: " + e, 81229122); }
             ThingDef hole = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);
             if (hole != null) GenSpawn.Spawn(hole, mid, map);
+        }
+
+        // Which place this layer is: its generator's suffix (OS_CesspitLayer9_Nursery), or for a layer's first
+        // generator the place that is that layer all year or in spring.
+        static string LayoutKey(Map map)
+        {
+            if (!PitBiomes.Forced.NullOrEmpty()) return PitBiomes.Forced;
+            string g = map.generatorDef == null ? null : map.generatorDef.defName;
+            if (g == null || !g.StartsWith("OS_CesspitLayer")) return null;
+            int us = g.IndexOf('_', "OS_CesspitLayer".Length);
+            if (us > 0) return g.Substring(us + 1);
+            int d;
+            if (!int.TryParse(g.Substring("OS_CesspitLayer".Length), out d)) return null;
+            for (int i = 0; i < PitBiomes.All.Count; i++)
+            {
+                PitBiome b = PitBiomes.All[i];
+                if (b.depth == d && b.season <= 0 && !b.Stratum) return b.key;
+            }
+            return null;
+        }
+
+        // A feature fits at c if every cell it covers is open ground.
+        static bool Fits(Map map, ThingDef def, IntVec3 c)
+        {
+            foreach (IntVec3 o in GenAdj.OccupiedRect(c, def.defaultPlacingRot, def.size))
+            {
+                if (!o.InBounds(map) || !o.Standable(map) || o.GetEdifice(map) != null || o.InHorDistOf(map.Center, 7f)) return false;
+                TerrainDef t = o.GetTerrain(map);
+                if (def.terrainAffordanceNeeded != null && t != null && !t.affordances.Contains(def.terrainAffordanceNeeded)) return false;
+            }
+            return true;
         }
 
         static void Trench(Map map, TerrainDef floor)
@@ -601,7 +666,9 @@ namespace OpenSeas
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m;
-            try { m = PocketMapUtility.GeneratePocketMap(new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize), gen, null, surface); }
+            // as big as the surface it lies under (the user, 9 Dec), never smaller than it was
+            IntVec3 size = surface != null && surface.Size.x >= CesspitDive.LayerSize ? new IntVec3(surface.Size.x, 1, surface.Size.z) : new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize);
+            try { m = PocketMapUtility.GeneratePocketMap(size, gen, null, surface); }
             finally { PitBiomes.Forced = null; }
             if (m != null && b != null && b.key == PitEye.Key) PitEye.Opened(m);
             if (m != null) Log.Message("[Open Seas] the cesspit: made layer " + depth + ", " + (b == null ? "?" : b.name + " (" + PitBiomes.SeasonName(b.season) + ")") + ", from " + gen.defName + " (map " + m.uniqueID + ")" + (rare ? ", with its rare visitor" : "") + ".");

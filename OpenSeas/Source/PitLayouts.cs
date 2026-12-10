@@ -1,0 +1,1177 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.Noise;
+
+// THE LAYERS' SHAPES (the user, 9 Dec: "Each layer is still fundamentally the same.. it just has different plants. Make
+// every layer super different and give them structures and layouts"). Every place in the cesspit had the same floor of
+// noise, the same rough wall of rock round it and its own things scattered at random. Now each place has a shape of its
+// own, from a library of layouts, each set to suit the place:
+//
+//   natural:  caves, canyons, archipelago, lake, rivers, pillar forest, crevasses, craters, shelf (stepped cliffs),
+//             waves (curtains), mirror and kaleidoscope (symmetry), skeleton (a giant's spine and ribs), organic
+//             (veins and chambers, or tentacles), spiral, wheel (rings and spokes), terraces (an amphitheatre)
+//   built:    streets (a drowned town), nave (a cathedral or hall with colonnades, side chapels and an apse), complex
+//             (corridors with rooms off them), rows, maze, garden (a formal parterre), tanks (pools or tanks in a
+//             grid), lattice (small boxes in a grid: cages, stalls, bays), domes (round rooms joined by paths), oval (a
+//             rink), hulls (wrecks), canal (with locks), courtyards
+//
+// A layout lays the floor, the walls and the rock, and lists SLOTS: the cells where the place's own feature belongs in
+// that shape (a cradle in each nursery room, a ward bed along each ward, a statue between the columns), which the
+// generator fills before scattering anything at random. The middle (the hole) is always left open, and afterwards
+// every open part of the map is joined to the middle (Connect), so no diver can land somewhere shut in.
+//
+// Built walls are the game's own walls of the place's stone (its blocks), with gaps for doors. Not tested in the game.
+// C# 5.
+
+namespace OpenSeas
+{
+    public class PitPlan
+    {
+        public Map map;
+        public IntVec3 mid;
+        public int W, H;
+        public TerrainDef main, hi, lo, pool;
+        public ThingDef rock, stuff;
+        public readonly List<IntVec3> slots = new List<IntVec3>();
+        public float keep = 8f;         // the middle left open for the hole
+
+        public bool In(IntVec3 c) { return c.x >= 1 && c.z >= 1 && c.x < W - 1 && c.z < H - 1; }
+        public bool Middle(IntVec3 c) { return c.InHorDistOf(mid, keep); }
+
+        public void Floor(IntVec3 c, TerrainDef t) { if (t != null && c.InBounds(map)) map.terrainGrid.SetTerrain(c, t); }
+
+        public void Rock(IntVec3 c)
+        {
+            if (rock == null || !In(c) || Middle(c) || c.GetEdifice(map) != null) return;
+            GenSpawn.Spawn(rock, c, map);
+        }
+
+        public void Wall(IntVec3 c)
+        {
+            if (!In(c) || Middle(c) || c.GetEdifice(map) != null) return;
+            if (stuff == null) { Rock(c); return; }
+            Thing w = ThingMaker.MakeThing(ThingDefOf.Wall, stuff);
+            GenSpawn.Spawn(w, c, map);
+        }
+
+        // a wall or a rock, as the layout asks
+        public void Solid(IntVec3 c, bool built) { if (built) Wall(c); else Rock(c); }
+
+        public void Clear(IntVec3 c)
+        {
+            if (!c.InBounds(map)) return;
+            Building b = c.GetEdifice(map);
+            if (b != null) b.Destroy(DestroyMode.Vanish);
+        }
+
+        public bool Solid(IntVec3 c)
+        {
+            Building b = c.GetEdifice(map);
+            return b != null && b.def.passability == Traversability.Impassable;
+        }
+
+        public void Slot(IntVec3 c) { if (In(c) && !Middle(c)) slots.Add(c); }
+
+        // ---- shapes
+        public void Disc(Vector3 c, float r, Action<IntVec3> act)
+        {
+            int x0 = Mathf.FloorToInt(c.x - r), x1 = Mathf.CeilToInt(c.x + r), z0 = Mathf.FloorToInt(c.z - r), z1 = Mathf.CeilToInt(c.z + r);
+            for (int z = z0; z <= z1; z++)
+                for (int x = x0; x <= x1; x++)
+                {
+                    float dx = x + 0.5f - c.x, dz = z + 0.5f - c.z;
+                    if (dx * dx + dz * dz <= r * r) { IntVec3 cell = new IntVec3(x, 0, z); if (cell.InBounds(map)) act(cell); }
+                }
+        }
+
+        public void Line(Vector3 a, Vector3 b, float width, Action<IntVec3> act)
+        {
+            float len = (b - a).magnitude;
+            int n = Mathf.Max(1, Mathf.CeilToInt(len * 2f));
+            HashSet<IntVec3> done = new HashSet<IntVec3>();
+            for (int i = 0; i <= n; i++)
+            {
+                Vector3 p = Vector3.Lerp(a, b, i / (float)n);
+                if (width <= 1.01f)
+                {
+                    IntVec3 c = new IntVec3(Mathf.FloorToInt(p.x), 0, Mathf.FloorToInt(p.z));
+                    if (c.InBounds(map) && done.Add(c)) act(c);
+                }
+                else Disc(p, width / 2f, delegate(IntVec3 c) { if (done.Add(c)) act(c); });
+            }
+        }
+
+        // a ring of radius r, `gaps` openings each about gapCells wide
+        public void Ring(Vector3 c, float r, int gaps, float gapCells, Action<IntVec3> act)
+        {
+            float[] at = new float[gaps];
+            float start = Rand.Range(0f, 360f);
+            for (int i = 0; i < gaps; i++) at[i] = start + i * 360f / Mathf.Max(1, gaps) + Rand.Range(-15f, 15f);
+            float gapDeg = gapCells / Mathf.Max(1f, r) * Mathf.Rad2Deg;
+            int n = Mathf.CeilToInt(Mathf.PI * 2f * r * 1.6f);
+            HashSet<IntVec3> done = new HashSet<IntVec3>();
+            for (int i = 0; i < n; i++)
+            {
+                float a = i * 360f / n;
+                bool gap = false;
+                for (int g = 0; g < gaps; g++) if (Mathf.Abs(Mathf.DeltaAngle(a, at[g])) < gapDeg / 2f) gap = true;
+                if (gap) continue;
+                Vector3 p = c + Vector3Utility.FromAngleFlat(a) * r;
+                IntVec3 cell = new IntVec3(Mathf.FloorToInt(p.x), 0, Mathf.FloorToInt(p.z));
+                if (cell.InBounds(map) && done.Add(cell)) act(cell);
+            }
+        }
+
+        // a room: walls round the rect (built or rock), floor inside, `doors` gaps of two cells on its sides, `broken`
+        // the chance a wall cell is missing
+        public void Box(CellRect r, bool built, TerrainDef floor, int doors, float broken)
+        {
+            if (floor != null) foreach (IntVec3 c in r) Floor(c, floor);
+            List<IntVec3> edge = new List<IntVec3>(r.EdgeCells);
+            HashSet<IntVec3> open = new HashSet<IntVec3>();
+            for (int d = 0; d < doors && edge.Count > 0; d++)
+            {
+                for (int t = 0; t < 20; t++)
+                {
+                    IntVec3 c = edge[Rand.Range(0, edge.Count)];
+                    bool corner = (c.x == r.minX || c.x == r.maxX) && (c.z == r.minZ || c.z == r.maxZ);
+                    if (corner) continue;
+                    open.Add(c);
+                    IntVec3 next = c.x == r.minX || c.x == r.maxX ? c + IntVec3.North : c + IntVec3.East;
+                    if (r.Contains(next) && edge.Contains(next)) open.Add(next);
+                    break;
+                }
+            }
+            foreach (IntVec3 c in edge) if (!open.Contains(c) && !Rand.Chance(broken)) Solid(c, built);
+        }
+
+        public void Rim(float thick)
+        {
+            Perlin rim = new Perlin(0.08, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in map.AllCells)
+            {
+                int e = Mathf.Min(Mathf.Min(c.x, W - 1 - c.x), Mathf.Min(c.z, H - 1 - c.z));
+                if (e < thick + (float)rim.GetValue(c.x, 0, c.z) * 3f && rock != null && c.GetEdifice(map) == null) GenSpawn.Spawn(rock, c, map);
+            }
+        }
+
+        public void NoiseFloor(float freq)
+        {
+            Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in map.AllCells)
+            {
+                float d = (float)n.GetValue(c.x, 0, c.z);
+                Floor(c, d > 0.35f ? hi : d < -0.4f ? lo : main);
+            }
+        }
+
+        public CellRect Inset(int m) { return new CellRect(m, m, W - 2 * m, H - 2 * m); }
+        public Vector3 V(IntVec3 c) { return new Vector3(c.x + 0.5f, 0f, c.z + 0.5f); }
+        public Vector3 MidV { get { return V(mid); } }
+        public float Reach { get { return Mathf.Min(W, H) * 0.5f - 6f; } }
+    }
+
+    public static class PitLayouts
+    {
+        // ---------------------------------------------------------------- which shape each place has
+        public static bool Lay(PitPlan p, string key)
+        {
+            switch (key)
+            {
+                // the first layer, by season
+                case "Garden": Garden(p, false, 1); return true;
+                case "Reef": Archipelago(p, 0.03f, -0.05f, true, 0.45f); return true;
+                case "Kelp": Pillars(p, 7, true, 1.4f); return true;
+                case "Ice": Crevasses(p, 26, 0.6f, 3); return true;
+                // the second
+                case "Glass": Pillars(p, 4, false, 0.9f); return true;
+                case "City": Streets(p, 18, 5, 0.25f); return true;
+                case "WhaleFall": Skeleton(p, false); return true;
+                case "Brinicle": Craters(p, 40, 2.5f, 6f, 1, false); return true;
+                // the third
+                case "Twilight": Shelf(p, 7, false); return true;
+                case "Bloom": Craters(p, 55, 1.6f, 4.2f, 3, true); return true;
+                case "Amber": Canyons(p, 7, 5f, 3); return true;
+                case "Aurora": Waves(p, 9, 14f, 0.05f); return true;
+                // the fourth
+                case "Vents": Craters(p, 30, 3f, 7.5f, 2, false); return true;
+                case "Lava": Rivers(p, 5, 4.5f); return true;
+                case "Tar": Archipelago(p, 0.025f, 0.12f, false, 0.6f); return true;
+                case "Sulphur": Craters(p, 70, 1.5f, 3.5f, 1, true); return true;
+                // the fifth
+                case "Dark": Caves(p, 0.055f, 0.05f); return true;
+                case "Curtain": Waves(p, 14, 6f, 0.12f); return true;
+                case "BrineLake": Lake(p, 0.38f, 3); return true;
+                case "Sponges": Nave(p, false, 9, 7); return true;
+                // the sixth
+                case "Bone": Terraces(p, 7, 4, false); return true;
+                case "Graveyard": Hulls(p, 26, false); return true;
+                case "Kraken": Organic(p, false); return true;
+                case "Pearl": Archipelago(p, 0.06f, 0.15f, true, 0.3f); return true;
+                // the seventh
+                case "Mirror": Mirror(p, 2, 0.04f); return true;
+                case "Prism": Mirror(p, 6, 0.05f); return true;
+                case "Fossil": Canyons(p, 5, 8f, 5); return true;
+                case "Starfall": Craters(p, 18, 5f, 13f, 2, false); return true;
+                // the unbottom
+                case "Unbottom": Caves(p, 0.035f, -0.1f); return true;
+                case "Leviathan": Skeleton(p, true); return true;
+                case "Hollow": Craters(p, 26, 4f, 11f, 1, true); return true;
+                case "Maw": Spiral(p, 4.5f, false); return true;
+                // below the unbottom: the drowned places
+                case "DrownedSky": Archipelago(p, 0.02f, 0.2f, false, 0.25f); return true;
+                case "Heart": Organic(p, true); return true;
+                case "Hall": Nave(p, true, 8, 6); return true;
+                case "Library": Maze(p, 7, true, 0.12f); return true;
+                case "GlassGarden": Garden(p, true, 2); return true;
+                case "BellField": Lattice(p, 13, 4, false, false); return true;
+                case "Orchard": Rows(p, 9, false, false, true, false); return true;
+                case "Underside": Hulls(p, 14, true); return true;
+                case "Eye": Wheel(p, 24, 5, false); return true;
+                case "Kitchen": Rows(p, 7, true, true, false, true); return true;
+                case "Salt": Nave(p, false, 11, 9); return true;
+                case "Wishes": Terraces(p, 5, 6, true); return true;
+                case "Aquarium": Tanks(p, 9, 6, 5, false); return true;
+                case "Lost": Maze(p, 5, true, 0.06f); return true;
+                case "Bath": Tanks(p, 12, 9, 6, true); return true;
+                case "Stage": Terraces(p, 4, 3, true); return true;
+                case "Clock": Wheel(p, 12, 7, true); return true;
+                case "Stars": Domes(p, 7, 7f, 13f); return true;
+                case "Nursery": Complex(p, 11, 10, 4); return true;
+                case "Post": Rows(p, 5, true, true, true, true); return true;
+                case "Fair": Wheel(p, 8, 3, true); return true;
+                case "Menagerie": Lattice(p, 10, 6, true, false); return true;
+                case "Station": Rows(p, 11, false, true, true, true); return true;
+                case "Lighthouse": Spiral(p, 3.2f, true); return true;
+                case "Lido": Tanks(p, 26, 14, 8, true); return true;
+                case "Store": Lattice(p, 9, 4, true, true); return true;
+                case "Planetarium": Domes(p, 1, 0.38f, 0.38f); return true;
+                case "Ballroom": Nave(p, true, 12, 0); return true;
+                case "Launderette": Rows(p, 6, true, true, false, true); return true;
+                case "School": Complex(p, 13, 11, 5); return true;
+                case "Greenhouse": Rows(p, 6, true, false, true, false); return true;
+                case "Cinema": Rows(p, 4, true, true, true, true); return true;
+                case "Toyshop": Courtyards(p, 4, 9); return true;
+                case "Bakery": Courtyards(p, 3, 7); return true;
+                case "Studio": Complex(p, 18, 14, 6); return true;
+                case "Hotel": Complex(p, 8, 9, 4); return true;
+                case "Rink": Oval(p); return true;
+                case "Parlour": Lattice(p, 7, 2, true, true); return true;
+                case "Barber": Complex(p, 9, 8, 5); return true;
+                case "Chemist": Maze(p, 9, true, 0.2f); return true;
+                case "Tailor": Courtyards(p, 5, 8); return true;
+                case "Bandstand": Garden(p, false, 3); return true;
+                case "Exchange": Rows(p, 5, true, true, false, true); return true;
+                case "Printworks": Rows(p, 8, true, true, true, true); return true;
+                case "Waxworks": Maze(p, 11, true, 0.18f); return true;
+                case "FireStation": Complex(p, 16, 18, 7); return true;
+                case "Pawnshop": Maze(p, 4, true, 0.1f); return true;
+                case "Lanes": Rows(p, 7, true, true, true, true); return true;
+                case "Hospital": Complex(p, 15, 9, 5); return true;
+                case "Weather": Shelf(p, 5, true); return true;
+                case "TownHall": Streets(p, 24, 7, 0.4f); return true;
+                case "Garage": Lattice(p, 14, 8, true, false); return true;
+                case "Boatyard": Hulls(p, 9, false); return true;
+                case "Mill": Canal(p, 9, 4); return true;
+                case "Pottery": Domes(p, 9, 5f, 8f); return true;
+                case "Smithy": Courtyards(p, 2, 12); return true;
+                case "Brewery": Rows(p, 8, true, true, false, true); return true;
+                case "Dairy": Lattice(p, 8, 4, true, false); return true;
+                case "Ropewalk": Rows(p, 13, true, true, true, false); return true;
+                case "Apiary": Garden(p, false, 4); return true;
+                case "Canal": Canal(p, 7, 6); return true;
+                case "Loft": Lattice(p, 11, 3, false, false); return true;
+            }
+            return false;
+        }
+
+        static bool Chance(float f) { return Rand.Chance(f); }
+
+        // ---------------------------------------------------------------- natural shapes
+        // caves: rock where the noise is high; tunnels and chambers between
+        static void Caves(PitPlan p, float freq, float open)
+        {
+            p.NoiseFloor(0.05f);
+            Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in p.map.AllCells)
+                if ((float)n.GetValue(c.x, 0, c.z) > open) p.Rock(c);
+            p.Rim(4f);
+            foreach (IntVec3 c in p.map.AllCells)
+                if (!p.Solid(c) && Chance(0.004f) && Near(p, c, 1)) p.Slot(c);
+        }
+
+        static bool Near(PitPlan p, IntVec3 c, int r)
+        {
+            for (int dz = -r; dz <= r; dz++)
+                for (int dx = -r; dx <= r; dx++)
+                {
+                    IntVec3 o = c + new IntVec3(dx, 0, dz);
+                    if (o.InBounds(p.map) && p.Solid(o)) return true;
+                }
+            return false;
+        }
+
+        // canyons: solid rock, cut by winding channels from the middle out, with branches
+        static void Canyons(PitPlan p, int worms, float width, int branches)
+        {
+            p.NoiseFloor(0.06f);
+            foreach (IntVec3 c in p.map.AllCells) p.Rock(c);
+            var path = new List<Vector3>();
+            for (int i = 0; i < worms; i++) Worm(p, p.MidV, Rand.Range(0f, 360f), width, Mathf.RoundToInt(p.Reach * 1.6f), path);
+            int baseCount = path.Count;
+            for (int b = 0; b < branches * worms && baseCount > 0; b++)
+                Worm(p, path[Rand.Range(0, baseCount)], Rand.Range(0f, 360f), width * 0.6f, Mathf.RoundToInt(p.Reach * 0.7f), path);
+            for (int i = 0; i < path.Count; i += 9) p.Slot(path[i].ToIntVec3());
+        }
+
+        static void Worm(PitPlan p, Vector3 at, float heading, float width, int steps, List<Vector3> path)
+        {
+            for (int s = 0; s < steps; s++)
+            {
+                heading += Rand.Range(-14f, 14f);
+                at += Vector3Utility.FromAngleFlat(heading) * 1.5f;
+                if (at.x < 6 || at.z < 6 || at.x > p.W - 6 || at.z > p.H - 6) { heading += 180f; at += Vector3Utility.FromAngleFlat(heading) * 3f; }
+                float w = width * Rand.Range(0.7f, 1.3f);
+                p.Disc(at, w / 2f, delegate(IntVec3 c) { if (p.In(c)) p.Clear(c); });
+                if (Chance(0.05f)) p.Disc(at, w, delegate(IntVec3 c) { if (p.In(c)) p.Clear(c); });     // a wider pool in it
+                path.Add(at);
+            }
+        }
+
+        // archipelago: deep water floor with islands of the place's floor, rocky at the heart; shores slotted
+        static void Archipelago(PitPlan p, float freq, float landAt, bool rockyCores, float coreAt)
+        {
+            Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                float v = (float)n.GetValue(c.x, 0, c.z);
+                if (v < landAt) p.Floor(c, p.pool ?? p.lo);
+                else p.Floor(c, v > landAt + 0.25f ? p.hi : p.main);
+                if (rockyCores && v > landAt + coreAt) p.Rock(c);
+                else if (v > landAt && v < landAt + 0.04f && Chance(0.12f)) p.Slot(c);
+            }
+            p.Rim(3f);
+        }
+
+        // a lake round the middle, the hole on an island in it, causeways out
+        static void Lake(PitPlan p, float size, int causeways)
+        {
+            p.NoiseFloor(0.05f);
+            Perlin n = new Perlin(0.06, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            float outer = p.Reach * size * 2f, inner = 15f;
+            float[] ways = new float[causeways];
+            for (int i = 0; i < causeways; i++) ways[i] = Rand.Range(0f, 360f);
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 d = p.V(c) - p.MidV;
+                float r = d.magnitude + (float)n.GetValue(c.x, 0, c.z) * 6f;
+                if (r < inner || r > outer) { if (r > outer && r < outer + 2.5f && Chance(0.25f)) p.Rock(c); continue; }
+                float ang = d.AngleFlat();
+                bool way = false;
+                for (int i = 0; i < causeways; i++) if (Mathf.Abs(Mathf.DeltaAngle(ang, ways[i])) * Mathf.Deg2Rad * d.magnitude < 2.2f) way = true;
+                if (way) { p.Floor(c, p.hi); continue; }
+                p.Floor(c, p.pool ?? p.lo);
+                if (r > outer - 1.5f && Chance(0.06f)) p.Slot(c);
+            }
+            p.Rim(4f);
+        }
+
+        // rivers of the low floor winding across, rock along their banks here and there
+        static void Rivers(PitPlan p, int count, float width)
+        {
+            p.NoiseFloor(0.05f);
+            for (int i = 0; i < count; i++)
+            {
+                bool acrossX = Chance(0.5f);
+                Vector3 at = acrossX ? new Vector3(2f, 0f, Rand.Range(10f, p.H - 10f)) : new Vector3(Rand.Range(10f, p.W - 10f), 0f, 2f);
+                float heading = acrossX ? 90f : 0f, h0 = heading;
+                for (int s = 0; s < (acrossX ? p.W : p.H) * 2; s++)
+                {
+                    heading = Mathf.Clamp(heading + Rand.Range(-10f, 10f), h0 - 50f, h0 + 50f);
+                    at += Vector3Utility.FromAngleFlat(heading) * 0.8f;
+                    if (at.x > p.W || at.z > p.H || at.x < 0 || at.z < 0) break;
+                    float w = width * Rand.Range(0.8f, 1.2f);
+                    p.Disc(at, w / 2f, delegate(IntVec3 c) { p.Floor(c, p.pool ?? p.lo); });
+                    if (s % 3 == 0) p.Disc(at, w / 2f + 1.5f, delegate(IntVec3 c) { if (c.GetTerrain(p.map) != (p.pool ?? p.lo) && Chance(0.3f)) p.Rock(c); });
+                    if (s % 23 == 0) p.Slot((at + Vector3Utility.FromAngleFlat(heading + 90f) * (w / 2f + 2.5f)).ToIntVec3());
+                }
+            }
+            p.Rim(4f);
+        }
+
+        // a forest of thin stacks; in rows (a kelp cathedral) or scattered (a glass forest)
+        static void Pillars(PitPlan p, int spacing, bool rows, float thick)
+        {
+            p.NoiseFloor(0.05f);
+            for (int z = 8; z < p.H - 8; z += spacing)
+                for (int x = 8; x < p.W - 8; x += spacing)
+                {
+                    float jx = rows ? 0f : Rand.Range(-spacing * 0.4f, spacing * 0.4f), jz = rows ? Rand.Range(-0.5f, 0.5f) : Rand.Range(-spacing * 0.4f, spacing * 0.4f);
+                    if (rows && (z / spacing) % 4 == 3) { p.Slot(new IntVec3(x, 0, z)); continue; }      // an aisle every fourth row
+                    if (!rows && Chance(0.12f)) { p.Slot(new IntVec3(x, 0, z)); continue; }               // a clearing
+                    Vector3 c = new Vector3(x + jx, 0f, z + jz);
+                    p.Disc(c, thick * Rand.Range(0.6f, 1.2f), delegate(IntVec3 cell) { p.Rock(cell); });
+                }
+            p.Rim(3f);
+        }
+
+        // long cracks in the floor with rock lips, mostly one way
+        static void Crevasses(PitPlan p, int count, float spread, int maxWidth)
+        {
+            p.NoiseFloor(0.05f);
+            float dir = Rand.Range(0f, 180f);
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 a = new Vector3(Rand.Range(6f, p.W - 6f), 0f, Rand.Range(6f, p.H - 6f));
+                float ang = dir + Rand.Range(-40f, 40f) * spread;
+                float len = Rand.Range(20f, 60f);
+                Vector3 b = a + Vector3Utility.FromAngleFlat(ang) * len;
+                float w = Rand.Range(1f, maxWidth);
+                p.Line(a, b, w, delegate(IntVec3 c) { p.Floor(c, p.pool ?? p.lo); });
+                Vector3 side = Vector3Utility.FromAngleFlat(ang + 90f) * (w / 2f + 1f);
+                p.Line(a + side, b + side, 1f, delegate(IntVec3 c) { if (Chance(0.7f)) p.Rock(c); });
+                p.Line(a - side, b - side, 1f, delegate(IntVec3 c) { if (Chance(0.7f)) p.Rock(c); });
+                p.Slot(((a + b) * 0.5f + side * 2.5f).ToIntVec3());
+            }
+            p.Rim(4f);
+        }
+
+
+        // round craters: a rim of rock (with a gap or two), a hollow of the low floor (or pool)
+        static void Craters(PitPlan p, int count, float rMin, float rMax, int gaps, bool pooled)
+        {
+            p.NoiseFloor(0.05f);
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 c = new Vector3(Rand.Range(8f, p.W - 8f), 0f, Rand.Range(8f, p.H - 8f));
+                if ((c - p.MidV).magnitude < rMax + 10f) continue;
+                float r = Rand.Range(rMin, rMax);
+                p.Disc(c, r, delegate(IntVec3 cell) { p.Floor(cell, pooled ? (p.pool ?? p.lo) : p.lo); });
+                p.Ring(c, r + 0.6f, gaps, 2.5f, delegate(IntVec3 cell) { p.Rock(cell); });
+                if (r > 2.5f) p.Ring(c, r + 1.6f, gaps, 3f, delegate(IntVec3 cell) { if (Chance(0.4f)) p.Rock(cell); });
+                p.Slot(c.ToIntVec3());
+            }
+            p.Rim(4f);
+        }
+
+        // stepped cliffs across the layer, each with a few ramps through it; the floor changes at each step
+        static void Shelf(PitPlan p, int steps, bool built)
+        {
+            float gapW = 5f;
+            int band = p.H / (steps + 1);
+            for (int z = 0; z < p.H; z++)
+                for (int x = 0; x < p.W; x++)
+                {
+                    int s = z / Mathf.Max(1, band);
+                    p.Floor(new IntVec3(x, 0, z), s % 3 == 0 ? p.main : s % 3 == 1 ? p.hi : p.lo);
+                }
+            Perlin wob = new Perlin(0.04, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            for (int s = 1; s <= steps; s++)
+            {
+                int z0 = s * band;
+                int ramps = Rand.RangeInclusive(2, 4);
+                float[] at = new float[ramps];
+                for (int i = 0; i < ramps; i++) at[i] = Rand.Range(10f, p.W - 10f);
+                for (int x = 0; x < p.W; x++)
+                {
+                    bool ramp = false;
+                    for (int i = 0; i < ramps; i++) if (Mathf.Abs(x - at[i]) < gapW / 2f) ramp = true;
+                    int z = z0 + Mathf.RoundToInt((float)wob.GetValue(x, 0, s * 50) * 5f);
+                    if (ramp) { if (x % 3 == 0) p.Slot(new IntVec3(x, 0, z + 3)); continue; }
+                    p.Solid(new IntVec3(x, 0, z), built);
+                    if (!built) p.Solid(new IntVec3(x, 0, z + 1), built);
+                }
+            }
+            p.Rim(3f);
+        }
+
+        // sinuous curtains of rock across the layer, with gaps
+        static void Waves(PitPlan p, int count, float amp, float gapChance)
+        {
+            p.NoiseFloor(0.04f);
+            int spacing = p.H / (count + 1);
+            for (int i = 1; i <= count; i++)
+            {
+                float z0 = i * spacing, phase = Rand.Range(0f, 6f), freq = Rand.Range(0.04f, 0.09f);
+                bool gap = false;
+                for (int x = 2; x < p.W - 2; x++)
+                {
+                    if (x % 6 == 0) gap = Chance(gapChance);
+                    float z = z0 + Mathf.Sin(x * freq + phase) * amp;
+                    if (gap) { if (x % 6 == 3) p.Slot(new IntVec3(x, 0, Mathf.RoundToInt(z))); continue; }
+                    p.Rock(new IntVec3(x, 0, Mathf.RoundToInt(z)));
+                }
+            }
+            p.Rim(3f);
+        }
+
+        // symmetry: the same rocks and floors repeated by mirror (2) or round the middle (folds)
+        static void Mirror(PitPlan p, int folds, float freq)
+        {
+            Perlin n = new Perlin(freq, 2.0, 0.5, 4, Rand.Int, QualityMode.Medium);
+            Perlin f = new Perlin(freq * 1.5f, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            float wedge = 360f / folds;
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 d = p.V(c) - p.MidV;
+                float sx, sz;
+                if (folds == 2) { sx = Mathf.Abs(d.x); sz = d.z; }
+                else
+                {
+                    float ang = Mathf.Repeat(d.AngleFlat(), wedge);
+                    if (ang > wedge / 2f) ang = wedge - ang;                // reflected within the wedge: a kaleidoscope
+                    Vector3 q = Vector3Utility.FromAngleFlat(ang) * d.magnitude;
+                    sx = q.x; sz = q.z;
+                }
+                float v = (float)n.GetValue(sx + 500f, 0, sz + 500f), u = (float)f.GetValue(sx + 500f, 0, sz + 500f);
+                p.Floor(c, u > 0.3f ? p.hi : u < -0.35f ? p.lo : p.main);
+                if (v > 0.3f) p.Rock(c);
+                else if (v > 0.22f && v < 0.24f && Mathf.Abs(sx) < 1f) p.Slot(c);
+                else if (Mathf.Abs(v - 0.1f) < 0.004f) p.Slot(c);
+            }
+            p.Rim(3f);
+        }
+
+        // a giant's skeleton: a spine of vertebrae with long ribs curving off both sides (and on the leviathan's road,
+        // a road of bone sand the length of the layer)
+        static void Skeleton(PitPlan p, bool road)
+        {
+            p.NoiseFloor(0.05f);
+            float ang = Rand.Range(0f, 180f);
+            Vector3 dir = Vector3Utility.FromAngleFlat(ang), side = Vector3Utility.FromAngleFlat(ang + 90f);
+            Vector3 spineMid = p.MidV + side * 18f;
+            float half = p.Reach * 0.9f;
+            if (road) p.Line(p.MidV - dir * p.Reach * 1.5f, p.MidV + dir * p.Reach * 1.5f, 11f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+            ThingDef rib = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib");
+            for (float t = -half; t <= half; t += 5f)
+            {
+                Vector3 v = spineMid + dir * t;
+                p.Disc(v, 1.3f, delegate(IntVec3 c) { p.Rock(c); });                              // a vertebra
+                float len = Mathf.Lerp(26f, 8f, Mathf.Abs(t) / half);                              // longest at the chest
+                for (int s = -1; s <= 1; s += 2)
+                    for (float k = 3f; k < len; k += 1f)
+                    {
+                        float bend = k * k * 0.025f;
+                        IntVec3 c = (v + side * s * k - dir * bend).ToIntVec3();
+                        if (!p.In(c) || p.Middle(c) || c.GetEdifice(p.map) != null) continue;
+                        if (rib != null && Chance(0.5f)) { if (c.Standable(p.map)) GenSpawn.Spawn(rib, c, p.map); }
+                        else p.Rock(c);
+                    }
+                p.Slot((v + side * 6f).ToIntVec3());
+            }
+            p.Rim(4f);
+        }
+
+        // flesh and its tubes: four chambers round the middle joined by veins, the rest solid (heart); or great arms
+        // reaching out from the middle, coiling at their tips (kraken)
+        static void Organic(PitPlan p, bool heart)
+        {
+            p.NoiseFloor(0.06f);
+            if (heart)
+            {
+                foreach (IntVec3 c in p.map.AllCells) p.Rock(c);
+                var path = new List<Vector3>();
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector3 ch = p.MidV + Vector3Utility.FromAngleFlat(45f + i * 90f) * p.Reach * 0.45f;
+                    p.Disc(ch, p.Reach * 0.2f, delegate(IntVec3 c) { p.Clear(c); p.Floor(c, p.main); });
+                    p.Line(p.MidV, ch, 4f, delegate(IntVec3 c) { p.Clear(c); });
+                    p.Slot(ch.ToIntVec3());
+                    for (int v = 0; v < 4; v++) Worm(p, ch, Rand.Range(0f, 360f), 2.5f, Mathf.RoundToInt(p.Reach * 0.6f), path);
+                }
+                for (int i = 0; i < path.Count; i += 15) p.Slot(path[i].ToIntVec3());
+            }
+            else
+            {
+                int arms = 8;
+                for (int a = 0; a < arms; a++)
+                {
+                    float heading = a * 360f / arms + Rand.Range(-10f, 10f), curl = Rand.Bool ? 1f : -1f;
+                    Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(heading) * 11f;
+                    float w = 4.5f;
+                    for (int s = 0; s < p.Reach * 1.3f; s++)
+                    {
+                        heading += curl * (s / (p.Reach * 1.3f)) * 6f;      // coils more towards its tip
+                        at += Vector3Utility.FromAngleFlat(heading);
+                        w = Mathf.Max(1f, w - 0.03f);
+                        p.Disc(at, w / 2f, delegate(IntVec3 c) { p.Rock(c); });
+                        if (s % 9 == 4) p.Disc(at + Vector3Utility.FromAngleFlat(heading + 90f * curl) * (w / 2f + 1.5f), 0.9f, delegate(IntVec3 c) { p.Floor(c, p.lo); });   // a sucker's print
+                        if (s % 14 == 7) p.Slot((at + Vector3Utility.FromAngleFlat(heading - 90f * curl) * (w / 2f + 3f)).ToIntVec3());
+                    }
+                }
+            }
+            p.Rim(4f);
+        }
+
+        // one wall winding from the edge in to the middle
+        static void Spiral(PitPlan p, float pitch, bool built)
+        {
+            p.NoiseFloor(0.05f);
+            float turns = (p.Reach - 10f) / (pitch * 2f);
+            float b = pitch * 2f / (Mathf.PI * 2f);
+            int n = Mathf.CeilToInt(turns * 360f * 3f);
+            float start = Rand.Range(0f, 360f);
+            for (int i = 0; i < n; i++)
+            {
+                float th = i / 3f * Mathf.Deg2Rad;
+                float r = 10f + b * th;
+                if (r > p.Reach) break;
+                Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * r;
+                if (i % 1200 < 18) continue;                                         // a break now and then
+                IntVec3 c = at.ToIntVec3();
+                p.Solid(c, built);
+                if (!built) p.Solid(c + IntVec3.North, false);
+                if (i % 140 == 70) p.Slot((p.MidV + Vector3Utility.FromAngleFlat(start + th * Mathf.Rad2Deg) * (r + pitch)).ToIntVec3());
+            }
+            p.Rim(3f);
+        }
+
+        // rings round the middle and spokes out to the edge: gears, a carousel, an iris
+        static void Wheel(PitPlan p, int spokes, int rings, bool built)
+        {
+            p.NoiseFloor(0.05f);
+            float step = (p.Reach - 10f) / rings;
+            for (int r = 1; r <= rings; r++)
+            {
+                float rad = 10f + r * step;
+                p.Ring(p.MidV, rad, Mathf.Max(2, rings - r + 2), 3f, delegate(IntVec3 c) { p.Solid(c, built); });
+                if (r % 2 == 0) p.Disc(p.MidV, rad, delegate(IntVec3 c) { if ((p.V(c) - p.MidV).magnitude > rad - step) p.Floor(c, p.hi); });
+            }
+            float off = Rand.Range(0f, 360f);
+            for (int s = 0; s < spokes; s++)
+            {
+                float a = off + s * 360f / spokes;
+                Vector3 dir = Vector3Utility.FromAngleFlat(a);
+                bool odd = s % 2 == 1;
+                p.Line(p.MidV + dir * (odd ? 10f + step : 12f), p.MidV + dir * p.Reach, 1f, delegate(IntVec3 c) { if (!Chance(0.08f)) p.Solid(c, built); });
+                for (int r = 1; r <= rings; r++) p.Slot((p.MidV + Vector3Utility.FromAngleFlat(a + 180f / spokes) * (10f + (r - 0.5f) * step)).ToIntVec3());
+            }
+            p.Rim(3f);
+        }
+
+        // an amphitheatre: rings of seats stepping down to the middle, each with a few ways through
+        static void Terraces(PitPlan p, int step, int gaps, bool built)
+        {
+            p.NoiseFloor(0.05f);
+            int ring = 0;
+            for (float r = 12f; r < p.Reach; r += step, ring++)
+            {
+                float rr = r;
+                p.Disc(p.MidV, r + step, delegate(IntVec3 c) { float d = (p.V(c) - p.MidV).magnitude; if (d >= rr) p.Floor(c, ring % 2 == 0 ? p.main : p.hi); });
+                p.Ring(p.MidV, r, gaps, 3f, delegate(IntVec3 c) { p.Solid(c, built); });
+                int seats = Mathf.Max(3, Mathf.RoundToInt(r / 5f));
+                float off = Rand.Range(0f, 360f);
+                for (int s = 0; s < seats; s++) p.Slot((p.MidV + Vector3Utility.FromAngleFlat(off + s * 360f / seats) * (r + step / 2f)).ToIntVec3());
+            }
+            p.Rim(3f);
+        }
+
+        // ---------------------------------------------------------------- built shapes
+        // a drowned town: streets in a grid, blocks of broken houses and an open square here and there
+        static void Streets(PitPlan p, int block, int street, float squares)
+        {
+            p.NoiseFloor(0.06f);
+            int pitch = block + street;
+            for (int bz = 6; bz + block < p.H - 6; bz += pitch)
+                for (int bx = 6; bx + block < p.W - 6; bx += pitch)
+                {
+                    CellRect r = new CellRect(bx, bz, block, block);
+                    foreach (IntVec3 c in r.ExpandedBy(street / 2)) if (c.InBounds(p.map) && !r.Contains(c)) p.Floor(c, p.hi);   // the street
+                    if (r.Contains(p.mid) || Chance(squares)) { p.Slot(r.CenterCell); continue; }                              // a square
+                    // one house, or two side by side, roofless and broken
+                    if (Chance(0.5f))
+                    {
+                        p.Box(new CellRect(bx + 1, bz + 1, block - 2, block - 2), true, p.main, 2, 0.15f);
+                        p.Slot(r.CenterCell);
+                    }
+                    else
+                    {
+                        int half = block / 2;
+                        p.Box(new CellRect(bx + 1, bz + 1, half - 1, block - 2), true, p.main, 1, 0.15f);
+                        p.Box(new CellRect(bx + half, bz + 1, block - half - 1, block - 2), true, p.main, 1, 0.15f);
+                        p.Slot(new IntVec3(bx + half / 2, 0, bz + block / 2));
+                        p.Slot(new IntVec3(bx + half + half / 2, 0, bz + block / 2));
+                    }
+                }
+            p.Rim(4f);
+        }
+
+        // a cathedral or a hall: one great room, two colonnades down its length, chapels along the sides and an apse at
+        // one end (built walls, or the rock itself for the natural cathedrals)
+        static void Nave(PitPlan p, bool built, int colPitch, int chapel)
+        {
+            p.NoiseFloor(0.05f);
+            int m = 10;
+            CellRect hall = p.Inset(m);
+            bool alongX = Chance(0.5f);
+            p.Box(hall, built, p.main, 4, built ? 0.04f : 0.2f);
+            int across = alongX ? hall.Height : hall.Width;
+            int lo = across / 3, hi = across * 2 / 3;
+            int length = alongX ? hall.Width : hall.Height;
+            for (int t = 6; t < length - 6; t += colPitch)
+            {
+                for (int side = 0; side < 2; side++)
+                {
+                    int o = side == 0 ? lo : hi;
+                    IntVec3 c = alongX ? new IntVec3(hall.minX + t, 0, hall.minZ + o) : new IntVec3(hall.minX + o, 0, hall.minZ + t);
+                    p.Disc(p.V(c), 1.2f, delegate(IntVec3 cell) { p.Solid(cell, built); });
+                    IntVec3 between = alongX ? new IntVec3(c.x + colPitch / 2, 0, c.z) : new IntVec3(c.x, 0, c.z + colPitch / 2);
+                    p.Slot(between);
+                }
+                // the aisle floor is the high floor, the nave the main
+                for (int k = 1; k < lo - 1; k++)
+                    for (int u = 0; u < colPitch && t + u < length; u++)
+                    {
+                        p.Floor(alongX ? new IntVec3(hall.minX + t + u, 0, hall.minZ + k) : new IntVec3(hall.minX + k, 0, hall.minZ + t + u), p.hi);
+                        p.Floor(alongX ? new IntVec3(hall.minX + t + u, 0, hall.maxZ - k) : new IntVec3(hall.maxX - k, 0, hall.minZ + t + u), p.hi);
+                    }
+            }
+            if (chapel > 0)
+                for (int t = 10; t + chapel < length - 10; t += chapel * 2 + 4)
+                {
+                    CellRect a = alongX ? new CellRect(hall.minX + t, hall.minZ + 1, chapel, chapel) : new CellRect(hall.minX + 1, hall.minZ + t, chapel, chapel);
+                    CellRect b = alongX ? new CellRect(hall.minX + t, hall.maxZ - chapel, chapel, chapel) : new CellRect(hall.maxX - chapel, hall.minZ + t, chapel, chapel);
+                    p.Box(a, built, p.lo, 1, 0.1f); p.Box(b, built, p.lo, 1, 0.1f);
+                    p.Slot(a.CenterCell); p.Slot(b.CenterCell);
+                }
+            // the apse: a half round at one end
+            IntVec3 end = alongX ? new IntVec3(hall.maxX - across / 2, 0, hall.minZ + across / 2) : new IntVec3(hall.minX + across / 2, 0, hall.maxZ - across / 2);
+            p.Ring(p.V(end), across * 0.35f, 2, 4f, delegate(IntVec3 c) { if (alongX ? c.x > end.x : c.z > end.z) p.Solid(c, built); });
+            p.Slot(end);
+            p.Rim(3f);
+        }
+
+        // a building of corridors with rooms off both sides: wards, classrooms, bedrooms, engine bays
+        static void Complex(PitPlan p, int roomW, int roomD, int corridor)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = p.Inset(10);
+            p.Box(b, true, p.hi, 4, 0.03f);
+            int band = roomD * 2 + corridor;
+            int spineX = p.mid.x;
+            for (int z0 = b.minZ + 1; z0 + band <= b.maxZ; z0 += band + 1)
+            {
+                int cz = z0 + roomD;                                 // the corridor's first row
+                for (int x0 = b.minX + 1; x0 + roomW <= b.maxX; x0 += roomW)
+                {
+                    if (Mathf.Abs(x0 + roomW / 2 - spineX) < roomW / 2 + corridor / 2 + 1) continue;     // the spine corridor
+                    CellRect below = new CellRect(x0, z0, roomW, roomD);
+                    CellRect above = new CellRect(x0, cz + corridor, roomW, roomD);
+                    Room(p, below, true);
+                    Room(p, above, false);
+                }
+                // the wall between this band and the next
+                for (int x = b.minX; x <= b.maxX; x++) if (Mathf.Abs(x - spineX) > corridor / 2) p.Wall(new IntVec3(x, 0, z0 + band));
+            }
+            p.Rim(4f);
+        }
+
+        static void Room(PitPlan p, CellRect r, bool doorNorth)
+        {
+            foreach (IntVec3 c in r) p.Floor(c, p.main);
+            foreach (IntVec3 c in r.EdgeCells)
+            {
+                bool door = (doorNorth ? c.z == r.maxZ : c.z == r.minZ) && Mathf.Abs(c.x - r.CenterCell.x) <= 1;
+                if (!door) p.Wall(c);
+            }
+            p.Slot(new IntVec3(r.CenterCell.x, 0, doorNorth ? r.minZ + 2 : r.maxZ - 2));      // by the back wall
+            if (r.Width >= 12) { p.Slot(new IntVec3(r.minX + 3, 0, r.CenterCell.z)); p.Slot(new IntVec3(r.maxX - 3, 0, r.CenterCell.z)); }
+        }
+
+        // rows the length of the layer: lanes, beds, counters, platforms; in a building or out in the open
+        static void Rows(PitPlan p, int spacing, bool building, bool wallRows, bool alongX, bool built)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect area = p.Inset(building ? 10 : 8);
+            if (building) p.Box(area, true, p.main, 4, 0.03f);
+            int across = alongX ? area.Height : area.Width, length = alongX ? area.Width : area.Height;
+            for (int k = spacing; k < across - 2; k += spacing)
+            {
+                int gapAt = Rand.Range(10, Mathf.Max(11, length - 10));
+                for (int t = 3; t < length - 3; t++)
+                {
+                    IntVec3 c = alongX ? new IntVec3(area.minX + t, 0, area.minZ + k) : new IntVec3(area.minX + k, 0, area.minZ + t);
+                    bool gap = Mathf.Abs(t - gapAt) < 3 || Mathf.Abs(t - length / 2) < 3;
+                    if (wallRows) { if (!gap) p.Solid(c, built); }
+                    else p.Floor(c, p.hi);                           // a bed of the high floor
+                    if (t % 12 == 6)
+                    {
+                        IntVec3 s = alongX ? new IntVec3(c.x, 0, c.z + spacing / 2) : new IntVec3(c.x + spacing / 2, 0, c.z);
+                        p.Slot(s);
+                    }
+                }
+            }
+            p.Rim(3f);
+        }
+
+        // a maze of walls (stacks, shelves, galleries), with some walls missing so there is more than one way
+        static void Maze(PitPlan p, int cell, bool built, float loops)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect area = p.Inset(8);
+            int nx = area.Width / cell, nz = area.Height / cell;
+            if (nx < 2 || nz < 2) return;
+            bool[,] seen = new bool[nx, nz];
+            bool[,] eastOpen = new bool[nx, nz], northOpen = new bool[nx, nz];
+            var stack = new Stack<IntVec2>();
+            stack.Push(new IntVec2(Rand.Range(0, nx), Rand.Range(0, nz)));
+            seen[stack.Peek().x, stack.Peek().z] = true;
+            var nb = new List<IntVec2>();
+            while (stack.Count > 0)
+            {
+                IntVec2 c = stack.Peek();
+                nb.Clear();
+                if (c.x > 0 && !seen[c.x - 1, c.z]) nb.Add(new IntVec2(c.x - 1, c.z));
+                if (c.x < nx - 1 && !seen[c.x + 1, c.z]) nb.Add(new IntVec2(c.x + 1, c.z));
+                if (c.z > 0 && !seen[c.x, c.z - 1]) nb.Add(new IntVec2(c.x, c.z - 1));
+                if (c.z < nz - 1 && !seen[c.x, c.z + 1]) nb.Add(new IntVec2(c.x, c.z + 1));
+                if (nb.Count == 0) { stack.Pop(); continue; }
+                IntVec2 n = nb[Rand.Range(0, nb.Count)];
+                if (n.x > c.x) eastOpen[c.x, c.z] = true; else if (n.x < c.x) eastOpen[n.x, n.z] = true;
+                else if (n.z > c.z) northOpen[c.x, c.z] = true; else northOpen[n.x, n.z] = true;
+                seen[n.x, n.z] = true;
+                stack.Push(n);
+            }
+            for (int i = 0; i < nx; i++)
+                for (int j = 0; j < nz; j++)
+                {
+                    int x0 = area.minX + i * cell, z0 = area.minZ + j * cell;
+                    for (int k = 0; k <= cell; k++)
+                    {
+                        if (i == nx - 1 || !eastOpen[i, j] && !Chance(loops)) p.Solid(new IntVec3(x0 + cell, 0, z0 + k), built);
+                        if (j == nz - 1 || !northOpen[i, j] && !Chance(loops)) p.Solid(new IntVec3(x0 + k, 0, z0 + cell), built);
+                        if (i == 0) p.Solid(new IntVec3(x0, 0, z0 + k), built);
+                        if (j == 0) p.Solid(new IntVec3(x0 + k, 0, z0), built);
+                    }
+                    for (int a = 1; a < cell; a++) for (int b = 1; b < cell; b++) p.Floor(new IntVec3(x0 + a, 0, z0 + b), p.main);
+                    if (Chance(0.6f)) p.Slot(new IntVec3(x0 + 1 + Rand.Range(0, Mathf.Max(1, cell - 2)), 0, z0 + 1));
+                }
+            // a way in on each side
+            for (int s = 0; s < 4; s++)
+            {
+                IntVec3 e = s == 0 ? new IntVec3(area.minX, 0, p.mid.z) : s == 1 ? new IntVec3(area.minX + nx * cell, 0, p.mid.z) : s == 2 ? new IntVec3(p.mid.x, 0, area.minZ) : new IntVec3(p.mid.x, 0, area.minZ + nz * cell);
+                p.Disc(p.V(e), 1.6f, delegate(IntVec3 c) { p.Clear(c); });
+            }
+            p.Rim(3f);
+        }
+
+        // a formal garden: a round walk about the middle, straight walks out to the edges, beds between them edged
+        // with hedges of rock (or glass: the place's stone), a gap at each corner
+        static void Garden(PitPlan p, bool built, int style)
+        {
+            p.NoiseFloor(0.05f);
+            int walk = 3;
+            p.Ring(p.MidV, 13f, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.5f, delegate(IntVec3 d) { p.Floor(d, p.lo); }); });
+            for (int s = 0; s < (style == 2 ? 8 : 4); s++)
+                p.Line(p.MidV, p.MidV + Vector3Utility.FromAngleFlat(s * (style == 2 ? 45f : 90f)) * p.Reach * 1.5f, walk, delegate(IntVec3 c) { p.Floor(c, p.lo); });
+            int bed = style == 3 ? 16 : style == 4 ? 9 : 12;
+            for (int z = 8; z + bed < p.H - 8; z += bed + walk)
+                for (int x = 8; x + bed < p.W - 8; x += bed + walk)
+                {
+                    CellRect r = new CellRect(x, z, bed, bed);
+                    if (r.CenterCell.InHorDistOf(p.mid, 16f)) continue;
+                    bool onWalk = false;
+                    foreach (IntVec3 c in r) if (c.GetTerrain(p.map) == p.lo) { onWalk = true; break; }
+                    if (onWalk) continue;
+                    foreach (IntVec3 c in r) p.Floor(c, p.hi);
+                    foreach (IntVec3 c in r.EdgeCells)
+                    {
+                        bool corner = (c.x == r.minX || c.x == r.maxX) && (c.z == r.minZ || c.z == r.maxZ);
+                        if (!corner && !Chance(0.1f)) p.Solid(c, built);
+                    }
+                    if (style == 4) { p.Slot(r.CenterCell); }                                  // one skep to a bed
+                    else { p.Slot(r.CenterCell); if (bed >= 12 && Chance(0.5f)) p.Slot(r.CenterCell + new IntVec3(3, 0, 3)); }
+                }
+            p.Rim(4f);
+        }
+
+        // a building of pools or tanks in a grid, walks between them
+        static void Tanks(PitPlan p, int tw, int th, int gap, bool pools)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = p.Inset(10);
+            p.Box(b, true, p.main, 4, 0.03f);
+            for (int z = b.minZ + gap; z + th < b.maxZ - 2; z += th + gap)
+                for (int x = b.minX + gap; x + tw < b.maxX - 2; x += tw + gap)
+                {
+                    CellRect r = new CellRect(x, z, tw, th);
+                    if (r.ExpandedBy(3).Contains(p.mid)) continue;
+                    if (pools)
+                    {
+                        foreach (IntVec3 c in r) p.Floor(c, p.pool ?? p.lo);
+                        foreach (IntVec3 c in r.ExpandedBy(1).EdgeCells) p.Floor(c, p.hi);
+                        p.Slot(new IntVec3(r.CenterCell.x, 0, r.maxZ + 2));
+                    }
+                    else
+                    {
+                        // a tank: glass on three sides, open on the fourth
+                        foreach (IntVec3 c in r.EdgeCells) if (c.z != r.minZ || c.x == r.minX || c.x == r.maxX) p.Wall(c);
+                        foreach (IntVec3 c in r.ContractedBy(1)) p.Floor(c, p.lo);
+                        p.Slot(new IntVec3(r.CenterCell.x, 0, r.minZ - 2));
+                    }
+                }
+            p.Rim(4f);
+        }
+
+        // small boxes in a regular grid (cages, stalls, bays, display stands), each open on one side
+        static void Lattice(PitPlan p, int pitch, int size, bool building, bool islands)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect area = p.Inset(building ? 10 : 8);
+            if (building) p.Box(area, true, p.main, 4, 0.03f);
+            for (int z = area.minZ + 4; z + size < area.maxZ - 3; z += pitch)
+                for (int x = area.minX + 4; x + size < area.maxX - 3; x += pitch)
+                {
+                    CellRect r = new CellRect(x, z, size, size);
+                    if (r.ExpandedBy(4).Contains(p.mid)) continue;
+                    if (islands)
+                    {
+                        foreach (IntVec3 c in r) p.Floor(c, p.hi);               // a display island, no walls
+                        p.Slot(r.CenterCell);
+                        continue;
+                    }
+                    int open = Rand.Range(0, 4);
+                    foreach (IntVec3 c in r.EdgeCells)
+                    {
+                        bool side = open == 0 ? c.z == r.minZ : open == 1 ? c.z == r.maxZ : open == 2 ? c.x == r.minX : c.x == r.maxX;
+                        bool corner = (c.x == r.minX || c.x == r.maxX) && (c.z == r.minZ || c.z == r.maxZ);
+                        if (!side || corner) p.Wall(c);
+                    }
+                    foreach (IntVec3 c in r.ContractedBy(1)) p.Floor(c, p.lo);
+                    IntVec3 front = open == 0 ? new IntVec3(r.CenterCell.x, 0, r.minZ - 1) : open == 1 ? new IntVec3(r.CenterCell.x, 0, r.maxZ + 1) : open == 2 ? new IntVec3(r.minX - 1, 0, r.CenterCell.z) : new IntVec3(r.maxX + 1, 0, r.CenterCell.z);
+                    p.Slot(size >= 5 ? r.CenterCell : front);
+                }
+            p.Rim(3f);
+        }
+
+        // round rooms (domes, kilns) joined to the middle by paths; one dome given as a fraction is the whole layer
+        static void Domes(PitPlan p, int count, float rMin, float rMax)
+        {
+            p.NoiseFloor(0.05f);
+            if (count == 1 && rMax < 1f)
+            {
+                float big = p.Reach * 2f * rMax;
+                p.Disc(p.MidV, big, delegate(IntVec3 c) { p.Floor(c, p.main); });
+                p.Ring(p.MidV, big, 4, 3f, delegate(IntVec3 c) { p.Wall(c); });
+                for (float r = 14f; r < big - 4f; r += 6f)
+                {
+                    p.Ring(p.MidV, r, 6, 3f, delegate(IntVec3 c) { if (Chance(0.5f)) p.Wall(c); });       // rows of seats
+                    p.Slot((p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (r + 3f)).ToIntVec3());
+                }
+                p.Rim(3f);
+                return;
+            }
+            var placed = new List<Vector3>();
+            for (int t = 0; t < 300 && placed.Count < count; t++)
+            {
+                float r = Rand.Range(rMin, rMax);
+                Vector3 c = new Vector3(Rand.Range(r + 8f, p.W - r - 8f), 0f, Rand.Range(r + 8f, p.H - r - 8f));
+                if ((c - p.MidV).magnitude < r + 12f) continue;
+                bool clash = false;
+                foreach (Vector3 o in placed) if ((o - c).magnitude < r + rMax + 5f) clash = true;
+                if (clash) continue;
+                placed.Add(c);
+                p.Line(c, p.MidV, 3f, delegate(IntVec3 cell) { p.Floor(cell, p.hi); });
+                p.Disc(c, r, delegate(IntVec3 cell) { p.Floor(cell, p.main); });
+                p.Ring(c, r, 2, 2.5f, delegate(IntVec3 cell) { p.Wall(cell); });
+                p.Slot(c.ToIntVec3());
+            }
+            p.Rim(3f);
+        }
+
+        // a rink: one great oval wall with a few ways in, rows of seats outside it
+        static void Oval(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            float a = p.Reach * 0.85f, b = p.Reach * 0.55f;
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 d = p.V(c) - p.MidV;
+                float e = (d.x * d.x) / (a * a) + (d.z * d.z) / (b * b);
+                if (e < 1f) p.Floor(c, p.main);
+                float ang = d.AngleFlat();
+                bool way = Mathf.Abs(Mathf.DeltaAngle(ang, 0f)) < 4f || Mathf.Abs(Mathf.DeltaAngle(ang, 180f)) < 4f || Mathf.Abs(Mathf.DeltaAngle(ang, 90f)) < 4f || Mathf.Abs(Mathf.DeltaAngle(ang, 270f)) < 4f;
+                if (Mathf.Abs(e - 1f) < 0.02f && !way) p.Wall(c);
+                foreach (float row in new[] { 1.25f, 1.45f, 1.65f })
+                    if (Mathf.Abs(e - row) < 0.015f && !way && Chance(0.8f)) p.Wall(c);
+                if (Mathf.Abs(e - 0.9f) < 0.01f && Chance(0.08f)) p.Slot(c);
+            }
+            p.Rim(3f);
+        }
+
+        // wrecks: hulls lying in rows, broken open; upside down (keels up) on the upside-down sea
+        static void Hulls(PitPlan p, int count, bool keelsUp)
+        {
+            p.NoiseFloor(0.05f);
+            ThingDef wood = DefDatabase<ThingDef>.GetNamedSilentFail("WoodLog");
+            ThingDef keep = p.stuff;
+            if (wood != null) p.stuff = wood;
+            float rowAng = Rand.Range(0f, 180f);
+            for (int t = 0, made = 0; t < count * 6 && made < count; t++)
+            {
+                Vector3 c = new Vector3(Rand.Range(15f, p.W - 15f), 0f, Rand.Range(15f, p.H - 15f));
+                if ((c - p.MidV).magnitude < 25f) continue;
+                float len = Rand.Range(16f, 30f), beam = len * Rand.Range(0.28f, 0.36f);
+                Vector3 dir = Vector3Utility.FromAngleFlat(rowAng + Rand.Range(-15f, 15f)), side = Vector3Utility.FromAngleFlat(rowAng + 90f);
+                bool clash = false;
+                p.Disc(c, len / 2f, delegate(IntVec3 cell) { if (cell.GetEdifice(p.map) != null) clash = true; });
+                if (clash) continue;
+                made++;
+                // the hull's outline: pointed at the bow, square at the stern
+                for (float u = -len / 2f; u <= len / 2f; u += 0.5f)
+                {
+                    float f = (u + len / 2f) / len;
+                    float half = beam / 2f * (f > 0.65f ? Mathf.Sqrt(Mathf.Max(0f, (1f - f) / 0.35f)) : 1f);
+                    for (int s = -1; s <= 1; s += 2)
+                    {
+                        IntVec3 cell = (c + dir * u + side * s * half).ToIntVec3();
+                        if (!Chance(0.18f)) p.Wall(cell);
+                    }
+                    for (float w = -half + 1f; w < half; w += 0.7f) p.Floor((c + dir * u + side * w).ToIntVec3(), keelsUp ? p.lo : p.hi);
+                    if (keelsUp) p.Wall((c + dir * u).ToIntVec3());                      // the keel along the middle
+                }
+                foreach (int s in new[] { -1, 1 }) p.Line(c - dir * len / 2f + side * s * beam / 2f, c - dir * len / 2f, 1f, delegate(IntVec3 cell) { p.Wall(cell); });
+                p.Slot((c + side * (beam / 2f + 2.5f)).ToIntVec3());
+                if (!keelsUp) p.Slot(c.ToIntVec3());
+            }
+            p.stuff = keep;
+            p.Rim(4f);
+        }
+
+        // a canal across the layer, banks of stone, towpaths, locks across it and a footbridge or two
+        static void Canal(PitPlan p, int width, int locks)
+        {
+            p.NoiseFloor(0.05f);
+            bool alongX = Chance(0.5f);
+            int at = (alongX ? p.mid.z : p.mid.x) + (Chance(0.5f) ? 1 : -1) * Rand.Range(16, 28);
+            int length = alongX ? p.W : p.H;
+            for (int t = 0; t < length; t++)
+                for (int k = -width / 2 - 3; k <= width / 2 + 3; k++)
+                {
+                    IntVec3 c = alongX ? new IntVec3(t, 0, at + k) : new IntVec3(at + k, 0, t);
+                    int ak = Mathf.Abs(k);
+                    if (ak <= width / 2) p.Floor(c, p.pool ?? p.lo);
+                    else if (ak == width / 2 + 1) { if (t % 17 != 0) p.Rock(c); }                     // the bank, with steps down
+                    else p.Floor(c, p.hi);                                                              // the towpath
+                }
+            int pitch = length / (locks + 1);
+            for (int l = 1; l <= locks; l++)
+            {
+                int t0 = l * pitch;
+                for (int k = -width / 2; k <= width / 2; k++)
+                {
+                    if (Mathf.Abs(k) <= 1) continue;                                                    // the gate's gap
+                    p.Wall(alongX ? new IntVec3(t0, 0, at + k) : new IntVec3(at + k, 0, t0));
+                    p.Wall(alongX ? new IntVec3(t0 + 9, 0, at + k) : new IntVec3(at + k, 0, t0 + 9));
+                }
+                p.Slot(alongX ? new IntVec3(t0 + 4, 0, at + width / 2 + 3) : new IntVec3(at + width / 2 + 3, 0, t0 + 4));
+            }
+            // a millrace off it towards the middle, for the mill
+            p.Line(alongX ? new Vector3(p.mid.x + 18, 0, at) : new Vector3(at, 0, p.mid.z + 18), p.MidV + new Vector3(14f, 0f, 14f), 3f, delegate(IntVec3 c) { p.Floor(c, p.pool ?? p.lo); });
+            p.Rim(4f);
+        }
+
+        // buildings round courtyards: a ring of rooms about an open yard (a workshop, a shop and its back yard)
+        static void Courtyards(PitPlan p, int count, int yard)
+        {
+            p.NoiseFloor(0.05f);
+            var placed = new List<CellRect>();
+            int depth = 6;
+            for (int t = 0; t < 200 && placed.Count < count; t++)
+            {
+                int size = yard + depth * 2 + 2;
+                int x = Rand.Range(8, p.W - size - 8), z = Rand.Range(8, p.H - size - 8);
+                CellRect outer = new CellRect(x, z, size, size);
+                if (outer.ExpandedBy(6).Contains(p.mid)) continue;
+                bool clash = false;
+                foreach (CellRect o in placed) if (o.ExpandedBy(5).Overlaps(outer)) clash = true;
+                if (clash) continue;
+                placed.Add(outer);
+                p.Box(outer, true, p.main, 2, 0.05f);
+                CellRect inner = outer.ContractedBy(depth);
+                foreach (IntVec3 c in inner) p.Floor(c, p.hi);
+                foreach (IntVec3 c in inner.EdgeCells)
+                {
+                    bool door = (c.x == inner.CenterCell.x || c.z == inner.CenterCell.z);
+                    if (!door) p.Wall(c);
+                }
+                // partitions between the rooms round the yard
+                for (int k = 0; k < 4; k++)
+                {
+                    IntVec3 a = k == 0 ? new IntVec3(inner.minX, 0, outer.minZ) : k == 1 ? new IntVec3(inner.maxX, 0, outer.minZ) : k == 2 ? new IntVec3(outer.minX, 0, inner.minZ) : new IntVec3(outer.minX, 0, inner.maxZ);
+                    for (int s = 0; s < depth; s++) p.Wall(k < 2 ? a + new IntVec3(0, 0, s) : a + new IntVec3(s, 0, 0));
+                }
+                p.Slot(inner.CenterCell);
+                p.Slot(new IntVec3(inner.CenterCell.x, 0, outer.minZ + depth / 2));
+                p.Slot(new IntVec3(inner.CenterCell.x, 0, outer.maxZ - depth / 2));
+            }
+            // lanes between them
+            foreach (CellRect o in placed) p.Line(p.V(o.CenterCell), p.MidV, 3f, delegate(IntVec3 c) { if (c.GetEdifice(p.map) == null) p.Floor(c, p.lo); });
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- after: everything joined to the middle
+        // Every open part of the layer is joined to the middle: from any shut-in pocket a way is cut straight towards
+        // the middle until it meets ground already joined.
+        public static void Connect(PitPlan p)
+        {
+            Map map = p.map;
+            int w = p.W, h = p.H;
+            bool[] reached = new bool[w * h];
+            var q = new Queue<IntVec3>();
+            Action<IntVec3> seed = delegate(IntVec3 s)
+            {
+                q.Enqueue(s); reached[s.z * w + s.x] = true;
+                while (q.Count > 0)
+                {
+                    IntVec3 c = q.Dequeue();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        if (!n.InBounds(map) || reached[n.z * w + n.x] || Blocked(map, n)) continue;
+                        reached[n.z * w + n.x] = true;
+                        q.Enqueue(n);
+                    }
+                }
+            };
+            seed(p.mid);
+            for (int round = 0; round < 400; round++)
+            {
+                IntVec3 lost = IntVec3.Invalid;
+                for (int i = 0; i < w * h && !lost.IsValid; i += 1)
+                {
+                    if (reached[i]) continue;
+                    IntVec3 c = new IntVec3(i % w, 0, i / w);
+                    if (!Blocked(map, c) && p.In(c)) lost = c;
+                }
+                if (!lost.IsValid) return;
+                // cut towards the middle until it meets the joined ground
+                Vector3 a = p.V(lost), b = p.MidV;
+                float len = (b - a).magnitude;
+                IntVec3 last = lost;
+                for (float t = 0f; t <= len; t += 0.5f)
+                {
+                    IntVec3 c = Vector3.Lerp(a, b, t / len).ToIntVec3();
+                    if (!c.InBounds(map)) continue;
+                    if (reached[c.z * w + c.x] && !Blocked(map, c)) break;
+                    if (Blocked(map, c)) p.Clear(c);
+                    IntVec3 c2 = c + (Mathf.Abs(b.x - a.x) > Mathf.Abs(b.z - a.z) ? IntVec3.North : IntVec3.East);
+                    if (c2.InBounds(map) && Blocked(map, c2)) p.Clear(c2);
+                    last = c;
+                }
+                seed(lost);
+            }
+        }
+
+        static bool Blocked(Map map, IntVec3 c)
+        {
+            Building b = c.GetEdifice(map);
+            if (b != null && b.def.passability == Traversability.Impassable) return true;
+            TerrainDef t = c.GetTerrain(map);
+            return t != null && t.passability == Traversability.Impassable;
+        }
+    }
+}
