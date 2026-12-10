@@ -490,6 +490,7 @@ namespace OpenSeas
                 float a = Rand.Range(0f, 6.283f);
                 Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
                 shark = new Shark { pos = mouth + dir * CesspitWhirl.Radius * 0.4f, vel = dir * 0.8f, aim = mouth + dir * (deepR + 10f), size = Rand.Range(3f, 4.2f), stage = 0, fade = 0f };
+                rings.Add(new Ring { at = shark.pos, born = clock, life = 3.2f, r0 = 1f, r1 = 6f, alpha = 0.3f });       // where it breaks out of the mouth
             }
             Shark s = shark;
             if (dt > 0f)
@@ -523,6 +524,11 @@ namespace OpenSeas
                 s.vel = Vector2.Lerp(s.vel, desired, Mathf.Clamp01(dt * 0.7f));
                 Vector2 np = s.pos + s.vel * dt;
                 if (Band(C(np)) < 0) { s.vel = -s.vel * 0.3f; s.aim = mouth; } else s.pos = np;
+                if (s.fade > 0.4f && Rand.Value < dt * 1.3f)          // its wake: faint rings left behind its tail
+                {
+                    Vector2 back = s.vel.sqrMagnitude > 0.0001f ? -s.vel.normalized : Vector2.zero;
+                    rings.Add(new Ring { at = s.pos + back * s.size * 0.45f + Rand.InsideUnitCircle * 0.2f, born = clock, life = 1.8f, r0 = 0.4f, r1 = 1.9f, alpha = 0.2f * s.fade });
+                }
             }
             if (s.fade > 0.3f && wading.Count < 30) wading.Add(s.pos);           // the small fish flee it as they flee waders
             if (!view.Contains(C(s.pos))) return;
