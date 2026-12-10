@@ -4,6 +4,7 @@
 //  - bubbles: a fine rise everywhere, steady columns from cracks in the floor, and a puff from every colonist and
 //    creature breathing out now and then;
 //  - marine snow: pale specks sinking slowly through it all;
+//  - on layer 1, the whirlpool above: bubbles spiralling down into the middle;
 //  - no rain or snow down here: the weather is kept clear (fog is let be).
 // Everything is drawn each frame within the camera's view, painted in code, and moves with the game's speed (still
 // when paused). C# 5.
@@ -25,6 +26,7 @@ namespace OpenSeas
         readonly List<Bit> snow = new List<Bit>();
         readonly List<Bit> pops = new List<Bit>();         // a burst bubble: a ring widening and fading
         readonly List<Vector3> movers = new List<Vector3>();  // where something is swimming through, this frame
+        readonly List<Bit> vortex = new List<Bit>();          // layer 1: the whirlpool above, bubbles spiralling down into the middle
         readonly List<IntVec3> vents = new List<IntVec3>();
         readonly Dictionary<int, float> nextBreath = new Dictionary<int, float>();
         float clock, scrollA, scrollB;
@@ -203,6 +205,27 @@ namespace OpenSeas
                 }
             }
 
+            // layer 1: under the whirlpool, its bubbles come spiralling down into the middle (at = angle, radius, unused)
+            if (depth == 1)
+            {
+                Vector3 c0 = map.Center.ToVector3Shifted();
+                if (view.ExpandedBy(10).Contains(map.Center))
+                {
+                    if (dt > 0f && vortex.Count < 90 && Rand.Value < dt * 18f)
+                        vortex.Add(new Bit { at = new Vector3(Rand.Range(0f, 360f), 0f, 0f), size = Rand.Range(0.1f, 0.26f), life = 0f, max = Rand.Range(2.5f, 4.5f), phase = Rand.Range(5f, 8f) });
+                    for (int i = vortex.Count - 1; i >= 0; i--)
+                    {
+                        Bit b = vortex[i];
+                        b.life += dt;
+                        if (b.life >= b.max) { vortex.RemoveAt(i); continue; }
+                        float f = b.life / b.max, r = b.phase * (1f - f) + 0.3f;
+                        b.at.x += dt * (60f + 140f * f);                     // faster as it nears the middle
+                        Vector3 p = c0 + Vector3Utility.FromAngleFlat(-b.at.x) * r;
+                        p.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+                        Draw(bubbleMat, p, b.size * (1f - f * 0.5f), b.size * (1f - f * 0.5f), 0f, new Color(1f, 1f, 1f, Mathf.Clamp01(f / 0.1f) * (1f - f) * 0.8f));
+                    }
+                }
+            }
             if (dt > 0f) Step(dt, view);
             float by = AltitudeLayer.MoteOverhead.AltitudeFor();
             for (int i = 0; i < bubbles.Count; i++)
