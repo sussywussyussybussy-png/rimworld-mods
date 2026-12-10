@@ -64,7 +64,7 @@ namespace OpenSeas
             if (p == null || !p.Spawned || p.Dead || p.Downed || p.Faction != null || p.InMentalState || p.jobs == null) return false;
             if (p.stances != null && p.stances.stunner != null && p.stances.stunner.Stunned) return false;
             Job j = p.CurJob;
-            return j == null || j.def == JobDefOf.Wait_Wander || j.def == JobDefOf.Wait || j.def == JobDefOf.GotoWander;
+            return j == null || j.def == JobDefOf.Wait_Wander || j.def == JobDefOf.GotoWander;      // a plain Wait is a creature holding still on purpose (an ambush, a rest): leave it be
         }
 
         void Move()
@@ -75,6 +75,7 @@ namespace OpenSeas
             foreach (Pawn p in nextTrip.Keys) if (!p.Spawned || p.Map != map) { if (gone == null) gone = new List<Pawn>(); gone.Add(p); }
             if (gone != null) foreach (Pawn p in gone) nextTrip.Remove(p);
 
+            fleeing.Clear();
             HashSet<Pawn> reacted = React(now);
             Arrivals(reacted);
             Wounded(reacted, now);
@@ -88,7 +89,7 @@ namespace OpenSeas
             Lurk(reacted, now);
             // group them: kind -> creatures
             var byKind = new Dictionary<ThingDef, List<FishPawn>>();
-            bool night = Night();
+            bool night = Night(map);
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
@@ -226,6 +227,7 @@ namespace OpenSeas
                 f.jobs.StartJob(j, JobCondition.InterruptForced);
                 if (f.Position.ShouldSpawnMotesAt(map)) { FleckMaker.ThrowAirPuffUp(f.DrawPos, map); FleckMaker.ThrowAirPuffUp(f.DrawPos + new Vector3(0.2f, 0f, 0.2f), map); }
                 nextTrip[f] = Find.TickManager.TicksGame + 250 * 3;
+                fleeing.Add(f);
                 if (spread) foreach (Pawn x in map.mapPawns.AllPawnsSpawned)      // round 43: the panic spreads to small things of any kind close by
                     {
                         FishPawn o = x as FishPawn;
@@ -240,11 +242,13 @@ namespace OpenSeas
         // ---- round 37: arrivals. A person who has just come down the hole (standing within 3 of it, not seen here at the
         // last look) sends up a burst of bubbles, and the small creatures near the hole scatter.
         readonly HashSet<Pawn> seenPeople = new HashSet<Pawn>();
+        bool primed;
 
         void Arrivals(HashSet<Pawn> done)
         {
             List<Pawn> now = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned) if (!p.Dead && p.RaceProps.Humanlike) now.Add(p);
+            if (!primed) { primed = true; seenPeople.UnionWith(now); }      // after a load, the people already here are not arrivals
             foreach (Pawn p in now)
             {
                 if (seenPeople.Contains(p) || !p.Position.InHorDistOf(map.Center, 3f)) continue;
@@ -300,7 +304,7 @@ namespace OpenSeas
             {
                 FishPawn f = x as FishPawn;
                 if (f == null || done.Contains(f) || f.health == null || f.health.summaryHealth.SummaryHealthPercent >= 0.5f || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
-                if (Snug(f.Position)) { done.Add(f); nextTrip[f] = now + 250 * 12; continue; }
+                if (Snug(f.Position)) { Hold(f, 250 * 12); done.Add(f); nextTrip[f] = now + 250 * 12; continue; }
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 10f, false))
                 {
                     if (!c.InBounds(map) || !c.Standable(map) || !Snug(c) || !Rand.Chance(0.25f) || !f.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
@@ -316,13 +320,13 @@ namespace OpenSeas
         // rock or a wall near them and wait there, still, for something to come by.
         void Lurk(HashSet<Pawn> done, int now)
         {
-            if (Night()) return;
+            if (Night(map)) return;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
                 if (f == null || done.Contains(f) || !f.RaceProps.predator || f.Fish == null || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
                 if (PitCreatures.Sight(f.Fish.defName, false) <= 0f) continue;
-                if (Snug(f.Position)) { if (Rand.Chance(0.8f)) { done.Add(f); nextTrip[f] = now + 250 * 8; } continue; }
+                if (Snug(f.Position)) { if (Rand.Chance(0.8f)) { Hold(f, 250 * 8); done.Add(f); nextTrip[f] = now + 250 * 8; } continue; }
                 if (!Rand.Chance(0.3f)) continue;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 10f, false))
                 {
@@ -339,7 +343,7 @@ namespace OpenSeas
         // each other by day part again: the later one sets off away from the other.
         void Spread(HashSet<Pawn> done)
         {
-            if (Night()) return;
+            if (Night(map)) return;
             List<FishPawn> big = new List<FishPawn>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
@@ -367,7 +371,7 @@ namespace OpenSeas
         // bubbles, and the other darts off ahead of it.
         void Play(HashSet<Pawn> done, int now)
         {
-            if (Night() || !Rand.Chance(0.3f)) return;
+            if (Night(map) || !Rand.Chance(0.3f)) return;
             List<FishPawn> players = new List<FishPawn>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
@@ -398,6 +402,7 @@ namespace OpenSeas
 
         static void Dash(Pawn p, IntVec3 c)
         {
+            if (fleeing.Contains(p)) return;
             Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
             j.locomotionUrgency = LocomotionUrgency.Sprint;
             p.jobs.StartJob(j, JobCondition.InterruptForced);
@@ -406,22 +411,22 @@ namespace OpenSeas
         // ---- round 13: night shelter. From 10 at night to 5 in the morning (the game's clock, as on the surface), small
         // creatures that are no predators tuck in against rock or a wall near them (within 8) and stay put a while; by
         // day they go about again. Shoals shelter too, each fish on its own.
-        public static bool Night()
+        public static bool Night(Map map)
         {
-            int h = (int)((Find.TickManager.TicksAbs % GenDate.TicksPerDay) / GenDate.TicksPerHour);
+            int h = GenLocalDate.HourOfDay(map);
             return h >= 22 || h < 5;
         }
 
         void Shelter(HashSet<Pawn> done, int now)
         {
-            if (!Night()) return;
+            if (!Night(map)) return;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
                 if (f == null || done.Contains(f) || f.RaceProps.predator || !Idle(f) || f.CurJobDef == JobDefOf.GotoWander) continue;
                 FishInfo info = FishKinds.OfRace(f.def);
                 if (info == null || info.size >= 0.8f) continue;
-                if (Snug(f.Position)) { done.Add(f); nextTrip[f] = now + 250 * 6; continue; }       // already tucked in: stay
+                if (Snug(f.Position)) { Hold(f, 250 * 6); done.Add(f); nextTrip[f] = now + 250 * 6; continue; }       // already tucked in: stay
                 if (!Rand.Chance(0.4f)) continue;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(f.Position, 8f, false))
                 {
@@ -577,9 +582,9 @@ namespace OpenSeas
                 for (int t = 0; t < 6; t++)
                 {
                     IntVec3 c = dest + GenRadial.RadialPattern[Rand.Range(1, 25)];
-                    if (c.InBounds(map) && c.Standable(map)) { near = c; break; }
+                    if (c.InBounds(map) && c.Standable(map) && f.CanReach(c, PathEndMode.OnCell, Danger.Some)) { near = c; break; }
                 }
-                Go(f, near);
+                if (near != dest || f.CanReach(dest, PathEndMode.OnCell, Danger.Some)) Go(f, near);
             }
         }
 
@@ -591,7 +596,7 @@ namespace OpenSeas
                 if (!Idle(f) || f.Position.InHorDistOf(leader.Position, 6f)) continue;
                 if (f.CurJobDef == JobDefOf.GotoWander) continue;
                 IntVec3 c = leader.Position + GenRadial.RadialPattern[Rand.Range(1, 25)];
-                if (c.InBounds(map) && c.Standable(map)) Go(f, c);
+                if (c.InBounds(map) && c.Standable(map) && f.CanReach(c, PathEndMode.OnCell, Danger.Some)) Go(f, c);
             }
         }
 
@@ -620,7 +625,12 @@ namespace OpenSeas
             string key = null;
             try { key = GenStep_CesspitLayer.LayoutKey(map); } catch (Exception) { }
             r = key != null && Running.Contains(key);
-            if (running.Count > 64) running.Clear();
+            if (running.Count > 4)      // let go of maps that are gone (a save loaded, a layer closed)
+            {
+                List<Map> gone = new List<Map>();
+                foreach (Map m in running.Keys) if (!Find.Maps.Contains(m)) gone.Add(m);
+                foreach (Map m in gone) running.Remove(m);
+            }
             running[map] = r;
             return r;
         }
@@ -661,8 +671,21 @@ namespace OpenSeas
             return false;
         }
 
+        // fish sent bolting this pass: the later behaviours of the same pass do not turn them round
+        static readonly HashSet<Pawn> fleeing = new HashSet<Pawn>();
+
+        // hold still where it is a while (a Wait the behaviours leave alone till it runs out)
+        static void Hold(Pawn p, int ticks)
+        {
+            if (p.jobs == null || fleeing.Contains(p)) return;
+            Job j = JobMaker.MakeJob(JobDefOf.Wait);
+            j.expiryInterval = ticks;
+            p.jobs.StartJob(j, JobCondition.InterruptForced);
+        }
+
         static void Go(Pawn p, IntVec3 c)
         {
+            if (fleeing.Contains(p)) return;
             Job j = JobMaker.MakeJob(JobDefOf.GotoWander, c);
             j.locomotionUrgency = LocomotionUrgency.Walk;
             p.jobs.StartJob(j, JobCondition.InterruptForced);

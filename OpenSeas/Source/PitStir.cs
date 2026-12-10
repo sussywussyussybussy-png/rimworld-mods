@@ -128,7 +128,7 @@ namespace OpenSeas
                 features.Clear(); kinds.Clear();
                 List<Thing> all = map.listerThings.AllThings;
                 for (int i = 0; i < all.Count; i++)
-                    if (all[i].def.defName.StartsWith("OS_PitFeature_")) { features.Add(all[i]); kinds.Add(Kind(all[i].def.defName)); }
+                    if (all[i].def.defName.StartsWith("OS_PitFeature_", StringComparison.Ordinal)) { features.Add(all[i]); kinds.Add(Kind(all[i].def.defName)); }
             }
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
             for (int i = 0; i < features.Count; i++)
@@ -233,7 +233,7 @@ namespace OpenSeas
                 if (spots == null)
                 {
                     spots = new List<Vector3>(); spotHeading = new List<float>();
-                    for (int k = 0; k < 2; k++) { spots.Add(CellFinder.RandomCell(map).ToVector3Shifted()); spotHeading.Add(Rand.Range(0f, 360f)); }
+                    for (int k = 0; k < 2; k++) { spots.Add(CellFinder.RandomNotEdgeCell(5, map).ToVector3Shifted()); spotHeading.Add(Rand.Range(0f, 360f)); }
                 }
                 for (int k = 0; k < spots.Count; k++)
                 {
@@ -301,17 +301,18 @@ namespace OpenSeas
                     FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.35f, 0.6f), col);
                 }
             // round 42: the mill's wheels. Round each of the mill's own things on screen, four spokes of light turn
-            if (place == "Mill")
-                for (int i = 0; i < features.Count; i++)
+            if (place == "Mill")       // (at most six wheels turning on screen at a time)
+                for (int i = 0, wheels = 0; i < features.Count && wheels < 6; i++)
                 {
                     Thing t = features[i];
                     if (!t.Spawned || !view.Contains(t.Position)) continue;
+                    wheels++;
                     float spin = (now * 0.8f + t.thingIDNumber * 37f) % 90f;
                     for (int s = 0; s < 4; s++) Hand(map, view, t.DrawPos, spin + s * 90f, 3.2f, 0.6f, 1f);
                 }
             // round 45: at night the eyes of the creatures that hunt divers catch the light: a pair of small glints at
             // the head now and then. Round 47: in the star places a fixed field of stars twinkles, a few at a time.
-            if (PitLife.Night())
+            if (PitLife.Night(map))
                 foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
                 {
                     FishPawn f = x as FishPawn;
@@ -384,7 +385,7 @@ namespace OpenSeas
             }
             else if (place == "Clock")
             {
-                float hours = (Find.TickManager.TicksAbs % GenDate.TicksPerDay) / (float)GenDate.TicksPerHour;
+                float hours = GenLocalDate.DayPercent(map) * 24f;
                 Hand(map, view, (hours % 12f) / 12f * 360f, Mathf.Min(map.Size.x, map.Size.z) * 0.22f, 1.6f);
                 Hand(map, view, (hours % 1f) * 360f, Mathf.Min(map.Size.x, map.Size.z) * 0.38f, 1.1f);
             }
@@ -428,7 +429,7 @@ namespace OpenSeas
                 for (int band = 0; band < 3; band++)
                 {
                     float z0 = map.Size.z * (0.25f + 0.25f * band);
-                    for (int x = view.minX; x <= view.maxX; x += 3)
+                    for (int x = view.minX; x <= view.maxX; x += 6)
                     {
                         if (!Rand.Chance(0.45f)) continue;
                         IntVec3 c = new IntVec3(x, 0, Mathf.RoundToInt(z0 + Mathf.Sin(x * 0.09f + now * 0.0025f + band * 2.1f) * 7f));
