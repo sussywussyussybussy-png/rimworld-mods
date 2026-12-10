@@ -43,7 +43,7 @@ namespace OpenSeas
         }
     }
 
-    public static class PitFilters
+    public static partial class PitFilters
     {
         const PitMotif No = PitMotif.None, Ca = PitMotif.Caustic, Bu = PitMotif.Bubbles, Mo = PitMotif.Motes, Sp = PitMotif.Sparkle,
             Ra = PitMotif.Rays, Mu = PitMotif.Murk, Ri = PitMotif.Ripples, St = PitMotif.Streaks, Fl = PitMotif.Flakes, Sk = PitMotif.Specks;
@@ -287,6 +287,16 @@ namespace OpenSeas
             f.vigMat.color = f.vig;
             f.aMat = MotifMat(f.a, f.aCol);
             f.bMat = MotifMat(f.b, f.bCol);
+            // the place's own pattern takes the first motif's place (PitFilterGlyphs.cs)
+            Texture2D o = Own(f.key);
+            if (o != null)
+            {
+                if (f.a == PitMotif.None) { f.a = PitMotif.Motes; f.aCol = new Color(0.9f, 0.95f, 1f, 0.3f); }
+                f.aCol.a = Mathf.Max(f.aCol.a, 0.3f);
+                f.aMat = MotifMat(f.a, f.aCol);
+                f.aMat.mainTexture = o;
+                f.aScale = Mathf.Max(f.aScale, 16f);
+            }
         }
 
         // Light things glow on the water; dark things (tar, ink, soot) are laid over it.

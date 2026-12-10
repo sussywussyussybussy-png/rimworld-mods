@@ -1,6 +1,5 @@
 // THE WATER OVER EVERY LAYER: what makes a layer look like the bottom of the sea, on every layer alike.
-//  - a blue-green tint over everything, deeper and darker the deeper the layer;
-//  - rippling light (caustics) playing over the floor, two nets drifting different ways, fading with depth;
+//  (the tint and the patterns over the water are each place's own, PitFilters.cs)
 //  - slow shafts of light leaning down from far above, swaying, gone past the fifth layer;
 //  - bubbles: a fine rise everywhere, steady columns from cracks in the floor, and a puff from every colonist and
 //    creature breathing out now and then;
@@ -183,22 +182,8 @@ namespace OpenSeas
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2).ClipInsideMap(map);
             float deep = Mathf.Clamp01((depth - 1) / 8f);          // 0 on the first layer, 1 at the ninth and past
 
-            // the tint over everything
-            Vector3 mid = map.Center.ToVector3Shifted();
-            mid.y = AltitudeLayer.Weather.AltitudeFor() + 0.1f;
-            Draw(tintMat, mid, map.Size.x + 20f, map.Size.z + 20f, 0f, new Color(0.04f, 0.22f, 0.32f, Mathf.Lerp(0.13f, 0.32f, deep)));
-
-            // the light rippling on the floor
-            float light = Mathf.Lerp(0.30f, 0.07f, deep);
-            int tiles = Mathf.CeilToInt(Mathf.Max(map.Size.x, map.Size.z) / NetCell) + 4;
-            Mesh net = Net(tiles);
-            scrollA = (scrollA + dt * 0.35f) % NetCell;
-            scrollB = (scrollB + dt * 0.22f) % NetCell;
-            float y = AltitudeLayer.Floor.AltitudeFor() + 0.04f, size = netTiles * NetCell;
-            block.SetColor(ShaderPropertyIDs.Color, new Color(1f, 1f, 1f, light));
-            Graphics.DrawMesh(net, Matrix4x4.TRS(new Vector3(scrollA - 2f * NetCell, y, scrollA * 0.6f - 2f * NetCell), Quaternion.identity, new Vector3(size, 1f, size)), causticMat, 0, null, 0, block);
-            block.SetColor(ShaderPropertyIDs.Color, new Color(1f, 1f, 1f, light * 0.7f));
-            Graphics.DrawMesh(net, Matrix4x4.TRS(new Vector3(-scrollB - NetCell * 1.5f, y + 0.01f, scrollB * 0.9f - 2.3f * NetCell), Quaternion.identity, new Vector3(size * 1.37f, 1f, size * 1.37f)), causticMat, 0, null, 0, block);
+            // (the tint and the patterns over the water are each place's own filter, PitFilters.cs: none here, so they
+            // do not stack)
 
             // shafts of light from far above
             if (depth <= 5)
