@@ -548,9 +548,28 @@ namespace OpenSeas
                 };
         }
 
+        // The buttons a sub-hauler's own code gives, as far as they come: if the vehicle's code throws partway (a
+        // half-spawned sub, the user, 10 Dec), the ones before the fault are kept and the fault is logged once, so the
+        // button bar and the rest of the interface still draw.
+        static List<Gizmo> Guarded(IEnumerable<Gizmo> src)
+        {
+            var got = new List<Gizmo>();
+            if (src == null) return got;
+            IEnumerator<Gizmo> e = null;
+            try
+            {
+                e = src.GetEnumerator();
+                while (e.MoveNext()) if (e.Current != null) got.Add(e.Current);
+            }
+            catch (Exception ex) { Log.ErrorOnce("[Open Seas] the sub-hauler's own buttons failed (shown without them): " + ex.Message, 81224326); }
+            finally { try { if (e != null) e.Dispose(); } catch (Exception) { } }
+            return got;
+        }
+
         static IEnumerable<Gizmo> VehGizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
         {
-            foreach (Gizmo g in __result) yield return g;
+            if (!Is(__instance)) { foreach (Gizmo g in __result) yield return g; }
+            else foreach (Gizmo g in Guarded(__result)) yield return g;      // a sub-hauler: its own buttons failing must not take the interface down
             List<Gizmo> mine = new List<Gizmo>();
             try { foreach (Gizmo g in Buttons(__instance)) mine.Add(g); Command s = PitStrikeButton.For(__instance); if (s != null) mine.Add(s); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler's buttons: " + e, 81224324); }
