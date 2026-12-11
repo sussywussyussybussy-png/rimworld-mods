@@ -4463,6 +4463,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - Everyone else awake within 8 cells of them hears it faintly and has the thought too, so it rewards staying together
 - The loft tick now has a night branch; new memory list cooedBy (osCooedBy); ErrorOnce 81224372
 
+### Round 1115 (11 Dec), the strand
+- The strand: at dawn on about two days in three the crystal water leaves something on the cesspit's beach, at the water's edge, so a colonist walking the sand can tell what is below this season before anyone dives
+- Mostly 2 to 5 of layer 1's own plant (the harvest of the plant its biome grows now); a quarter of the time one of layer 1's day fish washed up dead (never the rare visitor); a tenth of the time 1 or 2 of a deeper layer's plant (layers 2 to 4 as they are this season), "come up a long way"
+- A message names the find and the biome it came from; new PitStrand.cs, from PitBottles' hourly tick (PitBottles.Shore now shared); ErrorOnce 81224378
+
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.
 

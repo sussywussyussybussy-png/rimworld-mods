@@ -87,6 +87,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the diva's song at dusk: " + e, 81224044); }
             try { PitAquarium.Noon(); }        // the last exhibit at noon (PitAquarium.cs, round 628)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last exhibit at noon: " + e, 81224018); }
+            try { PitStrand.Dawn(); }        // what the cesspit leaves on its strand at dawn (PitStrand.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the strand at dawn: " + e, 81224378); }
         }
 
         void Check()
@@ -141,7 +143,7 @@ namespace OpenSeas
         }
 
         // dry sand at the edge of the crystal water
-        static bool Shore(Map m, out IntVec3 at)
+        public static bool Shore(Map m, out IntVec3 at)
         {
             return CellFinderLoose.TryGetRandomCellWith(c =>
             {
