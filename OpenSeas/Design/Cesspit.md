@@ -296,7 +296,7 @@ What it means for the build:
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
 - A bestiary page listing each biome seen, its season and the creatures met by day and by night.
 - Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
-- A rare out-of-season biome (one visit in 20) that turns up whatever the season.
+- ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
 - The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.
 - The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
@@ -4539,6 +4539,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1131 (11 Dec), the depth record
 - Down the hole to a layer nobody of the colony has reached before, the party sets the record: each of them gets OS_PitThought_DeepestYet ("deeper than anyone", +4 for three days), a message names them (from layer 2 down), and the cesspit on the world map says how deep the colony has been and by whom (CesspitDive.deepestBy, saved)
 - CesspitDiving.Record, from Deeper; CesspitSite.GetInspectString; ErrorOnce 81224388
+
+### Round 1132 (11 Dec), out of season
+- About one layer in twenty (layers 1 to 8, never the strata or the open eye) is the place it would be in another season: the ice grotto in summer, the blazing reef in winter. A message says so ("Nobody knows why the cesspit does this, now and then")
+- Its life, temperature and features are that place's in full (it is the layer's biome while the party is in it); a chance at another season's fish and rare visitor without waiting for the season. CesspitDiving.Make, OutOfSeason = 0.05
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

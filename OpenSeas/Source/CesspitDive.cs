@@ -699,11 +699,21 @@ namespace OpenSeas
             if (selected) try { CameraJumper.TryJump(p); } catch { }
         }
 
+        public const float OutOfSeason = 0.05f;
         static Map Make(int depth, Map surface, out string biome, out bool rare)
         {
             PitBiomes.Reroll();
             PitBiomes.Forced = PitEye.Answers(depth) ? PitEye.Key : null;        // the open eye (round 601)
-            PitBiome b = PitBiomes.For(depth, PitBiomes.SeasonNow());
+            int season = PitBiomes.SeasonNow();
+            // OUT OF SEASON (round 1132): about one layer in twenty is the place it would be in another season
+            PitBiome odd = null;
+            if (PitBiomes.Forced == null && depth >= 1 && depth <= CesspitLayers.Unbottom && Rand.Chance(OutOfSeason))
+            {
+                int other = (season + Rand.RangeInclusive(1, 3)) % 4;
+                PitBiome o = PitBiomes.For(depth, other);
+                if (o != null && o.season == other) odd = o;
+            }
+            PitBiome b = odd ?? PitBiomes.For(depth, season);
             biome = b == null ? null : b.key;
             // about one dive in ten, the place's rare visitor is down there too (round 578)
             rare = PitBiomes.RareOf(b) != null && Rand.Chance(b.Stratum ? PitBiomes.StrataRareChance : PitBiomes.RareChance);
@@ -719,6 +729,9 @@ namespace OpenSeas
             finally { PitBiomes.Forced = null; }
             if (m != null && b != null && b.key == PitEye.Key) PitEye.Opened(m);
             if (m != null) Log.Message("[Open Seas] the cesspit: made layer " + depth + ", " + (b == null ? "?" : b.name + " (" + PitBiomes.SeasonName(b.season) + ")") + ", from " + gen.defName + " (map " + m.uniqueID + ")" + (rare ? ", with its rare visitor" : "") + ".");
+            if (m != null && odd != null)
+                Messages.Message("Out of season: " + CesspitLayers.Label(depth) + " is " + odd.name + " this time, the place it is in " + PitBiomes.SeasonName(odd.season)
+                    + ", though it is " + PitBiomes.SeasonName(season) + " above. Nobody knows why the cesspit does this, now and then.", MessageTypeDefOf.NeutralEvent, false);
             if (m != null && rare)
                 Messages.Message("Something rare is in " + b.name + " this time: the water at the hole smells different, and the bubbles come up slower.", MessageTypeDefOf.PositiveEvent, false);
             return m;

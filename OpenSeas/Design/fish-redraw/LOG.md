@@ -113,3 +113,7 @@
   object. Compiled clean; Cesspit.xml parses.
 - Files: Source/CesspitDive.cs (deepestBy, Record), Source/Cesspit.cs (inspect string), Source/staged/files/Defs/
   Cesspit.xml (OS_PitThought_DeepestYet), Design/Cesspit.md (round 1131; idea struck).
+
+## 2026-12-11, round 18: out of season (phase 2)
+- One layer in twenty (1 to 8) is made as another season's place, with a message. Compiled clean.
+- Files: Source/CesspitDive.cs (Make, OutOfSeason), Design/Cesspit.md (round 1132; idea struck).
