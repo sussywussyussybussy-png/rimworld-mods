@@ -31,6 +31,24 @@ namespace OpenSeas
 
         public bool Mounted { get { return fish != null; } }
 
+        // its beauty and value by the fish itself (the user, 11 Dec; FishMounts.Score, StatPart_FishMount in PitFishMount.cs)
+        public float Score
+        {
+            get
+            {
+                if (fish == null) return 0f;
+                FishInfo info = FishKinds.OfFish(fish);
+                float size = (info == null ? 0.3f : info.size) * FishGrade.ScaleOf(FishGrade.Legendary, look);
+                return FishMounts.Score(fish, size, FishGrade.Legendary, look);
+            }
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            if (Spawned && Mounted) FishMounts.Admire(this, FishGrade.Legendary);
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -60,12 +78,25 @@ namespace OpenSeas
             {
                 Thing t = all[i];
                 if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer)) continue;
-                CompFishGrade c = t.TryGetComp<CompFishGrade>();
-                if (c == null || c.grade < FishGrade.Legendary) continue;
+                if (!Legendary(t)) continue;
                 float d = (t.Position - Position).LengthHorizontalSquared;
                 if (d < bestDist) { best = t; bestDist = d; }
             }
             return best;
+        }
+
+        // a legendary fish, or the fresh corpse of a legendary fish (round 1263: legendary ones go only on trophy boards)
+        static bool Legendary(Thing t)
+        {
+            Corpse k = t as Corpse;
+            if (k != null)
+            {
+                if (k.InnerPawn == null || FishKinds.OfRace(k.InnerPawn.def) == null || k.GetRotStage() != RotStage.Fresh) return false;
+                Hediff_FishGrade g = FishGrade.Of(k.InnerPawn);
+                return g != null && g.Grade >= FishGrade.Legendary;
+            }
+            CompFishGrade c = t.TryGetComp<CompFishGrade>();
+            return c != null && c.grade >= FishGrade.Legendary;
         }
 
         void Mount()
@@ -74,6 +105,15 @@ namespace OpenSeas
             if (t == null)
             {
                 Messages.Message("There is no legendary specimen lying unforbidden within " + (int)Reach + " cells of the trophy board.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Corpse k = t as Corpse;
+            if (k != null)
+            {
+                Hediff_FishGrade g = FishGrade.Of(k.InnerPawn);
+                fish = FishKinds.OfRace(k.InnerPawn.def).fish; look = g == null ? 0 : g.look; caughtBy = null; day = GenDate.DaysPassed;
+                k.Destroy(DestroyMode.Vanish);
+                Messages.Message("Mounted on the trophy board: " + What + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
             CompFishGrade c = t.TryGetComp<CompFishGrade>();

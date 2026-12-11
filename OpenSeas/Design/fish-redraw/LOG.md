@@ -735,3 +735,9 @@
 ## 2026-12-11, round 149: the ones who stayed down (phase 2)
 - Each colonist left dead on a layer when it went is remembered by name, with their OS_Pit gear (PitBottles.lost, set by PitStrand.Sink). On half of the dives into the drowned hall, a named statue of one of them, OS_PitLostStatue, stands among the stone divers. When a colonist first sees it within six cells, there is a message and everyone on the layer gets OS_PitThought_LostStatue (-3).
 - Files: Source/PitLostStatue.cs (new), PitBottles.cs, PitStrand.cs, PitHunt.cs, Defs/Cesspit.xml; Design/Cesspit.md round 1262 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 150: the stuffed fish display; legendary fish on trophy boards only (user request, phase 2)
+- New OS_PitFishMount (Building_FishMount): mounts any fresh fish corpse that is not legendary. The corpse is kept inside and drawn on the board from its own animal picture. Beauty and value scale with the fish (FishMounts.Score: body size, rarity, look, cesspit), via StatPart_FishMount. Uncommon or better gives OS_FishMountAdmired.
+- The trophy board takes legendary fish only, now including fresh legendary corpses. It is scored the same way, has an admired thought at +6, and draws the fish's own picture.
+- The stuffed coelacanth is no longer buildable; existing ones are kept.
+- Files: Source/PitFishMount.cs, TrophyBoard.cs, SushiBar.cs, FishFill.cs, Defs/Cesspit.xml, Defs/Cooking.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitFishMount.png; Design/Cesspit.md round 1263. Compiles clean, XML parses. Not tested in the game.

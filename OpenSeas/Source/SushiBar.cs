@@ -16528,8 +16528,15 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             {
                 Building_TrophyBoard b = boards[i] as Building_TrophyBoard;
                 if (b == null || !b.Spawned || !b.Mounted || !view.Contains(b.Position) || b.Position.Fogged(map)) continue;
-                int k = b.look == FishGrade.Pale ? 1 : b.look == FishGrade.Rainbow ? 2 : b.look == FishGrade.Blackened ? 3 : 0;
                 Vector3 at = b.DrawPos;
+                FishInfo info = FishKinds.OfFish(b.fish);                // its own picture, side on (round 1263)
+                Material own = info == null ? null : FishMounts.Side(info.kind);
+                if (own != null)
+                {
+                    FishMounts.Draw(own, new Vector3(at.x, 0f, at.z + 0.08f), y, Mathf.Lerp(0.5f, 0.85f, Mathf.Clamp01(info.size / 2f)), FishFill.Share(b.fish.defName));
+                    continue;
+                }
+                int k = b.look == FishGrade.Pale ? 1 : b.look == FishGrade.Rainbow ? 2 : b.look == FishGrade.Blackened ? 3 : 0;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.08f), Quaternion.identity, new Vector3(0.8f, 1f, 0.8f)), trophyMats[k], 0);
             }
         }

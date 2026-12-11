@@ -6136,6 +6136,7 @@
     <label>trophy board</label>
     <description>An oval board of dark wood on a short post, with a brass label at the foot. A legendary fish can be mounted on it instead of being cooked: the board then shows the fish in its own colours and says who landed it. Within six cells of a sushi bar a mounted trophy lifts the bar's name a little with every plate of four stars or better.</description>
     <thingClass>OpenSeas.Building_TrophyBoard</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/TrophyBoard</texPath>
       <graphicClass>Graphic_Single</graphicClass>

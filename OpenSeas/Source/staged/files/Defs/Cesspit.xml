@@ -27633,7 +27633,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <Gold>5</Gold>
     </costList>
     <constructSkillPrerequisite>6</constructSkillPrerequisite>
-    <designationCategory>Furniture</designationCategory>
+    <!-- no longer built (round 1263): the stuffed fish display takes any fish; those already standing are kept -->
   </ThingDef>
 
   <!-- prism sand and the prism window (round 1224, PitKeepsakes) -->
@@ -28804,6 +28804,72 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>one of ours in the drowned hall</label>
         <description>Among the stone divers in the hall there was one with a face we knew, from someone who never came up. The hall keeps them. I don't know if that is better or worse.</description>
         <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the stuffed fish display (round 1263, PitFishMount.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFishMount</defName>
+    <label>stuffed fish display</label>
+    <description>A dark wooden board with two brass pins and a brass plate, waiting for a fish worth keeping: stuffed, varnished and hung side on, fins spread as if it were still swimming.</description>
+    <thingClass>OpenSeas.Building_FishMount</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFishMount</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>2000</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>8</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Gold>2</Gold>
+    </costList>
+    <constructSkillPrerequisite>4</constructSkillPrerequisite>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_FishMountAdmired</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>admired a stuffed fish</label>
+        <description>An uncommon one, too. Somebody had a good day on the water.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired a rare stuffed fish</label>
+        <description>You don't see one of those every day. Somebody had to be very lucky, or very patient.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired an epic stuffed fish</label>
+        <description>I stood and looked at it for a long time. I keep thinking about how it must have fought.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired a legendary trophy</label>
+        <description>A fish people will talk about long after whoever landed it is gone. It is ours, and it is on our wall.</description>
+        <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
