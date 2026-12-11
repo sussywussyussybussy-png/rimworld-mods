@@ -28080,4 +28080,64 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- glowing ink and the pit menu board (round 1239, PitInk.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitInk</defName>
+    <label>pit ink</label>
+    <description>A little stoppered pot of the ink squid's ink, black in the light and a faint blue-green in the dark, as if whatever it wrote were still thinking about it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitInk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMenuBoard</defName>
+    <label>pit menu board</label>
+    <description>A slate board on a driftwood easel with the day's dishes written up in pit ink. By day it is just a menu. At night the writing glows, and people read it from across the beach.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMenuBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>15</WoodLog>
+      <OS_PitInk>8</OS_PitInk>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>10</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,230,200,0)</glowColor>
+      </li>
+      <li Class="OpenSeas.CompProperties_PitMenuBoard" />
+    </comps>
+  </ThingDef>
+
 </Defs>

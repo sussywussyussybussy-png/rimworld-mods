@@ -610,3 +610,8 @@
 - PitAmbush: a lit diver's lamp widens the ambush feeling to 14 cells and spares the diver the ambush stun.
 - Struck four ideas (light fading and diving lamp already in; the two lamp-ambush ideas now done). Compiled clean.
 - Files: Source/PitAmbush.cs, Source/PitDiverLamp.cs, Design/Cesspit.md
+
+## 2026-12-11, round 125: glowing ink and the pit menu board (phase 2)
+- OS_PitInk from butchered ink squid (3-6) and quillfish (1-2); OS_PitMenuBoard (wood + ink, glows blue-green, beauty 10, lists Bank's dishes).
+- Art drawn (pitink). XML parsed, compiled clean.
+- Files: Source/PitInk.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitInk.png, PitMenuBoard.png, Design/Cesspit.md

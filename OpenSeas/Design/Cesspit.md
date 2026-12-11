@@ -354,7 +354,7 @@ What it means for the build:
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - ~~Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.~~ Done in round 1140.
-- Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
+- ~~Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.~~ Done in round 1239.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
 - ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
 - ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1239 (11 Dec), glowing ink and the pit menu board
+Butchering an ink squid gives 3 to 6 pit ink (its ink sac), a quillfish 1 or 2 (its nib) (OS_PitInk, PitKeepsakes.FromBody): black by day, faint blue-green in the dark. With it, a pit menu board (OS_PitMenuBoard: 15 wood and 8 pit ink, Furniture, beauty 10, a blue-green glow of radius 3): a slate on an easel whose inspect line lists, in the ink, Bank's dishes the pit counter can cook now (five and "N more").
+Files: Source/PitInk.cs (new), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitink), Textures/OpenSeas/Cesspit/PitInk.png, PitMenuBoard.png.
 
 ### Round 1238 (11 Dec), the lamp and the ambushers
 A diver carrying a lit diver's lamp gets the feeling of a hidden ambusher at 14 cells instead of 10, and when one strikes is not stunned ("X's lamp caught it moving, and X is ready"), as if they knew it from the Pit Log. A lamp put out does nothing. (Light fading with depth and the diving lamp were checked: already in.)
