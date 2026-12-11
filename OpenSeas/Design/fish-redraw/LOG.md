@@ -161,3 +161,9 @@
   still between beats. Compiled clean.
 - Files: Source/PitPulse.cs (new), Source/PitHunt.cs (beat hook in MapComponentTick), Design/Cesspit.md (round 1139;
   idea struck).
+
+## 2026-12-11, round 26: the light-eaters darken the garden (phase 2)
+- At night light-eaters drink glass flowers dark as they pass; all relight at dawn. Compiled clean; Cesspit.xml
+  parses.
+- Files: Source/PitLightEater.cs (new; CompGlower_GlassFlower), Source/PitHunt.cs (hook),
+  Source/staged/files/Defs/Cesspit.xml (glass flower's glower compClass), Design/Cesspit.md (round 1140; idea struck).

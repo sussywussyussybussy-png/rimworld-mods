@@ -17810,6 +17810,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
     <comps>
       <li Class="CompProperties_Glower">
+        <compClass>OpenSeas.CompGlower_GlassFlower</compClass>
         <glowRadius>3</glowRadius>
         <glowColor>(255,220,240,0)</glowColor>
       </li>
