@@ -90,6 +90,8 @@ namespace OpenSeas
             bool night = PitBiomes.NightNow();
             try { if (!night) Interval(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval: " + e, 81224049); }
+            try { if (!night) Tray(map, mem, stages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] dishes from a tray at the interval: " + e, 81224555); }
             try { if (!night) Bell(map, mem, stages); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval bell: " + e, 81224545); }
             try { if (night) Ghosts(map, mem, stages); }
@@ -653,6 +655,46 @@ namespace OpenSeas
                 Thing t = ThingMaker.MakeThing(ice);
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(by.DrawPos, map, "*an ice cream*", 2.5f);
+            }
+        }
+
+        // DISHES FROM A TRAY (round 1356): at the interval (noon) a diver in the house (within House of the stage) with the
+        // colony's sea dishes in their pockets goes along the rows selling them like ices: up to TrayMax, each for twice what
+        // it is worth, in old wet coins from the seats' pockets. "sold dishes at the interval" (+2). Once a dive.
+        public const int TrayMax = 3;
+        public const float TrayMarkup = 2f;
+
+        static void Tray(Map map, PitMapMemory mem, List<Thing> stages)
+        {
+            if (GenLocalDate.HourOfDay(map) != 12) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || mem.trayed.Contains(p.thingIDNumber)) continue;
+                bool inHouse = false;
+                for (int i = 0; i < stages.Count && !inHouse; i++) inHouse = stages[i].Position.InHorDistOf(p.Position, House);
+                if (!inHouse) continue;
+                int sold = 0;
+                float paid = 0f;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                for (int i = inv.Count - 1; i >= 0 && sold < TrayMax; i--)
+                {
+                    Thing t = inv[i];
+                    if (!Dishes.IsDish(t.def)) continue;
+                    int n = Math.Min(t.stackCount, TrayMax - sold);
+                    paid += t.MarketValue * n * TrayMarkup;
+                    sold += n;
+                    Thing gone = t.SplitOff(n);
+                    gone.Destroy(DestroyMode.Vanish);
+                }
+                if (sold == 0) continue;
+                mem.trayed.Add(p.thingIDNumber);
+                int coins = Math.Max(1, (int)paid);
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = coins;
+                if (!inv.TryAdd(silver)) GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(p.DrawPos, map, "*dishes! sea dishes!*", 3f);
+                PitThoughts.Give(p, "OS_PitThought_IntervalTray");
+                Messages.Message("It is the interval, and " + p.LabelShort + " has gone along the rows of the drowned theatre with the colony's dishes like an ice-cream seller, and sold " + (sold == 1 ? "one" : sold.ToString()) + " to the house for " + coins + " old wet coins out of the seats' pockets. The usherfish did not approve.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

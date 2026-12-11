@@ -1108,3 +1108,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 242: the understudy goes on (phase 2)
 - PitStage.GoesOn when a diver leaves the stage by day after 2+ looks without bowing: a non-hunting understudy within House of the stage takes over ("*goes on*", splash, message), OS_PitThought_Upstaged (-1); once a dive (mem.understudyWentOn saved).
 - Files: Source/PitStage.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 243: dishes from a tray at the interval (phase 2)
+- PitStage.Tray at 12h: a diver within House of the stage sells up to TrayMax (3) CompDish dishes from inventory for 2x market value in silver; OS_PitThought_IntervalTray (+2); once a dive (mem.trayed saved).
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

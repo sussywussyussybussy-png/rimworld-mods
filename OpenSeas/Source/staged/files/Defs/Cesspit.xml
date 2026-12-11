@@ -30361,4 +30361,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_IntervalTray</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sold dishes at the interval</label>
+        <description>I went up and down the rows of the drowned theatre at the interval with our own dishes, like the girl with the ices, and the house bought every one, in old wet coins. The usherfish glared at me the whole time.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
