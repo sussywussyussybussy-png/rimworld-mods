@@ -650,3 +650,9 @@
 - OS_PitBountyBoard: beach-only; shows Bank's current bounty; paid bounties now saved in PitBounty.pinned and listed by "Read the bounty board"; beauty +1 per pinned (max +15) via StatPart_PitBountyBoard.
 - Art drawn. XML parsed, compiled clean.
 - Files: Source/PitBountyBoard.cs, Source/PitBounty.cs, Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBountyBoard.png, Design/Cesspit.md
+
+## 2026-12-11, round 133: the kettle octopus's eggs (phase 2)
+- Meeting the kettle octopus starts a 5-day clutch, kept by the colony (Source/PitKettleClutch.cs). If the colony kills her first, the eggs go cold. Otherwise they hatch with a letter and a colony thought (OS_PitKettleHatched, +3), and the next brine-vents dive sees the young rise and leaves her empty egg cases (OS_PitKettleEggCases).
+- Hooks: PitRareMeet (Met), FishSwim Kill (Killed), PitHunt (Tick). ErrorOnce ids 81224465 to 81224467.
+- Art: CesspitArt.py kettleeggs gives Textures/OpenSeas/Cesspit/PitKettleEggCases.png.
+- Compiles clean and the XML parses. Not tested in the game.

@@ -28536,4 +28536,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- the kettle octopus's eggs (round 1247, PitKettleClutch.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitKettleHatched</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the kettle's eggs hatched</label>
+        <description>All that time in the hot water, and they hatched. We left her alone and they hatched.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKettleEggCases</defName>
+    <label>kettle egg cases</label>
+    <description>A string of empty egg cases, each a little purple teardrop gone clear as glass, still glued to a flake of black vent stone where the kettle octopus watched over them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKettleEggCases</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>180</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>10</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

@@ -265,6 +265,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
             try { PitBounty b = PitBounty.Get; if (b != null) b.Killed(this, dinfo); }     // BANK'S BOUNTIES (PitBounty.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank's bounty on a kill: " + e, 81223983); }
+            try { PitKettleClutch.Killed(this, dinfo); }           // her eggs go cold (PitKettleClutch.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the kettle's eggs gone cold: " + e, 81224467); }
             try { PitLog l = PitLog.Get; if (l != null) l.Killed(this, dinfo); }           // TAKEN BY, THE CALF'S MOTHER (PitLog.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log on a kill: " + e, 81223984); }
             base.Kill(dinfo, exactCulprit);

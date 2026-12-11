@@ -12,6 +12,7 @@
 //    the diver's boots; the titanichthys swims over, jaw open.
 //  - round 1180, five more found idle: the glass stag (the glass forest), the hummingfish (the glass garden), the kettle
 //    octopus (the brine vents), the thunderbird (the drowned sky), the brinicle rotifer (the brinicle field).
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -95,6 +96,8 @@ namespace OpenSeas
                     Messages.Message(string.Format(m.message, p.LabelShort), new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
                     PitWonder.Play(f.Position, map);                         // heard (round 1201)
                     PitThoughts.Give(p, m.thought);
+                    try { PitKettleClutch.Met(m.fish); }                     // her eggs count down (PitKettleClutch.cs)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the kettle's clutch: " + e, 81224466); }
                     break;
                 }
             }

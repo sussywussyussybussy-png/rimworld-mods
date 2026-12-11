@@ -378,7 +378,7 @@ What it means for the build:
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
 - ~~Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.~~ Already so (12 silver a glass eel at 0.03 kg); checked in round 1245.
 - ~~A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.~~ Done in round 1245.
-- The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
+- ~~The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.~~ Done in round 1247 (the clutch is kept by the colony, since layers are not).
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - ~~A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.~~ Done in round 1246.
 - ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1247 (11 Dec), the kettle octopus's eggs
+Layers are not kept, so the colony keeps her clutch for her (PitKettleClutch, a GameComponent). Once a diver has met the kettle octopus over her eggs on the brine vents (PitRareMeet), the clutch counts down five days. If a colonist kills her first, the eggs go cold (a message). If she is left alone, they hatch: a letter, "the kettle's eggs hatched" (+3, 3 days) for every colonist, and the next dive to the brine vents comes down into a cloud of young rising purple from the hottest crack, with her empty egg cases stuck to the stone to bring home (OS_PitKettleEggCases, beauty 10, 180 silver).
+Files: Source/PitKettleClutch.cs (new), Source/PitRareMeet.cs, Source/FishSwim.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (kettleeggs), Textures/OpenSeas/Cesspit/PitKettleEggCases.png.
 
 ### Round 1246 (11 Dec), the bounty board
 A cork board on a post for the cesspit's beach (OS_PitBountyBoard: 25 wood, Furniture, beach only). Its inspect line shows Bank's current notice (PitBounty.Line) and how many are pinned up; every bounty paid now stays pinned (PitBounty.pinned, saved: the creature, the silver, who brought it in), and "Read the bounty board" lists them all, newest first. Its beauty rises by one for each pinned up, to +15 (StatPart_PitBountyBoard, added at startup beside the weighted boots' part).
