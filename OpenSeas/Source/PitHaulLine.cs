@@ -42,7 +42,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 Building_PitTether w = all[i] as Building_PitTether;
-                if (w != null && w.Spawned && (best == null || w.reach > best.reach)) best = w;
+                if (w != null && w.Spawned && PitTether.ByWhirl(w) && (best == null || w.reach > best.reach)) best = w;
             }
             return best;
         }

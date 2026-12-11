@@ -6,6 +6,9 @@
 // beach map; every layer costs twice the one before (50 steel and 25 cloth for the third, 100 and 50 for the fourth,
 // 200 and 100 for the fifth, and so on down the unbottom, for ever). The longest line on the beach counts. Not tested
 // in the game. C# 5.
+// BY THE WHIRLPOOL (the user, 11 Dec: "only work if it is close to the whirlpool to begin with"). A winch only works
+// within Near cells of the whirlpool's middle: it can only be built there (PlaceWorker_PitTether, which draws the ring),
+// and one that is somehow further off (built before this) does nothing and says so.
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -17,6 +20,13 @@ namespace OpenSeas
     {
         public const string Def = "OS_PitTether";
         public const int StartReach = 2, BaseSteel = 50, BaseCloth = 25;
+        public const float Near = CesspitWhirl.Radius + 6f;
+
+        // close enough to the whirlpool for its line to go down it
+        public static bool ByWhirl(Thing w)
+        {
+            return w != null && w.Spawned && Cesspit.IsSurface(w.Map) && w.Position.InHorDistOf(CesspitWhirl.Center(w.Map), Near);
+        }
         static int cached, cachedAt = -99999;
 
         // how many layers the longest line on the beach reaches (0 with no winch)
@@ -33,7 +43,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 Building_PitTether w = all[i] as Building_PitTether;
-                if (w != null && w.Spawned && w.reach > cached) cached = w.reach;
+                if (w != null && w.Spawned && PitTether.ByWhirl(w) && w.reach > cached) cached = w.reach;
             }
             return cached;
         }
@@ -106,7 +116,7 @@ namespace OpenSeas
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
-            string add = "The line reaches down to " + CesspitLayers.Label(reach) + ". Divers on a layer it reaches are clipped on, and come straight up without waiting for their breath.";
+            string add = !PitTether.ByWhirl(this) ? "Too far from the whirlpool: its line cannot reach the water there, so it does nothing. Build it by the whirlpool." : "The line reaches down to " + CesspitLayers.Label(reach) + ". Divers on a layer it reaches are clipped on, and come straight up without waiting for their breath.";
             return string.IsNullOrEmpty(s) ? add : s + "\n" + add;
         }
 
@@ -132,9 +142,28 @@ namespace OpenSeas
                 }
             };
             int haveS = PitTether.OnMap(Map, "Steel"), haveC = PitTether.OnMap(Map, "Cloth");
-            if (haveS < steel || haveC < cloth)
+            if (!PitTether.ByWhirl(this)) c.Disable("Too far from the whirlpool for its line to go down it.");
+            else if (haveS < steel || haveC < cloth)
                 c.Disable("Needs " + steel + " steel and " + cloth + " cloth on this map (there are " + haveS + " and " + haveC + ").");
             yield return c;
+        }
+    }
+
+    // the winch: on the beach, and close to the whirlpool
+    public class PlaceWorker_PitTether : PlaceWorker_CesspitBeach
+    {
+        public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
+        {
+            AcceptanceReport r = base.AllowsPlacing(checkingDef, loc, rot, map, thingToIgnore, thing);
+            if (!r.Accepted) return r;
+            if (!loc.InHorDistOf(CesspitWhirl.Center(map), PitTether.Near)) return new AcceptanceReport("Too far from the whirlpool: the line has to go straight down it.");
+            return true;
+        }
+
+        public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
+        {
+            Map m = Find.CurrentMap;
+            if (m != null && Cesspit.IsSurface(m)) GenDraw.DrawRadiusRing(CesspitWhirl.Center(m), PitTether.Near);
         }
     }
 }

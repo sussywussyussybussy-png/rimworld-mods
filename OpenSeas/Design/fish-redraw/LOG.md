@@ -726,3 +726,8 @@
 - New "Go up the line" button on a diver on any layer the tether reaches. The winch takes that one diver straight to the beach by the winch, with no bends. The line is then busy for an hour, the same as for a sent-up stack. If the diver was the last one on the layer, the layer goes.
 - Files: Source/PitHaulLine.cs, Source/CesspitDive.cs (the button; Move is now internal); Design/Cesspit.md round 1260.
 - Compiles clean. Not tested in the game. The drowned hall statue idea is still open for the next round.
+
+## 2026-12-11, round 148: the winch by the whirlpool; the sub-hauler on the layers' floors (user requests, phase 2)
+- The tether winch only works within 15 cells of the whirlpool's middle. A new PlaceWorker_PitTether enforces this and draws the ring while placing. A winch built further off does nothing and says why.
+- The sub-hauler: Vehicle Framework's per-cell cost (VehiclePathGrid.CalculatedCostAt) is now patched by reflection, so on cesspit layers every walkable cell is open to it. The old OpenTerrain startup change is removed. On the surface it still keeps to water.
+- Files: Source/PitTether.cs, Source/PitHaulLine.cs, Source/PitCatch.cs, Defs/Cesspit.xml; Design/Cesspit.md round 1261. Compiles clean. Not tested in the game. The VF method name is a best guess from memory; if it is wrong, the startup log will say so.
