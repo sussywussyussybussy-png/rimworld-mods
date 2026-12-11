@@ -670,7 +670,7 @@ What it means for the build:
 - ~~The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).~~ Done in round 1361.
 - ~~The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.~~ Done in round 1344.
 - ~~A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).~~ Done in round 1345.
-- The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
+- ~~The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.~~ Done in round 1432 (the ride itself carries them; no car feature).
 - ~~The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.~~ Done in round 1339.
 - ~~A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".~~ Done in round 1337.
 - ~~Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.~~ Done in round 1337.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1432 (11 Dec), carried round
+Riding the ghost train (following a ghost-train olm at night, round 705) now really goes round: the rider is carried off ("*clatter, clatter*") and comes out at the far side of the fair, at a reachable standable cell 25 to 45 cells away, with the olm that led them. One time in four the seat beside them was taken all the way round, by one of the colony's dead whom they thought well of: the message names them, and "someone rode beside me" (+2, three days).
+Files: Source/PitFair.cs (Ghosts, Carried), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_GhostBeside).
 
 ### Round 1431 (11 Dec), the weather coming
 At home, the astronomer's eye (loose, or set in a star lamp) within three cells of the lighthouse keeper's telescope lets the telescope see tomorrow: at six every evening, if nothing is pending, it shows the next day's weather coming over the edge of the world (a mote and a message), picked by the biome's own weather odds from what today's temperature allows. At six next morning that weather arrives (TransitionTo) and a message says so. It doesn't hold the weather afterwards. One forecast at a time (PitLog.foreWeather, foreMap), dropped if its map is gone.

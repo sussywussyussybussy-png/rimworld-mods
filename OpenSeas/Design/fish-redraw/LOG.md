@@ -1441,3 +1441,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 318: the weather coming (phase 2)
 - Design round 1431. The keeper's telescope with the astronomer's eye (or a star lamp) within 3 cells forecasts tomorrow's weather at 18h and makes it arrive at 6h.
 - Files: Source/PitStars.cs, Source/PitLog.cs, Source/PitBottles.cs. Compiled clean; ErrorOnce 81237113 used (next free 81237114).
+
+## 2026-12-11, round 319: carried round (phase 2)
+- Design round 1432. A ghost-train ride now teleports the rider (and the olm) 25-45 cells to the far side of the fair; 1 in 4, one of the colony's dead rode beside them (named, +2).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_GhostBeside). Compiled clean; ErrorOnce 81237114 used (next free 81237115).

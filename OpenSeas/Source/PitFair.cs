@@ -28,6 +28,9 @@
 //    looks running has ridden the ghost train ("rode the ghost train", +4, once a dive). A diver at night among
 //    MirrorCount or more mirror sea moths (within MirrorReach) is in the hall of mirrors, once a dive: seven times in ten
 //    they laugh at themselves stretched and squashed (+2); otherwise one of the reflections is not them (-2).
+//    Round 1432 (Carried): the ride really goes round. The rider comes out at the far side of the layer (a standable
+//    cell CarryMin to CarryMax away, with the olm that led them), and one time in BesideOdds a seat beside them was
+//    taken all the way round, by one of the colony's dead ("someone rode beside me", +2).
 //  - THE GOLDFISH GROWS (round 706). A goldfish won at hoopla has a name (Names) from the day it is won. After
 //    Outgrow days it has outgrown its bag, and somebody puts it in a bowl: it becomes a goldfish bowl
 //    (OS_PitGoldfishBowl, minified where it was), named and remembering who won it, Beauty 15, blowing bubbles.
@@ -236,9 +239,35 @@ namespace OpenSeas
                 mem.ghostFollow.Remove(id);
                 mem.ghostRode.Add(id);
                 PitThoughts.Give(p, "OS_PitThought_GhostTrain", 1);
+                string beside = null;
+                try { beside = Carried(p, eel, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] carried round on the ghost train: " + e, 81237114); }
                 Ticket(p, "ghost train");
-                Messages.Message(p.LabelShort + " has followed a ghost-train olm through the drowned fairground in the dark, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side shrieking with laughter. That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has followed a ghost-train olm through the drowned fairground in the dark, and been carried off, clatter, clatter, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side of the fair shrieking with laughter." + (beside != null ? " All the way round, the seat beside them was taken. It was " + beside + ". They're sure of it." : "") + " That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public const int CarryMin = 25, CarryMax = 45;
+        public const float BesideOdds = 0.25f;
+
+        // the ghost train carries its rider round to the far side of the fair (round 1432); the name of whoever sat
+        // beside them, or null
+        static string Carried(Pawn p, FishPawn eel, Map map)
+        {
+            IntVec3 from = p.Position, to;
+            if (CellFinder.TryFindRandomCellNear(from, map, CarryMax, delegate (IntVec3 c) { return c.Standable(map) && !c.InHorDistOf(from, CarryMin) && map.reachability.CanReach(from, c, Verse.AI.PathEndMode.OnCell, TraverseParms.For(p)); }, out to))
+            {
+                if (p.jobs != null) p.jobs.StopAll();
+                p.Position = to; p.Notify_Teleported(true, false);
+                IntVec3 e = CellFinder.StandableCellNear(to, map, 2f);
+                if (eel != null && eel.Spawned && e.IsValid) { eel.Position = e; eel.Notify_Teleported(true, false); }
+                MoteMaker.ThrowText(p.DrawPos, map, "*clatter, clatter*", 3f);
+            }
+            if (!Rand.Chance(BesideOdds)) return null;
+            Pawn dead = TheirDead(p);
+            if (dead == null) return null;
+            PitThoughts.Give(p, "OS_PitThought_GhostBeside");
+            return dead.LabelShort;
         }
 
         // one of the colony's dead whom p thought well of (or did not know), at random, or null

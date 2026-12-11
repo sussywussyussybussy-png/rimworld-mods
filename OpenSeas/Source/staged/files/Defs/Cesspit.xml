@@ -31250,4 +31250,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- CARRIED ROUND (round 1432, PitFair.Carried): a seat taken beside the rider on the ghost train -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GhostBeside</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>someone rode beside me</label>
+        <description>On the ghost train, in the dark, all the way round, somebody was sitting beside me. I knew who it was. I didn't look, in case they went. They held on at the corners, like they always did.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
