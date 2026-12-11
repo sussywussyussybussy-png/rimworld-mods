@@ -45,6 +45,9 @@
 //  - A LIGHTHOUSE AT HOME (round 736). Built from a piece of lens glass, a wrecker's false light and steel: a little
 //    red-and-white lighthouse lamp (OS_PitLighthouseLamp, Building_PitLighthouseLamp). It lights its corner, and at
 //    night, once an hour, its beam goes round: every hostile within Sweep is dazzled for HomeDazzle ticks.
+//    Round 1441 (Trim): a colonist who has trimmed the real wick (PitLog.trimIds, or the assistant keeper) coming within
+//    TrimReach of the lamp, awake, trims it too ("*snip*"), at most once a season (trimmedAt): for TrimLasts after, its
+//    beam reaches TrimSweep times as far and dazzles twice as long. A message each time.
 //  - WICK-LIGHTS (round 737). The wick firehawks go round at night lighting the lamps: in fog, a stair with a wick
 //    firehawk by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
 //    firehawk leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
@@ -529,12 +532,42 @@ namespace OpenSeas
     {
         public const float Sweep = 18f, RelievedSweep = 28f;
         public const int HomeDazzle = 300, DuskHour = 20, DawnHour = 6;
+        public const int TrimLasts = 900000;      // a season
+        public const float TrimReach = 2f, TrimSweep = 1.5f;
         int lastHour = -1;
+        int trimmedAt = -1;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastHour, "osHomeLampHour", -1);
+            Scribe_Values.Look(ref trimmedAt, "osHomeLampTrimmed", -1);
+        }
+
+        bool Trimmed { get { return trimmedAt >= 0 && Find.TickManager.TicksGame - trimmedAt < TrimLasts; } }
+
+        // somebody who has trimmed the real wick trims this one too (round 1441)
+        void Trim()
+        {
+            if (Trimmed) return;
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(Position, TrimReach)) continue;
+                if (log.assistantKeeper != p.thingIDNumber && !log.trimIds.Contains(p.thingIDNumber)) continue;
+                trimmedAt = Find.TickManager.TicksGame;
+                MoteMaker.ThrowText(DrawPos, Map, "*snip*", 3f);
+                Messages.Message(p.LabelShort + " has stopped by the lighthouse lamp and trimmed its wick, the way the lightkeeper showed them at the bottom of the sea, and the flame stood up white and steady. Its beam will go further this season.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            if (!Trimmed) return s;
+            return (s.NullOrEmpty() ? "" : s + "\n") + "Wick trimmed: burning bright this season.";
         }
 
         public override void TickRare()
@@ -543,6 +576,7 @@ namespace OpenSeas
             try
             {
                 if (!Spawned) return;
+                Trim();
                 int h = GenLocalDate.HourOfDay(Map);
                 if (h >= DawnHour && h < DuskHour) return;
                 int hour = h + 24 * GenLocalDate.DayOfYear(Map);
@@ -552,12 +586,14 @@ namespace OpenSeas
                 int n = 0;
                 PitLog log = PitLog.Get;
                 float reach = log != null && log.keeperRelieved ? RelievedSweep : Sweep;
+                if (Trimmed) reach *= TrimSweep;
+                int dazzle = Trimmed ? HomeDazzle * 2 : HomeDazzle;
                 var all = new List<Pawn>(Map.mapPawns.AllPawnsSpawned);
                 for (int i = 0; i < all.Count; i++)
                 {
                     Pawn p = all[i];
                     if (p.Dead || p.Downed || !p.HostileTo(Faction.OfPlayer) || !p.Position.InHorDistOf(Position, reach)) continue;
-                    p.stances.stunner.StunFor(HomeDazzle, this, false, false, false);
+                    p.stances.stunner.StunFor(dazzle, this, false, false, false);
                     MoteMaker.ThrowText(p.DrawPos, Map, "*dazzled*", 3f);
                     n++;
                 }
