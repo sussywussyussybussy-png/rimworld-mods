@@ -29957,4 +29957,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- A FORTUNE THAT COMES TRUE (round 1331, PitPost.Fortunes) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FortuneTrue</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it came true</label>
+        <description>The inkwell wrote that I would sleep like a stone, and I did. I didn't dream. I didn't move. I woke up and I was a new person. What else did it know?</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

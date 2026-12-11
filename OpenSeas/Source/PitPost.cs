@@ -213,6 +213,51 @@ namespace OpenSeas
         static readonly string[] Good = { "you will eat well tomorrow", "someone is about to forgive you", "the next fish is a big one", "you were right, and they will say so", "keep the blue one", "you will sleep like a stone" };
         static readonly string[] Ill = { "mind the stairs", "not that one", "they know what you did", "count your fingers after" };
 
+        // A FORTUNE THAT COMES TRUE (round 1331). Two of the inkwell's fortunes are kept (PitLog.fortunes) until they
+        // happen. "You will sleep like a stone": the next time they are asleep in a bed at home (hourly, Fortunes, from
+        // PitBottles) they wake fully rested, and know it was foretold (+3). "Mind the stairs": the next time they go up or
+        // down a layer of the cesspit (Stairs, from CesspitDive) they miss a step on the way and bark a shin (a small
+        // bruise), and a message says so.
+        public const string Stone = "you will sleep like a stone", StairsText = "mind the stairs";
+
+        public static void Fortunes()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.fortunes.Count == 0) return;
+            foreach (Map map in Find.Maps)
+            {
+                if (!map.IsPlayerHome) continue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    string f;
+                    if (!log.fortunes.TryGetValue(p.thingIDNumber, out f) || f != Stone) continue;
+                    if (p.Awake() || p.CurrentBed() == null || p.needs == null || p.needs.rest == null) continue;
+                    log.fortunes.Remove(p.thingIDNumber);
+                    p.needs.rest.CurLevel = 1f;
+                    PitThoughts.Give(p, "OS_PitThought_FortuneTrue");
+                    Messages.Message(p.LabelShort + " is sleeping like a stone, deep and still, just as the inkwell fanworm wrote on the desk in the sea's post office. They will wake fully rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+        }
+
+        public static void Stairs(List<Pawn> party)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || party == null || log.fortunes.Count == 0) return;
+            for (int i = 0; i < party.Count; i++)
+            {
+                Pawn p = party[i];
+                string f;
+                if (p == null || p.Dead || !log.fortunes.TryGetValue(p.thingIDNumber, out f) || f != StairsText) continue;
+                log.fortunes.Remove(p.thingIDNumber);
+                BodyPartRecord shin = null;
+                foreach (BodyPartRecord b in p.health.hediffSet.GetNotMissingParts())
+                    if (b.def.defName == "Leg") { shin = b; break; }
+                p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 2f, 0f, -1f, null, shin));
+                Messages.Message(p.LabelShort + " missed a step on the way through the cesspit's hole and barked a shin, hard. The inkwell fanworm did say: mind the stairs.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
         static FishPawn Near(Map map, string defName, IntVec3 at, float within)
         {
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -239,6 +284,8 @@ namespace OpenSeas
                 bool good = Rand.Chance(0.7f);
                 string text = good ? Good[Rand.Range(0, Good.Length)] : Ill[Rand.Range(0, Ill.Length)];
                 PitThoughts.Give(p, "OS_PitThought_Fortune", good ? 0 : 1);
+                PitLog flog = PitLog.Get;
+                if (flog != null && (text == Stone || text == StairsText)) flog.fortunes[p.thingIDNumber] = text;     // round 1331: it will come true
                 MoteMaker.ThrowText(ink.DrawPos, map, "*" + text + "*", 4f);
                 Messages.Message(p.LabelShort + " has followed an inkwell fanworm across a desk in the sea's post office, dragging its black tube, and watched its feathered crown, which writes as it goes, in a looping hand. Tonight it wrote " + p.LabelShort + "'s name, and under it: \"" + text + ".\"", new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
             }

@@ -1008,3 +1008,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 217: a barnacle mobile over the bed (phase 2)
 - Butchered barnacle mobiles leave OS_PitBarnacleMobile; by a bed at night it speeds the sleeper's rest and gives +2 (CompPitMobile). New art. Rocking horse description made flavour-only and true for both layers.
 - Files: Source/PitNursery.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBarnacleMobile.png; Design/Cesspit.md round 1330. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 218: a fortune that comes true (phase 2)
+- The inkwell fanworm's "you will sleep like a stone" now comes true (next sleep at home: fully rested, +3) and "mind the stairs" too (next layer change: a barked shin) (PitPost.Fortunes/Stairs, PitLog.fortunes).
+- Files: Source/PitPost.cs, Source/PitLog.cs, Source/CesspitDive.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1331. Compiles clean. Not tested in the game.

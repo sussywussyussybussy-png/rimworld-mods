@@ -866,6 +866,8 @@ namespace OpenSeas
                     try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
                     PocketMapUtility.DestroyPocketMap(from);
+                    try { PitPost.Stairs(party); }       // "mind the stairs" (PitPost.cs, round 1331)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] minding the stairs: " + e, 81224536); }
                     if (!d.Entered(up, party)) Messages.Message("Up to " + CesspitLayers.Label(up) + ". The layer below is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, coming up a layer: " + e); }
@@ -944,6 +946,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit diver title: " + e, 81224443); }
                     try { CesspitFish.Followed(m, drifters); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
+                    try { PitPost.Stairs(party); }       // "mind the stairs" (PitPost.cs, round 1331)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] minding the stairs: " + e, 81224536); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
