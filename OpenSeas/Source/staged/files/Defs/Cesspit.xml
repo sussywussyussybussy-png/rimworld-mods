@@ -26178,4 +26178,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </HediffDef>
 
+  <!-- the sunken shrine landmark (round 1184, PitLandmarks.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Shrine</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood at the sunken shrine</label>
+        <description>A stone diver on old tiles, and coins and pearls at its feet that nobody has taken. I left them where they were. Somebody down there was hoping for the same thing I was.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

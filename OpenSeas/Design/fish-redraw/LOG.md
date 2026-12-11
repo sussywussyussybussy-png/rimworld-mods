@@ -371,3 +371,7 @@
 ## 2026-12-11, round 69: the wrecks' logbooks (phase 2)
 - PitGraveyard salvage: 1 in 6 finds (while any left) is a logbook letter, 7 boats in order, saved in PitLog.wreckLogs
 - Files: Source/PitGraveyard.cs, Source/PitLog.cs, Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 70: the sunken shrine (phase 2)
+- New landmark kind "shrine": statue on ruin tiles, four columns, an offering; standing by it gives OS_PitThought_Shrine (+4), once a visit each
+- Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md (round entry, idea partly struck)
