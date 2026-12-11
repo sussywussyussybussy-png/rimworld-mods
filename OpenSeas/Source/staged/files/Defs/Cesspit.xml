@@ -30888,4 +30888,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- PACKED FOR THE TRAIN (round 1115 of the pigeon loft, built in round 1412; PitLoft.Basket) -->
+  <HediffDef>
+    <defName>OS_PitPackedBasket</defName>
+    <label>packed for the train</label>
+    <description>A basket pika in the drowned pigeon loft got into this one's pack and packed it the way a pigeon basket is packed for the train, everything in its place and room to spare. They carry more. It will wear off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.66, 0.4, 0.24)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <CarryingCapacity>1.3</CarryingCapacity>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

@@ -29,6 +29,10 @@
 //    them home too: they think of home and the people in it. CooJoy recreation and OS_PitThought_CalledHome (+3, two
 //    days). And everyone else on the layer within CooCarry of them hears it too, faintly, and has the thought as well.
 //    (No stat: the stragglers' call is for the heart.) ErrorOnce 81224372.
+//  - Packed for the train (round 1115). At night a diver who comes within BasketReach of a basket pika, once a dive each
+//    (packedBy), gets their pack taken in hand: it darts in and out of it, eep, eep, shifting everything, and when it has
+//    gone the pack sits as neat as a pigeon basket packed for the train, everything in its place. For a good while they
+//    carry more (OS_PitPackedBasket, CarryingCapacity x1.3, in the hediff). ErrorOnce 81237093.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -49,6 +53,8 @@ namespace OpenSeas
         public const float RingReach = 1.9f;
         public const string CooDef = "Fish_Pit_CooingEel";
         public const float CooReach = 2.5f, CooCarry = 8f, CooJoy = 0.1f;
+        public const string BasketDef = "Fish_Pit_BasketCuttle", PackedDef = "OS_PitPackedBasket";
+        public const float BasketReach = 2.5f;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -92,6 +98,8 @@ namespace OpenSeas
             {
                 try { Coo(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Coo: " + e, 81224372); } catch { } }
+                try { Basket(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Basket: " + e, 81237093); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
             if (def == null) return;
@@ -195,6 +203,26 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(e.DrawPos, map, "*ooo-ooo-ooOOO*", 5f);
                 Messages.Message(p.LabelShort + " heard a cooing loon call in the dark of the drowned pigeon loft, low and soft and long, rising and falling, the call the birds make in the loft at dusk to bring the stragglers in, and it called " + p.LabelShort + " home too: they stood still and thought of home, and the people in it." + (others.Count > 0 ? " " + others.ToCommaList(true) + " heard it too, faintly, and thought the same." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- packed for the train (round 1115)
+        static void Basket(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PackedDef);
+            if (hd == null) return;
+            List<Pawn> pikas = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.packedBy.Contains(p.thingIDNumber)) continue;
+                if (pikas == null) { pikas = PitLido.Alive(map, BasketDef); if (pikas.Count == 0) return; }
+                Pawn k = null;
+                for (int i = 0; i < pikas.Count; i++) if (pikas[i].Position.InHorDistOf(p.Position, BasketReach)) { k = pikas[i]; break; }
+                if (k == null) continue;
+                mem.packedBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(k.DrawPos, map, "*eep! eep!*", 4f);
+                Messages.Message("A basket pika darted into " + p.LabelShort + "'s pack in the dark of the drowned pigeon loft, eep, eep, and out again, and in again, shifting everything about, and was gone. When " + p.LabelShort + " looked, the pack was as neat as a pigeon basket packed for the train, everything in its place and room to spare. For a good while they will carry more: packed for the train.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

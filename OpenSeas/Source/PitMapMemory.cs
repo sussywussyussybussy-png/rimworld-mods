@@ -301,6 +301,7 @@ namespace OpenSeas
         public List<int> cooedBy = new List<int>();                             // round 1114: divers called home by a cooing loon, this dive
         public List<int> ringedBy = new List<int>();                            // round 1113: divers who have handled a ring-tailed lemur, this dive
         public List<int> featheredBy = new List<int>();                         // round 1112: divers brushed by a down eider, this dive
+        public List<int> packedBy = new List<int>();                            // round 1115: divers whose packs a basket pika has packed, this dive
         public List<int> grittedBy = new List<int>();                           // round 1111: divers who have watched a grit hawfinch, this dive
         public Dictionary<int, int> loftNear = new Dictionary<int, int>();      // round 1110: diver -> looks at the pigeon loft
         public List<int> birdClockedBy = new List<int>();                       // round 1110: divers who have clocked a bird in, this dive
@@ -1084,6 +1085,8 @@ namespace OpenSeas
             if (ringedBy == null) ringedBy = new List<int>();
             Scribe_Collections.Look(ref featheredBy, "osFeatheredBy", LookMode.Value);
             if (featheredBy == null) featheredBy = new List<int>();
+            Scribe_Collections.Look(ref packedBy, "osPackedBy", LookMode.Value);
+            if (packedBy == null) packedBy = new List<int>();
             Scribe_Collections.Look(ref grittedBy, "osGrittedBy", LookMode.Value);
             if (grittedBy == null) grittedBy = new List<int>();
             Scribe_Collections.Look(ref loftNear, "osLoftNear", LookMode.Value, LookMode.Value);

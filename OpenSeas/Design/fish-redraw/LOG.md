@@ -1352,3 +1352,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitMenagerie.BarBroom (hourly, at 6): a ready jumbo broom within a sushi bar's stock radius removes the filth in the bar's room (or radius outdoors) and counts as swept; first-time message (PitLog.broomBarTold).
 - ErrorOnce 81237092; next free 81237093.
 - Files: Source/PitMenagerie.cs, Source/PitBottles.cs, Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 299: the pigeon loft, packed for the train (phase 2)
+- Thinnest layer (PitLoft.cs) gets its loft step 1115: PitLoft.Basket, at night a basket pika near a diver (2.5, once a dive, mem.packedBy) gives OS_PitPackedBasket (CarryingCapacity x1.3, 30000 ticks).
+- ErrorOnce 81237093; next free 81237094.
+- Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
