@@ -72,7 +72,7 @@ namespace OpenSeas
         public List<int> readHand = new List<int>();         // divers who have read the sea's handwriting, this dive (round 1332)
         public Dictionary<int, int> riding = new Dictionary<int, int>();    // the drowned fairground (round 700): diver -> looks on a carousel horse
         public List<int> ridden = new List<int>();                          // carousel horses ridden this dive
-        public bool toldFair, toldCalliope;
+        public bool toldFair, toldCalliope, toldFairWinter;        // toldFairWinter: closed for winter, said this dive (round 1342)
         public int tunes;
         public Dictionary<int, int> ghostFollow = new Dictionary<int, int>();   // round 705: diver -> looks following a ghost-train olm
         public List<int> ghostRode = new List<int>(), jumped = new List<int>(), mirrored = new List<int>();
@@ -689,6 +689,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ridden, "osRidden", LookMode.Value);
             if (ridden == null) ridden = new List<int>();
             Scribe_Values.Look(ref toldFair, "osToldFair", false);
+            Scribe_Values.Look(ref toldFairWinter, "osToldFairWinter", false);
             Scribe_Values.Look(ref toldCalliope, "osToldCalliope", false);
             Scribe_Values.Look(ref tunes, "osTunes", 0);
             Scribe_Collections.Look(ref ghostFollow, "osGhostFollow", LookMode.Value, LookMode.Value);

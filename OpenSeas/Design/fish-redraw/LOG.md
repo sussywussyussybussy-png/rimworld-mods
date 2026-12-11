@@ -1052,3 +1052,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 228: a dance to the steam organ (phase 2)
 - Once an evening while the steam organ plays, two colonists in earshot dance a turn: a social memory each way (+8 opinion, +3 mood) (Building_PitSteamOrgan.Dance).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1341. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 229: closed for winter (phase 2)
+- In the cesspit's winter (without the calliope iguana), the drowned fairground is closed: only the ghost train runs at night; a message once a dive (PitFair.Tick).
+- Files: Source/PitFair.cs, Source/PitMapMemory.cs; Design/Cesspit.md round 1342. Compiles clean. Not tested in the game.

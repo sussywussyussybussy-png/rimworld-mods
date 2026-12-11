@@ -63,6 +63,23 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            // CLOSED FOR WINTER (round 1342): in the cesspit's winter, unless the calliope iguana is there to play, the
+            // fairground is shut: no carousel, no hoopla, no dodgems, no hall of mirrors; the horses stand still and
+            // the stalls have their shutters down. Only the ghost train runs, at night. A message once a dive.
+            if (PitBiomes.SeasonNow() == 3 && Whale(map) == null)
+            {
+                if (!mem.toldFairWinter)
+                {
+                    mem.toldFairWinter = true;
+                    Messages.Message("The drowned fairground is closed for the winter: the lights along the stalls are out, the shutters are down, the carousel horses stand still on their poles with frost-white silt on their saddles, and the organ is silent. Only the ghost train runs, at night, round and round in the dark with nobody in it.", MessageTypeDefOf.NeutralEvent, false);
+                }
+                if (PitBiomes.NightNow())
+                {
+                    try { Ghosts(map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] night at the drowned fairground: " + e, 81224094); }
+                }
+                return;
+            }
             if (!PitBiomes.NightNow())
             {
                 try { Hoopla(map, mem); Dodgems(map, mem); }

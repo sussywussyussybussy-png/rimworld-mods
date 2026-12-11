@@ -682,7 +682,7 @@ What it means for the build:
 - A ticket with a lucky number: one in fifty is golden and wins the top prize at once.
 - The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.
 - A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
-- The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.
+- ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
 - The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).
 - The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.
 - Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1342 (11 Dec), closed for winter
+In the cesspit's winter, unless the calliope iguana is on the layer to play, the drowned fairground is shut: no carousel rides, no hoopla, no dodgems, no hall of mirrors. Only the ghost train runs, at night. A message once a dive says so: the lights out, the shutters down, frost-white silt on the horses' saddles (PitFair.Tick; PitMapMemory.toldFairWinter).
+Files: Source/PitFair.cs, Source/PitMapMemory.cs.
 
 ### Round 1341 (11 Dec), a dance to the steam organ
 Once an evening, while the steam organ at home plays (six to nine), two colonists awake and free within its earshot now and then take each other's hands and dance a turn: a social memory each way, "danced with me to the steam organ" (+8 opinion, +3 mood, ten days), and a message (Building_PitSteamOrgan.Dance).
