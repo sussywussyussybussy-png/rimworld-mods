@@ -264,7 +264,7 @@ What it means for the build:
 - ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118; the chamber in round 1119.
 - Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
-- Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
+- Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
 - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
@@ -4547,6 +4547,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1173 (11 Dec), the vents breathe
+- The vent crust shimmers: every look, a few crust cells near each diver throw a heat glow
+- About once an hour the vents breathe out together: every diver standing on vent crust hears "*hiss*" and is scalded a little (burn 3) unless their gear cools them, so it pays to step off the crust
+- Gold in the crust: a diver on vent crust may scrape out a few flecks of gold (2 to 5, "*scrape*", a message), laid down by the water as real vents lay down metal; at most three a visit. A reason to stand on the crust anyway
+- PitVents.cs, from PitHunt's 250-tick list; ErrorOnce 81224423
 
 ### Round 1172 (11 Dec), the glass-faced pit helmet
 - A use for pit glass: the glass-faced pit helmet (OS_PitGlassHelmet), the pit helmet with its porthole cut out and a wide faceplate of pit glass bolted in. Pressure +1.5 (the pit helmet's is +1), the same air; 40 steel, 20 pit glass and a component at a machining table, Crafting 5, Machining

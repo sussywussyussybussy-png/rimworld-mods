@@ -324,3 +324,7 @@
 ## 2026-12-11, round 58: the glass-faced pit helmet (phase 2)
 - New apparel OS_PitGlassHelmet (copy of OS_PitHelmet): pit-glass faceplate, PitGear pressure 1.5, cost Steel 40 + OS_PitGlass 20 + 1 component, machining table; new icon Gear/OS_PitGlassHelmet.png, checked by eye
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitglasshelmet), Textures/OpenSeas/Cesspit/Gear/OS_PitGlassHelmet.png, Design/Cesspit.md
+
+## 2026-12-11, round 59: the vents breathe (phase 2)
+- On the Vents biome: heat glows on OS_PitVentCrust near divers; ~hourly breath scalds divers on crust (Burn 3, unless PitGear cool); 1 in 40 a look a diver on crust scrapes 2-5 gold, max 3 a visit
+- Files: Source/PitVents.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224423), Design/Cesspit.md
