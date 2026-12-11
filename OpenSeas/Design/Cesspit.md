@@ -242,7 +242,7 @@ What it means for the build:
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
-- Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
+- ~~Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.~~ Done in round 1234.
 - ~~Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.~~ Done in round 1227.
 - ~~The whirlpool on the world map turns slowly (a dynamic drawer for the world object).~~ Done in round 1216 (its icon's rotation).
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
@@ -328,7 +328,7 @@ What it means for the build:
 - ~~A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.~~ Done as the pit log (round 1217: the letter for each place completed).
 - ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
 - ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
-- Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
+- ~~Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.~~ Already in (PitImagine.Checkpoints); checked in round 1234.
 - ~~Bank could comment on the dish when one is eaten, with a short thought from him.~~ Done in round 1229.
 - ~~More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).~~ Four more in round 1231 (27 to 36); more can follow the same way.
 - ~~Eating a general pit dish could give a small thought that names the layers it came from.~~ Done in round 1232.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1234 (11 Dec), Bank's notebook
+Bank's notebook on a little driftwood stand for the cesspit's beach (OS_PitBankNotebook: 20 wood, Furniture, beach only). Its button, "Read Bank's notebook", opens it: every creature Bank has imagined with the dishes it gave, first to best ("(done)" at three), how many dishes from how many creatures, the general pit dishes opened, and how many imaginings to the next. Read from PitImagine; nothing new saved. (Item 13's checkpoints were checked and are already in, PitImagine.Checkpoints.)
+Files: Source/PitBankNotebook.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (banknotebook), Textures/OpenSeas/Cesspit/PitBankNotebook.png.
 
 ### Round 1233 (11 Dec), the pit log on a shelf
 A fair copy of the pit log in sealskin on a little driftwood shelf for the cesspit's beach (OS_PitLogShelf: 30 wood and 10 leather, Furniture, beach only). Anyone within five cells of it, colonist or diner, leafs through it (OS_PitLogRead, a day), the more pleased the fuller the log: under a quarter of the creatures +1, under half +2, under three quarters +3, more +5. Looked over every 2500 ticks; its inspect line says how many are written in.

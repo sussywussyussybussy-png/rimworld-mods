@@ -584,3 +584,9 @@
 - OS_PitLogShelf: beach-only shelf with the pit log; pawns within 5 cells get OS_PitLogRead (+1/+2/+3/+5 by share of creatures seen).
 - Art drawn (logshelf). XML parsed, compiled clean.
 - Files: Source/PitLogShelf.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLogShelf.png, Design/Cesspit.md
+
+## 2026-12-11, round 120: Bank's notebook (phase 2)
+- OS_PitBankNotebook: beach-only stand; gizmo "Read Bank's notebook" lists every imagined creature and its dishes, the general dishes opened, and the next.
+- Checked Item 13 checkpoints: already in PitImagine.Checkpoints; struck in the ideas list.
+- Art drawn (banknotebook). XML parsed, compiled clean.
+- Files: Source/PitBankNotebook.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBankNotebook.png, Design/Cesspit.md
