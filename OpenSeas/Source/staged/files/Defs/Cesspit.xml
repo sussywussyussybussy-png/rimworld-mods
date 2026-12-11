@@ -30575,4 +30575,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_JoinedCompany</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one of ours joined the drowned company</label>
+        <description>One of us has gone down for good to play with the drowned company, every night, to a full house. I'll miss them. I'm so proud of them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -266,6 +266,51 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.15f, JoyKindDefOf.Social);
             if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, 1000f, true);
             Messages.Message(p.LabelShort + " has stayed on the drowned stage after their bow, and the house would not let them go: " + Names(house) + ", all calling for more. So " + p.LabelShort + " has given them an encore, the best bit again, and bowed a second time, lower.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            try { Asked(p); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] asked to join the drowned company: " + e, 81237080); }
+        }
+
+        // JOINING THE COMPANY (round 1399). A colonist who has given the drowned house JoinEncores encores, over any number of
+        // dives (PitLog.encoreTally), is asked, once, by the whole company, to stay: to go down for good and play with them
+        // every night. A choice. Stay: they leave the colony for ever (their pack left on the stage; PitLog.joinedCompany),
+        // everyone at home is proud of them (+3), and from then on they are in the leading part whenever the company comes
+        // up to the beach. Not yet: nobody asks again.
+        public const int JoinEncores = 3;
+
+        static void Asked(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.joinedCompany != null) return;
+            log.encoreTally.Add(p.thingIDNumber);
+            int n = 0;
+            for (int i = 0; i < log.encoreTally.Count; i++) if (log.encoreTally[i] == p.thingIDNumber) n++;
+            if (n != JoinEncores) return;
+            DiaNode root = new DiaNode("After " + p.LabelShort + "'s third encore the curtain has come down and gone up again, and the whole drowned company is on the stage around them: the usherfish, the golden pheasants of the curtain, the prompt mockingbird out of its box, the ghosts of the old company, pale and in costume, at the back.\n\nThey are asking " + p.LabelShort + " to stay. Not for a night: for good. To go down with them, and play every night, to a full house, for ever. There is a part for them. There has always been a part for them.");
+            DiaOption stay = new DiaOption(p.LabelShort + " stays with the company (they leave the colony for good)");
+            stay.action = delegate { Join(p); };
+            stay.link = new DiaNode(p.LabelShort + " has said yes. They took their bow with the company, all of them in a row, and the curtain came down, and when it went up again they were gone into the wings with the rest. Their pack is on the stage where they stood.\n\nWhen the company comes up to the beach, they will be with them.");
+            stay.link.options.Add(DiaOption.DefaultOK);
+            DiaOption no = new DiaOption("Not yet");
+            no.link = new DiaNode(p.LabelShort + " has said not yet, not now, and the company bows, all together, very low, and does not ask again. The house claps anyway.");
+            no.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(stay);
+            root.options.Add(no);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The drowned company asks"));
+        }
+
+        static void Join(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null || p.Dead || !p.Spawned) return;
+            Map map = p.Map;
+            if (p.inventory != null) p.inventory.DropAllNearPawn(p.Position, false, false);
+            MoteMaker.ThrowText(p.DrawPos, map, "*exit, stage left*", 4f);
+            log.joinedCompany = p;
+            if (p.Faction != null) p.SetFaction(null);
+            p.DeSpawn();
+            Find.WorldPawns.PassToWorld(p, RimWorld.Planet.PawnDiscardDecideMode.KeepForever);
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_JoinedCompany");
         }
 
         public const string UnderstudyDef = "Fish_Pit_Understudy", PaintDef = "OS_PitGreasepaint";
@@ -613,6 +658,7 @@ namespace OpenSeas
             string text = gala
                 ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the golden pheasants perched along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt mockingbird on a rock, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
                 : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, golden pheasants, a prompt mockingbird on a rock, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
+            if (log.joinedCompany != null) text += "\n\nAnd in the leading part, in costume, older now and very happy, " + log.joinedCompany.LabelShort + ", who stayed with the company. They looked for the colony's faces in the crowd on the sand, and found them, and waved.";
             LookTargets at = new LookTargets(new TargetInfo(c, m));
             if (gala)
             {

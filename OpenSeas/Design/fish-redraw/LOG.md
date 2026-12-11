@@ -1282,3 +1282,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 285: scenery (phase 2)
 - PitStage.Scenery: a diver within House of the stage with a minified Building_PitMenagerieBoard in inventory sells it for 90 silver (x2 for THE SEA SERPENT / THE MERMAID (GENUINE)), once a dive (mem.sceneryBought saved). ErrorOnce 81237079.
 - Files: Source/PitStage.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 286: staying with the company (phase 2)
+- PitStage.Encore -> Asked: PitLog.encoreTally (saved); at the 3rd encore a Dialog_NodeTree; Join drops inventory, SetFaction(null), DeSpawn, PassToWorld KeepForever, PitLog.joinedCompany (saved reference), OS_PitThought_JoinedCompany (+3) for all colonists; PitStage.Company's letter names them. ErrorOnce 81237080.
+- Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

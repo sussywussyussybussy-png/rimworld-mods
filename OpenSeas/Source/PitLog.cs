@@ -192,6 +192,7 @@ namespace OpenSeas
         public int understudyApplause, understudyCame;                              // round 1354: dives the understudy was applauded in; 1 once it came up to the beach
         public bool grandfatherComing, grandfatherHome;                             // round 1382: the grandfather follows the winders up
         public int prosceniumDay = -1;                                              // round 1380: the last day the proscenium was topped up
+        public List<int> encoreTally = new List<int>(); public Pawn joinedCompany;  // round 1399: encores per colonist; who stayed with the company
         public int company;                                                         // the drowned company's visits: 1 at seven plays, 2 at the full season
         public bool matronUp;                                                      // she has come up the pipes to the beach spring
         public List<Thing> fellUp = new List<Thing>();                             // what fell up in the upside-down sea, to come down again (PitFallUp, round 1283)
@@ -257,6 +258,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref plays, "osPitLogPlays", LookMode.Value);
             if (plays == null) plays = new List<string>();
             Scribe_Values.Look(ref company, "osPitLogCompany", 0);
+            Scribe_Collections.Look(ref encoreTally, "osPitLogEncoreTally", LookMode.Value);
+            if (encoreTally == null) encoreTally = new List<int>();
+            Scribe_References.Look(ref joinedCompany, "osPitLogJoinedCompany", true);
             Scribe_Values.Look(ref prosceniumDay, "osPitLogProsceniumDay", -1);
             Scribe_Values.Look(ref grandfatherComing, "osPitLogGrandfatherComing", false);
             Scribe_Values.Look(ref grandfatherHome, "osPitLogGrandfatherHome", false);

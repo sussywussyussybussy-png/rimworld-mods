@@ -564,7 +564,7 @@ What it means for the build:
 - ~~The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.~~ Done in round 1347.
 - ~~Selling the colony's sushi at the interval from a tray.~~ Done in round 1356.
 - ~~After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.~~ Done in round 1380.
-- A colonist joining the drowned company and going down for good.
+- ~~A colonist joining the drowned company and going down for good.~~ Done in round 1399.
 - ~~A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.~~ Done in round 658.
 - ~~Ghost-light jelly shells as a lamp that only glows at night.~~ Done in round 1315.
 - ~~A dead colonist's ghost staying with the drowned company, and coming up for the gala.~~ Done in round 659.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1399 (11 Dec), staying with the company
+
+A colonist who has given the drowned theatre's house three encores (over any dives) is asked, once, by the whole company on the stage, ghosts and all, to stay for good. It is the player's choice. Stay: they leave the colony for ever (their pack dropped on the stage), everyone at home is proud of them ("one of ours joined the drowned company", +3 for six days), and from then on, whenever the company comes up to the beach (half a season, the gala), they are in the leading part and wave to the colony. Not yet: the company bows and never asks again. Only one colonist can ever join.
+
+Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1398 (11 Dec), scenery
 
