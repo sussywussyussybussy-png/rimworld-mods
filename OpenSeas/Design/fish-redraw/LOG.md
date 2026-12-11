@@ -508,3 +508,7 @@
 ## 2026-12-11, round 102: the whirlpool turns (phase 2)
 - The cesspit's world-map icon rotates slowly with the game clock (CesspitSite.ExpandingIconRotation override)
 - Files: Source/Cesspit.cs, Design/Cesspit.md
+
+## 2026-12-11, round 103: the pit log's chapters (phase 2)
+- When every day and night creature of a place is in the pit log, a letter closes its chapter (lists them; 100 silver from the collector), once a place, saved
+- Files: Source/PitLog.cs, Design/Cesspit.md

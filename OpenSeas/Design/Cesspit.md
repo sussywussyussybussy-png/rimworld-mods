@@ -246,7 +246,7 @@ What it means for the build:
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
 - ~~The whirlpool on the world map turns slowly (a dynamic drawer for the world object).~~ Done in round 1216 (its icon's rotation).
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
-- A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
+- ~~A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.~~ The pit log is that bestiary (a message for each new creature); round 1217 gave it chapters, a letter for each place completed.
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
 - ~~The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.~~ Done in round 1154.
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
@@ -279,7 +279,7 @@ What it means for the build:
 - Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
-- Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
+- ~~Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).~~ Covered by the pit log and its chapters (round 1217); letters cannot hold a drawing.
 - ~~Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.~~ Done in spirit by redesign 56 (the inkwing's Ink way: a cloud in the attacker's face, and it is gone).
 - ~~Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).~~ Done in round 1128 (an extra twinfish, not a dish).
 - ~~The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.~~ Done in round 1127.
@@ -325,7 +325,7 @@ What it means for the build:
 - ~~The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.~~ Done in round 1148.
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
-- A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
+- ~~A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.~~ Done as the pit log (round 1217: the letter for each place completed).
 - ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
 - ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1217 (11 Dec), the pit log's chapters
+
+The pit log was already the cesspit's bestiary (every creature seen, place by place, day and night, "???" for the rest). Now it has chapters (PitLog.Chapters, saved as osPitLogChapters): when every day and night creature of one place is in the log, a letter closes that place's chapter, lists them all by name, and the collector pays 100 silver for it ("12 places done"). Once a place; the open eye has none. A reason to go back at night to a place seen only by day, or in another season.
+Files: Source/PitLog.cs.
 
 ### Round 1216 (11 Dec), the whirlpool turns
 
