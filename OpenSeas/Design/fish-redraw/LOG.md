@@ -605,3 +605,8 @@
 - OS_PitGearBench: beach-only; gizmo refits one worn pit-gear piece of a nearby colonist for 10 pit glass, +0.5 pressure once per piece (PitRefit game component, CesspitBody.Rating).
 - Art drawn (gearbench). XML parsed, compiled clean.
 - Files: Source/PitRefit.cs, Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGearBench.png, Design/Cesspit.md
+
+## 2026-12-11, round 124: the lamp and the ambushers (phase 2)
+- PitAmbush: a lit diver's lamp widens the ambush feeling to 14 cells and spares the diver the ambush stun.
+- Struck four ideas (light fading and diving lamp already in; the two lamp-ambush ideas now done). Compiled clean.
+- Files: Source/PitAmbush.cs, Source/PitDiverLamp.cs, Design/Cesspit.md

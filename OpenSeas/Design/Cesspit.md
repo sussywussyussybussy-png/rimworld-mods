@@ -250,7 +250,7 @@ What it means for the build:
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
 - ~~The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.~~ Done in round 1154.
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
-- Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
+- ~~Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.~~ Already in (PitLight; past the unbottom round 1215); checked in round 1238.
 - ~~A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.~~ Done in round 1214 as the on-screen gauge (the dive buttons already list each diver's status).
 - ~~A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.~~ Done in round 1235, on the tether winch's line.
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
@@ -272,7 +272,7 @@ What it means for the build:
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
 - ~~A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.~~ Done in round 1237. (Round 1172 gave pit glass its first use: the glass-faced pit helmet.)
 - ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
-- Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
+- ~~Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.~~ The diver's lamp, round 1193 (PitDiverLamp).
 - ~~Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.~~ Done in round 1211.
 - ~~A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).~~ Done in round 1213.
 - ~~Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).~~ Done in round 1133.
@@ -357,8 +357,8 @@ What it means for the build:
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
 - ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
-- A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.
-- A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.
+- ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
+- ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
 - Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1238 (11 Dec), the lamp and the ambushers
+A diver carrying a lit diver's lamp gets the feeling of a hidden ambusher at 14 cells instead of 10, and when one strikes is not stunned ("X's lamp caught it moving, and X is ready"), as if they knew it from the Pit Log. A lamp put out does nothing. (Light fading with depth and the diving lamp were checked: already in.)
+Files: Source/PitAmbush.cs, Source/PitDiverLamp.cs (Lit made public).
 
 ### Round 1237 (11 Dec), the pit gear bench
 A heavy bench for the cesspit's beach (OS_PitGearBench: 60 steel, 30 wood, 2 components, Misc, beach only). Its button, "Refit a diver's gear", lists colonists within three cells wearing a piece of pit gear that stands pressure and has not been refitted; picking one takes ten pit glass from the beach map and gives that piece new seals and pit-glass ports: +0.5 pressure (CesspitBody.Rating asks PitRefit.Bonus), once a piece, for good. Refitted pieces are saved by thing id (PitRefit, a game component).

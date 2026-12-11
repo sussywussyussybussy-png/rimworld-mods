@@ -13,6 +13,8 @@
 //    only shows itself when a diver comes right up to it (2.5 cells), then swims off and stays seen a while.
 //  - The bobbit worm (round 562) waits buried in the blazing reef's sand at night, still, its feelers up like weed.
 //  - KNOWN (round 561). If the Pit Log already has the creature, the diver knows what to look for: no stun.
+//  - THE LAMP (round 1238). A diver carrying a lit diver's lamp (PitDiverLamp) gets the feeling at 14 cells, not 10,
+//    and is not stunned when one strikes: the lamp caught it moving.
 //  - REVEALED for good once it is hunting, hurt, downed or dead (FishPawn.PostApplyDamage and Kill call Reveal).
 //  - Round 1147: the gargoyle ray, caught on the sunken city's roofs by daylight, sits there as a carving, still and
 //    unseen, until a diver comes within three cells: then it opens its eyes and glides off (by night it is seen, and
@@ -91,6 +93,7 @@ namespace OpenSeas
         }
 
         public const float FeelRange = 10f;
+        public const float LampFeelRange = 14f;      // a lit diver's lamp shows the odd shape further off (round 1238)
         static readonly HashSet<int> felt = new HashSet<int>();
 
         // a harmless one shows itself when a diver comes right up to it
@@ -123,7 +126,7 @@ namespace OpenSeas
             {
                 Pawn d = all[i];
                 if (d == null || d.Dead || d.Downed || d.Faction != Faction.OfPlayer || d.RaceProps == null || !d.RaceProps.Humanlike) continue;
-                if (!d.Position.InHorDistOf(f.Position, FeelRange) || !GenSight.LineOfSight(d.Position, f.Position, map)) continue;
+                if (!d.Position.InHorDistOf(f.Position, PitDiverLamp.Lit(d) ? LampFeelRange : FeelRange) || !GenSight.LineOfSight(d.Position, f.Position, map)) continue;
                 felt.Add(f.thingIDNumber);
                 string who = d.LabelShort, text;
                 switch (f.Fish.defName)
@@ -158,7 +161,8 @@ namespace OpenSeas
             string name = f.Fish.defName;
             PitLog log = PitLog.Get;
             bool known = log != null && log.Seen(name);
-            if (!known && name != "Fish_Pit_Dragonfish" && diver.stances != null && diver.stances.stunner != null && diver.Position.InHorDistOf(f.Position, 6f))
+            bool lamp = PitDiverLamp.Lit(diver);        // round 1238: in the lamp's light the diver sees it coming
+            if (!known && !lamp && name != "Fish_Pit_Dragonfish" && diver.stances != null && diver.stances.stunner != null && diver.Position.InHorDistOf(f.Position, 6f))
             {
                 diver.stances.stunner.StunFor(StunTicks, f);
                 PitThoughts.Give(diver, "OS_PitThought_Ambushed");
@@ -166,7 +170,7 @@ namespace OpenSeas
                 if (diver.Map != null) MoteMaker.ThrowText(diver.DrawPos, diver.Map, "Ambush!", new Color(1f, 0.55f, 0.45f), 3f);
             }
             string who = diver.LabelShort;
-            string knew = known ? " " + who + " knew what to look for, and is ready." : "";
+            string knew = known ? " " + who + " knew what to look for, and is ready." : lamp ? " " + who + "'s lamp caught it moving, and " + who + " is ready." : "";
             switch (name)
             {
                 case "Fish_Pit_Reflection": return "The floor under " + who + " rises: it was not the floor, it was a reflection, and the reflection is all mouth: a reflection horned frog." + knew;
