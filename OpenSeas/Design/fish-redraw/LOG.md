@@ -1517,3 +1517,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 337: today's special at the lido cafe (phase 2)
 - At 11h one diver orders the cafe's chalked special: bubble wafer (breath refilled), sixpence sundae (silver), ink ripple (+1), knickerbocker gloom (-1). Design round 1450.
 - Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 338: the cafe freezer (phase 2)
+- Once ever after 3 board dives, the lido cafe's freezer is left for the divers: a minified unpowered food store where rot runs at a tenth. New art PitCafeFreezer. Design round 1451.
+- Files: Source/PitLido.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCafeFreezer.png, Design/Cesspit.md. Compiled clean.

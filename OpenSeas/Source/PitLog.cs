@@ -189,6 +189,7 @@ namespace OpenSeas
         public bool storeClosed;                                                    // the drowned department store's closing-down sale has been (PitStore, round 759)
         public int storeDeepest;                                                    // the deepest floor of the drowned department store reached, ever (PitStore, round 750)
         public int galaDives;                                                       // dives off the drowned lido's boards, ever (PitLido, round 749)
+        public bool freezerGot;                                                     // the lido cafe's freezer brought home (round 1451)
         public bool lidoPulled;                                                     // a drowning diver pulled out by the lifeguard (round 1448)
         public bool galaWon;                                                        // ... and the diving gala won
         public bool keeperRelieved;                                                 // the drowned lighthouse's keeper has handed over the light (round 739)
@@ -521,6 +522,7 @@ namespace OpenSeas
             if (socksPaired == null) socksPaired = new List<string>();
             Scribe_Values.Look(ref galaWon, "osPitLogGalaWon", false);
             Scribe_Values.Look(ref lidoPulled, "osPitLogLidoPulled", false);
+            Scribe_Values.Look(ref freezerGot, "osPitLogFreezerGot", false);
             Scribe_Collections.Look(ref keeperLog, "osPitLogKeeperLog", LookMode.Value);
             if (keeperLog == null) keeperLog = new List<string>();
             Scribe_Collections.Look(ref stationsSeen, "osPitLogStationsSeen", LookMode.Value);

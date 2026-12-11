@@ -22,6 +22,10 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - THE CAFE FREEZER (round 1451). Once ever (PitLog.freezerGot), when the café opens on a dive after the colony's
+//    FreezerDives-th dive off the boards, FreezerOdds, the café's chest freezer is left out by the hatch for the divers
+//    (OS_PitCafeFreezer, minified). At home it is a little food store that needs no power: what is in it keeps,
+//    melting only very slowly (CompPitFreezer lets a tenth of the rot through).
 //  - TODAY'S SPECIAL (round 1450). When the café opens (IceHour) the menu board has a special chalked up, a different
 //    one each dive, and one diver orders it (Special): a bubble wafer (full of air: breath topped right up), a
 //    sixpence sundae (a coin in it: a little silver), an ink ripple (their tongue goes black, "my tongue's gone
@@ -126,6 +130,8 @@ namespace OpenSeas
                     MoteMaker.ThrowText(d.DrawPos, map, "*lick*", 3f);
                     had.Add(d.LabelShort);
                 }
+                try { Freezer(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido cafe's freezer: " + e, 81237131); }
                 try { Special(map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido café's special: " + e, 81237130); }
                 if (had.Count > 0) Messages.Message("Eleven o'clock at the drowned lido: the shutters of the café on the terrace went up, rattling, and there was a freezer, humming, at the bottom of the sea, and ices in it. " + string.Join(", ", had.ToArray()) + (had.Count == 1 ? " had one" : " had one each") + ": a wafer, or a cone, or a lolly on a stick that tasted of strawberries and salt.", MessageTypeDefOf.PositiveEvent, false);
@@ -419,6 +425,25 @@ namespace OpenSeas
         {
             int h = GenLocalDate.HourOfDay(map);
             return h >= OpenHour && h < CloseHour;
+        }
+
+        // ---------------------------------------------------------------- the cafe freezer (round 1451)
+        public const string FreezerDef = "OS_PitCafeFreezer";
+        public const int FreezerDives = 3;
+        public const float FreezerOdds = 0.4f;
+        static void Freezer(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.freezerGot || log.galaDives < FreezerDives || !Rand.Chance(FreezerOdds)) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FreezerDef);
+            if (def == null || !def.Minifiable) return;
+            Pawn p = null;
+            foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) if (!d.Downed) { p = d; break; }
+            if (p == null) return;
+            Thing mini = MinifyUtility.MakeMinified(ThingMaker.MakeThing(def));
+            if (!GenPlace.TryPlaceThing(mini, p.Position, map, ThingPlaceMode.Near)) return;
+            log.freezerGot = true;
+            Find.LetterStack.ReceiveLetter("The café freezer", "When the shutters of the café went up at the drowned lido, the freezer was not behind the counter where it always was. It was out by the hatch, on the terrace, beside " + p.LabelShort + ", humming, with its lid frosted shut and a card propped on it in the café's round hand: FOR THE REGULARS.\n\nIt needs no plugging in. Nobody knows what it runs on. It keeps things cold all the same.", LetterDefOf.PositiveEvent, new LookTargets(mini));
         }
 
         // ---------------------------------------------------------------- today's special (round 1450)
@@ -717,6 +742,51 @@ namespace OpenSeas
                 return c;
             }
             return IntVec3.Invalid;
+        }
+    }
+
+    // the lido cafe's freezer at home: food in it keeps, the rot let through at a tenth (round 1451)
+    public class CompProperties_PitFreezer : CompProperties
+    {
+        public CompProperties_PitFreezer() { compClass = typeof(CompPitFreezer); }
+    }
+
+    public class CompPitFreezer : ThingComp
+    {
+        public const float Melt = 0.1f;
+        readonly Dictionary<int, float> last = new Dictionary<int, float>();
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned) return;
+                var seen = new HashSet<int>();
+                foreach (IntVec3 c in parent.OccupiedRect())
+                {
+                    List<Thing> here = c.GetThingList(parent.Map);
+                    for (int i = 0; i < here.Count; i++)
+                    {
+                        CompRottable r = here[i].TryGetComp<CompRottable>();
+                        if (r == null) continue;
+                        int id = here[i].thingIDNumber;
+                        seen.Add(id);
+                        float was;
+                        if (last.TryGetValue(id, out was) && r.RotProgress > was) r.RotProgress = was + (r.RotProgress - was) * Melt;
+                        last[id] = r.RotProgress;
+                    }
+                }
+                var gone = new List<int>();
+                foreach (int id in last.Keys) if (!seen.Contains(id)) gone.Add(id);
+                for (int i = 0; i < gone.Count; i++) last.Remove(gone[i]);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cafe freezer: " + e, 81237132); }
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return "Humming. Cold inside.";
         }
     }
 }

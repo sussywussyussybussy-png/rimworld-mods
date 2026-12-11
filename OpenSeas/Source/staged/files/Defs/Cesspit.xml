@@ -31508,4 +31508,65 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE CAFE FREEZER from the drowned lido (round 1451, PitLido.cs Freezer, CompPitFreezer); not built, only found -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCafeFreezer</defName>
+    <label>café freezer</label>
+    <description>The chest freezer from the café at the drowned lido, white enamel gone faintly yellow, with ICES on the front in red and cream and frost round the lid that never quite melts. It hums. It is not plugged into anything, and it has never once been warm inside.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCafeFreezer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>450</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitFreezer" />
+    </comps>
+  </ThingDef>
+
 </Defs>
