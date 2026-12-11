@@ -359,3 +359,7 @@
 ## 2026-12-11, round 66: the last idle creatures (phase 2)
 - Swept every roster creature against the code again: 5 more idle rare visitors added to PitRareMeet (glass stag, hummingfish, kettle octopus, thunderbird, brinicle rotifer; 5 thoughts) and 2 day creatures given PitWays (saltfin Alarm, sea angel Dazzle)
 - Files: Source/PitRareMeet.cs, Source/PitWays.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 67: dusk and dawn below (phase 2)
+- First dusk and first dawn changeover with a party on a layer each send a letter once a game (PitLog.duskTold/dawnTold, saved); checked all 656 roster creatures have icon + three animal views
+- Files: Source/PitDuskDawn.cs (new), Source/PitLog.cs (two saved bools), Source/PitHunt.cs (hook, ErrorOnce 81224428), Design/Cesspit.md (round entry, idea struck)

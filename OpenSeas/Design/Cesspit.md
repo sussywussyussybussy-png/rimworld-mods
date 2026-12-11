@@ -305,7 +305,7 @@ What it means for the build:
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
-- A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.
+- ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
 - The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1181 (11 Dec), dusk and dawn below
+- The first time ever a party is down on a layer when the night life comes up (the two hours after 20:00), a letter, "Night comes down", says what is happening, naming the place: the day's creatures slipping away, others coming up, and some of the night's life hunts. The first time they are down at dawn, "Morning comes down". Once a game each (PitLog.duskTold, dawnTold, saved)
+- Also checked: every one of the 656 roster creatures has its item icon and all three animal views
+- PitDuskDawn.cs, from PitHunt's 250-tick list; ErrorOnce 81224428
 
 ### Round 1180 (11 Dec), the last idle creatures
 - A second sweep of every roster creature against the code found seven more with nothing of their own. Five rare visitors join the meetings table, each with its thought: the glass stag walks past and the crabs bow, and so does the diver (+3); the hummingfish is seen where it is for once (+3); the kettle octopus over her eggs in the hottest crack (+2); the thunderbird goes over the drowned sky, its wingbeats the thunder (+5); the brinicle rotifer thaws and its crowns start to spin (+3)
