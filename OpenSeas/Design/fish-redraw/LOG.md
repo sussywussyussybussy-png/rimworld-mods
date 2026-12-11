@@ -144,3 +144,8 @@
 - Files: Source/PitWhaleSong.cs (new), Source/PitHunt.cs (hook), Source/PitBells.cs (comment),
   Source/AudioGen/cloud/PitWhaleAudio.py (new), Sounds/OpenSeas/Cesspit/WhaleSong1-2.wav,
   Source/staged/files/Defs/Cesspit.xml (OS_Pit_WhaleSong, OS_PitThought_WhaleSong), Design/Cesspit.md (round 1136).
+
+## 2026-12-11, round 23: the garibaldi's patch (phase 2)
+- The garibaldi keeps a patch: chases small non-hunting fish off it, thumps divers standing on it, goes back to it
+  when it wanders. Compiled clean.
+- Files: Source/PitGaribaldi.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1137; idea struck).

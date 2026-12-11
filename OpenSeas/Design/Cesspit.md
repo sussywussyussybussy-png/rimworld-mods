@@ -363,7 +363,7 @@ What it means for the build:
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
-- Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
+- ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
 - Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
@@ -4547,6 +4547,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1137 (11 Dec), the garibaldi's patch
+- Each garibaldi on the kelp cathedral keeps the spot where it is first seen as its patch, and chases off it every small fish that is not a hunter (up to twice its size) that comes within four cells: they flee from it, "off!" over it now and then
+- A diver who stands on the patch, within two cells, is thumped on the mask, "thump!" (at most once an hour each): harmless, and very rude
+- A garibaldi that has wandered more than eight cells from its patch with nothing to do goes back to it
+- PitGaribaldi.cs, from PitHunt's 250-tick list; patches kept per layer, not saved; ErrorOnce 81224393
 
 ### Round 1136 (11 Dec), the mourning whale sings
 - Now and then (about every hour and a half while the colony is on the layer) the mourning whale sings over the whale fall: a long low moan that rises and falls, "ooooooo" over it
