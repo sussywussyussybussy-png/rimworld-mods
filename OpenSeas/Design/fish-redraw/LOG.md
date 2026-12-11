@@ -1148,3 +1148,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 252: sealed, for collectors (phase 2)
 - CompPitMailbag.GetStatFactor(MarketValue): SealedWorth 3x, franked 6x; inspect line says it's sealed and worth more whole.
 - Files: Source/PitPost.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 253: the album fades in the light (phase 2)
+- CompPitAlbumFade on OS_PitStampFrame (tickerType Rare): fade (saved) grows while GroundGlowAt >= 0.6, full after 60 days; Beauty factor 1 - 0.7*fade; inspect states the fade.
+- Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

@@ -5759,6 +5759,10 @@
     </statBases>
     <size>(1,1)</size>
     <minifiedDef>MinifiedThing</minifiedDef>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitAlbumFade" />
+    </comps>
     <thingCategories>
       <li>BuildingsArt</li>
     </thingCategories>

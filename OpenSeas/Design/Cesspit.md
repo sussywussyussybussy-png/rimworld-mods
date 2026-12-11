@@ -648,7 +648,7 @@ What it means for the build:
 - ~~Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.~~ Done in round 1363.
 - A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
 - A philatelist visitor who comes to see the framed album and offers a fortune for it.
-- The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.
+- ~~The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.~~ Done in round 1366.
 - Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.
 - The calliope whale alive makes every carousel horse rideable at night too, and its breath plays a tune that lifts everyone on the layer.
 - The ghost-train eel makes a diver jump (a small fright), but a diver who rides the ghost train (follows it) gets a thrill thought.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1366 (11 Dec), the album fades in the light
+
+The framed stamp album, stood somewhere bright (sun or lamp, ground light 60% or more), fades slowly: fully pale after sixty days of it, and less to look at (Beauty down by up to 70%). Kept in a dim room it keeps its colours. Its inspect line says how faded it is and when the light where it stands is fading it. It never comes back.
+
+Files: Source/PitPost.cs, Defs/Cesspit.xml (OS_PitStampFrame gets a rare ticker and CompPitAlbumFade).
 
 ### Round 1365 (11 Dec), sealed, for collectors
 

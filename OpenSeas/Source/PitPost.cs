@@ -1066,6 +1066,43 @@ namespace OpenSeas
 
     public class CompProperties_PitMailbag : CompProperties { public CompProperties_PitMailbag() { compClass = typeof(CompPitMailbag); } }
 
+    // THE ALBUM FADES IN THE LIGHT (round 1366): the framed stamp album, stood somewhere bright (ground light at Bright
+    // or more, sun or lamp), fades, slowly: fully pale after FadeDays days of it. A faded album is less to look at (Beauty
+    // down by up to FadeBeauty). Kept in a dim room it keeps its colours. It never comes back.
+    public class CompPitAlbumFade : ThingComp
+    {
+        public const float Bright = 0.6f, FadeDays = 60f, FadeBeauty = 0.7f;
+        float fade;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref fade, "osAlbumFade", 0f);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (!parent.Spawned || fade >= 1f) return;
+            if (parent.Map.glowGrid.GroundGlowAt(parent.Position, false, false) < Bright) return;
+            fade = Math.Min(1f, fade + 250f / (FadeDays * GenDate.TicksPerDay));
+        }
+
+        public override float GetStatFactor(StatDef stat)
+        {
+            return stat == StatDefOf.Beauty ? 1f - FadeBeauty * fade : 1f;
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            bool lit = parent.Spawned && parent.Map.glowGrid.GroundGlowAt(parent.Position, false, false) >= Bright;
+            string s = fade < 0.05f ? "The stamps are as bright as the day they were printed." : fade < 0.5f ? "The stamps have begun to fade." : fade < 1f ? "The stamps have faded pale." : "The stamps have faded almost white.";
+            return s + (lit && fade < 1f ? " The light here is fading them." : "");
+        }
+    }
+
+    public class CompProperties_PitAlbumFade : CompProperties { public CompProperties_PitAlbumFade() { compClass = typeof(CompPitAlbumFade); } }
+
     // a drowned stamp, one of PitPost.Stamps (round 698)
     public class CompPitStamp : ThingComp
     {
