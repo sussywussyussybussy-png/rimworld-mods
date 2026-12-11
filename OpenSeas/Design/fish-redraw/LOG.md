@@ -171,3 +171,9 @@
 ## 2026-12-11, round 27: hunters come in from the dark (phase 2)
 - At night, hunters restocked on a layer arrive near its edge, out of sight, instead of in place. Compiled clean.
 - Files: Source/CesspitFish.cs (Restock, Edge), Design/Cesspit.md (round 1141; idea struck).
+
+## 2026-12-11, round 28: pairs and packs avenge (phase 2)
+- Ironclaw sea scorpions join the pack hunters (as pairs); a pack hunter killed by a diver sets the rest of its pack on
+  the divers. Struck the aurora orca pack idea (done back in round 553). Compiled clean.
+- Files: Source/PitHunt.cs (Packs, message, Avenge), Source/FishSwim.cs (FishPawn.Kill hook), Design/Cesspit.md
+  (round 1142; two ideas struck).

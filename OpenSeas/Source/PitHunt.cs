@@ -7,7 +7,8 @@
 //  - CARNIVORES. Every little while, one of the layer's wild predators that is not busy goes after a smaller
 //    creature near it (the game's own predator hunt: it kills and eats). Divers near it see "hunting".
 //  - PACKS (round 553). Some hunters hunt together (the aurora orca, the reef prowler): when one turns on a diver,
-//    every other of its kind within 30 cells comes too.
+//    every other of its kind within 30 cells comes too. Round 1142: the ironclaw sea scorpions too, in pairs; and when a
+//    diver kills one of a pack, the rest of it within 30 cells turn on the divers (Avenge, from FishPawn.Kill).
 //  - RIVALS (round 553). Some of the giants cannot stand each other (the sperm whale and the kraken, the kraken and
 //    the colossal squid, the megalodon and the mourning whale, the mosasaur and the xiphactinus, the aurora orca and
 //    the aurora longneck). When two meet in sight, they fight to the death; divers get a word of it, and the loser is
@@ -403,7 +404,7 @@ namespace OpenSeas
                         if (ambush != null) { Messages.Message(ambush, new LookTargets(f), MessageTypeDefOf.ThreatBig, false); break; }
                         int pack = Array.IndexOf(Packs, f.Fish.defName) >= 0 ? Pack(f, all) : 0;
                         Messages.Message("The " + f.LabelNoCount + " has seen " + d.LabelShort + ", and it is coming"
-                            + (pack > 0 ? ", and the rest of its pack with it (" + pack + " more)." : "."), new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
+                            + (pack == 1 ? ", and the other of its pair with it." : pack > 1 ? ", and the rest of its pack with it (" + pack + " more)." : "."), new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
                     }
                     break;
                 }
@@ -411,7 +412,8 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- packs
-        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler", "Fish_Pit_HumboldtSquid", "Fish_Pit_WhiteCell" };     // white cells: the heart defending itself (round 586)
+        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler", "Fish_Pit_HumboldtSquid", "Fish_Pit_WhiteCell",     // white cells: the heart defending itself (round 586)
+            "Fish_Pit_IronclawScorpion" };     // round 1142: the ironclaws go in pairs, and when one turns its mate turns with it
         public const float PackRange = 30f;
 
         static int Pack(FishPawn first, IReadOnlyList<Pawn> all)
@@ -424,6 +426,29 @@ namespace OpenSeas
                 if (o.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true)) n++;
             }
             return n;
+        }
+
+        // THE PACK AVENGES (round 1142): a pack hunter killed by a diver, the others of its kind within PackRange that are
+        // not already hunting turn on the layer's divers (from FishPawn.Kill). ErrorOnce 81224397.
+        public static void Avenge(FishPawn f, DamageInfo? d)
+        {
+            if (f == null || !f.Spawned || f.Fish == null || f.Faction != null || Array.IndexOf(Packs, f.Fish.defName) < 0) return;
+            Pawn by = d.HasValue ? d.Value.Instigator as Pawn : null;
+            if (by == null || by.Faction != Faction.OfPlayer || CesspitLayers.DepthOf(f.Map) < 1) return;
+            IReadOnlyList<Pawn> all = f.Map.mapPawns.AllPawnsSpawned;
+            int n = 0;
+            FishPawn first = null;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn o = all[i] as FishPawn;
+                if (o == f || !Wild(o) || o.Fish != f.Fish || !o.Position.InHorDistOf(f.Position, PackRange)) continue;
+                if (o.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true))
+                { n++; if (first == null) first = o; }
+            }
+            if (n == 0) return;
+            Messages.Message(by.LabelShort + " has killed " + Find.ActiveLanguageWorker.WithIndefiniteArticle(f.def.label) + ", and "
+                + (n == 1 ? "the other of its pair is coming for the divers." : "the rest of its pack are coming for the divers (" + n + ")."),
+                new LookTargets(first), MessageTypeDefOf.ThreatBig, false);
         }
 
         // ---------------------------------------------------------------- rivals

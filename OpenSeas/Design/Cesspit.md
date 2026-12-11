@@ -304,7 +304,7 @@ What it means for the build:
 - A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
 - Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
-- Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.
+- ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
@@ -335,7 +335,7 @@ What it means for the build:
 - A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
 - A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
 - The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.
-- Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.
+- ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
 - The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
 - The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
 - The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1142 (11 Dec), pairs and packs avenge
+- The ironclaw sea scorpions of the amber trench hunt in pairs now: when one turns on a diver, the other of its pair turns with it ("and the other of its pair with it")
+- A pack hunter (aurora orca, reef prowler, Humboldt squid, white cell, ironclaw) killed by a diver: the rest of its kind within 30 cells that are not already hunting turn on the divers, with a message naming the killer
+- PitHunt.Packs and Avenge, from FishPawn.Kill (FishSwim.cs); ErrorOnce 81224397
 
 ### Round 1141 (11 Dec), hunters come in from the dark
 - After dark, on a layer already stocked, a hunter (the sixgill shark on the twilight shelf, and every other night hunter) no longer appears where it will be: it comes in from near the edge of the layer, out of the divers' sight, and makes its way in. A fresh layer is still stocked all at once
