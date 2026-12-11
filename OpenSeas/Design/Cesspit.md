@@ -379,7 +379,7 @@ What it means for the build:
 - ~~Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.~~ Already so (12 silver a glass eel at 0.03 kg); checked in round 1245.
 - ~~A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.~~ Done in round 1245.
 - ~~The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.~~ Done in round 1247 (the clutch is kept by the colony, since layers are not).
-- The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
+- ~~The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.~~ Done in round 1248.
 - ~~A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.~~ Done in round 1246.
 - ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
 - The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1248 (11 Dec), the bookworm's story
+Butchered, the bookworm leaves its skin (PitKeepsakes, OS_PitBookwormSkin: cured flat as a page, beauty 6, 220 silver). The words that showed through it are one of sixteen short tales (PitBookwormSkin.Tales: the librarian who stayed, the diver and the rope, how the kettle got her name, the map of the unbottom, the bell under the sea, a recipe...), picked the first time the skin is looked at and kept on it. Selected, it has "Read the bookworm's skin", and its inspect line names its tale.
+Files: Source/PitBookwormSkin.cs (new), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (bookwormskin), Textures/OpenSeas/Cesspit/PitBookwormSkin.png.
 
 ### Round 1247 (11 Dec), the kettle octopus's eggs
 Layers are not kept, so the colony keeps her clutch for her (PitKettleClutch, a GameComponent). Once a diver has met the kettle octopus over her eggs on the brine vents (PitRareMeet), the clutch counts down five days. If a colonist kills her first, the eggs go cold (a message). If she is left alone, they hatch: a letter, "the kettle's eggs hatched" (+3, 3 days) for every colonist, and the next dive to the brine vents comes down into a cloud of young rising purple from the hottest crack, with her empty egg cases stuck to the stone to bring home (OS_PitKettleEggCases, beauty 10, 180 silver).

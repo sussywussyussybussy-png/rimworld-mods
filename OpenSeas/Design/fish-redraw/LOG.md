@@ -656,3 +656,8 @@
 - Hooks: PitRareMeet (Met), FishSwim Kill (Killed), PitHunt (Tick). ErrorOnce ids 81224465 to 81224467.
 - Art: CesspitArt.py kettleeggs gives Textures/OpenSeas/Cesspit/PitKettleEggCases.png.
 - Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 134: the bookworm's story (phase 2)
+- A butchered bookworm leaves OS_PitBookwormSkin (via PitKeepsakes). Its comp (CompPitBookwormSkin) keeps one of 16 tales, has a "Read the bookworm's skin" gizmo, and shows the tale's title in the inspect line. New file Source/PitBookwormSkin.cs.
+- Art: CesspitArt.py bookwormskin gives Textures/OpenSeas/Cesspit/PitBookwormSkin.png.
+- Compiles clean and the XML parses. Not tested in the game.
