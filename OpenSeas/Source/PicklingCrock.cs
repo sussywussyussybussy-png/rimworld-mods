@@ -5,6 +5,9 @@
 // whatever is left. Fish does not go off while it is in the crock. Taking all the fish out starts the count
 // again. A live fish is not pickled: it is left alone, and will die there as it would on a shelf. The inspect
 // pane says how many fish are in the brine and how long is left.
+// PUT UP FOR ANOTHER SEASON (round 1418): the cesspit's own fish (Fish_Pit_*) are not pickled. They lie in the brine
+// as they are, kept, for as long as they are left, so a catch from one season's layer can be taken out in another
+// for the pit counter's dishes that need it. They do not count toward the five days; the inspect pane lists them.
 //
 // C# 5.
 using System;
@@ -49,6 +52,8 @@ namespace OpenSeas
             return found;
         }
 
+        public static bool PitFish(Thing t) { return t != null && t.def.defName.StartsWith("Fish_Pit_"); }
+
         int Count(List<Thing> fish)
         {
             int n = 0;
@@ -61,15 +66,17 @@ namespace OpenSeas
             base.TickRare();
             try
             {
-                List<Thing> fish = Fish();
-                if (fish.Count == 0) { steeped = 0; return; }
+                List<Thing> all = Fish();
+                if (all.Count == 0) { steeped = 0; return; }
                 // the brine keeps it: what the warmth put on it in this time is taken off again
                 float rate = GenTemperature.RotRateAtTemperature(Position.GetTemperature(Map));
-                for (int i = 0; i < fish.Count; i++)
+                for (int i = 0; i < all.Count; i++)
                 {
-                    CompRottable rot = fish[i].TryGetComp<CompRottable>();
+                    CompRottable rot = all[i].TryGetComp<CompRottable>();
                     if (rot != null && rate > 0f && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate);
                 }
+                List<Thing> fish = all.FindAll(delegate (Thing t) { return !PitFish(t); });   // the pit's own are kept, not pickled
+                if (fish.Count == 0) { steeped = 0; return; }
                 steeped += 250;
                 if (steeped < BrineTicks) return;
                 steeped = 0;
@@ -101,9 +108,19 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             string mine;
-            int n = Spawned ? Count(Fish()) : 0;
-            if (n == 0) mine = "Empty. Fish put in it is pickled in five days, twelve at a time.";
+            List<Thing> all = Spawned ? Fish() : new List<Thing>();
+            List<Thing> kept = all.FindAll(delegate (Thing t) { return PitFish(t); });
+            int n = Count(all) - Count(kept), k = Count(kept);
+            if (n == 0 && k == 0) mine = "Empty. Fish put in it is pickled in five days, twelve at a time.";
+            else if (n == 0) mine = "";
             else mine = n + " fish in the brine" + (n > Batch ? " (" + Batch + " at a time)" : "") + ": " + (Mathf.Max(0, BrineTicks - steeped) / 60000f).ToString("0.#") + " days to go.";
+            if (k > 0)
+            {
+                var names = new List<string>();
+                for (int i = 0; i < kept.Count && names.Count < 4; i++) if (!names.Contains(kept[i].def.label)) names.Add(kept[i].def.label);
+                string line = k + " of the cesspit's own fish put up in brine for another season (" + names.ToCommaList() + (kept.Count > names.Count ? ", ..." : "") + "): kept, not pickled.";
+                mine = mine.NullOrEmpty() ? line : mine + "\n" + line;
+            }
             return b.NullOrEmpty() ? mine : b + "\n" + mine;
         }
     }

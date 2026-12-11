@@ -1382,3 +1382,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 304: the pit log by place (phase 2)
 - Window_PitLog: tabs "Everything" (old text) and "By place" (place list + page with description and creature icons, "?" for unseen, tooltip notes).
 - Files: Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 305: put up for another season (phase 2)
+- Building_PicklingCrock: pit fish (Fish_Pit_*) are kept fresh in the brine but never pickled and do not drive the 5-day count; inspect pane lists them.
+- Files: Source/PicklingCrock.cs, Design/Cesspit.md.

@@ -425,7 +425,7 @@ What it means for the build:
 - ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
 - Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.
 - ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
-- A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.
+- ~~A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.~~ Done in round 1418.
 - ~~A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.~~ Done in round 1300.
 - ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
 - ~~The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.~~ Done in round 611.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1418 (11 Dec), put up for another season
+
+The pickling crock at home now puts the cesspit's own fish (Fish_Pit_*) up in brine instead of pickling them: they lie there kept, never rotting, for as long as they are left, and do not count toward the crock's five days. So a catch from one season's layer can be taken out in another season, for the pit counter's dishes that need it. The inspect pane lists them ("N of the cesspit's own fish put up in brine for another season ... kept, not pickled"). Other fish pickle as before.
+
+Files: Source/PicklingCrock.cs.
 
 ### Round 1417 (11 Dec), the pit log by place
 
