@@ -41,3 +41,9 @@ One entry per round: date, what changed, files.
 - Files: Source/PitBends.cs (Building_PitChamber), Source/staged/files/Defs/Cesspit.xml (chamber; bends tendable),
   Source/AudioGen/cloud/CesspitArt.py (decompressionchamber), Textures/OpenSeas/Cesspit/PitDecompressionChamber_*.png,
   Design/Cesspit.md (round 1119).
+
+## 2026-12-11, round 6: ways for the crystal shallows (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- The surface's five fish get ways (glass minnow Shy|Alarm, prism perch Spines|Dazzle, sunsucker Ink as "sand!",
+  crystal ribbon Shy, bubble carp Alarm). Compiled clean.
+- Files: Source/PitWays.cs, Design/Cesspit.md (round 1120; idea struck).

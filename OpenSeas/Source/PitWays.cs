@@ -24,7 +24,7 @@
 //   - Mend: it tends a hurt one of its kind near it.
 //   - Curious: it comes up to the nearest diver and keeps beside them, harmless (until it is hurt).
 //
-// Only in the cesspit's layers, like everything that lives there. ErrorOnce 81224373 to 81224377. Not tested in the
+// In the cesspit's layers and its crystal shallows (the surface's five fish, round 1120). ErrorOnce 81224373 to 81224377. Not tested in the
 // game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +53,12 @@ namespace OpenSeas
         // Every redesigned creature's ways. Filled in round by round as the redesign goes (Design/Redesign.md).
         static readonly Dictionary<string, int> ways = new Dictionary<string, int>
         {
+            // the crystal shallows, the cesspit's surface (round 1120)
+            { "Fish_Pit_GlassMinnow", Shy | Alarm },         // a shoal turns away from a wader all at once, and scatters if one is hurt
+            { "Fish_Pit_PrismPerch", Spines | Dazzle },      // every scale a prism, and every fin a spine
+            { "Fish_Pit_Sunsucker", Ink },                   // a flatfish: it lifts off the bottom in a cloud of sand
+            { "Fish_Pit_CrystalRibbon", Shy },               // a scarf dropped in the water slides away from a hand
+            { "Fish_Pit_BubbleCarp", Alarm },                // it blows its bubble, which never works, and the others bolt
             // the drowned launderette (redesign round 1)
             { "Fish_Pit_OddSockCrab", Shed | Shy },          // a sock-shaped sea cucumber: leaves its sock behind
             { "Fish_Pit_SudsJelly", Alarm | Brood },         // a ring of salps: scatters when hurt, its buds swim free
@@ -894,7 +900,7 @@ namespace OpenSeas
             if ((w & Ink) != 0 && by != null && by.Spawned)
             {
                 if (melee) Stun(by, InkTicks, f);
-                MoteMaker.ThrowText(f.DrawPos, f.Map, "ink!", new Color(0.3f, 0.3f, 0.45f), 2f);
+                MoteMaker.ThrowText(f.DrawPos, f.Map, f.Fish != null && f.Fish.defName == "Fish_Pit_Sunsucker" ? "sand!" : "ink!", new Color(0.3f, 0.3f, 0.45f), 2f);
                 Flee(f, by, 16f);
             }
             if ((w & Shed) != 0 && !shed.Contains(f.thingIDNumber) && f.Fish != null)
