@@ -1505,3 +1505,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 334: everybody out (phase 2)
 - The lifeguard's whistle is usable at home: every undrafted colonist in water jogs out to the nearest dry ground. Mechanics paragraph removed from its description. Design round 1447.
 - Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 335: pulled out by the lifeguard (phase 2)
+- Once ever, the on-duty lifeguard hauls a badly drowning colonist near the lido into a pool of air: drowning removed, +6 thought, letter. Design round 1448.
+- Files: Source/PitLido.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.

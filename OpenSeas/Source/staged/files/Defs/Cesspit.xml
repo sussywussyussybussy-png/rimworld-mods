@@ -31442,4 +31442,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- PULLED OUT (round 1448, PitLido.cs Pulled) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PulledOut</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pulled out by the lifeguard</label>
+        <description>I was drowning at the drowned lido and the lifeguard came down off its chair and pulled me out by the scruff, like a pup. I'm alive because a capybara was paying attention.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

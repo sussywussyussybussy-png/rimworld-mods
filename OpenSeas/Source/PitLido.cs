@@ -22,6 +22,9 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - PULLED OUT (round 1448). Once ever (PitLog.lidoPulled), while the lifeguard is in the high chair and on duty, a
+//    colonist drowning (OS_PitDrowning at PullAt or worse) within PullReach of a pool is hauled out by the scruff and
+//    dumped in the pool of air: drowning gone, "pulled out by the lifeguard" (+6), and a letter.
 //  - EVERYBODY OUT (round 1447). The lifeguard's whistle, blown at home (CompUseEffect_PitLidoWhistle, used like an
 //    item): PHWEEEE, and every colonist on the map who is standing in water and not drafted comes straight out of it
 //    to the nearest dry ground, at a jog.
@@ -119,6 +122,8 @@ namespace OpenSeas
             }
             try { Turnstiles(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile caecilian: " + e, 81224131); }
+            try { Pulled(map, boards); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lifeguard pulling a diver out: " + e, 81237127); }
             try { FirstIn(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first in the pool: " + e, 81237125); }
             try { Chlorine(map, mem); }
@@ -359,6 +364,43 @@ namespace OpenSeas
         {
             int h = GenLocalDate.HourOfDay(map);
             return h >= OpenHour && h < CloseHour;
+        }
+
+        // ---------------------------------------------------------------- pulled out (round 1448)
+        public const float PullAt = 0.4f, PullReach = 30f;
+        static void Pulled(Map map, List<Thing> boards)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.lidoPulled || Stale(map)) return;
+            Pawn guard = GuardOn(map);
+            if (guard == null) return;
+            HediffDef drown = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitDrowning");
+            if (drown == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                Hediff dr = p.health.hediffSet.GetFirstHediffOfDef(drown);
+                if (dr == null || dr.Severity < PullAt) continue;
+                IntVec3 to = IntVec3.Invalid;
+                float best = PullReach * PullReach;
+                for (int i = 0; i < boards.Count; i++)
+                    foreach (IntVec3 c in PoolCells(boards[i].Position))
+                    {
+                        if (!InPool(c, map) || !c.Standable(map)) continue;
+                        float d = (c - p.Position).LengthHorizontalSquared;
+                        if (d <= best) { best = d; to = c; }
+                    }
+                if (!to.IsValid) continue;
+                log.lidoPulled = true;
+                p.health.RemoveHediff(dr);
+                if (p.jobs != null) p.jobs.StopAll();
+                p.Position = to;
+                p.Notify_Teleported(true, false);
+                PitThoughts.Give(p, "OS_PitThought_PulledOut");
+                MoteMaker.ThrowText(guard.DrawPos, map, "*PHWEEE*", 4f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*cough cough*", 4f);
+                Find.LetterStack.ReceiveLetter("Pulled out", p.LabelShort + " was going under, out of air, the black water coming in, when something took them by the scruff: big teeth, very gently. The lifeguard. The great capybara came down off the high chair at a run, which nobody had ever seen, and hauled " + p.LabelShort + " up and over the tiles and dropped them, coughing, into the pool of air, and stood over them dripping until they breathed. Then it went back up the ladder, slowly, and blew its whistle at nobody in particular.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- first in the pool (round 1445)
