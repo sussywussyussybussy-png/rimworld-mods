@@ -190,6 +190,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cookiecutter marks: " + e, 81224498); }
             try { PitFallUp.Tick(map); }        // what falls up (PitFallUp.cs, round 1283)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] what falls up: " + e, 81224500); }
+            try { PitKeelShelter.Tick(map); }        // under the keels (PitKeelShelter.cs, round 1285)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] under the keels: " + e, 81224502); }
             try { PitLostStatue.Tick(map); }        // a statue of one of the colony's own (PitLostStatue.cs, round 1262)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the statue of a lost diver: " + e, 81224485); }
             try { PitTidy.Tick(map); }
@@ -448,6 +450,7 @@ namespace OpenSeas
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
+                    if (PitKeelShelter.Under(d, f, map)) continue;          // under a keel in the upside-down sea (round 1285)
                     if (PitToothNecklace.Warded(d, f, map)) continue;       // the prowler's teeth worn on the reef (round 1192)
                     if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard swordfish (round 721)
                     if (PitLighthouse.TrueLight(d, f, map)) continue;       // the wrecker's false light (round 733)

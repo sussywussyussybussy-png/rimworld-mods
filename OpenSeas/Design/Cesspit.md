@@ -401,7 +401,7 @@ What it means for the build:
 - ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
 - ~~Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).~~ Done in round 1283.
-- Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
+- ~~Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.~~ Done in round 1285.
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
 - The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.
 - A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1285 (11 Dec), under the keels
+In the upside-down sea a diver can get in under a boat's keel: within a step of one (OS_PitFeature_Keel) they are out of sight of every hunter there, the keel sharks above all (PitHunt: PitKeelShelter.Under). A message the first time a diver shelters on a dive. And the first time anyone gets under each keel, something is found lodged or living up in the hull: a drowned purse of silver caught in the barnacles, an old sailor's knife driven in to the handle (both straight into the diver's pack, since anything set down here falls up), or a stowaway upside-down catfish that drops out and swims off. ErrorOnce 81224502. Not tested in the game.
+Files: Source/PitKeelShelter.cs (new), Source/PitHunt.cs (the sight check; the tick).
 
 ### Round 1284 (11 Dec), live pens come to life
 At the user's request (pens first, then back to the cesspit):
