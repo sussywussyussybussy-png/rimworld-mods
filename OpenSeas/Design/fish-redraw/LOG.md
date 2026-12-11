@@ -1335,3 +1335,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - Struck both hourglass-raid ideas.
 - ErrorOnce 81237088; next free 81237089.
 - Files: Source/PitClock.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 296: the keeper's ledger (phase 2)
+- PitMenagerie.Keys also places OS_PitKeeperLedger; reading it (CompUseEffect_PitKeeperLedger) gives a letter with each board's truth (PitMenagerie.Truths), OS_PitThought_KeeperLedger +2, and sets PitLog.ledgerRead.
+- Building_PitMenagerieBoard.GetInspectString shows the ledger's line once read.
+- Art: CesspitArt.py keeperledger (looked at it). ErrorOnce 81237089; next free 81237090.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitKeeperLedger.png, Design/Cesspit.md.

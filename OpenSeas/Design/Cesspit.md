@@ -702,7 +702,7 @@ What it means for the build:
 - An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
 - ~~The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.~~ Done in round 1404.
 - The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
-- A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.
+- ~~A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.~~ Done in round 1409.
 - ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
 - A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.
 - Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1409 (11 Dec), the keeper's ledger
+
+The cage the keeper wrasse leads a diver to now has the keeper's ledger hanging on the same nail as the keys (OS_PitKeeperLedger, new art). Read at home (CompUseEffect_PitKeeperLedger), it is the menagerie's real stock list in a letter: THE WORLD'S SMALLEST WHALE was a herring, THE TWO-HEADED COD two cod in a sack, THE MERMAID (GENUINE) genuine, THE MAN-EATER true too. The reader gets "read the keeper's ledger" (+2), and from then (PitLog.ledgerRead) every painted menagerie board at home says in its inspect pane what the ledger says was really behind it.
+
+Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitKeeperLedger.png.
 
 ### Round 1408 (11 Dec), the hour unhappens for the raiders too
 

@@ -44,6 +44,10 @@
 //    together, ParadeSize of them, harmless, past the empty wagons (spawned at the last cage), with a drum somewhere;
 //    everyone in the colony gets "the last parade" (+5, three days), a letter, and the menagerie's drum is left behind
 //    (OS_PitParadeDrum): once a day a colonist beats it, and everyone awake within Earshot cheers up (DrumJoy).
+//  - THE KEEPER'S LEDGER (round 1409, Ledger, Truth). The keys' cage has the keeper's ledger on the same nail
+//    (OS_PitKeeperLedger). Read at home (CompUseEffect_PitKeeperLedger) it is the menagerie's real stock list, cage by
+//    cage, in a neat brown hand: "read the keeper's ledger" (+2), and from then (PitLog.ledgerRead) every painted
+//    board at home shows what the ledger says was really behind it.
 //  - THE KEY TAGGED THE MAN-EATER (round 1404, Shut). A cage the man-eater came out of is remembered (manEaterCage).
 //    From ShutWait ticks after it got out, a diver carrying the keeper's keys within Reach of that cage, while the man-eater is hunting within ShutReach of
 //    it, finds the key tagged THE MAN-EATER: the man-eater goes back in, the door clangs shut and locks (it is gone
@@ -394,7 +398,37 @@ namespace OpenSeas
             MoteMaker.ThrowText(cage.DrawPos, map, "*creak*", 3f);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KeysDef);
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
-            Messages.Message(p.LabelShort + " has opened the cage the keeper wrasse led them to, and there's nothing in it but straw and, on a nail at the back, a big iron ring of keys, every one with a little brass tag: the keeper's keys. Whoever carries them can open any cage here at once, day or night.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            ThingDef ledger = DefDatabase<ThingDef>.GetNamedSilentFail(LedgerDef);
+            if (ledger != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(ledger), cage.Position, map, ThingPlaceMode.Near);
+            Messages.Message(p.LabelShort + " has opened the cage the keeper wrasse led them to, and there's nothing in it but straw and, on a nail at the back, a big iron ring of keys, every one with a little brass tag: the keeper's keys. Whoever carries them can open any cage here at once, day or night." + (ledger != null ? " Under them on the same nail hangs a fat brown account book: the keeper's ledger." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const string LedgerDef = "OS_PitKeeperLedger";
+
+        // what the keeper's ledger says was really behind each painted board (Boards, in order)
+        static readonly string[] Truths =
+        {
+            "one conger eel, long, with a paper crest glued on. Re-glue Tuesdays.",
+            "Genuine. Do not open. Do not let the boy open.",
+            "Man-eater. Fed at seven. This one is true too, God help us.",
+            "two cod, one sack. Shake the sack.",
+            "a cod. The keeper sings, behind the wagon, in a high voice.",
+            "a very old flounder. Sulks. Has always sulked.",
+            "a grouper with a bad temper, in two feet of water. Lights low.",
+            "a herring.",
+        };
+
+        public static string Truth(string words)
+        {
+            int i = Array.IndexOf(Boards, words);
+            return i >= 0 && i < Truths.Length ? Truths[i] : null;
+        }
+
+        public static string Ledger()
+        {
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < Boards.Length && i < Truths.Length; i++) sb.Append("\n" + Boards[i] + ": " + Truths[i]);
+            return sb.ToString();
         }
 
         public const float FeedReach = 3f;
@@ -636,6 +670,35 @@ namespace OpenSeas
         }
 
         public override string LabelNoCount { get { return words.NullOrEmpty() ? base.LabelNoCount : base.LabelNoCount + ": " + words; } }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            string truth = log != null && log.ledgerRead && !words.NullOrEmpty() ? PitMenagerie.Truth(words) : null;
+            if (truth == null) return s;
+            string add = "The keeper's ledger says: " + truth;
+            return string.IsNullOrEmpty(s) ? add : s + "\n" + add;
+        }
+    }
+
+    // the keeper's ledger, read at home (round 1409)
+    public class CompUseEffect_PitKeeperLedger : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                PitLog log = PitLog.Get;
+                if (log != null) log.ledgerRead = true;
+                PitThoughts.Give(usedBy, "OS_PitThought_KeeperLedger");
+                Find.LetterStack.ReceiveLetter("The keeper's ledger",
+                    usedBy.LabelShort + " has read the drowned menagerie's ledger, the keeper's own stock list, cage by cage, in a neat brown hand gone pale with the water:\n" + PitMenagerie.Ledger() + "\n\nAt the bottom of the last page, underlined twice: Feed the man-eater at seven. ALWAYS AT SEVEN.\n\nAny of the menagerie's painted boards at home will be seen in a new light.",
+                    LetterDefOf.NeutralEvent, new LookTargets(usedBy));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's ledger: " + e, 81237089); }
+        }
     }
 
     // old jumbo's whisker broom (round 713): once a day it sweeps everything near clean

@@ -30840,4 +30840,52 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- THE KEEPER'S LEDGER (round 1409, PitMenagerie, CompUseEffect_PitKeeperLedger) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKeeperLedger</defName>
+    <label>keeper's ledger</label>
+    <description>The drowned menagerie keeper's account book, fat and brown and swollen with the water, a red ribbon in it and a cage drawn on the label. It lists every cage in a neat hand, and what was in it, and what the board outside said was in it, which is not always the same thing.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKeeperLedger</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Read the keeper's ledger</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitKeeperLedger</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KeeperLedger</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the keeper's ledger</label>
+        <description>The world's smallest whale was a herring. The two-headed cod was two cod in a sack. I laughed until I had to sit down. The mermaid was real, though. And the man-eater.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
