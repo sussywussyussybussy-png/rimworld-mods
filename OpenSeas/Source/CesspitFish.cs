@@ -137,6 +137,51 @@ namespace OpenSeas
             return defName != null && Array.IndexOf(Shallows, defName) < 0 && Array.IndexOf(Risers(), defName) >= 0;
         }
 
+        // FOLLOWING THE DRIFTER (round 1130). "Nobody has followed one to where it comes from." A party that goes down the
+        // hole with a drifter still alive on the layer has followed it: on the layer below, drifters rise out of the next
+        // hole, one more than were left alive (at most three), and a message says so. A trail toward the dearest fish.
+        public const string Drifter = "Fish_Pit_Drifter";
+
+        public static int Count(Map map, string defName)
+        {
+            if (map == null) return 0;
+            int n = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishInfo info = FishKinds.OfRace(all[i].def);
+                if (info != null && info.fish != null && info.fish.defName == defName && !all[i].Dead) n++;
+            }
+            return n;
+        }
+
+        public static void Followed(Map map, int left)
+        {
+            if (map == null || left <= 0) return;
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(Drifter);
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (info == null || info.kind == null) return;
+            Thing hole = CesspitDiving.HoleOn(map);
+            IntVec3 near = hole != null ? hole.Position : map.Center;
+            int n = Mathf.Min(left + 1, 3), made = 0;
+            Pawn first = null;
+            for (int i = 0; i < n; i++)
+            {
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(near, map, 6, x => Swims(x, map), out c)) break;
+                Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
+                if (p == null) break;
+                int grade = FishGrade.RollGrade();
+                FishGrade.Give(p, grade, FishGrade.RollLook(grade));
+                GenSpawn.Spawn(p, c, map, Rot4.Random);
+                if (first == null) first = p;
+                made++;
+            }
+            if (made > 0)
+                Messages.Message("The party followed the drifter down, and here there " + (made == 1 ? "is one" : "are " + made) + ", rising slowly out of the next hole, as if from further down than anywhere.",
+                    new LookTargets(first), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // A fish for this map, weighted rarer the dearer it is; null if the cesspit has none here.
         public static ThingDef Pick(Map map)
         {

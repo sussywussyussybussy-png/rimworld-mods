@@ -283,7 +283,7 @@ What it means for the build:
 - ~~Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).~~ Done in round 1128 (an extra twinfish, not a dish).
 - ~~The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.~~ Done in round 1127.
 - ~~Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.~~ Done in round 1126.
-- A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).
+- ~~A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).~~ Done in round 1130.
 - Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
 - ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
 - ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
@@ -4531,6 +4531,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1129 (11 Dec), the sleepy grouper wakes
 - Hurt, a sleepy grouper wakes for good and angry, once ("it wakes!"): if a weed sprite is within four cells it swallows that first ("gulp"), and heals a little for it; then it turns on whoever is about, a manhunter until it calms down
 - So the drowned garden's big easy catch is not quite free; PitWays.Grouper, from OnDamage; ErrorOnce 81224386
+
+### Round 1130 (11 Dec), following the drifter
+- "Nobody has followed one to where it comes from." A party that goes down the hole with a drifter still alive on the layer has followed it: on the layer below, drifters rise out of the next hole, one more than were left alive (at most three), with a message
+- So letting the dearest fish go is a trail toward more of it. CesspitFish.Count and Followed, from CesspitDiving.Deeper; ErrorOnce 81224387
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

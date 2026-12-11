@@ -102,3 +102,8 @@
 ## 2026-12-11, round 15: the sleepy grouper wakes (phase 2)
 - Hurt once, the grouper swallows a nearby weed sprite (heals a little) and goes manhunter until it calms. Compiled clean.
 - Files: Source/PitWays.cs (Grouper, from OnDamage), Design/Cesspit.md (round 1129; idea struck).
+
+## 2026-12-11, round 16: following the drifter (phase 2)
+- Going down the hole with drifters left alive brings one more than were left (at most three) up out of the next hole
+  below. Compiled clean.
+- Files: Source/CesspitFish.cs (Count, Followed), Source/CesspitDive.cs (Deeper), Design/Cesspit.md (round 1130; idea struck).

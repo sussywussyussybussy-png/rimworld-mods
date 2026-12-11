@@ -860,6 +860,7 @@ namespace OpenSeas
             if (why != null) { Messages.Message(why, MessageTypeDefOf.RejectInput, false); return; }
             Map from = d.layer;
             int down = d.depth + 1;
+            int drifters = CesspitFish.Count(from, CesspitFish.Drifter);       // followed down (round 1130)
             var party = new List<Pawn>();
             foreach (Pawn p in from.mapPawns.AllPawnsSpawned) if (p.Faction == Faction.OfPlayer && !p.Dead) party.Add(p);
             LongEventHandler.QueueLongEvent(delegate
@@ -886,6 +887,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
                     PocketMapUtility.DestroyPocketMap(from);
                     if (down > d.deepest) d.deepest = down;
+                    try { CesspitFish.Followed(m, drifters); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
