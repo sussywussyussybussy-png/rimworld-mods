@@ -559,7 +559,7 @@ What it means for the build:
 - The understudy, applauded enough times over many dives, following a diver home.
 - A signed napkin as an item diners keep, and come back for more.
 - A star's fans following them from the bar to the beach.
-- A full set of all fourteen programmes framed at home.
+- ~~A full set of all fourteen programmes framed at home.~~ Done in round 1351.
 - ~~The play on the programme deciding which creatures come to watch.~~ Done in round 1350.
 - ~~The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.~~ Done in round 1347.
 - Selling the colony's sushi at the interval from a tray.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1351 (11 Dec), the framed season
+
+After the gala (all fourteen programmes collected), the drowned company leaves the whole season on the beach where they played: a framed season (OS_PitSeasonFrame, minified, Beauty 35), the fourteen programmes on red velvet behind glass in a gilt frame, the last one ghost-white. The gala letter says so and points at it. Won, not built. New art.
+
+Files: Source/PitStage.cs, Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSeasonFrame.png.
 
 ### Round 1350 (11 Dec), the play's own audience
 

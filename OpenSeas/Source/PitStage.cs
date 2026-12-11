@@ -422,7 +422,32 @@ namespace OpenSeas
             string text = gala
                 ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the golden pheasants perched along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt mockingbird on a rock, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
                 : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, golden pheasants, a prompt mockingbird on a rock, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
-            Find.LetterStack.ReceiveLetter(gala ? "The gala" : "The drowned company", text, LetterDefOf.PositiveEvent, new LookTargets(new TargetInfo(c, m)));
+            LookTargets at = new LookTargets(new TargetInfo(c, m));
+            if (gala)
+            {
+                try
+                {
+                    Thing left = SeasonFrame(m, c);
+                    if (left != null) { text += "\n\nWhen they had gone, there was something left on the sand where they had played: the whole season, all fourteen programmes, behind glass in a gilt frame. The colony's to keep."; at = new LookTargets(left); }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the framed season: " + e, 81224549); }
+            }
+            Find.LetterStack.ReceiveLetter(gala ? "The gala" : "The drowned company", text, LetterDefOf.PositiveEvent, at);
+        }
+
+        // THE FRAMED SEASON (round 1351): after the gala the company leaves the whole season behind glass on the beach
+        // (OS_PitSeasonFrame, minified, near where they played): Beauty for any room at home. Won, not built.
+        public const string SeasonFrameDef = "OS_PitSeasonFrame";
+
+        static Thing SeasonFrame(Map m, IntVec3 c)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SeasonFrameDef);
+            if (def == null) return null;
+            IntVec3 dry = CellFinder.StandableCellNear(c, m, 12f);
+            if (!dry.IsValid) return null;
+            Thing frame = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+            Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(frame) : frame;
+            return GenPlace.TryPlaceThing(mini, dry, m, ThingPlaceMode.Near) ? mini : null;
         }
 
         // the play on a programme the diver is carrying, or null

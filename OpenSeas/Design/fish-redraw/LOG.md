@@ -1088,3 +1088,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 237: the play's own audience (phase 2)
 - PitStage.Guests on a diver's first look on the stage with a programme: the play's Following creature (one per play, harmless, from other layers; skipped if PitCreatures.Sight > 0) spawns twice in the house; once a dive (mem.guestsCame saved).
 - Files: Source/PitStage.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 238: the framed season (phase 2)
+- PitStage.SeasonFrame: at the gala a minified OS_PitSeasonFrame (Beauty 35, value 1000) is placed on dry ground near the company; the letter mentions it and looks at it. New art seasonframe().
+- Files: Source/PitStage.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSeasonFrame.png, Design/Cesspit.md.

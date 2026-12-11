@@ -30256,4 +30256,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1351: the drowned theatre's whole season, framed (PitStage.SeasonFrame); not built, only won at the gala -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSeasonFrame</defName>
+    <label>framed season</label>
+    <description>All fourteen programmes of the drowned theatre's season, from The Barnacle King to Night of the Ghost Light, pinned on red velvet behind glass in a gilt frame. The last one is printed on paper so white it is hard to look at. The drowned company left it on the beach after the gala.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSeasonFrame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>35</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>
