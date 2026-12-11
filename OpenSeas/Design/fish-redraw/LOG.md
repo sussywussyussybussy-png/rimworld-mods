@@ -299,3 +299,7 @@
 ## 2026-12-11, round 52: the ship graveyard's holds (phase 2)
 - On the Graveyard biome a diver beside OS_PitFeature_Wreck timbers may find salvage (silver, steel, components, medicine, rarely gold) with a message; once per timber, four per visit; timbers groan now and then
 - Files: Source/PitGraveyard.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224418), Design/Cesspit.md
+
+## 2026-12-11, round 53: opening the giant clams (phase 2)
+- OS_PitFeature_Clam gets CompPitClam: an "Open the clam" gizmo sends the nearest colonist who can reach it (job OS_PitOpenClam, 300 ticks); 30% a sea pearl (15% of those two), 1 in 12 it snaps (4 blunt), else empty; once per clam
+- Files: Source/PitClams.cs (new), Source/staged/files/Defs/Cesspit.xml (clam comp, JobDef OS_PitOpenClam), Design/Cesspit.md (round entry, idea struck)

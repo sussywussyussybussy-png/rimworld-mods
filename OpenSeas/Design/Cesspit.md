@@ -317,7 +317,7 @@ What it means for the build:
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
 - Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
-- The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).
+- ~~The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).~~ Done in round 1167.
 - ~~The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.~~ Done in round 1159 (it keeps; no new pickled item).
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
 - ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1167 (11 Dec), opening the giant clams
+- Each giant clam on the pearl beds has an "Open the clam" gizmo until it is opened: the nearest colonist on the layer who can reach it goes and works it open with a knife (OS_PitOpenClam, about five seconds, a progress bar)
+- Three in ten hold a sea pearl (now and then two, "a pearl!"); one in twelve snaps shut on the diver's hand first ("*snap*", a small bruise, nothing in it); the rest are "empty". Each clam opens once
+- PitClams.cs (CompPitClam on OS_PitFeature_Clam, JobDriver_PitOpenClam); ErrorOnce 81224419
 
 ### Round 1166 (11 Dec), the ship graveyard's holds
 - A diver standing beside wreck timbers in the ship graveyard may feel about in the weed and find something: a rotted purse of silver, iron fittings, a sealed box of machine parts, a ship's medicine chest, now and then a little gold ("*found*", a message saying what). Each timber gives once, at most four finds a visit

@@ -16919,6 +16919,9 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitClam" />
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -25732,5 +25735,13 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
+
+  <!-- opening a giant clam on the pearl beds (round 1167, PitClams.cs) -->
+  <JobDef>
+    <defName>OS_PitOpenClam</defName>
+    <driverClass>OpenSeas.JobDriver_PitOpenClam</driverClass>
+    <reportString>opening a giant clam.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 
 </Defs>
