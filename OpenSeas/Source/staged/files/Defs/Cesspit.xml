@@ -30551,4 +30551,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Clockwork</defName>
+    <durationDays>0.6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>up like clockwork</label>
+        <description>Six o'clock, on the stroke. I didn't need waking. Something in me ticks now, ever since the pendulum, and it is never wrong.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

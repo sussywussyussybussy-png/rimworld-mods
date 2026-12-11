@@ -306,7 +306,47 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = 1f;
                 PitThoughts.Give(p, "OS_PitThought_Pendulum");
                 MoteMaker.ThrowText(p.DrawPos, map, "*wakes with a start*", 3f);
+                PitLog pl = PitLog.Get;
+                if (pl != null)
+                {
+                    pl.mesmerTally.Add(p.thingIDNumber);
+                    if (Mesmerised(p) == Clockwork)
+                        Messages.Message(p.LabelShort + " has been mesmerised by the pendulum " + Clockwork + " times now, and something of the drowned clockworks has stayed in them: they have started keeping its time. At home they will wake on the stroke of six, every morning, like clockwork.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
                 Messages.Message(p.LabelShort + " has been standing under a pendulum sea lily, watching it swing, side to side, side to side, and has slept on their feet for what felt like a second. They are wide awake and fully rested. They are not sure where the hour went.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // KEEPING THE CLOCKWORKS' TIME (round 1389). A colonist mesmerised by the pendulum Clockwork times (over any
+        // number of dives; PitLog.mesmerTally) keeps the drowned clock's time ever after: at home, at six every morning on
+        // the stroke, if they are asleep and rested enough (half or more), they wake, all at once, "*tick*", and are
+        // pleased with it ("up like clockwork", +2 for the day). From PitBottles, hourly.
+        public const int Clockwork = 3;
+
+        public static int Mesmerised(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null) return 0;
+            int n = 0;
+            for (int i = 0; i < log.mesmerTally.Count; i++) if (log.mesmerTally[i] == p.thingIDNumber) n++;
+            return n;
+        }
+
+        public static void Stroke()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.mesmerTally.Count < Clockwork) return;
+            foreach (Map m in Find.Maps)
+            {
+                if (!m.IsPlayerHome || GenLocalDate.HourOfDay(m) != 6) continue;
+                foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.Downed || p.needs == null || p.needs.rest == null || p.needs.rest.CurLevel < 0.5f) continue;
+                    if (Mesmerised(p) < Clockwork) continue;
+                    RestUtility.WakeUp(p);
+                    MoteMaker.ThrowText(p.DrawPos, m, "*tick*", 3f);
+                    PitThoughts.Give(p, "OS_PitThought_Clockwork");
+                }
             }
         }
 

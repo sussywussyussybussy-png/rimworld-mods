@@ -577,7 +577,7 @@ What it means for the build:
 - ~~Hourglass sand poured on a crop to give it back the hour of growth a blight took.~~ Done in round 1319.
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
-- A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
+- ~~A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.~~ Done in round 1389.
 - ~~A tick crab timer by a cook's stove making them work in time, a little faster.~~ Done in round 1321.
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
 - ~~A music box left playing by the cesspit hole calling the cogfish up to the beach.~~ Done in round 1318.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1389 (11 Dec), up like clockwork
+
+A colonist mesmerised by the pendulum sea lily three times (over any number of dives) keeps the drowned clockworks' time ever after (a message the third time). At home, at six every morning on the stroke, if they are asleep and at least half rested, they wake all at once (*tick*) and are pleased with it ("up like clockwork", +2 for the day).
+
+Files: Source/PitClock.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1388 (11 Dec), down the telescope
 

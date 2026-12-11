@@ -149,6 +149,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the morning paper's review: " + e, 81224551); }
             try { PitStage.UnderstudyUp(); }        // the understudy follows the applause home (PitStage.cs, round 1354)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy on the beach: " + e, 81224553); }
+            try { PitClock.Stroke(); }        // up like clockwork at six (PitClock.cs, round 1389)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] waking like clockwork: " + e, 81237072); }
             try { PitClock.GrandfatherUp(); }        // the grandfather follows the winders up (PitClock.cs, round 1382)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather on the beach: " + e, 81237067); }
             try { PitStage.Proscenium(); }        // the curtain jellies stay after the gala (PitStage.cs, round 1380)

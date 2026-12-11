@@ -1242,3 +1242,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 275: down the telescope (phase 2)
 - PitStars.Below: first diver at a telescope by day (mem.lookedBelow) picks a stratum (not the observatory), holds it in PitLog.foreseenKey/foreseenDepth (saved), letter with its name and day creatures. CesspitDive.Make uses it as PitBiomes.Forced when the depth matches (the open eye wins) and clears it on any Make. ErrorOnce 81237071.
 - Files: Source/PitStars.cs, Source/CesspitDive.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 276: up like clockwork (phase 2)
+- PitClock.Pendulum appends to PitLog.mesmerTally (saved); at 3 a message. PitClock.Stroke (hourly from PitBottles) at 6h on home maps wakes those colonists if asleep with rest >= 0.5: OS_PitThought_Clockwork (+2). ErrorOnce 81237072.
+- Files: Source/PitClock.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
