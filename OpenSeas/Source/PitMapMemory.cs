@@ -43,6 +43,7 @@ namespace OpenSeas
         public List<int> bowed = new List<int>();
         public List<int> programmed = new List<int>();                    // divers handed a programme by an usherfish (round 655)
         public bool toldProgramme;
+        public int bellDay = -1;                                           // round 1347: the interval bell rang today
         public int intervalDay = -1;                                       // the interval at noon (round 656)
         public List<int> iced = new List<int>();
         public List<int> ghosted = new List<int>();                       // divers who saw the ghosts at night (round 659)
@@ -623,6 +624,7 @@ namespace OpenSeas
             if (programmed == null) programmed = new List<int>();
             Scribe_Values.Look(ref toldProgramme, "osToldProgramme", false);
             Scribe_Values.Look(ref intervalDay, "osIntervalDay", -1);
+            Scribe_Values.Look(ref bellDay, "osBellDay", -1);
             Scribe_Collections.Look(ref iced, "osIced", LookMode.Value);
             if (iced == null) iced = new List<int>();
             Scribe_Collections.Look(ref ghosted, "osGhosted", LookMode.Value);

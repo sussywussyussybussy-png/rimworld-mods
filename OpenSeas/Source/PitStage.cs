@@ -90,6 +90,8 @@ namespace OpenSeas
             bool night = PitBiomes.NightNow();
             try { if (!night) Interval(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval: " + e, 81224049); }
+            try { if (!night) Bell(map, mem, stages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval bell: " + e, 81224545); }
             try { if (night) Ghosts(map, mem, stages); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghosts on the stage: " + e, 81224052); }
             try { Understudy(map, mem, stages, night); }
@@ -382,6 +384,48 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(by.DrawPos, map, "*an ice cream*", 2.5f);
             }
+        }
+
+        // THE INTERVAL BELL (round 1347): at one o'clock the interval is over and a bell rings somewhere in the wreck. Any
+        // diver who had an ice cream (was in the house at the interval) and is not back within House of the stage gets
+        // glared at by an usherfish, the nearest one, wherever it is: OS_PitThought_UsherGlare (-1). Those back in their
+        // seats get nothing but the second half. Once a day.
+        static void Bell(Map map, PitMapMemory mem, List<Thing> stages)
+        {
+            if (GenLocalDate.HourOfDay(map) != 13 || mem.bellDay == GenDate.DaysPassed) return;
+            mem.bellDay = GenDate.DaysPassed;
+            var ushers = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == UsherDef) ushers.Add(f);
+            }
+            var late = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!mem.iced.Contains(p.thingIDNumber)) continue;
+                bool seated = false;
+                for (int i = 0; i < stages.Count; i++) if (stages[i].Position.InHorDistOf(p.Position, House)) { seated = true; break; }
+                if (!seated) late.Add(p);
+            }
+            for (int i = 0; i < stages.Count; i++) MoteMaker.ThrowText(stages[i].DrawPos, map, "*ding-ding*", 3f);
+            if (late.Count == 0 || ushers.Count == 0)
+            {
+                Messages.Message("One o'clock in the drowned theatre: a bell rings somewhere in the wreck, twice, and the golden pheasants are going back up to the curtain rail. The second half.", MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            var names = new List<string>();
+            for (int j = 0; j < late.Count; j++)
+            {
+                Pawn p = late[j];
+                FishPawn near = ushers[0];
+                for (int i = 1; i < ushers.Count; i++)
+                    if (ushers[i].Position.DistanceToSquared(p.Position) < near.Position.DistanceToSquared(p.Position)) near = ushers[i];
+                MoteMaker.ThrowText(near.DrawPos, map, "*glares*", 3f);
+                PitThoughts.Give(p, "OS_PitThought_UsherGlare");
+                names.Add(p.LabelShort);
+            }
+            Messages.Message("One o'clock in the drowned theatre: a bell rings somewhere in the wreck, twice, and the interval is over, and " + GenText.ToCommaList(names, true) + (late.Count == 1 ? " is" : " are") + " not back in " + (late.Count == 1 ? "their seat" : "their seats") + ". Across the whole house an usherfish has turned, very slowly, and is looking at them.", new LookTargets(late[0]), MessageTypeDefOf.NeutralEvent, false);
         }
 
         public const string ShellDef = "OS_PitFootlightShell", FootlightDef = "OS_PitFootlight";

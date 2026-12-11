@@ -1072,3 +1072,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 233: a diver who bumps back (phase 2)
 - A diver with Melee 10+ bumped by a dodgem porcupinefish bumps it back once a dive (PitFair.BumpBack, mem.bumpedBack saved): win stuns and knocks the fish, loss stuns the diver; OS_PitThought_BumpedBack (+3, won/lost stages).
 - Files: Source/PitFair.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 234: the interval bell (phase 2)
+- PitStage.Bell at 13h, once a day (mem.bellDay saved): divers iced at the interval but farther than House from the stage get "*glares*" from the nearest usherfish and OS_PitThought_UsherGlare (-1); otherwise a plain second-half message.
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

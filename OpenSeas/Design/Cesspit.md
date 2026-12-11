@@ -561,7 +561,7 @@ What it means for the build:
 - A star's fans following them from the bar to the beach.
 - A full set of all fourteen programmes framed at home.
 - The play on the programme deciding which creatures come to watch.
-- The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.
+- ~~The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.~~ Done in round 1347.
 - Selling the colony's sushi at the interval from a tray.
 - After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
 - A colonist joining the drowned company and going down for good.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1347 (11 Dec), the interval bell
+
+At one o'clock the interval is over: a bell rings in the wreck ("*ding-ding*" over the stage) and the golden pheasants go back up. Any diver who was in the house for the interval (had an ice cream) and isn't back within fourteen steps of the stage is glared at by the nearest usherfish ("*glares*"), "glared at by an usherfish" (-1, a day). Once a day.
+
+Files: Source/PitStage.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1346 (11 Dec), a diver who bumps back
 

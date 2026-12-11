@@ -30232,4 +30232,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitThought_UsherGlare</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>glared at by an usherfish</label>
+        <description>The bell went for the second half and I wasn't back in my seat, and an usherfish turned round in the dark and looked at me. Just looked. It's a fish. I still feel about this big.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
