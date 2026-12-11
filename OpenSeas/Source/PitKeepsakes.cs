@@ -17,6 +17,7 @@
 // Round 1187: the scaly-foot snail's iron scales (steel) and the megalodon's teeth (OS_PitMegalodonTooth).
 // Round 1188: the shelled ones' shells, whole: the pearl nautilus, the amber ammonite and the orthocone (a trophy).
 // Round 1191: the lava newt's hide (OS_PitNewtHide, PitNewtHide.cs).
+// Round 1192: the reef prowler's teeth (OS_PitProwlerTooth, PitToothNecklace.cs).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,6 +40,8 @@ namespace OpenSeas
                 // round 1188: the shells of the shelled ones, whole and emptied, to keep
                 // round 1191: the lava newt's hide, which keeps its heat (PitNewtHide)
                 case "Fish_Pit_LavaNewt": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNewtHide.HideDef), 1); break;
+                // round 1192: the reef prowler's teeth, for a necklace (PitToothNecklace)
+                case "Fish_Pit_ReefProwler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitToothNecklace.ToothDef), Rand.RangeInclusive(2, 4)); break;
                 case "Fish_Pit_Nautilus": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitNautilusShell"), 1); break;
                 case "Fish_Pit_AmberAmmonite": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitAmmoniteShell"), 1); break;
                 case "Fish_Pit_Orthocone": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitOrthoconeShell"), 1); break;

@@ -413,6 +413,7 @@ namespace OpenSeas
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
+                    if (PitToothNecklace.Warded(d, f, map)) continue;       // the prowler's teeth worn on the reef (round 1192)
                     if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard swordfish (round 721)
                     if (PitLighthouse.TrueLight(d, f, map)) continue;       // the wrecker's false light (round 733)
                     if (PitLido.Guarded(d, f, map)) continue;               // the lifeguard, and the lifeguard's whistle (round 741)

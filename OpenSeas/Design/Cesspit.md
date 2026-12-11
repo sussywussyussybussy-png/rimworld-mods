@@ -332,7 +332,7 @@ What it means for the build:
 - More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
 - Eating a general pit dish could give a small thought that names the layers it came from.
 - ~~The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.~~ Stale: Fish_Pit_Tuskwhale is a frost muskrat since redesign 90.
-- A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
+- ~~A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.~~ Done in round 1192.
 - ~~A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.~~ Done in round 1187 (a butchering keepsake).
 - ~~The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.~~ Done in round 1147.
 - ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
@@ -4547,6 +4547,16 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1192 (11 Dec), the prowler's teeth
+Butchered, a reef prowler gives up 2 to 4 teeth (OS_PitProwlerTooth, PitKeepsakes). Five strung on a cord at a
+crafting spot or tailoring bench make a shark tooth necklace (OS_PitToothNecklace, worn at the neck on the belt
+layer, so it goes with the bladder or tank; a little social impact). On the blazing reef, any hunter but a reef
+prowler itself does not turn on whoever wears it (PitHunt, PitToothNecklace.Warded). Art from CesspitArt
+prowlertooth / toothnecklace (shared _sharktooth: a hooked, saw-edged white tooth on a root).
+Files: Source/PitToothNecklace.cs (new), Source/PitHunt.cs, Source/PitKeepsakes.cs,
+Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitProwlerTooth.png,
+PitToothNecklace.png.
 
 ### Round 1191 (11 Dec), the lava newt's hide
 Butchered, a lava newt gives up its hide (OS_PitNewtHide, PitKeepsakes; art PitNewtHide from CesspitArt.newthide:

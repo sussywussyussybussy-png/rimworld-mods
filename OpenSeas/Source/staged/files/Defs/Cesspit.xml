@@ -26441,4 +26441,75 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- the reef prowler's teeth, and a necklace of them (round 1192, PitToothNecklace.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitProwlerTooth</defName>
+    <label>prowler tooth</label>
+    <description>A reef prowler's tooth, white, hooked back and saw-edged, as long as a thumb. They lose them all the time and grow more. This one did not get the chance.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitProwlerTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitToothNecklace</defName>
+    <label>shark tooth necklace</label>
+    <description>Five reef prowler's teeth knotted on a dark cord, worn close under the collar. On the blazing reef the little things that bite take one look at it and go somewhere else.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitToothNecklace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>900</WorkToMake>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>0.1</Mass>
+      <Beauty>2</Beauty>
+      <Flammability>0.2</Flammability>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.03</SocialImpact>
+    </equippedStatOffsets>
+    <costList>
+      <OS_PitProwlerTooth>5</OS_PitProwlerTooth>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <recipeUsers Inherit="False">
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+      <displayPriority>625</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
 </Defs>

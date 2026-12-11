@@ -405,3 +405,7 @@
 ## 2026-12-11, round 77: the lava newt's hide (phase 2)
 - Lava newt butchered gives OS_PitNewtHide (new item with art); carried, it blocks Chill bites and eases hypothermia on pit maps
 - Files: Source/PitNewtHide.cs (new), Source/PitHunt.cs, Source/PitWays.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (newthide), Textures/OpenSeas/Cesspit/PitNewtHide.png, Design/Cesspit.md
+
+## 2026-12-11, round 78: the prowler's teeth (phase 2)
+- Reef prowler butchered gives OS_PitProwlerTooth; 5 make OS_PitToothNecklace (neck apparel); worn on the Reef biome, smaller hunters do not turn on the wearer
+- Files: Source/PitToothNecklace.cs (new), Source/PitHunt.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (_sharktooth, prowlertooth, toothnecklace), Textures/OpenSeas/Cesspit/PitProwlerTooth.png, PitToothNecklace.png, Design/Cesspit.md
