@@ -3,7 +3,9 @@
 // which drains a little blood every so often (blood loss) until:
 //  - someone cuts it off: it is tendable, and a doctor (or the diver themself) tending it pulls it free, and the
 //    lamprey is dropped beside them, dead, as a fish; or
-//  - the diver is out of the cesspit's water: in the air it lets go by itself.
+//  - the diver is out of the cesspit's water: in the air it lets go by itself; or
+//  - a teammate beside them cuts it off (round 1252): a colonist next to a diver with a lamprey on has the button
+//    "Cut the lamprey off <name>" (CutButton, from CesspitDive's colonist buttons), no medicine needed.
 // A diver can carry only one. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,6 +56,49 @@ namespace OpenSeas
                 new LookTargets(on), MessageTypeDefOf.ThreatSmall, false);
             fastened.Destroy(DestroyMode.Vanish);
         }
+
+        // the lamprey comes off: dropped beside them, dead, as a fish
+        public static void Cut(Pawn p, Pawn by)
+        {
+            if (p == null || Def == null) return;
+            Hediff h = p.health.hediffSet.GetFirstHediffOfDef(Def);
+            try
+            {
+                ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(Lamprey);
+                if (fish != null && p.MapHeld != null)
+                    GenPlace.TryPlaceThing(ThingMaker.MakeThing(fish), p.PositionHeld, p.MapHeld, ThingPlaceMode.Near);
+                string who = by != null && by != p ? by.LabelShort + " has cut" : "The pitch lamprey is cut";
+                Messages.Message(by != null && by != p ? who + " the pitch lamprey off " + p.LabelShort + "'s suit." : who + " off " + p.LabelShort + "'s suit.",
+                    new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (by != null && by != p && by.Map != null) MoteMaker.ThrowText(by.DrawPos, by.Map, "*snip*", 2.5f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cutting off a lamprey: " + e, 81223975); }
+            if (h != null) p.health.RemoveHediff(h);
+        }
+
+        // TEAMMATES CUT EACH OTHER FREE (round 1252): the colonist beside a diver with a lamprey on
+        public static Command CutButton(Pawn p)
+        {
+            if (p == null || !p.Spawned || !p.IsColonistPlayerControlled || Def == null || CesspitLayers.DepthOf(p.Map) < 1) return null;
+            Pawn on = null;
+            IReadOnlyList<Pawn> ours = p.Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn d = ours[i];
+                if (d != p && !d.Dead && d.Position.AdjacentTo8WayOrInside(p.Position) && d.health.hediffSet.HasHediff(Def)) { on = d; break; }
+            }
+            if (on == null) return null;
+            Pawn victim = on;
+            var c = new Command_Action
+            {
+                defaultLabel = "Cut the lamprey off " + victim.LabelShort,
+                defaultDesc = "A pitch lamprey is fastened on " + victim.LabelShort + "'s suit, drinking. " + p.LabelShort + " is right beside them and can cut it off.",
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/Fish/" + Lamprey, false) ?? BaseContent.BadTex,
+                action = delegate { Cut(victim, p); }
+            };
+            if (p.Downed) c.Disable(p.LabelShort + " is down.");
+            return c;
+        }
     }
 
     public class Hediff_PitLamprey : HediffWithComps
@@ -65,16 +110,7 @@ namespace OpenSeas
         public override void Tended(float quality, float maxQuality, int batchPosition = 0)
         {
             base.Tended(quality, maxQuality, batchPosition);
-            Pawn p = pawn;
-            try
-            {
-                ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(PitLamprey.Lamprey);
-                if (fish != null && p != null && p.MapHeld != null)
-                    GenPlace.TryPlaceThing(ThingMaker.MakeThing(fish), p.PositionHeld, p.MapHeld, ThingPlaceMode.Near);
-                if (p != null) Messages.Message("The pitch lamprey is cut off " + p.LabelShort + "'s suit.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
-            }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] cutting off a lamprey: " + e, 81223975); }
-            if (p != null) p.health.RemoveHediff(this);
+            PitLamprey.Cut(pawn, null);
         }
 
         public override void PostTick()

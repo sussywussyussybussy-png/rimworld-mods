@@ -620,3 +620,75 @@
 - PitYetiFarm: colony-owned yeti crabs kept warm (heat pusher within 3 cells or >30 C) give 2-4 OS_PitVentPaste (PlantFoodRaw) per warm day; progress saved.
 - Art drawn (ventpaste, redrawn once as a lumpy heap). XML parsed, compiled clean.
 - Files: Source/PitYetiFarm.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitVentPaste.png, Design/Cesspit.md
+
+## 2026-12-11, round 127: the caught-off-guard stew (phase 2)
+- OS_PitAmbushStew (stove meal from any ambusher's meat): +3 "keen-eyed" taste thought and hediff OS_PitKeenEyed for a day, which PitAmbush treats like a lit lamp (feeling at 14, no stun).
+- Art drawn (divemeals bowl). XML parsed, compiled clean.
+- Files: Source/PitAmbush.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAmbushStew.png, Design/Cesspit.md
+
+## 2026-12-11, round 128: the sea sparkles (phase 2)
+- PitSparkle: firefly squid swarm nights on the drowned garden (message, sparkle motes, +4 "saw the sea sparkle"); earthshine on the hollow moon gives the same thought.
+- Hooked from PitHunt. XML parsed, compiled clean. No art (lights already existed).
+- Files: Source/PitSparkle.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 129: the float lamp and lanternfish oil (phase 2)
+- Man o' war butchering drops OS_PitFloat; stove recipe renders 10 lanternfish into 5 OS_PitLanternOil; OS_PitFloatLamp (float + steel) burns the oil for a blue-purple glow (refuelable).
+- Art drawn (floatlamp; float redrawn twice). XML parsed, compiled clean.
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFloat.png, PitLanternOil.png, PitFloatLamp.png, Design/Cesspit.md
+
+## 2026-12-11, round 130: the pearled pearlfish (phase 2)
+- PitClams: 1 in 50 opened clams (that do not snap) gives OS_PitPearledPearlfish (650 silver, beauty 20) with a letter.
+- Art drawn (pearledfish). XML parsed, compiled clean.
+- Files: Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPearledPearlfish.png, Design/Cesspit.md
+
+## 2026-12-11, round 131: the trophy shelf (phase 2)
+- OS_PitTrophyShelf: beach-only; inspect lists rare visitors taken and takers; nearby pawns get OS_PitTrophiesAdmired (+1/+2/+3/+5 by count).
+- Struck glass eels (already worth more than weight) and the trophy half of the Bank-letter idea. Art drawn. XML parsed, compiled clean.
+- Files: Source/PitTrophyShelf.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTrophyShelf.png, Design/Cesspit.md
+
+## 2026-12-11, round 132: the bounty board (phase 2)
+- OS_PitBountyBoard: beach-only; shows Bank's current bounty; paid bounties now saved in PitBounty.pinned and listed by "Read the bounty board"; beauty +1 per pinned (max +15) via StatPart_PitBountyBoard.
+- Art drawn. XML parsed, compiled clean.
+- Files: Source/PitBountyBoard.cs, Source/PitBounty.cs, Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBountyBoard.png, Design/Cesspit.md
+
+## 2026-12-11, round 133: the kettle octopus's eggs (phase 2)
+- Meeting the kettle octopus starts a 5-day clutch, kept by the colony (Source/PitKettleClutch.cs). If the colony kills her first, the eggs go cold. Otherwise they hatch with a letter and a colony thought (OS_PitKettleHatched, +3), and the next brine-vents dive sees the young rise and leaves her empty egg cases (OS_PitKettleEggCases).
+- Hooks: PitRareMeet (Met), FishSwim Kill (Killed), PitHunt (Tick). ErrorOnce ids 81224465 to 81224467.
+- Art: CesspitArt.py kettleeggs gives Textures/OpenSeas/Cesspit/PitKettleEggCases.png.
+- Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 134: the bookworm's story (phase 2)
+- A butchered bookworm leaves OS_PitBookwormSkin (via PitKeepsakes). Its comp (CompPitBookwormSkin) keeps one of 16 tales, has a "Read the bookworm's skin" gizmo, and shows the tale's title in the inspect line. New file Source/PitBookwormSkin.cs.
+- Art: CesspitArt.py bookwormskin gives Textures/OpenSeas/Cesspit/PitBookwormSkin.png.
+- Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 135: the leviathan's grudge, longer (phase 2)
+- New Source/PitGrudge.cs: a GameComponent that keeps `grudgeUntil`. Killing the calf starts it (from PitLog.Killed), and killing the leviathan ends it (from FishSwim Kill).
+- While the grudge lasts, dives at depth 8 or deeper hear OS_Pit_LeviathanFar (a new SoundDef reusing the whale song clips, pitched low) and carry OS_PitLeviathanGrudge (-4). It ticks from PitHunt. ErrorOnce ids 81224468 to 81224470.
+- Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 136: pit-hardened divers as teachers (phase 2)
+- PitHardened gained Marks(p) and Teacher(diver). In PitAmbush.Strike, a diver with no marks who has a pit-hardened colonist on the same layer is stunned for half as long, and the teacher's mote says "Like I told you!".
+- Files: Source/PitHardened.cs, Source/PitAmbush.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 137: pit-born (phase 2)
+- At 10 pit marks a diver is pit-born. OS_PitMarks gained a stage at 10 (MentalBreakThreshold -0.08). It sends a letter, adds a PitLog.pitBorn name list (saved and shown in the Pit Log), and gives OS_PitBornDive (+6) on layers, from PitHardened.Tick via PitHunt (ErrorOnce 81224471).
+- Files: Source/PitHardened.cs, Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 138: teammates cut each other's lampreys off (phase 2)
+- PitLamprey gained Cut(p, by) (shared with tending) and CutButton(p): a colonist adjacent to a diver with OS_PitLamprey gets "Cut the lamprey off <name>". It is added in CesspitDive's colonist buttons (ErrorOnce 81224472).
+- Files: Source/PitLamprey.cs, Source/CesspitDive.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 139: the stone carp as a statue (phase 2)
+- New Source/PitStoneCarp.cs. A colonist adjacent to a still stone carp gets a "Lift the stone carp" button (CesspitDive buttons), which gives a minified OS_PitStoneCarpStatue. Left alone on a layer, it may wake back into a carp (from PitHunt). ErrorOnce ids 81224473 to 81224475.
+- Art: CesspitArt.py stonecarpstatue gives Textures/OpenSeas/Cesspit/PitStoneCarpStatue.png.
+- Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 140: the sextons' bone mound (phase 2)
+- New Source/PitBoneMound.cs: a GameComponent counting the carcasses the sextons have swept, plus Building_PitBoneMound. From 6 swept, each drowned hall raises a mound at the heap with bone worms (from PitTidy.Tick, which now runs by day too for this). Colonists get a "Sift the bone mound" button that gives silver and sometimes a megalodon tooth. ErrorOnce ids 81224476 to 81224478.
+- Art: CesspitArt.py bonemound gives Textures/OpenSeas/Cesspit/PitBoneMound.png.
+- Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 141: the leatherback escort (phase 2)
+- New Source/PitEscort.cs. A colonist button "Swim with the leatherback" gives a FollowClose job. While a colonist is within 5 cells, the turtle gets OS_PitEscorted (Moving x0.5). After 2500 ticks beside it, the diver gets OS_PitSwamWithLeatherback (+5) once a dive. ErrorOnce ids 81224479 and 81224480.
+- Files: Source/PitEscort.cs, Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.

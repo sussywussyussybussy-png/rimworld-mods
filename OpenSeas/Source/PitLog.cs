@@ -29,6 +29,7 @@ namespace OpenSeas
         public int deepest;
         public List<string> chapters = new List<string>();                         // places whose every creature is in the log (round 1217)
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
+        public List<string> pitBorn = new List<string>();                            // divers with ten marks, by name (PitHardened, round 1251)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
         public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
@@ -188,6 +189,8 @@ namespace OpenSeas
             if (seen == null) seen = new Dictionary<string, int>();
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
+            Scribe_Collections.Look(ref pitBorn, "osPitLogPitBorn", LookMode.Value);
+            if (pitBorn == null) pitBorn = new List<string>();
             Scribe_Collections.Look(ref chapters, "osPitLogChapters", LookMode.Value);
             if (chapters == null) chapters = new List<string>();
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
@@ -421,6 +424,8 @@ namespace OpenSeas
                 if (d != null && !d.calfKilled)
                 {
                     d.calfKilled = true;
+                    try { PitGrudge.Start(); }                       // and the grudge lasts (PitGrudge.cs, round 1249)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan's grudge: " + e, 81224468); }
                     Messages.Message("Somewhere far below, something very large has stopped, and is listening.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
                 }
             }
@@ -674,6 +679,7 @@ namespace OpenSeas
             PitBounty bounty = PitBounty.Get;
             string wanted = bounty == null ? null : bounty.Line();
             if (wanted != null) sb.AppendLine("<b>" + wanted + "</b>");
+            if (log != null && log.pitBorn.Count > 0) sb.AppendLine("Pit-born: " + string.Join(", ", log.pitBorn.ToArray()) + ".");
             for (int depth = 1; depth <= CesspitLayers.Unbottom; depth++)
             {
                 sb.AppendLine();

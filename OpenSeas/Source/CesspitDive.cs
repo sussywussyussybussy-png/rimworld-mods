@@ -1143,6 +1143,22 @@ namespace OpenSeas
             try { haul = PitHaulLine.Button(__instance); }   // sent up the tether line (PitHaulLine.cs, round 1235)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the send-up-the-line button: " + e, 81224458); }
             if (haul != null) mine.Add(haul);
+            Command cut = null;
+            try { cut = PitLamprey.CutButton(__instance); }  // cut a teammate's lamprey off (PitLamprey.cs, round 1252)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cut-the-lamprey-off button: " + e, 81224472); }
+            if (cut != null) mine.Add(cut);
+            Command lift = null;
+            try { lift = PitStoneCarp.Button(__instance); }  // lift the stone carp while it is a statue (PitStoneCarp.cs, round 1253)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift-the-stone-carp button: " + e, 81224474); }
+            if (lift != null) mine.Add(lift);
+            Command sift = null;
+            try { sift = PitBoneMound.Button(__instance); }  // sift the sextons' bone mound (PitBoneMound.cs, round 1254)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sift-the-mound button: " + e, 81224478); }
+            if (sift != null) mine.Add(sift);
+            Command escort = null;
+            try { escort = PitEscort.Button(__instance); }   // swim with the leatherback (PitEscort.cs, round 1255)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the swim-with-the-leatherback button: " + e, 81224479); }
+            if (escort != null) mine.Add(escort);
             return mine;
         }
     }

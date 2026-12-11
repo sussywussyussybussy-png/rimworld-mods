@@ -32,6 +32,7 @@ namespace OpenSeas
         public string rareWant;                      // the rare visitor Bank wants, this dive only (round 584)
         public int rareReward;
         public int streak;                           // ordinary bounties paid in a row (round 596)
+        public List<string> pinned = new List<string>();     // bounties paid, "creature label|silver|who", oldest first (round 1246, the bounty board)
         public const int StreakHurry = 3, StreakGap = 60000;
 
         public PitBounty(Game g) { }
@@ -47,6 +48,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref rareWant, "osBountyRareWant");
             Scribe_Values.Look(ref rareReward, "osBountyRareReward", 0);
             Scribe_Values.Look(ref streak, "osBountyStreak", 0);
+            Scribe_Collections.Look(ref pinned, "osBountyPinned", LookMode.Value);
+            if (pinned == null) pinned = new List<string>();
         }
 
         static Pawn Bank()
@@ -163,6 +166,7 @@ namespace OpenSeas
             PitImagine im = PitImagine.Get;
             if (im != null) im.readyAt = Find.TickManager.TicksGame;
             paid++;
+            pinned.Add(f.Fish.label + "|" + pay + "|" + (by is Pawn ? ((Pawn)by).LabelShort : "the colony"));      // the bounty board (round 1246)
             Find.LetterStack.ReceiveLetter("Bank is delighted", (by is Pawn ? ((Pawn)by).LabelShort : "The colony") + " has killed the " + f.Fish.label + " Bank wanted. Bank pays " + pay
                 + " silver" + (at == null ? " (or would, but there is nobody about to hand it to)" : "") + ", and is so pleased they can Imagine again at once." + (!rare && streak >= 2 ? " That is " + streak + " in a row: Bank pays " + Mathf.RoundToInt((StreakBonus(streak) - 1f) * 100f) + "% more for it" + (streak >= StreakHurry ? ", and cannot wait to ask for the next one" : "") + "." : "") + (paid > 1 ? " (Bounties paid so far: " + paid + ".)" : ""),
                 LetterDefOf.PositiveEvent, at == null ? new LookTargets(f) : new LookTargets(at));

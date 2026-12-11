@@ -584,7 +584,7 @@
   <HediffDef>
     <defName>OS_PitMarks</defName>
     <label>marks of the pit</label>
-    <description>The cesspit has done its worst to this diver more than once: ambushed, stung, bitten, drunk from. Each time they came back up. From the third, they are pit-hardened, and do not frighten easily any more.</description>
+    <description>The cesspit has done its worst to this diver more than once: ambushed, stung, bitten, drunk from. Each time they came back up. From the third, they are pit-hardened, and do not frighten easily any more. From the tenth, the pit log calls them pit-born.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.75, 0.8)</defaultLabelColor>
     <isBad>false</isBad>
@@ -601,6 +601,13 @@
         <label>pit-hardened</label>
         <statOffsets>
           <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>pit-born</label>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
         </statOffsets>
       </li>
     </stages>
@@ -28172,5 +28179,578 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </comps>
   </ThingDef>
+
+
+  <!-- the caught-off-guard stew (round 1241, PitAmbush: OS_PitKeenEyed) -->
+  <HediffDef>
+    <defName>OS_PitKeenEyed</defName>
+    <label>keen-eyed</label>
+    <description>Ate the meat of something that hides for a living, and now sees hiding everywhere.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.9, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitKeenEyedMeal</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>keen-eyed</label>
+        <description>I ate a stew of something that was pretending to be something else. Now every rock looks like it might have eyes, and I am the one who will notice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitAmbushStew</defName>
+    <label>caught-off-guard stew</label>
+    <description>A dark stew of the cesspit's hiders: the things that lie as statues, logs, books and floors until it is too late. Divers say a bowl of it the night before makes them look twice at everything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAmbushStew</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <tasteThought>OS_PitKeenEyedMeal</tasteThought>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_PitKeenEyed</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_AmbushStew</defName>
+    <label>cook caught-off-guard stew</label>
+    <description>Stew the meat of one of the cesspit's hiders with vegetables.</description>
+    <jobString>Cooking caught-off-guard stew.</jobString>
+    <workAmount>700</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Reflection</li><li>Fish_Pit_PlinthOctopus</li><li>Fish_Pit_ShelfMoray</li><li>Fish_Pit_Dragonfish</li><li>Fish_Pit_TarCroc</li><li>Fish_Pit_MimicOctopus</li><li>Fish_Pit_BobbitWorm</li><li>Fish_Pit_GargoyleRay</li><li>Fish_Pit_GlassOctopus</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Reflection</li><li>Fish_Pit_PlinthOctopus</li><li>Fish_Pit_ShelfMoray</li><li>Fish_Pit_Dragonfish</li><li>Fish_Pit_TarCroc</li><li>Fish_Pit_MimicOctopus</li><li>Fish_Pit_BobbitWorm</li><li>Fish_Pit_GargoyleRay</li><li>Fish_Pit_GlassOctopus</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitAmbushStew>1</OS_PitAmbushStew>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- the sea sparkles (round 1242, PitSparkle.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitSeaSparkle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the sea sparkle</label>
+        <description>Down there in the dark, the water all round me lit up blue, a thousand little lights, and I just hung there in the middle of it and looked.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- the float lamp and lanternfish oil (round 1243; the float from PitKeepsakes.FromBody) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFloat</defName>
+    <label>man o' war float</label>
+    <description>The gas-filled sail of a man o' war, emptied and dried stiff. It is blue and purple like stained glass, and thin enough to see a candle through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFloat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>25</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLanternOil</defName>
+    <label>lanternfish oil</label>
+    <description>A clear oil rendered out of lanternfish. It burns with a cold blue flame that hardly smokes, and smells of nothing but the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLanternOil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>1.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitRenderLanternOil</defName>
+    <label>render lanternfish oil</label>
+    <description>Render ten lanternfish down into lamp oil.</description>
+    <jobString>Rendering lanternfish oil.</jobString>
+    <workAmount>500</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Lanternfish</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Lanternfish</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLanternOil>5</OS_PitLanternOil>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFloatLamp</defName>
+    <label>float lamp</label>
+    <description>A man o' war's dried float hung over a little iron oil cup. Lit with lanternfish oil it glows blue and purple all through, like a jellyfish that has decided to stay.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFloatLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <costList>
+      <OS_PitFloat>1</OS_PitFloat>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.5</fuelConsumptionRate>
+        <fuelCapacity>10</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>OS_PitLanternOil</li>
+          </thingDefs>
+        </fuelFilter>
+        <initialFuelPercent>0</initialFuelPercent>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(120,130,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+  <!-- the pearled pearlfish (round 1244, PitClams.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPearledPearlfish</defName>
+    <label>pearled pearlfish</label>
+    <description>A pearlfish that crept into a giant clam to sleep and never came out, coated over by the clam layer on layer until it is pearl from nose to tail, every fin and the little eye still there under the shine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPearledPearlfish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>650</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>20</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+
+  <!-- the rare visitors' trophy shelf (round 1245, PitTrophyShelf.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitTrophyShelf</defName>
+    <label>trophy shelf</label>
+    <description>A long dark shelf for the strangest things the cesspit ever gave up: a mounted head here, a shell there, a fin like a sail, each on a little brass plate with a name engraved under it. Visitors stand in front of it a long time, trying to believe it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTrophyShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Gold>5</Gold>
+    </costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(2,1)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitTrophyShelf" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitTrophiesAdmired</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked at the trophy shelf</label>
+        <description>A shelf with one or two things on it from the bottom of the cesspit. One or two is already more than anyone should have.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired the trophy shelf</label>
+        <description>A shelf of the cesspit's rarest creatures, mounted, each with the name of who took it. I read every plate.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>marvelled at the trophy shelf</label>
+        <description>Head after shell after fin, the rarest things of every place down there. Somebody went and got all of those.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>stood a long time at the trophy shelf</label>
+        <description>Every rare thing the cesspit has, nearly, all on one shelf, with names under them. It is the most extraordinary wall I have ever seen.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- the bounty board (round 1246, PitBountyBoard.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBountyBoard</defName>
+    <label>bounty board</label>
+    <description>A cork board on a driftwood post, where Bank pins up what Bank wants brought up next, drawn in pencil with a price under it. The old notices stay pinned up when they are paid, corner over corner, each with a tick on it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBountyBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>700</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitBountyBoard" />
+    </comps>
+  </ThingDef>
+
+
+  <!-- the kettle octopus's eggs (round 1247, PitKettleClutch.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitKettleHatched</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the kettle's eggs hatched</label>
+        <description>All that time in the hot water, and they hatched. We left her alone and they hatched.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKettleEggCases</defName>
+    <label>kettle egg cases</label>
+    <description>A string of empty egg cases, each a little purple teardrop gone clear as glass, still glued to a flake of black vent stone where the kettle octopus watched over them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKettleEggCases</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>180</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>10</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+
+  <!-- the bookworm's story (round 1248, PitBookwormSkin.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBookwormSkin</defName>
+    <label>bookworm skin</label>
+    <description>The pale skin of a bookworm, cured flat and thin as a page. The words that showed through it while it lived are still there, in an old small hand, and they make a story.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBookwormSkin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>6</Beauty>
+      <DeteriorationRate>1</DeteriorationRate>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitBookwormSkin" />
+    </comps>
+  </ThingDef>
+
+
+  <!-- the leviathan's grudge, longer (round 1249, PitGrudge.cs): the whale song's clips played low and far -->
+  <SoundDef>
+    <defName>OS_Pit_LeviathanFar</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhaleSong1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhaleSong2</clipPath></li>
+        </grains>
+        <volumeRange><min>26</min><max>32</max></volumeRange>
+        <pitchRange><min>0.5</min><max>0.58</max></pitchRange>
+        <distRange><min>40</min><max>200</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_PitLeviathanGrudge</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it's looking for us</label>
+        <description>Somewhere below, the leviathan is singing. It has been singing since we killed its calf. It knows we come down here.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- pit-born (round 1251, PitHardened.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitBornDive</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pit-born, down in the pit</label>
+        <description>Ten times it has done its worst to me, and ten times I came back up. Down here I know where to put my feet. Down here I am home.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- the stone carp as a statue (round 1253, PitStoneCarp.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStoneCarpStatue</defName>
+    <label>stone carp</label>
+    <description>A carp carved in grey stone, leaping off a little plinth, every scale cut by someone very patient a very long time ago. It once left its plinth and swam the drowned hall. Up here, in the air, it seems content to be a statue again, though now and then a diner swears its eye has moved.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStoneCarpStatue</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>50</Beauty>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+  </ThingDef>
+
+
+  <!-- the sextons' bone mound (round 1254, PitBoneMound.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBoneMound</defName>
+    <label>bone mound</label>
+    <description>Where the sextons take everything that dies in the drowned hall: a mound of bones higher than a person, sorted, stacked and patted down, years of tidying, with little red bone worms waving out of it like feathers.</description>
+    <thingClass>OpenSeas.Building_PitBoneMound</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBoneMound</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Beauty>-4</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+
+
+  <!-- the leatherback escort (round 1255, PitEscort.cs) -->
+  <HediffDef>
+    <defName>OS_PitEscorted</defName>
+    <label>escorted</label>
+    <description>Swimming slowly, so that the diver beside it can keep up.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.9, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.5</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSwamWithLeatherback</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>swam with the leatherback</label>
+        <description>I swam beside the old turtle through the jellies, so close I could have touched its back. It let me. The jellies got out of its way, and out of mine.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 
 </Defs>

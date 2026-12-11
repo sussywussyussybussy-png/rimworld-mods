@@ -106,6 +106,18 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea fire: " + e, 81224425); }
             try { PitSpriteRise.Tick(map); }    // the weed sprites go up at dusk (PitSpriteRise.cs, round 1174)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the weed sprites: " + e, 81224424); }
+            try { PitEscort.Tick(map); }        // the leatherback escorted (PitEscort.cs, round 1255)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the leatherback escort: " + e, 81224480); }
+            try { PitStoneCarp.Tick(map); }     // the stone carp left lying wakes (PitStoneCarp.cs, round 1253)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stone carp waking: " + e, 81224475); }
+            try { PitHardened.Tick(map); }      // the pit-born at home (PitHardened.cs, round 1251)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit-born down there: " + e, 81224471); }
+            try { PitGrudge.Tick(map); }        // the leviathan sings far off (PitGrudge.cs, round 1249)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan singing far off: " + e, 81224470); }
+            try { PitKettleClutch.Tick(map); }  // the kettle's young rise (PitKettleClutch.cs, round 1247)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the kettle's young: " + e, 81224465); }
+            try { PitSparkle.Tick(map); }       // the sea sparkles (PitSparkle.cs, round 1242)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea sparkle: " + e, 81224462); }
             try { PitVents.Tick(map); }         // the vents breathe (PitVents.cs, round 1173)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the brine vents: " + e, 81224423); }
             try { PitDarkCompany.Tick(map); }   // company in the pressing dark (PitDarkCompany.cs, round 1170)

@@ -14,7 +14,8 @@
 //  - The bobbit worm (round 562) waits buried in the blazing reef's sand at night, still, its feelers up like weed.
 //  - KNOWN (round 561). If the Pit Log already has the creature, the diver knows what to look for: no stun.
 //  - THE LAMP (round 1238). A diver carrying a lit diver's lamp (PitDiverLamp) gets the feeling at 14 cells, not 10,
-//    and is not stunned when one strikes: the lamp caught it moving.
+//    and is not stunned when one strikes: the lamp caught it moving. So is one who ate the caught-off-guard stew in
+//    the last day (OS_PitKeenEyed, round 1241).
 //  - REVEALED for good once it is hunting, hurt, downed or dead (FishPawn.PostApplyDamage and Kill call Reveal).
 //  - Round 1147: the gargoyle ray, caught on the sunken city's roofs by daylight, sits there as a carving, still and
 //    unseen, until a diver comes within three cells: then it opens its eyes and glides off (by night it is seen, and
@@ -126,7 +127,7 @@ namespace OpenSeas
             {
                 Pawn d = all[i];
                 if (d == null || d.Dead || d.Downed || d.Faction != Faction.OfPlayer || d.RaceProps == null || !d.RaceProps.Humanlike) continue;
-                if (!d.Position.InHorDistOf(f.Position, PitDiverLamp.Lit(d) ? LampFeelRange : FeelRange) || !GenSight.LineOfSight(d.Position, f.Position, map)) continue;
+                if (!d.Position.InHorDistOf(f.Position, PitDiverLamp.Lit(d) || KeenEyed(d) ? LampFeelRange : FeelRange) || !GenSight.LineOfSight(d.Position, f.Position, map)) continue;
                 felt.Add(f.thingIDNumber);
                 string who = d.LabelShort, text;
                 switch (f.Fish.defName)
@@ -141,6 +142,14 @@ namespace OpenSeas
                 Messages.Message(text, new LookTargets(d), MessageTypeDefOf.CautionInput, false);
                 return;
             }
+        }
+
+        // the caught-off-guard stew (round 1241): a day of looking twice at everything
+        static HediffDef keen;
+        public static bool KeenEyed(Pawn p)
+        {
+            if (keen == null) keen = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitKeenEyed");
+            return keen != null && p != null && p.health != null && p.health.hediffSet.HasHediff(keen);
         }
 
         public static void Reveal(Pawn p)
@@ -161,10 +170,12 @@ namespace OpenSeas
             string name = f.Fish.defName;
             PitLog log = PitLog.Get;
             bool known = log != null && log.Seen(name);
-            bool lamp = PitDiverLamp.Lit(diver);        // round 1238: in the lamp's light the diver sees it coming
+            bool lamp = PitDiverLamp.Lit(diver) || KeenEyed(diver);        // round 1238: in the lamp's light the diver sees it coming; round 1241: or after the stew
             if (!known && !lamp && name != "Fish_Pit_Dragonfish" && diver.stances != null && diver.stances.stunner != null && diver.Position.InHorDistOf(f.Position, 6f))
             {
-                diver.stances.stunner.StunFor(StunTicks, f);
+                Pawn teacher = PitHardened.Teacher(diver);                  // round 1250: a pit-hardened colonist told them what to watch for
+                diver.stances.stunner.StunFor(teacher != null ? StunTicks / 2 : StunTicks, f);
+                if (teacher != null && diver.Map != null) MoteMaker.ThrowText(teacher.DrawPos, diver.Map, "\"Like I told you!\"", new Color(0.9f, 0.9f, 0.7f), 3f);
                 PitThoughts.Give(diver, "OS_PitThought_Ambushed");
                 PitHardened.Mark(diver, "ambushed");
                 if (diver.Map != null) MoteMaker.ThrowText(diver.DrawPos, diver.Map, "Ambush!", new Color(1f, 0.55f, 0.45f), 3f);

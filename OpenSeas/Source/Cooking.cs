@@ -778,6 +778,8 @@ namespace OpenSeas
             catch (Exception e) { Log.Warning("[Open Seas] the runner-up: " + e.Message); }
             try { StatPart_PitBoots.Add(); }        // WEIGHTED BOOTS (PitBoots.cs, round 1211)
             catch (Exception e) { Log.Warning("[Open Seas] weighted boots: " + e.Message); }
+            try { StatPart_PitBountyBoard.Add(); }  // THE BOUNTY BOARD (PitBountyBoard.cs, round 1246)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bounty board's beauty: " + e, 81224464); }
             int[] n = new int[4];
             for (int i = 0; i < fish.Count; i++) { int t = FishTiers.Of(fish[i]); if (t >= 0 && t < 4) n[t]++; }
             Log.Message("[Open Seas] cooking: " + fish.Count + " kinds of fish (" + n[0] + " common, " + n[1] + " fine, " + n[2] + " rare, " + n[3] + " legendary) and " + seaMeat.Count + " kinds of sea meat in " + recipes + " recipes.");

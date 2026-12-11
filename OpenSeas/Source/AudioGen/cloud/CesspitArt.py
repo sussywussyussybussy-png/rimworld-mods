@@ -6197,6 +6197,7 @@ def _divebowl(name, soup, soupd, bits, bitglow, steam=True):
 def divemeals():
     _divebowl('PitAntifreezeStew', (214, 232, 240), (236, 248, 252), (240, 240, 232), (120, 200, 240), False)
     _divebowl('PitVentBroth', (52, 40, 34), (78, 62, 52), (120, 90, 60), (255, 150, 50))
+    _divebowl('PitAmbushStew', (70, 58, 74), (96, 82, 100), (170, 160, 150), (230, 200, 120))      # round 1241: the hiders' stew, a statue-grey and an eye-gold
 
 def stuffedcoelacanth():
     # round 1223: the coelacanth, stuffed and varnished, on a dark wooden board with a brass plate, for the pit bar's wall
@@ -6467,6 +6468,281 @@ def ventpaste():
         d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(210, 150, 110, 255))
     im.save(OUT + 'PitVentPaste.png')
 
+def floatlamp():
+    # round 1243: the man o' war float, a bottle of lanternfish oil, and the float lamp
+    S = 256
+    def floatshape(d, ox, oy, sc, alpha=255):
+        import math
+        crest = [(ox + x * sc, oy - 30 * sc - (26 + 10 * math.sin(x / 7.0)) * sc * (1 - (x / 64.0) ** 2)) for x in range(-60, 61, 4)]
+        d.polygon([(ox - 60 * sc, oy - 30 * sc)] + crest + [(ox + 60 * sc, oy - 30 * sc)], fill=(230, 120, 200, 255), outline=OUTLINE)
+        d.ellipse([ox - 74 * sc, oy - 40 * sc, ox + 74 * sc, oy + 22 * sc], fill=(120, 110, 230, alpha), outline=OUTLINE, width=max(3, int(5 * sc)))
+        d.ellipse([ox - 56 * sc, oy - 28 * sc, ox + 30 * sc, oy + 8 * sc], fill=(150, 140, 245, alpha))
+        d.arc([ox - 60 * sc, oy - 34 * sc, ox + 0 * sc, oy + 4 * sc], 190, 250, fill=(235, 235, 255, 255), width=max(2, int(5 * sc)))
+        d.ellipse([ox + 50 * sc, oy - 18 * sc, ox + 64 * sc, oy - 6 * sc], fill=(230, 120, 200, 255))
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    floatshape(d, 128, 150, 1.3)
+    im.save(OUT + 'PitFloat.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([86, 96, 170, 228], radius=22, fill=(190, 220, 240, 200), outline=OUTLINE, width=6)
+    d.rounded_rectangle([96, 140, 160, 218], radius=14, fill=(120, 170, 250, 230))
+    d.rectangle([110, 62, 146, 98], fill=(150, 120, 90, 255), outline=OUTLINE, width=5)
+    d.line([(104, 110), (104, 200)], fill=(255, 255, 255, 220), width=5)
+    im.save(OUT + 'PitLanternOil.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.line([(128, 236), (128, 150)], fill=OUTLINE, width=12)
+    d.line([(128, 236), (128, 150)], fill=(90, 94, 104, 255), width=6)
+    d.ellipse([92, 226, 164, 246], fill=(70, 74, 82, 255), outline=OUTLINE, width=4)
+    d.ellipse([60, 40, 196, 160], fill=(130, 120, 255, 70))
+    floatshape(d, 128, 110, 0.95)
+    d.ellipse([112, 134, 144, 156], fill=(70, 74, 82, 255), outline=OUTLINE, width=4)
+    d.ellipse([122, 112, 134, 138], fill=(170, 190, 255, 255))
+    im.save(OUT + 'PitFloatLamp.png')
+
+def pearledfish():
+    # round 1244: a slender pearlfish curled in a crescent, all over pearl
+    import math
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([50, 200, 206, 230], fill=(0, 0, 0, 60))
+    pts_top, pts_bot = [], []
+    for k in range(0, 41):
+        t = k / 40.0
+        a = math.radians(200 + 220 * t)
+        r = 74
+        cx, cy = 128 + r * math.cos(a), 128 + r * math.sin(a)
+        w = 16 * (1 - t) ** 0.6 + 2
+        nx, ny = math.cos(a), math.sin(a)
+        pts_top.append((cx + nx * w, cy + ny * w)); pts_bot.append((cx - nx * w, cy - ny * w))
+    d.polygon(pts_top + pts_bot[::-1], fill=(236, 230, 222, 255), outline=OUTLINE)
+    for k in range(4, 38, 3):
+        t = k / 40.0
+        a = math.radians(200 + 220 * t)
+        cx, cy = 128 + 74 * math.cos(a), 128 + 74 * math.sin(a)
+        col = [(250, 214, 230), (210, 236, 250), (240, 246, 214)][k % 3]
+        d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=col + (255,))
+    a = math.radians(200)
+    hx, hy = 128 + 74 * math.cos(a), 128 + 74 * math.sin(a)
+    d.ellipse([hx - 6, hy - 12, hx + 4, hy - 2], fill=(150, 150, 160, 255), outline=OUTLINE, width=2)
+    d.arc([60, 60, 196, 196], 210, 260, fill=(255, 255, 255, 255), width=4)
+    im.save(OUT + 'PitPearledPearlfish.png')
+
+def trophyshelf():
+    # round 1245: a long dark shelf with mounts (a horned head, a spiral shell, a sail fin) on brass plates
+    W, H = 352, 192
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([14, 20, 338, 150], fill=(70, 46, 32, 255), outline=OUTLINE, width=5)
+    d.rectangle([26, 32, 326, 138], fill=(92, 62, 42, 255))
+    d.rectangle([10, 140, 342, 162], fill=(110, 76, 50, 255), outline=OUTLINE, width=5)
+    for x in (30, 322):
+        d.rectangle([x - 8, 160, x + 8, 186], fill=(70, 46, 32, 255), outline=OUTLINE, width=4)
+    # a horned head
+    d.ellipse([46, 56, 112, 122], fill=(120, 140, 120, 255), outline=OUTLINE, width=4)
+    d.polygon([(54, 64), (34, 36), (64, 58)], fill=(230, 220, 190, 255), outline=OUTLINE)
+    d.polygon([(104, 64), (124, 36), (94, 58)], fill=(230, 220, 190, 255), outline=OUTLINE)
+    d.ellipse([64, 80, 74, 90], fill=(250, 210, 80, 255), outline=OUTLINE, width=2)
+    d.ellipse([86, 80, 96, 90], fill=(250, 210, 80, 255), outline=OUTLINE, width=2)
+    # a spiral shell
+    d.ellipse([140, 54, 212, 126], fill=(240, 200, 170, 255), outline=OUTLINE, width=4)
+    d.arc([152, 66, 200, 114], 0, 300, fill=(190, 120, 90, 255), width=5)
+    d.arc([164, 78, 190, 104], 30, 330, fill=(190, 120, 90, 255), width=4)
+    # a sail fin
+    d.polygon([(240, 126), (256, 44), (300, 56), (316, 126)], fill=(90, 120, 200, 255), outline=OUTLINE)
+    for x in (262, 278, 294):
+        d.line([(x, 120), (x - 4, 56)], fill=(60, 80, 150, 255), width=3)
+    for x in (80, 176, 278):
+        d.rectangle([x - 22, 128, x + 22, 138], fill=(214, 172, 70, 255), outline=OUTLINE, width=2)
+    im.save(OUT + 'PitTrophyShelf.png')
+
+def bountyboard():
+    # round 1246: a cork board on a post, a big notice with a fish drawn on it and old notices ticked around it
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([118, 170, 138, 246], fill=(150, 124, 96, 255), outline=OUTLINE, width=4)
+    d.rectangle([28, 30, 228, 180], fill=(196, 150, 100, 255), outline=(120, 86, 56, 255), width=10)
+    d.rectangle([24, 26, 232, 184], outline=OUTLINE, width=4)
+    rnd = random.Random(1246)
+    for k in range(9):
+        x = rnd.randint(40, 190); y = rnd.randint(42, 140)
+        d.polygon([(x, y), (x + 34, y + 2), (x + 32, y + 30), (x - 2, y + 28)], fill=(232, 222, 196, 255), outline=(120, 110, 90, 255))
+        d.line([(x + 8, y + 16), (x + 14, y + 22), (x + 26, y + 8)], fill=(60, 140, 70, 255), width=3)
+    d.polygon([(78, 54), (178, 50), (182, 150), (74, 154)], fill=(246, 240, 222, 255), outline=OUTLINE)
+    d.ellipse([96, 82, 150, 110], outline=(60, 60, 70, 255), width=3)
+    d.polygon([(150, 96), (166, 84), (166, 108)], outline=(60, 60, 70, 255))
+    d.ellipse([132, 90, 138, 96], fill=(60, 60, 70, 255))
+    d.line([(100, 126), (154, 126)], fill=(60, 60, 70, 255), width=3)
+    d.line([(108, 136), (146, 136)], fill=(60, 60, 70, 255), width=3)
+    d.ellipse([122, 48, 134, 60], fill=(200, 60, 60, 255), outline=OUTLINE, width=2)
+    im.save(OUT + 'PitBountyBoard.png')
+
+def kettleeggs():
+    # round 1247: a flake of black vent stone with a clutch of empty egg cases, purple teardrops gone clear, split at the tip
+    import math
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([34, 200, 222, 236], fill=(0, 0, 0, 60))
+    d.polygon([(26, 196), (54, 160), (120, 148), (196, 156), (234, 186), (214, 220), (130, 228), (46, 220)],
+              fill=(44, 40, 46, 255), outline=OUTLINE)
+    d.line([(64, 206), (104, 194), (150, 202)], fill=(150, 70, 50, 255), width=4)
+    d.line([(160, 214), (200, 196)], fill=(150, 70, 50, 255), width=3)
+    def drop(cx, cy, ang, L):
+        # a teardrop: round end at (cx, cy) on the stone, point up along ang (degrees, 0 = straight up), torn open at the point
+        a = math.radians(ang)
+        ux, uy = math.sin(a), -math.cos(a)
+        vx, vy = -uy, ux
+        pts = []
+        for k in range(0, 37):
+            t = math.radians(k * 10)
+            # polar teardrop: x = sin(t) * sin(t/2)^m, y = cos(t)
+            x = math.sin(t) * (math.sin(t / 2) ** 1.4) * L * 0.42
+            y = math.cos(t) * L * 0.5
+            px = cx + ux * (L * 0.5 + y) + vx * x
+            py = cy + uy * (L * 0.5 + y) + vy * x
+            pts.append((px, py))
+        d.polygon(pts, fill=(190, 140, 220, 160), outline=OUTLINE)
+        # the torn tip
+        tx, ty = cx + ux * L, cy + uy * L
+        d.polygon([(tx - vx * 7 - ux * 4, ty - vy * 7 - uy * 4), (tx + vx * 7 - ux * 4, ty + vy * 7 - uy * 4), (tx, ty)], fill=(60, 90, 100, 0))
+        d.line([(tx - vx * 6 - ux * 6, ty - vy * 6 - uy * 6), (tx - vx * 2, ty - vy * 2)], fill=OUTLINE, width=2)
+        d.line([(tx + vx * 6 - ux * 6, ty + vy * 6 - uy * 6), (tx + vx * 2, ty + vy * 2)], fill=OUTLINE, width=2)
+        # shine
+        sx, sy = cx + ux * L * 0.3 - vx * L * 0.12, cy + uy * L * 0.3 - vy * L * 0.12
+        d.ellipse([sx - 4, sy - 5, sx + 3, sy + 3], fill=(255, 255, 255, 210))
+        d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(120, 70, 150, 255))
+    for (x, y, ang, L) in [(70, 186, -40, 60), (96, 176, -22, 72), (176, 182, 34, 64), (152, 172, 16, 78),
+                           (124, 170, -4, 84), (110, 196, -12, 58), (142, 198, 10, 60), (200, 196, 48, 52), (52, 202, -56, 50)]:
+        drop(x, y, ang, L)
+    im.save(OUT + 'PitKettleEggCases.png')
+
+def bookwormskin():
+    # round 1248: a bookworm's pale skin cured flat like a long ragged page, the faint segment rings and lines of small words on it
+    import math, random
+    rnd = random.Random(1248)
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([28, 196, 228, 230], fill=(0, 0, 0, 60))
+    top, bot = [], []
+    for k in range(0, 21):
+        x = 30 + k * 9.8
+        top.append((x, 62 + 6 * math.sin(k * 0.9) + rnd.uniform(-3, 3)))
+        bot.append((x, 194 + 5 * math.sin(k * 0.7 + 1) + rnd.uniform(-3, 3)))
+    d.polygon(top + bot[::-1], fill=(232, 214, 196, 255), outline=OUTLINE)
+    # the segment rings, faint
+    for k in range(2, 20, 3):
+        x = 30 + k * 9.8
+        d.line([(x, top[k][1] + 4), (x + 3, bot[k][1] - 4)], fill=(212, 186, 168, 255), width=3)
+    # lines of words: little dark dashes in rows, broken like words
+    for row in range(9):
+        y = 82 + row * 12
+        x = 44
+        while x < 206:
+            w = rnd.randint(6, 18)
+            if x + w > 206: break
+            d.line([(x, y), (x + w, y)], fill=(96, 70, 80, 255), width=2)
+            x += w + rnd.randint(4, 6)
+    # a big first letter
+    d.rectangle([40, 76, 60, 98], fill=(150, 60, 70, 255), outline=OUTLINE, width=2)
+    d.line([(46, 94), (50, 80), (54, 94)], fill=(240, 220, 190, 255), width=2)
+    # one corner curled over, lit from the upper left
+    d.polygon([(206, 190), (226, 192), (224, 170)], fill=(246, 234, 220, 255), outline=OUTLINE)
+    # light along the top edge
+    d.line(top[1:12], fill=(250, 240, 228, 255), width=3)
+    im.save(OUT + 'PitBookwormSkin.png')
+
+def stonecarpstatue():
+    # round 1253: the stone carp leaping off a little plinth, grey scales cut in the stone, a fleck or two of moss
+    import math
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([58, 214, 198, 240], fill=(0, 0, 0, 60))
+    # plinth
+    d.rectangle([84, 186, 172, 224], fill=(150, 146, 140, 255), outline=OUTLINE, width=4)
+    d.rectangle([76, 176, 180, 190], fill=(176, 172, 166, 255), outline=OUTLINE, width=4)
+    d.line([(88, 200), (168, 200)], fill=(124, 120, 116, 255), width=2)
+    # the support: a curl of water from the plinth to the belly
+    d.polygon([(114, 178), (140, 178), (134, 96), (120, 96)], fill=(140, 136, 132, 255), outline=OUTLINE)
+    for y in (120, 146):
+        d.arc([110, y - 8, 144, y + 8], 200, 340, fill=(118, 114, 110, 255), width=2)
+    # the carp, arched, head up to the upper right
+    def body(t):
+        # tail low on the left, arching up, head to the right
+        p0, p1, p2 = (66, 150), (112, 30), (194, 104)
+        u = 1 - t
+        return u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]
+    top, bot = [], []
+    for k in range(0, 31):
+        t = k / 30.0
+        cx, cy = body(t)
+        nx, ny = body(min(1, t + 0.02)); px, py = body(max(0, t - 0.02))
+        tx, ty = nx - px, ny - py; L = math.hypot(tx, ty) or 1
+        vx, vy = -ty / L, tx / L
+        w = 30 * math.sin(math.pi * min(1, t * 1.1)) ** 0.7 + 4
+        top.append((cx + vx * w, cy + vy * w)); bot.append((cx - vx * w, cy - vy * w))
+    d.polygon(top + bot[::-1], fill=(162, 160, 156, 255), outline=OUTLINE)
+    # tail fan at the start (lower left)
+    tx0, ty0 = body(0)
+    d.polygon([(tx0 + 4, ty0 - 6), (tx0 - 34, ty0 + 2), (tx0 - 14, ty0 + 14), (tx0 - 22, ty0 + 44), (tx0 + 8, ty0 + 8)], fill=(150, 148, 144, 255), outline=OUTLINE)
+    # dorsal fin along the arch
+    mx, my = body(0.5)
+    d.polygon([(mx - 26, my - 22), (mx - 6, my - 52), (mx + 20, my - 26)], fill=(150, 148, 144, 255), outline=OUTLINE)
+    # carved scales
+    for k in range(4, 26, 3):
+        cx, cy = body(k / 30.0)
+        for o in (-12, 0, 12):
+            d.arc([cx - 8 + o * 0.3, cy - 8 + o, cx + 8 + o * 0.3, cy + 8 + o], 200, 340, fill=(118, 116, 112, 255), width=2)
+    # head, eye, mouth, barbel
+    hx, hy = body(1.0)
+    d.ellipse([hx - 16, hy - 12, hx - 4, hy], fill=(230, 228, 222, 255), outline=OUTLINE, width=2)
+    d.ellipse([hx - 12, hy - 9, hx - 7, hy - 4], fill=OUTLINE)
+    d.line([(hx - 2, hy + 6), (hx + 8, hy + 20)], fill=OUTLINE, width=2)
+    # moss flecks and light from the upper left
+    for (x, y) in [(82, 116), (150, 70), (104, 84)]:
+        d.ellipse([x - 4, y - 3, x + 4, y + 3], fill=(150, 170, 80, 255))
+    d.line(top[3:16], fill=(206, 204, 198, 255), width=3)
+    im.save(OUT + 'PitStoneCarpStatue.png')
+
+def bonemound():
+    # round 1254: the sextons' heap grown into a mound of bones, neatly stacked, with red feathery bone worms waving out of it
+    import math, random
+    rnd = random.Random(1254)
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([20, 200, 236, 240], fill=(0, 0, 0, 60))
+    d.chord([24, 70, 232, 300], 180, 360, fill=(196, 186, 160, 255), outline=OUTLINE, width=5)
+    d.rectangle([29, 176, 227, 220], fill=(196, 186, 160, 255))
+    d.line([(26, 222), (230, 222)], fill=OUTLINE, width=5)
+    d.line([(26, 184), (26, 222)], fill=OUTLINE, width=5); d.line([(230, 184), (230, 222)], fill=OUTLINE, width=5)
+    def bone(x, y, L, a, col):
+        dx, dy = math.cos(a) * L / 2, math.sin(a) * L / 2
+        d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=OUTLINE, width=9)
+        d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=col, width=5)
+        for sx, sy in ((x - dx, y - dy), (x + dx, y + dy)):
+            for o in (-1, 1):
+                ox, oy = -math.sin(a) * 4 * o, math.cos(a) * 4 * o
+                d.ellipse([sx + ox - 5, sy + oy - 5, sx + ox + 5, sy + oy + 5], fill=col, outline=OUTLINE, width=2)
+    # stacked rows of bones, neatly, lying mostly level
+    for row in range(6):
+        y = 206 - row * 22
+        half = 98 - row * 14
+        x = 128 - half + 16
+        while x < 128 + half - 14:
+            L = rnd.randint(26, 40)
+            col = (236, 228, 204) if rnd.random() < 0.6 else (220, 210, 184)
+            bone(x + L / 2, y + rnd.uniform(-3, 3), L, rnd.uniform(-0.25, 0.25), col)
+            x += L + rnd.randint(2, 8)
+    # a skull on top
+    d.ellipse([110, 54, 146, 86], fill=(240, 232, 210, 255), outline=OUTLINE, width=3)
+    d.ellipse([117, 64, 126, 73], fill=OUTLINE); d.ellipse([130, 64, 139, 73], fill=OUTLINE)
+    d.rectangle([120, 82, 136, 92], fill=(240, 232, 210, 255), outline=OUTLINE, width=2)
+    # red bone worms: a stalk and a feathery plume
+    for (x, y) in [(56, 176), (84, 128), (176, 120), (204, 172), (150, 160), (100, 182), (160, 84)]:
+        h = rnd.randint(16, 26)
+        d.line([(x, y), (x + 2, y - h)], fill=(150, 40, 40, 255), width=3)
+        for k in range(5):
+            a = math.radians(-150 + k * 30)
+            d.line([(x + 2, y - h), (x + 2 + math.cos(a) * 10, y - h + math.sin(a) * 10)], fill=(220, 60, 60, 255), width=3)
+        d.ellipse([x - 1, y - h - 3, x + 5, y - h + 3], fill=(240, 100, 90, 255))
+    im.save(OUT + 'PitBoneMound.png')
+
 def shellheap():
     # round 1185: only the new midden heap, so the other features are not redrawn
     import os
@@ -6476,5 +6752,5 @@ def shellheap():
         _feature('ShellHeap', random.Random(sum(map(ord, 'ShellHeap')) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'ShellHeap' + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'floatlamp', 'pearledfish', 'trophyshelf', 'bountyboard', 'kettleeggs', 'bookwormskin', 'stonecarpstatue', 'bonemound', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

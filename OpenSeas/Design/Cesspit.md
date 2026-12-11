@@ -359,37 +359,37 @@ What it means for the build:
 - ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
 - ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
 - ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
-- A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
-- Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
-- A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
+- ~~A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.~~ Done in round 1241, as a stove meal for divers.
+- ~~Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.~~ Done in round 1242 (the squid already carried their lights).
+- ~~A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.~~ Done in round 1243 (the float lamp).
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
-- Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
+- ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
-- Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
+- ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
 - Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
-- A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
+- ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
-- Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
+- ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
-- Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
-- A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
-- The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
-- The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
-- A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
-- Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
-- The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
+- ~~Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.~~ Already so (12 silver a glass eel at 0.03 kg); checked in round 1245.
+- ~~A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.~~ Done in round 1245.
+- ~~The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.~~ Done in round 1247 (the clutch is kept by the colony, since layers are not).
+- ~~The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.~~ Done in round 1248.
+- ~~A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.~~ Done in round 1246.
+- ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
+- ~~The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").~~ Done in round 1249.
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
-- Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
-- Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
-- A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.
+- ~~Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.~~ Done in round 1250.
+- ~~Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.~~ Done in round 1251.
+- ~~A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.~~ Done in round 1253.
 - ~~Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.~~ Done in round 1174.
-- The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
-- Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
+- ~~The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.~~ Done in round 1254.
+- ~~Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).~~ Done in round 1255.
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
 - A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
@@ -4548,6 +4548,66 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1255 (11 Dec), the leatherback escort
+A colonist within 10 cells of a leatherback has "Swim with the leatherback": they follow it close and keep following. While any colonist is within 5 cells, the old turtle lets itself be escorted and swims at half speed (OS_PitEscorted), so a diver can keep up and stay in its shadow (no stings, round 589). A diver who has spent a good while beside it (2500 ticks in all) swam with the leatherback (+5, once a dive), with a message.
+Files: Source/PitEscort.cs (new), Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1254 (11 Dec), the sextons' bone mound
+Every carcass the sextons carry to their heap is now counted across all dives (PitBoneMound.swept). Once they have carried six, every later drowned hall has the heap grown into a bone mound (OS_PitBoneMound: bones sorted, stacked and patted down, a skull on top, impassable), with bone worms grown out of it, more the more was swept (up to six). A message the first time a diver comes near one. A colonist right beside it has "Sift the bone mound", once a mound: the sextons sweep up everything, so there is silver in it (15 to 45) and sometimes (3 in 10) a megalodon's tooth. Its inspect line counts what the sextons have carried.
+Files: Source/PitBoneMound.cs (new), Source/PitTidy.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (bonemound), Textures/OpenSeas/Cesspit/PitBoneMound.png.
+
+### Round 1253 (11 Dec), the stone carp as a statue
+A colonist right beside the stone carp while it stands still (and so is a statue) has "Lift the stone carp": it comes off the floor as it is, a minified statue (OS_PitStoneCarpStatue: a carp leaping off a plinth, beauty 50, 1400 silver, 45 kg), to be carried up or sent up the line. But it is only being a statue: left lying on any layer with no colonist beside it, now and then (4% a check) it has had enough and swims off again as a stone carp. On the surface it stays still for good.
+Files: Source/PitStoneCarp.cs (new), Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (stonecarpstatue), Textures/OpenSeas/Cesspit/PitStoneCarpStatue.png.
+
+### Round 1252 (11 Dec), teammates cut each other free
+A colonist standing right beside a diver with a pitch lamprey fastened on has a button, "Cut the lamprey off <name>" (PitLamprey.CutButton, among the colonist's cesspit buttons): no medicine, no doctor, a "*snip*", and the lamprey drops dead beside them as a fish, as when it is tended. Tending still works too; both go through PitLamprey.Cut.
+Files: Source/PitLamprey.cs, Source/CesspitDive.cs.
+
+### Round 1251 (11 Dec), pit-born
+The tenth mark of the pit makes a diver pit-born: a new stage of the marks (pit-born, mental break threshold -8%), a letter, their name on a "Pit-born:" line at the top of the Pit Log (PitLog.pitBorn), and, on every layer they are down on, "pit-born, down in the pit" (+6: "Down here I am home"), refreshed while they stay (PitHardened.Tick).
+Files: Source/PitHardened.cs, Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1250 (11 Dec), pit-hardened divers as teachers
+A new diver (no pit marks yet) on a layer where a pit-hardened colonist (three marks or more) is also down has been told what to watch for: an ambusher's stun lasts half as long, and the teacher calls out "Like I told you!" over their head (PitHardened.Teacher, from PitAmbush.Strike). Everything else about the ambush is as before: the new diver is still caught, still gets their first mark, and learns the hard way the rest.
+Files: Source/PitHardened.cs, Source/PitAmbush.cs.
+
+### Round 1249 (11 Dec), the leviathan's grudge, longer
+Killing the leviathan calf now starts a grudge (PitGrudge, a GameComponent) that lasts until the leviathan is killed or a season (15 days) has passed. Every dive at layer 8 or deeper hears it singing far off: the mourning whale's song clips played low and slow (OS_Pit_LeviathanFar), the first time with a message and then now and then. Colonists down there carry "it's looking for us" (-4), refreshed while they stay. Killing the leviathan ends it ("Nothing down there is looking for you any more"). The mother still waits on the next leviathan's road dive, as before.
+Files: Source/PitGrudge.cs (new), Source/PitLog.cs, Source/FishSwim.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1248 (11 Dec), the bookworm's story
+Butchered, the bookworm leaves its skin (PitKeepsakes, OS_PitBookwormSkin: cured flat as a page, beauty 6, 220 silver). The words that showed through it are one of sixteen short tales (PitBookwormSkin.Tales: the librarian who stayed, the diver and the rope, how the kettle got her name, the map of the unbottom, the bell under the sea, a recipe...), picked the first time the skin is looked at and kept on it. Selected, it has "Read the bookworm's skin", and its inspect line names its tale.
+Files: Source/PitBookwormSkin.cs (new), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (bookwormskin), Textures/OpenSeas/Cesspit/PitBookwormSkin.png.
+
+### Round 1247 (11 Dec), the kettle octopus's eggs
+Layers are not kept, so the colony keeps her clutch for her (PitKettleClutch, a GameComponent). Once a diver has met the kettle octopus over her eggs on the brine vents (PitRareMeet), the clutch counts down five days. If a colonist kills her first, the eggs go cold (a message). If she is left alone, they hatch: a letter, "the kettle's eggs hatched" (+3, 3 days) for every colonist, and the next dive to the brine vents comes down into a cloud of young rising purple from the hottest crack, with her empty egg cases stuck to the stone to bring home (OS_PitKettleEggCases, beauty 10, 180 silver).
+Files: Source/PitKettleClutch.cs (new), Source/PitRareMeet.cs, Source/FishSwim.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (kettleeggs), Textures/OpenSeas/Cesspit/PitKettleEggCases.png.
+
+### Round 1246 (11 Dec), the bounty board
+A cork board on a post for the cesspit's beach (OS_PitBountyBoard: 25 wood, Furniture, beach only). Its inspect line shows Bank's current notice (PitBounty.Line) and how many are pinned up; every bounty paid now stays pinned (PitBounty.pinned, saved: the creature, the silver, who brought it in), and "Read the bounty board" lists them all, newest first. Its beauty rises by one for each pinned up, to +15 (StatPart_PitBountyBoard, added at startup beside the weighted boots' part).
+Files: Source/PitBountyBoard.cs (new), Source/PitBounty.cs, Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (bountyboard), Textures/OpenSeas/Cesspit/PitBountyBoard.png.
+
+### Round 1245 (11 Dec), the trophy shelf
+A long dark shelf for the cesspit's beach (OS_PitTrophyShelf: 50 wood and 5 gold, Furniture, beauty 12, beach only) with a mount on a brass plate for each rare visitor the colony has taken (PitLog.taken, with who took it first). Its inspect line counts them out of all and names the last few with their takers; anyone within five cells admires it (OS_PitTrophiesAdmired, a day): one or two +1, three to five +2, six to nine +3, ten or more +5. (Glass eels were checked: already worth far more than their weight.)
+Files: Source/PitTrophyShelf.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (trophyshelf), Textures/OpenSeas/Cesspit/PitTrophyShelf.png.
+
+### Round 1244 (11 Dec), the pearled pearlfish
+One giant clam in fifty that does not snap shut holds, instead of a pearl, a pearled pearlfish: a pearlfish that crept in to sleep and was coated over, nose to tail (OS_PitPearledPearlfish: 650 silver, beauty 20, a letter). From CompPitClam.Open.
+Files: Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pearledfish), Textures/OpenSeas/Cesspit/PitPearledPearlfish.png.
+
+### Round 1243 (11 Dec), the float lamp and lanternfish oil
+Butchering a man o' war gives its float, dried stiff (OS_PitFloat). Ten lanternfish render at a stove into five lanternfish oil (OS_PitRenderLanternOil, OS_PitLanternOil), which burns with a cold blue flame. The float lamp (OS_PitFloatLamp: a float and 15 steel, Furniture, beauty 8) hangs the float over an oil cup: refuelled with lanternfish oil (10 held, 1.5 a day), it glows blue-purple, radius 9; dry, it is dark. All defs, no code beyond the float's drop.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (floatlamp), Textures/OpenSeas/Cesspit/PitFloat.png, PitLanternOil.png, PitFloatLamp.png.
+
+### Round 1242 (11 Dec), the sea sparkles
+On the drowned garden at night, when six or more firefly squid are on the layer (they already carry their blue lights, PitLiveLight), a message once a night says the garden is sparkling, "*sparkle*" rises off squid near divers now and then, and a diver with three or more within eight cells "saw the sea sparkle" (OS_PitSeaSparkle, +4, half a day). On the hollow moon, one earthshine within eight cells at night does the same. Every 250 ticks from PitHunt.
+Files: Source/PitSparkle.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1241 (11 Dec), the caught-off-guard stew
+A stove meal of any of the cesspit's hiders (the reflection, plinth baboon, shelf moray, dragonfish, tar croc, mimic and glass octopus, bobbit worm, gargoyle ray) with vegetables (OS_PitCook_AmbushStew, OS_PitAmbushStew). Whoever eats it is "keen-eyed" (+3, a day) and for a day carries OS_PitKeenEyed: like a lit lamp, they get the feeling of a hidden ambusher at 14 cells and are not stunned when one strikes (PitAmbush.KeenEyed).
+Files: Source/PitAmbush.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (divemeals), Textures/OpenSeas/Cesspit/PitAmbushStew.png.
 
 ### Round 1240 (11 Dec), yeti crab farming
 A yeti crab kept by the colony that is warm (within three cells of anything with a heat pusher, a heater, campfire or stove, or anywhere over 30 degrees) grows a crop in the hair of its arms: after a day of warm looks it combs them clean ("*combs its arms*") and leaves 2 to 4 vent paste at its feet (OS_PitVentPaste: raw food a cook uses as vegetables, so it goes in the vent broth and antifreeze stew too; rots in six days). Progress saved per crab; a cold crab keeps what it has grown. A message the first time this session.
