@@ -545,7 +545,7 @@ What it means for the build:
 - ~~The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.~~ Done in round 1328.
 - ~~A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.~~ Done in round 1360.
 - ~~A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.~~ Done in round 1358 (five tokens).
-- Traders from the deep who only take bathhouse tokens.
+- ~~Traders from the deep who only take bathhouse tokens.~~ Done in round 1379.
 - ~~The diva singing a duet with a diver on the stage.~~ Done in round 652.
 - ~~Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).~~ Done in round 651.
 - ~~A theatre bar at the interval that serves the colony's sushi.~~ Done in round 1356 (the interval tray).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1379 (11 Dec), the token pedlar
+
+Once a dive in the drowned bathhouse, a diver carrying two or more gold tokens is caught up by a pedlar from further down: an old hermit crab the size of a wheelbarrow that wears a shop instead of a shell, drawers and hooks and a striped awning and a little brass bell. It takes nothing but tokens, and sells one thing each visit: a twist of bath salts (2 tokens, three of them), a cake of the matron's own soap (3, on the quiet), or a rummage in its bottom drawer for something the drains brought up (4, one of the lost property office's finds). Options the diver cannot afford are greyed out; "Nothing today" offends it.
+
+Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/PitLost.cs (Gift made internal).
 
 ### Round 1378 (11 Dec), every error heard
 

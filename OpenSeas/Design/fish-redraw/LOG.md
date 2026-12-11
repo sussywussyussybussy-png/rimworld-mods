@@ -1201,3 +1201,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 265: every error heard (phase 2, bug hunt)
 - 64 ErrorOnce ids in Cesspit*/Pit* files clashed with a different guard (often in another Open Seas system), so one error could hide another. Renumbered to 81237000-81237063 (ids only, no other change); same-message pairs left as they are. Next free ErrorOnce id: 81237064.
 - Files: 44 Source/Cesspit*.cs and Source/Pit*.cs files, Design/Cesspit.md.
+
+## 2026-12-11, round 266: the token pedlar (phase 2)
+- PitBath.Pedlar from Tick (3% per check, once a dive, mem.pedlarCame saved): a diver with 2+ OS_PitBathToken gets a Dialog_NodeTree: bath salts x3 (2), matron's soap (3), PitLost.Gift (4); unaffordable options disabled. ErrorOnce 81237064-65 used.
+- Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/PitLost.cs, Design/Cesspit.md.

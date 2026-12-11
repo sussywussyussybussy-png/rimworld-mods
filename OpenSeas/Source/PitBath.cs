@@ -135,6 +135,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] tipping the matron: " + e, 81224559); }
             }
             if (matron != null || Find.TickManager.TicksGame < mem.favourUntil) Behave(map, matron, mem);
+            try { Pedlar(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the token pedlar: " + e, 81237064); }
             try { Furnace(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse furnace: " + e, 81224038); }
             ThingDef poolDef = DefDatabase<ThingDef>.GetNamedSilentFail(Pool);
@@ -203,6 +205,86 @@ namespace OpenSeas
         // the rope comes down for the rest of the dive (PitMapMemory.privateOpen). Its water heals twice as fast as the
         // others and soaking in it is "the private pool" (+6) instead of the plain hot bath. Until it is paid, nobody soaks.
         public const int PrivateFee = 5;
+
+        // THE TOKEN PEDLAR (round 1379). Once a dive, now and then, a diver carrying the bathhouse's gold tokens is
+        // stopped by a pedlar from further down: an old hermit crab with a whole shop on its back instead of a shell,
+        // drawers and hooks and a striped awning, that takes nothing but bathhouse tokens. Bath salts (two tokens),
+        // a cake of the matron's own soap (three), or a rummage in the bottom drawer for something somebody lost (four).
+        // One purchase each time it comes; it is gone once the diver has chosen.
+        public const float PedlarChance = 0.03f;
+
+        static int Tokens(Pawn p, ThingDef token)
+        {
+            int have = 0;
+            if (token != null && p.inventory != null)
+                foreach (Thing t in p.inventory.innerContainer) if (t.def == token) have += t.stackCount;
+            return have;
+        }
+
+        static void Pay(Pawn p, ThingDef token, int owed)
+        {
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = inv.Count - 1; i >= 0 && owed > 0; i--)
+            {
+                if (inv[i].def != token) continue;
+                int n = Math.Min(owed, inv[i].stackCount);
+                inv[i].SplitOff(n).Destroy(DestroyMode.Vanish);
+                owed -= n;
+            }
+        }
+
+        static void Pedlar(Map map, PitMapMemory mem)
+        {
+            if (mem.pedlarCame || !Rand.Chance(PedlarChance)) return;
+            ThingDef token = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef);
+            if (token == null) return;
+            Pawn diver = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && !p.InMentalState && Tokens(p, token) >= 2) { diver = p; break; }
+            if (diver == null) return;
+            mem.pedlarCame = true;
+            int have = Tokens(diver, token);
+            MoteMaker.ThrowText(diver.DrawPos, map, "*a little bell rings*", 3.5f);
+            DiaNode root = new DiaNode("Something has come clicking up the bathhouse steps behind " + diver.LabelShort + ": an old hermit crab the size of a wheelbarrow, that has given up shells and wears a shop instead, a tall cabinet of little drawers with a striped awning gone grey, hooks all round it hung with sponges and brushes and loofahs, and a small brass bell on top.\n\nIt has heard the tokens. It will take nothing else: not silver, not fish, not a smile. " + diver.LabelShort + " has " + have + ".");
+            AddWare(root, diver, token, have, 2, "Bath salts, a paper twist of them (2 tokens)", SaltsDef, 3, "It opens a drawer low down, all its legs busy, and hands up a paper twist of bath salts, warm and smelling of the hot pools.");
+            AddWare(root, diver, token, have, 3, "A cake of the matron's own soap (3 tokens)", SoapDef, 1, "It looks both ways before it opens the drawer, and passes it over quickly: a pale cake of the matron's own soap, stamped with her initial. Nobody is to know where it came from.");
+            AddWare(root, diver, token, have, 4, "A rummage in the bottom drawer (4 tokens)", null, 1, "The bottom drawer is the size of the crab, and full of things the bathhouse's drains brought up over the years. It feels about in it with one long claw for a while, and brings out ");
+            DiaOption no = new DiaOption("Nothing today");
+            no.link = new DiaNode("It waits a little, in case, then rings its bell once, offended, and goes clicking back down the steps into the dark.");
+            no.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(no);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The token pedlar"));
+        }
+
+        static void AddWare(DiaNode root, Pawn diver, ThingDef token, int have, int price, string label, string def, int count, string after)
+        {
+            DiaOption o = new DiaOption(label);
+            if (have < price) { o.Disable("not enough tokens"); root.options.Add(o); return; }
+            Thing made = null;
+            if (def != null)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(def);
+                if (d == null) return;
+                made = ThingMaker.MakeThing(d);
+                made.stackCount = Math.Min(count, d.stackLimit);
+            }
+            else made = PitLost.Gift();
+            if (made == null) return;
+            o.action = delegate
+            {
+                try
+                {
+                    if (!diver.Spawned) return;
+                    Pay(diver, token, price);
+                    if (diver.inventory == null || !diver.inventory.innerContainer.TryAdd(made)) GenPlace.TryPlaceThing(made, diver.Position, diver.Map, ThingPlaceMode.Near);
+                    MoteMaker.ThrowText(diver.DrawPos, diver.Map, "*clink*", 3f);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] buying from the token pedlar: " + e, 81237065); }
+            };
+            o.link = new DiaNode(def == null ? after + made.LabelNoCount + ", a little damp, which it seems to think is a bargain." : after);
+            o.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(o);
+        }
 
         static Thing PrivatePool(List<Thing> pools)
         {

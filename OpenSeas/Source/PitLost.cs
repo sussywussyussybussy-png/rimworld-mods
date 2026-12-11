@@ -174,7 +174,7 @@ namespace OpenSeas
         }
 
         // something off the shelves (round 636: shared with the walrus)
-        static Thing Gift()
+        internal static Thing Gift()
         {
             Thing t = null;
             ThingDef brolly = DefDatabase<ThingDef>.GetNamedSilentFail(UmbrellaDef);      // round 1326: an old umbrella, sometimes
