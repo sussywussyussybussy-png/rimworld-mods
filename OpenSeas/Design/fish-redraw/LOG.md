@@ -788,3 +788,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 162: "Move live fish" picks the fish, then the cage (user request)
 - The live fish button is renamed "Move live fish"; it opens a menu of the carried live fish stacks, then a targeter for the tank/cage/crate; only the chosen stack is put there.
 - Files: Source/LiveFish.cs; Design/Cesspit.md round 1275. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 163: the whale fall turns (phase 2)
+- Every 3 game days the whale fall alternates between squat lobsters' time and bone worms' time: the favoured one is added near the ribs (up to 6), the other thinned out of sight. Messages on first sight/turn. Bone worms on bones are exempt from SlipAway (fixes round 1273's worms and the bone mound's too).
+- Files: Source/PitWhaleFallTurn.cs (new), Source/PitHunt.cs, Source/CesspitFish.cs; Design/Cesspit.md round 1276 (idea struck). Compiles clean. Not tested in the game.

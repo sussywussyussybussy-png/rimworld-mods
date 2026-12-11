@@ -368,7 +368,7 @@ What it means for the build:
 - ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
 - ~~A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.~~ Done in round 1268.
 - ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
-- The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
+- ~~The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.~~ Done in round 1276.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - ~~Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.~~ Done in round 1266.
 - ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1276 (11 Dec), the whale fall turns
+The mourning whale's bones are a living place that changes: every three days (game time, not per dive) they turn between the squat lobsters' time and the bone worms' time. In the lobsters' time the squat lobsters come in over the ribs by day (up to six) and the bone worms thin out; in the worms' time the worms grow thick on the ribs and the lobsters go into the cracks (one every 2500 ticks either way; creatures leave only when no diver is within 14 cells). A message when the party first sees each time and when it turns while they are there. Bone worms on bones (the whale's ribs, a whale fall in small, the bone mound) no longer slip away as off the roster (this also keeps round 1273's and the bone mound's worms). ErrorOnce 81224494. Not tested in the game.
+Files: Source/PitWhaleFallTurn.cs (new), Source/PitHunt.cs (the tick), Source/CesspitFish.cs (SlipAway leaves worms on bones).
 
 ### Round 1275 (11 Dec), move live fish
 At the user's request, the colonist's "Put fish in a cage" button is now "Move live fish": clicked, it lists the live fish stacks in the pack (skipped when there is only one), then waits for the tank, cage or crate to be clicked. Only that stack is taken there (JobDriver_StockCage's second target). A cage with no room, or out of reach, is refused with a message. Not tested in the game.
