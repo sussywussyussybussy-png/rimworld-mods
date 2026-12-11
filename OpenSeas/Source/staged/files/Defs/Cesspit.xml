@@ -27137,4 +27137,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </modExtensions>
   </HediffDef>
 
+  <!-- a night creature kept into the day sulks (round 1218, PitSulk.cs) -->
+  <HediffDef>
+    <defName>OS_PitSulking</defName>
+    <label>sulking</label>
+    <description>A creature of the cesspit's night, kept awake by daylight. It hunches in the darkest corner it can find and will not be hurried.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.6, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.7</MoveSpeed>
+          <MarketValue>1.3</MarketValue>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

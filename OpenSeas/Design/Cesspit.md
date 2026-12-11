@@ -307,7 +307,7 @@ What it means for the build:
 - ~~A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.~~ The lure done in round 1194 (bait line).
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
-- Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
+- ~~Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.~~ Done in round 1218.
 - ~~Night-only dishes: some recipes want a creature that only comes out at night.~~ Dropped (the user, 11 Dec: hard and not worth it).
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1218 (11 Dec), night creatures sulk by day
+
+A creature of the cesspit that only ever comes out at night (in some place's night life and no place's day life), kept by the colony (lassoed, tamed), sulks by day wherever it is (6 to 20 by that map's clock): hediff OS_PitSulking, move speed x0.7 and, a curiosity few have seen awake by daylight, market value x1.3. At night it is itself again. A message the first time each one sulks (this session). PitSulk.cs, a GameComponent looking every 2500 ticks over every map.
+Files: Source/PitSulk.cs (new), Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1217 (11 Dec), the pit log's chapters
 

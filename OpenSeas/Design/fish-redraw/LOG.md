@@ -512,3 +512,7 @@
 ## 2026-12-11, round 103: the pit log's chapters (phase 2)
 - When every day and night creature of a place is in the pit log, a letter closes its chapter (lists them; 100 silver from the collector), once a place, saved
 - Files: Source/PitLog.cs, Design/Cesspit.md
+
+## 2026-12-11, round 104: night creatures sulk by day (phase 2)
+- Colony-owned night-only cesspit creatures get hediff OS_PitSulking by day (move x0.7, market value x1.3), removed at night; a message the first time
+- Files: Source/PitSulk.cs (new), Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
