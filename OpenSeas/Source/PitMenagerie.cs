@@ -54,6 +54,11 @@
 //    re-aimed each look), unless he has gone home to his cage.
 //    Round 1424: a peanut thrown to him on a dive counts as much as a pat (one a dive either way), and when his
 //    favourite rests (lies down, or is down) he lies down beside them, and stays: "old jumbo lay down by me" (+3), once a dive.
+//  - ONE MORE GO ROUND (round 1425, Encore). The parade drum carried back down to the drowned menagerie, by a diver
+//    within Reach of a cage, beats on its own the first look: everything let out comes back to the ring (every live
+//    keeper wrasse, peanut crab, sawdust flounder and escapologist on the layer, and enough more out of the dark to make
+//    EncoreMin), and goes once round the diver (each a Goto to its own place on a ring EncoreRing across), in step.
+//    Everyone on the layer gets "one more go round" (+3), a message, once a dive (PitMapMemory.encore).
 //  - THE MERMAID SEEN AGAIN (round 1423, Return). Once ever (PitLog.mermaidBack), at night, a diver carrying her
 //    scale within Reach of any cage meets her there: she takes the scale back (it is gone), and leaves her comb in its
 //    place (OS_PitMermaidComb, a beautiful thing to keep). "gave the mermaid back her scale" (+5), and a letter.
@@ -125,6 +130,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81237001); }
             try { Shut(map, mem, cages); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the key tagged the man-eater: " + e, 81237085); }
+            try { Encore(map, mem, cages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] one more go round: " + e, 81237107); }
             try { Heel(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the man-eater at heel: " + e, 81237084); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -777,6 +784,49 @@ namespace OpenSeas
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(cage.DrawPos, map, "*...*", 5f);
             Find.LetterStack.ReceiveLetter("The mermaid (genuine)", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says THE MERMAID (GENUINE), expecting what every other board has been, a lie: a dugong, a stitched-up fish, nothing.\n\nShe was there. She was sitting in the straw at the back with her tail curled round her, and she looked at " + p.LabelShort + " for a long time, and said nothing at all. Then she came out, past " + p.LabelShort + ", close enough to touch, and was gone into the dark, and the cage was empty.\n\nIn the straw where she'd been sitting there was a single scale, as big as a hand, green and silver and every colour.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public const int EncoreMin = 6;
+        public const float EncoreRing = 4f;
+
+        // the parade drum brought back to the menagerie: one more go round (round 1425)
+        static void Encore(Map map, PitMapMemory mem, List<Thing> cages)
+        {
+            if (mem.encore) return;
+            Pawn drummer = null; Thing cage = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !Carrying(p, DrumDef)) continue;
+                for (int i = 0; i < cages.Count; i++) if (cages[i].Position.InHorDistOf(p.Position, Reach)) { cage = cages[i]; break; }
+                if (cage != null) { drummer = p; break; }
+            }
+            if (drummer == null) return;
+            mem.encore = true;
+            string[] kinds = { "Fish_Pit_KeeperWrasse", "Fish_Pit_PeanutCrab", "Fish_Pit_SawdustFlounder", "Fish_Pit_Escapologist" };
+            var line = new List<Pawn>();
+            for (int k = 0; k < kinds.Length; k++) line.AddRange(PitLido.Alive(map, kinds[k]));
+            Thing far = cages[0];
+            for (int i = 1; i < cages.Count; i++) if (cages[i].Position.DistanceToSquared(drummer.Position) > far.Position.DistanceToSquared(drummer.Position)) far = cages[i];
+            for (int i = line.Count; i < EncoreMin; i++)
+            {
+                FishPawn f = Spawn(kinds[i % kinds.Length], map, far.Position);
+                if (f != null) line.Add(f);
+            }
+            for (int i = 0; i < line.Count; i++)
+            {
+                Pawn f = line[i];
+                if (f.jobs == null) continue;
+                float a = (float)(i * 2 * Math.PI / line.Count);
+                IntVec3 to = drummer.Position + new IntVec3((int)Math.Round(Math.Cos(a) * EncoreRing), 0, (int)Math.Round(Math.Sin(a) * EncoreRing));
+                if (!to.InBounds(map) || !to.Standable(map)) to = CellFinder.RandomClosewalkCellNear(drummer.Position, map, (int)EncoreRing);
+                if (!to.IsValid || !f.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) continue;
+                Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                job.locomotionUrgency = LocomotionUrgency.Walk;
+                f.jobs.StartJob(job, JobCondition.InterruptForced);
+            }
+            foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_Encore");
+            MoteMaker.ThrowText(drummer.DrawPos, map, "*boom... boom...*", 5f);
+            Messages.Message(drummer.LabelShort + " has brought the parade drum back down to the drowned menagerie, and by the cages it beat once on its own, boom, the way it did the night of the last parade. And out of the dark they came again, everything that was let out, back to the ring, in step, for one more go round.", new LookTargets(drummer), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string CombDef = "OS_PitMermaidComb";

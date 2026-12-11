@@ -31155,4 +31155,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- ONE MORE GO ROUND (round 1425, PitMenagerie.Encore) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Encore</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one more go round</label>
+        <description>The parade drum went boom on its own, down in the drowned menagerie, and they all came back out of the dark, the wrasse and the crabs and the flounders and that mouse, and went round us in a ring in step. Once more. For old times.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

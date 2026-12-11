@@ -697,7 +697,7 @@ What it means for the build:
 - ~~The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).~~ Done in round 1411.
 - ~~The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.~~ Done in round 1374.
 - ~~A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.~~ Done in round 1373.
-- The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.
+- ~~The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.~~ Done in round 1394.
 - Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.
 - An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
 - ~~The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.~~ Done in round 1404.
@@ -712,7 +712,7 @@ What it means for the build:
 - ~~The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.~~ Done in round 1423.
 - The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
 - A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).
-- The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.
+- ~~The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.~~ Done in round 1425.
 - A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.
 - The menagerie comes back after a year with new boards and new things in the cages.
 - Round 720 ideas for the drowned railway station (721-729): a ticket office where a diver buys a ticket with silver, which keeps the guard shark off them, and the ticket comes home as a keepsake; the porter crab carries a diver's dropped thing to the lost luggage office; the tea room's shutters go up for a cup of drowned tea (a sushi bar hook, the station buffet's stale bun); the stopped clock can be wound to a quarter past, and then the train is early; a diver who steps on to the train when the doors open goes for a ride and comes back three hours later with something from a place nobody has heard of; the signal ray turned to green makes the train stop longer; the night mail, killed, gives a mailbag of drowned post that ties back to the post office; the guard shark's whistle, a keepsake that a colonist blows to call everyone to dinner; trainspotting, a notebook filling with engine numbers, and the last number finishes the stratum.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1425 (11 Dec), one more go round
+The parade drum carried back down to the drowned menagerie beats once on its own when its diver comes within reach of a cage (once a dive, PitMapMemory.encore). Everything that was let out comes back to the ring: every live keeper wrasse, peanut crab, sawdust flounder and escapologist on the layer, plus enough more out of the dark (from the farthest cage) to make six. Each walks to its own place on a ring four cells round the drummer. Everyone on the layer gets "one more go round" (+3, two days), and a message. Also struck the escapologist's-joke idea, built in round 1394.
+Files: Source/PitMenagerie.cs (Encore), Source/PitMapMemory.cs (encore), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_Encore).
 
 ### Round 1424 (11 Dec), old jumbo and the peanuts
 A peanut crab thrown to old jumbo now counts toward being his favourite just as a pat does (one count a dive either way, so a pat and a peanut on the same dive count once). The favourite letter now says "made a fuss of him". And when his favourite rests (lying down, or downed) with him close, he lies down beside them ("*flump*", a Wait job re-made while they rest): "old jumbo lay down by me" (+3, a day) and a message, once a dive (PitMapMemory.jumboLay).

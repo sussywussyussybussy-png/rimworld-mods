@@ -1413,3 +1413,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 311: old jumbo and the peanuts (phase 2)
 - Design round 1424. Peanuts thrown to old jumbo count toward his favourite like pats (once a dive). He lies down beside his favourite when they rest or are downed: +3 thought and a message, once a dive.
 - Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_JumboLay). Compiled clean; ErrorOnce 81237106 used (next free 81237107).
+
+## 2026-12-11, round 312: one more go round (phase 2)
+- Design round 1425. The parade drum carried to the menagerie calls the let-out creatures back (at least six) to walk a ring round the drummer; +3 for everyone on the layer, once a dive. Struck the already-built escapologist's-joke idea.
+- Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_Encore). Compiled clean; ErrorOnce 81237107 used (next free 81237108).
