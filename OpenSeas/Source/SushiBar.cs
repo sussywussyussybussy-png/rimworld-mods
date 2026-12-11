@@ -4923,6 +4923,7 @@ namespace OpenSeas
         {
             base.ExposeData();
             TablesScribe();      // TABLE SERVICE (BarTables.cs)
+            BandScribe();        // THE MUSIC STAGE (BarStage.cs)
             Scribe_Values.Look(ref open, "open", true);
             Scribe_References.Look(ref host, "host");
             Scribe_References.Look(ref apprentice, "apprentice");
@@ -5709,6 +5710,7 @@ namespace OpenSeas
         {
             int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience;
             if (MusicNow) p = p * (100 + MusicPct) / 100;
+            else if (stagePlayersNow > 0) p = p * (115 + Mathf.RoundToInt(MusicStage.Stars(stageStandingNow) * 20f)) / 100;      // THE MUSIC STAGE
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
             p = Mathf.RoundToInt(p * BarHours.Patience(BarHours.Now(this)));       // THE HOURS: the lunch rush has no time, the afternoon has plenty
             if (FishGlowing) p = p * 4 / 3;       // THE FISH THAT ORDERS
@@ -7798,7 +7800,7 @@ namespace OpenSeas
 
         public bool MusicNow
         {
-            get { return musician != null && Spawned && musician.Spawned && musician.Map == Map && PlayDef != null && musician.CurJobDef == PlayDef && musician.Position.InHorDistOf(Position, 6.9f); }
+            get { return musician != null && Spawned && musician.Spawned && musician.Map == Map && (PlayDef != null && musician.CurJobDef == PlayDef && musician.Position.InHorDistOf(Position, 6.9f) || LeadOnStage); }
         }
 
         // THE SHAMISEN: how many percent longer diners wait while the musician plays, by the instrument.
@@ -7826,6 +7828,7 @@ namespace OpenSeas
         {
             if (musician == null) return;
             if (musician.Dead || musician.Destroyed || musician.Faction != Faction.OfPlayer) { musician = null; return; }
+            if (Stage() != null) return;      // THE MUSIC STAGE: the band plays there (BarStage.cs)
             if (musician == host || PlayDef == null || !open || !Hours || !AnySeated || GenLocalDate.HourOfDay(Map) < MusicFrom && !LateShiftNow) return;
             if (!Fit(musician, Map) || musician.CurJobDef == PlayDef) return;
             if (musician.CurJob != null && musician.CurJob.playerForced) return;
@@ -8820,6 +8823,8 @@ namespace OpenSeas
             StandIn();
             try { WaiterTick(now); }      // TABLE SERVICE (BarTables.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter: " + e, 81231010); }
+            try { BandTick(); }           // THE MUSIC STAGE (BarStage.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's band: " + e, 81224510); }
             try { NightTrade.Follow(); NightTrade.Tick(this); }       // THE HOURS AND WHO THEY BRING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] walk-ins and the night trade: " + e, 81223812); }
             try { NorenWatch(); }
@@ -12292,6 +12297,13 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's regulars: " + e, 81223718); }
             bool music = MusicNow;
+            try      // THE MUSIC STAGE (BarStage.cs): nobody expects it, but a performance on the stage lifts the review
+            {
+                string stageWhy;
+                float stageStars = StageStars(out stageWhy);
+                if (stageStars > 0f) { stars += stageStars; why += stageWhy; music = true; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stage in a review: " + e, 81224512); }
             if (music) waited = waited * 3 / 4;
             bool hotSake = false;
             try { hotSake = pourSake && !BanquetOn && HotSake && Sake() != null; }      // HOT SAKE
@@ -14144,6 +14156,8 @@ namespace OpenSeas
             if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first " + (3 + doorNotes) + " diners will be seated at once" + (doorNotes > 0 ? " (" + doorNotes + (doorNotes == 1 ? " note" : " notes") + " left under the door)." : "."));
             if (musician != null && BarProgress.ShamisenRank(this) >= 0 && !Tuned) sb.AppendLine("The bar's shamisen has not been tuned today: it plays a grade worse until the musician tunes it.");
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer" + (BarProgress.BatonNear(this) ? ", the choirmaster's baton over the bar" : "") + ")" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
+            try { string si = StageInspect(); if (si != null) sb.AppendLine(si); }      // THE MUSIC STAGE (BarStage.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stage on the bar's inspect pane: " + e, 81224511); }
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
@@ -14636,10 +14650,10 @@ if (BarProgress.FishOfDay != null)
                 };
             yield return new Command_Action
             {
-                defaultLabel = musician == null ? "Pick a musician" : "Musician: " + musician.LabelShort,
-                defaultDesc = "A colonist with a passion for art, to play at this bar of an evening. From " + MusicFrom + "h, while somebody is seated, they stand by the bar and play: diners wait longer without minding (15% on the musician's own battered shamisen, 15% to 50% on a shamisen built on a stand by the bar, by its quality), each tipped plate brings two silver more, and the musician learns a little Artistic.",
+                defaultLabel = MusiciansLabel(),
+                defaultDesc = "Colonists with a passion for art, to play at this bar; pick as many as you like, and pick one again to unassign them. With a music stage in the bar's room or near it, every musician plays on it from the moment they are picked until they are unassigned, stepping away only to eat, sleep or rest a wound. Without a stage, the first musician plays by the bar of an evening from " + MusicFrom + "h while somebody is seated. Diners wait longer without minding, each tipped plate brings two silver more, a performance on the stage can lift a review by up to a star and a quarter, and the players learn Artistic.",
                 icon = hostIcon,
-                action = delegate { PickMusician(); }
+                action = delegate { PickMusicians(); }
             };
             foreach (Gizmo tg in TableGizmos()) yield return tg;      // TABLE SERVICE (BarTables.cs)
             if (StandByDef != null && (host != null || apprentice != null || musician != null))

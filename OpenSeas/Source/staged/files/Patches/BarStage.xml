@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- THE MUSIC STAGE (Source/BarStage.cs): its designator on the Zone tab. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses</xpath>
+      <value>
+        <li>OpenSeas.Designator_ZoneAdd_MusicStage</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/DesignationCategoryDef[defName="Zone"]</xpath>
+      <value>
+        <specialDesignatorClasses>
+          <li>OpenSeas.Designator_ZoneAdd_MusicStage</li>
+        </specialDesignatorClasses>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

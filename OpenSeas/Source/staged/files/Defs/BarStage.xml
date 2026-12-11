@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- THE MUSIC STAGE (Source/BarStage.cs): the zone is code (Zone_MusicStage, its designator patched onto the Zone tab
+       by Patches/BarStage.xml); these are its job, its recreation and its mood. They need the new OpenSeas.dll. -->
+  <JobDef>
+    <defName>OS_PlayOnStage</defName>
+    <driverClass>OpenSeas.JobDriver_PlayOnStage</driverClass>
+    <reportString>playing on the stage.</reportString>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>OS_Music</joyKind>
+  </JobDef>
+
+  <JoyKindDef>
+    <defName>OS_Music</defName>
+    <label>music</label>
+  </JoyKindDef>
+
+  <JoyGiverDef>
+    <defName>OS_PlayOnStage</defName>
+    <giverClass>OpenSeas.JoyGiver_PlayOnStage</giverClass>
+    <baseChance>1.2</baseChance>
+    <jobDef>OS_PlayOnStage</jobDef>
+    <joyKind>OS_Music</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThoughtDef>
+    <defName>OS_HeardStage</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a rough performance</label>
+        <description>Somebody was playing on the stage. Not well, but they were playing.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>heard a decent performance</label>
+        <description>There was music on the stage, and it was pleasant to have it on.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>heard a fine performance</label>
+        <description>The players on the stage knew what they were doing. I stopped to listen.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>heard a rousing performance</label>
+        <description>The music from the stage had everybody's feet going.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+      <li>
+        <label>heard an unforgettable performance</label>
+        <description>I will be humming what they played on that stage for days.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
