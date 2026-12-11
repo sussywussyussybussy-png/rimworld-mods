@@ -1477,3 +1477,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 327: assistant keeper (phase 2)
 - Design round 1440. Trimming the lighthouse wick on three dives makes a diver assistant keeper: they find stairs in fog unaided and the keeper's log names them "Asst. keeper".
 - Files: Source/PitLighthouse.cs, Source/PitLog.cs. Compiled clean; ErrorOnce 81237123 used (next free 81237124).
+
+## 2026-12-11, round 328: the home lamp's wick (phase 2)
+- Design round 1441. A colonist who trimmed the real lighthouse wick trims the home lighthouse lamp when passing (once a season): for a season its beam reaches 1.5x and dazzles 2x.
+- Files: Source/PitLighthouse.cs. Compiled clean.
