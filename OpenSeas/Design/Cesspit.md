@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1160 (11 Dec), the brinicles freeze
+- On the brinicle field the icicles of brine freeze what touches them. A diver beside one may brush it (at most once an hour): frozen to it a moment, a little hypothermia, "frozen!"; the field creaks round them now and then
+- A small creature beside one may be frozen where it stands for twenty seconds, "frozen in", held like a fly in ice and easy to take; the first time each layer a message says so
+- PitBrinicle.cs, from PitHunt's 250-tick list; ErrorOnce 81224412
+
 ### Round 1159 (11 Dec), the brine pools pickle
 - Anything that would rot (a fish, a corpse) lying on brine, on any layer, does not rot at all while it lies there: the brine keeps it
 - On the brine lake, a small creature that is not one of the brine's own (the brine fire ants, sanderlings, basilisks and leeches) and strays into the brine sickens in it, more each few seconds it stays, and dies there if it does not get out, and keeps. The first time each layer a message: nothing lives in the brine, but what dies there keeps. Divers in their suits are not touched

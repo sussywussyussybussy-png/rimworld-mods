@@ -266,3 +266,7 @@
 ## 2026-12-11, round 45: the brine pools pickle (phase 2)
 - Things on brine do not rot; on the brine lake small stray creatures sicken and die in the brine. Compiled clean.
 - Files: Source/PitBrine.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1159; idea struck).
+
+## 2026-12-11, round 46: the brinicles freeze (phase 2)
+- Brinicles freeze divers a moment (chill) and small creatures for 20 s; the field creaks. Compiled clean.
+- Files: Source/PitBrinicle.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1160).
