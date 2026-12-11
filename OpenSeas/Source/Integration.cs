@@ -13,6 +13,9 @@
 //  - THE BAR POURS EVERYTHING (BarDrinks): sake, spirits, beer, cocktails, tea, coffee and soft drinks, whatever is
 //    in the stock ring. Each diner has a taste for each kind; the drink's quality, a good pairing with the plate,
 //    and a diner's favourite each lift the review.
+//  - EVERY MEAL HAS QUALITY (MealQuality): not only the bar's dishes. Simple, fine, lavish, survival and paste
+//    meals, and any mod's (a meal by its food type or its FoodMeals category), are given a quality the way the
+//    sushi trays are: the cook's skill sets it, at any stove. Nothing else about a plain meal changes.
 //
 // Not tested in the game. C# 5.
 using System;
@@ -50,6 +53,7 @@ namespace OpenSeas
             try { CrossBenches(notes); } catch (Exception e) { Log.Error("[Open Seas] one kitchen with VE Sushi: " + e); }
             try { Twins(notes); } catch (Exception e) { Log.Error("[Open Seas] one larder with Vanilla Expanded: " + e); }
             try { DrinkQuality(notes); } catch (Exception e) { Log.Error("[Open Seas] quality on drinks: " + e); }
+            try { MealQuality(notes); } catch (Exception e) { Log.Error("[Open Seas] quality on meals: " + e); }
             if (notes.Count > 0) Log.Message("[Open Seas] Vanilla Expanded: " + string.Join("; ", notes.ToArray()) + ".");
         }
 
@@ -147,6 +151,32 @@ namespace OpenSeas
             if (n > 0) notes.Add(n + " drinks have a quality");
         }
 
+        public static bool IsMeal(ThingDef d)
+        {
+            if (d == null || d.ingestible == null || d.category != ThingCategory.Item || d.IsCorpse) return false;
+            if ((d.ingestible.foodType & FoodTypeFlags.Meal) != 0) return true;
+            return BarDrinks.InCategory(d, "FoodMeals");
+        }
+
+        static void MealQuality(List<string> notes)
+        {
+            var meals = new HashSet<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!IsMeal(d)) continue;
+                AddQuality(d);
+                meals.Add(d);
+            }
+            // whatever cooks one must say whose skill decides its quality (as SkillFor, all in one pass)
+            foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
+            {
+                if (r == null || r.products == null || r.workSkill != null) continue;
+                for (int i = 0; i < r.products.Count; i++)
+                    if (r.products[i] != null && meals.Contains(r.products[i].thingDef)) { r.workSkill = SkillDefOf.Cooking; break; }
+            }
+            if (meals.Count > 0) notes.Add(meals.Count + " kinds of meal have a quality");
+        }
+
         // Condiments for the side of a raw dish, when the bar has no set of its own: VE's wasabi paste, then its soy sauce.
         public static readonly string[] SideFallbacks = { "VCE_WasabiPaste", "VCE_SoySauce", "OS_SoySauce" };
         // Tea for the pot, when there is no pot of the bar's own
@@ -180,7 +210,7 @@ namespace OpenSeas
             return false;
         }
 
-        static bool InCategory(ThingDef d, string cat)
+        public static bool InCategory(ThingDef d, string cat)
         {
             if (d.thingCategories == null) return false;
             for (int i = 0; i < d.thingCategories.Count; i++) if (d.thingCategories[i] != null && d.thingCategories[i].defName == cat) return true;
