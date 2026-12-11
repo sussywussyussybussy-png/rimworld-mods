@@ -948,3 +948,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 202: the ghost light (phase 2)
 - Butchered ghost-light fennec gives a ghost-light bulb; bulb + 15 steel builds a ghost light that glows (radius 8, no power) only at night (CompPitNightGlower). Art for both.
 - Files: Source/PitStage.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGhostBulb.png, PitGhostLight.png; Design/Cesspit.md round 1315. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 203: in harmony (phase 2)
+- Two of the diva's duet partners awake near each other at dusk sing her song in harmony: reach 18 cells, listeners +6 (instead of +3), singers +5; first-time message.
+- Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1316. Compiles clean. Not tested in the game.

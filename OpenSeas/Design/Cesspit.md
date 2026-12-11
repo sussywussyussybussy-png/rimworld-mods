@@ -554,7 +554,7 @@ What it means for the build:
 - A curtain call: stay on the stage after the bow and the house calls for an encore.
 - Reviews in a drowned newspaper the next morning on the surface.
 - The diva's song calling the diva herself up the cesspit, to the beach, once a year.
-- Two divers who both sang with her singing in harmony at dusk, for more.
+- ~~Two divers who both sang with her singing in harmony at dusk, for more.~~ Done in round 1316.
 - A greasepainted colonist going down to the theatre and the understudy recognising them.
 - The understudy, applauded enough times over many dives, following a diver home.
 - A signed napkin as an item diners keep, and come back for more.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1316 (11 Dec), in harmony
+The diva's song at dusk (round 652) can now be sung in two voices: when a second colonist who sang with the diva is awake within twelve steps of the one who starts it, they take the other part ("*takes the other part*"). The song then carries eighteen steps instead of twelve, everyone who hears it gets "heard the diva's song in two voices" (+6 instead of +3), and the two singers are glad of it too (+5, "sang the diva's song in harmony"). The first time, a message (PitLog.harmonyTold).
+Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1315 (11 Dec), the ghost light
 The ghost-light fennec of the drowned theatre, butchered, gives up the bare bulb it carried about the stage at night (new item OS_PitGhostBulb, PitKeepsakes). With 15 steel it makes a ghost light (new building OS_PitGhostLight, Furniture, minifiable, Beauty 6): the bulb in a wire cage on a tall black pole, as a theatre leaves one burning on the empty stage. It needs no power and it burns only at night, from seven in the evening to five in the morning, a pale warm white, radius 8 (new CompPitNightGlower, a CompGlower lit only at night, PitStage.cs). Art for both.

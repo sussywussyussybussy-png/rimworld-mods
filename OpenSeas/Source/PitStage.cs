@@ -476,13 +476,32 @@ namespace OpenSeas
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                     if (log.duet.Contains(p.thingIDNumber) && p.Awake() && !p.Downed) { singer = p; break; }
                 if (singer == null) continue;
+                // IN HARMONY (round 1316): a second colonist who sang with the diva, awake within twelve steps of the
+                // first, takes the other part, and the song is sung as she sang it, in two voices: it carries further
+                // (eighteen steps) and is heard the better for it (+6 in place of +3); the two singers are glad too.
+                Pawn second = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (p != singer && log.duet.Contains(p.thingIDNumber) && p.Awake() && !p.Downed && p.Position.InHorDistOf(singer.Position, 12f)) { second = p; break; }
                 MoteMaker.ThrowText(singer.DrawPos, map, "*sings the diva's song*", 4f);
+                if (second != null) MoteMaker.ThrowText(second.DrawPos, map, "*takes the other part*", 4f);
+                float reach = second != null ? 18f : 12f;
                 int heard = 0;
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                 {
-                    if (p == singer || !p.Awake() || !p.Position.InHorDistOf(singer.Position, 12f)) continue;
-                    PitThoughts.Give(p, "OS_PitThought_HeardDiva");
+                    if (p == singer || p == second || !p.Awake()) continue;
+                    if (!p.Position.InHorDistOf(singer.Position, reach) && (second == null || !p.Position.InHorDistOf(second.Position, reach))) continue;
+                    PitThoughts.Give(p, second != null ? "OS_PitThought_HeardHarmony" : "OS_PitThought_HeardDiva");
                     heard++;
+                }
+                if (second != null)
+                {
+                    PitThoughts.Give(singer, "OS_PitThought_SangHarmony");
+                    PitThoughts.Give(second, "OS_PitThought_SangHarmony");
+                    if (!log.harmonyTold)
+                    {
+                        log.harmonyTold = true;
+                        Messages.Message(singer.LabelShort + " and " + second.LabelShort + " both sang with the diva once, and tonight, for the first time, they have sung her song together, each taking a part, the way she sang it at the bottom of the sea. It carries a long way.", new LookTargets(singer), MessageTypeDefOf.PositiveEvent, false);
+                    }
                 }
                 if (!log.duetTold && heard > 0)
                 {

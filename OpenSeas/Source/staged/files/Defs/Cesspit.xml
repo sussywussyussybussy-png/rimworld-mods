@@ -29690,4 +29690,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- IN HARMONY (round 1316, PitStage.Dusk) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HeardHarmony</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the diva's song in two voices</label>
+        <description>Two of them sang it tonight, the song from the bottom of the sea, each taking a part. I didn't know it was meant for two. I stood there till it was dark.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SangHarmony</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sang the diva's song in harmony</label>
+        <description>Somebody else knows her song. We sang it together tonight, the two parts, the way she sang it with each of us. It was like she was there.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
