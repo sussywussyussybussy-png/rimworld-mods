@@ -30984,4 +30984,56 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE ORCHARD OMELETTE (round 1419, PitOrchard.cs CompPitOmelette) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitOrchardOmelette</defName>
+    <label>orchard omelette</label>
+    <description>A fat golden omelette of pit eggs from the drowned egg orchard, folded over and scattered with chives, rich and faintly salt. Eat it while it is hot. Every so often the fold moves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/OrchardOmelette</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>32</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+      <li Class="OpenSeas.CompProperties_PitOmelette"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_OrchardOmelette</defName>
+    <label>cook orchard omelette</label>
+    <description>Cook an orchard omelette at the pit sushi counter from the cesspit's eggs.</description>
+    <jobString>Cooking an orchard omelette.</jobString>
+    <workAmount>600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitEggs</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_PitEggs</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitOrchardOmelette>1</OS_PitOrchardOmelette>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

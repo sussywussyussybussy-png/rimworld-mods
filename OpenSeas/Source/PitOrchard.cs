@@ -10,6 +10,10 @@
 //    76) within eight cells sees it happen and goes for the thief.
 //  - EGGS LEFT LYING HATCH (round 598). Pit eggs left on the orchard's floor at night hatch now and then, one at a
 //    time, into hatchlings (which may grow up into anything, as above). Carry them off or cook them.
+//  - THE ORCHARD OMELETTE (round 1419, CompPitOmelette). Pit eggs make an orchard omelette at the pit sushi
+//    counter (OS_PitOrchardOmelette, OS_PitMake_OrchardOmelette). Left lying about (spawned) HatchDays without being
+//    eaten, one hatches on the plate: the omelette is gone, and a hatchling climbs out of it and makes for the nearest
+//    water (spawned there, within HatchWater cells), or out of the door if there is none. A message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -18,6 +22,41 @@ using Verse;
 
 namespace OpenSeas
 {
+    public class CompPitOmelette : ThingComp
+    {
+        public const float HatchDays = 2f, HatchWater = 25f;
+        int lying;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref lying, "osOmeletteLying", 0);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (!parent.Spawned) return;
+            lying += 250;
+            if (lying < HatchDays * GenDate.TicksPerDay) return;
+            try
+            {
+                Map map = parent.Map;
+                IntVec3 at = parent.Position;
+                lying = 0;
+                if (parent.stackCount > 1) parent.SplitOff(1).Destroy(DestroyMode.Vanish); else parent.Destroy(DestroyMode.Vanish);
+                IntVec3 water;
+                bool wet = CellFinder.TryFindRandomCellNear(at, map, (int)HatchWater, delegate (IntVec3 c) { TerrainDef t = c.GetTerrain(map); return t != null && t.IsWater && c.Standable(map); }, out water);
+                Pawn h = wet ? PitMenagerie.Spawn(PitOrchard.Hatchling, map, water) : null;
+                MoteMaker.ThrowText(at.ToVector3Shifted(), map, "*crack*", 3f);
+                Messages.Message("An orchard omelette left lying about too long has hatched on its plate: a crack along the fold, and a tiny wet hatchling climbed out of it, shook itself, and " + (h != null ? "made off for the water as fast as its legs would go." : "went out of the door, and nobody saw where."), h != null ? new LookTargets(h) : new LookTargets(at, map), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the orchard omelette hatching: " + e, 81237099); }
+        }
+    }
+
+    public class CompProperties_PitOmelette : CompProperties { public CompProperties_PitOmelette() { compClass = typeof(CompPitOmelette); } }
+
     public static class PitOrchard
     {
         public const string Key = "Orchard", Hatchling = "Fish_Pit_Hatchling", Mother = "Fish_Pit_EggMother";

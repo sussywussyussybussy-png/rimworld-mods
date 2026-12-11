@@ -1386,3 +1386,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 305: put up for another season (phase 2)
 - Building_PicklingCrock: pit fish (Fish_Pit_*) are kept fresh in the brine but never pickled and do not drive the 5-day count; inspect pane lists them.
 - Files: Source/PicklingCrock.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 306: the orchard omelette (phase 2)
+- New dish OS_PitOrchardOmelette + recipe OS_PitMake_OrchardOmelette (pit eggs, pit sushi counter).
+- CompPitOmelette (PitOrchard.cs): 2 days spawned uneaten -> one hatches, a Fish_Pit_Hatchling spawned in water within 25 (or none), message.
+- Art: CesspitArt.py orchardomelette (looked at it). ErrorOnce 81237099; next free 81237100.
+- Files: Source/PitOrchard.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Dishes/OrchardOmelette.png, Design/Cesspit.md.

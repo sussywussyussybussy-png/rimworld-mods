@@ -402,7 +402,7 @@ What it means for the build:
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
 - ~~Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).~~ Done in round 1283.
 - ~~Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.~~ Done in round 1285.
-- Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
+- ~~Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.~~ Done in round 1419.
 - ~~The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.~~ Done in round 1286.
 - ~~A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.~~ Done in round 1287.
 - ~~When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).~~ Done in round 601 (the open eye).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1419 (11 Dec), the orchard omelette
+
+Pit eggs now make an orchard omelette at the pit sushi counter (OS_PitMake_OrchardOmelette, 0.4 nutrition of pit eggs, Cooking 4; OS_PitOrchardOmelette, a fine meal with quality, new art). Left lying about uneaten for two days (CompPitOmelette, counted only while it is on the ground), one hatches on the plate: the omelette is gone, a "*crack*", and a hatchling climbs out and makes for the nearest water within 25 cells (spawned there), or out of the door if there is none. A message. It rots at three days, so the hatching comes first.
+
+Files: Source/PitOrchard.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Dishes/OrchardOmelette.png.
 
 ### Round 1418 (11 Dec), put up for another season
 
