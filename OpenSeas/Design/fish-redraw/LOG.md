@@ -924,3 +924,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 196: a wall of labels (phase 2)
 - Three or more curator's labels (different people) in reach of a sushi bar: the room is an exhibit, +0.5 star instead of +0.25, and the diner +3 for a day.
 - Files: Source/PitAquarium.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1309. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 197: the curator knows them (phase 2)
+- On the upturned aquarium the curator ray recognises the last exhibit at once (within 6 cells): their old label back (new plaque), every non-hunting fish on the layer comes to look, +6 for four days, labelled for the dive.
+- Files: Source/PitAquarium.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1310. Compiles clean. Not tested in the game.

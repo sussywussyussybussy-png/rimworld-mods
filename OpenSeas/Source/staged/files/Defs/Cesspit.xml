@@ -29537,4 +29537,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- THE CURATOR KNOWS THEM (round 1310, PitAquarium.Known) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CuratorKnows</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the curator knew me</label>
+        <description>I went back down to the aquarium and the curator knew me at once. It gave me my old label back. Every fish in the place came to the glass. I did not know I had missed being looked at like that.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

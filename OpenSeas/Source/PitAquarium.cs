@@ -387,6 +387,7 @@ namespace OpenSeas
                 if (f != null && f.Spawned && !f.Dead && f.Fish != null && f.Fish.defName == Curator) { ray = f; break; }
             }
             if (ray == null) { inspecting.Clear(); return; }
+            if (Known(map, ours, mem, ray)) return;
             for (int j = 0; j < ours.Count; j++)
             {
                 Pawn p = ours[j];
@@ -413,6 +414,50 @@ namespace OpenSeas
                     LetterDefOf.PositiveEvent, new LookTargets(p));
                 return;
             }
+        }
+
+        // THE CURATOR KNOWS THEM (round 1310): the last exhibit, back down on the upturned aquarium, does not need the
+        // long look. As soon as the curator ray comes within six steps of them it knows them, and gives them back their
+        // old label (green with age, as it was), and every fish on the layer that does not hunt comes to the glass to
+        // look: the star of the collection, home. They are the labelled diver for the rest of the dive. +6 for them.
+        static bool Known(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem, FishPawn ray)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.exhibit < 0) return false;
+            Pawn p = null;
+            for (int j = 0; j < ours.Count; j++) if (ours[j].thingIDNumber == log.exhibit) { p = ours[j]; break; }
+            if (p == null || p.Downed || !p.Position.InHorDistOf(ray.Position, 6f)) return false;
+            inspecting.Clear();
+            mem.labelled = p.thingIDNumber;
+            PitThoughts.Give(p, "OS_PitThought_CuratorKnows");
+            ThingDef plaqueDef = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
+            if (plaqueDef != null)
+            {
+                Thing plaque = ThingMaker.MakeThing(plaqueDef);
+                CompCuratorLabel cl = plaque.TryGetComp<CompCuratorLabel>();
+                if (cl != null) { cl.who = p.LabelShort; cl.kind = Kind(p); cl.feeds = "what it was given, through the glass, at noon"; }
+                GenPlace.TryPlaceThing(plaque, p.Position, map, ThingPlaceMode.Near);
+            }
+            int came = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f == ray || !f.Spawned || f.Dead || f.Downed || f.Faction != null || f.InMentalState || f.Fish == null) continue;
+                if (PitCreatures.Sight(f.Fish.defName, false) > 0f) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 4, TraverseParms.For(f), c => c.Standable(map) && c != p.Position, null, out to)) continue;
+                Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                job.locomotionUrgency = LocomotionUrgency.Walk;
+                f.jobs.StartJob(job, JobCondition.InterruptForced);
+                came++;
+            }
+            Find.LetterStack.ReceiveLetter("The curator knows them",
+                "The curator ibis turned its head, saw " + p.LabelShort + ", and stopped dead. It did not need to look twice. It came straight over, as fast as it ever moves, and when it went on there was a label on " + p.LabelShort + "'s suit again, the old one, the brass gone green exactly as it was:\n\n"
+                + "    " + p.LabelShort.ToUpper() + "\n    " + Kind(p) + "\n    THE LAST EXHIBIT\n    Returned.\n\n"
+                + (came > 0 ? "All over the aquarium the fish have left whatever they were doing and are coming, " + came + " of them, to look at " + p.LabelShort + ": the star of the collection, home for a visit." : "There are no fish here to come and look, but " + p.LabelShort + " stands very still anyway, out of habit."),
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+            return true;
         }
 
         // woke up tagged in the lost property office (round 634)

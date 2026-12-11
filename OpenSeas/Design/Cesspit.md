@@ -484,10 +484,10 @@ What it means for the build:
 - ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled.~~ Done in round 1309.
 - ~~Feeding the last exhibit at noon: a colonist who brings them a meal in the doorway breaks the habit for good, and both get a good thought; the exhibit then cooks at noon instead.~~ Done in round 629.
 - The painted town behind a later painted door, as a small dry layer of its own.
-- The curator ray seeing the last exhibit on a dive: it knows them, and they get their old label back.
+- ~~The curator ray seeing the last exhibit on a dive: it knows them, and they get their old label back.~~ Done in round 1310.
 - ~~The noon meal the exhibit cooks is an "exhibit's lunch": eaten by someone at a door at noon, a small good thought.~~ Done in round 629.
 - The painted town behind a later painted door, as a small dry layer of its own.
-- The curator ray seeing the last exhibit on a dive: it knows them, and the aquarium's fish all come to the glass.
+- ~~The curator ray seeing the last exhibit on a dive: it knows them, and the aquarium's fish all come to the glass.~~ Done in round 1310.
 - ~~Ring the bell on the counter: the clerk crab comes, and a diver can report something the colony has lost (a colonist who left, an animal that ran off) and get a claim ticket; some dives later it is on the shelf.~~ Done in round 631.
 - ~~The night porter takes unclaimed things: anything left on the floor of the lost property office at night is gone in the morning, and a diver who falls asleep there wakes up tagged.~~ Done in round 632.
 - A lost thing given to its owner's grieving friend, if the owner has died: they keep it, and the grief is softer.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1310 (11 Dec), the curator knows them
+The last exhibit, taken back down to the upturned aquarium, does not need the curator's long look. As soon as the curator ray comes within six steps of them it knows them (PitAquarium.Known, before the ordinary inspection): it gives them back their old label, green with age (a new brass plaque at their feet, "what it was given, through the glass, at noon"), and every fish on the layer that does not hunt leaves what it was doing and comes to look. A letter, "The curator knows them", with the label ("THE LAST EXHIBIT. Returned."); +6 for four days; and they are the labelled diver for the rest of the dive, so the fish keep coming to them first.
+Files: Source/PitAquarium.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1309 (11 Dec), a wall of labels
 The curator's labels at the bar (round 625) now add up: with labels for three or more different people in reach of one sushi bar, the bar itself is labelled in the curator's hand, "Sushi bar, land-dwelling, still in use", and the whole room is an exhibit. The review is half a star better instead of a quarter, names the labels along the wall, and the diner is glad to have been part of it (+3 for a day, OS_PitThought_WallOfLabels). One or two labels are as before. PitAquarium.Plaque now takes the diner.
