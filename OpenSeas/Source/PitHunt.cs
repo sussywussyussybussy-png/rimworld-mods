@@ -33,6 +33,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -83,6 +84,16 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitDeepSounds.Tick(map); }     // the deep's own sounds (PitDeepSounds.cs, round 1202)
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the deep's sounds: " + e, 81224439); }
+            try { PitBait.Tick(map); }          // bait lines (PitBait.cs, round 1194)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a bait line: " + e, 81224438); }
+            try { PitDiverLamp.Tick(map); }    // the divers' lamps (PitDiverLamp.cs, round 1193)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver's lamp: " + e, 81224435); }
+            try { PitNewtHide.Tick(map); }     // a lava newt's hide keeps a diver warm (PitNewtHide.cs, round 1191)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lava newt's hide: " + e, 81224434); }
+            try { PitFlares.Tick(map); }      // flares burning down (PitFlares.cs, round 1189)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a flare: " + e, 81224431); }
             try { PitTarCroc.Tick(map); }       // taken into the tar (PitTarCroc.cs, round 1182)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tar crocodile: " + e, 81224429); }
             try { PitDuskDawn.Tick(map); }      // dusk and dawn below, the first time (PitDuskDawn.cs, round 1181)
@@ -384,6 +395,8 @@ namespace OpenSeas
                 if (sight > 0f && PitRink.Dazzled(map)) sight *= PitRink.HokeySight;              // the spinning spots after the hokey-cokey (round 865)
                 if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)
                 if (sight <= 0f) continue;
+                if (PitFlares.Keeps(f, map)) continue;
+                if (PitBait.Drawn(f, map)) continue;       // gone after a bait line (round 1194)     // a burning flare keeps the smaller hunters off (round 1189)
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];
@@ -404,10 +417,12 @@ namespace OpenSeas
                     seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench desman (round 1055)
                     seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier rattlesnake, clanking (round 1056)
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in the chimney swifts' cloud (round 1092)
+                    seen *= PitDiverLamp.Seen(d, night);                                                  // a lit lamp in the dark is seen from further (round 1193)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
+                    if (PitToothNecklace.Warded(d, f, map)) continue;       // the prowler's teeth worn on the reef (round 1192)
                     if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard swordfish (round 721)
                     if (PitLighthouse.TrueLight(d, f, map)) continue;       // the wrecker's false light (round 733)
                     if (PitLido.Guarded(d, f, map)) continue;               // the lifeguard, and the lifeguard's whistle (round 741)
@@ -450,6 +465,12 @@ namespace OpenSeas
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true))
                     {
                         turned.Add(f);
+                        try                                                         // heard (round 1200, PitHuntAudio.py)
+                        {
+                            SoundDef heard = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_HunterTurns");
+                            if (heard != null) heard.PlayOneShot(new TargetInfo(f.Position, map));
+                        }
+                        catch { }
                         try { PitWaxworks.EyesTurn(d, f, map); }            // the wax figures' glass eyes turn to look at it (round 946)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the glass eyes: " + e, 81224231); }
                         try { PitFireStation.BellGoes(d, f, map); }         // the alarm terror bird sets the bell going (round 952)

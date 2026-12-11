@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -89,6 +90,11 @@ namespace OpenSeas
 
         static void Froth(Map map, IntVec3 c)
         {
+            if (Rand.Chance(0.6f))                                                     // heard (round 1198, PitWaterAudio.py)
+            {
+                SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_ShoalSplash");
+                if (s != null) try { s.PlayOneShot(new TargetInfo(c, map)); } catch { }
+            }
             for (int i = 0; i < 4; i++)
             {
                 IntVec3 x = c + GenRadial.RadialPattern[Rand.Range(0, GenRadial.NumCellsInRadius(Spread))];

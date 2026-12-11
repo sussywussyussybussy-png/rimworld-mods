@@ -295,28 +295,28 @@ What it means for the build:
 - A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
 - ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
-- Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
+- ~~Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.~~ Covered: PitFilters gives every biome its tint and two moving motifs.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
 - ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
-- A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
-- A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
-- A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
+- ~~A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.~~ Done in round 1190.
+- ~~A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.~~ Shells done in round 1188.
+- ~~A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.~~ Done in round 1193 (a lamp carried in the pack, with a lit/dark button).
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
-- A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
+- ~~A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.~~ The lure done in round 1194 (bait line).
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
-- The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
-- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
+- ~~The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.~~ Done in round 1191 (a hide carried in the pack).
+- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, ~~a cage of a creature that can be freed and tamed~~ (the drowned menagerie's cages, round 710).
 - ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
-- A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
-- A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
+- ~~A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.~~ Done in round 1186.
+- ~~A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.~~ Done in round 1193 (a lamp carried in the pack, with a lit/dark button).
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
-- Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
+- ~~Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.~~ Done in round 1189.
 - ~~The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).~~ Done in round 1167.
 - ~~The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.~~ Done in round 1159 (it keeps; no new pickled item).
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
@@ -325,19 +325,19 @@ What it means for the build:
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
 - A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
-- The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.
-- The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".
+- ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
+- ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
 - Bank could comment on the dish when one is eaten, with a short thought from him.
 - More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
 - Eating a general pit dish could give a small thought that names the layers it came from.
-- The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.
-- A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
-- A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
+- ~~The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.~~ Stale: Fish_Pit_Tuskwhale is a frost muskrat since redesign 90.
+- ~~A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.~~ Done in round 1192.
+- ~~A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.~~ Done in round 1187 (a butchering keepsake).
 - ~~The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.~~ Done in round 1147.
 - ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
-- The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
-- The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
+- ~~The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.~~ Done in round 1187 (10 steel when butchered).
+- ~~The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).~~ Covered: its bite scalds (PitWays).
 - ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
@@ -4547,6 +4547,165 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1203 (11 Dec), the shallows' own sounds
+The cesspit's own sea (the surface map) on screen has its quiet sounds too, as often as a layer (PitDeepSounds, now
+on the surface): small waves running up the sand and drawing back (ShallowLap1-3); glass minnows jumping in the
+crystal water, bright little drops each with a faint glassy ring, as if the water were glass (ShallowPlink1/2); and
+now and then a storm gull crying far off (the gulls' own Cry1 and Cry3). OS_Pit_Shallows, never the same twice running.
+Made by Source/AudioGen/cloud/PitShallowsAudio.py.
+Files: Source/PitDeepSounds.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitShallowsAudio.py (new),
+Sounds/OpenSeas/Cesspit/ShallowLap1-3.wav, ShallowPlink1-2.wav.
+
+### Round 1202 (11 Dec), the deep's own sounds
+A layer on screen is never quite silent now: about one look in twelve (a little under once a game hour), quietly,
+on the camera, one of seven sounds of the deep (OS_Pit_Deep, never the same twice running): rock settling far off
+with a slow creak and a knock (DeepCreak1/2); something very large and far away calling once, low and bending,
+swallowed by the water with an echo (DeepGroan1/2); a stream of bubbles going past from one side to the other
+(DeepDrift1/2); the dry crackle of snapping shrimp all round (DeepCrackle1). All over a soft bed of moving water.
+Made by Source/AudioGen/cloud/PitDeepAudio.py; PitDeepSounds.Tick from PitHunt.
+Files: Source/PitDeepSounds.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224439), Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitDeepAudio.py (new), Sounds/OpenSeas/Cesspit/Deep*.wav (7).
+
+### Round 1201 (11 Dec), wonder, heard
+The good surprises of a dive are heard as well as the bad: meeting one of the rare creatures (PitRareMeet) and finding
+a landmark (PitLandmarks) play a few soft glassy notes rising, bell-like, each ringing on over a breath of shimmering
+air, gentle, a held breath rather than a fanfare (OS_Pit_Wonder, three clips in different keys; PitWonder.Play).
+Made by Source/AudioGen/cloud/PitWonderAudio.py.
+Files: Source/PitWonder.cs (new), Source/PitRareMeet.cs, Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitWonderAudio.py (new), Sounds/OpenSeas/Cesspit/Wonder1-3.wav.
+
+### Round 1200 (11 Dec), a hunter turns, heard
+When a creature of the layer turns on a diver (PitHunt, the moment it goes hunting), it is heard where it is: two
+heavy beats close together like a heart jumping, under a low swell that bends downward, a sour pair of tones grinding
+against each other an octave over a deep one, and the water moving, all muffled (OS_Pit_HunterTurns, three clips at
+different pitches; one voice, so a pack turning is one warning). Made by Source/AudioGen/cloud/PitHuntAudio.py.
+Files: Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitHuntAudio.py (new),
+Sounds/OpenSeas/Cesspit/HunterTurns1-3.wav.
+
+### Round 1199 (11 Dec), the dive heard
+Every move through the cesspit (CesspitDive.Move) is heard where the diver arrives. On a layer: the whirlpool's rush
+swirling round ear to ear and darkening as it falls away, a gulp of bubbles, then the low hum of the pressure
+(OS_Pit_DiveDown, two clips). At the crystal water: bubbles streaming up, rising, and the head breaking the surface
+with a bright splash and water running off (OS_Pit_DiveUp, two clips). One voice each, so a party is one sound.
+Made by Source/AudioGen/cloud/PitDiveAudio.py.
+Files: Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDiveAudio.py (new),
+Sounds/OpenSeas/Cesspit/DiveDown1-2.wav, DiveUp1-2.wav.
+
+### Round 1198 (11 Dec), the shallows and the clam beds heard
+The surface's sea life is heard: while a shoal boils in the crystal shallows (PitBoil.Froth, six times in ten), two
+seconds of small fish breaking the water, bright splashes and drops scattered left and right over a hiss of froth
+(OS_Pit_ShoalSplash, three clips). A giant clam worked open creaks, a slow wet stick-slip of the hinge
+(OS_Pit_ClamCreak, two clips); one that snaps shut claps, a hard dull clack (OS_Pit_ClamSnap). Made by
+Source/AudioGen/cloud/PitWaterAudio.py.
+Files: Source/PitBoil.cs, Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitWaterAudio.py (new), Sounds/OpenSeas/Cesspit/ShoalSplash1-3.wav, ClamCreak1-2.wav, ClamSnap1.wav.
+
+### Round 1197 (11 Dec), the gear heard
+Two of the divers' new tools make a sound. Striking a flare (PitFlares.Light): a striker's scrape, the catch, and a
+hissing, spitting burn under water settling to a seethe, crackles through it (OS_Pit_FlareHiss, FlareHiss1/2).
+Throwing a bait line (PitBait.Cast): the line whipping out left to right, then a dull underwater thud and a little
+cloud of bubbles where it lands (OS_Pit_BaitPlop, BaitPlop1/2). Made by Source/AudioGen/cloud/PitGearAudio.py.
+Files: Source/PitFlares.cs, Source/PitBait.cs, Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitGearAudio.py (new), Sounds/OpenSeas/Cesspit/FlareHiss1-2.wav, BaitPlop1-2.wav.
+
+### Round 1196 (11 Dec), the road rumbles
+The cesspit had only three sounds (the bells, the whale's song). Now each time the leviathan's road shakes
+(PitRoad.Shake) it is heard: a deep rumble swelling and dying over five seconds, brown noise under two slow low tones,
+heard through water, with small stones and bones rattling at its peak (OS_Pit_Rumble, two clips, Rumble1/Rumble2,
+made by Source/AudioGen/cloud/PitRumbleAudio.py), played at a diver.
+Files: Source/PitRoad.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitRumbleAudio.py (new),
+Sounds/OpenSeas/Cesspit/Rumble1.wav, Rumble2.wav.
+
+### Round 1195 (11 Dec), the bait line redrawn
+The bait line's icon (also what lies on the floor once thrown) was cramped: the meat ran off the right edge and the
+hook did not read. Redrawn (CesspitArt.baitline): the coil low on the left, the line up to a lead weight, and a big
+steel J-hook with its barb, a lump of red meat threaded on the shank.
+Files: Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBaitLine.png.
+
+### Round 1194 (11 Dec), the bait line
+A bait line (OS_PitBaitLine, two made at a butcher's table or spot from 10 raw meat and 2 steel; art PitBaitLine
+from CesspitArt.baitline: a coil, a lead weight, a hook through red meat) carried in a colonist's pack gives a
+button on a layer, "Throw a bait line": it is thrown about ten cells, as far from the hole as can be found, and lies
+there (OS_PitBait) for up to two hours. Every hunter within 18 cells of it, even one already hunting, leaves off and
+goes to it, and while it lies there no hunter within 18 turns on anyone (PitHunt). Once a hunter has been at it half
+an hour, the bait is gone ("*tug*", a message) and the hunters are free again. Kept per map, not saved.
+Files: Source/PitBait.cs (new), Source/PitHunt.cs (hook ErrorOnce 81224438, hunt check), Source/CesspitDive.cs
+(button, ErrorOnce 81224437), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitBaitLine.png.
+
+### Round 1193 (11 Dec), the diver's lamp
+A diver's lamp (OS_PitDiverLamp, made at a machining table from 20 steel and a component; art PitDiverLamp from
+CesspitArt.diverlamp, a squat brass lantern with a lit round glass) carried in a colonist's pack lights the way at
+night on a layer: a warm white light of radius 6 goes with them (OS_PitDiverLight, moved every 250 ticks). But at
+night the hunters see a diver with a lit lamp 1.4 times as far (PitHunt). A button on the colonist on a layer,
+"Lamp: lit" / "Lamp: dark", puts it out to go dark and slip by. Lamps start lit; put-out lamps are kept for the
+session only.
+Files: Source/PitDiverLamp.cs (new), Source/PitHunt.cs (hook ErrorOnce 81224435, sight), Source/CesspitDive.cs
+(button, ErrorOnce 81224436), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitDiverLamp.png.
+
+### Round 1192 (11 Dec), the prowler's teeth
+Butchered, a reef prowler gives up 2 to 4 teeth (OS_PitProwlerTooth, PitKeepsakes). Five strung on a cord at a
+crafting spot or tailoring bench make a shark tooth necklace (OS_PitToothNecklace, worn at the neck on the belt
+layer, so it goes with the bladder or tank; a little social impact). On the blazing reef, any hunter but a reef
+prowler itself does not turn on whoever wears it (PitHunt, PitToothNecklace.Warded). Art from CesspitArt
+prowlertooth / toothnecklace (shared _sharktooth: a hooked, saw-edged white tooth on a root).
+Files: Source/PitToothNecklace.cs (new), Source/PitHunt.cs, Source/PitKeepsakes.cs,
+Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitProwlerTooth.png,
+PitToothNecklace.png.
+
+### Round 1191 (11 Dec), the lava newt's hide
+Butchered, a lava newt gives up its hide (OS_PitNewtHide, PitKeepsakes; art PitNewtHide from CesspitArt.newthide:
+a folded black skin cracked with glowing orange). A colonist with one in their pack is kept warm: a cold bite
+(PitWays' Chill) does not chill them, and on a cesspit layer or the surface any hypothermia they have eases by 0.02
+every 250 ticks, with a little heat glow now and then. Struck the leviathan-event idea (PitRoad has it).
+Files: Source/PitNewtHide.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224434), Source/PitWays.cs,
+Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitNewtHide.png.
+
+### Round 1190 (11 Dec), carved where it lies
+A big creature killed on a layer (a FishPawn of body size 2.5 or more) has a button on its corpse, "Cut meat from
+it": the nearest colonist who can reach it carves a quarter of its fish away where it lies (OS_PitCarve, ten
+seconds, butchering effect), of its grade and look. The fourth cut takes the rest as a butcher would (with whatever
+it swallowed and its keepsakes, less the fish already taken), gives "carved a giant where it lay" (+3) and the
+carcass is gone. Cuts are kept per corpse, not saved. Patch on Corpse's buttons (PitCarve.Patch, from Cesspit.cs).
+Files: Source/PitCarve.cs (new, ErrorOnce 81224432-81224433), Source/Cesspit.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1189 (11 Dec), diver's flares
+A diver's flare (OS_PitFlare, art PitFlare from CesspitArt.pitflare: a red tube with a black striker cap), three
+packed at a machining table from 10 chemfuel and 4 steel (OS_PitMakeFlares). A colonist on a cesspit layer with
+one in their pack (or in hand) gets a button, "Light a flare": it burns red where they stand for an hour
+(OS_PitFlareLight, glow radius 9, warm sparks now and then). Small wild creatures (body size under 2) in its light
+that were hunting stop, start ("*startled*") and run off; for the hour, PitHunt lets no small hunter in the light
+turn on anyone. The big ones do not care. Kept per map, not saved; a flare lit before a load is put out.
+Files: Source/PitFlares.cs (new), Source/PitHunt.cs (hook and hunt check, ErrorOnce 81224431),
+Source/CesspitDive.cs (button, ErrorOnce 81224430), Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFlare.png.
+
+### Round 1188 (11 Dec), the shelled ones' shells
+Butchering the three shelled cephalopods now also gives their shell, whole (PitKeepsakes): the pearl nautilus a
+nautilus shell (OS_PitNautilusShell, 70), the amber ammonite an ammonite shell (OS_PitAmmoniteShell, 90), the
+orthocone its long straight shell (OS_PitOrthoconeShell, 160, beauty 9, a trophy). Their descriptions already said
+the shell was worth keeping; now it is. Art from CesspitArt.nautilusshell / ammoniteshell / orthoconeshell.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitNautilusShell.png, PitAmmoniteShell.png, PitOrthoconeShell.png.
+
+### Round 1187 (11 Dec), iron scales and a megalodon's teeth
+Two more butchering keepsakes in PitKeepsakes: the scaly-foot snail's iron scales come away as 10 steel, and a
+megalodon has one or two loose teeth in its mouth (new item OS_PitMegalodonTooth, value 150, beauty 6, art
+PitMegalodonTooth from CesspitArt.megtooth: a broad saw-edged grey triangle on a dark root). Struck two stale ideas
+(the tusk whale's tusk, biome weather).
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitMegalodonTooth.png.
+
+### Round 1186 (11 Dec), the keeper's fang
+A lair's keeper is now remembered by its landmark (PitLandmarks keeps its thingIDNumber, saved as osLmKeepers; older
+saves pad with -1). When its corpse lies on the layer, a keeper's fang (new item OS_PitKeeperFang, value 120,
+beauty 8, art PitKeeperFang from CesspitArt.keeperfang) is dropped by the body with a message. Once per keeper.
+Struck three stale ideas (the star whale's song, the magma wyrm's smoulder, the freeable cage).
+Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitKeeperFang.png.
 
 ### Round 1185 (11 Dec), the shell midden
 A sixth landmark kind in PitLandmarks (weight 2, any layer): 4 to 7 shell heaps (new OS_PitFeature_ShellHeap,

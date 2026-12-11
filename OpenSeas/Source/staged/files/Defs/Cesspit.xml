@@ -26209,4 +26209,695 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </statBases>
   </ThingDef>
 
+  <!-- a dead lair keeper's trophy (round 1186, PitLandmarks.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKeeperFang</defName>
+    <label>keeper's fang</label>
+    <description>A fang as long as a forearm, curved, ivory going brown at the root, from the thing that kept a lair at the bottom of the cesspit. Whoever holds it ends up telling the story again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKeeperFang</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>120</MarketValue>
+      <Mass>0.8</Mass>
+      <Beauty>8</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- a megalodon's tooth, from butchering one (round 1187, PitKeepsakes.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMegalodonTooth</defName>
+    <label>megalodon tooth</label>
+    <description>A tooth as big as a spread hand, a broad grey triangle with saw edges, from the great shark that comes to the whale fall. People find these turned to stone on beaches and wonder. This one was in a mouth last week.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMegalodonTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>150</MarketValue>
+      <Mass>0.5</Mass>
+      <Beauty>6</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the shelled ones' shells, from butchering them (round 1188, PitKeepsakes.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitNautilusShell</defName>
+    <label>nautilus shell</label>
+    <description>A pearl nautilus's shell, white with rust-brown flames, the inside all nacre. Held to the ear it does not sound like the sea. It sounds like the pearl beds at night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitNautilusShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>5</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitAmmoniteShell</defName>
+    <label>ammonite shell</label>
+    <description>An amber ammonite's coiled shell, ribbed and banded amber and brown, light and whole. Everyone else's ammonites are stone. This one was lived in until the day before yesterday.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAmmoniteShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>6</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitOrthoconeShell</defName>
+    <label>orthocone shell</label>
+    <description>The long straight shell of an orthocone, rust-red and banded, a cone as tall as a person. It wants a wall to hang on and somebody to say they caught it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOrthoconeShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>4</Mass>
+      <Beauty>9</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- flares for the dark below (round 1189, PitFlares.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFlare</defName>
+    <label>diver's flare</label>
+    <description>A red paper tube with a black striker cap, packed with something that burns under water as hot and red as a coal. Divers carry a few in their packs for the dark. The little things that hunt down there have never seen a sun, and do not like this one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFlare</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitMakeFlares</defName>
+    <label>make diver's flares</label>
+    <description>Pack three diver's flares.</description>
+    <jobString>Packing flares.</jobString>
+    <workAmount>800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Chemfuel</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitFlare>3</OS_PitFlare>
+    </products>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitFlareLight</defName>
+    <label>a burning flare</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(255,80,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- carving a big carcass where it lies (round 1190, PitCarve.cs) -->
+  <JobDef>
+    <defName>OS_PitCarve</defName>
+    <driverClass>OpenSeas.JobDriver_PitCarve</driverClass>
+    <reportString>carving TargetA where it lies.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Carved</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>carved a giant where it lay</label>
+        <description>I cut it up on the sea floor, a piece at a time, with the dark all round and the little things coming in to see. It took everything I had. There is nothing left of it now but the bones.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the lava newt's hide (round 1191, PitNewtHide.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitNewtHide</defName>
+    <label>lava newt hide</label>
+    <description>A lava newt's skin, folded square: black, soft as a glove, and cracked all over with orange that has not stopped glowing. It is warm to hold, warm as a loaf from the oven, and it does not cool.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitNewtHide</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>80</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the reef prowler's teeth, and a necklace of them (round 1192, PitToothNecklace.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitProwlerTooth</defName>
+    <label>prowler tooth</label>
+    <description>A reef prowler's tooth, white, hooked back and saw-edged, as long as a thumb. They lose them all the time and grow more. This one did not get the chance.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitProwlerTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitToothNecklace</defName>
+    <label>shark tooth necklace</label>
+    <description>Five reef prowler's teeth knotted on a dark cord, worn close under the collar. On the blazing reef the little things that bite take one look at it and go somewhere else.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitToothNecklace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>900</WorkToMake>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>0.1</Mass>
+      <Beauty>2</Beauty>
+      <Flammability>0.2</Flammability>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.03</SocialImpact>
+    </equippedStatOffsets>
+    <costList>
+      <OS_PitProwlerTooth>5</OS_PitProwlerTooth>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <recipeUsers Inherit="False">
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+      <displayPriority>625</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- the diver's lamp (round 1193, PitDiverLamp.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitDiverLamp</defName>
+    <label>diver's lamp</label>
+    <description>A squat brass lantern with a thick round glass front and a cage over it, made to burn under any weight of water. By its light the cesspit's night is only a room with the curtains drawn. Everything in the room can see it too.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDiverLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>1</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitMakeDiverLamp</defName>
+    <label>make diver's lamp</label>
+    <description>Make a diver's lamp.</description>
+    <jobString>Making a diver's lamp.</jobString>
+    <workAmount>1500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitDiverLamp>1</OS_PitDiverLamp>
+    </products>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitDiverLight</defName>
+    <label>a diver's lamp</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,236,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- the bait line (round 1194, PitBait.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBaitLine</defName>
+    <label>bait line</label>
+    <description>A steel hook through a lump of raw meat, a lead weight, and a coil of line. Thrown well out into the dark, it gives the things that hunt divers something easier to hunt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBaitLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitMakeBaitLines</defName>
+    <label>make bait lines</label>
+    <description>Make two bait lines for the cesspit.</description>
+    <jobString>Making bait lines.</jobString>
+    <workAmount>500</workAmount>
+    <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <ingredients>
+      <li>
+        <filter><categories><li>MeatRaw</li></categories></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>MeatRaw</li>
+      </categories>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitBaitLine>2</OS_PitBaitLine>
+    </products>
+    <recipeUsers>
+      <li>TableButcher</li>
+      <li>ButcherSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef>
+    <defName>OS_PitBait</defName>
+    <label>bait line, thrown</label>
+    <description>A bait line lying where it was thrown, the meat working on its hook in the current.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Ethereal</category>
+    <altitudeLayer>Item</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <tickerType>Never</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBaitLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- the leviathan's road rumbles (round 1196, PitRoad.cs; Source/AudioGen/cloud/PitRumbleAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Rumble</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Rumble1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Rumble2</clipPath></li>
+        </grains>
+        <volumeRange><min>42</min><max>50</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.05</max></pitchRange>
+        <distRange><min>40</min><max>200</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a flare struck (round 1197, PitFlares.cs; Source/AudioGen/cloud/PitGearAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_FlareHiss</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/FlareHiss1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/FlareHiss2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>36</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>15</min><max>60</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a bait line thrown (round 1197, PitBait.cs; Source/AudioGen/cloud/PitGearAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_BaitPlop</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/BaitPlop1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/BaitPlop2</clipPath></li>
+        </grains>
+        <volumeRange><min>28</min><max>34</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>12</min><max>50</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the shoal boiling in the shallows (round 1198, PitBoil.cs; Source/AudioGen/cloud/PitWaterAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_ShoalSplash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShoalSplash1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShoalSplash2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShoalSplash3</clipPath></li>
+        </grains>
+        <volumeRange><min>22</min><max>30</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>15</min><max>70</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a giant clam worked open (round 1198, PitClams.cs) -->
+  <SoundDef>
+    <defName>OS_Pit_ClamCreak</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ClamCreak1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ClamCreak2</clipPath></li>
+        </grains>
+        <volumeRange><min>26</min><max>32</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>10</min><max>40</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a giant clam snapping shut (round 1198, PitClams.cs) -->
+  <SoundDef>
+    <defName>OS_Pit_ClamSnap</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ClamSnap1</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>40</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>10</min><max>45</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- arriving on a layer (round 1199, CesspitDive.Move; Source/AudioGen/cloud/PitDiveAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_DiveDown</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveDown1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveDown2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>36</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>30</min><max>120</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- breaking the surface of the crystal water (round 1199, CesspitDive.Move) -->
+  <SoundDef>
+    <defName>OS_Pit_DiveUp</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveUp1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveUp2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>36</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>25</min><max>100</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a hunter turns on a diver (round 1200, PitHunt; Source/AudioGen/cloud/PitHuntAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_HunterTurns</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/HunterTurns1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/HunterTurns2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/HunterTurns3</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>40</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>40</min><max>160</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- wonder: a rare creature met, a landmark found (round 1201, PitWonder.cs; Source/AudioGen/cloud/PitWonderAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Wonder</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Wonder1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Wonder2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Wonder3</clipPath></li>
+        </grains>
+        <volumeRange><min>24</min><max>30</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>40</min><max>150</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the deep's own sounds, on a layer on screen (round 1202, PitDeepSounds.cs; Source/AudioGen/cloud/PitDeepAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Deep</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepCreak1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepCreak2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepGroan1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepGroan2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepDrift1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepDrift2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepCrackle1</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>22</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the crystal shallows' own sounds, on the surface map on screen (round 1203, PitDeepSounds.cs; Source/AudioGen/cloud/PitShallowsAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Shallows</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowLap1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowLap2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowLap3</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowPlink1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowPlink2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry3</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>20</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

@@ -28,6 +28,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.Noise;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -695,6 +696,12 @@ namespace OpenSeas
             try { if (Cesspit.IsSurface(was)) FleckMaker.WaterSplash(wasAt, was, 1.6f, 4f); } catch { }
             try { if (Cesspit.IsSurface(to)) FleckMaker.WaterSplash(p.DrawPos, to, 1.6f, 4f); } catch { }
             if (Cesspit.IsSurface(to)) CesspitBody.Breathe(p);
+            try                                                                      // the dive heard (round 1199, PitDiveAudio.py)
+            {
+                SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail(Cesspit.IsSurface(to) ? "OS_Pit_DiveUp" : "OS_Pit_DiveDown");
+                if (s != null) s.PlayOneShot(new TargetInfo(p.Position, to));
+            }
+            catch { }
             try { if (p.Position.Fogged(to)) FloodFillerFog.FloodUnfog(p.Position, to); } catch { }
             if (selected) try { CameraJumper.TryJump(p); } catch { }
         }
@@ -1102,6 +1109,18 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
             if (c != null) mine.Add(c);
             if (extra != null) mine.Add(extra);
+            Command fl = null;
+            try { fl = PitFlares.Button(__instance); }       // a flare in the pack (PitFlares.cs, round 1189)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the flare button: " + e, 81224430); }
+            if (fl != null) mine.Add(fl);
+            Command lamp = null;
+            try { lamp = PitDiverLamp.Button(__instance); }   // a lamp in the pack (PitDiverLamp.cs, round 1193)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp button: " + e, 81224436); }
+            if (lamp != null) mine.Add(lamp);
+            Command bait = null;
+            try { bait = PitBait.Button(__instance); }       // a bait line in the pack (PitBait.cs, round 1194)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bait button: " + e, 81224437); }
+            if (bait != null) mine.Add(bait);
             return mine;
         }
     }

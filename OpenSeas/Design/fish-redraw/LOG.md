@@ -379,3 +379,77 @@
 ## 2026-12-11, round 71: the shell midden (phase 2)
 - New landmark kind "midden": shell heaps (new feature OS_PitFeature_ShellHeap with art), shut clams to open, tide shells, sometimes a pearl
 - Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (shellheap), Textures/OpenSeas/Cesspit/Features/ShellHeap/ShellHeapA-C.png, Design/Cesspit.md
+
+## 2026-12-11, round 72: the keeper's fang (phase 2)
+- A lair keeper's death drops OS_PitKeeperFang (new trophy item with art) by its corpse; keeper ids saved in PitLandmarks
+- Struck 3 stale ideas in Design/Cesspit.md
+- Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (keeperfang), Textures/OpenSeas/Cesspit/PitKeeperFang.png, Design/Cesspit.md
+
+## 2026-12-11, round 73: iron scales and a megalodon's teeth (phase 2)
+- PitKeepsakes: scaly-foot snail gives 10 steel; megalodon gives 1-2 OS_PitMegalodonTooth (new item with art)
+- Struck 4 ideas in Design/Cesspit.md (2 done, 2 stale)
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (megtooth), Textures/OpenSeas/Cesspit/PitMegalodonTooth.png, Design/Cesspit.md
+
+## 2026-12-11, round 74: the shelled ones' shells (phase 2)
+- PitKeepsakes: pearl nautilus, amber ammonite and orthocone give their shells when butchered (3 new items with art)
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (_coil, nautilusshell, ammoniteshell, orthoconeshell), Textures/OpenSeas/Cesspit/Pit{Nautilus,Ammonite,Orthocone}Shell.png, Design/Cesspit.md
+
+## 2026-12-11, round 75: diver's flares (phase 2)
+- New item OS_PitFlare (recipe at the machining table, 3 per bill) and "Light a flare" button for a diver carrying one on a layer: red light for an hour, small hunters startled off and kept off
+- Files: Source/PitFlares.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitflare), Textures/OpenSeas/Cesspit/PitFlare.png, Design/Cesspit.md
+
+## 2026-12-11, round 76: carved where it lies (phase 2)
+- PitCarve: "Cut meat from it" button on big pit creature corpses on a layer; 4 cuts of a quarter each, the last is the full butcher and removes the carcass; new JobDef OS_PitCarve, thought OS_PitThought_Carved
+- Files: Source/PitCarve.cs (new), Source/Cesspit.cs (patch call), Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 77: the lava newt's hide (phase 2)
+- Lava newt butchered gives OS_PitNewtHide (new item with art); carried, it blocks Chill bites and eases hypothermia on pit maps
+- Files: Source/PitNewtHide.cs (new), Source/PitHunt.cs, Source/PitWays.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (newthide), Textures/OpenSeas/Cesspit/PitNewtHide.png, Design/Cesspit.md
+
+## 2026-12-11, round 78: the prowler's teeth (phase 2)
+- Reef prowler butchered gives OS_PitProwlerTooth; 5 make OS_PitToothNecklace (neck apparel); worn on the Reef biome, smaller hunters do not turn on the wearer
+- Files: Source/PitToothNecklace.cs (new), Source/PitHunt.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (_sharktooth, prowlertooth, toothnecklace), Textures/OpenSeas/Cesspit/PitProwlerTooth.png, PitToothNecklace.png, Design/Cesspit.md
+
+## 2026-12-11, round 79: the diver's lamp (phase 2)
+- New item OS_PitDiverLamp (machining recipe): carried, a light follows the diver at night on a layer; hunters see a lit diver 1.4x as far; lit/dark toggle button
+- Files: Source/PitDiverLamp.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (diverlamp), Textures/OpenSeas/Cesspit/PitDiverLamp.png, Design/Cesspit.md
+
+## 2026-12-11, round 80: the bait line (phase 2)
+- New item OS_PitBaitLine (butcher recipe) and "Throw a bait line" button: hunters within 18 go to the bait and leave divers alone until it is eaten
+- Files: Source/PitBait.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (baitline), Textures/OpenSeas/Cesspit/PitBaitLine.png, Design/Cesspit.md
+
+## 2026-12-11, round 81: the bait line redrawn (phase 2)
+- PitBaitLine.png redrawn: meat no longer clipped, a clear J-hook with barb, coil and lead weight
+- Files: Source/AudioGen/cloud/CesspitArt.py (baitline), Textures/OpenSeas/Cesspit/PitBaitLine.png, Design/Cesspit.md
+
+## 2026-12-11, round 82: the road rumbles (phase 2)
+- New sound OS_Pit_Rumble (2 generated clips) played when the leviathan's road shakes
+- Files: Source/PitRoad.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitRumbleAudio.py (new), Sounds/OpenSeas/Cesspit/Rumble1.wav, Rumble2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 83: the gear heard (phase 2)
+- New sounds OS_Pit_FlareHiss (flare struck) and OS_Pit_BaitPlop (bait line thrown), 2 generated clips each
+- Files: Source/PitFlares.cs, Source/PitBait.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitGearAudio.py (new), Sounds/OpenSeas/Cesspit/FlareHiss1-2.wav, BaitPlop1-2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 84: the shallows and the clam beds heard (phase 2)
+- New sounds OS_Pit_ShoalSplash (surface shoal boil), OS_Pit_ClamCreak and OS_Pit_ClamSnap (opening a giant clam); 6 generated clips
+- Files: Source/PitBoil.cs, Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWaterAudio.py (new), Sounds/OpenSeas/Cesspit/ShoalSplash1-3.wav, ClamCreak1-2.wav, ClamSnap1.wav, Design/Cesspit.md
+
+## 2026-12-11, round 85: the dive heard (phase 2)
+- New sounds OS_Pit_DiveDown (arriving on a layer) and OS_Pit_DiveUp (surfacing), played from CesspitDive.Move; 4 generated clips
+- Files: Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDiveAudio.py (new), Sounds/OpenSeas/Cesspit/DiveDown1-2.wav, DiveUp1-2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 86: a hunter turns, heard (phase 2)
+- New sound OS_Pit_HunterTurns (3 generated clips) played where a creature turns on a diver
+- Files: Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitHuntAudio.py (new), Sounds/OpenSeas/Cesspit/HunterTurns1-3.wav, Design/Cesspit.md
+
+## 2026-12-11, round 87: wonder, heard (phase 2)
+- New sound OS_Pit_Wonder (3 generated clips) for a rare creature met and a landmark found; PitWonder.Play helper
+- Files: Source/PitWonder.cs (new), Source/PitRareMeet.cs, Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWonderAudio.py (new), Sounds/OpenSeas/Cesspit/Wonder1-3.wav, Design/Cesspit.md
+
+## 2026-12-11, round 88: the deep's own sounds (phase 2)
+- New ambient sound OS_Pit_Deep (7 generated clips: creaks, far groans, bubble drifts, shrimp crackle) played quietly on camera now and then while a layer is viewed
+- Files: Source/PitDeepSounds.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDeepAudio.py (new), Sounds/OpenSeas/Cesspit/Deep*.wav, Design/Cesspit.md
+
+## 2026-12-11, round 89: the shallows' own sounds (phase 2)
+- New ambient sound OS_Pit_Shallows on the cesspit's surface map (5 generated clips: lapping waves, glassy minnow plinks; plus 2 existing gull cries)
+- Files: Source/PitDeepSounds.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitShallowsAudio.py (new), Sounds/OpenSeas/Cesspit/ShallowLap1-3.wav, ShallowPlink1-2.wav, Design/Cesspit.md

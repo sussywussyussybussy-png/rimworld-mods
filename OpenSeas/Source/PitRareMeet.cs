@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -92,6 +93,7 @@ namespace OpenSeas
                     met.Add(key);
                     MoteMaker.ThrowText(f.DrawPos, map, m.mote, m.colour, 3f);
                     Messages.Message(string.Format(m.message, p.LabelShort), new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                    PitWonder.Play(f.Position, map);                         // heard (round 1201)
                     PitThoughts.Give(p, m.thought);
                     break;
                 }
