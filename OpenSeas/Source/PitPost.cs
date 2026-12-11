@@ -35,6 +35,10 @@
 //    Letter rare); stuck into the colony's album (PitLog.stamps, each once) for "a new stamp for the album" (+2).
 //  - THE FULL ALBUM (round 699). The twelfth stamp in: "the stamp album is full" (+5) for everyone on the map, a
 //    letter, and the album framed (OS_PitStampFrame, minified), which near the sushi bar adds +0.15 to its review.
+//  - RETURN TO SENDER (round 1457, Trunks). The lost luggage from the drowned railway station has a name and address
+//    on its label. By day, a trunk carried to a rack of pigeonholes (or set down beside one) is handed in: the post
+//    office takes it, pays the finder's reward (TrunkReward silver), and the one who brought it is "returned lost
+//    luggage" (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -507,6 +511,59 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- return to sender (round 1457)
+        static readonly IntRange TrunkReward = new IntRange(40, 90);
+        static readonly string[] Owners = { "Mrs E. Pargeter", "Capt. H. Lowe", "Miss Dora Fennimore", "Mr A. Quayle", "the Rev. T. Sallow", "Mr & Mrs Bunce", "Prof. L. Ormerod", "Master Peter Wick" };
+        static readonly string[] Streets = { "4 Kelp Street, Undertown", "The Old Pier House, Saltings Halt", "17 Fathom Terrace, Bellwether", "Flat 2, Grey Haven Sidings", "Rose Cottage, Lowmarsh", "c/o the Harbourmaster, the Sunken Quay" };
+
+        static void Trunks(Map map, List<Thing> holes)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null) continue;
+                bool by = false;
+                for (int i = 0; i < holes.Count; i++) if (holes[i].Position.InHorDistOf(p.Position, Reach)) { by = true; break; }
+                if (!by) continue;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                for (int i = inv.Count - 1; i >= 0; i--)
+                    if (inv[i].def.defName == PitStation.TrunkDef) { Returned(inv[i], p, map); return; }
+            }
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.TrunkDef);
+            if (def == null) return;
+            List<Thing> lying = map.listerThings.ThingsOfDef(def);
+            for (int i = lying.Count - 1; i >= 0; i--)
+            {
+                Thing t = lying[i];
+                if (!t.Spawned) continue;
+                for (int k = 0; k < holes.Count; k++)
+                {
+                    if (!holes[k].Position.InHorDistOf(t.Position, Reach + 1f)) continue;
+                    Pawn near = null;
+                    float best = 99999f;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    {
+                        float d = (p.Position - t.Position).LengthHorizontalSquared;
+                        if (d < best) { best = d; near = p; }
+                    }
+                    Returned(t, near, map);
+                    return;
+                }
+            }
+        }
+
+        static void Returned(Thing trunk, Pawn by, Map map)
+        {
+            IntVec3 at = by != null ? by.Position : trunk.PositionHeld;
+            string owner = Owners[Rand.Range(0, Owners.Length)], street = Streets[Rand.Range(0, Streets.Length)];
+            if (trunk.stackCount > 1) trunk.SplitOff(1).Destroy(DestroyMode.Vanish); else trunk.Destroy(DestroyMode.Vanish);
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = TrunkReward.RandomInRange;
+            GenPlace.TryPlaceThing(silver, at, map, ThingPlaceMode.Near);
+            if (by != null) PitThoughts.Give(by, "OS_PitThought_ReturnedLuggage");
+            MoteMaker.ThrowText(at.ToVector3Shifted(), map, "*thump* *thump*", 3.5f);
+            Messages.Message((by != null ? by.LabelShort + " handed in" : "Somebody handed in") + " the lost trunk from the drowned railway station at the counter of the sea's post office. A franking paddlefish read the label, " + owner.ToUpper() + ", " + street.ToUpper() + ", stamped it twice, thump, thump, RETURN TO SENDER, and it went off on a trolley into the back. There is a finder's reward: " + silver.stackCount + " silver, in old coins, counted out under the grille.", new LookTargets(silver), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // a diver at the pigeonholes with a letter of the colony's own in their pocket posts it
         static bool Post(Pawn p, Map map, PitMapMemory mem)
         {
@@ -606,6 +663,11 @@ namespace OpenSeas
             if (holes.Count == 0) return;
             bool night = PitBiomes.NightNow();
             if (!night) Dropped(map, mem, holes);
+            if (!night)
+            {
+                try { Trunks(map, holes); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] lost luggage at the post office: " + e, 81237137); }
+            }
             FishPawn master = Postmaster(map);
             if (master != null)
             {

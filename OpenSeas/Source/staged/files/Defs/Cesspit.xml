@@ -16196,7 +16196,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostTrunk</defName>
     <label>lost luggage</label>
-    <description>A steamer trunk from a siding of the drowned railway station, brown canvas over wood with brass corners and two leather straps, and a brown paper label tied to the handle: LEFT LUGGAGE, UNCLAIMED. A tail-lamp glowworm led a diver to it. It is heavy, and something in it shifts.\n\nOpened at home, it has silver in it, and old clothes, and platform tickets, and sometimes a snow globe.</description>
+    <description>A steamer trunk from a siding of the drowned railway station, brown canvas over wood with brass corners and two leather straps, and a brown paper label tied to the handle: LEFT LUGGAGE, UNCLAIMED. A tail-lamp glowworm led a diver to it. It is heavy, and something in it shifts, and under the LEFT LUGGAGE there is a name and an address, very faded, in somebody's careful hand.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitLostTrunk</texPath>
@@ -31603,6 +31603,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>a lit path</label>
         <description>Somebody set wick-lights out along the way in the dark, little sea-flames burning on their own, one and then the next and then the next. It felt like being walked home.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- RETURN TO SENDER (round 1457, PitPost.cs Trunks) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ReturnedLuggage</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>returned lost luggage</label>
+        <description>I handed in a lost trunk at the sea's post office, with the name and address on the label, and they're sending it home. Somebody's been waiting a long time for that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

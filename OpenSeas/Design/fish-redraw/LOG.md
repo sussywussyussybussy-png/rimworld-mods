@@ -1541,3 +1541,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 343: hold the train (phase 2)
 - At the station, a whistle razorfish beside a diver in the train hour holds the train an extra hour; late divers on a platform see it or ride it. Design round 1456.
 - Files: Source/PitStation.cs, Source/PitMapMemory.cs, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 344: return to sender (phase 2)
+- A lost station trunk brought to the post office's pigeonholes by day is handed in for 40-90 silver and "returned lost luggage" (+3). Trunk description trimmed. Design round 1457.
+- Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
