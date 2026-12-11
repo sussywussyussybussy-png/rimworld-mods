@@ -52,6 +52,8 @@
 //    (PitLog.jumboPatDives) is his favourite for good (PitLog.jumboFriend), with a letter: from then, whenever he comes
 //    back and they are on the layer, he heaves himself up and plods after them wherever they go (a Goto beside them,
 //    re-aimed each look), unless he has gone home to his cage.
+//    Round 1424: a peanut thrown to him on a dive counts as much as a pat (one a dive either way), and when his
+//    favourite rests (lies down, or is down) he lies down beside them, and stays: "old jumbo lay down by me" (+3), once a dive.
 //  - THE MERMAID SEEN AGAIN (round 1423, Return). Once ever (PitLog.mermaidBack), at night, a diver carrying her
 //    scale within Reach of any cage meets her there: she takes the scale back (it is gone), and leaves her comb in its
 //    place (OS_PitMermaidComb, a beautiful thing to keep). "gave the mermaid back her scale" (+5), and a letter.
@@ -314,6 +316,7 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Jumbo");
                 MoteMaker.ThrowText(jumbo.DrawPos, map, "*leans*", 3f);
                 Messages.Message(p.LabelShort + " has patted old jumbo on his great grey neck, in the drowned menagerie, and he has leaned on " + p.LabelShort + ", very gently, the whole warm weight of him, and shut his eyes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (mem.threwPeanut.Contains(p.thingIDNumber)) continue;     // this dive already counted, for the peanut
                 try { Favourite(p); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo's favourite: " + e, 81237090); }
             }
@@ -376,7 +379,7 @@ namespace OpenSeas
             if (log.jumboPatDives[i] < PatDives) return;
             log.jumboFriend = p.thingIDNumber;
             Find.LetterStack.ReceiveLetter("Old jumbo's favourite",
-                "Old jumbo has come back to the drowned menagerie three times now that " + p.LabelShort + " has been there, and three times " + p.LabelShort + " has patted him.\n\nThis time, when they went to go, he heaved himself up off the straw with a groan like a wagon, and came after them. Slowly, but he came.\n\nWhenever he is down there again, and so are they, he will plod after " + p.LabelShort + " wherever they go, the way he must once have followed his keeper round the ring.",
+                "Old jumbo has come back to the drowned menagerie three times now that " + p.LabelShort + " has been there, and three times " + p.LabelShort + " has made a fuss of him, a pat on the neck or a peanut thrown underarm.\n\nThis time, when they went to go, he heaved himself up off the straw with a groan like a wagon, and came after them. Slowly, but he came.\n\nWhenever he is down there again, and so are they, he will plod after " + p.LabelShort + " wherever they go, the way he must once have followed his keeper round the ring.",
                 LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
@@ -387,7 +390,27 @@ namespace OpenSeas
             if (jumbo.stances != null && jumbo.stances.stunner != null && jumbo.stances.stunner.Stunned) return;   // gone home to his cage, or asleep
             Pawn friend = null;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.thingIDNumber == log.jumboFriend && !p.Dead) { friend = p; break; }
-            if (friend == null || jumbo.Position.InHorDistOf(friend.Position, PlodReach)) return;
+            if (friend == null) return;
+            bool resting = friend.Downed || friend.CurJobDef == JobDefOf.LayDown;
+            if (resting && jumbo.Position.InHorDistOf(friend.Position, PlodReach))
+            {
+                if (jumbo.CurJobDef != JobDefOf.Wait)
+                {
+                    Job lie = JobMaker.MakeJob(JobDefOf.Wait);
+                    lie.expiryInterval = 600;
+                    jumbo.jobs.StartJob(lie, JobCondition.InterruptForced);
+                    MoteMaker.ThrowText(jumbo.DrawPos, map, "*flump*", 3f);
+                }
+                PitMapMemory mem = PitMapMemory.Of(map);
+                if (mem != null && !mem.jumboLay)
+                {
+                    mem.jumboLay = true;
+                    PitThoughts.Give(friend, "OS_PitThought_JumboLay");
+                    Messages.Message("Old jumbo has lain down beside " + friend.LabelShort + " in the drowned menagerie's straw, with a groan, the whole grey length of him along their side like a wall, and shut his eyes. Nothing will come near them while he's there.", new LookTargets(friend), MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (jumbo.Position.InHorDistOf(friend.Position, PlodReach)) return;
             IntVec3 to = CellFinder.RandomClosewalkCellNear(friend.Position, map, 2);
             if (!to.IsValid || !jumbo.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
             Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
@@ -736,6 +759,11 @@ namespace OpenSeas
                 mem.threwPeanut.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Peanut");
                 MoteMaker.ThrowText(jumbo.DrawPos, map, "*catches it*", 3f);
+                if (!mem.patted.Contains(p.thingIDNumber))      // a peanut counts toward his favourite, like a pat (round 1424)
+                {
+                    try { Favourite(p); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo's favourite, by peanut: " + e, 81237106); }
+                }
                 Messages.Message(p.LabelShort + " has thrown old jumbo a peanut crab, underarm, the way the bags on the drowned menagerie's floor were sold for, and he lifted his great head and caught it, and ate it, and looked at " + p.LabelShort + " for another.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }

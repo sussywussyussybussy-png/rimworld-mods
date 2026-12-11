@@ -31140,4 +31140,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- OLD JUMBO LIES DOWN BY HIS FAVOURITE (round 1424, PitMenagerie.Plod) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_JumboLay</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>old jumbo lay down by me</label>
+        <description>I lay down in the straw for a minute, down there, and old jumbo came and lay down along my side with a groan, warm as a stove, and kept watch. I've never slept so well underwater.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

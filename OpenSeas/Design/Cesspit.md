@@ -706,7 +706,7 @@ What it means for the build:
 - ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
 - ~~A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.~~ Done in round 1421.
 - ~~Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.~~ Done in round 717.
-- Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
+- ~~Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.~~ Done in round 1424.
 - ~~A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.~~ Done in round 1422.
 - ~~The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.~~ Done in round 719.
 - ~~The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.~~ Done in round 1423.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1424 (11 Dec), old jumbo and the peanuts
+A peanut crab thrown to old jumbo now counts toward being his favourite just as a pat does (one count a dive either way, so a pat and a peanut on the same dive count once). The favourite letter now says "made a fuss of him". And when his favourite rests (lying down, or downed) with him close, he lies down beside them ("*flump*", a Wait job re-made while they rest): "old jumbo lay down by me" (+3, a day) and a message, once a dive (PitMapMemory.jumboLay).
+Files: Source/PitMenagerie.cs (Jumbo, Peanut, Plod, Favourite letter), Source/PitMapMemory.cs (jumboLay), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_JumboLay).
 
 ### Round 1423 (11 Dec), the mermaid, again
 Once ever (PitLog.mermaidBack), at night, a diver carrying the mermaid's scale within reach of any menagerie cage meets her: she is sitting on a wagon roof, waiting. She takes the scale back (it is gone, and so is its dreaming) and gives her comb instead (OS_PitMermaidComb: pink shell, a pearl, weed in the teeth; Beauty 30, worth 400). "gave the mermaid back her scale" (+5, three days), and a letter. New art: PitMermaidComb.

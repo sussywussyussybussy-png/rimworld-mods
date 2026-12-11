@@ -1409,3 +1409,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 310: the mermaid, again (phase 2)
 - Design round 1423. Once ever, a diver carrying the mermaid's scale by a menagerie cage at night meets her again: she takes the scale back and leaves her comb (Beauty 30). +5 thought and a letter.
 - Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitMermaidComb, OS_PitThought_MermaidBack), Source/AudioGen/cloud/CesspitArt.py (mermaidcomb), Textures/OpenSeas/Cesspit/PitMermaidComb.png. Compiled clean; ErrorOnce 81237105 used (next free 81237106).
+
+## 2026-12-11, round 311: old jumbo and the peanuts (phase 2)
+- Design round 1424. Peanuts thrown to old jumbo count toward his favourite like pats (once a dive). He lies down beside his favourite when they rest or are downed: +3 thought and a message, once a dive.
+- Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_JumboLay). Compiled clean; ErrorOnce 81237106 used (next free 81237107).
