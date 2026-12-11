@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitLibrary.Tick(map); }       // reading the drowned books (PitLibrary.cs, round 1165)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned library: " + e, 81224417); }
             try { PitFossils.Tick(map); }       // loose fossils from the fossil bed's slabs (PitFossils.cs, round 1164)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fossil bed: " + e, 81224416); }
             try { PitMirror.Tick(map); }        // the mirror floor's reflections (PitMirror.cs, round 1163)

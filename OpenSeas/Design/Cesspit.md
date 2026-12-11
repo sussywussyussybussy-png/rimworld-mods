@@ -404,7 +404,7 @@ What it means for the build:
 - The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.
 - A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
 - When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).
-- The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.
+- ~~The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.~~ Done in round 1165.
 - The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).
 - Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.
 - Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1165 (11 Dec), reading the drowned books
+- A diver with Intellectual 8 or more who stays by the same drowned bookshelf for about half an hour reads it ("*reading*") and learns from it (Intellectual experience); each shelf is read once
+- Once a visit to the drowned library, that reading gives the next piece of the cesspit's history ("made out, between the lines of a drowned book,"), the fourth way to learn it after the mosaics, the bookworm and the salt pillars; otherwise a quiet message
+- PitLibrary.cs, from PitHunt's 250-tick list; ErrorOnce 81224417
 
 ### Round 1164 (11 Dec), loose fossils in the fossil bed
 - A diver standing beside a fossil slab on the fossil bed may prise a loose fossil out of it ("*chip*", a message): a flake of buff stone with a ribbed ammonite coiled in it (OS_PitFossil, new art PitFossil.png; 45 silver, beauty 4, keeps forever)

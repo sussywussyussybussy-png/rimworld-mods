@@ -291,3 +291,7 @@
 - On the Fossil biome a diver beside an OS_PitFeature_Fossil slab may prise out a loose fossil (OS_PitFossil, ammonite in stone), "*chip*" and a message; one per slab, three per visit
 - New art Textures/OpenSeas/Cesspit/PitFossil.png (pitfossil() in CesspitArt.py), checked by eye
 - Files: Source/PitFossils.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224416), Source/staged/files/Defs/Cesspit.xml (OS_PitFossil), Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFossil.png, Design/Cesspit.md
+
+## 2026-12-11, round 51: reading the drowned books (phase 2)
+- On the Library biome a diver with Intellectual 8+ who stays by one bookshelf six looks reads it: Intellectual XP, and once a visit the next PitHistory piece (otherwise a message); each shelf once
+- Files: Source/PitLibrary.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224417), Source/PitHistory.cs (comment), Design/Cesspit.md (round entry, idea struck)

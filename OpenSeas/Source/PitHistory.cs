@@ -6,6 +6,8 @@
 //    the next piece;
 //  - from the salt cathedral's pillars (round 611): a diver who stands by one long enough hears its voice (PitSalt), and
 //    learns the next piece.
+//  - from the drowned library's shelves (round 1165): a diver with Intellectual 8 or more who reads one long enough
+//    (PitLibrary) makes out the next piece between the lines, once a visit.
 // A message gives the piece as it is learned. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
