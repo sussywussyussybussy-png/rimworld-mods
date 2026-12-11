@@ -641,6 +641,10 @@ namespace OpenSeas
     {
         public const int CandleFrom = 17, CandleTo = 23, Candles = 5;
         public const float CandleReach = 2.5f;
+        // a lit path (round 1453): at night, PathLights or more separate wick-lights spread out within PathReach of a
+        // colonist walking past one of them outdoors give "a lit path"
+        public const int PathFrom = 19, PathTo = 5, PathLights = 4;
+        public const float PathReach = 8f, PathBeside = 1.9f;
 
         public override void CompTickRare()
         {
@@ -650,6 +654,11 @@ namespace OpenSeas
             {
                 Map map = parent.Map;
                 int h = GenLocalDate.HourOfDay(map);
+                if (h >= PathFrom || h < PathTo)
+                {
+                    try { Path(map); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a lit path: " + e, 81237134); }
+                }
                 if (h < CandleFrom || h > CandleTo) return;
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                 {
@@ -659,6 +668,22 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a candlelit dinner: " + e, 81237120); }
+        }
+
+        void Path(Map map)
+        {
+            if (parent.Position.Roofed(map)) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.WickDef);
+            if (def == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.pather == null || !p.pather.Moving || !p.Position.InHorDistOf(parent.Position, PathBeside)) continue;
+                List<Thing> all = map.listerThings.ThingsOfDef(def);
+                int n = 0;
+                for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(p.Position, PathReach) && !all[i].Position.Roofed(map)) n++;
+                if (n < PathLights) continue;
+                PitThoughts.Give(p, "OS_PitThought_LitPath");
+            }
         }
 
         static bool AtTable(Pawn p)
