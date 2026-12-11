@@ -4548,6 +4548,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1201 (11 Dec), wonder, heard
+The good surprises of a dive are heard as well as the bad: meeting one of the rare creatures (PitRareMeet) and finding
+a landmark (PitLandmarks) play a few soft glassy notes rising, bell-like, each ringing on over a breath of shimmering
+air, gentle, a held breath rather than a fanfare (OS_Pit_Wonder, three clips in different keys; PitWonder.Play).
+Made by Source/AudioGen/cloud/PitWonderAudio.py.
+Files: Source/PitWonder.cs (new), Source/PitRareMeet.cs, Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitWonderAudio.py (new), Sounds/OpenSeas/Cesspit/Wonder1-3.wav.
+
 ### Round 1200 (11 Dec), a hunter turns, heard
 When a creature of the layer turns on a diver (PitHunt, the moment it goes hunting), it is heard where it is: two
 heavy beats close together like a heart jumping, under a low swell that bends downward, a sour pair of tones grinding

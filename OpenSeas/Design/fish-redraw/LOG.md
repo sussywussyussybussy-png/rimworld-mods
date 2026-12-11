@@ -441,3 +441,7 @@
 ## 2026-12-11, round 86: a hunter turns, heard (phase 2)
 - New sound OS_Pit_HunterTurns (3 generated clips) played where a creature turns on a diver
 - Files: Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitHuntAudio.py (new), Sounds/OpenSeas/Cesspit/HunterTurns1-3.wav, Design/Cesspit.md
+
+## 2026-12-11, round 87: wonder, heard (phase 2)
+- New sound OS_Pit_Wonder (3 generated clips) for a rare creature met and a landmark found; PitWonder.Play helper
+- Files: Source/PitWonder.cs (new), Source/PitRareMeet.cs, Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWonderAudio.py (new), Sounds/OpenSeas/Cesspit/Wonder1-3.wav, Design/Cesspit.md

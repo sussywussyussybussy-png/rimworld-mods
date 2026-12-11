@@ -26832,4 +26832,24 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- wonder: a rare creature met, a landmark found (round 1201, PitWonder.cs; Source/AudioGen/cloud/PitWonderAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Wonder</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Wonder1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Wonder2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/Wonder3</clipPath></li>
+        </grains>
+        <volumeRange><min>24</min><max>30</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>40</min><max>150</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

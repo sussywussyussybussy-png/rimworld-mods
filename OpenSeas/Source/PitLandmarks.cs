@@ -81,6 +81,7 @@ namespace OpenSeas
                     {
                         state[i] = 1;
                         Messages.Message(d.LabelShort + " has found " + Words(kinds[i]), new LookTargets(cells[i], map), MessageTypeDefOf.PositiveEvent, false);
+                        PitWonder.Play(cells[i], map);                       // heard (round 1201)
                     }
                     if (kinds[i] == "shrine" && state[i] == 1 && d.Position.InHorDistOf(cells[i], 3f) && !knelt.Contains(d.thingIDNumber))
                     {
