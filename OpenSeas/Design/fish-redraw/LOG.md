@@ -688,3 +688,7 @@
 - New Source/PitBoneMound.cs: a GameComponent counting the carcasses the sextons have swept, plus Building_PitBoneMound. From 6 swept, each drowned hall raises a mound at the heap with bone worms (from PitTidy.Tick, which now runs by day too for this). Colonists get a "Sift the bone mound" button that gives silver and sometimes a megalodon tooth. ErrorOnce ids 81224476 to 81224478.
 - Art: CesspitArt.py bonemound gives Textures/OpenSeas/Cesspit/PitBoneMound.png.
 - Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 141: the leatherback escort (phase 2)
+- New Source/PitEscort.cs. A colonist button "Swim with the leatherback" gives a FollowClose job. While a colonist is within 5 cells, the turtle gets OS_PitEscorted (Moving x0.5). After 2500 ticks beside it, the diver gets OS_PitSwamWithLeatherback (+5) once a dive. ErrorOnce ids 81224479 and 81224480.
+- Files: Source/PitEscort.cs, Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.

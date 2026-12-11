@@ -28719,4 +28719,38 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </building>
   </ThingDef>
 
+
+  <!-- the leatherback escort (round 1255, PitEscort.cs) -->
+  <HediffDef>
+    <defName>OS_PitEscorted</defName>
+    <label>escorted</label>
+    <description>Swimming slowly, so that the diver beside it can keep up.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.9, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.5</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSwamWithLeatherback</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>swam with the leatherback</label>
+        <description>I swam beside the old turtle through the jellies, so close I could have touched its back. It let me. The jellies got out of its way, and out of mine.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

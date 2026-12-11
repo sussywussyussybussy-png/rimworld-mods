@@ -1155,6 +1155,10 @@ namespace OpenSeas
             try { sift = PitBoneMound.Button(__instance); }  // sift the sextons' bone mound (PitBoneMound.cs, round 1254)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sift-the-mound button: " + e, 81224478); }
             if (sift != null) mine.Add(sift);
+            Command escort = null;
+            try { escort = PitEscort.Button(__instance); }   // swim with the leatherback (PitEscort.cs, round 1255)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the swim-with-the-leatherback button: " + e, 81224479); }
+            if (escort != null) mine.Add(escort);
             return mine;
         }
     }
