@@ -67,6 +67,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
             if (scopes.Count == 0) return;
+            try { Conjunction(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the orrery conjunction: " + e, 81237073); }
             try { Blaze(map, mem, scopes); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the floor blazing: " + e, 81237068); }
             bool blazing = Find.TickManager.TicksGame < mem.blazeUntil;
@@ -342,6 +344,33 @@ namespace OpenSeas
         public const int BlazeTicks = 2500, StudiedLooks = 2;
         static Map blazeMap;
         static int blazeEnds;
+
+        // THE CONJUNCTION (round 1390). Twice a season (the fourth and eleventh days of each quadrum), at noon, the orrery
+        // brittle stars' planets come into line, every one of them, a row of little brass worlds across the floor, and the
+        // lights under them answer: for an hour the floor is at its brightest, by day, as when it blazes (Blazing; one
+        // look to chart). Needs two or more orrery brittle stars alive on the layer. Once a dive (conjoined).
+        public const string OrreryDef = "Fish_Pit_OrreryCrab";
+
+        static void Conjunction(Map map, PitMapMemory mem)
+        {
+            if (mem.conjoined || GenLocalDate.HourOfDay(map) != 12) return;
+            int d = GenLocalDate.DayOfQuadrum(map);
+            if (d != 3 && d != 10) return;          // the 4th and 11th days (DayOfQuadrum counts from 0)
+            var orreries = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == OrreryDef) orreries.Add(f);
+            }
+            if (orreries.Count < 2) return;
+            mem.conjoined = true;
+            int now = Find.TickManager.TicksGame;
+            if (mem.blazeUntil < now + BlazeTicks) mem.blazeUntil = now + BlazeTicks;
+            blazeMap = map;
+            blazeEnds = mem.blazeUntil;
+            for (int i = 0; i < orreries.Count; i++) MoteMaker.ThrowText(orreries[i].DrawPos, map, "*in line*", 3f);
+            Messages.Message("Noon, and every orrery brittle star in the drowned observatory has stopped where it is, arms up, and turned its little brass planets until they are all in one line across the floor: a conjunction. The lights under them answer, all at once. For an hour the floor is at its brightest, by day, and a constellation can be charted at a glance.", new LookTargets(orreries[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
 
         public static bool Blazing(Map map) { return map != null && map == blazeMap && Find.TickManager.TicksGame < blazeEnds; }
 

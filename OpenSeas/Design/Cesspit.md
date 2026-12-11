@@ -598,7 +598,7 @@ What it means for the build:
 - ~~Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.~~ Done in round 677.
 - A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
 - ~~A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.~~ Done in round 1323.
-- Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.
+- ~~Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.~~ Done in round 1390.
 - ~~Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.~~ Done in round 679.
 - ~~The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.~~ Done in round 680.
 - The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1390 (11 Dec), the conjunction
+
+Twice a season, at noon on the fourth and eleventh days of each quadrum, the orrery brittle stars of the drowned observatory (two or more of them alive on the layer) stop and turn their little brass planets into one line across the floor (*in line*, a message). The lights answer: for an hour the floor is at its brightest by day, exactly as when it blazes (round 1383): the layer lit, and a constellation charted at a glance. Once a dive.
+
+Files: Source/PitStars.cs, Source/PitMapMemory.cs.
 
 ### Round 1389 (11 Dec), up like clockwork
 

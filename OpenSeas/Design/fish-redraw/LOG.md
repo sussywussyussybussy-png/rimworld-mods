@@ -1246,3 +1246,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 276: up like clockwork (phase 2)
 - PitClock.Pendulum appends to PitLog.mesmerTally (saved); at 3 a message. PitClock.Stroke (hourly from PitBottles) at 6h on home maps wakes those colonists if asleep with rest >= 0.5: OS_PitThought_Clockwork (+2). ErrorOnce 81237072.
 - Files: Source/PitClock.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 277: the conjunction (phase 2)
+- PitStars.Conjunction: 12h on quadrum days 4 and 11 (DayOfQuadrum 3/10), 2+ live Fish_Pit_OrreryCrab, once a dive (mem.conjoined saved): extends mem.blazeUntil by BlazeTicks and sets the Blazing static (light + one-look charting). ErrorOnce 81237073.
+- Files: Source/PitStars.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
