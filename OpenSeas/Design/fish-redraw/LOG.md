@@ -904,3 +904,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 191: squinting by day (phase 2)
 - With the light-eater's eyes, a colonist in bright open sun squints (OS_PitSquinting: sight -25%, -3 mood, renewed while in the sun); on a cesspit layer they get +3 "at home in the dark" (ThoughtWorker_DarkBelow).
 - Files: Source/PitGlow.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1304. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 192: the penny shark's stomach (phase 2)
+- Butchering a penny shark while the colony's wish is down the well: 1 in 3 it swallowed the colony's coin, and the wish is granted (same odds as the wishing floor).
+- Files: Source/PitWishes.cs, Source/PitKeepsakes.cs; Design/Cesspit.md round 1305. Compiles clean. Not tested in the game.

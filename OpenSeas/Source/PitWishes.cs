@@ -152,14 +152,33 @@ namespace OpenSeas
         // the colony's own coin, found on the wishing floor
         static void Grant(PitBottles pb, Pawn diver)
         {
+            string by = pb.wishBy ?? "somebody";
+            Grant(pb, diver, diver.LabelShort + " scoops up a handful of coins from the wishing floor, and one of them is the colony's own: " + by + "'s coin, with " + by + "'s wish scratched on it, \"" + KindWords[Math.Max(0, Math.Min(pb.wishKind, 3))] + ".\"\n\n", " puts it back.");
+        }
+
+        // THE PENNY SHARK'S STOMACH (round 1305): one penny shark in three butchered while the colony's wish is down the
+        // well has swallowed it on its way down to the floor. It is found among the coins, and the well's odds are the same.
+        public static void Swallowed(Pawn butcher)
+        {
+            try
+            {
+                PitBottles pb = PitBottles.Get;
+                if (pb == null || pb.wishKind < 0 || butcher == null || !Rand.Chance(1f / 3f)) return;
+                string by = pb.wishBy ?? "somebody";
+                Grant(pb, butcher, butcher.LabelShort + " has opened the penny shark's stomach, and among the coins it swallowed is one they know: " + by + "'s coin, the colony's own, with " + by + "'s wish scratched on it, \"" + KindWords[Math.Max(0, Math.Min(pb.wishKind, 3))] + ".\" It caught it on the way down.\n\n", " keeps it, for luck.");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the penny shark's stomach: " + e, 81224521); }
+        }
+
+        static void Grant(PitBottles pb, Pawn diver, string head, string ifNot)
+        {
             int kind = pb.wishKind; string by = pb.wishBy ?? "somebody";
             pb.wishKind = -1; pb.wishBy = null;
             Map home = CesspitDiving.Surface();
             if (home == null) home = Find.AnyPlayerHomeMap;
-            string head = diver.LabelShort + " scoops up a handful of coins from the wishing floor, and one of them is the colony's own: " + by + "'s coin, with " + by + "'s wish scratched on it, \"" + KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\"\n\n";
             if (home == null || Rand.Chance(0.25f))
             {
-                Find.LetterStack.ReceiveLetter("A wish, found", head + "It is only a coin. Whatever the well does with wishes, it has not done it with this one. " + diver.LabelShort + " puts it back.", LetterDefOf.NeutralEvent, new LookTargets(diver));
+                Find.LetterStack.ReceiveLetter("A wish, found", head + "It is only a coin. Whatever the well does with wishes, it has not done it with this one. " + diver.LabelShort + ifNot, LetterDefOf.NeutralEvent, new LookTargets(diver));
                 return;
             }
             string what = Come(home, kind);

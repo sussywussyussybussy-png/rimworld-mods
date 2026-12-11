@@ -453,7 +453,7 @@ What it means for the build:
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
-- The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.
+- ~~The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.~~ Done in round 1305.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
 - ~~The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.~~ Done in round 621.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1305 (11 Dec), the penny shark's stomach
+While the colony's own wish is down the well (round 619), one penny shark in three that is butchered has swallowed it on its way down to the wishing floor: among the coins in its stomach is the thrower's coin, with their wish on it. The well's odds hold (three times in four the wish comes true at home, the thrower +8; otherwise the butcher keeps it for luck), and the wish is no longer waiting on the floor. PitWishes.Swallowed, called from PitKeepsakes when a penny shark is butchered; Grant now takes its opening line.
+Files: Source/PitWishes.cs, Source/PitKeepsakes.cs.
 
 ### Round 1304 (11 Dec), squinting by day
 The light-eater's eyes cut both ways. Out under the open sky in bright daylight (ground glow 70% or more, not roofed, not on a cesspit layer), a colonist with the light-eater's eyes squints (new hediff OS_PitSquinting: sight -25%, a few seconds at a time and renewed while they stay in the sun; -3, "the sun is too much"), so they work slower up there; back down in the cesspit they are at home in the dark (+3, new ThoughtWorker_DarkBelow). The check is a new comp on OS_PitLightEaten (HediffComp_Squint, PitGlow.cs).
