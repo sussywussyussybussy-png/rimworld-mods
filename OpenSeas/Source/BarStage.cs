@@ -507,6 +507,18 @@ namespace OpenSeas
             }
         }
 
+        // "Ann on the taiko, Bo on a battered shamisen of their own"
+        public static string Lineup(List<Pawn> players)
+        {
+            var parts = new List<string>();
+            for (int i = 0; i < players.Count; i++)
+            {
+                Thing inst = players[i].CurJob == null ? null : players[i].CurJob.targetB.Thing;
+                parts.Add(players[i].LabelShort + " on " + (inst != null ? "the " + inst.LabelNoCount : "a battered shamisen of their own"));
+            }
+            return string.Join(", ", parts.ToArray());
+        }
+
         // ---- the right-click
         public static FloatMenuOption Option(Zone_MusicStage z, Pawn p)
         {
@@ -541,8 +553,7 @@ namespace OpenSeas
             if (players.Count > 0)
             {
                 float st = Standing(players);
-                sb.Append("\nPlaying now: ");
-                for (int i = 0; i < players.Count; i++) sb.Append((i > 0 ? ", " : "") + players[i].LabelShort);
+                sb.Append("\nPlaying now: " + Lineup(players));
                 sb.Append(" (" + Words(st) + " performance" + (bar != null ? ", worth up to " + Stars(st).ToString("0.##") + " stars on a diner's review" : "") + ")");
             }
             return sb.ToString();
@@ -810,9 +821,26 @@ namespace OpenSeas
             Zone_MusicStage z = Stage();
             if (z == null) return band.Count > 0 ? "Musicians waiting for a music stage: " + band.Count + "." : null;
             List<Pawn> players = MusicStage.Players(z);
-            if (players.Count == 0) return "Music stage: " + z.label + ", quiet.";
+            string off = Offstage();
+            if (players.Count == 0) return "Music stage: " + z.label + ", quiet." + off;
             float st = MusicStage.Standing(players);
-            return "Music stage: " + players.Count + " playing, " + MusicStage.Words(st) + " performance (up to +" + MusicStage.Stars(st).ToString("0.##") + " stars on a review).";
+            return "Music stage: " + MusicStage.Words(st) + " performance (up to +" + MusicStage.Stars(st).ToString("0.##") + " stars on a review): " + MusicStage.Lineup(players) + "." + off;
+        }
+
+        // band members who are not on the stage just now, and why
+        string Offstage()
+        {
+            var all = new List<Pawn>(band);
+            if (musician != null) all.Insert(0, musician);
+            var parts = new List<string>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.CurJobDef == MusicStage.PlayDef) continue;
+                string why = !p.Spawned || p.Map != Map ? "away" : p.Downed ? "down" : p.Drafted ? "drafted" : !p.Awake() ? "asleep" : p.CurJobDef == JobDefOf.Ingest ? "eating" : p.CurJobDef == JobDefOf.LayDown ? "resting" : "on the way";
+                parts.Add(p.LabelShort + " " + why);
+            }
+            return parts.Count == 0 ? "" : " Off the stage: " + string.Join(", ", parts.ToArray()) + ".";
         }
 
         // for a diner's review: the stars the stage adds, and the words for it

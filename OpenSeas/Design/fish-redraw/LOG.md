@@ -856,3 +856,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 179: the concertgoers (user request, phase 2)
 - New party kind for bars with a music stage: concertgoers expect music; stage stars x1.5 for them when it plays, -1.5 stars when it is quiet.
 - Files: Source/BarParties.cs, Source/BarStage.cs, Source/SushiBar.cs; Design/Cesspit.md round 1292. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 180: the band on the books (user request, phase 2)
+- Band musicians are paid wages as staff; the bar and stage inspect panes list who plays which instrument and who is off the stage and why.
+- Files: Source/BarMoney.cs, Source/BarStage.cs; Design/Cesspit.md round 1293. Compiles clean. Not tested in the game.
