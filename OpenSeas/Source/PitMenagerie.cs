@@ -52,6 +52,9 @@
 //    (PitLog.jumboPatDives) is his favourite for good (PitLog.jumboFriend), with a letter: from then, whenever he comes
 //    back and they are on the layer, he heaves himself up and plods after them wherever they go (a Goto beside them,
 //    re-aimed each look), unless he has gone home to his cage.
+//  - THE FEEDING BUCKET (round 1421, Feed, Bucket). An empty cage, opened, may have the keeper's feeding bucket in
+//    the straw (BucketOdds, once a game: PitLog.bucketFound; OS_PitFeedingBucket). A diver carrying it feeds the
+//    man-eater from BucketReach instead of FeedReach: it smells the bucket, and comes to it, not to them.
 //  - THE KEEPER'S LEDGER (round 1409, Ledger, Truth). The keys' cage has the keeper's ledger on the same nail
 //    (OS_PitKeeperLedger). Read at home (CompUseEffect_PitKeeperLedger) it is the menagerie's real stock list, cage by
 //    cage, in a neat brown hand: "read the keeper's ledger" (+2), and from then (PitLog.ledgerRead) every painted
@@ -518,7 +521,22 @@ namespace OpenSeas
             return sb.ToString();
         }
 
-        public const float FeedReach = 3f;
+        public const float FeedReach = 3f, BucketReach = 6f;
+        public const float BucketOdds = 0.25f;
+        public const string BucketDef = "OS_PitFeedingBucket";
+
+        // the keeper's feeding bucket, in the straw of an empty cage, once a game (round 1421)
+        static bool Bucket(Pawn p, Map map, Thing cage)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.bucketFound || !Rand.Chance(BucketOdds)) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BucketDef);
+            if (def == null) return false;
+            log.bucketFound = true;
+            GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
+            Messages.Message(p.LabelShort + " has got the padlock off a cage in the drowned menagerie, and inside there's only straw, and in the straw a galvanised pail with a red band painted round it: FEED 7. The keeper's feeding bucket. It still smells of it, after all this time; anything in here that was ever fed from it would know that smell.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
         public const int FeedAmount = 5, Full = 2500, Seven = 19;
 
         static Thing Meat(Pawn p)
@@ -543,7 +561,9 @@ namespace OpenSeas
             {
                 if (p.Downed) continue;
                 FishPawn shark = null;
-                for (int i = 0; i < sharks.Count; i++) if (!sharks[i].stances.stunner.Stunned && sharks[i].Position.InHorDistOf(p.Position, FeedReach)) { shark = sharks[i]; break; }
+                bool bucket = Carrying(p, BucketDef);
+                float reach = bucket ? BucketReach : FeedReach;
+                for (int i = 0; i < sharks.Count; i++) if (!sharks[i].stances.stunner.Stunned && sharks[i].Position.InHorDistOf(p.Position, reach)) { shark = sharks[i]; break; }
                 if (shark == null) continue;
                 Thing meat = Meat(p);
                 if (meat == null) continue;
@@ -558,7 +578,7 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_FedManEater", onTime ? 1 : 0);
                 try { Running(p, onTime); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] fed at seven, dives running: " + e, 81237083); }
-                Messages.Message("The man-eater came at " + p.LabelShort + " out of the dark of the drowned menagerie, and " + p.LabelShort + " held out the " + what + " from their pack, and it took that instead, and went off with it, slow and full" + (onTime ? ". It was seven o'clock exactly: feeding time, the way it was always fed, and it seemed to know." : ". It's fed at seven, by the board; it was hungry early."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The man-eater came at " + p.LabelShort + " out of the dark of the drowned menagerie, and " + p.LabelShort + " held out the " + what + (bucket ? " from the keeper's bucket, banging it on the side the way the keeper must have, and it smelt the bucket from way off, and came to that and not to them, and took the " + what : " from their pack, and it took that instead") + ", and went off with it, slow and full" + (onTime ? ". It was seven o'clock exactly: feeding time, the way it was always fed, and it seemed to know." : ". It's fed at seven, by the board; it was hungry early."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -741,6 +761,8 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says " + board + ", and inside, in the straw, was " + (f != null ? Find.ActiveLanguageWorker.WithIndefiniteArticle(f.LabelShort) : "something small") + ", which is not what the board said, and which came out, slowly, and looked at " + p.LabelShort + ", and swam away.", new LookTargets(f != null ? (Thing)f : p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+            try { if (Bucket(p, map, cage)) return; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's feeding bucket: " + e, 81237102); }
             Messages.Message(p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says " + board + ". Inside there's only straw, and a dent in it, as if something lay there a long time, and got out.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
     }

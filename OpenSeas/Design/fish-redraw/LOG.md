@@ -1397,3 +1397,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitKitchen.Follow (night, nobody within Meet): a diver within 14 of the pale cook for 4 looks running -> cook gone, lavish plate + sealed jar + recipe card, OS_PitThought_FollowedPaleCook +4, letter (once a dive, mem.cookFollowed).
 - ErrorOnce 81237100-101; next free 81237102.
 - Files: Source/PitKitchen.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 308: the keeper's feeding bucket (phase 2)
+- Design round 1421. An empty menagerie cage may hold the keeper's feeding bucket (25%, once a game, PitLog.bucketFound). Carrying it, a diver feeds the man-eater from 6 cells instead of 3.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitFeedingBucket), Source/AudioGen/cloud/CesspitArt.py (feedingbucket), Textures/OpenSeas/Cesspit/PitFeedingBucket.png. Compiled clean; ErrorOnce 81237102 used (next free 81237103).

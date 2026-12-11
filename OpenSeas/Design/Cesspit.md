@@ -704,7 +704,7 @@ What it means for the build:
 - The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
 - ~~A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.~~ Done in round 1409.
 - ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
-- A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.
+- ~~A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.~~ Done in round 1421.
 - Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.
 - Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
 - A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1421 (11 Dec), the keeper's feeding bucket
+An empty menagerie cage, opened, may have the keeper's feeding bucket in the straw (a 1 in 4 chance, once a game: PitLog.bucketFound): a dented galvanised pail with a red band that says FEED 7. A diver carrying it feeds the man-eater from 6 cells off instead of 3: it smells the bucket from way off and comes to that, not to them. The meat still comes from the diver's pack, and the feeding message says so. New art: PitFeedingBucket.
+Files: Source/PitMenagerie.cs (Bucket, Feed, BucketReach/BucketOdds/BucketDef), Source/PitLog.cs (bucketFound), Source/staged/files/Defs/Cesspit.xml (OS_PitFeedingBucket), Source/AudioGen/cloud/CesspitArt.py (feedingbucket), Textures/OpenSeas/Cesspit/PitFeedingBucket.png.
 
 ### Round 1420 (11 Dec), following the pale cook
 

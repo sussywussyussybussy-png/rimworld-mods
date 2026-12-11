@@ -31051,4 +31051,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE KEEPER'S FEEDING BUCKET (round 1421, PitMenagerie.Bucket, Feed) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFeedingBucket</defName>
+    <label>keeper's feeding bucket</label>
+    <description>A battered galvanised pail from the drowned menagerie, dented at the bottom, with a meat hook hung over the rim and a red band painted round it that says FEED 7. However long it soaks it never stops smelling of what it held.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFeedingBucket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

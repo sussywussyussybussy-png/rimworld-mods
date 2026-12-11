@@ -195,6 +195,7 @@ namespace OpenSeas
         public List<int> jumboPatIds = new List<int>(), jumboPatDives = new List<int>(); public int jumboFriend = -1;   // round 1410: dives each diver has patted old jumbo; whom he follows
         public bool loftDone;                                                       // round 1416: every bird in the race book is home; the racing clock came home
         public bool broomBarTold;                                                   // round 1411: the broom has swept the sushi bar on its own (a message the first time)
+        public bool bucketFound;                                                    // round 1421: the keeper's feeding bucket has turned up in an empty cage (once a game)
         public bool ledgerRead;                                                     // round 1409: the keeper's ledger has been read: the boards at home say whether they lied
         public bool paradeDone;                                                     // the drowned menagerie's last parade has gone round (PitMenagerie, round 719)                                                       // ... and the big wheel has stopped for them                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int understudyApplause, understudyCame;                              // round 1354: dives the understudy was applauded in; 1 once it came up to the beach
@@ -306,6 +307,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref fairRounds, "osPitLogFairRounds", 0);
             Scribe_Values.Look(ref paradeDone, "osPitLogParadeDone", false);
             Scribe_Values.Look(ref ledgerRead, "osPitLogLedgerRead", false);
+            Scribe_Values.Look(ref bucketFound, "osPitLogBucketFound", false);
             Scribe_Values.Look(ref broomBarTold, "osPitLogBroomBarTold", false);
             Scribe_Values.Look(ref loftDone, "osPitLogLoftDone", false);
             Scribe_Collections.Look(ref jumboPatIds, "osPitLogJumboPatIds", LookMode.Value);
