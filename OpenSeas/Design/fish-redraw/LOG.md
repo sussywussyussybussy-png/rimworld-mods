@@ -281,3 +281,8 @@
 - Moon dust floats up at a step and hangs: divers walking on OS_PitMoondust raise slow pale puffs
 - On the Hollow biome every awake diver has "the quiet of the hollow moon" (+2), renewed while they stay
 - Files: Source/PitHollow.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224414), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_HollowQuiet), Design/Cesspit.md
+
+## 2026-12-11, round 49: the mirror floor's reflections (phase 2)
+- On the Mirror biome a diver on the mirror floor may see their reflection a moment late (once a visit each; "*late*", message, "my reflection was late" -1)
+- The pale sole shows it has no reflection: first diver within 2 cells of one on the mirror floor gets "*no reflection*" and a message, once a visit
+- Files: Source/PitMirror.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224415), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_LateReflection), Design/Cesspit.md

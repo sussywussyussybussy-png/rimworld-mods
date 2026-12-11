@@ -255,7 +255,7 @@ What it means for the build:
 - Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
 - Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
-- Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.
+- Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
 - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
 - Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1163 (11 Dec), the mirror floor's reflections
+- A diver standing on the mirror floor may see their reflection a moment late: it looks up after they have looked down ("*late*", a message, "my reflection was late" -1 for a day), once a visit each
+- The pale sole, the one thing there with no reflection, shows it: the first time a diver comes within two cells of one on the mirror floor, "*no reflection*" and a message, once a visit
+- PitMirror.cs, from PitHunt's 250-tick list; thought OS_PitThought_LateReflection; ErrorOnce 81224415
 
 ### Round 1162 (11 Dec), the hollow moon's quiet
 - Moon dust floats up at a step and hangs: on any layer that has it, a diver walking on it raises a slow pale puff where they are
