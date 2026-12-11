@@ -10,6 +10,10 @@
 // sinks at once. Two to four days later a bottle with a red-sealed cork washes up: a reply, to them by name, from
 // somewhere below (the field of bells, the drowned library, the egg orchard, the open eye, if the colony has been),
 // and there is always something in it with the reply. One letter out at a time.
+// LETTERS FROM THE WELL (round 1296). The note that completes the set (every one of the old divers' notes read once)
+// is the last: whoever reads it binds the lot into a book, and it is put down beside them, packed to be placed. The
+// book stands open on a little stand: something to look at (beauty), and a quiet recreation for whoever sits by it and
+// reads (JoyGiver, as the guest book). Once a game.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -25,6 +29,7 @@ namespace OpenSeas
         public int next = -1;
         public List<int> read = new List<int>();
         public int replyAt = -1, replies;           // writing back (round 605)
+        public bool bound;                          // Letters from the Well, made (round 1296)
         public string writer, replyFor;
         public string wishBy;                       // a wish thrown down the well from the beach (PitWishes, round 619)
         public int wishKind = -1;
@@ -71,6 +76,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref replyFor, "osBottleReplyFor");
             Scribe_Values.Look(ref wishBy, "osWishBy");
             Scribe_Values.Look(ref wishKind, "osWishKind", -1);
+            Scribe_Values.Look(ref bound, "osBottleBound");
             Scribe_Collections.Look(ref fallen, "osPitFallen", LookMode.Deep);
             Scribe_Collections.Look(ref fallenAt, "osPitFallenAt", LookMode.Value);
             if (fallen == null) fallen = new List<Thing>();
@@ -199,6 +205,17 @@ namespace OpenSeas
                 else if (r < 0.8f) { ThingDef p = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"); if (p != null) { t = ThingMaker.MakeThing(p); extra = "\n\nRolled up with the note: a sea pearl."; } }
                 else { ThingDef c = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCharm"); if (c != null) { t = ThingMaker.MakeThing(c); extra = "\n\nRolled up with the note: a pressure charm, never worn."; } }
                 if (t != null) GenPlace.TryPlaceThing(t, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            }
+            if (!again && !pb.bound && pb.read.Count >= PitBottles.Notes.Length && usedBy.Spawned)      // LETTERS FROM THE WELL (round 1296)
+            {
+                ThingDef bookDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitLettersBook");
+                if (bookDef != null)
+                {
+                    pb.bound = true;
+                    Thing book = ThingMaker.MakeThing(bookDef);
+                    GenPlace.TryPlaceThing(MinifyUtility.MakeMinified(book), usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+                    extra += "\n\nWith that, the colony has read every note the old divers left. " + usedBy.LabelShort + " has gathered them up, the faded ones and the ones in a steady hand, and bound them into a book: Letters from the Well.";
+                }
             }
             ThingDef empty = DefDatabase<ThingDef>.GetNamedSilentFail(PitBottles.Empty);
             if (empty != null && usedBy.Spawned) GenPlace.TryPlaceThing(ThingMaker.MakeThing(empty), usedBy.Position, usedBy.Map, ThingPlaceMode.Near);

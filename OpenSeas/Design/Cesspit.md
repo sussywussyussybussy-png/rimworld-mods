@@ -414,7 +414,7 @@ What it means for the build:
 - ~~The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.~~ Done in round 603 (it hatches when not frozen).
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
 - ~~Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).~~ Done in round 1295.
-- The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.
+- ~~The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.~~ Done in round 1296.
 - After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.
 - A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.
 - The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1296 (11 Dec), Letters from the Well
+The bottle that completes the set (the last of the old divers' notes read for the first time) is the last: whoever reads it binds every note into a book, Letters from the Well, put down beside them packed to be placed, and the letter says so. It stands open on a little stand with a green bottle beside it (art): beauty 10, and a quiet recreation for whoever sits beside it and reads, as the guest book is. Once a game.
+Files: Source/PitBottles.cs (bound, saved), Source/staged/files/Defs/Cesspit.xml (OS_PitLettersBook, OS_ReadLettersBook job and joy giver), Source/AudioGen/cloud/CesspitArt.py (lettersbook), Textures/OpenSeas/Cesspit/PitLettersBook.png.
 
 ### Round 1295 (11 Dec), the drowned reviewer and the pitch caviar
 Caviar on the side (round 603) now knows the drowned reviewer: offered pitch caviar, they push it away untouched ("it tasted, they said, of the tar they drowned in"), the jar is not used, and the plate is half a star worse for it. The egg mother's gold roe they eat as anyone does, and it is still served first. Two stale ideas (caviar service, roe hatching) struck as done in round 603.

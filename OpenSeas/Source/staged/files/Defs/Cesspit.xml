@@ -29245,4 +29245,60 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- LETTERS FROM THE WELL (round 1296, PitBottles.cs): the bottles' notes bound into a book; given, never built.
+       Read sitting beside it, as the guest book is. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLettersBook</defName>
+    <label>Letters from the Well</label>
+    <description>Every note the old town's divers put in a bottle before they went down, gathered from the cesspit's beach and bound into one book, open on a little stand. Some are in faded ink and some in a steady hand; a few are warnings, and the last pages are only goodbyes.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLettersBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_ReadLettersBook</defName>
+    <driverClass>JobDriver_SitFacingBuilding</driverClass>
+    <reportString>reading Letters from the Well.</reportString>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Meditative</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>OS_ReadLettersBook</defName>
+    <giverClass>JoyGiver_InteractBuildingSitAdjacent</giverClass>
+    <baseChance>1.5</baseChance>
+    <thingDefs>
+      <li>OS_PitLettersBook</li>
+    </thingDefs>
+    <jobDef>OS_ReadLettersBook</jobDef>
+    <joyKind>Meditative</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
 </Defs>

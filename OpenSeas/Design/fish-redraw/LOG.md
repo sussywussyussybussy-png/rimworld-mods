@@ -868,3 +868,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 182: the drowned reviewer refuses pitch caviar (phase 2)
 - PitFeast.Caviar takes the diner: the drowned reviewer pushes pitch caviar away (-0.5, jar kept); gold roe still fine. Struck two ideas done in round 603.
 - Files: Source/PitFeast.cs, Source/SushiBar.cs; Design/Cesspit.md round 1295. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 183: Letters from the Well (phase 2)
+- Reading the last unread bottle note binds them all into a book (minified building, beauty 10, sit-and-read recreation), once a game.
+- Files: Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLettersBook.png; Design/Cesspit.md round 1296. Compiles clean. Not tested in the game.
