@@ -5242,8 +5242,11 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitLineMap</defName>
     <label>map of the drowned line</label>
-    <description>A railway map in a dark green frame from the stationmaster's office of the drowned railway station, found the day the colony spotted the last station on the line: a cream sheet with the line drawn on it in red, and the branch lines in blue and black, and every station marked with a little circle and its name in neat capitals, Lowmarsh, Saltings Halt, Fathom Junction, Undertown, Bellwether, Kelp Street, the Sunken Quay, Grey Haven Sidings, and at the end of the line a circle with no name at all.\n\nBeautiful to have on a wall, and something to look at and wonder about.</description>
+    <description>A railway map in a dark green frame from the stationmaster's office of the drowned railway station, found the day the colony spotted the last station on the line: a cream sheet with the line drawn on it in red, and the branch lines in blue and black, and every station marked with a little circle and its name in neat capitals, Lowmarsh, Saltings Halt, Fathom Junction, Undertown, Bellwether, Kelp Street, the Sunken Quay, Grey Haven Sidings, and at the end of the line a circle with no name at all.</description>
     <thingClass>Building</thingClass>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitLineMap" />
+    </comps>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitLineMap</texPath>
       <graphicClass>Graphic_Single</graphicClass>

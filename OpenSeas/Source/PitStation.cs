@@ -32,6 +32,9 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - THE END OF THE LINE (round 1436, Trips, CompPitLineMap). The map of the drowned line within the sushi bar's stock
+//    radius has diners planning trips (TripStars, a review hook). And once the ninth snow globe has come (PitLog.globesSet),
+//    the circle with no name at the end of the line has one: the colony's (the map's inspect line says so).
 //  - THE STATION CAT AT HOME (round 1435, CatHour). Hourly (from PitBottles), the station cat (PitLog.stationCatId; on
 //    an old save, the colony's cat with one of CatNames) does what station cats did. Of an evening (CoalFrom on), if
 //    there is ever-coal on its map, it goes and sits by it ("*purr*"), the way it sat by the waiting-room stove. And a
@@ -294,6 +297,27 @@ namespace OpenSeas
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
                 why += ", and a whistle razorfish from the drowned railway station in the stock whistled through its snout like a kettle coming to the boil, so that somebody always got up and made the tea";
                 return KettleStars;
+            }
+            return 0f;
+        }
+
+        public const float TripStars = 0.1f;
+
+        // from SushiBar's review: the map of the drowned line on the bar's wall (round 1436)
+        public static float Trips(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LineMapDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                PitLog log = PitLog.Get;
+                why += log != null && log.globesSet
+                    ? ", with a finger on the map of the drowned line on the wall, tracing it all the way to the last circle, the one with our name in it"
+                    : ", and spent the meal planning a trip on the map of the drowned line on the wall, Lowmarsh and back by Fathom Junction, the way people always have";
+                return TripStars;
             }
             return 0f;
         }
@@ -626,6 +650,23 @@ namespace OpenSeas
                 Messages.Message("The tail lamp has gone bright red, the way the last carriage's lamp does going away down a line in the dark: something is coming down the line.", new LookTargets(parent), MessageTypeDefOf.ThreatSmall, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tail lamp: " + e, 81237115); }
+        }
+    }
+
+    // the map of the drowned line: the circle at the end of the line gets the colony's name (round 1436)
+    public class CompProperties_PitLineMap : CompProperties
+    {
+        public CompProperties_PitLineMap() { compClass = typeof(CompPitLineMap); }
+    }
+
+    public class CompPitLineMap : ThingComp
+    {
+        public override string CompInspectStringExtra()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !log.globesSet) return "At the end of the line, a little circle with no name.";
+            string home = Faction.OfPlayer != null && !Faction.OfPlayer.Name.NullOrEmpty() ? Faction.OfPlayer.Name : "home";
+            return "At the end of the line, a little circle with a name in it now, in the same neat capitals: " + home.ToUpper() + ".";
         }
     }
 }
