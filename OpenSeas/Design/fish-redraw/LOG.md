@@ -1357,3 +1357,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - Thinnest layer (PitLoft.cs) gets its loft step 1115: PitLoft.Basket, at night a basket pika near a diver (2.5, once a dive, mem.packedBy) gives OS_PitPackedBasket (CarryingCapacity x1.3, 30000 ticks).
 - ErrorOnce 81237093; next free 81237094.
 - Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 300: the pigeon loft, the stoop (phase 2)
+- PitLoft.Stoop (night): a hunting peregrine marten within 12 of a diver in the open may teleport beside them (1/4 a look); a diver in cover (roofed or an edifice adjacent) balks it within 6 (stun 500). First-time messages per dive (mem.stoopTold/stoopCoverTold).
+- ErrorOnce 81237094; next free 81237095.
+- Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

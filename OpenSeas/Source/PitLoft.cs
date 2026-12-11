@@ -33,6 +33,11 @@
 //    (packedBy), gets their pack taken in hand: it darts in and out of it, eep, eep, shifting everything, and when it has
 //    gone the pack sits as neat as a pigeon basket packed for the train, everything in its place. For a good while they
 //    carry more (OS_PitPackedBasket, CarryingCapacity x1.3, in the hediff). ErrorOnce 81237093.
+//  - The stoop (round 1116). At night the peregrine pine marten hunts the way a peregrine does, from above: a hunting
+//    one within StoopRange of a diver out in the open (no roof, nothing built within a step) may stoop, StoopOdds a
+//    look, and is on them in a moment (moved beside them, "*STOOP!*"). A diver in cover (under a roof, or against
+//    the loft, a wall, anything standing) it cannot get at: one within BalkRange circles and sheers off (stunned
+//    BalkTicks). A message for each, the first time a dive (stoopTold, stoopCoverTold). ErrorOnce 81237094.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -55,6 +60,9 @@ namespace OpenSeas
         public const float CooReach = 2.5f, CooCarry = 8f, CooJoy = 0.1f;
         public const string BasketDef = "Fish_Pit_BasketCuttle", PackedDef = "OS_PitPackedBasket";
         public const float BasketReach = 2.5f;
+        public const string PeregrineDef = "Fish_Pit_PeregrineShark";
+        public const float StoopRange = 12f, StoopOdds = 0.25f, BalkRange = 6f;
+        public const int BalkTicks = 500;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -98,6 +106,8 @@ namespace OpenSeas
             {
                 try { Coo(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Coo: " + e, 81224372); } catch { } }
+                try { Stoop(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Stoop: " + e, 81237094); } catch { } }
                 try { Basket(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Basket: " + e, 81237093); } catch { } }
             }
@@ -223,6 +233,62 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(k.DrawPos, map, "*eep! eep!*", 4f);
                 Messages.Message("A basket pika darted into " + p.LabelShort + "'s pack in the dark of the drowned pigeon loft, eep, eep, and out again, and in again, shifting everything about, and was gone. When " + p.LabelShort + " looked, the pack was as neat as a pigeon basket packed for the train, everything in its place and room to spare. For a good while they will carry more: packed for the train.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the stoop (round 1116)
+        public static bool Cover(Pawn p)
+        {
+            Map map = p.Map;
+            if (map.roofGrid.Roofed(p.Position)) return true;
+            foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(p))
+                if (c.InBounds(map) && c.GetEdifice(map) != null) return true;
+            return false;
+        }
+
+        static void Stoop(Map map, PitMapMemory mem)
+        {
+            List<Pawn> hawks = PitLido.Alive(map, PeregrineDef);
+            if (hawks.Count == 0) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int h = 0; h < hawks.Count; h++)
+            {
+                Pawn k = hawks[h];
+                if (!k.InMentalState || k.Downed || (k.stances != null && k.stances.stunner != null && k.stances.stunner.Stunned)) continue;
+                Pawn prey = null;
+                float best = StoopRange * StoopRange;
+                for (int i = 0; i < ours.Count; i++)
+                {
+                    if (ours[i].Downed) continue;
+                    float d = (ours[i].Position - k.Position).LengthHorizontalSquared;
+                    if (d <= best) { best = d; prey = ours[i]; }
+                }
+                if (prey == null) continue;
+                if (Cover(prey))
+                {
+                    if (!prey.Position.InHorDistOf(k.Position, BalkRange) || k.stances == null || k.stances.stunner == null) continue;
+                    k.stances.stunner.StunFor(BalkTicks, null, false, false, false);
+                    MoteMaker.ThrowText(k.DrawPos, map, "*circles, sheers off*", 3f);
+                    if (!mem.stoopCoverTold)
+                    {
+                        mem.stoopCoverTold = true;
+                        Messages.Message("The peregrine pine marten came over the drowned pigeon loft looking for " + prey.LabelShort + ", and found them tucked in close where it could not drop on them, and circled once, and sheered off. In cover, it cannot stoop.", new LookTargets(prey), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    continue;
+                }
+                if (prey.Position.InHorDistOf(k.Position, 2.5f) || !Rand.Chance(StoopOdds)) continue;
+                IntVec3 at = IntVec3.Invalid;
+                foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(prey))
+                    if (c.InBounds(map) && c.Standable(map) && c.GetFirstPawn(map) == null) { at = c; break; }
+                if (!at.IsValid) continue;
+                k.Position = at;
+                k.Notify_Teleported(true, false);
+                MoteMaker.ThrowText(k.DrawPos, map, "*STOOP!*", 4f);
+                if (!mem.stoopTold)
+                {
+                    mem.stoopTold = true;
+                    Messages.Message("Something came down out of the dark over the drowned pigeon loft like a dropped stone, and it is the peregrine pine marten, and it is on " + prey.LabelShort + ". It hunts the way the falcons that took the racing birds hunted: from above, at whoever is out in the open. Under a roof, or tucked in close against the loft or a wall, it cannot stoop.", new LookTargets(prey), MessageTypeDefOf.ThreatSmall, false);
+                }
             }
         }
 

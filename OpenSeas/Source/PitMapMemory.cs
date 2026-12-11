@@ -104,6 +104,7 @@ namespace OpenSeas
         public Dictionary<int, int> unlocking = new Dictionary<int, int>(); // the drowned menagerie (round 710): diver -> looks at a cage's lock
         public List<int> opened = new List<int>();                          // cages opened this dive
         public bool toldMenagerie, toldJumbo;
+        public bool stoopTold, stoopCoverTold;                  // round 1116: the peregrine marten has stooped on a diver / been balked by cover, this dive
         public Dictionary<int, int> patting = new Dictionary<int, int>();  // round 712: diver -> looks beside old jumbo
         public List<int> patted = new List<int>();
         public List<int> grabbedBar = new List<int>();                       // round 714: divers who have grabbed a bars eel by mistake this dive
@@ -771,6 +772,8 @@ namespace OpenSeas
             if (opened == null) opened = new List<int>();
             Scribe_Values.Look(ref toldMenagerie, "osToldMenagerie", false);
             Scribe_Values.Look(ref toldJumbo, "osToldJumbo", false);
+            Scribe_Values.Look(ref stoopTold, "osStoopTold", false);
+            Scribe_Values.Look(ref stoopCoverTold, "osStoopCoverTold", false);
             Scribe_Collections.Look(ref patting, "osPatting", LookMode.Value, LookMode.Value);
             if (patting == null) patting = new Dictionary<int, int>();
             Scribe_Collections.Look(ref patted, "osPatted", LookMode.Value);
