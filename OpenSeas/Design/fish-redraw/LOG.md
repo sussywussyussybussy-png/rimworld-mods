@@ -429,3 +429,7 @@
 ## 2026-12-11, round 83: the gear heard (phase 2)
 - New sounds OS_Pit_FlareHiss (flare struck) and OS_Pit_BaitPlop (bait line thrown), 2 generated clips each
 - Files: Source/PitFlares.cs, Source/PitBait.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitGearAudio.py (new), Sounds/OpenSeas/Cesspit/FlareHiss1-2.wav, BaitPlop1-2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 84: the shallows and the clam beds heard (phase 2)
+- New sounds OS_Pit_ShoalSplash (surface shoal boil), OS_Pit_ClamCreak and OS_Pit_ClamSnap (opening a giant clam); 6 generated clips
+- Files: Source/PitBoil.cs, Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWaterAudio.py (new), Sounds/OpenSeas/Cesspit/ShoalSplash1-3.wav, ClamCreak1-2.wav, ClamSnap1.wav, Design/Cesspit.md

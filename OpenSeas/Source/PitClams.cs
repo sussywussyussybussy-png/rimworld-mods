@@ -10,6 +10,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -64,6 +65,8 @@ namespace OpenSeas
             opened = true;
             Map map = by.Map;
             float r = Rand.Value;
+            SoundDef heard = DefDatabase<SoundDef>.GetNamedSilentFail(r < 1f / 12f ? "OS_Pit_ClamSnap" : "OS_Pit_ClamCreak");     // round 1198, PitWaterAudio.py
+            if (heard != null) try { heard.PlayOneShot(new TargetInfo(parent.Position, map)); } catch { }
             if (r < 1f / 12f)
             {
                 MoteMaker.ThrowText(parent.DrawPos, map, "*snap*", new Color(0.95f, 0.75f, 0.7f), 3f);

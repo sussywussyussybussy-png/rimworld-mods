@@ -26718,4 +26718,60 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- the shoal boiling in the shallows (round 1198, PitBoil.cs; Source/AudioGen/cloud/PitWaterAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_ShoalSplash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShoalSplash1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShoalSplash2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShoalSplash3</clipPath></li>
+        </grains>
+        <volumeRange><min>22</min><max>30</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>15</min><max>70</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a giant clam worked open (round 1198, PitClams.cs) -->
+  <SoundDef>
+    <defName>OS_Pit_ClamCreak</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ClamCreak1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ClamCreak2</clipPath></li>
+        </grains>
+        <volumeRange><min>26</min><max>32</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>10</min><max>40</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a giant clam snapping shut (round 1198, PitClams.cs) -->
+  <SoundDef>
+    <defName>OS_Pit_ClamSnap</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ClamSnap1</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>40</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>10</min><max>45</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

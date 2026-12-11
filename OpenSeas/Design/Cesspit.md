@@ -4548,6 +4548,15 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1198 (11 Dec), the shallows and the clam beds heard
+The surface's sea life is heard: while a shoal boils in the crystal shallows (PitBoil.Froth, six times in ten), two
+seconds of small fish breaking the water, bright splashes and drops scattered left and right over a hiss of froth
+(OS_Pit_ShoalSplash, three clips). A giant clam worked open creaks, a slow wet stick-slip of the hinge
+(OS_Pit_ClamCreak, two clips); one that snaps shut claps, a hard dull clack (OS_Pit_ClamSnap). Made by
+Source/AudioGen/cloud/PitWaterAudio.py.
+Files: Source/PitBoil.cs, Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitWaterAudio.py (new), Sounds/OpenSeas/Cesspit/ShoalSplash1-3.wav, ClamCreak1-2.wav, ClamSnap1.wav.
+
 ### Round 1197 (11 Dec), the gear heard
 Two of the divers' new tools make a sound. Striking a flare (PitFlares.Light): a striker's scrape, the catch, and a
 hissing, spitting burn under water settling to a seethe, crackles through it (OS_Pit_FlareHiss, FlareHiss1/2).
