@@ -28657,4 +28657,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- the stone carp as a statue (round 1253, PitStoneCarp.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStoneCarpStatue</defName>
+    <label>stone carp</label>
+    <description>A carp carved in grey stone, leaping off a little plinth, every scale cut by someone very patient a very long time ago. It once left its plinth and swam the drowned hall. Up here, in the air, it seems content to be a statue again, though now and then a diner swears its eye has moved.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStoneCarpStatue</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>50</Beauty>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+  </ThingDef>
+
 </Defs>

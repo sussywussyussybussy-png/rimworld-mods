@@ -386,7 +386,7 @@ What it means for the build:
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
 - ~~Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.~~ Done in round 1250.
 - ~~Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.~~ Done in round 1251.
-- A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.
+- ~~A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.~~ Done in round 1253.
 - ~~Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.~~ Done in round 1174.
 - The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1253 (11 Dec), the stone carp as a statue
+A colonist right beside the stone carp while it stands still (and so is a statue) has "Lift the stone carp": it comes off the floor as it is, a minified statue (OS_PitStoneCarpStatue: a carp leaping off a plinth, beauty 50, 1400 silver, 45 kg), to be carried up or sent up the line. But it is only being a statue: left lying on any layer with no colonist beside it, now and then (4% a check) it has had enough and swims off again as a stone carp. On the surface it stays still for good.
+Files: Source/PitStoneCarp.cs (new), Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (stonecarpstatue), Textures/OpenSeas/Cesspit/PitStoneCarpStatue.png.
 
 ### Round 1252 (11 Dec), teammates cut each other free
 A colonist standing right beside a diver with a pitch lamprey fastened on has a button, "Cut the lamprey off <name>" (PitLamprey.CutButton, among the colonist's cesspit buttons): no medicine, no doctor, a "*snip*", and the lamprey drops dead beside them as a fish, as when it is tended. Tending still works too; both go through PitLamprey.Cut.

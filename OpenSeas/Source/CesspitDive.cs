@@ -1147,6 +1147,10 @@ namespace OpenSeas
             try { cut = PitLamprey.CutButton(__instance); }  // cut a teammate's lamprey off (PitLamprey.cs, round 1252)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cut-the-lamprey-off button: " + e, 81224472); }
             if (cut != null) mine.Add(cut);
+            Command lift = null;
+            try { lift = PitStoneCarp.Button(__instance); }  // lift the stone carp while it is a statue (PitStoneCarp.cs, round 1253)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift-the-stone-carp button: " + e, 81224474); }
+            if (lift != null) mine.Add(lift);
             return mine;
         }
     }

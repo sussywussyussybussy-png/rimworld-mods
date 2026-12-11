@@ -678,3 +678,8 @@
 ## 2026-12-11, round 138: teammates cut each other's lampreys off (phase 2)
 - PitLamprey gained Cut(p, by) (shared with tending) and CutButton(p): a colonist adjacent to a diver with OS_PitLamprey gets "Cut the lamprey off <name>". It is added in CesspitDive's colonist buttons (ErrorOnce 81224472).
 - Files: Source/PitLamprey.cs, Source/CesspitDive.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 139: the stone carp as a statue (phase 2)
+- New Source/PitStoneCarp.cs. A colonist adjacent to a still stone carp gets a "Lift the stone carp" button (CesspitDive buttons), which gives a minified OS_PitStoneCarpStatue. Left alone on a layer, it may wake back into a carp (from PitHunt). ErrorOnce ids 81224473 to 81224475.
+- Art: CesspitArt.py stonecarpstatue gives Textures/OpenSeas/Cesspit/PitStoneCarpStatue.png.
+- Compiles clean and the XML parses. Not tested in the game.
