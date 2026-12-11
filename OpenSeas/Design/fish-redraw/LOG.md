@@ -1489,3 +1489,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 330: in our hand (phase 2)
 - Design round 1443. After the lighthouse keeper is relieved, new log entries are written in a colonist's hand (the assistant keeper if any) with colony remarks, and the message names whose hand.
 - Files: Source/PitLighthouse.cs. Compiled clean.
+
+## 2026-12-11, round 331: the seafront and a folding deckchair (phase 2)
+- Four or more deckchairs together make a seafront (+5 sit thought); 1% a look a deckchair folds up on its sitter (*CLACK*, -1, a little joy, chair fine). Design round 1444.
+- Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.

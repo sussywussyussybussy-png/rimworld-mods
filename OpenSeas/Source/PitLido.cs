@@ -18,6 +18,10 @@
 //  - DECKCHAIRS (round 742). A deckchair plaice, butchered, now and then (ChairOdds) leaves a folded deckchair
 //    (OS_PitDeckchair, minified, PitKeepsakes): striped canvas on a wooden frame, a comfortable seat at home; a colonist
 //    sitting in it (on its cell, awake) is "a sit in a deckchair" (+3) (Building_PitDeckchair).
+//    Round 1444: SeafrontCount or more deckchairs within SeafrontReach of each other are a seafront, and sitting in one
+//    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
+//    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
+//    is fine.
 //  - CLOSING TIME (round 743). The lido is open from OpenHour to CloseHour. At CloseHour, once a dive (lidoClosed),
 //    the closing bell rings: a message, and a drain snakehead comes up out of the deep end of a pool (spawned there). The
 //    lifeguard keeps the pools only while the lido is open (Open): after closing, anyone still in is on their own.
@@ -456,6 +460,18 @@ namespace OpenSeas
     // A deckchair from the drowned lido (round 742): whoever sits in it has a little seaside.
     public class Building_PitDeckchair : Building
     {
+        public const int SeafrontCount = 4;
+        public const float SeafrontReach = 3.5f, FoldOdds = 0.01f;
+
+        // four or more deckchairs together make a seafront (round 1444)
+        bool Seafront()
+        {
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            int n = 0;
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(Position, SeafrontReach)) n++;
+            return n >= SeafrontCount;
+        }
+
         public override void TickRare()
         {
             base.TickRare();
@@ -464,8 +480,17 @@ namespace OpenSeas
                 if (!Spawned) return;
                 Pawn p = Position.GetFirstPawn(Map);
                 if (p == null || !p.IsColonist || !p.Awake() || p.pather == null || p.pather.Moving) return;
-                PitThoughts.Give(p, "OS_PitThought_Deckchair");
-                if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, "*aaah*", 2f);
+                if (Rand.Chance(FoldOdds))
+                {
+                    PitThoughts.Give(p, "OS_PitThought_DeckchairFolded");
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.05f, JoyKindDefOf.Social);
+                    if (p.jobs != null) p.jobs.StopAll();
+                    MoteMaker.ThrowText(DrawPos, Map, "*CLACK*", 3.5f);
+                    return;
+                }
+                bool front = Seafront();
+                PitThoughts.Give(p, front ? "OS_PitThought_Seafront" : "OS_PitThought_Deckchair");
+                if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, front ? "*sea air*" : "*aaah*", 2f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a deckchair: " + e, 81224127); }
         }
