@@ -363,7 +363,7 @@ What it means for the build:
 - ~~Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.~~ Done in round 1242 (the squid already carried their lights).
 - ~~A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.~~ Done in round 1243 (the float lamp).
 - ~~A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.~~ Done in round 1273.
-- A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
+- ~~A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.~~ Done in round 1274.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
 - ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
 - ~~A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.~~ Done in round 1268.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1274 (11 Dec), baited away
+A diver can draw the scavengers off a big carcass they want to butcher: a raw fish (or a smaller creature's carcass) left five to twenty cells from it is what the scavengers go for instead (the nearest such one). Each scavenger at the bait eats one fish of the stack every time they are called (2000 ticks), so a bigger stack holds them longer; once it is gone they come back to the carcass. A message the first time, and a carcass they were baited off is not picked to bones while the bait lasts. Not tested in the game.
+Files: Source/PitHunt.cs (Bait, Baited, in Scavenge).
 
 ### Round 1273 (11 Dec), a whale fall in small
 A big carcass the scavengers came to (PitHunt.Scavenge) and that is left lying is picked to the bones: about two thirds of a day after death (or once dried out) the carcass is gone and its bones lie where it was (OS_PitSmallFall, "bones of a <creature>"), with two bone worms already on them and one more each day, up to five near the bones. They stay for the rest of the dive. A carcass butchered or carried off first leaves nothing. ErrorOnce 81224493. Not tested in the game.

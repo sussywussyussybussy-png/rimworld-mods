@@ -780,3 +780,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 160: a whale fall in small (phase 2)
 - A big carcass scavengers came to and left lying turns into picked bones (OS_PitSmallFall) after ~40000 ticks or once dried out, with 2 bone worms, one more a day up to 5.
 - Files: Source/PitSmallFall.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSmallFall.png; Design/Cesspit.md round 1273 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 161: baiting scavengers away (phase 2)
+- PitHunt.Scavenge: a raw fish or smaller fish carcass 5-20 cells from a big carcass draws the scavengers instead; each scavenger at it eats one per call (2000 ticks); then they return. Message once.
+- Files: Source/PitHunt.cs; Design/Cesspit.md round 1274 (idea struck). Compiles clean. Not tested in the game.

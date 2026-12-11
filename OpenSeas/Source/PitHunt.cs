@@ -681,20 +681,28 @@ namespace OpenSeas
                 if (big == null || c.InnerPawn.BodySize > big.InnerPawn.BodySize) big = c;
             }
             if (big == null) return;
-            int came = 0;
+            Thing bait = Bait(big);          // BAITED AWAY (round 1274): a smaller fish left out nearby draws them off it
+            IntVec3 goal = bait != null ? bait.Position : big.Position;
+            int came = 0, eating = 0;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
                 if (!Wild(f) || f.Fish == null || Array.IndexOf(Scavengers, f.Fish.defName) < 0) continue;
-                if (!f.Position.InHorDistOf(big.Position, ScavengeRange) || f.Position.InHorDistOf(big.Position, 3f)) continue;
-                if (f.CurJob != null && f.CurJob.def == JobDefOf.Goto) continue;
+                if (bait != null && f.Position.InHorDistOf(goal, 2.5f)) { eating++; continue; }
+                if (!f.Position.InHorDistOf(goal, ScavengeRange) || (bait == null && f.Position.InHorDistOf(big.Position, 3f))) continue;
+                if (f.CurJob != null && f.CurJob.def == JobDefOf.Goto && f.CurJob.targetA.Cell.InHorDistOf(goal, 3f)) continue;
                 IntVec3 to;
-                if (!CellFinder.TryFindRandomReachableNearbyCell(big.Position, map, 2, TraverseParms.For(f), null, null, out to)) continue;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(goal, map, bait != null ? 1 : 2, TraverseParms.For(f), null, null, out to)) continue;
                 Job j = JobMaker.MakeJob(JobDefOf.Goto, to);
                 j.locomotionUrgency = LocomotionUrgency.Jog;
                 f.jobs.StartJob(j, JobCondition.InterruptForced);
                 came++;
+            }
+            if (bait != null)
+            {
+                Baited(big, bait, came, eating);
+                return;
             }
             if (came > 0) PitSmallFall.Watch(big);        // a whale fall in small, if it is left lying (round 1273)
             if (came == 0 || told.Contains(big.thingIDNumber)) return;
@@ -707,6 +715,48 @@ namespace OpenSeas
                         new LookTargets(big), MessageTypeDefOf.NeutralEvent, false);
                     break;
                 }
+        }
+
+        // BAITED AWAY (round 1274). A smaller fish left out between BaitNear and BaitFar cells from the carcass (a raw
+        // fish, or a smaller creature's carcass) is what the scavengers go for instead, so a diver can butcher
+        // the big one in peace. Each scavenger at the bait eats one of the stack each time they are called (every 2000
+        // ticks): a bigger stack holds them longer. Gone, they come back to the carcass.
+        public const float BaitNear = 5f, BaitFar = 20f;
+        readonly HashSet<int> baitTold = new HashSet<int>();
+
+        Thing Bait(Corpse big)
+        {
+            List<Thing> food = map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree);
+            Thing best = null;
+            float bestD = float.MaxValue;
+            for (int i = 0; i < food.Count; i++)
+            {
+                Thing t = food[i];
+                if (t == null || t == big || !t.Spawned || t.ParentHolder is Pawn_CarryTracker) continue;
+                float dist = t.Position.DistanceTo(big.Position);
+                if (dist < BaitNear || dist > BaitFar || dist >= bestD) continue;
+                Corpse c = t as Corpse;
+                bool fish = c != null ? c.InnerPawn is FishPawn && c.InnerPawn.BodySize < big.InnerPawn.BodySize
+                    : FishTiers.Of(t.def) >= 0;
+                if (!fish) continue;
+                best = t; bestD = dist;
+            }
+            return best;
+        }
+
+        void Baited(Corpse big, Thing bait, int came, int eating)
+        {
+            if (eating > 0)
+            {
+                if (bait is Corpse || bait.stackCount <= eating) bait.Destroy();
+                else bait.SplitOff(eating).Destroy();
+            }
+            if ((came == 0 && eating == 0) || baitTold.Contains(big.thingIDNumber)) return;
+            baitTold.Add(big.thingIDNumber);
+            told.Add(big.thingIDNumber);
+            if (map.mapPawns.FreeColonistsSpawnedCount > 0)
+                Messages.Message("The scavengers have turned from the " + big.InnerPawn.LabelNoCount + "'s carcass to the " + bait.LabelNoCount + " left out for them. It will not hold them for long.",
+                    new LookTargets(bait), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- escorts (round 575)
