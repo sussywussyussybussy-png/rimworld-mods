@@ -33,10 +33,9 @@ namespace OpenSeas
         void Draw(int depth)
         {
             CesspitDive d = CesspitDive.Get;
-            PitBiome b = PitBiomes.Of(depth);
             var lines = new List<string>();
             var colours = new List<Color>();
-            lines.Add(CesspitLayers.Label(depth).CapitalizeFirst() + (b == null ? "" : ": " + b.name));
+            lines.Add(CesspitLayers.Label(depth).CapitalizeFirst() + (depth > CesspitLayers.Unbottom ? ", " + (depth - CesspitLayers.Unbottom) + " below the unbottom" : ""));
             colours.Add(new Color(0.75f, 0.92f, 1f));
             if (!folded)
             {

@@ -259,7 +259,7 @@ What it means for the build:
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
 - ~~A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).~~ Done in round 1208 (carried in the pack, hung from a button).
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
-- The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
+- ~~The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).~~ Done in round 1215 (the light, not the floor, deepens; the gauge counts).
 - ~~Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.~~ Done in round 537 (PitLandmarks' air pocket).
 - ~~A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.~~ Done in round 1209.
 - ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118; the chamber in round 1119.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1215 (11 Dec), darker past the unbottom
+
+Below layer 8 every layer is a little darker than the one above (PitLight.Glow: from the unbottom's 0.22 down by 0.012 a layer to a floor of 0.1, about layer 18, where it stays; before, every layer past 8 had the same 0.14), and its light a little more abyss-indigo (PitLight's sky colour, 6% more a layer, up to 60%). The depth gauge's first line counts it ("layer 12, the drowned library, 4 below the unbottom"); it also no longer says the place's name twice. The floor's own colour is the stratum's; it is the light that deepens.
+Files: Source/PitLight.cs, Source/PitGauge.cs.
 
 ### Round 1214 (11 Dec), the depth gauge
 

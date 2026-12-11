@@ -500,3 +500,7 @@
 ## 2026-12-11, round 100: the depth gauge (phase 2)
 - On-screen panel at the top middle while a layer is viewed: layer and place, pressure, water temperature, day/night, tether reach, and each colonist's air and surfacing state; click to fold
 - Files: Source/PitGauge.cs (new), Design/Cesspit.md
+
+## 2026-12-11, round 101: darker past the unbottom (phase 2)
+- Past layer 8 each layer's light is a little dimmer (0.22 down to 0.1) and more indigo; the depth gauge says how far below the unbottom (and no longer repeats the place's name)
+- Files: Source/PitLight.cs, Source/PitGauge.cs, Design/Cesspit.md
