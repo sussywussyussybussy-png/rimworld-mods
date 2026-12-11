@@ -343,7 +343,7 @@ What it means for the build:
 - ~~The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.~~ Done in round 1223.
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
 - ~~The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.~~ Done in round 1152.
-- Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
+- ~~Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.~~ Done in round 1224.
 - ~~Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.~~ Done in round 1205 for every small non-hunter on any layer (the lamp gives the light).
 - ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1224 (11 Dec), prism sand and the prism window
+
+Butchering a parrotfish (the prism caves) gives 10 to 20 prism sand (OS_PitPrismSand, PitKeepsakes.FromBody), the caves' crystal bitten off and ground fine in its gut. From 25 of it and 10 steel, a prism window (OS_PitPrismWindow, Structure): a steel-framed pane of leaded glass in every colour, impassable like a wall, beauty 15, with a soft lilac glow (radius 2.5), for the pit bar or anywhere. Art CesspitArt.py `prismsand`, `prismwindow`.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPrismSand.png, PitPrismWindow.png.
 
 ### Round 1223 (11 Dec), the stuffed coelacanth
 

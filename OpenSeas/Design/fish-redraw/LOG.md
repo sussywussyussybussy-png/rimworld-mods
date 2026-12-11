@@ -536,3 +536,7 @@
 ## 2026-12-11, round 109: the stuffed coelacanth (phase 2)
 - New furniture OS_PitStuffedCoelacanth (1 coelacanth, 30 wood, 5 gold; beauty 40, minifiable) with art made from the coelacanth's own picture
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStuffedCoelacanth.png, Design/Cesspit.md
+
+## 2026-12-11, round 110: prism sand and the prism window (phase 2)
+- Parrotfish butchering gives 10-20 OS_PitPrismSand; new structure OS_PitPrismWindow (25 sand, 10 steel; impassable, beauty 15, soft glow); art for both
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPrismSand.png, PitPrismWindow.png, Design/Cesspit.md

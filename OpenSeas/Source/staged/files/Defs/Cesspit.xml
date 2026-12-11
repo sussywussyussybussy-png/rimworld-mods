@@ -27374,4 +27374,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
 
+  <!-- prism sand and the prism window (round 1224, PitKeepsakes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPrismSand</defName>
+    <label>prism sand</label>
+    <description>Fine sand that glitters every colour at once, the prism caves' crystal bitten off and ground down in a parrotfish's gut. Melted, it makes a glass that splits whatever light goes through it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPrismSand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ResourcesRaw</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitPrismWindow</defName>
+    <label>prism window</label>
+    <description>A pane of glass melted from prism sand, leaded into a steel frame. Light through it comes out in pieces, every colour, and lies about the floor like spilled sweets.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPrismWindow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>15</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitPrismSand>25</OS_PitPrismSand>
+      <Steel>10</Steel>
+    </costList>
+    <designationCategory>Structure</designationCategory>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(200,170,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
