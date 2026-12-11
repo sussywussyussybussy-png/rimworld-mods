@@ -11,7 +11,8 @@
 //  - it does not stop at the shore: it comes out of the water and tears on across the land in its lane to the far
 //    edge of the map, a little weaker the farther it is from the sea (never below LandForce of its strength; under a
 //    roof, less again). Its lane is marked over the land as well as the water.
-// Step out of its lane and it passes you by. Inland is no refuge.
+// Step out of its lane and it passes you by. Inland is no refuge, but indoors is: someone inside a closed, roofed
+// room is not battered or carried off (Indoors) while its walls stand; the building itself still takes the pounding.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -274,6 +275,15 @@ namespace OpenSeas
             }
         }
 
+        // Inside a closed room with a roof over it: not out in the open, not in a room open to the weather.
+        static bool Indoors(Pawn p)
+        {
+            Map map = p.Map;
+            if (map == null || !p.Position.Roofed(map)) return false;
+            Room r = p.GetRoom();
+            return r != null && !r.PsychologicallyOutdoors && !r.UsesOutdoorTemperature;
+        }
+
         static void Hit(Events ev, Swell s, Thing t, float e)
         {
             if (t == null || !t.Spawned) return;
@@ -282,6 +292,7 @@ namespace OpenSeas
             if (p != null)
             {
                 if (p.Dead || Favor.Untouched(p) || LeviathanSea.IsPart(p) || Mover.IsFish(p)) return;
+                if (!Mover.IsVehicle(p) && Indoors(p)) return;          // safe behind walls and under a roof
                 if (Mover.IsVehicle(p))
                 {
                     p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Mathf.Round(F * Rand.Range(1.2f, 2.4f) * HullDamage), 0f, -1f, null));
