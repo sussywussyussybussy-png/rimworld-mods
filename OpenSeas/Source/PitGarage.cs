@@ -516,7 +516,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Forecourt", passed ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the garage's pump globe: " + e, 81224283); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the garage's pump globe: " + e, 81237017); } catch { } }
         }
 
         public override string GetInspectString()

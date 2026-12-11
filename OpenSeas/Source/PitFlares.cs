@@ -44,7 +44,7 @@ namespace OpenSeas
                 action = delegate
                 {
                     try { Light(p); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] lighting a flare: " + e, 81224430); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] lighting a flare: " + e, 81237044); }
                 }
             };
             if (p.Downed) c.Disable(p.LabelShort + " cannot reach the flare.");

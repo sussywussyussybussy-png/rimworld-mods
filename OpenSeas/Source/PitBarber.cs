@@ -516,7 +516,7 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The striped pole from the drowned barber's shop began to turn by itself, as it does every morning, red and white going up for ever, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " found they had" : " found they had all") + " straightened their collars and smoothed their hair without meaning to.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the barber's striped pole: " + e, 81224199); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the barber's striped pole: " + e, 81237003); } catch { } }
         }
 
         public override string GetInspectString()

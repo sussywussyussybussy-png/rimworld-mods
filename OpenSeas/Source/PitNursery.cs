@@ -99,7 +99,7 @@ namespace OpenSeas
                 }
                 if (turned && Rand.Chance(0.1f)) MoteMaker.ThrowText(t.DrawPos, t.Map, "*turns*", 2f);
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a barnacle mobile at home: " + e, 81224535); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a barnacle mobile at home: " + e, 81237061); }
         }
     }
 
@@ -283,7 +283,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey frogfish and the light: " + e, 81224074); }
             }
             try { Horse(map, mem, cradles, night); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nursery's rocking horse: " + e, 81224534); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nursery's rocking horse: " + e, 81237060); }
             int looks = maid != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {

@@ -615,7 +615,7 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The tailor's dummy from the drowned tailor's shop stood in the morning light in its half-finished suit, as it does, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " straightened up in front of it without meaning to, and found their clothes" : " all straightened up in front of it without meaning to, and found their clothes") + " a little better mended than they had been.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the tailor's dummy: " + e, 81224208); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the tailor's dummy: " + e, 81237006); } catch { } }
         }
 
         public override string GetInspectString()

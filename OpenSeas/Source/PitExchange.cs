@@ -548,7 +548,7 @@ namespace OpenSeas
                     Messages.Message("The candlestick telephone from the drowned exchange rang at noon, as it does, and " + by.LabelShort + " picked up, and it was one of the old calls, still coming through from very far away: " + PitExchange.Caller(i) + ", " + PitExchange.Said(i) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the candlestick telephone: " + e, 81224221); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the candlestick telephone: " + e, 81237008); } catch { } }
         }
 
         public override string GetInspectString()

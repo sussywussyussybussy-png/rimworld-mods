@@ -499,7 +499,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*" + who + "*", 4f);
                 if (there.Count > 0) Messages.Message(alive ? "The little wax " + who + " from the drowned waxworks kept watch over the room this evening, as it does, and " + string.Join(", ", there.ToArray()) + " said goodnight to it." : "The little wax " + who + " from the drowned waxworks kept watch over the room this evening, as it does, and " + string.Join(", ", there.ToArray()) + " stopped in front of it, and remembered " + who + ", and were glad to have their likeness still.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little wax figure: " + e, 81224232); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little wax figure: " + e, 81237010); } catch { } }
         }
 
         public override string GetInspectString()

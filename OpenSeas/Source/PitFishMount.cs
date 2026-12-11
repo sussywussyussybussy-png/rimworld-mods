@@ -221,7 +221,7 @@ namespace OpenSeas
                     p.needs.mood.thoughts.memories.TryGainMemory(m);
                 }
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] admiring a mounted fish: " + e, 81224486); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] admiring a mounted fish: " + e, 81237052); }
         }
 
         // a fish kind's own side-on picture
@@ -313,7 +313,7 @@ namespace OpenSeas
                 Building_FishMount b = boards[i] as Building_FishMount;
                 if (b == null || !b.Spawned || !view.Contains(b.Position) || b.Position.Fogged(map)) continue;
                 try { Draw(b, y); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing a mounted fish: " + e, 81224486); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing a mounted fish: " + e, 81237053); }
             }
         }
 

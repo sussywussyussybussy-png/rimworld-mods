@@ -54,7 +54,7 @@ namespace OpenSeas
         static void Root_Update_Post()
         {
             try { Update(); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's music: " + e, 81224330); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's music: " + e, 81237038); }
         }
 
         static int Hash(string s) { int h = 17; if (s != null) for (int i = 0; i < s.Length; i++) h = h * 31 + s[i]; return h & 0x7fffffff; }

@@ -179,7 +179,7 @@ namespace OpenSeas
             try { PitThorns.Tick(map); }        // the plants that bite back (PitThorns.cs, round 1123)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plants that bite back: " + e, 81224381); }
             try { PitSealPup.Tick(map); }        // a harp seal pup on the ice (PitSealPup.cs, round 1268)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the harp seal pup: " + e, 81224489); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the harp seal pup: " + e, 81237056); }
             try { PitInkMarks.Tick(map); }        // the ink squids' marks (PitInkMarks.cs, round 1272)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ink squids' marks: " + e, 81224492); }
             try { PitSmallFall.Tick(map); }        // a whale fall in small (PitSmallFall.cs, round 1273)
@@ -187,7 +187,7 @@ namespace OpenSeas
             try { PitWhaleFallTurn.Tick(map); }        // the whale fall turns (PitWhaleFallTurn.cs, round 1276)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale fall turning: " + e, 81224494); }
             try { PitCookiecutter.Tick(map); }        // cookiecutter marks (PitCookiecutter.cs, round 1281)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] cookiecutter marks: " + e, 81224498); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cookiecutter marks: " + e, 81237058); }
             try { PitFallUp.Tick(map); }        // what falls up (PitFallUp.cs, round 1283)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] what falls up: " + e, 81224500); }
             try { PitKeelShelter.Tick(map); }        // under the keels (PitKeelShelter.cs, round 1285)

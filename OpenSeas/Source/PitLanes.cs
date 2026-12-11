@@ -526,7 +526,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, topScore >= Pins * 3 ? "*all nine, three times*" : "*clatter*", 4f);
                 Messages.Message("After supper " + players.Count + " of them set up the skittles from the drowned bowling alley and played a game: " + string.Join(", ", scores.ToArray()) + ". " + (record ? top.LabelShort + " set a new house record, " + topScore + ", and it was chalked on the board." : "The house record stands: " + best + ", " + bestBy + "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the alley's skittles: " + e, 81224255); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the alley's skittles: " + e, 81237013); } catch { } }
         }
 
         public override string GetInspectString()

@@ -2,7 +2,7 @@
 // (OS_PitStingWash, OS_MakePitStingWash: six berries to two bottles). A colonist with a jelly sting (OS_PitSting) has
 // "Wash the sting" while a bottle lies unforbidden on their map: the best free doctor fetches one, goes to them and
 // pours it over the sting (JobDriver_PitStingWash), which halves the sting. A doctor stung themselves washes their own.
-// From CesspitDive's colonist buttons. ErrorOnce 81224487. Not tested in the game. C# 5.
+// From CesspitDive's colonist buttons. ErrorOnce 81237062. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -67,7 +67,7 @@ namespace OpenSeas
                         j.count = 1;
                         doc.jobs.TryTakeOrderedJob(j, JobTag.Misc);
                     }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] washing a sting: " + e, 81224487); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] washing a sting: " + e, 81237054); }
                 }
             };
             return c;
@@ -114,7 +114,7 @@ namespace OpenSeas
             {
                 if (work.actor == null || ticksLeftThisToil > 0) return;
                 try { PitStingWash.Done(pawn, job.targetB.Thing as Pawn, pawn.carryTracker.CarriedThing); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] washing a sting: " + e, 81224487); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] washing a sting: " + e, 81237062); }
             });
             yield return work;
         }

@@ -508,7 +508,7 @@ namespace OpenSeas
                 string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
                 Messages.Message("The little hand press from the drowned printing works printed the morning paper, as it does: one sheet of " + col + "'s own news, and the headline was " + headline + "." + (there.Count > 0 ? " " + string.Join(", ", there.ToArray()) + " read it over breakfast." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little hand press: " + e, 81224226); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little hand press: " + e, 81237009); } catch { } }
         }
 
         public override string GetInspectString()

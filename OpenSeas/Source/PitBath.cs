@@ -641,7 +641,7 @@ namespace OpenSeas
                 Burp();
                 SteamEel();
                 try { Soap(); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] the matron's soap: " + e, 81224533); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the matron's soap: " + e, 81237059); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hot spring: " + e, 81224040); }
         }

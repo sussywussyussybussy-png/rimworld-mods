@@ -5,7 +5,7 @@
 // there: they fetch it and give it (JobDriver_PitGiveSponge). Their partner is deeply moved (OS_PitSpongeGiven, +12,
 // ten days) and thinks better of them (OS_PitSpongeFrom, +25 opinion); the giver is glad they did (OS_PitSpongeGave,
 // +4). The sponge is set down by the partner, and says ever after whose it is (CompPitShrimpSponge). One gift a
-// sponge. ErrorOnce 81224488. Not tested in the game. C# 5.
+// sponge. ErrorOnce 81237063. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -89,7 +89,7 @@ namespace OpenSeas
                         j.count = 1;
                         p.jobs.TryTakeOrderedJob(j, JobTag.Misc);
                     }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] giving the shrimp sponge: " + e, 81224488); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] giving the shrimp sponge: " + e, 81237055); }
                 }
             };
             if (!p.CanReach(o, PathEndMode.Touch, Danger.Deadly)) c.Disable(p.LabelShort + " cannot reach " + o.LabelShort + ".");
@@ -144,7 +144,7 @@ namespace OpenSeas
             {
                 if (give.actor == null || ticksLeftThisToil > 0) return;
                 try { PitShrimpSponge.Give(pawn, job.targetB.Thing as Pawn); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] giving the shrimp sponge: " + e, 81224488); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] giving the shrimp sponge: " + e, 81237063); }
             });
             yield return give;
         }

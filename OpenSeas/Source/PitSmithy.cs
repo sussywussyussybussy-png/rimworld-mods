@@ -129,16 +129,16 @@ namespace OpenSeas
             if (PitBiomes.NightNow())
             {
                 try { Quench(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Quench: " + e, 81224314); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Quench: " + e, 81237027); } catch { } }
                 try { Shoe(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Shoe: " + e, 81224315); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Shoe: " + e, 81237028); } catch { } }
                 try { Tongs(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81224313); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81237026); } catch { } }
             }
             if (!PitBiomes.NightNow())
             {
                 try { Ring(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Ring: " + e, 81224311); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Ring: " + e, 81237024); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(AnvilDef);
             if (def == null) return;
@@ -239,7 +239,7 @@ namespace OpenSeas
             Hediff h = d.health.hediffSet.GetFirstHediffOfDef(hd);
             if (h == null) return false;
             try { d.health.RemoveHediff(h); }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Lucky: " + e, 81224310); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Lucky: " + e, 81237023); } catch { } }
             MoteMaker.ThrowText(d.DrawPos, map, "*lucky*", 4f);
             Messages.Message("The " + f.LabelNoCount + " turned to go after " + d.LabelShort + ", and something caught its eye the other way, and it went off after that instead. " + d.LabelShort + "'s luck from the horseshoe gecko has run out now, but it held when it mattered.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             return true;
@@ -265,7 +265,7 @@ namespace OpenSeas
             MoteMaker.ThrowText(anvil.DrawPos, map, "*ting, ting, ting*", 5f);
             Messages.Message(p.LabelShort + " took a slate off the nail by the forge of the drowned smithy, a job chalked up and never done: " + Whose(i) + ", " + What(i) + ". " + p.LabelShort + " took a hammer down off the wall and did it, there on the anvil, ting, ting, ting, and the iron came up red under the hammer with no fire in the forge at all, and when it was done they wiped the slate. Done at last." + (first ? " And after the last stroke the anvil rang on by itself, a long clear note, all through the smithy and out of the door." : "") + (isNew ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             try { Bellows(p, anvil, map); }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Bellows: " + e, 81224312); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Bellows: " + e, 81237025); } catch { } }
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
@@ -566,7 +566,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Horseshoe", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the smithy's horseshoe: " + e, 81224318); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the smithy's horseshoe: " + e, 81237029); } catch { } }
         }
 
         public override string GetInspectString()

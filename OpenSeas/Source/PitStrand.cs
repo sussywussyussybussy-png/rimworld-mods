@@ -56,7 +56,7 @@ namespace OpenSeas
                 Corpse c = corpses[i];
                 if (c == null || c.Destroyed || !c.Spawned) continue;
                 try { PitLostStatue.Remember(c.InnerPawn); }        // the drowned hall remembers them (round 1262)
-                catch (System.Exception e) { Log.ErrorOnce("[Open Seas] remembering a lost diver: " + e, 81224485); }
+                catch (System.Exception e) { Log.ErrorOnce("[Open Seas] remembering a lost diver: " + e, 81237051); }
                 c.DeSpawn();
                 b.fallen.Add(c);
                 b.fallenAt.Add(now + Rand.Range(3, 9) * GenDate.TicksPerHour);

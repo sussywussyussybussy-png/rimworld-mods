@@ -552,7 +552,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*looking in*", 4f);
                 Messages.Message("The night sister's lamp from the drowned cottage hospital went round at eleven, as it does, and looked in on " + string.Join(", ", there.ToArray()) + ", asleep.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the night sister's lamp: " + e, 81224263); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the night sister's lamp: " + e, 81237014); } catch { } }
         }
 
         public override string GetInspectString()

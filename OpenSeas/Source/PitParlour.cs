@@ -504,7 +504,7 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The little soda fountain from the drowned ice-cream parlour poured by itself, as it does every afternoon, a tall glass of something fizzing with a scoop floating in it for each of " + string.Join(", ", there.ToArray()) + ", and nobody has ever filled it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the parlour's soda fountain: " + e, 81224193); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the parlour's soda fountain: " + e, 81237002); } catch { } }
         }
 
         public override string GetInspectString()

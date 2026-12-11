@@ -568,7 +568,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*ding*", 4f);
                 if (there.Count > 0) Messages.Message("The little brass fire bell from the drowned fire station rang the roll call this morning, once, as it does, and " + string.Join(", ", there.ToArray()) + " answered to their names, and the watch is on.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little brass fire bell: " + e, 81224241); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little brass fire bell: " + e, 81237011); } catch { } }
         }
 
         public override string GetInspectString()

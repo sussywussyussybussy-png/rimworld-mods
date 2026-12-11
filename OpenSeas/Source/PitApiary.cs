@@ -537,7 +537,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LittleSkep", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the apiary's little skep: " + e, 81224357); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the apiary's little skep: " + e, 81237041); } catch { } }
         }
 
         public override string GetInspectString()

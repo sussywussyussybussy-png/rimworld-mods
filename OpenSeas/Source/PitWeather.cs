@@ -504,7 +504,7 @@ namespace OpenSeas
                 if (there.Count == 0) return;
                 MoteMaker.ThrowText(DrawPos, Map, "*tap, tap: set fair*", 4f);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the station's barometer: " + e, 81224269); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the station's barometer: " + e, 81237015); } catch { } }
         }
 
         public override string GetInspectString()

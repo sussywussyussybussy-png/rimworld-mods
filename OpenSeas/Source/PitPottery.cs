@@ -356,7 +356,7 @@ namespace OpenSeas
                 for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(f.Position, SlipReach)) { near = true; break; }
                 if (!near) continue;
                 try { f.health.AddHediff(hd); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Cake: " + e, 81224302); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Cake: " + e, 81237021); } catch { } }
                 MoteMaker.ThrowText(f.DrawPos, map, "*caked in slip*", 3f);
                 if (!mem.slipCaked && PitHunt.FishName(f) == "Fish_Pit_KilnShark")
                 {
@@ -410,7 +410,7 @@ namespace OpenSeas
                 if (c == null) continue;
                 mem.glazedBy.Add(p.thingIDNumber);
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Glaze: " + e, 81224301); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Glaze: " + e, 81237020); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*glazed*", 4f);
                 Messages.Message(p.LabelShort + " walked through the trail of shed scales a glaze silverfish had left across the brick floor of the drowned pottery, hard and shining and blue-green, and came out the other side glazed all over, thin as an eggshell, like a pot out of the kiln. For a good while the heat and the cold will not get in.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -478,7 +478,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_WarmJug", hand ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's handprint jug: " + e, 81224308); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's handprint jug: " + e, 81237022); } catch { } }
         }
 
         public override string GetInspectString()

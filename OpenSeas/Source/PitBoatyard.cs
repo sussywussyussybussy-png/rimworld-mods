@@ -486,7 +486,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_HighWater", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the boatyard's ship in a bottle: " + e, 81224292); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the boatyard's ship in a bottle: " + e, 81237018); } catch { } }
         }
 
         public override string GetInspectString()

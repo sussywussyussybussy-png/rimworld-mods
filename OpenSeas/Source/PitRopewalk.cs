@@ -520,7 +520,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_GateBell", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the ropewalk's gate bell: " + e, 81224347); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the ropewalk's gate bell: " + e, 81237040); } catch { } }
         }
 
         public override string GetInspectString()

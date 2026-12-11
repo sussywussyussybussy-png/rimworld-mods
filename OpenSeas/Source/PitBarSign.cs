@@ -44,7 +44,7 @@ namespace OpenSeas
                 else if (!PitBar.Unlocked) add = PitBar.Progress();
                 if (add != null) __result = string.IsNullOrEmpty(__result) ? add : __result + "\n" + add;
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's sign: " + e, 81224448); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's sign: " + e, 81237048); }
         }
 
         // a new depth record: the sign is repainted, if there is a pit bar

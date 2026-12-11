@@ -528,7 +528,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Noon", freeman ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the town hall's clock: " + e, 81224276); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the town hall's clock: " + e, 81237016); } catch { } }
         }
 
         public override string GetInspectString()

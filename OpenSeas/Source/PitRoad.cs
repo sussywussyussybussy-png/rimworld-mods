@@ -44,7 +44,7 @@ namespace OpenSeas
             if (ours.Count == 0) return;
             bool night = PitBiomes.NightNow();
             try { if (!night) Omen(map, ours); else if (Comes(map)) { Shake(map, ours); return; } }
-            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the pilotfish's omen: " + e, 81224401); }
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the pilotfish's omen: " + e, 81237043); }
             if (!Rand.Chance(night ? NightChance : DayChance)) return;
             Shake(map, ours);
         }

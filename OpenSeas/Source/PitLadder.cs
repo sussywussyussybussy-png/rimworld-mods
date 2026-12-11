@@ -35,7 +35,7 @@ namespace OpenSeas
                 action = delegate
                 {
                     try { Hang(p); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] hanging a rope ladder: " + e, 81224440); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] hanging a rope ladder: " + e, 81237046); }
                 }
             };
             CesspitDive dv = CesspitDive.Get;

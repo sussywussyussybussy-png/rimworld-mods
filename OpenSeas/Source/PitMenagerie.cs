@@ -85,7 +85,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a bars eel: " + e, 81224104); }
             }
             try { Jumbo(map, mem); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81224102); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81237001); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;

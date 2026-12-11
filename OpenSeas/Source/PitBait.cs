@@ -43,7 +43,7 @@ namespace OpenSeas
                 action = delegate
                 {
                     try { Cast(p); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] throwing a bait line: " + e, 81224437); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] throwing a bait line: " + e, 81237045); }
                 }
             };
             if (p.Downed) c.Disable(p.LabelShort + " cannot throw from the floor.");

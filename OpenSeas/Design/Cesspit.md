@@ -4551,6 +4551,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1378 (11 Dec), every error heard
+
+A bug hunt. 64 of the cesspit's error guards (Log.ErrorOnce) shared an id with a different guard, some in other parts of Open Seas (the whirlpool with the sushi bar, the smithy with the live fish), so once one had logged, the other's error was swallowed and a broken feature would go quiet without a word. Each now has its own id (81237000 to 81237063); the few that still share one are the same guard for the same feature in two places. New ids start at 81237064.
+
+Files: Source/Cesspit*.cs and Source/Pit*.cs (44 files, the ids only).
+
 ### Round 1377 (11 Dec), the star's fans
 
 A visitor who got a signed napkin from a star at the pit sushi bar does not go straight home: for half a day they trail after the star around the cesspit's beach, a few steps behind (*hurries after*, *clutches napkin*). If the star walks into the crystal water to dive, the fan waves them off from the shore, with a message, and the star is glad of it ("seen off by a fan", +3). Fans are held in memory only, so a load forgets them. Also struck the theatre-bar idea as already done by the interval tray (round 1356).

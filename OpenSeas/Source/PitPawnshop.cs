@@ -515,7 +515,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*click*", 4f);
                 if (there.Count > 0) Messages.Message("The broker's keys from the drowned pawnshop locked up for the night, as they do, click, and " + string.Join(", ", there.ToArray()) + " heard them, and felt that everything was where it should be.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the broker's keys: " + e, 81224248); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the broker's keys: " + e, 81237012); } catch { } }
         }
 
         public override string GetInspectString()

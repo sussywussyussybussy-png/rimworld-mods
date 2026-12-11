@@ -508,7 +508,7 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The carboy from the drowned chemist's shop caught the last of the light, as it does every evening, and threw it across the room in long bars of colour: " + string.Join(", ", there.ToArray()) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the chemist's carboy: " + e, 81224202); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the chemist's carboy: " + e, 81237005); } catch { } }
         }
 
         public override string GetInspectString()

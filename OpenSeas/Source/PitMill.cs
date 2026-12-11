@@ -478,7 +478,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_HarvestHome", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the mill's corn dolly: " + e, 81224299); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the mill's corn dolly: " + e, 81237019); } catch { } }
         }
 
         public override string GetInspectString()

@@ -506,7 +506,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_CheeseDome", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's cheese dome: " + e, 81224337); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's cheese dome: " + e, 81237039); } catch { } }
         }
 
         public override string GetInspectString()

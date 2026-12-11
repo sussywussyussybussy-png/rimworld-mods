@@ -513,7 +513,7 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The little bandstand from the drowned park played " + PitBandstand.Tune(i) + " this evening, very small and very clear, as it does every evening, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " stopped what they were doing to listen." : " stopped what they were doing to listen."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little bandstand: " + e, 81224215); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little bandstand: " + e, 81237007); } catch { } }
         }
 
         public override string GetInspectString()

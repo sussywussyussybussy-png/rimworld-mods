@@ -496,7 +496,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LockHorn", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the lock-keeper's horn: " + e, 81224367); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the lock-keeper's horn: " + e, 81237042); } catch { } }
         }
 
         public override string GetInspectString()

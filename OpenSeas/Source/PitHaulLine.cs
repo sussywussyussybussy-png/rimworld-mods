@@ -59,7 +59,7 @@ namespace OpenSeas
                 action = delegate
                 {
                     try { Send(p); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] sending a stack up the line: " + e, 81224458); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] sending a stack up the line: " + e, 81237049); }
                 }
             };
             int now = Find.TickManager.TicksGame;
@@ -80,7 +80,7 @@ namespace OpenSeas
                 action = delegate
                 {
                     try { Ride(p); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] going up the line: " + e, 81224483); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] going up the line: " + e, 81237050); }
                 }
             };
             int now = Find.TickManager.TicksGame;

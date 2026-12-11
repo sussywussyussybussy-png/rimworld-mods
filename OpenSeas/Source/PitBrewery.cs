@@ -125,13 +125,13 @@ namespace OpenSeas
                 try { Bung(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Bung: " + e, 81224322); } catch { } }
                 try { Boil(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81224323); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81237033); } catch { } }
                 Haul(map, mem);
             }
             if (!PitBiomes.NightNow())
             {
                 try { Roll(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81224320); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81237030); } catch { } }
                 Malt(map, mem);
                 try { Froth(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Froth: " + e, 81224321); } catch { } }
@@ -491,7 +491,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Toast", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the brewery's tankard: " + e, 81224327); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the brewery's tankard: " + e, 81237037); } catch { } }
         }
 
         public override string GetInspectString()

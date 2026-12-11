@@ -1197,3 +1197,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitStage.Napkin registers a non-colonist diner as a fan for half a day; PitStage.Fans (every 250 ticks from PitBottles) walks them after the star, and waves them off at the crystal water: OS_PitThought_SeenOff (+3). ErrorOnce 81224567 used.
 - Struck the theatre-bar idea (the interval tray, round 1356, already does it).
 - Files: Source/PitStage.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 265: every error heard (phase 2, bug hunt)
+- 64 ErrorOnce ids in Cesspit*/Pit* files clashed with a different guard (often in another Open Seas system), so one error could hide another. Renumbered to 81237000-81237063 (ids only, no other change); same-message pairs left as they are. Next free ErrorOnce id: 81237064.
+- Files: 44 Source/Cesspit*.cs and Source/Pit*.cs files, Design/Cesspit.md.
