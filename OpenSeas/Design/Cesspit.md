@@ -574,7 +574,7 @@ What it means for the build:
 - ~~The pendulum: stand under it at the wrong moment.~~ Done in round 665.
 - ~~A stopped watch taken back down to the clockworks and set going again by the grandfather.~~ Done in round 662.
 - The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.
-- Hourglass sand poured on a crop to give it back the hour of growth a blight took.
+- ~~Hourglass sand poured on a crop to give it back the hour of growth a blight took.~~ Done in round 1319.
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
 - A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1319 (11 Dec), the blight unhappens
+Hourglass sand (round 663) now also works on a field: a pinch poured out where it lies takes back the blight on every plant within about five steps, as if it had never come (each plant's Blight thing is removed, so it stops spreading from there; "*the blight unhappens*" and a message). It can be used for either reason, wounds less than an hour old on the one pouring or blight close by, and does both when both are there. Its use label and description say so.
+Files: Source/PitClock.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1318 (11 Dec), the cogfish come up
 The cog music box (round 668), wound and left playing on the cesspit's beach within twelve steps of the crystal water, is heard all the way down in the drowned clockworks. Once a winding, some hours in (after three hours, a small chance each rare tick), the cogfish come up: the crystal water by the box splashes and clicks ("*click, click, click*"), they turn round in time to the tune, and they leave one to three brass cogs on the sand when they go (OS_PitCog, placed off the water). Everyone awake within twelve steps who can see the water is delighted (+4 for a day, "the cogfish danced to the music box"), and a message. Rewinding the box lets them come again (Building_PitMusicBox.Cogfish, cogsCame saved).

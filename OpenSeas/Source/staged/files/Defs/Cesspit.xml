@@ -15294,7 +15294,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitHourglassSand</defName>
     <label>hourglass sand</label>
-    <description>A pinch of fine pale sand from inside an hourglass peanut worm, from the drowned clockworks, wrapped in a twist of waxed paper. It runs through the fingers far too slowly.\n\nA wounded colonist can pour it out, anywhere, and the last hour unhappens for them: every wound less than an hour old is simply gone. Older wounds and scars stay.</description>
+    <description>A pinch of fine pale sand from inside an hourglass peanut worm, from the drowned clockworks, wrapped in a twist of waxed paper. It runs through the fingers far too slowly.\n\nA wounded colonist can pour it out, anywhere, and the last hour unhappens for them: every wound less than an hour old is simply gone. Older wounds and scars stay. Poured over a blighted field, the blight never came.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHourglassSand</texPath>
@@ -15314,7 +15314,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="CompProperties_Usable">
         <useJob>UseItem</useJob>
-        <useLabel>Pour out the sand, and unhappen the last hour</useLabel>
+        <useLabel>Pour out the sand, and unhappen what just happened</useLabel>
         <useDuration>120</useDuration>
       </li>
       <li Class="CompProperties_UseEffect">

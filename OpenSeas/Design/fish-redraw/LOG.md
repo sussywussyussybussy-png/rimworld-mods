@@ -960,3 +960,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 205: the cogfish come up (phase 2)
 - A playing cog music box within 12 cells of the beach's crystal water draws the cogfish up once a winding: splashes, clicks, 1-3 brass cogs left on the sand, onlookers +4 for a day, message.
 - Files: Source/PitClock.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1318. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 206: the blight unhappens (phase 2)
+- Hourglass sand used near blighted plants removes the blight within ~5 cells (as well as, or instead of, fresh wounds). Use label and description updated.
+- Files: Source/PitClock.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1319. Compiles clean. Not tested in the game.

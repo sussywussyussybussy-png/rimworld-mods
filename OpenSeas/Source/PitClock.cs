@@ -490,9 +490,28 @@ namespace OpenSeas
             return hurt;
         }
 
+        // BLIGHT UNHAPPENS TOO (round 1319): poured out over a field, the sand takes back the blight on every plant within
+        // a few steps of where it lies, as if it had never come (and the blight's spread with it). With wounds as well,
+        // both unhappen.
+        public const float BlightReach = 4.9f;
+
+        List<Plant> Blighted(Pawn p)
+        {
+            var found = new List<Plant>();
+            Map m = parent.MapHeld;
+            if (m == null) return found;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.PositionHeld, BlightReach, true))
+            {
+                if (!c.InBounds(m)) continue;
+                Plant pl = c.GetPlant(m);
+                if (pl != null && pl.Blighted) found.Add(pl);
+            }
+            return found;
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn p)
         {
-            if (Fresh(p).Count == 0) return "No wounds less than an hour old.";
+            if (Fresh(p).Count == 0 && Blighted(p).Count == 0) return "No wounds less than an hour old, and no blight close by.";
             return true;
         }
 
@@ -501,7 +520,19 @@ namespace OpenSeas
             base.DoEffect(usedBy);
             try
             {
+                List<Plant> blighted = Blighted(usedBy);
+                for (int i = 0; i < blighted.Count; i++)
+                {
+                    Blight b = blighted[i].Blight;
+                    if (b != null && !b.Destroyed) b.Destroy(DestroyMode.Vanish);
+                }
+                if (blighted.Count > 0)
+                {
+                    if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*the blight unhappens*", 3.5f);
+                    Messages.Message(usedBy.LabelShort + " has poured out a pinch of hourglass sand over the field, and the blight has unhappened: " + (blighted.Count == 1 ? "a plant" : blighted.Count + " plants") + " close by " + (blighted.Count == 1 ? "is" : "are") + " green again, as if it had never come.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                }
                 List<Hediff_Injury> fresh = Fresh(usedBy);
+                if (fresh.Count == 0) return;
                 for (int i = 0; i < fresh.Count; i++) usedBy.health.RemoveHediff(fresh[i]);
                 if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*the hour unhappens*", 3.5f);
                 Messages.Message(usedBy.LabelShort + " has poured out a pinch of hourglass sand, and the last hour has unhappened for them: " + (fresh.Count == 1 ? "a wound" : fresh.Count + " wounds") + " less than an hour old " + (fresh.Count == 1 ? "is" : "are") + " simply not there any more.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
