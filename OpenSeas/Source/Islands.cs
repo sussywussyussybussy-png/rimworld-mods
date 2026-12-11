@@ -123,3 +123,39 @@ namespace OpenSeas
         }
     }
 }
+
+namespace OpenSeas
+{
+    // KT Chill Out's "Go Swimming" right-click option is hidden for drafted pawns (the user, 11 Dec), so a right-click
+    // on water moves them instead of opening a menu.
+    public static class NoDraftedSwimOption
+    {
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                Type t = AccessTools.TypeByName("FloatMenuOptionProvider_Swim");
+                if (t == null) foreach (Type x in GenTypes.AllTypes) if (x.Name == "FloatMenuOptionProvider_Swim") { t = x; break; }
+                if (t == null) return;
+                int n = 0;
+                foreach (MethodInfo m in t.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+                    if ((m.Name == "GetSingleOption" || m.Name == "GetSingleOptionFor") && m.ReturnType == typeof(FloatMenuOption))
+                    { h.Patch(m, new HarmonyMethod(typeof(NoDraftedSwimOption), "Pre")); n++; }
+                if (n > 0) notes.Add("Go Swimming: not offered to drafted pawns");
+            }
+            catch (Exception e) { notes.Add("Go Swimming for drafted pawns: not changed (" + e.Message + ")"); }
+        }
+
+        static bool Pre(object[] __args, ref FloatMenuOption __result)
+        {
+            for (int i = 0; i < __args.Length; i++)
+            {
+                FloatMenuContext c = __args[i] as FloatMenuContext;
+                if (c == null) continue;
+                Pawn p = c.FirstSelectedPawn;
+                if (p != null && p.Drafted) { __result = null; return false; }
+            }
+            return true;
+        }
+    }
+}
