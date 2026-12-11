@@ -28,6 +28,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.Noise;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -695,6 +696,12 @@ namespace OpenSeas
             try { if (Cesspit.IsSurface(was)) FleckMaker.WaterSplash(wasAt, was, 1.6f, 4f); } catch { }
             try { if (Cesspit.IsSurface(to)) FleckMaker.WaterSplash(p.DrawPos, to, 1.6f, 4f); } catch { }
             if (Cesspit.IsSurface(to)) CesspitBody.Breathe(p);
+            try                                                                      // the dive heard (round 1199, PitDiveAudio.py)
+            {
+                SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail(Cesspit.IsSurface(to) ? "OS_Pit_DiveUp" : "OS_Pit_DiveDown");
+                if (s != null) s.PlayOneShot(new TargetInfo(p.Position, to));
+            }
+            catch { }
             try { if (p.Position.Fogged(to)) FloodFillerFog.FloodUnfog(p.Position, to); } catch { }
             if (selected) try { CameraJumper.TryJump(p); } catch { }
         }

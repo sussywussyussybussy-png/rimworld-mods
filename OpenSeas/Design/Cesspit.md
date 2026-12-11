@@ -4548,6 +4548,15 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1199 (11 Dec), the dive heard
+Every move through the cesspit (CesspitDive.Move) is heard where the diver arrives. On a layer: the whirlpool's rush
+swirling round ear to ear and darkening as it falls away, a gulp of bubbles, then the low hum of the pressure
+(OS_Pit_DiveDown, two clips). At the crystal water: bubbles streaming up, rising, and the head breaking the surface
+with a bright splash and water running off (OS_Pit_DiveUp, two clips). One voice each, so a party is one sound.
+Made by Source/AudioGen/cloud/PitDiveAudio.py.
+Files: Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDiveAudio.py (new),
+Sounds/OpenSeas/Cesspit/DiveDown1-2.wav, DiveUp1-2.wav.
+
 ### Round 1198 (11 Dec), the shallows and the clam beds heard
 The surface's sea life is heard: while a shoal boils in the crystal shallows (PitBoil.Froth, six times in ten), two
 seconds of small fish breaking the water, bright splashes and drops scattered left and right over a hiss of froth

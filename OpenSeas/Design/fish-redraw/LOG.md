@@ -433,3 +433,7 @@
 ## 2026-12-11, round 84: the shallows and the clam beds heard (phase 2)
 - New sounds OS_Pit_ShoalSplash (surface shoal boil), OS_Pit_ClamCreak and OS_Pit_ClamSnap (opening a giant clam); 6 generated clips
 - Files: Source/PitBoil.cs, Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWaterAudio.py (new), Sounds/OpenSeas/Cesspit/ShoalSplash1-3.wav, ClamCreak1-2.wav, ClamSnap1.wav, Design/Cesspit.md
+
+## 2026-12-11, round 85: the dive heard (phase 2)
+- New sounds OS_Pit_DiveDown (arriving on a layer) and OS_Pit_DiveUp (surfacing), played from CesspitDive.Move; 4 generated clips
+- Files: Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDiveAudio.py (new), Sounds/OpenSeas/Cesspit/DiveDown1-2.wav, DiveUp1-2.wav, Design/Cesspit.md

@@ -26774,4 +26774,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- arriving on a layer (round 1199, CesspitDive.Move; Source/AudioGen/cloud/PitDiveAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_DiveDown</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveDown1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveDown2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>36</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>30</min><max>120</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- breaking the surface of the crystal water (round 1199, CesspitDive.Move) -->
+  <SoundDef>
+    <defName>OS_Pit_DiveUp</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveUp1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DiveUp2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>36</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>25</min><max>100</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>
