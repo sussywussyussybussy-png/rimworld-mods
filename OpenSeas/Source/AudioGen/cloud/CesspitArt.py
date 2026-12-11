@@ -2223,6 +2223,26 @@ def _feature(kind, rnd):
             col = [(240, 160, 120), (140, 190, 220), (240, 220, 120)][k]
             d.ellipse([fx - 8, fy - 4, fx + 6, fy + 4], fill=col, outline=OUTLINE)
             d.polygon([(fx + 6, fy), (fx + 11, fy - 4), (fx + 11, fy + 4)], fill=col, outline=OUTLINE)
+    elif kind == 'DeadLetterDoor':
+        # round 1336: a heavy wooden door with a frosted glass panel, DEAD LETTERS in flaking gold on it, a light on
+        # behind, bundles of letters stacked dimly against the glass, a brass handle and a keyhole
+        cx = 100 + rnd.randint(-3, 3)
+        wood = rnd.choice([(96, 62, 40), (84, 56, 38), (108, 72, 46)])
+        dk = tuple(int(v * 0.7) for v in wood)
+        d.rectangle([cx - 54, 16, cx + 54, 192], fill=dk + (255,), outline=OUTLINE, width=5)                     # the frame
+        d.rectangle([cx - 44, 24, cx + 44, 192], fill=wood + (255,), outline=OUTLINE, width=4)                   # the door
+        d.rectangle([cx - 34, 34, cx + 34, 104], fill=(214, 220, 200, 255), outline=OUTLINE, width=4)            # frosted glass, lit
+        for k in range(7):                                                                                         # bundles behind it
+            x = cx - 30 + rnd.randint(0, 50); y = 60 + rnd.randint(0, 36)
+            d.rectangle([x, y, x + 14, y + 8], fill=(176, 180, 160, 255))
+        d.rectangle([cx - 30, 42, cx + 30, 56], fill=(214, 220, 200, 255))
+        for i, ch in enumerate('DEAD'):                                                                            # the gold lettering, as marks
+            x = cx - 26 + i * 13
+            d.rectangle([x, 44, x + 9, 53], outline=(200, 150, 50, 255), width=2)
+        d.line([(cx - 26, 58), (cx + 26, 58)], fill=(200, 150, 50, 255), width=2)
+        d.rectangle([cx - 34, 116, cx + 34, 180], outline=dk + (255,), width=4)                                  # the lower panel
+        d.ellipse([cx + 24, 108, cx + 36, 120], fill=(222, 176, 80, 255), outline=OUTLINE, width=2)              # the handle
+        d.rectangle([cx + 28, 124, cx + 32, 132], fill=OUTLINE)                                                    # the keyhole
     elif kind == 'PostScales':
         # round 1335: the sea's post office's brass parcel scales on a little counter: a flat pan, a dial with a red
         # needle, a stack of weights, and a stamp mudskipper's round stamp stuck to the side
@@ -5131,7 +5151,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap', 'PostScales']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap', 'PostScales', 'DeadLetterDoor']
 
 def features():
     import os

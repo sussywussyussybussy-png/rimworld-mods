@@ -1028,3 +1028,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 222: the parcel scales (phase 2)
 - The sea's post office now has brass parcel scales (new feature, new art): a diver who stands at them posts the heaviest thing in their pack home, once a dive; it turns up by the cesspit hole on the beach (PitPost.Scales).
 - Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/PostScales/; Design/Cesspit.md round 1335. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 223: the dead-letter office (phase 2)
+- A locked DEAD LETTERS door in the sea's post office (new feature, new art): opened with the postmaster there, or at night once the dead-letter ray is gone, it gives two handfuls of drowned letters and a mailbag, once a dive (PitPost.DeadLetters).
+- Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/DeadLetterDoor/; Design/Cesspit.md round 1336. Compiles clean. Not tested in the game.

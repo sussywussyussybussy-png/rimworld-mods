@@ -389,7 +389,7 @@ namespace OpenSeas
             "{C}, the dog waited at the gate for a year. Then she went looking. I like to think she found you. Love always"
         };
 
-        public static void Stomach(List<Thing> made)
+        public static void Stomach(List<Thing> made, string where = "in the dead-letter ray's stomach")
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
             if (def == null) return;
@@ -410,7 +410,7 @@ namespace OpenSeas
             CompPitLetter mc = mine.TryGetComp<CompPitLetter>();
             if (mc != null) { mc.custom = Old[Rand.Range(0, Old.Length)].Replace("{C}", to.LabelShort); mc.addressee = to.thingIDNumber; }
             made.Add(mine);
-            Messages.Message("There was a letter in the dead-letter ray's stomach addressed to " + to.LabelShort + ", by name, in a hand " + to.LabelShort + " might remember.", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("There was a letter " + where + " addressed to " + to.LabelShort + ", by name, in a hand " + to.LabelShort + " might remember.", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
         }
         // WRITING BACK (round 691). A colonist who reads a letter to the drowned, when the colony has dead of its own
         // they have not written to yet, writes one: OS_PitOwnLetter, "letter to <the dead>" (the one longest gone first).
@@ -617,6 +617,8 @@ namespace OpenSeas
                 try { Frank(map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish: " + e, 81224539); }
             }
+            try { DeadLetters(map, mem, master, night); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dead-letter office: " + e, 81224541); }
             try { Scales(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the parcel scales: " + e, 81224540); }
             try { Handwriting(map, mem, night); }
@@ -785,6 +787,69 @@ namespace OpenSeas
             }
         }
 
+        // THE DEAD-LETTER OFFICE (round 1336). At the start of a dive a door with a frosted glass panel, DEAD LETTERS on
+        // it in gold, stands by a wall (OS_PitFeature_DeadLetterDoor). It is locked: the postmaster has the key, and at
+        // night the dead-letter ray has the run of the room. It opens to a diver who stands at it DoorLooks looks, once a
+        // dive (deadOpened), while the postmaster is on the layer and up (he lets them in), or at night when there is no
+        // dead-letter ray alive on the layer. Inside, the letters whose answers never came, piled to the ceiling: two
+        // handfuls of them (as from the ray's stomach, and so perhaps one to a colonist by name) and a sodden mailbag.
+        // Locked, it says so once (toldDeadDoor).
+        public const string DeadDoorDef = "OS_PitFeature_DeadLetterDoor", RayDef = "Fish_Pit_DeadLetterShark";
+        public const int DoorLooks = 2;
+
+        static void SpawnByWall(ThingDef def, Map map)
+        {
+            for (int tries = 0; tries < 400; tries++)
+            {
+                IntVec3 c = CellFinder.RandomCell(map);
+                if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null) continue;
+                bool wall = false;
+                for (int i = 0; i < 4; i++) { IntVec3 n = c + GenAdj.CardinalDirections[i]; if (n.InBounds(map) && !n.Walkable(map)) wall = true; }
+                if (!wall && tries < 300) continue;
+                GenSpawn.Spawn(def, c, map);
+                return;
+            }
+        }
+
+        static void DeadLetters(Map map, PitMapMemory mem, FishPawn master, bool night)
+        {
+            ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DeadDoorDef);
+            if (dd == null || mem.deadOpened) return;
+            if (!mem.deadDoorPlaced) { mem.deadDoorPlaced = true; SpawnByWall(dd, map); return; }
+            List<Thing> doors = map.listerThings.ThingsOfDef(dd);
+            if (doors.Count == 0) return;
+            Thing door = doors[0];
+            bool open = master != null || (night && Near(map, RayDef, door.Position, 9999f) == null);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(door.Position, 1.9f)) { mem.deadNear.Remove(p.thingIDNumber); continue; }
+                if (!open)
+                {
+                    if (!mem.toldDeadDoor)
+                    {
+                        mem.toldDeadDoor = true;
+                        Messages.Message(p.LabelShort + " has tried the door marked DEAD LETTERS in the sea's post office. Locked. The postmaster has the key, and at night, they say, the dead-letter ray has the run of the room behind it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    continue;
+                }
+                int n;
+                mem.deadNear.TryGetValue(p.thingIDNumber, out n);
+                mem.deadNear[p.thingIDNumber] = ++n;
+                if (n < DoorLooks) { MoteMaker.ThrowText(door.DrawPos, map, "*click*", 2f); continue; }
+                mem.deadOpened = true;
+                var made = new List<Thing>();
+                Stomach(made, "in the dead-letter office");
+                Stomach(made, "in the dead-letter office");
+                ThingDef bag = DefDatabase<ThingDef>.GetNamedSilentFail(BagDef);
+                if (bag != null) made.Add(ThingMaker.MakeThing(bag));
+                for (int i = 0; i < made.Count; i++) GenPlace.TryPlaceThing(made[i], p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(door.DrawPos, map, "*creeeak*", 4f);
+                Find.LetterStack.ReceiveLetter("The dead-letter office", (master != null ? "The postmaster waddled over, took a key from somewhere in his pouch, and unlocked the door marked DEAD LETTERS for " + p.LabelShort + ", and stood aside." : "With the dead-letter ray gone from the hall, the door marked DEAD LETTERS was not locked after all, only stuck, and " + p.LabelShort + " put a shoulder to it.")
+                    + "\n\nBehind it, a long room piled to the ceiling with letters whose answers never came: tied in bundles, sorted by nobody, waiting. " + p.LabelShort + " has brought out what they could carry, and a mailbag that was never opened.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+        }
+
         // THE PARCEL SCALES (round 1335). At the start of a dive a set of brass parcel scales stands by a wall
         // (OS_PitFeature_PostScales, scalesPlaced). A diver who stands at them ScalesLooks looks, once a dive each
         // (posted), sets down the heaviest thing in their pack (not medicine, drugs or food: what they dive on), the
@@ -801,16 +866,7 @@ namespace OpenSeas
             if (!mem.scalesPlaced)
             {
                 mem.scalesPlaced = true;
-                for (int tries = 0; tries < 400; tries++)
-                {
-                    IntVec3 c = CellFinder.RandomCell(map);
-                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null) continue;
-                    bool wall = false;
-                    for (int i = 0; i < 4; i++) { IntVec3 n = c + GenAdj.CardinalDirections[i]; if (n.InBounds(map) && !n.Walkable(map)) wall = true; }
-                    if (!wall && tries < 300) continue;
-                    GenSpawn.Spawn(sd, c, map);
-                    break;
-                }
+                SpawnByWall(sd, map);
                 return;
             }
             List<Thing> scales = map.listerThings.ThingsOfDef(sd);

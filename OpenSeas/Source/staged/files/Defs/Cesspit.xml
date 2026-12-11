@@ -30035,4 +30035,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
 
+
+  <!-- THE DEAD-LETTER OFFICE (round 1336, PitPost.DeadLetters) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DeadLetterDoor</defName>
+    <label>door marked DEAD LETTERS</label>
+    <description>A heavy wooden door at the back of the post office with a panel of frosted glass, and on the glass in flaking gold: DEAD LETTERS. There is a light on behind it, and the shapes of bundles piled up to the ceiling, and something long and flat moving between them at night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DeadLetterDoor</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

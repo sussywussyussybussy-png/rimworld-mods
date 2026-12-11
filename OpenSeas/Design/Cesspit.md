@@ -637,7 +637,7 @@ What it means for the build:
 - ~~A fortune that comes true: "the next fish is a big one" boosts the next catch's size, "mind the stairs" gives a stumble on the next layer change.~~ Done in round 1331 (sleep like a stone, mind the stairs).
 - ~~The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.~~ Done in round 1332.
 - ~~A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.~~ Done in round 696 (express seals).
-- A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.
+- ~~A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.~~ Done in round 1336.
 - ~~The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.~~ Done in round 697.
 - ~~Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.~~ Done in round 1334.
 - Mailbags sold to a trader for more than the contents, because collectors want them sealed.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1336 (11 Dec), the dead-letter office
+At the start of a dive into the sea's post office a door marked DEAD LETTERS stands by a wall (OS_PitFeature_DeadLetterDoor, three variants of new art). It is locked (a message the first time a diver tries it): it opens, to a diver who stays at it two looks, once a dive, while the postmaster is on the layer and up (he has the key), or at night when there is no dead-letter ray alive on the layer. Behind it, the letters whose answers never came: two handfuls of drowned letters (perhaps one to a colonist by name) and an unopened mailbag, with a letter (PitPost.DeadLetters; PitPost.SpawnByWall now shared with the scales).
+Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (feature DeadLetterDoor), Textures/OpenSeas/Cesspit/Features/DeadLetterDoor/.
 
 ### Round 1335 (11 Dec), the parcel scales
 The scales the post office's description always spoke of are there now: at the start of a dive a set of brass parcel scales stands by a wall (OS_PitFeature_PostScales, three variants of new art). A diver who stands at them two looks, once a dive each, sets the heaviest thing in their pack on them (not medicine, drugs or food), a stamp mudskipper sticks itself on for the postage, and the post office sends it home: it is lying by the cesspit's hole on the beach (PitPost.Scales; PitMapMemory scalesPlaced, scalesNear, posted). With nothing to post, a message says so.

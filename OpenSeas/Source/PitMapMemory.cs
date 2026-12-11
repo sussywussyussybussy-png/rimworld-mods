@@ -64,6 +64,8 @@ namespace OpenSeas
         public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
         public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell fanworm
         public List<int> fortuned = new List<int>();
+        public bool deadDoorPlaced, deadOpened, toldDeadDoor;   // the dead-letter office's door, this dive (round 1336)
+        public Dictionary<int, int> deadNear = new Dictionary<int, int>();
         public bool scalesPlaced;                            // the post office's parcel scales stood on the counter, this dive (round 1335)
         public Dictionary<int, int> scalesNear = new Dictionary<int, int>();
         public List<int> posted = new List<int>();           // divers who have posted a parcel home, this dive
@@ -672,6 +674,11 @@ namespace OpenSeas
             if (fortuned == null) fortuned = new List<int>();
             Scribe_Collections.Look(ref readHand, "osReadHand", LookMode.Value);
             Scribe_Values.Look(ref scalesPlaced, "osScalesPlaced", false);
+            Scribe_Values.Look(ref deadDoorPlaced, "osDeadDoorPlaced", false);
+            Scribe_Values.Look(ref deadOpened, "osDeadOpened", false);
+            Scribe_Values.Look(ref toldDeadDoor, "osToldDeadDoor", false);
+            Scribe_Collections.Look(ref deadNear, "osDeadNear", LookMode.Value, LookMode.Value);
+            if (deadNear == null) deadNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref scalesNear, "osScalesNear", LookMode.Value, LookMode.Value);
             if (scalesNear == null) scalesNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref posted, "osParcelPosted", LookMode.Value);
