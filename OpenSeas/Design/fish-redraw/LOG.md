@@ -1188,3 +1188,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 262: the price tag (phase 2)
 - PitPost.Scales: the parcel's market value (MarketValue x stack) shows in the mote and the message, with a line by price band; struck the three duplicate scales-price ideas.
 - Files: Source/PitPost.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 263: a recipe for nothing (phase 2)
+- PitImagine.Impossible, first in FromCard: 1 in 6 while Bank's cooldown runs, a letter, OS_PitThought_ImpossibleRecipe (-3, 2 days) on Bank, readyAt reset to now.
+- Files: Source/PitImagine.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

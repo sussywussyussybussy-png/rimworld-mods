@@ -419,7 +419,7 @@ What it means for the build:
 - ~~A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.~~ Done in round 1298.
 - ~~The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.~~ Done in round 607.
 - ~~Whoever leaves the plates on the stoves at night could be glimpsed now and then: a pale cook in an old diving suit, who vanishes when looked at.~~ Done in round 608.
-- A recipe card for a dish that does not exist yet: Bank reads it and is upset, and the next imagining is free.
+- ~~A recipe card for a dish that does not exist yet: Bank reads it and is upset, and the next imagining is free.~~ Done in round 1376.
 - ~~The pale cook: on the night shift, a figure glimpsed at the far stoves that is gone when anyone walks over.~~ Done in round 608.
 - ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
 - ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1376 (11 Dec), a recipe for nothing
+
+One recipe card in six (from the drowned kitchen's dressers or the lost property office), while Bank is still waiting out the five days, is for a dish that does not exist: a creature nobody has seen, a method that cannot be done. Bank reads it, is upset (-3 for two days), and goes straight back to the fish: the next imagining is free.
+
+Files: Source/PitImagine.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1375 (11 Dec), the price tag
 
