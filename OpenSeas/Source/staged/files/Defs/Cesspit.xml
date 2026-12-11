@@ -26852,4 +26852,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- the deep's own sounds, on a layer on screen (round 1202, PitDeepSounds.cs; Source/AudioGen/cloud/PitDeepAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Deep</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepCreak1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepCreak2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepGroan1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepGroan2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepDrift1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepDrift2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/DeepCrackle1</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>22</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

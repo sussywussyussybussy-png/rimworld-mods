@@ -4548,6 +4548,16 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1202 (11 Dec), the deep's own sounds
+A layer on screen is never quite silent now: about one look in twelve (a little under once a game hour), quietly,
+on the camera, one of seven sounds of the deep (OS_Pit_Deep, never the same twice running): rock settling far off
+with a slow creak and a knock (DeepCreak1/2); something very large and far away calling once, low and bending,
+swallowed by the water with an echo (DeepGroan1/2); a stream of bubbles going past from one side to the other
+(DeepDrift1/2); the dry crackle of snapping shrimp all round (DeepCrackle1). All over a soft bed of moving water.
+Made by Source/AudioGen/cloud/PitDeepAudio.py; PitDeepSounds.Tick from PitHunt.
+Files: Source/PitDeepSounds.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224439), Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitDeepAudio.py (new), Sounds/OpenSeas/Cesspit/Deep*.wav (7).
+
 ### Round 1201 (11 Dec), wonder, heard
 The good surprises of a dive are heard as well as the bad: meeting one of the rare creatures (PitRareMeet) and finding
 a landmark (PitLandmarks) play a few soft glassy notes rising, bell-like, each ringing on over a breath of shimmering
