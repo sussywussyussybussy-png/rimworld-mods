@@ -676,7 +676,7 @@ What it means for the build:
 - ~~Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.~~ Done in round 1337.
 - ~~A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.~~ Done in round 1346.
 - Dodgem ray leather at home: red and chrome-spotted, makes a jacket that looks like a fairground car.
-- At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).
+- ~~At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).~~ Done in round 1429 (the ray is a porcupinefish now).
 - A prize booth at home: a building where tickets are cashed in, with a top shelf that shows the big prize (a carousel horse, at 100 tickets).
 - ~~Tickets as a currency with the drowned company's actors (theatre stratum) or the post office: postage paid in fair tickets.~~ The post office half done in round 1397.
 - ~~A ticket with a lucky number: one in fifty is golden and wins the top prize at once.~~ Done in round 1362.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1429 (11 Dec), the dodgem plate
+A joke dish at the pit sushi counter: a whole dodgem porcupinefish steamed till it puffs, on a plate with a rubber bumper (OS_PitBumperPlate, from 0.5 of dodgem porcupinefish, cooking 4). Lying about it now and then goes "*bonk*" or "*boing*" (CompPitBumperPlate); whoever eats it gets "my dinner bumped me" (+3, a day) and a little social joy. New art: Dishes/BumperPlate.
+Files: Source/PitFair.cs (CompPitBumperPlate), Source/staged/files/Defs/Cesspit.xml (OS_PitBumperPlate, OS_PitMake_BumperPlate, OS_PitThought_BumperPlate), Source/AudioGen/cloud/CesspitArt.py (bumperplate), Textures/OpenSeas/Cesspit/Dishes/BumperPlate.png.
 
 ### Round 1428 (11 Dec), back in town
 A year after the last parade (PitLog.paradeAt; for an old save, the year starts the first time it is checked), the drowned menagerie comes back: the finale can happen again (paradeDone cleared, PitLog.seasonsBack counted), a letter on the next menagerie dive ("Back in town": fresh straw, new padlocks, touched-up boards), and a new board in the draw, BACK BY POPULAR DEMAND, with its own ledger truth. A later parade gives the same thoughts and procession but no second drum; its letter has the drum beating by itself at home.

@@ -31185,4 +31185,69 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE DODGEM PLATE (round 1429, PitFair.cs CompPitBumperPlate): a joke dish -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitBumperPlate</defName>
+    <label>dodgem plate</label>
+    <description>A whole dodgem porcupinefish, steamed until it puffed up round as a ball, served on a plate with a rubber bumper round the rim. It does not stay where it is put. Nobody has ever eaten one without laughing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/BumperPlate</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+      <li Class="OpenSeas.CompProperties_PitBumperPlate"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_BumperPlate</defName>
+    <label>cook dodgem plate</label>
+    <description>Steam a whole dodgem porcupinefish at the pit sushi counter until it puffs.</description>
+    <jobString>Cooking a dodgem plate.</jobString>
+    <workAmount>600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_DodgemRay</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Fish_Pit_DodgemRay</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitBumperPlate>1</OS_PitBumperPlate>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BumperPlate</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my dinner bumped me</label>
+        <description>The dodgem plate came round the table at me on its own, bonk, into my elbow, and then into the salt, and then back into me. I had to chase it to eat it. I'm still laughing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

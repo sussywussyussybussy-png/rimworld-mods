@@ -949,4 +949,35 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cashing in fair tickets: " + e, 81224097); }
         }
     }
+
+    // THE DODGEM PLATE (round 1429). A whole dodgem porcupinefish, puffed, on a plate with a rubber bumper (OS_PitBumperPlate,
+    // cooked at the pit sushi counter). Lying about it now and then goes "*bonk*" against whatever it is next to; whoever
+    // eats it gets "my dinner bumped me" (+3) and a little laughter (joy).
+    public class CompProperties_PitBumperPlate : CompProperties
+    {
+        public CompProperties_PitBumperPlate() { compClass = typeof(CompPitBumperPlate); }
+    }
+
+    public class CompPitBumperPlate : ThingComp
+    {
+        public const float BonkOdds = 0.08f, Laugh = 0.12f;
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (parent.Spawned && Rand.Chance(BonkOdds)) MoteMaker.ThrowText(parent.DrawPos, parent.Map, Rand.Bool ? "*bonk*" : "*boing*", 2f);
+        }
+
+        public override void PostIngested(Pawn ingester)
+        {
+            base.PostIngested(ingester);
+            try
+            {
+                if (ingester == null || ingester.RaceProps == null || !ingester.RaceProps.Humanlike) return;
+                PitThoughts.Give(ingester, "OS_PitThought_BumperPlate");
+                if (ingester.needs != null && ingester.needs.joy != null) ingester.needs.joy.GainJoy(Laugh, JoyKindDefOf.Social);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dodgem plate: " + e, 81237111); }
+        }
+    }
 }
