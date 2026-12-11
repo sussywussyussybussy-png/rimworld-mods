@@ -290,10 +290,10 @@ What it means for the build:
 - ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
 - A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
-- Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.
+- ~~Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.~~ Done in round 1221 (on the old bars' inspect panes).
 - Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
 - The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
-- A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
+- ~~A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").~~ Done in round 1221.
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
 - ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
 - ~~Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.~~ Covered: PitFilters gives every biome its tint and two moving motifs.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1221 (11 Dec), the pit bar's sign
+
+The pit sushi bar is named for the deepest layer the colony has reached (PitBarSign.cs): its inspect pane reads "Over the door: The Twilight Shelf Counter" (the layer's own name, CesspitLayers.BaseName, whatever its biome; past the mirror floor "The Unbottom Counter, layer 12"), and each new depth record repaints it, with a message when there is a pit bar. And while the pit bar is still locked, every ordinary sushi bar's inspect pane shows how far along it is (PitBar.Progress). A postfix on Building_SushiBar.GetInspectString.
+Files: Source/PitBarSign.cs (new), Source/CesspitDive.cs, Source/Cesspit.cs.
 
 ### Round 1220 (11 Dec), dive meals
 

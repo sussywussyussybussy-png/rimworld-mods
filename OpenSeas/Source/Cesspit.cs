@@ -331,6 +331,7 @@ namespace OpenSeas
                 if (can != null) h.Patch(can, new HarmonyMethod(typeof(Cesspit), "CanFire_Pre"));
                 CesspitDiving.Patch(h, notes);
                 PitBarPatches.Patch(h, notes);
+                PitBarSign.Patch(h, notes);        // named for the deepest (round 1221)
                 PitImagine.Patch(h, notes);     // Bank and Imagine (PitImagine.cs)
                 PitCarve.Patch(h, notes);       // carving a big carcass where it lies (PitCarve.cs, round 1190)
                 PitDishes.Patch(h, notes); PitLog.Patch(h, notes);

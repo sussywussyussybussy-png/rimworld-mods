@@ -524,3 +524,7 @@
 ## 2026-12-11, round 106: dive meals (phase 2)
 - Antifreeze stew (frost hake/lumenfish) and vent broth (ember goby), cooked at a stove: +10 warmth / +10 cooling on the layers for 20000 ticks (hediffs with PitGear); bowl art
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAntifreezeStew.png, PitVentBroth.png, Design/Cesspit.md
+
+## 2026-12-11, round 107: the pit bar's sign (phase 2)
+- Pit sushi bar's inspect pane names it for the deepest layer reached ("The Twilight Shelf Counter"), repainted with a message on each depth record; ordinary bars show PitBar.Progress while the pit bar is locked
+- Files: Source/PitBarSign.cs (new), Source/CesspitDive.cs, Source/Cesspit.cs, Design/Cesspit.md
