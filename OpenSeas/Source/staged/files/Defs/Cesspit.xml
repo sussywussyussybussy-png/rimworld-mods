@@ -31569,4 +31569,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- OUT BEFORE CLOSING (round 1452, PitLido.cs OutBefore) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_OutBefore</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>out before closing</label>
+        <description>We came up out of the drowned lido before the bell, towels round our shoulders, hair still wet, and the whole evening still to go. That's the best way to leave the baths.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

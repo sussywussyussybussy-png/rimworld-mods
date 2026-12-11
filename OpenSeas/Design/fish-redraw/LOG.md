@@ -1521,3 +1521,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 338: the cafe freezer (phase 2)
 - Once ever after 3 board dives, the lido cafe's freezer is left for the divers: a minified unpowered food store where rot runs at a tenth. New art PitCafeFreezer. Design round 1451.
 - Files: Source/PitLido.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCafeFreezer.png, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 339: out before closing (phase 2)
+- Surfacing out of the lido before the closing bell gives the party "out before closing" (+1) and a message. Design round 1452.
+- Files: Source/PitLido.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.

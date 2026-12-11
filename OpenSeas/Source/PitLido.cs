@@ -22,6 +22,8 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - OUT BEFORE CLOSING (round 1452). The party that goes up out of the lido while it is still open (CesspitDive calls
+//    OutBefore as the layer is left) is "out before closing" (+1): towels round the shoulders, wet hair, the walk home.
 //  - THE CAFE FREEZER (round 1451). Once ever (PitLog.freezerGot), when the café opens on a dive after the colony's
 //    FreezerDives-th dive off the boards, FreezerOdds, the café's chest freezer is left out by the hatch for the divers
 //    (OS_PitCafeFreezer, minified). At home it is a little food store that needs no power: what is in it keeps,
@@ -425,6 +427,21 @@ namespace OpenSeas
         {
             int h = GenLocalDate.HourOfDay(map);
             return h >= OpenHour && h < CloseHour;
+        }
+
+        // ---------------------------------------------------------------- out before closing (round 1452)
+        public static void OutBefore(Map from, string biome, List<Pawn> party)
+        {
+            if (from == null || biome != Key || party == null || !Open(from)) return;
+            var names = new List<string>();
+            for (int i = 0; i < party.Count; i++)
+            {
+                Pawn p = party[i];
+                if (p == null || p.Dead || !p.IsColonist) continue;
+                PitThoughts.Give(p, "OS_PitThought_OutBefore");
+                names.Add(p.LabelShort);
+            }
+            if (names.Count > 0) Messages.Message(string.Join(", ", names.ToArray()) + " came up out of the drowned lido before the bell, towels round their shoulders and their hair still wet, the way you leave the baths on a summer afternoon with the whole evening still to go.", MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the cafe freezer (round 1451)

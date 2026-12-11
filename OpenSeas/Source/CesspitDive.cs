@@ -849,6 +849,7 @@ namespace OpenSeas
             var party = new List<Pawn>();
             IReadOnlyList<Pawn> all = from.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++) if (all[i].Faction == Faction.OfPlayer && !all[i].Dead) party.Add(all[i]);
+            string leftBiome = d.biome;
             LongEventHandler.QueueLongEvent(delegate
             {
                 try
@@ -873,6 +874,8 @@ namespace OpenSeas
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
+                    try { PitLido.OutBefore(from, leftBiome, party); }      // out of the lido before the bell (round 1452)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] out before closing: " + e, 81237133); }
                     PocketMapUtility.DestroyPocketMap(from);
                     try { PitPost.Stairs(party); }       // "mind the stairs" (PitPost.cs, round 1331)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] minding the stairs: " + e, 81224536); }
