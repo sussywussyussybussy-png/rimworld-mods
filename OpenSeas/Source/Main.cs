@@ -63,7 +63,7 @@ namespace OpenSeas
             var h = new Harmony("local.openseas");
             var notes = new List<string>();
             Exhaustion.Patch(h, notes);
-            Islands.Patch(h, notes);
+            // Islands.Patch(h, notes);       // off (11 Dec): the user lost right-click moves onto water after it went in
             SeaWeather.Patch(h, notes);
             Surfacing.Patch(h, notes);
             Diving.Patch(h, notes);
