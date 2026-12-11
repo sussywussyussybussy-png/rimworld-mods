@@ -1004,3 +1004,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 216: the nursery's rocking horse (phase 2)
 - A rocking horse now stands among the drowned nursery's cradles; ridden at night, every cradle rocks at once (all count as rocked) and the rider sings the lullaby (PitNursery.Horse). Reuses the toyshop horse's def and art.
 - Files: Source/PitNursery.cs; Design/Cesspit.md round 1329. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 217: a barnacle mobile over the bed (phase 2)
+- Butchered barnacle mobiles leave OS_PitBarnacleMobile; by a bed at night it speeds the sleeper's rest and gives +2 (CompPitMobile). New art. Rocking horse description made flavour-only and true for both layers.
+- Files: Source/PitNursery.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBarnacleMobile.png; Design/Cesspit.md round 1330. Compiles clean. Not tested in the game.

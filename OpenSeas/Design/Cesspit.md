@@ -615,7 +615,7 @@ What it means for the build:
 - ~~Rattle crab shells as rattles: a baby at home given one is happy all day; shaken at a bogey shark, it scares it off.~~ Done in round 686.
 - ~~A rocking horse in the nursery that a diver can ride a little way across the floor and back.~~ Done in round 1329.
 - ~~A rocking horse in the nursery: a diver who climbs on rocks a little way across the floor and back, and every cradle in the room rocks with it.~~ Done in round 1329.
-- Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.
+- ~~Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.~~ Done in round 1330.
 - ~~Cradle fry: rocked to sleep in a cradle by day, a cloud of them settles in it, and a diver can lift the cradle's whole sleeping catch out at once.~~ Done in round 688.
 - ~~A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.~~ Done in round 1329.
 - ~~Round 689, the nursery's last: every cradle rocked in one dive, and the nursery's ceiling of painted ducks and boats comes alive and sails away.~~ Done in round 689.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1330 (11 Dec), a barnacle mobile over the bed
+A butchered barnacle mobile leaves its driftwood bar, barnacles and all (OS_PitBarnacleMobile, PitKeepsakes; art PitBarnacleMobile.png). Set down indoors within a step and a half of a bed, at night it turns, and whoever is asleep in that bed rests faster (about a fifth of a night's sleep extra over a night), so they wake rested and early: "a mobile over the bed" (+2) (CompPitMobile, in PitNursery.cs). Also: the rocking horse's description no longer speaks only of the toyshop (it now stands in the nursery too) and lost its mechanics paragraph.
+Files: Source/PitNursery.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (barnaclemobile), Textures/OpenSeas/Cesspit/PitBarnacleMobile.png.
 
 ### Round 1329 (11 Dec), the nursery's rocking horse
 At the start of a dive into the drowned nursery, a rocking horse (the toyshop's feature, OS_PitFeature_RockingHorse) stands among the cradles. Once a dive a diver who stays at it three looks climbs on (recreation, "rode the rocking horse" +4). By day the cradles only creak along. At night every cradle in the room rocks with it at once: each counts as rocked (towards the nursery sleeping), and the lullaby comes out of the rider, so everything within earshot sleeps for an hour (PitNursery.Horse; the toyshop's horse fields in PitMapMemory serve, the nursery being its own layer).

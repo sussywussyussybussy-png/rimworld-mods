@@ -67,6 +67,44 @@ namespace OpenSeas
 
     public class CompProperties_PitBlanket : CompProperties { public CompProperties_PitBlanket() { compClass = typeof(CompPitBlanket); } }
 
+    // A BARNACLE MOBILE AT HOME (round 1330): a butchered barnacle mobile leaves its driftwood bar (OS_PitBarnacleMobile,
+    // PitKeepsakes), the barnacles closed up and still. Set down by a bed (within a step and a half, indoors), at night it
+    // turns, slowly, on its own, and whoever is asleep in that bed rests faster (a little each rare tick, a fifth of a
+    // night's sleep over a night), so they wake rested and early; "a mobile over the bed" (+2).
+    public class CompPitMobile : ThingComp
+    {
+        public const float Reach = 1.5f, Rest = 0.002f;
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                Thing t = parent;
+                if (!t.Spawned || !PitBiomes.NightNow()) return;
+                Room room = t.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                bool turned = false;
+                foreach (Pawn p in t.Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.needs == null || p.needs.rest == null) continue;
+                    Building_Bed bed = p.CurrentBed();
+                    if (bed == null || bed.GetRoom() != room) continue;
+                    bool near = false;
+                    foreach (IntVec3 c in bed.OccupiedRect()) if (c.InHorDistOf(t.Position, Reach)) { near = true; break; }
+                    if (!near) continue;
+                    p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + Rest);
+                    PitThoughts.Give(p, "OS_PitThought_MobileOverBed");
+                    turned = true;
+                }
+                if (turned && Rand.Chance(0.1f)) MoteMaker.ThrowText(t.DrawPos, t.Map, "*turns*", 2f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a barnacle mobile at home: " + e, 81224535); }
+        }
+    }
+
+    public class CompProperties_PitMobile : CompProperties { public CompProperties_PitMobile() { compClass = typeof(CompPitMobile); } }
+
     // the nursemaid's whiskers, bound into a little brush (round 683): drawn through the air at home it hums her tune,
     // and every animal within Calm cells that is manhunting stops, and goes back to being an animal; colony animals
     // and the colonist's own are soothed (a thought for the user). Once a day (CompPitWhiskers.last).

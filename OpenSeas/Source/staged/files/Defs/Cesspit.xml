@@ -19474,7 +19474,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_RockingHorse</defName>
     <label>rocking horse</label>
-    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, stood in the window of the drowned toyshop, rocking, very slowly, by itself, creak, creak.\n\nA diver who stands at it a moment gets on, and it takes them somewhere, and brings them back, a day older or a day younger.</description>
+    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, rocking, very slowly, by itself, creak, creak, in the drowned toyshop's window or among the drowned nursery's cradles. It is far too small for anyone who comes down here, and it does not mind.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/RockingHorse</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -29910,6 +29910,49 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>washed properly</label>
         <description>I had a proper wash with the soap the matron left. Behind the ears too. I feel like a new person, and slightly told off.</description>
         <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- A BARNACLE MOBILE AT HOME (round 1330, PitKeepsakes; CompPitMobile in PitNursery.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBarnacleMobile</defName>
+    <label>barnacle mobile</label>
+    <description>A scrap of grey driftwood from the drowned nursery, hung all over with goose barnacles on their dusky stalks, closed up now, pale pink, swaying a little when nobody touches it. It was the thing that turned over the cradles. It still turns, at night, when it thinks nobody is looking.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBarnacleMobile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>4</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitMobile" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MobileOverBed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a mobile over the bed</label>
+        <description>The barnacle mobile by my bed turned all night, slowly, and I watched it until I didn't. I woke up early and wide awake, like when I was very small.</description>
+        <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
