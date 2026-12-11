@@ -34,6 +34,10 @@ namespace OpenSeas
         public int streak;                           // ordinary bounties paid in a row (round 596)
         public List<string> pinned = new List<string>();     // bounties paid, "creature label|silver|who", oldest first (round 1246, the bounty board)
         public const int StreakHurry = 3, StreakGap = 60000;
+        // BANK'S STREAK GIFT (round 1270): who brought in each bounty of the streak, and what, in order; at five in a row
+        // Bank names a creature of the streak after the one who brought most of them in (PitLog.bankNamed)
+        public List<string> streakBy = new List<string>(), streakFish = new List<string>();
+        public const int GiftAt = 5;
 
         public PitBounty(Game g) { }
         public static PitBounty Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitBounty>(); } }
@@ -50,6 +54,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref streak, "osBountyStreak", 0);
             Scribe_Collections.Look(ref pinned, "osBountyPinned", LookMode.Value);
             if (pinned == null) pinned = new List<string>();
+            Scribe_Collections.Look(ref streakBy, "osBountyStreakBy", LookMode.Value);
+            Scribe_Collections.Look(ref streakFish, "osBountyStreakFish", LookMode.Value);
+            if (streakBy == null) streakBy = new List<string>();
+            if (streakFish == null) streakFish = new List<string>();
         }
 
         static Pawn Bank()
@@ -81,6 +89,7 @@ namespace OpenSeas
                     LetterDefOf.NeutralEvent, bank);
                 want = null;
                 streak = 0;
+                streakBy.Clear(); streakFish.Clear();
                 next = now + Gap;
                 return;
             }
@@ -171,8 +180,40 @@ namespace OpenSeas
                 + " silver" + (at == null ? " (or would, but there is nobody about to hand it to)" : "") + ", and is so pleased they can Imagine again at once." + (!rare && streak >= 2 ? " That is " + streak + " in a row: Bank pays " + Mathf.RoundToInt((StreakBonus(streak) - 1f) * 100f) + "% more for it" + (streak >= StreakHurry ? ", and cannot wait to ask for the next one" : "") + "." : "") + (paid > 1 ? " (Bounties paid so far: " + paid + ".)" : ""),
                 LetterDefOf.PositiveEvent, at == null ? new LookTargets(f) : new LookTargets(at));
             if (rare) { rareWant = null; return; }
+            streakBy.Add(by is Pawn ? ((Pawn)by).LabelShort : ""); streakFish.Add(f.Fish.defName);
+            if (streak == GiftAt)
+            {
+                try { Gift(bank); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank's streak gift: " + e, 81224490); }
+            }
             want = null;
             next = Find.TickManager.TicksGame + (streak >= StreakHurry ? StreakGap : Gap);
+        }
+
+        void Gift(Pawn bank)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            var counts = new Dictionary<string, int>();
+            string best = null;
+            for (int i = 0; i < streakBy.Count; i++)
+            {
+                string w = streakBy[i];
+                if (w.NullOrEmpty()) continue;
+                int c; counts.TryGetValue(w, out c); counts[w] = c + 1;
+                if (best == null || counts[w] > counts[best]) best = w;
+            }
+            if (best == null) return;
+            string fish = null;
+            for (int i = streakFish.Count - 1; i >= 0 && fish == null; i--)
+                if (!log.bankNamed.ContainsKey(streakFish[i])) fish = streakFish[i];
+            if (fish == null) return;
+            log.bankNamed[fish] = best;
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(fish);
+            string label = d == null ? fish : d.label;
+            Find.LetterStack.ReceiveLetter("Bank's gift", "Five in a row! Bank is so happy they have given something back: a name. From now on, in the pit log, the " + label + " is \"" + best + "'s " + label
+                + "\", after " + best + ", who brought in " + counts[best] + " of the five. Bank says it is only fair. Bank also says they will be very cross if anyone calls it anything else.",
+                LetterDefOf.PositiveEvent, bank);
         }
 
         public static float StreakBonus(int inRow) { return 1f + Mathf.Clamp(inRow - 1, 0, 5) * 0.1f; }

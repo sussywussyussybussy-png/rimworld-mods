@@ -397,7 +397,7 @@ What it means for the build:
 - Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
 - A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
-- Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).
+- ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
 - Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).
 - Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1270 (11 Dec), Bank's streak gift
+Bank now remembers who brought in each ordinary bounty of a streak, and what it was (PitBounty.streakBy and streakFish; cleared when the streak ends). At five in a row, Bank gives something back: a name. The latest creature of the streak that has no name yet is named after the colonist who brought most of the five in (PitLog.bankNamed). A letter says so, and from then on the pit log lists it as "Stacy's tuna (named by Bank, ...)". In the pit log only.
+Files: Source/PitBounty.cs (streakBy, streakFish, Gift), Source/PitLog.cs (bankNamed, Name).
 
 ### Round 1269 (11 Dec), nets bring their fish up alive (user request)
 "Net fishing yields sashimi, it makes no sense, have it yield live fish." Hauling in a ship's fishing net (Building_FishingNet.TakeAll) now gives one live fish for every fish in it, each with a rarity rolled for itself. The whale-mended net still lifts each one a grade. A fish with no live twin still comes up as before. The net's contents read "12 live tuna". Rod fishing from the ship ("Fish here") already landed live fish.

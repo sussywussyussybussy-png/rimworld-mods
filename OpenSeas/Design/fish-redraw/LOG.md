@@ -765,3 +765,7 @@
 ## 2026-12-11, round 156: nets bring their fish up alive (user request, phase 2)
 - Building_FishingNet.TakeAll makes one live fish per fish (LiveFish.Alive, each graded on its own; the whale-mended bump applies). Contents() says "live". Fish without a live twin are unchanged.
 - Files: Source/FishingNet.cs; Design/Cesspit.md round 1269. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 157: Bank's streak gift (phase 2)
+- PitBounty tracks who brought in each bounty of a streak and what it was. At five in a row, Gift() names the latest unnamed creature of the streak after whoever brought in the most, in PitLog.bankNamed (saved), and sends a letter. The pit log shows "<name>'s <creature> (named by Bank)".
+- Files: Source/PitBounty.cs, Source/PitLog.cs; Design/Cesspit.md round 1270 (idea struck). Compiles clean. Not tested in the game.
