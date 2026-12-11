@@ -439,9 +439,31 @@ namespace OpenSeas
             }
             if (star == null) return 0f;
             MoteMaker.ThrowText(star.DrawPos, star.Map, "*signs a napkin*", 3f);
+            try { Napkin(star, diner, bar); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a signed napkin: " + e, 81224556); }
             if (star.skills != null) star.skills.Learn(SkillDefOf.Social, 150f, true);
             why += sang ? ", and " + star.LabelShort + ", who sang with the diva at the bottom of the sea, was right there at the bar, and signed a napkin" : ", and the star of the drowned theatre was at the bar, and signed a napkin";
             return sang ? 0.4f : 0.2f;
+        }
+
+        // A SIGNED NAPKIN (round 1357): once a day a star's signature at the bar is a real napkin (OS_PitSignedNapkin,
+        // CompPitSigned names the star), and the diner keeps it: in their pocket, or on the counter if they have none. A
+        // colonist diner gets "a signed napkin" (+2); a visitor takes it home.
+        public const string NapkinDef = "OS_PitSignedNapkin";
+
+        static void Napkin(Pawn star, Pawn diner, Building_SushiBar bar)
+        {
+            PitLog log = PitLog.Get;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(NapkinDef);
+            if (log == null || def == null) return;
+            int day = GenDate.DaysPassed, last;
+            if (log.napkinDay.TryGetValue(star.thingIDNumber, out last) && last == day) return;
+            log.napkinDay[star.thingIDNumber] = day;
+            Thing napkin = ThingMaker.MakeThing(def);
+            CompPitSigned c = napkin.TryGetComp<CompPitSigned>();
+            if (c != null) c.signer = star.LabelShort;
+            if (diner == null || diner.inventory == null || !diner.inventory.innerContainer.TryAdd(napkin)) GenPlace.TryPlaceThing(napkin, bar.Position, bar.Map, ThingPlaceMode.Near);
+            if (diner != null && diner.IsColonist) PitThoughts.Give(diner, "OS_PitThought_SignedNapkin");
         }
 
         public const string UsherDef = "Fish_Pit_Usherfish", ProgrammeDef = "OS_PitProgramme";
@@ -1036,6 +1058,24 @@ namespace OpenSeas
     }
 
     public class CompProperties_PitProgramme : CompProperties { public CompProperties_PitProgramme() { compClass = typeof(CompPitProgramme); } }
+
+    // a napkin from the sushi bar signed by a star of the drowned theatre (round 1357)
+    public class CompPitSigned : ThingComp
+    {
+        public string signer;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref signer, "osSigner", null);
+        }
+
+        public override string TransformLabel(string label) { return signer.NullOrEmpty() ? label : label + " (" + signer + ")"; }
+
+        public override string CompInspectStringExtra() { return signer.NullOrEmpty() ? null : "Signed by " + signer + ", star of the drowned theatre."; }
+    }
+
+    public class CompProperties_PitSigned : CompProperties { public CompProperties_PitSigned() { compClass = typeof(CompPitSigned); } }
 
     // a drowned newspaper's review of a performance on the drowned stage (round 1352)
     public class CompPitReview : ThingComp

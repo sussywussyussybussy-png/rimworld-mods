@@ -1112,3 +1112,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 243: dishes from a tray at the interval (phase 2)
 - PitStage.Tray at 12h: a diver within House of the stage sells up to TrayMax (3) CompDish dishes from inventory for 2x market value in silver; OS_PitThought_IntervalTray (+2); once a dive (mem.trayed saved).
 - Files: Source/PitStage.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 244: a signed napkin (phase 2)
+- PitStage.Napkin from Star (a finished meal): once a day per star (PitLog.napkinDay saved) OS_PitSignedNapkin with CompPitSigned goes to the diner's inventory or by the bar; colonist diners get OS_PitThought_SignedNapkin (+2). New art signednapkin().
+- Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSignedNapkin.png, Design/Cesspit.md.

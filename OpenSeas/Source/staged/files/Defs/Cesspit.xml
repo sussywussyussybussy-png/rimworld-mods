@@ -30373,4 +30373,43 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1357: a napkin signed by a star of the drowned theatre at the sushi bar (PitStage.Napkin) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSignedNapkin</defName>
+    <label>signed napkin</label>
+    <description>A paper napkin from the sushi bar, folded in a triangle, with the bar's little red fish in the corner, a spot of soy sauce, and right across the middle, in a big looping hand, the signature of somebody who once had a standing ovation at the bottom of the sea.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSignedNapkin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>2</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitSigned" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SignedNapkin</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a signed napkin</label>
+        <description>The star of the drowned theatre was at the sushi bar and signed my napkin. I'm keeping it. It has soy sauce on it and I don't care.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
