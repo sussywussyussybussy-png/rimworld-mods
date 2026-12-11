@@ -248,7 +248,7 @@ What it means for the build:
 - A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
 - The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.
-- The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).
+- ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
 - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
@@ -4491,6 +4491,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1120 (11 Dec), ways for the crystal shallows
 - The surface's five fish were the only ones in the cesspit without ways. Now (PitWays, which already ran on the surface): the glass minnow is Shy and Alarm (a shoal turns away from a wader all at once, and bolts if one is hurt); the prism perch Spines and Dazzle (spiny, and every scale a prism); the sunsucker Ink, as a cloud of sand when it lifts off the bottom ("sand!"); the crystal ribbon Shy (it slides away like a dropped scarf); the bubble carp Alarm (its bubble never works, and the others bolt)
 - The layer-1 night life that rises into the shallows (round 1116) keeps its own ways there
+
+### Round 1121 (11 Dec), the sunsucker's warm belly
+- A sunsucker (the crystal shallows' gold flatfish, the fish item) carried down in hand or in the pack is still warm with the surface's sun: the diver stands water 4° colder (CesspitBody.WetMin; one is enough, more do not add)
+- Their status line on Dive, Surface and Down the hole says "warmed by a sunsucker"; a reason to fish the shallows before a winter dive
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

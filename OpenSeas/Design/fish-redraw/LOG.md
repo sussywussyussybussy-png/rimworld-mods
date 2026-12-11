@@ -47,3 +47,8 @@ One entry per round: date, what changed, files.
 - The surface's five fish get ways (glass minnow Shy|Alarm, prism perch Spines|Dazzle, sunsucker Ink as "sand!",
   crystal ribbon Shy, bubble carp Alarm). Compiled clean.
 - Files: Source/PitWays.cs, Design/Cesspit.md (round 1120; idea struck).
+
+## 2026-12-11, round 7: the sunsucker's warm belly (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- A diver carrying a sunsucker (hand or pack) stands cesspit water 4° colder; shown on their status line. Compiled clean.
+- Files: Source/CesspitBody.cs (CarriesSunsucker, WetMin, Status), Design/Cesspit.md (round 1121; idea struck).

@@ -156,7 +156,22 @@ namespace OpenSeas
             float worn = p.GetStatValue(StatDefOf.ComfyTemperatureMin);
             float warm = 0f;
             foreach (PitGear g in Gear(p)) warm += g.warm;
+            if (CarriesSunsucker(p)) warm += SunsuckerWarmth;
             return bare + Mathf.Min(0f, worn - bare) * 0.5f - warm;
+        }
+
+        // THE SUNSUCKER'S WARM BELLY (round 1120b): a sunsucker carried down (in hand or in the pack) is still warm with the
+        // surface's sun, and keeps a diver a few degrees warmer in the cold layers. One is enough; more do not add.
+        public const string Sunsucker = "Fish_Pit_Sunsucker";
+        public const float SunsuckerWarmth = 4f;
+        public static bool CarriesSunsucker(Pawn p)
+        {
+            if (p == null) return false;
+            if (p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def.defName == Sunsucker) return true;
+            if (p.inventory == null) return false;
+            ThingOwner inv = p.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++) if (inv[i].def.defName == Sunsucker) return true;
+            return false;
         }
 
         public static float WetMax(Pawn p)
@@ -208,7 +223,8 @@ namespace OpenSeas
             float pr = CesspitLayers.Pressure(depth), r = Rating(p);
             float t = CesspitLayers.Temperature(depth), x = Exposure(p, t);
             return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "")
-                + (x < 0f ? ", chilled by " + t.ToString("0") + "°C water (" + (-x).ToString("0") + "° too cold)" : x > 0f ? ", scalded by " + t.ToString("0") + "°C water (" + x.ToString("0") + "° too hot)" : "");
+                + (x < 0f ? ", chilled by " + t.ToString("0") + "°C water (" + (-x).ToString("0") + "° too cold)" : x > 0f ? ", scalded by " + t.ToString("0") + "°C water (" + x.ToString("0") + "° too hot)" : "")
+                + (CarriesSunsucker(p) ? ", warmed by a sunsucker" : "");
         }
 
         // Every Step ticks, for everyone of the colony on the layer.
