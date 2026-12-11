@@ -270,3 +270,9 @@
 ## 2026-12-11, round 46: the brinicles freeze (phase 2)
 - Brinicles freeze divers a moment (chill) and small creatures for 20 s; the field creaks. Compiled clean.
 - Files: Source/PitBrinicle.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1160).
+
+## 2026-12-11, round 47: the sulphur springs smell (phase 2)
+- Divers on the sulphur springs get a -2 smell thought; chimneys belch clouds that give nearby divers a little toxic
+  buildup. Compiled clean; Cesspit.xml parses.
+- Files: Source/PitSulphur.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
+  (OS_PitThought_SulphurSmell), Design/Cesspit.md (round 1161).

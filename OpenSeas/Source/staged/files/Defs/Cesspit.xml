@@ -25667,4 +25667,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- the sulphur springs smell (round 1161, PitSulphur.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SulphurSmell</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the smell of the sulphur springs</label>
+        <description>Rotten eggs and struck matches, through the helmet, through everything. I can taste it.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

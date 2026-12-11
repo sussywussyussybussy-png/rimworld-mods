@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1161 (11 Dec), the sulphur springs smell
+- On the sulphur springs every awake diver has "the smell of the sulphur springs" (-2: rotten eggs and struck matches, through the helmet), renewed while they stay and lasting a quarter of a day after
+- The sulphur chimneys now and then belch a sour yellow cloud ("hiss"); a diver within three cells breathes some of it (a little toxic buildup, "cough"): keep off the chimneys
+- PitSulphur.cs, from PitHunt's 250-tick list; thought OS_PitThought_SulphurSmell; ErrorOnce 81224413
+
 ### Round 1160 (11 Dec), the brinicles freeze
 - On the brinicle field the icicles of brine freeze what touches them. A diver beside one may brush it (at most once an hour): frozen to it a moment, a little hypothermia, "frozen!"; the field creaks round them now and then
 - A small creature beside one may be frozen where it stands for twenty seconds, "frozen in", held like a fly in ice and easy to take; the first time each layer a message says so
