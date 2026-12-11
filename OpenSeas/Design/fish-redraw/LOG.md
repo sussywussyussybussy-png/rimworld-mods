@@ -1044,3 +1044,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 226: a goldfish funeral (phase 2)
 - A bowled goldfish now dies of old age 2-4 years after it was won: a letter, a little colony funeral (+1 for all, -2 for its winner), and the bowl stays empty (Building_PitGoldfishBowl.OldAge).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1339. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 227: a whole tune (phase 2)
+- A diver on a carousel horse when the calliope iguana plays a whole tune gets +5; everyone on the layer hums it for a day (+1) (PitFair.Calliope).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1340. Compiles clean. Not tested in the game.

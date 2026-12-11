@@ -663,8 +663,8 @@ What it means for the build:
 - Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.
 - A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.
 - The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.
-- A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".
-- The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).
+- ~~A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".~~ Done in round 1340.
+- ~~The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).~~ Done in round 1340.
 - The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
 - A dance in the evening: two colonists near the organ dance (a social thought between them).
 - The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1340 (11 Dec), a whole tune
+When the calliope iguana plays a whole tune in the drowned fairground, a diver on a carousel horse then (within a step and a half of one) has "rode the carousel to a whole tune" (+5, three days), with a message; and everyone who heard it is "humming the fairground tune" for a day after (+1) (PitFair.Calliope). The social version of the humming was left out: one thought each is enough.
+Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1339 (11 Dec), a goldfish funeral
 Years on (between 120 and 240 days after it was won, two to four years, fixed by the bowl), a bowled goldfish dies of old age. The colony holds a little funeral: a letter, every colonist on the map "a goldfish funeral" (+1, two days), and its winner "my goldfish died, of old age" (-2, three days). The bowl stays, empty, and says so on inspect; no more bubbles, greetings or looking at the other bowl (Building_PitGoldfishBowl.OldAge, gone).

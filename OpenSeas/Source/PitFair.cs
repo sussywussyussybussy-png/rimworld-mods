@@ -150,9 +150,21 @@ namespace OpenSeas
             if (mem.tunes >= Tunes || !Rand.Chance(TuneChance)) return;
             mem.tunes++;
             string tune = TuneNames[Rand.Range(0, TuneNames.Length)];
+            // round 1340: a diver on a carousel horse when a whole tune comes out has ridden the carousel to a whole tune
+            // (+5); and everyone who heard it is humming it for a day after (+1)
+            ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Galloper");
+            List<Thing> horses = gd != null ? map.listerThings.ThingsOfDef(gd) : new List<Thing>();
+            var riders = new List<string>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + TuneJoy);
+                if (p.Downed) continue;
+                PitThoughts.Give(p, "OS_PitThought_HummingTheTune");
+                for (int i = 0; i < horses.Count; i++)
+                    if (horses[i].Position.InHorDistOf(p.Position, Reach)) { PitThoughts.Give(p, "OS_PitThought_WholeTuneRide"); riders.Add(p.LabelShort); break; }
+            }
             MoteMaker.ThrowText(whale.DrawPos, map, "*a whole tune*", 4f);
+            if (riders.Count > 0) Messages.Message(string.Join(" and ", riders.ToArray()) + (riders.Count == 1 ? " was" : " were") + " on a carousel horse when the tune came, and rode it round to the whole thing, start to finish, up and down, the way a carousel is meant to go.", MessageTypeDefOf.PositiveEvent, false);
             Messages.Message("The calliope iguana snorted long and slow, and the whole drowned fairground heard " + tune + ", start to finish, on the steam organ. Everybody down here stopped what they were doing for it.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
         }
 
