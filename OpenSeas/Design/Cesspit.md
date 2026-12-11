@@ -601,7 +601,7 @@ What it means for the build:
 - ~~Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.~~ Done in round 1390.
 - ~~Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.~~ Done in round 679.
 - ~~The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.~~ Done in round 680.
-- The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.
+- ~~The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.~~ Done in round 1391.
 - ~~Blankets from the cradles brought home: a drowned blanket on a bed, and whoever sleeps in it never has nightmares.~~ Done in round 681.
 - ~~The nursemaid, alive: she rocks every cradle at once, and the whole layer sleeps.~~ Done in round 682.
 - ~~A rattle from a rattle crab's shell: a baby at home given one stops crying at once.~~ Done in round 686.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1391 (11 Dec), through the dome
+
+Once the whole drowned sky is charted, the observatory's dome stays open a crack, and once a season, some hours into a dive there, something comes down through it, turning over slowly in the water, and settles on the floor near a diver (a message): a lump of a fallen star, still warm, with plasteel, uranium or gold in it; something somebody up there lost (one of the lost property office's finds); or a real falling star, a comet flying fish, that swims off over the floor.
+
+Files: Source/PitStars.cs, Source/PitLog.cs.
 
 ### Round 1390 (11 Dec), the conjunction
 

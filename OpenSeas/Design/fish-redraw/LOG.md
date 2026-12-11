@@ -1250,3 +1250,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 277: the conjunction (phase 2)
 - PitStars.Conjunction: 12h on quadrum days 4 and 11 (DayOfQuadrum 3/10), 2+ live Fish_Pit_OrreryCrab, once a dive (mem.conjoined saved): extends mem.blazeUntil by BlazeTicks and sets the Blazing static (light + one-look charting). ErrorOnce 81237073.
 - Files: Source/PitStars.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 278: through the dome (phase 2)
+- PitStars.Dome: with all 12 charted, 2% per check, once per season (PitLog.domeSeason = year*4+season, saved): a meteorite lump (Plasteel/Uranium 8-15, Gold 10-25), PitLost.Gift, or a spawned Fish_Pit_CometEel, near a diver, with a message. ErrorOnce 81237074.
+- Files: Source/PitStars.cs, Source/PitLog.cs, Design/Cesspit.md.

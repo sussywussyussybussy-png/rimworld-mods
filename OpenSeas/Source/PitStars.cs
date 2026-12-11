@@ -67,6 +67,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
             if (scopes.Count == 0) return;
+            try { Dome(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] through the dome: " + e, 81237074); }
             try { Conjunction(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the orrery conjunction: " + e, 81237073); }
             try { Blaze(map, mem, scopes); }
@@ -350,6 +352,56 @@ namespace OpenSeas
         // lights under them answer: for an hour the floor is at its brightest, by day, as when it blazes (Blazing; one
         // look to chart). Needs two or more orrery brittle stars alive on the layer. Once a dive (conjoined).
         public const string OrreryDef = "Fish_Pit_OrreryCrab";
+
+        // THROUGH THE DOME (round 1391). After the whole drowned sky is charted, the dome over the observatory stays open a
+        // crack, on whatever is up there, and once a season (PitLog.domeSeason) something comes down through it while
+        // divers are on the layer, turning over slowly in the water, and settles on the floor among the lights: a lump of
+        // a fallen star, still warm (plasteel, uranium or gold, as a meteorite has), something somebody up there lost
+        // (as on the lost property office's shelves), or a real falling star, a comet flying fish, come down to see.
+        static readonly string[] Ores = { "Plasteel", "Uranium", "Gold" };
+
+        static void Dome(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || Charted() < Constellations.Length) return;
+            int season = GenDate.Year(Find.TickManager.TicksAbs, 0f) * 4 + (int)GenLocalDate.Season(map);
+            if (log.domeSeason == season || !Rand.Chance(0.02f)) return;
+            List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (ours.Count == 0) return;
+            Pawn near = ours.RandomElement();
+            IntVec3 c = CellFinder.StandableCellNear(near.Position, map, 8f);
+            if (!c.IsValid) return;
+            log.domeSeason = season;
+            string what;
+            Thing left = null;
+            int roll = Rand.Range(0, 3);
+            if (roll == 0)
+            {
+                ThingDef ore = DefDatabase<ThingDef>.GetNamedSilentFail(Ores.RandomElement());
+                if (ore == null) return;
+                left = ThingMaker.MakeThing(ore);
+                left.stackCount = Math.Min(ore.stackLimit, ore == ThingDefOf.Gold ? Rand.RangeInclusive(10, 25) : Rand.RangeInclusive(8, 15));
+                what = "a lump of a fallen star, black and pitted and still warm to the touch, with " + left.def.label + " in it";
+            }
+            else if (roll == 1)
+            {
+                left = PitLost.Gift();
+                if (left == null) return;
+                what = left.LabelNoCount + ", that somebody, somewhere up there, must have dropped";
+            }
+            else
+            {
+                FishPawn f = PitMenagerie.Spawn(CometDef, map, c);
+                if (f == null) return;
+                what = "a comet flying fish, white and blue-banded, that came down through the crack like a real falling star and has gone off over the floor as if it had always been there";
+                MoteMaker.ThrowText(f.DrawPos, map, "*a falling star*", 4f);
+                Messages.Message("Through the crack the dome of the drowned observatory has stayed open since the whole sky was charted, something has come down, turning over slowly in the water: " + what + ".", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (!GenPlace.TryPlaceThing(left, c, map, ThingPlaceMode.Near)) return;
+            MoteMaker.ThrowText(left.DrawPos, map, "*something comes down*", 4f);
+            Messages.Message("Through the crack the dome of the drowned observatory has stayed open since the whole sky was charted, something has come down, turning over slowly in the water, and settled on the floor among the lights: " + what + ".", new LookTargets(left), MessageTypeDefOf.PositiveEvent, false);
+        }
 
         static void Conjunction(Map map, PitMapMemory mem)
         {
