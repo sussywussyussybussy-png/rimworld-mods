@@ -38,6 +38,11 @@
 //    look, and is on them in a moment (moved beside them, "*STOOP!*"). A diver in cover (under a roof, or against
 //    the loft, a wall, anything standing) it cannot get at: one within BalkRange circles and sheers off (stunned
 //    BalkTicks). A message for each, the first time a dive (stoopTold, stoopCoverTold). ErrorOnce 81237094.
+//  - The fancier's hour (round 1117, Rattle). By day at FancierHour or the hour after, a diver at the loft (within
+//    Reach) rattles the corn tin, once a dive (cornRattled), the way the fancier did at the end of the day to call the
+//    birds down: every day creature of the loft on the layer, and the homing dodo if it is there, comes in to the loft
+//    (a Goto beside it), and everyone within HourCarry of the loft gets "the fancier's hour" (+3) and HourJoy.
+//    ErrorOnce 81237095.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -63,6 +68,8 @@ namespace OpenSeas
         public const string PeregrineDef = "Fish_Pit_PeregrineShark";
         public const float StoopRange = 12f, StoopOdds = 0.25f, BalkRange = 6f;
         public const int BalkTicks = 500;
+        public const int FancierHour = 16;
+        public const float HourCarry = 10f, HourJoy = 0.1f;
 
         // "whose|what": the bird as the race book has it, and what became of it
         public static readonly string[] Birds = {
@@ -101,6 +108,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Down: " + e, 81224370); } catch { } }
                 try { Ring(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Ring: " + e, 81224371); } catch { } }
+                try { Rattle(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Rattle: " + e, 81237095); } catch { } }
             }
             else
             {
@@ -234,6 +243,49 @@ namespace OpenSeas
                 MoteMaker.ThrowText(k.DrawPos, map, "*eep! eep!*", 4f);
                 Messages.Message("A basket pika darted into " + p.LabelShort + "'s pack in the dark of the drowned pigeon loft, eep, eep, and out again, and in again, shifting everything about, and was gone. When " + p.LabelShort + " looked, the pack was as neat as a pigeon basket packed for the train, everything in its place and room to spare. For a good while they will carry more: packed for the train.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the fancier's hour (round 1117)
+        static void Rattle(Map map, PitMapMemory mem)
+        {
+            if (mem.cornRattled) return;
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour != FancierHour && hour != FancierHour + 1) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoftDef);
+            if (def == null) return;
+            List<Thing> lofts = map.listerThings.ThingsOfDef(def);
+            Pawn who = null; Thing loft = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                loft = Near(lofts, p.Position, Reach);
+                if (loft != null) { who = p; break; }
+            }
+            if (who == null) return;
+            mem.cornRattled = true;
+            int came = 0;
+            string[] kinds = { GritDef, DownDef, RingSnailDef, WhaleDef };
+            foreach (string k in kinds)
+                foreach (Pawn b in PitLido.Alive(map, k))
+                {
+                    if (b.jobs == null || b.InMentalState) continue;
+                    IntVec3 to = CellFinder.RandomClosewalkCellNear(loft.Position, map, 3);
+                    if (!to.IsValid || !b.CanReach(to, Verse.AI.PathEndMode.OnCell, Danger.Deadly)) continue;
+                    Verse.AI.Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    job.locomotionUrgency = Verse.AI.LocomotionUrgency.Jog;
+                    b.jobs.StartJob(job, Verse.AI.JobCondition.InterruptForced);
+                    came++;
+                }
+            var heard = new List<string>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(loft.Position, HourCarry)) continue;
+                PitThoughts.Give(p, "OS_PitThought_FanciersHour");
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += HourJoy;
+                if (p != who) heard.Add(p.LabelShort);
+            }
+            MoteMaker.ThrowText(loft.DrawPos, map, "*rattle, rattle, rattle*", 5f);
+            Messages.Message("It is the fancier's hour, the end of the day, and " + who.LabelShort + " has found the corn tin on its shelf in the drowned pigeon loft and rattled it, the way the fancier did every evening to call the birds down off the roofs." + (came > 0 ? " And they came: " + came + (came == 1 ? " creature" : " creatures") + " of the loft, from every corner of it, in to the landing board for their corn." : " Nothing came, but the loft listened.") + (heard.Count > 0 ? " " + heard.ToCommaList(true) + " stopped to watch." : ""), new LookTargets(loft), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the stoop (round 1116)

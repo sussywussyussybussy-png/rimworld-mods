@@ -30913,4 +30913,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </HediffDef>
 
+
+  <!-- THE FANCIER'S HOUR (round 1117 of the pigeon loft, built in round 1414; PitLoft.Rattle) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FanciersHour</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the fancier's hour</label>
+        <description>Somebody rattled the corn tin in the drowned pigeon loft at the end of the day, and everything in the loft came in to the landing board for its corn, from every corner, the way the birds must have come down off the roofs. It was the most ordinary thing in the world, and I nearly cried.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
