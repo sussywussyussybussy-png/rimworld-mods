@@ -568,7 +568,7 @@ What it means for the build:
 - ~~A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.~~ Done in round 658.
 - ~~Ghost-light jelly shells as a lamp that only glows at night.~~ Done in round 1315.
 - ~~A dead colonist's ghost staying with the drowned company, and coming up for the gala.~~ Done in round 659.
-- The understudy recognising a ghost and stepping aside for them.
+- ~~The understudy recognising a ghost and stepping aside for them.~~ Done in round 1349.
 - ~~Winding the clock backwards: the layer goes back an hour (wounds reopen? fish un-caught?).~~ Done in round 667.
 - ~~A pocket watch from the grandfather that stops time once at home.~~ Done in round 661.
 - ~~The pendulum: stand under it at the wrong moment.~~ Done in round 665.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1349 (11 Dec), the understudy steps aside
+
+When a diver sees their own dead among the ghosts on the stage at night, and the understudy is by the stage, it knows that part is taken: it stops, bows to the ghost ("*steps aside*") and goes back into the wings, and the ghost message says so. It won't hunt anyone again that dive (calmed the same way as an applauded understudy).
+
+Files: Source/PitStage.cs, Source/PitMapMemory.cs.
 
 ### Round 1348 (11 Dec), a curtain call
 

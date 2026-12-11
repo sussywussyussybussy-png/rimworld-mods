@@ -39,6 +39,7 @@ namespace OpenSeas
         public int stokerNight = -1, hotUntil;                            // the stoker (round 646)
         public int knocks, baked;                                          // the boiler room (round 645)
         public bool toldStage, toldGhostLight;                             // the drowned theatre (round 650)
+        public bool understudyStepped;                                     // round 1349: the understudy stood aside for a colonist's ghost this dive
         public int understudyWatched, understudyApplauded = -1;           // the understudy's big night (round 653)
         public List<int> bowed = new List<int>();
         public List<int> ovation = new List<int>();                        // round 1348: divers who got a standing ovation this dive
@@ -621,6 +622,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldGhostLight, "osToldGhostLight", false);
             Scribe_Values.Look(ref understudyWatched, "osUnderstudyWatched", 0);
             Scribe_Values.Look(ref understudyApplauded, "osUnderstudyApplauded", -1);
+            Scribe_Values.Look(ref understudyStepped, "osUnderstudyStepped", false);
             Scribe_Collections.Look(ref bowed, "osBowed", LookMode.Value);
             Scribe_Collections.Look(ref programmed, "osProgrammed", LookMode.Value);
             if (programmed == null) programmed = new List<int>();

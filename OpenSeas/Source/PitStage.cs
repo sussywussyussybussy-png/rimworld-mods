@@ -260,7 +260,7 @@ namespace OpenSeas
                 if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == UnderstudyDef && (mem.understudyApplauded == -1 || f.thingIDNumber == mem.understudyApplauded)) { us = f; break; }
             }
             if (us == null) return;
-            if (mem.understudyApplauded == us.thingIDNumber)
+            if (mem.understudyApplauded == us.thingIDNumber || mem.understudyStepped)
             {
                 if (Hunting(us)) us.mindState.mentalStateHandler.CurState.RecoverFromState();
                 return;
@@ -520,8 +520,32 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_GhostStage");
                 PitLost.Soften(p, dead);
-                Messages.Message("By the ghost light, " + p.LabelShort + " has seen the ghosts of the drowned theatre performing on the empty stage, pale, in costume, and among them, in " + Parts[Rand.Range(0, Parts.Length)] + ", " + dead.LabelShort + ", who died. They took a bow, and looked straight at " + p.LabelShort + ", and smiled.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                string aside = "";
+                try { aside = StepAside(p, dead, map, mem, stages); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy stepping aside: " + e, 81224547); }
+                Messages.Message("By the ghost light, " + p.LabelShort + " has seen the ghosts of the drowned theatre performing on the empty stage, pale, in costume, and among them, in " + Parts[Rand.Range(0, Parts.Length)] + ", " + dead.LabelShort + ", who died. They took a bow, and looked straight at " + p.LabelShort + ", and smiled." + aside, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // THE UNDERSTUDY STEPS ASIDE (round 1349): if the understudy is by the stage (within 6) when a diver sees their own
+        // dead among the ghosts, it knows that part is taken. It stops, bows to the ghost, and goes off into the wings: it
+        // does not hunt again this dive (PitMapMemory.understudyStepped; Understudy calms it like an applauded one).
+        static string StepAside(Pawn p, Pawn dead, Map map, PitMapMemory mem, List<Thing> stages)
+        {
+            if (mem.understudyStepped) return "";
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != UnderstudyDef) continue;
+                bool near = false;
+                for (int i = 0; i < stages.Count && !near; i++) near = stages[i].Position.InHorDistOf(f.Position, 6f);
+                if (!near) continue;
+                mem.understudyStepped = true;
+                if (Hunting(f)) f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                MoteMaker.ThrowText(f.DrawPos, map, "*steps aside*", 3.5f);
+                return " The understudy, who had been in the wings all night wanting every part there is, looked at " + dead.LabelShort + " for a long moment, and bowed to them, and stepped back into the dark. It knows when a part is taken. It will not hunt anybody else this dive.";
+            }
+            return "";
         }
 
         // a dead colonist the diver grieves for, or any dead colonist, or null

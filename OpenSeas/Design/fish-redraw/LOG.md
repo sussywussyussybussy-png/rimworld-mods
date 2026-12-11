@@ -1080,3 +1080,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 235: a curtain call (phase 2)
 - PitStage.Bow now returns whether the house gave an ovation (mem.ovation saved); a bowed diver with an ovation who stays on the stage gets encore calls from the audience and after EncoreLooks (3) gives an encore: OS_PitThought_Encore (+4), joy, Artistic; once a dive (mem.encored saved).
 - Files: Source/PitStage.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 236: the understudy steps aside (phase 2)
+- PitStage.StepAside, from Ghosts when a diver's dead is among the ghosts: an understudy within 6 of a stage stops hunting, "*steps aside*", and stays calm for the dive (mem.understudyStepped saved, checked in Understudy).
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
