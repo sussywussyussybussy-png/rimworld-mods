@@ -448,6 +448,14 @@ namespace OpenSeas
         static JoyKindDef musicJoy;
         public static JoyKindDef Joy { get { if (musicJoy == null) musicJoy = DefDatabase<JoyKindDef>.GetNamedSilentFail("OS_Music") ?? JoyKindDefOf.Social; return musicJoy; } }
 
+        // the voice of the instrument p is playing, if it has one of its own
+        static SoundDef Voice(Pawn p)
+        {
+            Thing inst = p.CurJob == null ? null : p.CurJob.targetB.Thing;
+            StageInstrument ext = inst == null ? null : inst.def.GetModExtension<StageInstrument>();
+            return ext == null || ext.sound.NullOrEmpty() ? null : DefDatabase<SoundDef>.GetNamedSilentFail(ext.sound);
+        }
+
         static readonly string[] tunes = { "OS_Bar_Shamisen", "OS_Bar_ShamisenSlow", "OS_Bar_ShamisenBright" };
 
         // ---- every 250 ticks
@@ -480,12 +488,22 @@ namespace OpenSeas
                         p.needs.mood.thoughts.memories.TryGainMemory(m);
                     }
                 }
-                // the stage's own voice, unless its bar's musician is already playing the bar's tunes
+                // the stage's own voice: one of the players' instruments in turn (round 1291, StageAudio.py), or the
+                // shamisen's tunes; while the bar's own musician plays the bar's tunes, only the other instruments join in
                 Building_SushiBar bar = BarOf(z);
-                if (bar != null && bar.MusicNow) continue;
+                bool barTunes = bar != null && bar.MusicNow;
                 if (!mc.SoundDue(z)) continue;
-                SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(tunes[Rand.Range(0, tunes.Length)]);
-                if (sd != null) sd.PlayOneShot(new TargetInfo(mid, map));
+                var voices = new List<Pawn>();
+                for (int k = 0; k < players.Count; k++) if (Voice(players[k]) != null) voices.Add(players[k]);
+                SoundDef sd = null;
+                IntVec3 from = mid;
+                if (voices.Count > 0 && (barTunes || Rand.Chance(0.75f)))
+                {
+                    Pawn v = voices.RandomElement();
+                    sd = Voice(v); from = v.Position;
+                }
+                else if (!barTunes) sd = DefDatabase<SoundDef>.GetNamedSilentFail(tunes[Rand.Range(0, tunes.Length)]);
+                if (sd != null) sd.PlayOneShot(new TargetInfo(from, map));
             }
         }
 

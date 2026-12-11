@@ -108,6 +108,7 @@
       <li Class="OpenSeas.StageInstrument">
         <factor>1.0</factor>
         <doing>beating the taiko</doing>
+        <sound>OS_Stage_Taiko</sound>
       </li>
     </modExtensions>
   </ThingDef>
@@ -157,6 +158,7 @@
       <li Class="OpenSeas.StageInstrument">
         <factor>1.12</factor>
         <doing>plucking the koto</doing>
+        <sound>OS_Stage_Koto</sound>
       </li>
     </modExtensions>
   </ThingDef>
@@ -205,6 +207,7 @@
       <li Class="OpenSeas.StageInstrument">
         <factor>0.95</factor>
         <doing>blowing the shakuhachi</doing>
+        <sound>OS_Stage_Shakuhachi</sound>
       </li>
     </modExtensions>
   </ThingDef>
@@ -254,6 +257,7 @@
       <li Class="OpenSeas.StageInstrument">
         <factor>1.05</factor>
         <doing>striking the biwa</doing>
+        <sound>OS_Stage_Biwa</sound>
       </li>
     </modExtensions>
   </ThingDef>
@@ -303,7 +307,90 @@
       <li Class="OpenSeas.StageInstrument">
         <factor>1.0</factor>
         <doing>sounding the conch</doing>
+        <sound>OS_Stage_Conch</sound>
       </li>
     </modExtensions>
   </ThingDef>
+
+  <!-- THE INSTRUMENTS' VOICES (StageAudio.py), heard from the stage while somebody plays them. -->
+  <SoundDef>
+    <defName>OS_Stage_Taiko</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Taiko1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Taiko2</clipPath></li>
+        </grains>
+        <volumeRange><min>42</min><max>48</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Stage_Koto</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Koto1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Koto2</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Stage_Shakuhachi</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shakuhachi1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shakuhachi2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>35</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Stage_Biwa</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Biwa1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Biwa2</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Stage_Conch</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Conch1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Conch2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>35</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

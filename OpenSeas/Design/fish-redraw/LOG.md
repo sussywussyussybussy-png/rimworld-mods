@@ -848,3 +848,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 177: stage instruments (user request, phase 2)
 - Five buildable stage instruments with quality and art (taiko, koto, shakuhachi, biwa, conch horn), each lifting the performance by its factor; the player's report names the instrument.
 - Files: Source/staged/files/Defs/BarStage.xml, Source/BarStage.cs, Source/AudioGen/cloud/StageArt.py, Textures/OpenSeas/Cooking/Stage*.png; Design/Cesspit.md round 1290. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 178: the instruments' voices (user request, phase 2)
+- Two synthesised phrases for each stage instrument (taiko, koto, shakuhachi, biwa, conch); the stage plays its players' instruments in turn, joining in under the bar musician's tunes.
+- Files: Source/AudioGen/cloud/StageAudio.py, Sounds/OpenSeas/Bar/{Taiko,Koto,Shakuhachi,Biwa,Conch}{1,2}.wav, Source/staged/files/Defs/BarStage.xml, Source/BarStage.cs; Design/Cesspit.md round 1291. Compiles clean. Not tested in the game.
