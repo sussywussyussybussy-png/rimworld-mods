@@ -355,7 +355,7 @@ What it means for the build:
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - ~~Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.~~ Done in round 1140.
 - ~~Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.~~ Done in round 1239.
-- Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
+- ~~Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.~~ Done in round 1240.
 - ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
 - ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
 - ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1240 (11 Dec), yeti crab farming
+A yeti crab kept by the colony that is warm (within three cells of anything with a heat pusher, a heater, campfire or stove, or anywhere over 30 degrees) grows a crop in the hair of its arms: after a day of warm looks it combs them clean ("*combs its arms*") and leaves 2 to 4 vent paste at its feet (OS_PitVentPaste: raw food a cook uses as vegetables, so it goes in the vent broth and antifreeze stew too; rots in six days). Progress saved per crab; a cold crab keeps what it has grown. A message the first time this session.
+Files: Source/PitYetiFarm.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (ventpaste), Textures/OpenSeas/Cesspit/PitVentPaste.png.
 
 ### Round 1239 (11 Dec), glowing ink and the pit menu board
 Butchering an ink squid gives 3 to 6 pit ink (its ink sac), a quillfish 1 or 2 (its nib) (OS_PitInk, PitKeepsakes.FromBody): black by day, faint blue-green in the dark. With it, a pit menu board (OS_PitMenuBoard: 15 wood and 8 pit ink, Furniture, beauty 10, a blue-green glow of radius 3): a slate on an easel whose inspect line lists, in the ink, Bank's dishes the pit counter can cook now (five and "N more").

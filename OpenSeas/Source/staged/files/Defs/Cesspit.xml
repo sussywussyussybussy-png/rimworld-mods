@@ -28140,4 +28140,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- yeti crab farming (round 1240, PitYetiFarm.cs) -->
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>OS_PitVentPaste</defName>
+    <label>vent paste</label>
+    <description>A pale, faintly warm paste combed out of the hair of a yeti crab's arms, where it grows the way moss grows on a stone. It tastes of salt and of something cooked very slowly in the dark, and a little goes a long way.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitVentPaste</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>50</stackLimit>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <thingCategories>
+      <li>PlantFoodRaw</li>
+    </thingCategories>
+    <ingestible>
+      <preferability>RawBad</preferability>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>6</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

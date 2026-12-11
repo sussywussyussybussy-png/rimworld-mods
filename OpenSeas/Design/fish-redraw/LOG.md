@@ -615,3 +615,8 @@
 - OS_PitInk from butchered ink squid (3-6) and quillfish (1-2); OS_PitMenuBoard (wood + ink, glows blue-green, beauty 10, lists Bank's dishes).
 - Art drawn (pitink). XML parsed, compiled clean.
 - Files: Source/PitInk.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitInk.png, PitMenuBoard.png, Design/Cesspit.md
+
+## 2026-12-11, round 126: yeti crab farming (phase 2)
+- PitYetiFarm: colony-owned yeti crabs kept warm (heat pusher within 3 cells or >30 C) give 2-4 OS_PitVentPaste (PlantFoodRaw) per warm day; progress saved.
+- Art drawn (ventpaste, redrawn once as a lumpy heap). XML parsed, compiled clean.
+- Files: Source/PitYetiFarm.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitVentPaste.png, Design/Cesspit.md
