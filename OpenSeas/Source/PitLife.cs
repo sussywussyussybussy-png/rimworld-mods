@@ -420,25 +420,28 @@ namespace OpenSeas
         }
 
         // ---- round 72: blood in the water. A hunter within 18 of a creature that is bleeding turns and makes for it.
+        // Round 1153: a bleeding diver too (the cesspit's hunters smell a hurt diver as they smell a hurt fish), with
+        // "blood in the water" over the diver now and then while a hunter is coming.
         void Blood(HashSet<Pawn> done)
         {
-            List<FishPawn> bleeding = new List<FishPawn>();
+            List<Pawn> bleeding = new List<Pawn>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
-                FishPawn f = x as FishPawn;
-                if (f != null && !f.Dead && f.health != null && f.health.hediffSet.BleedRateTotal > 0.01f) bleeding.Add(f);
+                if (x == null || x.Dead || x.health == null || x.health.hediffSet.BleedRateTotal <= 0.01f) continue;
+                if (x is FishPawn || (x.Faction == Faction.OfPlayer && x.RaceProps.Humanlike)) bleeding.Add(x);
             }
             if (bleeding.Count == 0) return;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn h = x as FishPawn;
                 if (h == null || done.Contains(h) || !h.RaceProps.predator || !Idle(h) || !Rand.Chance(0.6f)) continue;
-                foreach (FishPawn b in bleeding)
+                foreach (Pawn b in bleeding)
                 {
                     if (b == h || b.def == h.def || !b.Position.InHorDistOf(h.Position, 18f) || b.Position.InHorDistOf(h.Position, 2f)) continue;
                     if (!h.CanReach(b.Position, PathEndMode.Touch, Danger.Some)) continue;
                     Go(h, b.Position);
                     done.Add(h);
+                    if (!(b is FishPawn) && Rand.Chance(0.3f)) MoteMaker.ThrowText(b.DrawPos, map, "blood in the water", new Color(0.85f, 0.25f, 0.25f), 2.5f);
                     break;
                 }
             }

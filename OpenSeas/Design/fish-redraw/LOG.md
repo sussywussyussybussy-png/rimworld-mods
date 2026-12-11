@@ -229,3 +229,7 @@
   slip away at the changeover. Compiled clean.
 - Files: Source/PitHunt.cs (DawnBattle), Source/CesspitFish.cs (SlipAway skips fighters), Design/Cesspit.md
   (round 1152; idea struck).
+
+## 2026-12-11, round 39: a hurt diver draws hunters (phase 2)
+- PitLife's blood in the water now counts bleeding divers as well as bleeding creatures. Compiled clean.
+- Files: Source/PitLife.cs (Blood), Design/Cesspit.md (round 1153; idea struck as done).

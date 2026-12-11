@@ -302,7 +302,7 @@ What it means for the build:
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
 - A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
 - A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
-- Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.
+- ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1153 (11 Dec), a hurt diver draws hunters
+- Blood in the water (PitLife, round 72) drew the hunters only to a bleeding creature. Now a bleeding diver draws them too: an idle hunter within eighteen cells turns and makes for them, and now and then "blood in the water" rises over the diver while one is coming. Bandage the hurt before going on
+- PitLife.Blood
 
 ### Round 1152 (11 Dec), the dawn battle
 - In the kraken's garden, in the two hours after dawn, when the day's sperm whale has come down and the night's kraken has not yet gone, the two go for each other from wherever they are on the layer, once each dawn, with a message: stay well back, and whatever is left will be worth picking over. Divers near the fight get the giants' fight thought as with any rivals
