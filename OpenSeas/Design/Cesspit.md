@@ -253,7 +253,7 @@ What it means for the build:
 - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
-- Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
+- ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
 - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
@@ -4547,6 +4547,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1178 (11 Dec), meeting the rare visitors, layer 1
+- Twelve rare visitors had nothing to do but be there (checked against the code: the bloomback dugong, golden manta, snowball sunfish, phantom jelly, brimstone hellbender, pickled plesiosaur, sponge hermit, paper argonaut, prism cuttle, hallucigenia, moon hare, titanichthys). A table of meetings now gives each a moment, the first time a diver comes within reach on a visit: a mote, a message and a thought of its own. Layer 1's three first:
+- The bloomback dugong lets the diver pick a flower off its back ("picked a flower off a dugong", +4 for two days)
+- The golden manta turns a slow loop over the diver while the reef watches ("the golden manta looped over me", +5 for three days)
+- The snowball sunfish, a frosted manul, glares down from a ledge and hisses ("glared at by a snowball", +2 for a day)
+- Also checked: things left behind on a layer already go to the lost property office (PitLost.Left, round 639), so that old idea is struck
+- PitRareMeet.cs, from PitHunt's 250-tick list; three thoughts; ErrorOnce 81224427
 
 ### Round 1177 (11 Dec), silt clouds
 - The soft floors (pit silt, dark silt) are fine as flour: anyone on them who is fighting hand to hand, has just been hurt, or is fleeing kicks up a cloud that hangs and blocks sight for a few seconds (a little of the game's own blinding smoke), "*silt*" over the first of a look; at most a dozen clouds a look

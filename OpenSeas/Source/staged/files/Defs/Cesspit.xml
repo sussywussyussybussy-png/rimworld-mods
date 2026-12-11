@@ -25916,4 +25916,44 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- meeting the rare visitors (round 1178, PitRareMeet.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DugongFlower</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>picked a flower off a dugong</label>
+        <description>A sea cow with a garden on its back came grazing past, and let me pick one of its flowers. It did not even look up.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MantaLoop</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the golden manta looped over me</label>
+        <description>The golden manta came over the reef and turned a whole slow loop around me, gold all over, close enough to touch. I will remember that all my life.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ManulGlare</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>glared at by a snowball</label>
+        <description>There was a snowball on a ledge in the ice grotto, and it opened its eyes and hissed at me. It was a cat, round as a cushion and cross as anything. I could not stop laughing.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
