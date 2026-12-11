@@ -1128,3 +1128,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 247: the matron's favour (phase 2)
 - PitBath.Tip: a diver within 3 of the matron with an OS_PitBathToken pays one; mem.favourUntil (saved) = now + a day; PitBath.Order and Behave also hold while favoured (matron absent too); OS_PitThought_MatronFavour (+3).
 - Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 248: the organ wakes the early sleepers (phase 2)
+- Building_PitSteamOrgan.Wake while Playing: asleep, not downed colonists within Earshot and (same room or within LoudReach 6) are woken once an evening (RestUtility.WakeUp; wokeDay/woke saved) with OS_PitThought_OrganWoke (-3).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

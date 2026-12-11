@@ -505,6 +505,32 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref lastHour, "osOrganHour", -1);
             Scribe_Values.Look(ref danceDay, "osOrganDance", -1);
+            Scribe_Values.Look(ref wokeDay, "osOrganWokeDay", -1);
+            Scribe_Collections.Look(ref woke, "osOrganWoke", LookMode.Value);
+            if (woke == null) woke = new List<int>();
+        }
+
+        // THE ORGAN WAKES THE EARLY SLEEPERS (round 1361): built too near the bedrooms, it is a nuisance. While it plays, a
+        // colonist asleep within Earshot, and either in its room or within LoudReach through the walls, is woken by it once
+        // an evening (the walls let the rest through, muffled), and is "kept awake by the steam organ" (-3).
+        public const float LoudReach = 6f;
+        int wokeDay = -1;
+        List<int> woke = new List<int>();
+
+        void Wake()
+        {
+            int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+            if (day != wokeDay) { wokeDay = day; woke.Clear(); }
+            Room here = this.GetRoom();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Awake() || p.Downed || woke.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(Position, Earshot)) continue;
+                if (p.GetRoom() != here && !p.Position.InHorDistOf(Position, LoudReach)) continue;
+                woke.Add(p.thingIDNumber);
+                RestUtility.WakeUp(p);
+                PitThoughts.Give(p, "OS_PitThought_OrganWoke");
+                MoteMaker.ThrowText(p.DrawPos, Map, "*groan*", 2.5f);
+            }
         }
 
         // A DANCE (round 1341): once an evening, while it plays, two colonists awake and free within earshot, now and
@@ -562,6 +588,8 @@ namespace OpenSeas
                     if (!p.Downed && !p.Drafted && !p.InMentalState && p.RaceProps.Humanlike) heard.Add(p);
                 }
                 Dance(heard);
+                try { Wake(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the steam organ waking sleepers: " + e, 81224560); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the steam organ: " + e, 81224093); }
         }

@@ -667,7 +667,7 @@ What it means for the build:
 - ~~The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).~~ Done in round 1340.
 - The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
 - ~~A dance in the evening: two colonists near the organ dance (a social thought between them).~~ Done in round 1341.
-- The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).
+- ~~The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).~~ Done in round 1361.
 - ~~The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.~~ Done in round 1344.
 - ~~A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).~~ Done in round 1345.
 - The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1361 (11 Dec), the organ wakes the early sleepers
+
+Built too close to the bedrooms, the steam organ is a nuisance: while it plays (six to nine in the evening), a colonist asleep within its earshot, and either in its room or within six cells through the walls, is woken by it once an evening ("*groan*") and is "kept awake by the steam organ" (-3, a day). Build it with care.
+
+Files: Source/PitFair.cs, Defs/Cesspit.xml.
 
 ### Round 1360 (11 Dec), the matron's favour
 
