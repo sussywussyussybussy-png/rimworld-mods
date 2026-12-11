@@ -365,7 +365,7 @@ What it means for the build:
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
-- Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
+- ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
 - ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1252 (11 Dec), teammates cut each other free
+A colonist standing right beside a diver with a pitch lamprey fastened on has a button, "Cut the lamprey off <name>" (PitLamprey.CutButton, among the colonist's cesspit buttons): no medicine, no doctor, a "*snip*", and the lamprey drops dead beside them as a fish, as when it is tended. Tending still works too; both go through PitLamprey.Cut.
+Files: Source/PitLamprey.cs, Source/CesspitDive.cs.
 
 ### Round 1251 (11 Dec), pit-born
 The tenth mark of the pit makes a diver pit-born: a new stage of the marks (pit-born, mental break threshold -8%), a letter, their name on a "Pit-born:" line at the top of the Pit Log (PitLog.pitBorn), and, on every layer they are down on, "pit-born, down in the pit" (+6: "Down here I am home"), refreshed while they stay (PitHardened.Tick).

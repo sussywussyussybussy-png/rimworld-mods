@@ -1143,6 +1143,10 @@ namespace OpenSeas
             try { haul = PitHaulLine.Button(__instance); }   // sent up the tether line (PitHaulLine.cs, round 1235)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the send-up-the-line button: " + e, 81224458); }
             if (haul != null) mine.Add(haul);
+            Command cut = null;
+            try { cut = PitLamprey.CutButton(__instance); }  // cut a teammate's lamprey off (PitLamprey.cs, round 1252)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cut-the-lamprey-off button: " + e, 81224472); }
+            if (cut != null) mine.Add(cut);
             return mine;
         }
     }

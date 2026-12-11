@@ -674,3 +674,7 @@
 ## 2026-12-11, round 137: pit-born (phase 2)
 - At 10 pit marks a diver is pit-born. OS_PitMarks gained a stage at 10 (MentalBreakThreshold -0.08). It sends a letter, adds a PitLog.pitBorn name list (saved and shown in the Pit Log), and gives OS_PitBornDive (+6) on layers, from PitHardened.Tick via PitHunt (ErrorOnce 81224471).
 - Files: Source/PitHardened.cs, Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 138: teammates cut each other's lampreys off (phase 2)
+- PitLamprey gained Cut(p, by) (shared with tending) and CutButton(p): a colonist adjacent to a diver with OS_PitLamprey gets "Cut the lamprey off <name>". It is added in CesspitDive's colonist buttons (ErrorOnce 81224472).
+- Files: Source/PitLamprey.cs, Source/CesspitDive.cs. Compiles clean. Not tested in the game.
