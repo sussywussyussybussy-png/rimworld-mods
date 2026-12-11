@@ -26140,4 +26140,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- taken into the tar (round 1182, PitTarCroc.cs): lying downed in tar; it only grows while they lie there -->
+  <HediffDef>
+    <defName>OS_PitTarSinking</defName>
+    <label>sinking in tar</label>
+    <description>Lying in the black tar of the cesspit's tar pits, too hurt to get up, and going down into it a little at a time. Somebody has to pull them out.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.35, 0.2)</defaultLabelColor>
+    <lethalSeverity>1</lethalSeverity>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <label>to the waist</label>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>to the chest</label>
+        <capMods>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>to the chin</label>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.6</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

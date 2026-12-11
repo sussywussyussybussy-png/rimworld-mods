@@ -308,7 +308,7 @@ What it means for the build:
 - ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
-- The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.
+- ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
 - More landmarks: a sunken shrine (a mood for divers who visit it), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1182 (11 Dec), taken into the tar
+- The tar crocodile beside a colonist it has downed drags them into the nearest tar within four cells, once per crocodile a visit, with a message ("somebody has to go in and pull them out")
+- A colonist lying downed in tar is sinking (OS_PitTarSinking: to the waist, to the chest, to the chin; breathing goes, and it kills in about four hours). Carried out, standing again, or out of the tar, it is gone at once
+- PitTarCroc.cs, from PitHunt's 250-tick list; HediffDef OS_PitTarSinking; ErrorOnce 81224429
 
 ### Round 1181 (11 Dec), dusk and dawn below
 - The first time ever a party is down on a layer when the night life comes up (the two hours after 20:00), a letter, "Night comes down", says what is happening, naming the place: the day's creatures slipping away, others coming up, and some of the night's life hunts. The first time they are down at dawn, "Morning comes down". Once a game each (PitLog.duskTold, dawnTold, saved)
