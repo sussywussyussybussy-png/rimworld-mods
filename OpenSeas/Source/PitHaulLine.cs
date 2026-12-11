@@ -100,6 +100,7 @@ namespace OpenSeas
                 at = CesspitWhirl.SpotIn(up);
             if (!at.IsValid) { Messages.Message("There is no room by the winch to set " + p.LabelShort + " down.", p, MessageTypeDefOf.RejectInput, false); return; }
             if (p.Drafted && p.drafter != null) p.drafter.Drafted = false;
+            PitBigHaul.Check(p, 1);           // a leviathan-sized catch does not go up the line (round 1277)
             MoteMaker.ThrowText(p.DrawPos, from, "*up the line*", 2.5f);
             CesspitDiving.Move(p, up, at);
             back = Find.TickManager.TicksGame + Trip;
@@ -116,6 +117,7 @@ namespace OpenSeas
             Thing t = Load(p);
             Building_PitTether w = Winch();
             if (t == null || w == null) return;
+            if (PitBigHaul.TooBig(t)) { Messages.Message("The line would part under " + t.LabelShort + ". It takes " + PitBigHaul.Hands + " divers on ropes to bring something that big up.", p, MessageTypeDefOf.RejectInput, false); return; }
             if (p.carryTracker != null && p.carryTracker.CarriedThing == t) p.carryTracker.innerContainer.Remove(t);
             else p.inventory.innerContainer.Remove(t);
             if (!GenPlace.TryPlaceThing(t, w.Position, w.Map, ThingPlaceMode.Near))

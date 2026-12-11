@@ -237,6 +237,7 @@ What it means for the build:
 
 ## Ideas (add to this every round)
 - **The user (11 Dec): build every open idea below, one a round, except night-only dishes (not worth it).**
+- **The user (11 Dec): the goal is to make the cesspit as lively as possible, and every layer beautiful in its own way. Keep hunting bugs that stop it from coming alive.**
 - ~~A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).~~ Done in round 1214.
 - ~~A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.~~ Done in round 1207 (the tether winch, lengthened for ever at a doubling cost).
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
@@ -368,12 +369,12 @@ What it means for the build:
 - ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
 - ~~A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.~~ Done in round 1268.
 - ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
-- The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
+- ~~The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.~~ Done in round 1276.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - ~~Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.~~ Done in round 1266.
 - ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
 - ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
-- Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
+- ~~Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.~~ Done in round 1277.
 - ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
 - ~~Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.~~ Already so (12 silver a glass eel at 0.03 kg); checked in round 1245.
@@ -394,8 +395,8 @@ What it means for the build:
 - ~~A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.~~ Done: the puffer in round 594 (dishes below excellent may poison), the snowball in round 1257.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
-- Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
-- A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
+- ~~Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.~~ Done in round 1279.
+- ~~A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.~~ Done in round 1280.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 - ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
@@ -4548,6 +4549,26 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1280 (11 Dec), the yolk scar
+A hatchling of the egg orchard that grows up into some other creature keeps a mark of it: a yolk scar on its belly (OS_PitYolkScar, a harmless hediff that shows on its health tab), and the grow-up message says so. The pit log remembers every kind of creature seen grown out of a hatchling (PitLog.yolkScarred, saved) and notes it beside that creature: "has grown out of an orchard hatchling: yolk scar". ErrorOnce 81224497. Not tested in the game.
+Files: Source/PitOrchard.cs (Grow), Source/PitLog.cs, Defs/Cesspit.xml (OS_PitYolkScar).
+
+### Round 1279 (11 Dec), the warden's row
+In the egg orchard, an egg warden that dies leaves the egg trees within ten cells of where it fell unguarded, with a message. Until morning a diver standing under one of them is sure to have its ripe eggs fall to them (three to six, more than a guarded tree gives). By morning (day again, and at least an hour after the warden died) the egg thieves have stripped whatever is left: those trees are bare, there is jelly in the silt under them, and a few egg thieves (up to four) are still nosing among the shells, with a message. Kept in PitMapMemory (wardensDead, unguarded, stripAfter). ErrorOnce 81224496. Not tested in the game.
+Files: Source/PitEggWarden.cs (new), Source/PitOrchard.cs (the call), Source/PitMapMemory.cs.
+
+### Round 1278 (11 Dec), cages no longer spit fish out
+Bug the user found: live fish put into a cage (the leviathan pen, the small cages, nearly all of them) were let go as animals the moment they were in. The check that keeps a set-down live fish (LiveFish.InPen) asked the cell's slot group for its cage, and with storage mods loaded (Adaptive Storage Framework, stockpile groups) that slot group's parent need not be the cage. It now looks for a cage building (any LiveFishPen, or the fishing crate) on the fish's own cell, falling back to the old check. Storage settings owned by a linked storage group now find their first cage too (OwnerThing). Not tested in the game.
+Files: Source/LiveFish.cs (InPen, PenHolds, OwnerThing).
+
+### Round 1277 (11 Dec), a leviathan-sized catch
+The carcass of a creature of body size 4 or more (Leedsichthys, the biggest fish there has ever been, and the other giants of the deep) takes four divers on ropes to bring up the cesspit. A diver carrying one who goes up with fewer than four able colonists in the same ascent (themselves included) has to let go of it, and it is left on the layer, with a message; with four or more they haul it up between them, with a message. The tether line will not take one (it would part), and going up the line alone leaves it. ErrorOnce 81224495. Not tested in the game.
+Files: Source/PitBigHaul.cs (new), Source/CesspitDive.cs (SurfaceUp, both branches), Source/PitHaulLine.cs (Send, Ride).
+
+### Round 1276 (11 Dec), the whale fall turns
+The mourning whale's bones are a living place that changes: every three days (game time, not per dive) they turn between the squat lobsters' time and the bone worms' time. In the lobsters' time the squat lobsters come in over the ribs by day (up to six) and the bone worms thin out; in the worms' time the worms grow thick on the ribs and the lobsters go into the cracks (one every 2500 ticks either way; creatures leave only when no diver is within 14 cells). A message when the party first sees each time and when it turns while they are there. Bone worms on bones (the whale's ribs, a whale fall in small, the bone mound) no longer slip away as off the roster (this also keeps round 1273's and the bone mound's worms). ErrorOnce 81224494. Not tested in the game.
+Files: Source/PitWhaleFallTurn.cs (new), Source/PitHunt.cs (the tick), Source/CesspitFish.cs (SlipAway leaves worms on bones).
 
 ### Round 1275 (11 Dec), move live fish
 At the user's request, the colonist's "Put fish in a cage" button is now "Move live fish": clicked, it lists the live fish stacks in the pack (skipped when there is only one), then waits for the tank, cage or crate to be clicked. Only that stack is taken there (JobDriver_StockCage's second target). A cage with no room, or out of reach, is refused with a message. Not tested in the game.
