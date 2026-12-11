@@ -109,6 +109,7 @@ namespace OpenSeas
         public bool toldEscape;
         public Dictionary<int, int> keeperFollow = new Dictionary<int, int>();  // round 715: diver -> looks following a keeper wrasse
         public int keeperCage = -1;
+        public int manEaterCage = -1, manEaterAt; public bool shutManEater;     // round 1404: the cage the man-eater came out of this dive; it has been shut back in
         public List<int> fedShark = new List<int>();
         public List<int> threwPeanut = new List<int>();                         // round 717: divers who have thrown old jumbo a peanut crab this dive                            // round 716: divers who have fed the man-eater this dive                                              // the cage the keeper led a diver to, this dive
         public Dictionary<int, int> boardReading = new Dictionary<int, int>(); // the drowned railway station (round 720): diver -> looks at a departures board
@@ -777,6 +778,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref keeperFollow, "osKeeperFollow", LookMode.Value, LookMode.Value);
             if (keeperFollow == null) keeperFollow = new Dictionary<int, int>();
             Scribe_Values.Look(ref keeperCage, "osKeeperCage", -1);
+            Scribe_Values.Look(ref manEaterCage, "osManEaterCage", -1);
+            Scribe_Values.Look(ref shutManEater, "osShutManEater", false);
+            Scribe_Values.Look(ref manEaterAt, "osManEaterAt", 0);
             Scribe_Collections.Look(ref fedShark, "osFedShark", LookMode.Value);
             if (fedShark == null) fedShark = new List<int>();
             Scribe_Collections.Look(ref threwPeanut, "osThrewPeanut", LookMode.Value);

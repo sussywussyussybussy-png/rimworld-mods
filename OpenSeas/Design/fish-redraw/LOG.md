@@ -1306,3 +1306,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitMenagerie.Heel (every layer tick): with the friend on the layer, man-eaters drop their manhunt and jog to the friend's side; a caged man-eater let out comes out calm.
 - ErrorOnce 81237083-84; next free 81237085.
 - Files: Source/PitMenagerie.cs, Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 291: the key tagged THE MAN-EATER (phase 2)
+- PitMenagerie.Shut: from 1250 ticks after the man-eater leaves its cage (mem.manEaterCage/manEaterAt), a keys-carrying diver at that cage, with the man-eater hunting within 14 cells, shuts it back in (removed; once a dive, mem.shutManEater; OS_PitThought_ShutManEater +4).
+- OS_PitKeeperKeys description: dropped the mechanics sentence (standing rule).
+- ErrorOnce 81237085; next free 81237086.
+- Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

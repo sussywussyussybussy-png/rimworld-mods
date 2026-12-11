@@ -44,6 +44,10 @@
 //    together, ParadeSize of them, harmless, past the empty wagons (spawned at the last cage), with a drum somewhere;
 //    everyone in the colony gets "the last parade" (+5, three days), a letter, and the menagerie's drum is left behind
 //    (OS_PitParadeDrum): once a day a colonist beats it, and everyone awake within Earshot cheers up (DrumJoy).
+//  - THE KEY TAGGED THE MAN-EATER (round 1404, Shut). A cage the man-eater came out of is remembered (manEaterCage).
+//    From ShutWait ticks after it got out, a diver carrying the keeper's keys within Reach of that cage, while the man-eater is hunting within ShutReach of
+//    it, finds the key tagged THE MAN-EATER: the man-eater goes back in, the door clangs shut and locks (it is gone
+//    from the layer), "shut the man-eater back in" (+4), once a dive.
 //  - LIKE A DOG (round 1403, Running, Heel). A diver who feeds the man-eater at seven on RunNeeded menagerie dives in a
 //    row (an early feed breaks the run; PitLog.sevenRuns) is its friend for good (PitLog.manEaterFriend): from then,
 //    whenever that diver is on the layer, every man-eater there stops hunting and trots at their heel (a Goto beside
@@ -93,6 +97,8 @@ namespace OpenSeas
             }
             try { Jumbo(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81237001); }
+            try { Shut(map, mem, cages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the key tagged the man-eater: " + e, 81237085); }
             try { Heel(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the man-eater at heel: " + e, 81237084); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -435,6 +441,34 @@ namespace OpenSeas
             }
         }
 
+        public const float ShutReach = 14f;
+        public const int ShutWait = 1250;
+
+        static void Shut(Map map, PitMapMemory mem, List<Thing> cages)
+        {
+            if (mem.shutManEater || mem.manEaterCage < 0 || Find.TickManager.TicksGame - mem.manEaterAt < ShutWait) return;   // not the moment it comes out
+            Thing cage = null;
+            for (int i = 0; i < cages.Count; i++) if (cages[i].thingIDNumber == mem.manEaterCage) { cage = cages[i]; break; }
+            if (cage == null) return;
+            FishPawn shark = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == SharkDef && f.InMentalState && f.Position.InHorDistOf(cage.Position, ShutReach)) { shark = f; break; }
+            }
+            if (shark == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(cage.Position, Reach) || !Carrying(p, KeysDef)) continue;
+                mem.shutManEater = true;
+                MoteMaker.ThrowText(cage.DrawPos, map, "*CLANG*", 4f);
+                shark.Destroy(DestroyMode.Vanish);
+                PitThoughts.Give(p, "OS_PitThought_ShutManEater");
+                Messages.Message(p.LabelShort + " has found the key on the keeper's ring with the brass tag stamped THE MAN-EATER, and rattled it in the cage door, the way a keeper would at feeding time. And the man-eater stopped, and turned, and went back in, past them, sulking, and lay down in the straw. The door clanged shut. The key turned. It is not coming out again tonight.", new LookTargets(cage), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         public const int RunNeeded = 3;
         public const float HeelReach = 3.5f;
 
@@ -573,6 +607,8 @@ namespace OpenSeas
             if (roll < ManEater && jumbo == null)
             {
                 FishPawn shark = Spawn(SharkDef, map, cage.Position);
+                PitMapMemory m = PitMapMemory.Of(map);
+                if (m != null) { m.manEaterCage = cage.thingIDNumber; m.manEaterAt = Find.TickManager.TicksGame; }
                 if (shark != null && shark.mindState != null && Friend(map) == null) shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true);
                 Find.LetterStack.ReceiveLetter("The man-eater", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says " + board + ", and the door swung open, and the straw at the back of the cage stood up. It was not empty. It was the man-eater, fed at seven, and it is late.", LetterDefOf.ThreatSmall, new LookTargets(shark != null ? (Thing)shark : p));
                 return;

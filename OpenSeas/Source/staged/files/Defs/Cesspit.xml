@@ -15965,7 +15965,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitKeeperKeys</defName>
     <label>keeper's keys</label>
-    <description>A big iron ring of keys from the drowned menagerie, every one with a little brass tag stamped with the name of a cage: THE SEA SERPENT, THE MERMAID, THE MAN-EATER. A keeper wrasse knew where they were.\n\nA diver carrying them opens any cage in the drowned menagerie at once, by day or by night.</description>
+    <description>A big iron ring of keys from the drowned menagerie, every one with a little brass tag stamped with the name of a cage: THE SEA SERPENT, THE MERMAID, THE MAN-EATER. A keeper wrasse knew where they were.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitKeeperKeys</texPath>
@@ -30598,6 +30598,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>didn't look back</label>
         <description>The last pillar in the salt asked me not to look back on the way up. I heard something behind me the whole climb. I didn't turn round. I'm still not going to.</description>
         <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE KEY TAGGED THE MAN-EATER (round 1404, PitMenagerie.Shut) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ShutManEater</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shut the man-eater back in</label>
+        <description>I rattled its own key in its own door, like a keeper, and the man-eater went back into its cage and lay down. I locked it. I don't think it has ever been told no before.</description>
+        <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

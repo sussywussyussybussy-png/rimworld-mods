@@ -700,7 +700,7 @@ What it means for the build:
 - The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.
 - Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.
 - An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
-- The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.
+- ~~The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.~~ Done in round 1404.
 - The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
 - A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.
 - ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1404 (11 Dec), the key tagged THE MAN-EATER
+
+The cage the man-eater comes out of is now remembered for the dive (mem.manEaterCage, manEaterAt). Half an hour or more later, a diver carrying the keeper's keys within reach of that cage, while the man-eater is hunting within 14 cells of it, rattles its own key in its own door: it goes back in sulking, the door clangs shut and it is gone from the layer (PitMenagerie.Shut). They get "shut the man-eater back in" (+4, OS_PitThought_ShutManEater), once a dive. Also trimmed the mechanics line off the keeper's keys' description.
+
+Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1403 (11 Dec), like a dog
 
