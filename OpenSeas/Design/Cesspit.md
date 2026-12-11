@@ -343,7 +343,7 @@ What it means for the build:
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
 - ~~The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.~~ Done in round 1152.
 - Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
-- Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
+- ~~Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.~~ Done in round 1205 for every small non-hunter on any layer (the lamp gives the light).
 - ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1205 (11 Dec), drawn to the lamp
+
+At night a lit diver's lamp (PitDiverLamp.cs) draws the layer's small wild things that do not hunt (a body under half a person's: sea angels, comb jellies, shrimp, little fish) in from up to 12 cells, like moths to a window, one look in three each, until six of them hang round the diver: a little drifting cloud about the light. The first time on a layer a message says so. Another side to the lamp: the hunters see it too, but the small life comes close enough to net.
+Files: Source/PitDiverLamp.cs.
 
 ### Round 1204 (11 Dec), the geyser
 
