@@ -39,7 +39,24 @@ namespace OpenSeas
         {
             if (p == null || eaten == null || eaten.def.defName != Baked) return;
             PitThoughts.Give(p, "OS_PitThought_SaltCracked");
+            // SALT-BAKING A RARE VISITOR (round 1303): the crust keeps something of it, and the next time the diner
+            // sleeps they dream of where it came from (HediffComp_SaltDream)
+            try
+            {
+                CompDish d = ((ThingWithComps)eaten).GetComp<CompDish>();
+                if (d == null || d.fish == null || !PitBiomes.IsRare(d.fish.defName) || p.health == null) return;
+                PitBiome home = PitBiomes.HomeOf(d.fish.defName);
+                HediffDef dream = DefDatabase<HediffDef>.GetNamedSilentFail(Dreaming);
+                if (home == null || dream == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(dream);
+                if (had == null) { had = HediffMaker.MakeHediff(dream, p); p.health.AddHediff(had); }
+                HediffComp_SaltDream c = had.TryGetComp<HediffComp_SaltDream>();
+                if (c != null) { c.home = home.key; c.creature = d.fish.label; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a salt-baked rare visitor: " + e, 81224518); }
         }
+
+        public const string Dreaming = "OS_PitSaltDreaming";
 
         public static void Tick(Map map)
         {
@@ -186,5 +203,44 @@ namespace OpenSeas
                 if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ the dream of a salt-baked rare visitor (round 1303)
+    public class HediffComp_SaltDream : HediffComp
+    {
+        public string home, creature;
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref home, "osSaltDreamHome");
+            Scribe_Values.Look(ref creature, "osSaltDreamCreature");
+        }
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            Pawn p = Pawn;
+            if (p == null || !p.Spawned || !p.IsHashIntervalTick(250) || p.Awake()) return;
+            try
+            {
+                PitBiome b = PitBiomes.Named(home);
+                if (b != null)
+                {
+                    PitThoughts.Give(p, "OS_PitThought_SaltDream");
+                    if (p.Faction == Faction.OfPlayer)
+                        Find.LetterStack.ReceiveLetter("A dream of " + b.name,
+                            p.LabelShort + " is asleep, and dreaming of somewhere they have never been. The salt crust kept something of the " + (creature ?? "creature") + " they ate, and it has gone home, and taken them with it:\n\n" + b.about,
+                            LetterDefOf.NeutralEvent, p);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt dream: " + e, 81224519); }
+            severityAdjustment = -999f;
+        }
+    }
+
+    public class HediffCompProperties_SaltDream : HediffCompProperties
+    {
+        public HediffCompProperties_SaltDream() { compClass = typeof(HediffComp_SaltDream); }
     }
 }

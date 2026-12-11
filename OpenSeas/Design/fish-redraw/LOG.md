@@ -896,3 +896,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 189: Wil and Wenna Draye (phase 2)
 - After Wil Draye's salt pillar speaks, the next pillar heard is his sister Wenna's; she argues and the colony answers which looked back first (dialog: Wil, Wenna, or together). The believed one drops 6 cathedral salt; "together" gives the diver +3. Saved in PitLog.draye.
 - Files: Source/PitSalt.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1302. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 190: the salt dream (phase 2)
+- A salt-baked dish made of a rare visitor gives a salt dream (OS_PitSaltDreaming, HediffComp_SaltDream): at the eater's next sleep, a letter with the creature's home layer's description and +5 mood for two days.
+- Files: Source/PitSalt.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1303. Compiles clean. Not tested in the game.

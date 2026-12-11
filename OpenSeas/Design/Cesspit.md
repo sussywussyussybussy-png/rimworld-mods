@@ -434,12 +434,12 @@ What it means for the build:
 - ~~Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.~~ Done in round 1302.
 - A diver who has heard every voice is asked, by the last one, not to look back on the way up: if their dive ends with them fleeing, a new pillar is in the cathedral next time, with their face.
 - ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
-- Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
+- ~~Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.~~ Done in round 1303.
 - ~~A reviewer who comes only for the cracking: a critic who judges a bar by its theatre, and gives a star for a dish cracked open at the table.~~ Done in round 613 (the impresario).
 - ~~Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.~~ Done in round 1302.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes for one evening, all wanting the same dish cracked at the table.~~ Done in round 620.
 - ~~A pit creature served still glowing (a veil jelly, a firefly squid) counts as theatre too.~~ Done in round 614.
-- Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
+- ~~Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.~~ Done in round 1303.
 - ~~A bar lit only by its dishes: on a night with the lights off, a counter of glowing plates is a sight diners come for.~~ Done in round 615 (a lantern supper).
 - ~~The light-eater: a dish of it that darkens the table instead, and the impresario's review of a plate nobody could see.~~ Done in round 616.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1303 (11 Dec), the salt dream
+Salt-baking a rare visitor: when the fish of a salt-baked pit catch (CompDish.fish) is one of the cesspit's rare visitors, the crust keeps something of it. Whoever eats it carries a salt dream (new hediff OS_PitSaltDreaming with HediffComp_SaltDream, which keeps the creature and its home layer, saved), and the next time they are asleep it goes home and takes them with it: a letter, "A dream of (the layer)", with the layer's own description, and +5 for two days ("dreamt of where it came from"). Then the dream is gone. So a rose window ray baked in its own cathedral's salt sends the diner back to the salt cathedral for a night.
+Files: Source/PitSalt.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1302 (11 Dec), Wil and Wenna Draye
 The two pillars that stand together. Once Wil Draye's pillar has spoken (the eleventh voice), the next salt pillar a diver listens to is his sister Wenna's, beside him, and she argues: it was him, Mother called down the well and he turned to answer, and she turned to stop him. Then she asks the colony to say which of them looked back first (a dialog, three answers). Whoever is believed laughs through the salt and lets a handful of cathedral salt (six) fall at the diver's feet, and the other goes quiet; "you turned round together" quiets them both, they say "yes" at once, and the diver is glad of it (+3 for three days). The verdict is kept in the Pit Log (draye). Older saves meet Wenna the next time Wil's voice comes round.

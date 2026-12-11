@@ -29409,4 +29409,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- SALT-BAKING A RARE VISITOR (round 1303, PitSalt.Cracked, HediffComp_SaltDream) -->
+  <HediffDef>
+    <defName>OS_PitSaltDreaming</defName>
+    <label>salt dream</label>
+    <description>They ate a rare creature of the cesspit baked in its salt, and the crust kept something of it. The next time they sleep, it will go home, and take them with it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.85, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="OpenSeas.HediffCompProperties_SaltDream" />
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SaltDream</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of where it came from</label>
+        <description>I dreamt I was somewhere deep and very old, and it was home. Not mine. Whatever I ate's. I could still taste the salt when I woke.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
