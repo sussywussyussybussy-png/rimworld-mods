@@ -832,7 +832,7 @@ namespace OpenSeas
             return T(size, Mathf.Clamp(0.6f + size * 1.0f, 0.5f, 2.4f), 3.2f + (seed % 30) / 10f, 2, 5, false, 0f, 2f + size * 5f, method, null);
         }
 
-        static bool IsFishItem(ThingDef d)
+        internal static bool IsFishItem(ThingDef d)
         {
             if (d == null || d.category != ThingCategory.Item || d.ingestible == null || d.defName == null) return false;
             if (d.defName.StartsWith("OS_")) return false;                  // sashimi, trimmings, frames: not a fish that swims
