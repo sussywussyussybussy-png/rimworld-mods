@@ -350,7 +350,7 @@ What it means for the build:
 - ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
 - ~~More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.~~ All already in (Library, GlassGarden, Underside, BellField); checked in round 1235.
 - ~~The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.~~ Done in round 1262.
-- The ink squid's marks could be read with the Pit Log if enough of them have been seen.
+- ~~The ink squid's marks could be read with the Pit Log if enough of them have been seen.~~ Done in round 1272.
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - ~~Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.~~ Done in round 1140.
@@ -362,8 +362,8 @@ What it means for the build:
 - ~~A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.~~ Done in round 1241, as a stove meal for divers.
 - ~~Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.~~ Done in round 1242 (the squid already carried their lights).
 - ~~A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.~~ Done in round 1243 (the float lamp).
-- A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
-- A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
+- ~~A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.~~ Done in round 1273.
+- ~~A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.~~ Done in round 1274.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
 - ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
 - ~~A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.~~ Done in round 1268.
@@ -4548,6 +4548,22 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1275 (11 Dec), move live fish
+At the user's request, the colonist's "Put fish in a cage" button is now "Move live fish": clicked, it lists the live fish stacks in the pack (skipped when there is only one), then waits for the tank, cage or crate to be clicked. Only that stack is taken there (JobDriver_StockCage's second target). A cage with no room, or out of reach, is refused with a message. Not tested in the game.
+Files: Source/LiveFish.cs (StockButton, PickPen, Stock).
+
+### Round 1274 (11 Dec), baited away
+A diver can draw the scavengers off a big carcass they want to butcher: a raw fish (or a smaller creature's carcass) left five to twenty cells from it is what the scavengers go for instead (the nearest such one). Each scavenger at the bait eats one fish of the stack every time they are called (2000 ticks), so a bigger stack holds them longer; once it is gone they come back to the carcass. A message the first time, and a carcass they were baited off is not picked to bones while the bait lasts. Not tested in the game.
+Files: Source/PitHunt.cs (Bait, Baited, in Scavenge).
+
+### Round 1273 (11 Dec), a whale fall in small
+A big carcass the scavengers came to (PitHunt.Scavenge) and that is left lying is picked to the bones: about two thirds of a day after death (or once dried out) the carcass is gone and its bones lie where it was (OS_PitSmallFall, "bones of a <creature>"), with two bone worms already on them and one more each day, up to five near the bones. They stay for the rest of the dive. A carcass butchered or carried off first leaves nothing. ErrorOnce 81224493. Not tested in the game.
+Files: Source/PitSmallFall.cs (new), Source/PitHunt.cs (Watch in Scavenge; the tick), Defs/Cesspit.xml (OS_PitSmallFall), CesspitArt.py smallfall, Textures/OpenSeas/Cesspit/PitSmallFall.png.
+
+### Round 1272 (11 Dec), the ink squids' index
+At night in the drowned library an ink squid now and then leaves a line of its marks on the floor where it is (OS_PitInkMark, a filth that can be mopped; at most a dozen at once). A colonist within four cells who can see a line copies it down before it runs, and it is gone. Every four lines copied, one more line of what the squids are writing can be read: ten lines in all, the library's own index (letters let go into the sea, filed by how much the hand shook; under D, for divers, a line for everyone who comes down). Each new line comes with a message, the last with a letter, and the pit log shows them under "The ink squids' index". ErrorOnce 81224492. Not tested in the game.
+Files: Source/PitInkMarks.cs (new), Source/PitLog.cs (inkRead, saved; the page), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitInkMark), CesspitArt.py inkmark, Textures/OpenSeas/Cesspit/PitInkMark.png.
 
 ### Round 1271 (11 Dec), tank stacks hidden
 At the user's request, the stacks kept in a fish tank or a show tank are no longer drawn lying on the glass, nor is their count: what a tank holds is shown only by the fish swimming in it. TankHide.cs prefixes Thing/ThingWithComps Print, DynamicDrawPhaseAt and DrawGUIOverlay and skips any item standing on a tank. The swim drawing (BarMap.DrawTankFish) now also takes live fish (it looked their tier up on the live def, so they did not swim). ErrorOnce 81224491. Not tested in the game.

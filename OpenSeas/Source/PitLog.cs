@@ -31,6 +31,7 @@ namespace OpenSeas
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
         public Dictionary<string, string> bankNamed = new Dictionary<string, string>();   // creature defName -> the colonist Bank named it after (PitBounty, round 1270)
         public List<string> pitBorn = new List<string>();                            // divers with ten marks, by name (PitHardened, round 1251)
+        public int inkRead;                                                        // lines of the ink squids' marks copied (PitInkMarks, round 1272)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
         public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
@@ -187,6 +188,7 @@ namespace OpenSeas
         {
             Scribe_Collections.Look(ref seen, "osPitLogSeen", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref deepest, "osPitLogDeepest", 0);
+            Scribe_Values.Look(ref inkRead, "osPitLogInkRead", 0);
             if (seen == null) seen = new Dictionary<string, int>();
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
@@ -725,6 +727,7 @@ namespace OpenSeas
                     if (PitBiomes.RareOf(b) != null) sb.AppendLine("      very rarely: " + Name(PitBiomes.RareOf(b), log, been));
                 }
             }
+            PitInkMarks.Write(sb, log);   // the ink squids' index (round 1272)
             PitHistory.Write(sb);         // what the cesspit remembers (round 600)
             return sb.ToString();
         }
