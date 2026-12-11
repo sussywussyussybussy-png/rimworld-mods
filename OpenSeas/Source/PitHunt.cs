@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitLamplighter.Tick(map); }   // the lamplighter's round (PitLamplighter.cs, round 1169)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamplighter: " + e, 81224421); }
             try { PitAmberWake.Tick(map); }     // waking in the amber (PitAmberWake.cs, round 1168)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the amber trench: " + e, 81224420); }
             try { PitGraveyard.Tick(map); }     // the ship graveyard's holds (PitGraveyard.cs, round 1166)

@@ -297,7 +297,7 @@ What it means for the build:
 - A bestiary page listing each biome seen, its season and the creatures met by day and by night.
 - Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
-- The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.
+- ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
 - A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1169 (11 Dec), the lamplighter's round
+- At night in the sunken city the lamplighter octopus leaves its lamps lit behind it: beside a standing wall it may light a window there ("*lit*"), a warm glow that stays (OS_PitCityLamp), no two within four cells, at most fourteen on the layer; the first of a visit gets a message
+- At dawn every window goes dark again
+- PitLamplighter.cs, from PitHunt's 250-tick list; ErrorOnce 81224421
 
 ### Round 1168 (11 Dec), waking in the amber
 - Once a visit to the amber trench, a diver standing within two cells of an amber stone may see it crack ("*crack*", an amber dust puff): what was caught in it swims out alive beside it, an amber ammonite, an orthocone or an anomalocaris (the gentler old things, never the trench's hunters), "as if it had only closed its eyes"

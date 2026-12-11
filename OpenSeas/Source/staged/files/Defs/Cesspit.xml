@@ -25758,4 +25758,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- a lit window in the sunken city, left by the lamplighter octopus (round 1169, PitLamplighter.cs) -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitCityLamp</defName>
+    <label>a lit window</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.6</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

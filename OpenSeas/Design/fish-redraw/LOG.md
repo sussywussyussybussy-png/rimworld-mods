@@ -307,3 +307,7 @@
 ## 2026-12-11, round 54: waking in the amber (phase 2)
 - On the Amber biome, once a visit, an OS_PitFeature_AmberStone within 2 cells of a diver may crack (1 in 30 a look) and an amber ammonite, orthocone or anomalocaris swims out beside it; message, amber dust, thought OS_PitThought_AmberWake (+3)
 - Files: Source/PitAmberWake.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224420), Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md
+
+## 2026-12-11, round 55: the lamplighter's round (phase 2)
+- On the City biome at night a lamplighter octopus beside a built wall may light a window (OS_PitCityLamp, warm glower, 4 cells apart, max 14); first of a visit messages; all go dark at dawn
+- Files: Source/PitLamplighter.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224421), Source/staged/files/Defs/Cesspit.xml (OS_PitCityLamp), Design/Cesspit.md (round entry, idea struck)
