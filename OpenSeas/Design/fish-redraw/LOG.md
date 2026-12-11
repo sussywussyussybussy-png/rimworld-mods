@@ -1024,3 +1024,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 221: a parcel with my name on it (phase 2)
 - One parcel in three from an opened drowned mailbag is addressed to someone with a colonist's first name; that colonist gets "a parcel with my name on it" (+2).
 - Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1334. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 222: the parcel scales (phase 2)
+- The sea's post office now has brass parcel scales (new feature, new art): a diver who stands at them posts the heaviest thing in their pack home, once a dive; it turns up by the cesspit hole on the beach (PitPost.Scales).
+- Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/PostScales/; Design/Cesspit.md round 1335. Compiles clean. Not tested in the game.

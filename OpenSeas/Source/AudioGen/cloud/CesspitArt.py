@@ -2223,6 +2223,35 @@ def _feature(kind, rnd):
             col = [(240, 160, 120), (140, 190, 220), (240, 220, 120)][k]
             d.ellipse([fx - 8, fy - 4, fx + 6, fy + 4], fill=col, outline=OUTLINE)
             d.polygon([(fx + 6, fy), (fx + 11, fy - 4), (fx + 11, fy + 4)], fill=col, outline=OUTLINE)
+    elif kind == 'PostScales':
+        # round 1335: the sea's post office's brass parcel scales on a little counter: a flat pan, a dial with a red
+        # needle, a stack of weights, and a stamp mudskipper's round stamp stuck to the side
+        import math
+        cx = 100 + rnd.randint(-4, 4)
+        wood = rnd.choice([(120, 82, 50), (104, 70, 44), (134, 92, 58)])
+        d.rectangle([cx - 70, 130, cx + 70, 182], fill=wood + (255,), outline=OUTLINE, width=4)                  # the counter
+        d.line([(cx - 66, 134), (cx + 66, 134)], fill=tuple(min(255, int(v * 1.3)) for v in wood) + (255,), width=3)
+        brass, dk = (222, 176, 80), (160, 116, 40)
+        d.rectangle([cx - 44, 112, cx + 20, 130], fill=brass + (255,), outline=OUTLINE, width=4)                 # the base
+        d.ellipse([cx - 34, 34, cx + 22, 90], fill=(240, 232, 210, 255), outline=OUTLINE, width=4)                # the dial
+        d.ellipse([cx - 38, 30, cx + 26, 94], outline=brass + (255,), width=5)
+        d.ellipse([cx - 38, 30, cx + 26, 94], outline=OUTLINE, width=2)
+        for k in range(9):
+            a = math.pi * (0.8 + 1.4 * k / 8)
+            d.line([(cx - 6 + 22 * math.cos(a), 62 + 22 * math.sin(a)), (cx - 6 + 26 * math.cos(a), 62 + 26 * math.sin(a))], fill=OUTLINE, width=2)
+        na = math.pi * rnd.uniform(1.2, 1.9)
+        d.line([(cx - 6, 62), (cx - 6 + 22 * math.cos(na), 62 + 22 * math.sin(na))], fill=(200, 40, 40, 255), width=3)
+        d.ellipse([cx - 9, 59, cx - 3, 65], fill=OUTLINE)
+        d.rectangle([cx - 10, 92, cx - 2, 112], fill=dk + (255,), outline=OUTLINE, width=2)                       # the stem
+        d.polygon([(cx - 58, 104), (cx + 46, 104), (cx + 36, 114), (cx - 48, 114)], fill=brass + (255,), outline=OUTLINE)   # the pan
+        d.line([(cx - 52, 106), (cx + 2, 106)], fill=(250, 224, 150, 255), width=2)
+        d.rounded_rectangle([cx - 30, 84, cx + 10, 104], 3, fill=(196, 170, 124, 255), outline=OUTLINE, width=3)  # a parcel on it
+        d.line([(cx - 10, 84), (cx - 10, 104)], fill=(120, 90, 60, 255), width=2); d.line([(cx - 30, 94), (cx + 10, 94)], fill=(120, 90, 60, 255), width=2)
+        for k, w in enumerate((18, 14, 10)):                                                                      # the weights
+            y = 124 - k * 11
+            d.rounded_rectangle([cx + 44 - w // 2, y - 10, cx + 44 + w // 2, y], 2, fill=(150, 150, 156, 255), outline=OUTLINE, width=2)
+        d.ellipse([cx + 36, 146, cx + 56, 166], fill=(230, 210, 120, 255), outline=OUTLINE, width=2)               # a stamp's frank on the counter
+        d.ellipse([cx + 40, 150, cx + 52, 162], outline=(150, 60, 60, 255), width=2)
     elif kind == 'ShellHeap':
         # round 1185: a midden, a low mound of old shells, cockles and whelks and broken clam halves, thrown down
         # by something that ate here for a long time
@@ -5102,7 +5131,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap', 'PostScales']
 
 def features():
     import os

@@ -30022,4 +30022,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE PARCEL SCALES (round 1335, PitPost.Scales) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PostScales</defName>
+    <label>parcel scales</label>
+    <description>A set of brass parcel scales on a stretch of the post office counter, with a round white dial and a red needle, a little stack of weights, and a parcel done up in string still sitting in the pan. Whatever is set on them goes where it is addressed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PostScales</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

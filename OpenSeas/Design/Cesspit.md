@@ -625,7 +625,7 @@ What it means for the build:
 - ~~Writing back: a colonist at home writes a letter to one of the colony's own dead, and a diver posts it in the sea's post office; dives later, an answer.~~ Done in round 691.
 - ~~The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.~~ Done in round 692.
 - ~~The postmaster, alive: he hands each diver who comes near him a letter addressed to them, from someone at home.~~ Done in round 692.
-- Parcels: the scales on the counter weigh what a diver sets on them, and the post office sends it home, postage paid in stamps.
+- ~~Parcels: the scales on the counter weigh what a diver sets on them, and the post office sends it home, postage paid in stamps.~~ Done in round 1335.
 - ~~The postmaster, dead: his satchel, which carries anything put in it home from the cesspit without the diver having to.~~ Done in round 693 (the post box).
 - ~~The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.~~ Done in round 694.
 - ~~The dead-letter shark, dead: in its stomach, letters never delivered, one of them, sometimes, addressed to a colonist by name.~~ Done in round 694.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1335 (11 Dec), the parcel scales
+The scales the post office's description always spoke of are there now: at the start of a dive a set of brass parcel scales stands by a wall (OS_PitFeature_PostScales, three variants of new art). A diver who stands at them two looks, once a dive each, sets the heaviest thing in their pack on them (not medicine, drugs or food), a stamp mudskipper sticks itself on for the postage, and the post office sends it home: it is lying by the cesspit's hole on the beach (PitPost.Scales; PitMapMemory scalesPlaced, scalesNear, posted). With nothing to post, a message says so.
+Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (feature PostScales), Textures/OpenSeas/Cesspit/Features/PostScales/.
 
 ### Round 1334 (11 Dec), a parcel with my name on it
 When a drowned mailbag is opened, one parcel in three is addressed, in faded ink, to somebody with the same first name as one of the colonists there ("For <name>, to be kept until called for"). It is not the same person, and that colonist goes very quiet: "a parcel with my name on it" (+2 for two days) (CompUseEffect_PitMailbag, PitPost.AddressedOdds).

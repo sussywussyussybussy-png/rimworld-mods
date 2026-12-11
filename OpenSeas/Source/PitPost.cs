@@ -617,6 +617,8 @@ namespace OpenSeas
                 try { Frank(map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish: " + e, 81224539); }
             }
+            try { Scales(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the parcel scales: " + e, 81224540); }
             try { Handwriting(map, mem, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea's handwriting: " + e, 81224538); }
             int looks = master != null ? 1 : Looks;
@@ -780,6 +782,71 @@ namespace OpenSeas
                     Messages.Message("A franking paddlefish has nosed up to the drowned mailbag" + (holder != null ? " " + holder.LabelShort + " is carrying" : "") + " and brought its paddle down on it, thump: a round dark mark across the buckle. Franked. The postage is paid, after all this time.", holder != null ? new LookTargets(holder) : new LookTargets(bags[i].PositionHeld, map), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
+            }
+        }
+
+        // THE PARCEL SCALES (round 1335). At the start of a dive a set of brass parcel scales stands by a wall
+        // (OS_PitFeature_PostScales, scalesPlaced). A diver who stands at them ScalesLooks looks, once a dive each
+        // (posted), sets down the heaviest thing in their pack (not medicine, drugs or food: what they dive on), the
+        // needle swings, a stamp mudskipper sticks itself on, and the post office sends it home: it is gone, and is lying
+        // by the cesspit's hole up on the beach (or anywhere on the surface if the hole is not found). Nothing to post: a
+        // message once.
+        public const string ScalesDef = "OS_PitFeature_PostScales";
+        public const int ScalesLooks = 2;
+
+        static void Scales(Map map, PitMapMemory mem)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(ScalesDef);
+            if (sd == null) return;
+            if (!mem.scalesPlaced)
+            {
+                mem.scalesPlaced = true;
+                for (int tries = 0; tries < 400; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null) continue;
+                    bool wall = false;
+                    for (int i = 0; i < 4; i++) { IntVec3 n = c + GenAdj.CardinalDirections[i]; if (n.InBounds(map) && !n.Walkable(map)) wall = true; }
+                    if (!wall && tries < 300) continue;
+                    GenSpawn.Spawn(sd, c, map);
+                    break;
+                }
+                return;
+            }
+            List<Thing> scales = map.listerThings.ThingsOfDef(sd);
+            if (scales.Count == 0) return;
+            Thing sc = scales[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.posted.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(sc.Position, 1.9f)) { mem.scalesNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.scalesNear.TryGetValue(p.thingIDNumber, out n);
+                mem.scalesNear[p.thingIDNumber] = ++n;
+                if (n < ScalesLooks) continue;
+                mem.scalesNear.Remove(p.thingIDNumber);
+                mem.posted.Add(p.thingIDNumber);
+                Thing best = null; float most = 0f;
+                if (p.inventory != null)
+                    foreach (Thing t in p.inventory.innerContainer)
+                    {
+                        if (t.def.IsMedicine || t.def.IsDrug || t.def.IsNutritionGivingIngestible) continue;
+                        float m = t.GetStatValue(StatDefOf.Mass) * t.stackCount;
+                        if (m > most) { most = m; best = t; }
+                    }
+                if (best == null)
+                {
+                    MoteMaker.ThrowText(sc.DrawPos, map, "*nothing to post*", 3f);
+                    Messages.Message(p.LabelShort + " has stood at the brass parcel scales on the post office counter, but has nothing in their pack to post home, only what they dive on.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                Map home = CesspitDiving.Surface();
+                if (home == null) continue;
+                p.inventory.innerContainer.Remove(best);
+                Thing hole = CesspitDiving.HoleOn(home);
+                IntVec3 at = hole != null ? hole.Position : home.Center;
+                if (!GenPlace.TryPlaceThing(best, at, home, ThingPlaceMode.Near)) { GenPlace.TryPlaceThing(best, p.Position, map, ThingPlaceMode.Near); continue; }
+                MoteMaker.ThrowText(sc.DrawPos, map, "*" + most.ToString("0.#") + " kg*", 4f);
+                Messages.Message(p.LabelShort + " has set " + best.LabelCap + " on the brass scales of the sea's post office. The needle swung round to " + most.ToString("0.#") + " kg, a stamp mudskipper flopped up onto it and stuck itself on for the postage, and the counter took it in. It is waiting for them at home, by the hole on the beach.", new LookTargets(best), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
