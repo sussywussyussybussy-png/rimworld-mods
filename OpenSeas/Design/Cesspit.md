@@ -642,30 +642,30 @@ What it means for the build:
 - ~~Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.~~ Done in round 1334.
 - ~~Mailbags sold to a trader for more than the contents, because collectors want them sealed.~~ Done in round 1365.
 - ~~A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.~~ Done in round 1333.
-- The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.
+- ~~The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.~~ Done in round 699 (the framed stamp album).
 - ~~The misprinted Shark's Shadow sells for ten times the others to the right trader.~~ Done in round 1364 (to any trader).
 - ~~A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.~~ Done in round 1368 (the bottle notes).
 - ~~Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.~~ Done in round 1363.
 - A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
 - ~~A philatelist visitor who comes to see the framed album and offers a fortune for it.~~ Done in round 1367.
 - ~~The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.~~ Done in round 1366.
-- Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.
-- The calliope whale alive makes every carousel horse rideable at night too, and its breath plays a tune that lifts everyone on the layer.
-- The ghost-train eel makes a diver jump (a small fright), but a diver who rides the ghost train (follows it) gets a thrill thought.
+- ~~Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.~~ Done in round 701.
+- ~~The calliope whale alive makes every carousel horse rideable at night too, and its breath plays a tune that lifts everyone on the layer.~~ Done in round 703 (the calliope iguana).
+- ~~The ghost-train eel makes a diver jump (a small fright), but a diver who rides the ghost train (follows it) gets a thrill thought.~~ Done in round 705.
 - The big wheel: a feature that, ridden to the top, shows the whole layer (reveals the fog).
-- Candyfloss jelly at the sushi bar as a dessert plate that dissolves.
-- The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.
-- The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.
+- ~~Candyfloss jelly at the sushi bar as a dessert plate that dissolves.~~ Done in round 702 (candyfloss coral for afters).
+- ~~The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.~~ Done in round 705.
+- ~~The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.~~ Done in round 706.
 - ~~A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").~~ Done in round 1338.
 - Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.
 - ~~The barker shark comes for a diver who has won something, as if they owed it.~~ Done in round 1343.
 - A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.
 - Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.
 - ~~A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.~~ Done in round 1371.
-- The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.
+- ~~The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.~~ Done in round 704.
 - ~~A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".~~ Done in round 1340.
 - ~~The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).~~ Done in round 1340.
-- The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
+- ~~The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.~~ Done in round 709 (the horse turns beside a playing organ).
 - ~~A dance in the evening: two colonists near the organ dance (a social thought between them).~~ Done in round 1341.
 - ~~The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).~~ Done in round 1361.
 - ~~The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.~~ Done in round 1344.
@@ -683,13 +683,13 @@ What it means for the build:
 - The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.
 - A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
 - ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
-- The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).
-- The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.
+- ~~The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).~~ Done in round 715.
+- ~~The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.~~ Opening done in round 714; the joke of shutting divers in is not.
 - Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.
 - ~~A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.~~ Already done in round 711.
 - ~~Peanut crabs at the sushi bar as bar snacks, salted.~~ Already done in round 717.
 - ~~Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.~~ Done in round 1372 (the review, not extra diners).
-- THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.
+- ~~THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.~~ Done in round 718.
 - Boards as currency with the drowned company (the theatre): they buy them for scenery.
 - Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.
 - Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1392 (11 Dec), the ideas list caught up
+
+Bookkeeping, so later rounds do not build anything twice. Twelve open ideas for the post office, the drowned fairground and the drowned menagerie had in fact been built long ago (rounds 699 to 718) and were never struck: the framed album, hoopla, the calliope alive, the ghost train, candyfloss for afters, the hall of mirrors, the goldfish growing, the steam organ pipe, the horse beside the organ, the keeper's round, the escapologist (its opening half) and the mermaid. Each is now struck with the round that built it. No code changed.
+
+Files: Design/Cesspit.md.
 
 ### Round 1391 (11 Dec), through the dome
 

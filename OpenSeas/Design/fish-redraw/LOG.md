@@ -1254,3 +1254,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 278: through the dome (phase 2)
 - PitStars.Dome: with all 12 charted, 2% per check, once per season (PitLog.domeSeason = year*4+season, saved): a meteorite lump (Plasteel/Uranium 8-15, Gold 10-25), PitLost.Gift, or a spawned Fish_Pit_CometEel, near a diver, with a message. ErrorOnce 81237074.
 - Files: Source/PitStars.cs, Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 279: the ideas list caught up (phase 2, bookkeeping)
+- Checked the open ideas against the code headers (PitPost, PitFair, PitMenagerie): 12 had been built in rounds 699-718 but were never struck. Struck each with its round. No code change.
+- Files: Design/Cesspit.md.
