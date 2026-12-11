@@ -1205,3 +1205,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 266: the token pedlar (phase 2)
 - PitBath.Pedlar from Tick (3% per check, once a dive, mem.pedlarCame saved): a diver with 2+ OS_PitBathToken gets a Dialog_NodeTree: bath salts x3 (2), matron's soap (3), PitLost.Gift (4); unaffordable options disabled. ErrorOnce 81237064-65 used.
 - Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/PitLost.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 267: the proscenium (phase 2)
+- PitStage.Proscenium, hourly from PitBottles: after the gala (log.company >= 2), at 18h once a day (PitLog.prosceniumDay saved) tops the surface's Fish_Pit_CurtainJelly up to 4 in crystal water (all 4 the first time, with a message). Uses PitMenagerie.Spawn (now internal). ErrorOnce 81237066.
+- Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/PitMenagerie.cs, Design/Cesspit.md.

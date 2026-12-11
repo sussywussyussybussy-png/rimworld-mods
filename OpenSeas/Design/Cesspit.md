@@ -563,7 +563,7 @@ What it means for the build:
 - ~~The play on the programme deciding which creatures come to watch.~~ Done in round 1350.
 - ~~The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.~~ Done in round 1347.
 - ~~Selling the colony's sushi at the interval from a tray.~~ Done in round 1356.
-- After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
+- ~~After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.~~ Done in round 1380.
 - A colonist joining the drowned company and going down for good.
 - ~~A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.~~ Done in round 658.
 - ~~Ghost-light jelly shells as a lamp that only glows at night.~~ Done in round 1315.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1380 (11 Dec), the proscenium
+
+After the gala the curtain jellies (golden pheasants) do not all go home. The first evening after it, at six, four of them come up the cesspit again without the company and settle in a row along the crystal water off the beach, a proscenium around nothing (a message). From then on, any evening at six with fewer than four about on the surface, one more comes up to take its place in the row (*takes its place*), so the proscenium stays for good.
+
+Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/PitMenagerie.cs (Spawn made internal).
 
 ### Round 1379 (11 Dec), the token pedlar
 

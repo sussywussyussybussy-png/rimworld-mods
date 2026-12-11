@@ -624,6 +624,44 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter(gala ? "The gala" : "The drowned company", text, LetterDefOf.PositiveEvent, at);
         }
 
+        // THE PROSCENIUM (round 1380). After the gala, some of the curtain jellies (golden pheasants since redesign 81) do
+        // not go back down: they stay in the crystal water off the cesspit's beach, a living proscenium, for good. Each
+        // evening at six, if fewer than ProsceniumSize are about on the surface, one more comes up the cesspit to take
+        // its place in the row (once a day, prosceniumDay); the first evening after the gala they all come at once.
+        public const int ProsceniumSize = 4;
+
+        public static void Proscenium()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.company < 2) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null || GenLocalDate.HourOfDay(m) != 18 || log.prosceniumDay == GenDate.DaysPassed) return;
+            log.prosceniumDay = GenDate.DaysPassed;
+            int have = 0;
+            foreach (Pawn x in m.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CurtainDef) have++;
+            }
+            if (have >= ProsceniumSize) return;
+            bool first = have == 0;
+            int come = first ? ProsceniumSize : 1;
+            IntVec3 last = IntVec3.Invalid;
+            for (int i = 0; i < come; i++)
+            {
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCell(m, x => CesspitFish.IsCrystal(x, m) && x.Standable(m), out c)) break;
+                FishPawn f = PitMenagerie.Spawn(CurtainDef, m, c);
+                if (f == null) break;
+                last = f.Position;
+                FleckMaker.WaterSplash(f.DrawPos, m, 1.5f, 3f);
+                MoteMaker.ThrowText(f.DrawPos, m, first ? "*the curtain stays*" : "*takes its place*", 3.5f);
+            }
+            if (!last.IsValid) return;
+            if (first)
+                Messages.Message("At six this evening the golden pheasants of the drowned theatre's curtain came up out of the cesspit again, without the company, and settled along the crystal water in a row, the way they hung for the gala: a proscenium, around nothing, for the beach. They seem to mean to stay.", new LookTargets(new TargetInfo(last, m)), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // THE FRAMED SEASON (round 1351): after the gala the company leaves the whole season behind glass on the beach
         // (OS_PitSeasonFrame, minified, near where they played): Beauty for any room at home. Won, not built.
         public const string SeasonFrameDef = "OS_PitSeasonFrame";

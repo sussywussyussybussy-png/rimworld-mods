@@ -149,6 +149,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the morning paper's review: " + e, 81224551); }
             try { PitStage.UnderstudyUp(); }        // the understudy follows the applause home (PitStage.cs, round 1354)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy on the beach: " + e, 81224553); }
+            try { PitStage.Proscenium(); }        // the curtain jellies stay after the gala (PitStage.cs, round 1380)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the proscenium: " + e, 81237066); }
             try { PitStage.Company(); }        // the drowned company on the beach (PitStage.cs, round 657)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned company: " + e, 81224050); }
             try { PitStage.Dusk(); }        // the diva's song at dusk (PitStage.cs, round 652)

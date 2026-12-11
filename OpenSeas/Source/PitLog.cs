@@ -183,6 +183,7 @@ namespace OpenSeas
         public bool stationCat;                                                     // the drowned train's cat has got off and come home (PitStation, round 728)
         public bool paradeDone;                                                     // the drowned menagerie's last parade has gone round (PitMenagerie, round 719)                                                       // ... and the big wheel has stopped for them                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int understudyApplause, understudyCame;                              // round 1354: dives the understudy was applauded in; 1 once it came up to the beach
+        public int prosceniumDay = -1;                                              // round 1380: the last day the proscenium was topped up
         public int company;                                                         // the drowned company's visits: 1 at seven plays, 2 at the full season
         public bool matronUp;                                                      // she has come up the pipes to the beach spring
         public List<Thing> fellUp = new List<Thing>();                             // what fell up in the upside-down sea, to come down again (PitFallUp, round 1283)
@@ -248,6 +249,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref plays, "osPitLogPlays", LookMode.Value);
             if (plays == null) plays = new List<string>();
             Scribe_Values.Look(ref company, "osPitLogCompany", 0);
+            Scribe_Values.Look(ref prosceniumDay, "osPitLogProsceniumDay", -1);
             Scribe_Values.Look(ref understudyApplause, "osPitLogUnderstudyApplause", 0);
             Scribe_Values.Look(ref understudyCame, "osPitLogUnderstudyCame", 0);
             Scribe_Collections.Look(ref charted, "osPitLogCharted", LookMode.Value);

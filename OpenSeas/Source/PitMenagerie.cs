@@ -416,7 +416,7 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("The last parade", "Every cage in the drowned menagerie is open. " + p.LabelShort + " got the last padlock off, and stood back, and somewhere a drum began, boom, boom, slow, the way it would have when the menagerie came into a town.\n\nAnd round the ring of empty wagons, past the painted boards that told lies, came everything that had been let out: the keeper wrasse and the peanut crabs and the sawdust flounders and the escapologist, in a line, in step with the drum, once round, slowly, the way they would have gone up a high street with the children running alongside. Then they went off into the dark, every way at once, and the drum stopped.\n\nIt had been left by the last wagon. Somebody should take it home.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
-        static FishPawn Spawn(string defName, Map map, IntVec3 at)
+        internal static FishPawn Spawn(string defName, Map map, IntVec3 at)
         {
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
             FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
