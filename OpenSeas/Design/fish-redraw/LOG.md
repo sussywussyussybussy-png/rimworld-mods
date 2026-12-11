@@ -76,3 +76,9 @@
 ## 2026-12-11, note: phase 1 merged
 - The 46 fish (another session, entries above) merged in from cooking-update. Phase 2 (the cesspit) goes on. The cloud
   rounds above ran before the merge; round 1's "phase 1 is blocked" was true only on the branches pushed then.
+
+## 2026-12-11, round 11: the bellfish chorus (phase 2)
+- Divers near bellfish get a mood thought that grows with how many are ringing (+1, +3, +6), and "ting"s rise off
+  them. Compiled clean; Cesspit.xml parses.
+- Files: Source/PitChorus.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
+  (OS_PitThought_Bellchorus), Design/Cesspit.md (round 1125; idea struck).

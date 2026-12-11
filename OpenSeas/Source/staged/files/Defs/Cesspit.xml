@@ -350,6 +350,30 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the bellfish chorus (PitChorus.cs, round 1125) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Bellchorus</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a bell in the glass</label>
+        <description>Somewhere among the glass spires a bellfish bumped one, and it rang, faint and clear.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>the glass forest ringing</label>
+        <description>Bellfish all around, bumping the spires, and the glass ringing in answer, one note over another, like bells a long way off on a still evening.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the bellfish chorus</label>
+        <description>So many bellfish that the whole glass forest rang at once, every spire, every note, until I could feel it in my teeth. I have never heard anything so beautiful, and I was under the sea.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the snow anemone's sting (PitThorns.cs, round 1123) -->
   <HediffDef>
     <defName>OS_PitNumbHand</defName>
