@@ -262,3 +262,7 @@
   kept per map, so the surface and a layer no longer reset each other). Compiled clean.
 - Files: Source/PitLiveLight.cs (surface, Bask, per-map lights), Source/PitGlow.cs (sunsucker colour),
   Source/PitHunt.cs (comment), Design/Cesspit.md (round 1158).
+
+## 2026-12-11, round 45: the brine pools pickle (phase 2)
+- Things on brine do not rot; on the brine lake small stray creatures sicken and die in the brine. Compiled clean.
+- Files: Source/PitBrine.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1159; idea struck).

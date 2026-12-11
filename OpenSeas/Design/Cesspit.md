@@ -318,7 +318,7 @@ What it means for the build:
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
 - Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
 - The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).
-- The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
+- ~~The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.~~ Done in round 1159 (it keeps; no new pickled item).
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
 - ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
 - ~~The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.~~ Done in round 1148.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1159 (11 Dec), the brine pools pickle
+- Anything that would rot (a fish, a corpse) lying on brine, on any layer, does not rot at all while it lies there: the brine keeps it
+- On the brine lake, a small creature that is not one of the brine's own (the brine fire ants, sanderlings, basilisks and leeches) and strays into the brine sickens in it, more each few seconds it stays, and dies there if it does not get out, and keeps. The first time each layer a message: nothing lives in the brine, but what dies there keeps. Divers in their suits are not touched
+- PitBrine.cs, from PitHunt's 250-tick list; ErrorOnce 81224411
 
 ### Round 1158 (11 Dec), the sunsucker's sun
 - The sunsucker of the crystal shallows lies still on the sand by day, drinking the sun through its back (it no longer wanders off), and from 19 to 22 o'clock it gives the sun back: a gold light moving with it over the darkening shallows. The night risers from layer 1 that make light carry it on the surface too
