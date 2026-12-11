@@ -1057,6 +1057,7 @@ namespace OpenSeas
         // ---- stuck: a ship that should be under way and has not moved for a while gets what it lacks and a push
         class Watch { public IntVec3 pos; public int since, tries; public bool told; }
         static readonly Dictionary<int, Watch> watch = new Dictionary<int, Watch>();
+        static readonly Dictionary<int, int> caughtLeaving = new Dictionary<int, int>();
 
         static bool WantsToMove(ShipRecord r, int now)
         {
@@ -1115,7 +1116,23 @@ namespace OpenSeas
                 else { Log.Message("[Open Seas] " + ship.LabelShort + " cannot get to its spot at " + r.dock + ": it looks for another."); r.stage = 0; r.dock = IntVec3.Invalid; }
                 w.tries = 0;
             }
-            if (w.tries >= 3 && (r.role == ShipRole.Leaving || r.role == ShipRole.Passer || r.role == ShipRole.Fleeing)) r.exit = r.role == ShipRole.Fleeing ? ShipSpawner.NearestEdge(map, ship.Position) : ExitFor(r, map);
+            // on her way off the map and caught (land or a cut-off bay in the way): the nearest exit she has open sea all
+            // the way to; caught four times on the way out (her short hops reset `tries`, so counted apart), she slips away
+            if (r.role == ShipRole.Leaving || r.role == ShipRole.Passer || r.role == ShipRole.Fleeing || r.role == ShipRole.Military || r.role == ShipRole.RoyalLeader)
+            {
+                int n; caughtLeaving.TryGetValue(ship.thingIDNumber, out n);
+                caughtLeaving[ship.thingIDNumber] = ++n;
+                if (n >= 4 && !ShipSpawner.HasOutsiders(ship))
+                {
+                    Log.Message("[Open Seas] " + ship.LabelShort + " could not find its way off the map from " + ship.Position + ": it slips away.");
+                    caughtLeaving.Remove(ship.thingIDNumber); watch.Remove(ship.thingIDNumber);
+                    ShipSpawner.Depart(ship);
+                    return true;
+                }
+                IntVec3 e = ClearExit(map, ship, -1, false);
+                if (e.IsValid) r.exit = e;
+                else if (w.tries >= 3) r.exit = r.role == ShipRole.Fleeing ? ShipSpawner.NearestEdge(map, ship.Position) : ExitFor(r, map);
+            }
             // a short hop out of wherever it is caught, then its own business resumes
             IntVec3 c;
             if (CruiseSpot(map, ship, 12f, 30f, out c) || SeaSpot(map, ship.Position, 8f, 22f, out c)) Go(ship, c);
@@ -1252,7 +1269,35 @@ namespace OpenSeas
         {
             IntVec3 from = r.entry.IsValid && r.entry.InBounds(map) ? r.entry : r.ship.Position;
             IntVec3 e = ShipSpawner.OppositeEdge(map, from);
+            // land (or a cut-off bay) between her and that exit: the farthest exit she has open sea all the way to
+            if (e.IsValid && r.ship != null && r.ship.Spawned && !ClearRun(map, r.ship.Position.ToVector3Shifted(), ShipSpawner.EdgeGoal(map, e, r.ship).ToVector3Shifted()))
+            {
+                IntVec3 c = ClearExit(map, r.ship, ShipSpawner.SideOf(map, from), true);
+                if (c.IsValid) e = c;
+            }
             return e.IsValid ? e : ShipSpawner.NearestEdge(map, r.ship.Position);
+        }
+
+        // An exit (on an open side of the sea, not `avoidSide`) the ship has open sea all the way to in a straight run
+        // from where she lies: the farthest such, or the nearest. Invalid if there is none.
+        static IntVec3 ClearExit(Map map, Pawn ship, int avoidSide, bool farthest)
+        {
+            CellRect ring = ShipSpawner.SeaBounds(map).ContractedBy(7);
+            IntVec3 at = ship.Position;
+            Vector3 from = at.ToVector3Shifted();
+            var cands = new List<IntVec3>();
+            foreach (IntVec3 e in ring.EdgeCells)
+            {
+                int s = ShipSpawner.SideOf(map, e);
+                if (s != avoidSide && ShipSpawner.SideOpen(map, s)) cands.Add(e);
+            }
+            cands.Sort((a, b) => (farthest ? -1 : 1) * (a - at).LengthHorizontalSquared.CompareTo((b - at).LengthHorizontalSquared));
+            for (int i = 0; i < cands.Count; i += 2)                          // every other cell is plenty
+            {
+                IntVec3 e = cands[i];
+                if (ShipSpawner.OpenWater(map, e, 4) && ClearRun(map, from, ShipSpawner.EdgeGoal(map, e, ship).ToVector3Shifted())) return e;
+            }
+            return IntVec3.Invalid;
         }
 
         // ---- leaving: to an edge, and off the map
