@@ -34,6 +34,11 @@
 //    lighthouse for FogHours hours (fogState; Fog weather if the game has it). In it every hunter sees FogSight as far
 //    (PitHunt). But a diver cannot find a spiral stair in it either unless a foghorn cod is lowing by it (within
 //    CodReach): the cods low the whole time, BWOOOM, and that is how the stairs are found.
+//    Round 1439 (Lost, CompUseEffect_PitFogJar): once a dive, in the fog, a diver with no foghorn cod lowing within
+//    CodReach and nobody else within LostAlone is lost in it, one time in LostOdds a look: they wander out of it
+//    LostMin to LostMax cells away ("lost in the fog", -1), with a jar of the fog in their hands that they don't remember
+//    filling (OS_PitFogJar). Opened at home, the jar lets the fog out over the colony (Fog weather), which helps when
+//    something is shooting at it.
 //  - A LIGHTHOUSE AT HOME (round 736). Built from a piece of lens glass, a wrecker's false light and steel: a little
 //    red-and-white lighthouse lamp (OS_PitLighthouseLamp, Building_PitLighthouseLamp). It lights its corner, and at
 //    night, once an hour, its beam goes round: every hostile within Sweep is dazzled for HomeDazzle ticks.
@@ -93,6 +98,8 @@ namespace OpenSeas
             if (stairs.Count == 0) return;
             try { Weather(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] fog on the drowned lighthouse: " + e, 81224123); }
+            try { if (mem.fogState == 1) Lost(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] lost in the fog: " + e, 81237121); }
             bool fog = mem.fogState == 1;
             var cods = fog ? Cods(map) : null;
             if (fog) cods.AddRange(Wicks(map));
@@ -193,6 +200,42 @@ namespace OpenSeas
             {
                 var cods = Cods(map);
                 for (int i = 0; i < cods.Count; i++) if (Rand.Chance(0.15f)) MoteMaker.ThrowText(cods[i].DrawPos, map, "*BWOOOM*", 3f);
+            }
+        }
+
+        public const float LostOdds = 0.05f, LostAlone = 6f;
+        public const int LostMin = 20, LostMax = 40;
+        public const string FogJarDef = "OS_PitFogJar";
+
+        // lost in the fog, and out of it somewhere else, with the fog in a jar (round 1439)
+        static void Lost(Map map, PitMapMemory mem)
+        {
+            if (mem.fogLost) return;
+            var cods = Cods(map);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !Rand.Chance(LostOdds)) continue;
+                bool heard = false;
+                for (int i = 0; i < cods.Count; i++) if (cods[i].Position.InHorDistOf(p.Position, CodReach)) { heard = true; break; }
+                if (heard) continue;
+                bool alone = true;
+                foreach (Pawn o in map.mapPawns.FreeColonistsSpawned) if (o != p && o.Position.InHorDistOf(p.Position, LostAlone)) { alone = false; break; }
+                if (!alone) continue;
+                IntVec3 from = p.Position, to;
+                if (!CellFinder.TryFindRandomCellNear(from, map, LostMax, delegate (IntVec3 c) { return c.Standable(map) && !c.InHorDistOf(from, LostMin) && map.reachability.CanReach(from, c, Verse.AI.PathEndMode.OnCell, TraverseParms.For(p)); }, out to)) continue;
+                mem.fogLost = true;
+                if (p.jobs != null) p.jobs.StopAll();
+                p.Position = to; p.Notify_Teleported(true, false);
+                PitThoughts.Give(p, "OS_PitThought_LostInFog");
+                ThingDef jar = DefDatabase<ThingDef>.GetNamedSilentFail(FogJarDef);
+                if (jar != null)
+                {
+                    Thing j = ThingMaker.MakeThing(jar);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(j)) GenPlace.TryPlaceThing(j, p.Position, map, ThingPlaceMode.Near);
+                }
+                MoteMaker.ThrowText(p.DrawPos, map, "*...where?*", 3.5f);
+                Messages.Message(p.LabelShort + " lost everyone in the fog on the drowned lighthouse, and no foghorn to go by, and walked, and walked, and came out of it somewhere else altogether, a long way off, holding a jar with a cork in it, full of the fog. They don't remember filling it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
             }
         }
 
@@ -546,6 +589,26 @@ namespace OpenSeas
             List<Thing> all = map.listerThings.ThingsOfDef(def);
             for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(at, CandleReach)) n += all[i].stackCount;
             return n;
+        }
+    }
+
+    // a jar of the drowned lighthouse's fog, opened at home (round 1439)
+    public class CompUseEffect_PitFogJar : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                WeatherDef fog = DefDatabase<WeatherDef>.GetNamedSilentFail("Fog");
+                if (fog != null) map.weatherManager.TransitionTo(fog);
+                if (parent.stackCount > 1) parent.SplitOff(1).Destroy(DestroyMode.Vanish); else parent.Destroy(DestroyMode.Vanish);
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*pop... hssss*", 3.5f);
+                Messages.Message(usedBy.LabelShort + " has drawn the cork from the jar of fog from the drowned lighthouse, and it came out, and out, far more than a jar could hold, thick and white and cold, and rolled off over the whole colony. Somewhere a foghorn sounded, very far away.", new LookTargets(usedBy), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a jar of fog: " + e, 81237122); }
         }
     }
 }

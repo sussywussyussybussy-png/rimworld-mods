@@ -31340,4 +31340,52 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- LOST IN THE FOG (round 1439, PitLighthouse.Lost, CompUseEffect_PitFogJar) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFogJar</defName>
+    <label>jar of fog</label>
+    <description>A squat glass jar with a cork tied down in it, full to the top of thick white fog that curls slowly against the glass and never settles: a jar of the drowned lighthouse's fog, that somebody came out of it holding. There is a little lighthouse drawn on the label, in a hand that is not theirs.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFogJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Let the fog out</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitFogJar</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LostInFog</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lost in the fog</label>
+        <description>I lost everybody in the fog down there, and walked and walked, and came out of it somewhere else, with a jar in my hands. I don't know where I went in between.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

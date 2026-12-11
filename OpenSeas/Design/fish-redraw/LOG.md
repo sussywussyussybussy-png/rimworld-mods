@@ -1469,3 +1469,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 325: a candlelit dinner (phase 2)
 - Design round 1438. Wick-lights glow (warm glower). Five or more within 2.5 cells of a colonist eating at a table in the evening give "candlelit dinner" (+3).
 - Files: Source/PitLighthouse.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean; ErrorOnce 81237120 used (next free 81237121).
+
+## 2026-12-11, round 326: lost in the fog (phase 2)
+- Design round 1439. A lone diver out of foghorn range in the lighthouse fog may get lost (once a dive): teleported 20-40 cells, -1 thought, holding a jar of fog. At home the jar brings Fog weather.
+- Files: Source/PitLighthouse.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitFogJar, OS_PitThought_LostInFog), Source/AudioGen/cloud/CesspitArt.py (fogjar), Textures/OpenSeas/Cesspit/PitFogJar.png. Compiled clean; ErrorOnce 81237121-122 used (next free 81237123).

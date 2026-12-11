@@ -140,6 +140,7 @@ namespace OpenSeas
         public int beamHour = -1;
         public int fogHour = -1;                                              // round 735: the hour the fog comes in on the drowned lighthouse
         public int fogState;
+        public bool fogLost;                                                    // round 1439: a diver has been lost in the lighthouse's fog this dive
         public Dictionary<int, int> eelNear = new Dictionary<int, int>();    // round 738: diver -> looks beside a stair wallcreeper (a stair eel until redesign 83)
         public bool stepsCounted;
         public bool poolsLaid;                                                // the drowned lido (round 740): the pools of air are laid
@@ -833,6 +834,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref beamHour, "osBeamHour", -1);
             Scribe_Values.Look(ref fogHour, "osFogHour", -1);
             Scribe_Values.Look(ref fogState, "osFogState", 0);
+            Scribe_Values.Look(ref fogLost, "osFogLost", false);
             Scribe_Collections.Look(ref eelNear, "osEelNear", LookMode.Value, LookMode.Value);
             if (eelNear == null) eelNear = new Dictionary<int, int>();
             Scribe_Values.Look(ref stepsCounted, "osStepsCounted", false);
