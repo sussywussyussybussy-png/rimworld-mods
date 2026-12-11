@@ -29222,4 +29222,27 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- the chorister's singing bones (round 1294, PitKeepsakes.cs): what the bone xylophone (BarStage.xml) is built of -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSingingBone</defName>
+    <label>singing bone</label>
+    <description>A long hollow bone out of a chorister of the bone choir, ivory-white and light as a reed, with holes worn along it by the current. Tapped, it gives back a clear note, and it is never quite the note you expected.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSingingBone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Mass>0.2</Mass>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ResourcesRaw</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

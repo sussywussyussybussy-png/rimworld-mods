@@ -860,3 +860,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 180: the band on the books (user request, phase 2)
 - Band musicians are paid wages as staff; the bar and stage inspect panes list who plays which instrument and who is off the stage and why.
 - Files: Source/BarMoney.cs, Source/BarStage.cs; Design/Cesspit.md round 1293. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 181: the bone xylophone (phase 2)
+- Choristers butchered give singing bones; 12 build a bone xylophone stage instrument (+15%) with its own art and voice.
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/staged/files/Defs/BarStage.xml, Source/AudioGen/cloud/StageArt.py, StageAudio.py, Textures/OpenSeas/Cesspit/PitSingingBone.png, Textures/OpenSeas/Cooking/StageBoneXylophone.png, Sounds/OpenSeas/Bar/BoneXylophone1-2.wav; Design/Cesspit.md round 1294. Compiles clean. Not tested in the game.

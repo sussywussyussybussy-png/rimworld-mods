@@ -409,7 +409,7 @@ What it means for the build:
 - ~~The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.~~ Done in round 1165.
 - ~~The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).~~ Done in round 602 (looked into and changed, without the day away).
 - ~~Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.~~ Done in round 1288.
-- The music stage, from the user (round 1289 built the zone, the band, the right-click, recreation and reviews). Still to do, one a round: ~~stage instruments to build~~ (five built in round 1290; a bone xylophone from the cesspit's bones still open), ~~a voice of its own for each instrument~~ (round 1291); ~~a concertgoer diner~~ (round 1292); ~~band members paid wages; a finer stage inspect~~ (round 1293). Open: a bone xylophone from the cesspit.
+- The music stage, from the user (round 1289 built the zone, the band, the right-click, recreation and reviews). Still to do, one a round: ~~stage instruments to build~~ (five built in round 1290; a bone xylophone from the cesspit's bones still open), ~~a voice of its own for each instrument~~ (round 1291); ~~a concertgoer diner~~ (round 1292); ~~band members paid wages; a finer stage inspect~~ (round 1293). ~~A bone xylophone from the cesspit~~ (round 1294).
 - Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
 - The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1294 (11 Dec), the bone xylophone
+The bone choir now feeds the stage. A chorister butchered gives two or three singing bones (hollow, ivory, with holes worn by the current), and twelve of them with some wood build a bone xylophone on the Recreation tab: the best of the stage instruments (+15%), with its own voice (struck hollow bone, quick bright notes in the old scale) and its own art. Since killing a chorister mid-song breaks a concert (round 1287), the bones are best taken between songs.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitSingingBone), Source/staged/files/Defs/BarStage.xml (OS_StageBoneXylophone, OS_Stage_BoneXylophone), Source/AudioGen/cloud/StageArt.py, Source/AudioGen/cloud/StageAudio.py, Textures/OpenSeas/Cesspit/PitSingingBone.png, Textures/OpenSeas/Cooking/StageBoneXylophone.png, Sounds/OpenSeas/Bar/BoneXylophone1-2.wav.
 
 ### Round 1293 (11 Dec), the band on the books
 Every musician in a bar's band is staff now and drawn into the day's wages with the host, apprentice and waiter. The bar's and the stage's inspect panes name who is playing what ("Ann on the taiko drum, Bo on a battered shamisen of their own"), and the bar's says which band members are off the stage and why (asleep, eating, resting, drafted, down, away, on the way).

@@ -136,6 +136,44 @@ def conchhorn():
     d.rectangle([20, 222, 58, 252], fill=(200, 170, 90, 255), outline=OUTL, width=6)                               # the mouthpiece
     save(im, 'StageConch')
 
-ALL = { 'musicstage': musicstage, 'taiko': taiko, 'koto': koto, 'shakuhachi': shakuhachi, 'biwa': biwa, 'conchhorn': conchhorn }
+def bone(d, x0, y0, x1, y1, w, col=(236, 228, 204, 255)):
+    # a bone between two points: a shaft with a knuckle at each end
+    d.line([(x0, y0), (x1, y1)], fill=OUTL, width=w + 10)
+    for x, y in ((x0, y0), (x1, y1)):
+        for dx, dy in ((-0.45, -0.45), (0.45, 0.45)):
+            r = w * 0.75
+            d.ellipse([x + dx * w - r - 5, y + dy * w - r - 5, x + dx * w + r + 5, y + dy * w + r + 5], fill=OUTL)
+    d.line([(x0, y0), (x1, y1)], fill=col, width=w)
+    for x, y in ((x0, y0), (x1, y1)):
+        for dx, dy in ((-0.45, -0.45), (0.45, 0.45)):
+            r = w * 0.75
+            d.ellipse([x + dx * w - r, y + dy * w - r, x + dx * w + r, y + dy * w + r], fill=col)
+
+def singingbone():
+    # the item: a long hollow ivory bone with three holes along it, the light along its upper edge
+    im, d = canvas()
+    bone(d, 110, 400, 400, 110, 70)
+    d.line([(150, 330), (330, 150)], fill=(250, 246, 230, 255), width=14)
+    for k in range(3):
+        x = 200 + k * 50; y = 310 - k * 50
+        d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(90, 70, 60, 255), outline=OUTL, width=4)
+    im.resize((128, 128), Image.LANCZOS).save('Textures/OpenSeas/Cesspit/PitSingingBone.png')
+
+def bonexylophone():
+    # the instrument: graded bones laid across a low frame of dark wood, two mallets on top
+    im, d = canvas()
+    d.polygon([(60, 150), (452, 190), (452, 330), (60, 430)], fill=(80, 52, 36, 255), outline=OUTL, width=12)
+    d.polygon([(84, 176), (428, 208), (428, 316), (84, 402)], fill=(56, 36, 26, 255))
+    for k in range(7):
+        x = 104 + k * 53
+        top = 168 + k * 5; bot = 410 - k * 15
+        bone(d, x, top + 6, x, bot - 6, 18)
+        d.line([(x - 6, top + 20), (x - 6, bot - 20)], fill=(252, 248, 236, 255), width=4)
+    for a, b in (((300, 120), (470, 60)), ((320, 160), (490, 110))):
+        d.line([a, b], fill=OUTL, width=16); d.line([a, b], fill=(150, 110, 70, 255), width=8)
+        d.ellipse([b[0] - 20, b[1] - 20, b[0] + 20, b[1] + 20], fill=(200, 60, 60, 255), outline=OUTL, width=6)
+    save(im, 'StageBoneXylophone')
+
+ALL = { 'musicstage': musicstage, 'taiko': taiko, 'koto': koto, 'shakuhachi': shakuhachi, 'biwa': biwa, 'conchhorn': conchhorn, 'singingbone': singingbone, 'bonexylophone': bonexylophone }
 if __name__ == '__main__':
     for n in (sys.argv[1:] or list(ALL)): ALL[n]()

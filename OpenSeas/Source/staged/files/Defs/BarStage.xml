@@ -311,6 +311,55 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StageBoneXylophone</defName>
+    <label>bone xylophone</label>
+    <description>A row of the bone choir's hollow bones, longest to shortest, laid across a low frame of dark wood and struck with two padded mallets. It plays the notes the choir hums in the dark, and the room goes still to hear them.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StageBoneXylophone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <OS_PitSingingBone>12</OS_PitSingingBone>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>14</Beauty>
+      <Mass>6</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Joy</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.StageInstrument">
+        <factor>1.15</factor>
+        <doing>striking the bone xylophone</doing>
+        <sound>OS_Stage_BoneXylophone</sound>
+      </li>
+    </modExtensions>
+  </ThingDef>
 
   <!-- THE INSTRUMENTS' VOICES (StageAudio.py), heard from the stage while somebody plays them. -->
   <SoundDef>
@@ -388,6 +437,22 @@
           <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Conch2</clipPath></li>
         </grains>
         <volumeRange><min>30</min><max>35</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Stage_BoneXylophone</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/BoneXylophone1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/BoneXylophone2</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
         <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
         <distRange><min>8</min><max>40</max></distRange>
       </li>

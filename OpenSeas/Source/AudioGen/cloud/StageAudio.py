@@ -95,6 +95,23 @@ def conch(name, seed, notes):
     for at, f, secs in notes: blow(b, at, f, secs, 1.0, rnd, [(1, 1.0), (2, 0.7), (3, 0.45), (4, 0.25), (5, 0.12)], 0.25, -0.04, 3.0)
     fade_out(b, 0.4); save(name, b, [v * 0.94 for v in b])
 
+# ---- the bone xylophone (round 1294): struck hollow bone, a soft knock and a note with the high, unharmonic
+# overtones of a bar, dying fast, the lowest a little longer
+def bonebar(buf, at, f, g):
+    n0 = int(at * RATE)
+    for i in range(int(1.4 * RATE)):
+        if n0 + i >= len(buf): break
+        t = i / float(RATE)
+        s = (math.sin(2 * math.pi * f * t) * math.exp(-t * 4.5) + 0.35 * math.sin(2 * math.pi * f * 3.93 * t) * math.exp(-t * 14)
+             + 0.12 * math.sin(2 * math.pi * f * 9.2 * t) * math.exp(-t * 32) + 0.3 * math.sin(2 * math.pi * f * 0.5 * t) * math.exp(-t * 9))
+        knock = math.sin(2 * math.pi * 900 * t) * math.exp(-t * 160) * 0.4
+        buf[n0 + i] += g * (s + knock) * min(1.0, t * 3000)
+
+def bones(name, secs, notes):
+    b = [0.0] * int(secs * RATE)
+    for at, f, g in notes: bonebar(b, at, f, g)
+    fade_out(b); save(name, b, [v * 0.96 for v in b])
+
 if __name__ == '__main__':
     D, E, F, A, Bb = 293.7, 329.6, 349.2, 440.0, 466.2
     taiko('Taiko1', 1, [(0.0, 'don', 1.0), (0.5, 'don', 0.8), (1.0, 'ka', 1.0), (1.25, 'ka', 0.8), (1.5, 'don', 1.0),
@@ -113,3 +130,7 @@ if __name__ == '__main__':
                            (1.6, D, 1.6, 1.0), (1.62, A / 2, 1.6, 0.8), (1.64, D / 2, 1.6, 0.6)], 0.45, 0.5)
     conch('Conch1', 5, [(0.0, 174.6, 3.8)])
     conch('Conch2', 6, [(0.0, 146.8, 1.4), (1.5, 196.0, 2.6)])
+    bones('BoneXylophone1', 3.2, [(0.0, D * 2, 1.0), (0.2, E * 2, 0.8), (0.4, F * 2, 0.9), (0.6, A * 2, 1.0), (0.8, Bb * 2, 0.8),
+                                  (1.0, A * 2, 0.9), (1.4, F * 2, 0.9), (1.6, D * 2, 1.0), (1.62, D, 0.6)])
+    bones('BoneXylophone2', 3.0, [(0.0, A, 1.0), (0.15, A, 0.6), (0.3, D * 2, 1.0), (0.6, F * 2, 0.9), (0.75, E * 2, 0.8),
+                                  (0.9, D * 2, 0.9), (1.2, Bb, 0.8), (1.5, A, 1.0), (1.52, D, 0.5)])

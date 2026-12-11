@@ -18,6 +18,7 @@
 // Round 1188: the shelled ones' shells, whole: the pearl nautilus, the amber ammonite and the orthocone (a trophy).
 // Round 1191: the lava newt's hide (OS_PitNewtHide, PitNewtHide.cs).
 // Round 1192: the reef prowler's teeth (OS_PitProwlerTooth, PitToothNecklace.cs).
+// Round 1294: the chorister's singing bones (OS_PitSingingBone), which build the stage's bone xylophone.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +43,7 @@ namespace OpenSeas
                 case "Fish_Pit_LavaNewt": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNewtHide.HideDef), 1); break;
                 // round 1192: the reef prowler's teeth, for a necklace (PitToothNecklace)
                 case "Fish_Pit_ReefProwler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitToothNecklace.ToothDef), Rand.RangeInclusive(2, 4)); break;
+                case "Fish_Pit_Chorister": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitSingingBone"), Rand.RangeInclusive(2, 3)); break;      // round 1294: its hollow bones, for the bone xylophone (BarStage.xml)
                 case "Fish_Pit_ChoirmasterAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitChoirBaton"), 1); break;      // round 1286: its bone baton
                 case "Fish_Pit_InkSquid": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitInk"), Rand.RangeInclusive(3, 6)); break;      // round 1239: its ink sac
                 case "Fish_Pit_Quillfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitInk"), Rand.RangeInclusive(1, 2)); break;     // and the black in its nib
