@@ -94,6 +94,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval bell: " + e, 81224545); }
             try { if (night) Ghosts(map, mem, stages); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghosts on the stage: " + e, 81224052); }
+            try { Recognise(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy knowing its colours: " + e, 81224552); }
             try { Understudy(map, mem, stages, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy's big night: " + e, 81224045); }
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
@@ -254,6 +256,51 @@ namespace OpenSeas
 
         public const string UnderstudyDef = "Fish_Pit_Understudy", PaintDef = "OS_PitGreasepaint";
         static readonly string[] Soliloquy = { "*a soliloquy*", "*dies, at length*", "*both parts at once*", "*a curtsey*", "*weeps*", "*the king's speech*" };
+
+        // THE UNDERSTUDY KNOWS ITS COLOURS (round 1353): a colonist who has put on the understudy's greasepaint at home
+        // (within PaintDays) goes down wearing its own tawny and black. The understudy never hunts them (PitHunt.Watch),
+        // and the first time each dive it sees them (within 8, in sight) it comes and plays a scene with them, as one of
+        // the company: OS_PitThought_UnderstudyKnew (+3), some Artistic, and it stops hunting anyone else just then.
+        public const int PaintDays = 5;
+
+        public static bool Greasepainted(Pawn d)
+        {
+            PitLog log = PitLog.Get;
+            int at;
+            return d != null && log != null && log.greasepainted.TryGetValue(d.thingIDNumber, out at) && Find.TickManager.TicksGame - at < PaintDays * GenDate.TicksPerDay;
+        }
+
+        public static float Painted(Pawn d, FishPawn f)
+        {
+            if (f == null || f.Fish == null || f.Fish.defName != UnderstudyDef) return 1f;
+            return Greasepainted(d) ? 0f : 1f;
+        }
+
+        static void Recognise(Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.greasepainted.Count == 0) return;
+            FishPawn us = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == UnderstudyDef) { us = f; break; }
+            }
+            if (us == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.understudyKnew.Contains(p.thingIDNumber) || !Greasepainted(p)) continue;
+                if (!p.Position.InHorDistOf(us.Position, 8f) || !GenSight.LineOfSight(us.Position, p.Position, map)) continue;
+                mem.understudyKnew.Add(p.thingIDNumber);
+                if (Hunting(us)) us.mindState.mentalStateHandler.CurState.RecoverFromState();
+                MoteMaker.ThrowText(us.DrawPos, map, "*knows its colours*", 3.5f);
+                MoteMaker.ThrowText(p.DrawPos, map, Line(), 2.5f);
+                PitThoughts.Give(p, "OS_PitThought_UnderstudyKnew");
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, 800f, true);
+                Messages.Message("The understudy has seen " + p.LabelShort + " in the dark, in its own tawny and black greasepaint, and stopped, and looked, and come over, not hunting: it took them for one of the company. It gave them a cue, and " + p.LabelShort + " took it, and the two of them played a scene together, there in the water, to nobody.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
 
         static bool Hunting(Pawn f)
         {
@@ -850,6 +897,8 @@ namespace OpenSeas
                     n++;
                 }
                 if (usedBy.skills != null) usedBy.skills.Learn(SkillDefOf.Artistic, 1500f, true);
+                PitLog log = PitLog.Get;
+                if (log != null) log.greasepainted[usedBy.thingIDNumber] = Find.TickManager.TicksGame;     // round 1353: the understudy will know its colours
                 MoteMaker.ThrowText(usedBy.DrawPos, map, n > 0 ? "*a show, for " + n + "*" : "*a show, for nobody*", 3f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a greasepaint show: " + e, 81224046); }

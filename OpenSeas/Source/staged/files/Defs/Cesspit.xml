@@ -30325,4 +30325,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_UnderstudyKnew</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a scene with the understudy</label>
+        <description>I still had its greasepaint on, and the understudy saw me in the dark and didn't hunt me. It came over and gave me a cue, as if I were one of the company, and we played a scene together, the two of us, to nobody.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -555,7 +555,7 @@ What it means for the build:
 - ~~Reviews in a drowned newspaper the next morning on the surface.~~ Done in round 1352.
 - ~~The diva's song calling the diva herself up the cesspit, to the beach, once a year.~~ Done in round 1317.
 - ~~Two divers who both sang with her singing in harmony at dusk, for more.~~ Done in round 1316.
-- A greasepainted colonist going down to the theatre and the understudy recognising them.
+- ~~A greasepainted colonist going down to the theatre and the understudy recognising them.~~ Done in round 1353.
 - The understudy, applauded enough times over many dives, following a diver home.
 - A signed napkin as an item diners keep, and come back for more.
 - A star's fans following them from the bar to the beach.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1353 (11 Dec), the understudy knows its colours
+
+A colonist who has put on the understudy's greasepaint at home (in the last five days) goes down wearing its own tawny and black. The understudy never hunts them, and the first time each dive it sees them (within 8, in sight) it comes over, stops hunting, "*knows its colours*", and plays a scene with them as one of the company: "a scene with the understudy" (+3, three days) and some Artistic.
+
+Files: Source/PitStage.cs, Source/PitHunt.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1352 (11 Dec), the morning paper
 

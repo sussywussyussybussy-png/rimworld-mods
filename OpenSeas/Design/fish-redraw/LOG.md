@@ -1096,3 +1096,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 239: the morning paper (phase 2)
 - An ovation queues a notice (PitLog.notices, saved); PitStage.Notices (hourly from PitBottles, at 7h) places OS_PitTheatreReview by the surface hole with CompPitReview (star, play, headline) and gives the performer OS_PitThought_GoodNotice (+4). New art theatrereview().
 - Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTheatreReview.png, Design/Cesspit.md.
+
+## 2026-12-11, round 240: the understudy knows its colours (phase 2)
+- Using greasepaint records PitLog.greasepainted (saved); PitStage.Painted in PitHunt.Watch makes the understudy blind to them for PaintDays (5); PitStage.Recognise once a dive per diver: calms it, a shared scene, OS_PitThought_UnderstudyKnew (+3), Artistic (mem.understudyKnew saved).
+- Files: Source/PitStage.cs, Source/PitHunt.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

@@ -165,6 +165,7 @@ namespace OpenSeas
         public int wallflowerDances;                                                 // times the wallflower tapir has been asked to dance (round 776)
         public List<string> danceCard = new List<string>();                        // dances danced in the drowned ballroom, ever (round 770)
         public List<string> skySeen = new List<string>();                          // constellations of the sky that never was, seen on the drowned planetarium's dome (round 760)
+        public Dictionary<int, int> greasepainted = new Dictionary<int, int>();       // colonist -> tick they last put on the understudy's greasepaint (round 1353)
         public Dictionary<int, string> notices = new Dictionary<int, string>();      // colonist -> the play they had an ovation in, the paper due next morning (round 1352)
         public Dictionary<int, string> fortunes = new Dictionary<int, string>();     // colonist -> an inkwell's fortune waiting to come true (round 1331)
         public Dictionary<int, int> bathedLast = new Dictionary<int, int>();          // colonist -> tick last in a hot bath, or of the matron's last bar of soap (round 1328)
@@ -267,6 +268,8 @@ namespace OpenSeas
             if (fortunes == null) fortunes = new Dictionary<int, string>();
             Scribe_Collections.Look(ref notices, "osPitLogNotices", LookMode.Value, LookMode.Value);
             if (notices == null) notices = new Dictionary<int, string>();
+            Scribe_Collections.Look(ref greasepainted, "osPitLogGreasepainted", LookMode.Value, LookMode.Value);
+            if (greasepainted == null) greasepainted = new Dictionary<int, int>();
             Scribe_Collections.Look(ref bathedLast, "osPitLogBathedLast", LookMode.Value, LookMode.Value);
             if (bathedLast == null) bathedLast = new Dictionary<int, int>();
             Scribe_Collections.Look(ref skyLooks, "osPitLogSkyLooks", LookMode.Value, LookMode.Value);
