@@ -666,3 +666,7 @@
 - New Source/PitGrudge.cs: a GameComponent that keeps `grudgeUntil`. Killing the calf starts it (from PitLog.Killed), and killing the leviathan ends it (from FishSwim Kill).
 - While the grudge lasts, dives at depth 8 or deeper hear OS_Pit_LeviathanFar (a new SoundDef reusing the whale song clips, pitched low) and carry OS_PitLeviathanGrudge (-4). It ticks from PitHunt. ErrorOnce ids 81224468 to 81224470.
 - Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 136: pit-hardened divers as teachers (phase 2)
+- PitHardened gained Marks(p) and Teacher(diver). In PitAmbush.Strike, a diver with no marks who has a pit-hardened colonist on the same layer is stunned for half as long, and the teacher's mote says "Like I told you!".
+- Files: Source/PitHardened.cs, Source/PitAmbush.cs. Compiles clean. Not tested in the game.

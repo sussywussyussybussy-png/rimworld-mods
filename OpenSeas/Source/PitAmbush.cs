@@ -173,7 +173,9 @@ namespace OpenSeas
             bool lamp = PitDiverLamp.Lit(diver) || KeenEyed(diver);        // round 1238: in the lamp's light the diver sees it coming; round 1241: or after the stew
             if (!known && !lamp && name != "Fish_Pit_Dragonfish" && diver.stances != null && diver.stances.stunner != null && diver.Position.InHorDistOf(f.Position, 6f))
             {
-                diver.stances.stunner.StunFor(StunTicks, f);
+                Pawn teacher = PitHardened.Teacher(diver);                  // round 1250: a pit-hardened colonist told them what to watch for
+                diver.stances.stunner.StunFor(teacher != null ? StunTicks / 2 : StunTicks, f);
+                if (teacher != null && diver.Map != null) MoteMaker.ThrowText(teacher.DrawPos, diver.Map, "\"Like I told you!\"", new Color(0.9f, 0.9f, 0.7f), 3f);
                 PitThoughts.Give(diver, "OS_PitThought_Ambushed");
                 PitHardened.Mark(diver, "ambushed");
                 if (diver.Map != null) MoteMaker.ThrowText(diver.DrawPos, diver.Map, "Ambush!", new Color(1f, 0.55f, 0.45f), 3f);
