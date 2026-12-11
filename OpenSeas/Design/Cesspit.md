@@ -384,7 +384,7 @@ What it means for the build:
 - ~~A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.~~ Done in round 1246.
 - ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
 - ~~The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").~~ Done in round 1249.
-- Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
+- ~~Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.~~ Done in round 1281.
 - ~~Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.~~ Done in round 1250.
 - ~~Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.~~ Done in round 1251.
 - ~~A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.~~ Done in round 1253.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1281 (11 Dec), cookiecutter marks
+The big creatures of the deep (body size 2.5 or more, on layer 8 and below) are pitted with round scars where cookiecutter sharks have twisted plugs out of them: most come with one to four already (OS_PitCookieBite, a harmless hediff whose severity is the number of marks, up to eight), a hint of what lives down there. On any layer with cookiecutters, now and then one goes for the nearest big creature within twenty cells and, once beside it, takes another plug: one more mark, a small bite, a puff of red, and a message the first time a diver sees it. The marks are drawn over the creature (PitCookieDraw, PitCookieScar.png: pale rings with a healed pit), at places fixed for each creature, along its body for the way it faces. ErrorOnce 81224498. Not tested in the game.
+Files: Source/PitCookiecutter.cs (new), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitCookieBite), CesspitArt.py cookiescar, Textures/OpenSeas/Cesspit/PitCookieScar.png.
 
 ### Round 1280 (11 Dec), the yolk scar
 A hatchling of the egg orchard that grows up into some other creature keeps a mark of it: a yolk scar on its belly (OS_PitYolkScar, a harmless hediff that shows on its health tab), and the grow-up message says so. The pit log remembers every kind of creature seen grown out of a hatchling (PitLog.yolkScarred, saved) and notes it beside that creature: "has grown out of an orchard hatchling: yolk scar". ErrorOnce 81224497. Not tested in the game.

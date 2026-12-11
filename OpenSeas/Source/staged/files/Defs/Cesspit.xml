@@ -29147,4 +29147,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <everCurableByItem>false</everCurableByItem>
   </HediffDef>
 
+  <!-- COOKIECUTTER MARKS (PitCookiecutter.cs, round 1281) -->
+  <HediffDef>
+    <defName>OS_PitCookieBite</defName>
+    <label>cookiecutter marks</label>
+    <description>Round, pale scars the size of a fist, as neat as if a cutter had been pressed in and turned: where cookiecutter sharks have fastened on and twisted a plug of flesh away.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.75, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>8</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
 </Defs>

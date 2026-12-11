@@ -808,3 +808,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 167: the yolk scar (phase 2)
 - Grown orchard hatchlings get the OS_PitYolkScar hediff; PitLog.yolkScarred (saved) notes each kind seen grown from a hatchling beside its entry.
 - Files: Source/PitOrchard.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1280 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 168: cookiecutter marks (phase 2)
+- Big creatures (size >= 2.5) on layer 8+ often carry 1-4 cookiecutter marks (OS_PitCookieBite); cookiecutters on any layer go for big creatures and add marks. Marks drawn over the creature at runtime (PitCookieDraw MapComponent).
+- Files: Source/PitCookiecutter.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCookieScar.png; Design/Cesspit.md round 1281 (idea struck). Compiles clean. Not tested in the game.
