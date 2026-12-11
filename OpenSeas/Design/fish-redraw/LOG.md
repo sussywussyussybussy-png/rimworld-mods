@@ -980,3 +980,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 210: moon-viewing sushi (phase 2)
 - A moon shell within a sushi bar's reach at night on full-moon days: +0.25 review stars (PitStars.MoonViewing, inside Dining).
 - Files: Source/PitStars.cs; Design/Cesspit.md round 1323. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 211: the bogey frogfish's teeth (phase 2)
+- Butchering the bogey frogfish gives 2-3 OS_PitBogeyTooth; with one in the room, a colonist gets no dark-room mood (PitGlow.BogeyTooth). New art PitBogeyTooth.png. Struck 21 stale nursery/post-office ideas.
+- Files: Source/PitKeepsakes.cs, Source/PitGlow.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBogeyTooth.png; Design/Cesspit.md round 1324. Compiles clean. Not tested in the game.

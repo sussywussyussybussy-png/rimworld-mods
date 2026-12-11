@@ -29759,4 +29759,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE BOGEY SHARK'S TEETH (round 1324, PitKeepsakes; PitGlow.BogeyTooth stops the dark-room mood) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBogeyTooth</defName>
+    <label>bogey frogfish tooth</label>
+    <description>A long hooked tooth from the bogey frogfish of the drowned nursery, the thing under every bed down there, yellowing at the root, with a bit of red thread round it where somebody once hung it on a string. The dark has nothing worse in it than this, and this one is dead.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBogeyTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

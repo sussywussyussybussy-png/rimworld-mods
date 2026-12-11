@@ -199,7 +199,25 @@ namespace OpenSeas
         }
 
         static void Glow_Post(Thing __0, ref bool __result) { if (__result && SeesInDark(__0 as Pawn)) __result = false; }
-        static void Dark_Post(Pawn __0, ref ThoughtState __result) { if (__result.Active && SeesInDark(__0)) __result = ThoughtState.Inactive; }
+        static void Dark_Post(Pawn __0, ref ThoughtState __result) { if (__result.Active && (SeesInDark(__0) || BogeyTooth(__0))) __result = ThoughtState.Inactive; }
+
+        // round 1324: a bogey shark's tooth in the room (under the pillow, on the sill): whoever is in there is not
+        // afraid of the dark, because the thing that lived in the dark is dead and here is its tooth to prove it
+        public const string BogeyToothDef = "OS_PitBogeyTooth";
+        static ThingDef toothDef;
+        static bool BogeyTooth(Pawn p)
+        {
+            if (p == null || p.Map == null) return false;
+            if (toothDef == null) toothDef = DefDatabase<ThingDef>.GetNamedSilentFail(BogeyToothDef);
+            if (toothDef == null) return false;
+            List<Thing> teeth = p.Map.listerThings.ThingsOfDef(toothDef);
+            if (teeth.Count == 0) return false;
+            Room room = p.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return false;
+            for (int i = 0; i < teeth.Count; i++)
+                if (teeth[i].Spawned && teeth[i].GetRoom() == room) return true;
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------ squinting by day (round 1304)

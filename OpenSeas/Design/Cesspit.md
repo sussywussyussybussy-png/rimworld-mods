@@ -599,46 +599,46 @@ What it means for the build:
 - A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
 - ~~A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.~~ Done in round 1323.
 - Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.
-- Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.
-- The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.
+- ~~Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.~~ Done in round 679.
+- ~~The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.~~ Done in round 680.
 - The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.
-- Blankets from the cradles brought home: a drowned blanket on a bed, and whoever sleeps in it never has nightmares.
-- The nursemaid, alive: she rocks every cradle at once, and the whole layer sleeps.
-- A rattle from a rattle crab's shell: a baby at home given one stops crying at once.
-- The bogey shark, dead: its teeth under a child's pillow, and the child is never afraid of the dark again.
-- The nursemaid, dead: her whiskers, which make a brush that soothes any animal at home it is used on.
+- ~~Blankets from the cradles brought home: a drowned blanket on a bed, and whoever sleeps in it never has nightmares.~~ Done in round 681.
+- ~~The nursemaid, alive: she rocks every cradle at once, and the whole layer sleeps.~~ Done in round 682.
+- ~~A rattle from a rattle crab's shell: a baby at home given one stops crying at once.~~ Done in round 686.
+- ~~The bogey shark, dead: its teeth under a child's pillow, and the child is never afraid of the dark again.~~ Done in round 1324.
+- ~~The nursemaid, dead: her whiskers, which make a brush that soothes any animal at home it is used on.~~ Done in round 683.
 - A rocking horse in the nursery that a diver can ride: it rocks them a little way across the floor and back.
-- The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark (no dark-room mood penalty).
+- ~~The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark (no dark-room mood penalty).~~ Done in round 1324.
 - A rocking horse in the nursery that a diver can ride a little way across the floor.
-- The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark.
-- Rattle crab shells as rattles: a baby at home given one is happy all day.
-- Rattle crab shells as rattles: a baby at home given one is happy all day; shaken at a bogey shark, it scares it off.
+- ~~The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark.~~ Done in round 1324.
+- ~~Rattle crab shells as rattles: a baby at home given one is happy all day.~~ Done in round 686.
+- ~~Rattle crab shells as rattles: a baby at home given one is happy all day; shaken at a bogey shark, it scares it off.~~ Done in round 686.
 - A rocking horse in the nursery that a diver can ride a little way across the floor and back.
 - A rocking horse in the nursery: a diver who climbs on rocks a little way across the floor and back, and every cradle in the room rocks with it.
 - Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.
-- Cradle fry: rocked to sleep in a cradle by day, a cloud of them settles in it, and a diver can lift the cradle's whole sleeping catch out at once.
+- ~~Cradle fry: rocked to sleep in a cradle by day, a cloud of them settles in it, and a diver can lift the cradle's whole sleeping catch out at once.~~ Done in round 688.
 - A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
-- Round 689, the nursery's last: every cradle rocked in one dive, and the nursery's ceiling of painted ducks and boats comes alive and sails away.
+- ~~Round 689, the nursery's last: every cradle rocked in one dive, and the nursery's ceiling of painted ducks and boats comes alive and sails away.~~ Done in round 689.
 - A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
-- The sea's post office (690): pigeonholes to the ceiling, letters to the drowned in bottles, a postmaster crab, and answers that come back.
+- ~~The sea's post office (690): pigeonholes to the ceiling, letters to the drowned in bottles, a postmaster crab, and answers that come back.~~ Done in round 690.
 - Rocking horse: a diver who climbs on rocks every cradle in the room at once (perhaps when the nursery is revisited).
-- Writing back: a colonist at home writes a letter to one of the colony's own dead, and a diver posts it in the sea's post office; dives later, an answer.
-- The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.
-- The postmaster, alive: he hands each diver who comes near him a letter addressed to them, from someone at home.
+- ~~Writing back: a colonist at home writes a letter to one of the colony's own dead, and a diver posts it in the sea's post office; dives later, an answer.~~ Done in round 691.
+- ~~The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.~~ Done in round 692.
+- ~~The postmaster, alive: he hands each diver who comes near him a letter addressed to them, from someone at home.~~ Done in round 692.
 - Parcels: the scales on the counter weigh what a diver sets on them, and the post office sends it home, postage paid in stamps.
-- The postmaster, dead: his satchel, which carries anything put in it home from the cesspit without the diver having to.
-- The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.
-- The dead-letter shark, dead: in its stomach, letters never delivered, one of them, sometimes, addressed to a colonist by name.
+- ~~The postmaster, dead: his satchel, which carries anything put in it home from the cesspit without the diver having to.~~ Done in round 693 (the post box).
+- ~~The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.~~ Done in round 694.
+- ~~The dead-letter shark, dead: in its stomach, letters never delivered, one of them, sometimes, addressed to a colonist by name.~~ Done in round 694.
 - The scales on the post office counter: a diver who weighs something on them learns what it is worth.
 - The scales on the post office counter: a diver who sets something on them learns what it would fetch, and the stampfish stick a price on it.
-- A full mailbag: once a colony has sorted twenty letters, the post office's counter grille opens, and there is a back room.
-- A full mailbag: once twenty letters have been sorted out of the pigeonholes, the counter's brass grille opens on a back room of parcels.
+- ~~A full mailbag: once a colony has sorted twenty letters, the post office's counter grille opens, and there is a back room.~~ Done in round 697.
+- ~~A full mailbag: once twenty letters have been sorted out of the pigeonholes, the counter's brass grille opens on a back room of parcels.~~ Done in round 697.
 - The scales on the counter: whatever a diver sets on them, the stampfish stick a price on.
 - A fortune that comes true: "the next fish is a big one" boosts the next catch's size, "mind the stairs" gives a stumble on the next layer change.
 - The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.
-- A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.
+- ~~A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.~~ Done in round 696 (express seals).
 - A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.
-- The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.
+- ~~The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.~~ Done in round 697.
 - Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.
 - Mailbags sold to a trader for more than the contents, because collectors want them sealed.
 - A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1324 (11 Dec), the bogey frogfish's teeth
+The bogey frogfish of the drowned nursery, butchered, leaves 2-3 of its long hooked teeth (OS_PitBogeyTooth, art PitBogeyTooth.png, a tooth with red thread round it). Put one in a room, under a pillow or on the sill, and whoever is in that room is never afraid of the dark there: the vanilla dark-room mood is switched off (PitGlow.BogeyTooth, in the same ThoughtWorker_Dark postfix as the light-eater's eyes). Also struck 21 stale nursery and post-office ideas already built in rounds 679-697.
+Files: Source/PitKeepsakes.cs, Source/PitGlow.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (bogeytooth), Textures/OpenSeas/Cesspit/PitBogeyTooth.png.
 
 ### Round 1323 (11 Dec), moon-viewing sushi
 A moon shell (round 677) set out within a sushi bar's reach, at night on the three nights the drowned moon is full (PitStars.Full), and the diners linger over their plates to look at it: +0.25 to the review, "moon-viewing: a full moon shell set out on the counter, and nobody in any hurry to finish" (PitStars.MoonViewing, added to the bar's drowned-stars hook, Dining). Waxing or waning, it is only a shell.
