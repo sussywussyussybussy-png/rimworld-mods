@@ -94,3 +94,7 @@
   the layer. Compiled clean; Cesspit.xml parses.
 - Files: Source/PitChorus.cs (HumTick, Set), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
   (OS_PitThought_ChoristerHum), Design/Cesspit.md (round 1127; idea struck).
+
+## 2026-12-11, round 14: the twinfish pair (phase 2)
+- A twinfish's death sends its twin bolting; taking the twin within the hour leaves one more twinfish. Compiled clean.
+- Files: Source/PitWays.cs (Twin, from OnDeath), Design/Cesspit.md (round 1128; idea struck).

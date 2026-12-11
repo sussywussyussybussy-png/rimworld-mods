@@ -280,7 +280,7 @@ What it means for the build:
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
 - Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
 - Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.
-- Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).
+- ~~Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).~~ Done in round 1128 (an extra twinfish, not a dish).
 - ~~The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.~~ Done in round 1127.
 - ~~Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.~~ Done in round 1126.
 - A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).
@@ -4522,6 +4522,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1127 (11 Dec), the choristers' hum
 - An awake diver with a chorister within fifteen cells hears the bone choir's hum, and it turns with how long they have been on the layer: "the hum of the bone choir" (-3) at first, "used to the hum" (0) after an hour, "soothed by the hum" (+4) after three (OS_PitThought_ChoristerHum, kept at exactly the stage due)
 - Now and then "mmmmm" rises off a diver who hears it; it rewards staying rather than passing through. PitChorus.HumTick, beside the bellfish chorus
+
+### Round 1128 (11 Dec), the twinfish pair
+- When a twinfish dies, its twin (the nearest other within 25 cells) bolts far and fast ("its twin!")
+- If the twin is taken too within the hour, the pair is matched: one more twinfish is left with it, and a message says so ("worth more together than two odd ones"); a reason to go after the second rather than let it go
+- PitWays.Twin, from OnDeath (before the brood); ErrorOnce 81224385
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

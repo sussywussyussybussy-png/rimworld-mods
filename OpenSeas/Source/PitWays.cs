@@ -929,6 +929,8 @@ namespace OpenSeas
         // ------------------------------------------------------------------ a death (FishGrade.Kill_Pre)
         public static void OnDeath(Pawn p)
         {
+            try { Twin(p as FishPawn); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the twinfish: " + e, 81224385); }
             try
             {
                 FishPawn f = p as FishPawn;
@@ -954,6 +956,48 @@ namespace OpenSeas
                 if (made > 0) Messages.Message("The " + f.LabelNoCount + " is dead, and the young it carried swim free.", new LookTargets(at, map), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.OnDeath: " + e, 81224375); }
+        }
+
+        // ------------------------------------------------------------------ THE TWINFISH (round 1128)
+        // Twinfish go in pairs, the same above and below. When one dies its twin (the nearest other within TwinRange)
+        // bolts, far and fast. If the twin is taken too within the hour, the pair is matched: one more twinfish is
+        // left with it, the way a matched pair is worth more than two odd ones.
+        public const string Twinfish = "Fish_Pit_Twinfish";
+        public const float TwinRange = 25f;
+        public const int PairTicks = 2500;
+        static readonly Dictionary<int, int> widowed = new Dictionary<int, int>();
+
+        static void Twin(FishPawn f)
+        {
+            if (f == null || !f.Spawned || f.Fish == null || f.Fish.defName != Twinfish || !InPit(f.Map)) return;
+            Map map = f.Map;
+            int now = Find.TickManager.TicksGame, at;
+            if (widowed.TryGetValue(f.thingIDNumber, out at))
+            {
+                widowed.Remove(f.thingIDNumber);
+                if (now - at <= PairTicks)
+                {
+                    Thing extra = ThingMaker.MakeThing(f.Fish);
+                    GenPlace.TryPlaceThing(extra, f.Position, map, ThingPlaceMode.Near);
+                    Messages.Message("Both twinfish of a pair, taken within the hour: a matched pair, worth more together than two odd ones.", new LookTargets(extra), MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            FishPawn twin = null;
+            float best = TwinRange;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn k = all[i] as FishPawn;
+                if (k == null || k == f || k.Dead || k.Downed || k.Fish == null || k.Fish.defName != Twinfish) continue;
+                float dd = k.Position.DistanceTo(f.Position);
+                if (dd < best) { best = dd; twin = k; }
+            }
+            if (twin == null) return;
+            if (widowed.Count > 200) widowed.Clear();
+            widowed[twin.thingIDNumber] = now;
+            MoteMaker.ThrowText(twin.DrawPos, map, "its twin!", new Color(0.8f, 0.85f, 0.95f), 3f);
+            Flee(twin, f, 30f);
         }
 
         // ------------------------------------------------------------------ while it is about (every 250 ticks, PitHunt)
