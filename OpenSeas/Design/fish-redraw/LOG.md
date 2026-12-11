@@ -741,3 +741,7 @@
 - The trophy board takes legendary fish only, now including fresh legendary corpses. It is scored the same way, has an admired thought at +6, and draws the fish's own picture.
 - The stuffed coelacanth is no longer buildable; existing ones are kept.
 - Files: Source/PitFishMount.cs, TrophyBoard.cs, SushiBar.cs, FishFill.cs, Defs/Cesspit.xml, Defs/Cooking.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitFishMount.png; Design/Cesspit.md round 1263. Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 151: the sting wash (phase 2)
+- New item OS_PitStingWash, made at a stove from 6 berries into 2 bottles. A stung colonist has a "Wash the sting" button: the best free doctor fetches a bottle and pours it over the sting (JobDriver_PitStingWash), halving it.
+- Files: Source/PitStingWash.cs (new), CesspitDive.cs, Defs/Cesspit.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitStingWash.png; Design/Cesspit.md round 1264 (idea struck). Compiles clean, XML parses. Not tested in the game.

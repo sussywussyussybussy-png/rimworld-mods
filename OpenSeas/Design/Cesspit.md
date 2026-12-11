@@ -371,7 +371,7 @@ What it means for the build:
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
-- Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
+- ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
 - ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1264 (11 Dec), the sting wash
+Vinegar for jelly stings. A sting wash (OS_PitStingWash, a corked bottle of berry vinegar with a charcoal jellyfish on the label; art `stingwash`) is made at a stove, two bottles from six berries (OS_MakePitStingWash). A colonist with a jelly sting has "Wash the sting" while a bottle is on their map. The best free doctor who can reach both fetches one, carries it to them and pours it over the sting (JobDriver_PitStingWash, OS_PitWashSting, 4 seconds). The sting is halved with a hiss, and the doctor learns a little medicine. A stung doctor washes their own.
+Files: Source/PitStingWash.cs (new), Source/CesspitDive.cs (the button), Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStingWash.png.
 
 ### Round 1263 (11 Dec), the stuffed fish display (user request)
 The user asked for the stuffed coelacanth to be replaced with a stuffed fish display that takes ANY fish corpse and actually shows it, with its effects and their strength depending on the fish and its rarity. Then: "legendary fish can ONLY be put on trophy boards and all other fish can only be put on stuffed boards".

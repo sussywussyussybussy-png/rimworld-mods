@@ -28874,4 +28874,62 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- the sting wash (round 1264, PitStingWash.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitStingWash</defName>
+    <label>sting wash</label>
+    <description>A corked bottle of sharp berry vinegar with a jellyfish drawn on the label in charcoal. Every diver who has been stung knows the smell of it, and is glad of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStingWash</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Medicine</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakePitStingWash</defName>
+    <label>make sting wash</label>
+    <description>Turn berries into sharp vinegar and bottle it for stung divers.</description>
+    <jobString>Making sting wash.</jobString>
+    <workAmount>800</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawBerries</li></thingDefs></filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>RawBerries</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitStingWash>2</OS_PitStingWash>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <JobDef>
+    <defName>OS_PitWashSting</defName>
+    <driverClass>OpenSeas.JobDriver_PitStingWash</driverClass>
+    <reportString>washing TargetB's jelly sting.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
 </Defs>
