@@ -320,3 +320,7 @@
 - Glass forest spires now OS_PitGlassSpire (RockBase, tinted pale cyan, resource rock, scatter 0) instead of Marble; mined they give OS_PitGlass (12 each), a new resource with new art
 - Not testable here: relies on Core's abstract RockBase; if it were missing the genstep falls back to Limestone (CesspitDive R()) but a def error would show
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitglass), Textures/OpenSeas/Cesspit/PitGlass.png, Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 58: the glass-faced pit helmet (phase 2)
+- New apparel OS_PitGlassHelmet (copy of OS_PitHelmet): pit-glass faceplate, PitGear pressure 1.5, cost Steel 40 + OS_PitGlass 20 + 1 component, machining table; new icon Gear/OS_PitGlassHelmet.png, checked by eye
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitglasshelmet), Textures/OpenSeas/Cesspit/Gear/OS_PitGlassHelmet.png, Design/Cesspit.md

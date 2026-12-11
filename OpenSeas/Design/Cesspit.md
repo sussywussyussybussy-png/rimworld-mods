@@ -269,7 +269,7 @@ What it means for the build:
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
-- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.
+- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
 - Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
 - Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1172 (11 Dec), the glass-faced pit helmet
+- A use for pit glass: the glass-faced pit helmet (OS_PitGlassHelmet), the pit helmet with its porthole cut out and a wide faceplate of pit glass bolted in. Pressure +1.5 (the pit helmet's is +1), the same air; 40 steel, 20 pit glass and a component at a machining table, Crafting 5, Machining
+- New icon (pitglasshelmet() in CesspitArt.py: brass, a pale cyan faceplate ringed with bolts); worn, it uses the game's advanced helmet like the pit helmet
+- Defs and art only
 
 ### Round 1171 (11 Dec), the glass forest's spires are glass
 - The glass forest's 45 spires were marble; now they are real glass: OS_PitGlassSpire, a natural rock on the game's rock atlas tinted pale cyan (no new wall art), which never scatters on ordinary maps

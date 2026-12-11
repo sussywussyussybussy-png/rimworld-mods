@@ -25842,4 +25842,64 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- round 1172: a use for pit glass, the glass-faced pit helmet -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitGlassHelmet</defName>
+    <label>glass-faced pit helmet</label>
+    <description>A pit helmet with its little porthole cut out and a wide faceplate of pit glass bolted in its place, glass from the cesspit's own spires. It takes the water's weight better than anything made above, and the diver inside can see the whole of the dark at once.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitGlassHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>8000</WorkToMake>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>2.5</Mass>
+      <Flammability>0</Flammability>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <OS_PitGlass>20</OS_PitGlass>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>1.5</pressure>
+        <air>2500</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
 </Defs>
