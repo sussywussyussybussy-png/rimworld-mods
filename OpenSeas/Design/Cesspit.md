@@ -4553,7 +4553,7 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 
 ### Round 1348 (11 Dec), a curtain call
 
-A diver who got a standing ovation and stays on the stage after the bow hears the house call for more: each look one of the audience shouts "*encore!*", "*more!*", "*bravo!*" or "*again!*". After three looks they give an encore ("*an encore*"): "gave an encore" (+4, three days), a little more recreation and Artistic, and a message naming the house. Once a dive. Walking off before then ends it ("*exits, pursued*").
+A diver who got a standing ovation and stays on the stage after the bow hears the house call for more: each look one of the audience shouts "*encore!*", "*more!*", "*bravo!*" or "*again!*". After three looks they give an encore ("*an encore*"): "gave an encore" (+4, three days), a little more recreation and Artistic, and a message naming the house. Once a dive. Walking off before then starts the count again ("*exits, pursued*").
 
 Files: Source/PitStage.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
