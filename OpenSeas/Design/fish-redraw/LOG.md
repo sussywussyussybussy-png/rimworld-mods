@@ -832,3 +832,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 173: the choirmaster's baton (phase 2)
 - Butchering a choirmaster angler gives OS_PitChoirBaton; within a bar's decor reach it adds 12% to the musician's wait bonus, named on the inspect pane.
 - Files: Source/PitKeepsakes.cs, Source/BarProgress.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitChoirBaton.png; Design/Cesspit.md round 1286 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 174: the concert broken (phase 2)
+- A chorister killed mid-song ends the bone choir's concert: the choristers scatter and every sight hunter on the layer turns manhunter at once, with a message.
+- Files: Source/PitChoir.cs, Source/FishSwim.cs; Design/Cesspit.md round 1287 (idea struck). Compiles clean. Not tested in the game.

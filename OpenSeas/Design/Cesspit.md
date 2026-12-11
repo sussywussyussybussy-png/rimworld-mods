@@ -404,7 +404,7 @@ What it means for the build:
 - ~~Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.~~ Done in round 1285.
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
 - ~~The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.~~ Done in round 1286.
-- A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
+- ~~A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.~~ Done in round 1287.
 - When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).
 - ~~The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.~~ Done in round 1165.
 - The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1287 (11 Dec), the concert broken
+Kill a chorister while the bone choir is singing and the song stops dead. The concert ends there and then, the other choristers sprint away from the body, and every creature on the layer that hunts by sight (all but the choirmaster) turns on the divers together, with one threat message. The hush was the only thing holding them back.
+Files: Source/PitChoir.cs (Broken), Source/FishSwim.cs (FishPawn.Kill hook). ErrorOnce 81224503.
 
 ### Round 1286 (11 Dec), the choirmaster's baton
 A butchered choirmaster angler leaves its lure (PitKeepsakes): the choirmaster's baton (OS_PitChoirBaton), a slender white bone on a dried stalk. Kept within reach of a sushi bar (as the bar's other things are), it sways in time when the musician plays, and diners wait 12% longer again while the music is on (BarProgress.BatonNear, in MusicPct); the bar's inspect pane names it beside the musician. Its own art. Not tested in the game.

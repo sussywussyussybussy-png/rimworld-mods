@@ -261,6 +261,8 @@ namespace OpenSeas
             PitWays.OnDeath(this);                                  // its young swim free (PitWays.cs)
             try { PitHunt.Avenge(this, dinfo); }                    // the pack avenges (PitHunt.cs, round 1142)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pack avenges: " + e, 81224397); }
+            try { PitChoir.Broken(this); }                          // a chorister killed mid-song (PitChoir.cs, round 1287)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bone choir broken: " + e, 81224503); }
             try { PitAmbush.Reveal(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
             try { PitBounty b = PitBounty.Get; if (b != null) b.Killed(this, dinfo); }     // BANK'S BOUNTIES (PitBounty.cs)

@@ -5,6 +5,7 @@
 //  - Nothing on the layer hunts while it lasts (PitHunt.Watch asks Hushed), and whatever was already hunting within
 //    25 cells of the choir stops and listens (its manhunting ends).
 //  - A diver with a passion for art who hears it may be inspired (one chance in four, once a dive each).
+// A chorister killed mid-song breaks it (Broken, round 1287).
 // Every 250 ticks, from PitHunt; what it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -73,6 +74,52 @@ namespace OpenSeas
                 if (f == null || f.Dead || !f.Spawned || f.Faction != null || !f.InMentalState || !f.Position.InHorDistOf(master.Position, Calm)) continue;
                 if (f.MentalStateDef == MentalStateDefOf.Manhunter || f.MentalStateDef == MentalStateDefOf.ManhunterPermanent) f.mindState.mentalStateHandler.CurState.RecoverFromState();
             }
+        }
+
+        // THE CONCERT BROKEN (round 1287): a chorister killed while the choir sings (from FishPawn.Kill) ends the concert
+        // at once. The other choristers scatter from the choirmaster, and everything on the layer that hunts by sight
+        // turns on the divers together: the hush was all that held it. ErrorOnce 81224503.
+        public static void Broken(FishPawn dead)
+        {
+            if (dead == null || !dead.Spawned || dead.Fish == null || dead.Fish.defName != Singer || dead.Faction != null) return;
+            Map map = dead.Map;
+            if (!Hushed(map)) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int now = Find.TickManager.TicksGame;
+            mem.concertUntil = now;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            bool night = PitBiomes.NightNow();
+            int fled = 0, hunt = 0;
+            FishPawn first = null;
+            var them = new List<FishPawn>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && f != dead && !f.Dead && !f.Downed && f.Spawned && f.Fish != null && f.Faction == null) them.Add(f);
+            }
+            for (int i = 0; i < them.Count; i++)
+            {
+                FishPawn f = them[i];
+                string n = f.Fish.defName;
+                if (n == Singer)
+                {
+                    IntVec3 to;
+                    IntVec3 c = dead.Position;
+                    if (!RCellFinder.TryFindDirectFleeDestination(c, 18f, f, out to)) continue;
+                    Job j = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    j.locomotionUrgency = LocomotionUrgency.Sprint;
+                    f.jobs.StartJob(j, JobCondition.InterruptForced);
+                    fled++;
+                    continue;
+                }
+                if (n == Master || f.InMentalState || PitCreatures.Sight(n, night) <= 0f) continue;
+                if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true))
+                { hunt++; if (first == null) first = f; }
+            }
+            Messages.Message("A chorister has been killed in the middle of the song, and the bone choir has broken off"
+                + (fled > 0 ? ": the rest of it has scattered" : "") + "."
+                + (hunt > 0 ? " In the silence, everything on the layer that hunts has turned on the divers at once (" + hunt + ")." : ""),
+                new LookTargets(first != null ? (Thing)first : dead), MessageTypeDefOf.ThreatBig, false);
         }
 
         static int Gathers(Map map, FishPawn master, IReadOnlyList<Pawn> all)
