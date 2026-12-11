@@ -984,3 +984,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 211: the bogey frogfish's teeth (phase 2)
 - Butchering the bogey frogfish gives 2-3 OS_PitBogeyTooth; with one in the room, a colonist gets no dark-room mood (PitGlow.BogeyTooth). New art PitBogeyTooth.png. Struck 21 stale nursery/post-office ideas.
 - Files: Source/PitKeepsakes.cs, Source/PitGlow.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBogeyTooth.png; Design/Cesspit.md round 1324. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 212: a towel ray brought home (phase 2)
+- A tame towel ray at the sushi bar, or one in a tank beside it, gives every diner a warm towel: +2 mood, +0.15 review star (PitBath.TowelAtBar).
+- Files: Source/PitBath.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1325. Compiles clean. Not tested in the game.

@@ -29785,4 +29785,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- A TOWEL RAY BROUGHT HOME (round 1325, PitBath.TowelAtBar) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TowelAtTheBar</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a warm towel before the meal</label>
+        <description>Before the food came, the towel ray slid over the counter and laid itself, hot and damp, across my hands. Then it went back and folded itself up. Very civilised.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

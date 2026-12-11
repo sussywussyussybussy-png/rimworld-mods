@@ -192,6 +192,42 @@ namespace OpenSeas
             return best;
         }
 
+        // A TOWEL RAY BROUGHT HOME (round 1325): a tame towel ray at the sushi bar (alive, the colony's own, within the
+        // bar's reach) or one in a tank by it. Every diner gets a warm towel before the meal: "a warm towel" over them,
+        // +2 for a few hours, and +0.15 star in the review. The live one goes over to the diner first.
+        public const string TowelBarThought = "OS_PitThought_TowelAtTheBar";
+        public static float TowelAtBar(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || !bar.Spawned || diner == null) return 0f;
+            Map map = bar.Map;
+            FishPawn ray = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.InMentalState || f.Fish == null || f.Fish.defName != TowelDef) continue;
+                if (f.Faction != Faction.OfPlayer || !f.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                ray = f; break;
+            }
+            bool inTank = false;
+            if (ray == null)
+            {
+                List<ThingDef> kinds = BarProgress.TankFish(bar);
+                for (int i = 0; i < kinds.Count; i++) if (kinds[i] != null && kinds[i].defName == TowelDef) { inTank = true; break; }
+            }
+            if (ray == null && !inTank) return 0f;
+            if (ray != null && (ray.CurJob == null || ray.CurJob.def != JobDefOf.Goto) && diner.Spawned && diner.Map == map && !ray.Position.InHorDistOf(diner.Position, 2f))
+            {
+                IntVec3 to;
+                if (CellFinder.TryFindRandomReachableNearbyCell(diner.Position, map, 1.9f, TraverseParms.For(ray), c => c.Standable(map), null, out to))
+                    ray.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobTag.Misc);
+            }
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, diner.Map, "a warm towel", new UnityEngine.Color(0.95f, 0.92f, 0.85f));
+            PitThoughts.Give(diner, TowelBarThought);
+            why += ray != null ? ", and the towel ray brought a warm towel first" : ", with a warm towel from the ray in the tank";
+            return 0.15f;
+        }
+
         // a soaking diver: a towel flatworm comes over and waits
         static void Fetch(Pawn p, Map map)
         {

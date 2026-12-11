@@ -529,15 +529,15 @@ What it means for the build:
 - ~~A bathhouse for the colony: a hot spring dug on the cesspit's beach with bath salts in it, a joy building.~~ Done in round 647.
 - ~~Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.~~ Done in round 644.
 - ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a joy building that heals a little.~~ Done in round 647.
-- A towel ray brought home: a tame one in the bar's show tank, and every diner gets a warm hand towel before the meal (a little comfort, a little better review).
+- ~~A towel ray brought home: a tame one in the bar's show tank, and every diner gets a warm hand towel before the meal (a little comfort, a little better review).~~ Done in round 1325.
 - ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little and gives the bathhouse mood.~~ Done in round 647.
 - ~~The pipes knock at night in a pattern: a diver who listens long enough learns it, and it is the way to a hidden boiler room with the bathhouse's furnace still lit (warmth, and a cooking fire at the bottom of the sea).~~ Done in round 645.
-- A towel ray brought home: a tame one at the bar hands every diner a warm towel before the meal.
+- ~~A towel ray brought home: a tame one at the bar hands every diner a warm towel before the meal.~~ Done in round 1325.
 - ~~Whoever keeps the furnace going: at three in the morning a stoker comes, a huge old eel with a shovel-shaped head, and if a diver is there it hands them the shovel and leaves them to it (stoking: a little Construction learned, and the pools hotter next day: heal twice as fast).~~ Done in round 646.
 - ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it.~~ Done in round 647.
-- A towel ray brought home to the bar, handing out warm towels.
+- ~~A towel ray brought home to the bar, handing out warm towels.~~ Done in round 1325.
 - ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little.~~ Done in round 647.
-- A towel ray brought home to the bar, handing out warm towels before the meal.
+- ~~A towel ray brought home to the bar, handing out warm towels before the meal.~~ Done in round 1325.
 - The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.
 - ~~A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.~~ Done in round 648.
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1325 (11 Dec), a towel ray brought home
+A tame towel ray at the sushi bar (the colony's own, alive within the bar's reach) or one in a fish tank beside it hands every diner a warm towel before the meal: "a warm towel" over them, OS_PitThought_TowelAtTheBar (+2 for a quarter day), and +0.15 star in the review. The live one goes over to the diner first (PitBath.TowelAtBar, hooked into the sushi bar's review).
+Files: Source/PitBath.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1324 (11 Dec), the bogey frogfish's teeth
 The bogey frogfish of the drowned nursery, butchered, leaves 2-3 of its long hooked teeth (OS_PitBogeyTooth, art PitBogeyTooth.png, a tooth with red thread round it). Put one in a room, under a pillow or on the sill, and whoever is in that room is never afraid of the dark there: the vanilla dark-room mood is switched off (PitGlow.BogeyTooth, in the same ThoughtWorker_Dark postfix as the light-eater's eyes). Also struck 21 stale nursery and post-office ideas already built in rounds 679-697.
