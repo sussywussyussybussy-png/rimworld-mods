@@ -130,7 +130,7 @@ namespace OpenSeas
             if (Find.TickManager.TicksGame % 250 == 77)
             {
                 try { PitStage.Fans(); }        // a star's fans follow them to the beach (PitStage.cs, round 1377)
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] a star's fans: " + e, 81224566); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a star's fans: " + e, 81224567); }
             }
             if (Find.TickManager.TicksGame % 2500 != 1777) return;
             try { Check(); }
