@@ -69,3 +69,8 @@ One entry per round: date, what changed, files.
 - Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
 - Between layers twelve degrees or more apart, a thermocline message and "cold!"/"warm!" over each diver. Compiled clean.
 - Files: Source/CesspitDive.cs (Thermocline, called from going down and coming up), Design/Cesspit.md (round 1124; idea struck).
+
+## 2026-12-11, note: phase 1 handed to another agent
+- The user had another agent draw the 46 fish animals. This loop no longer does phase 1, and keeps out of its files
+  (Source/FishKinds.cs, Source/FishFillData.cs, Textures/OpenSeas/FishAnimal/, Design/fish-redraw/TODO.md and items/)
+  so the two do not collide. Phase 2 (the cesspit) goes on.
