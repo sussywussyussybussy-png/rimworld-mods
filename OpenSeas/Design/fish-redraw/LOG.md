@@ -149,3 +149,9 @@
 - The garibaldi keeps a patch: chases small non-hunting fish off it, thumps divers standing on it, goes back to it
   when it wanders. Compiled clean.
 - Files: Source/PitGaribaldi.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1137; idea struck).
+
+## 2026-12-11, round 24: fishing the crystal water (phase 2)
+- The game's own fishing on the cesspit's surface map now lands the cesspit's fish of that hour (half the count),
+  not ordinary sea fish. Compiled clean.
+- Files: Source/PitShoreFishing.cs (new), Source/FisherEye.cs (call in Catches_Post, header note), Design/Cesspit.md
+  (round 1138; idea struck).

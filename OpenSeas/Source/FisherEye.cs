@@ -14,6 +14,8 @@
 // lands a grade finer and now and then a lump of ambergris. THE SPARED SHIP'S WAKE: near a ship the whale spared
 // today, one catch in four comes double.
 //
+// FISHING THE CRYSTAL WATER (PitShoreFishing.cs): on the cesspit's own map the catch is the cesspit's fish.
+//
 // The game's method is found by name; if it is not there the note in the log says so and nothing changes. The
 // patch reads its arguments by position, not by name, so a renamed parameter does not break it.
 // Not tested in the game. C# 5.
@@ -89,6 +91,8 @@ namespace OpenSeas
         public static void Catches_Post(object __result)
         {
             Pawn who = FishGrade.fisher;
+            try { PitShoreFishing.Swap(who, __result as List<Thing>); }      // FISHING THE CRYSTAL WATER (PitShoreFishing.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] fishing the crystal water: " + e, 81224394); }
             FishGrade.fisher = null;
             try
             {
