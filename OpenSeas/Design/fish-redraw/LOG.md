@@ -711,3 +711,6 @@
 
 ## 2026-12-11, fix (user report): the depth gauge sat over the colonist bar
 - PitGauge.cs: the panel now draws at the bottom middle, just above the main tab bar, not at the top middle. Compiles clean.
+
+## 2026-12-11, fix (user report): the creatures' lights lagged and jumped
+- PitLiveLight.cs: lights were moved to their creature only every 250 ticks. A new map component, PitLightFollow, now runs PitLiveLight.Follow every 5 ticks and moves each light as soon as its creature is in a new cell. Which creatures get a light is still decided every 250 ticks. ErrorOnce 81224482. Compiles clean.
