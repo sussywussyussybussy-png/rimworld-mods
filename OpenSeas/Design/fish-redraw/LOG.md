@@ -25,3 +25,10 @@ One entry per round: date, what changed, files.
   hours later, with a letter (an idea from the Cesspit.md list, struck). Compiled clean.
 - Files: Source/PitStrand.cs (Sink, GiveBack), Source/PitBottles.cs (fallen, fallenAt, hook), Source/PitLost.cs (Left
   calls Sink), Design/Cesspit.md (round 1117).
+
+## 2026-12-11, round 4: the bends (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- Coming up from layer 3 or deeper without lingering gives OS_PitBends (three stages, wears off within a day), worse
+  the deeper and the more quick climbs in a row. Compiled clean; Cesspit.xml parses.
+- Files: Source/PitBends.cs (new), Source/CesspitDive.cs (OnLayer; Ascent on both ways up),
+  Source/staged/files/Defs/Cesspit.xml (OS_PitBends), Design/Cesspit.md (round 1118; idea struck).

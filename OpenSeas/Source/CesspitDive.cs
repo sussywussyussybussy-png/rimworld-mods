@@ -490,6 +490,14 @@ namespace OpenSeas
 
         public void Arrived(Pawn p) { if (p != null) ready[p] = Find.TickManager.TicksGame + SurfaceWait; }
 
+        // How long a diver has been on the layer they are on, in ticks (a long time if not known).
+        public int OnLayer(Pawn p)
+        {
+            int t;
+            if (p == null || !ready.TryGetValue(p, out t)) return int.MaxValue / 2;
+            return Find.TickManager.TicksGame - (t - SurfaceWait);
+        }
+
         public override void GameComponentTick()
         {
             if (Find.TickManager.TicksGame % CesspitBody.Step != 93) return;
@@ -670,6 +678,7 @@ namespace OpenSeas
                 foreach (Pawn p in pawns)
                 {
                     if (p.Map != from || d.WaitLeft(p) > 0) continue;
+                    PitBends.Ascent(p, d.depth, d.OnLayer(p));
                     try
                     {
                         IntVec3 at = Spot(surface, Scale(p.Position, from, surface), true);
@@ -696,6 +705,7 @@ namespace OpenSeas
                         if (!p.Spawned || p.Map != from) continue;
                         IntVec3 at = Spot(m, Scale(p.Position, from, m), false);
                         if (!at.IsValid) continue;
+                        PitBends.Ascent(p, up + 1, d.OnLayer(p));      // up too fast from deep down (round 1118)
                         Move(p, m, at);
                         d.Arrived(p);
                     }

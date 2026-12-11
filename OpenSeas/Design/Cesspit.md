@@ -261,7 +261,7 @@ What it means for the build:
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
 - Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
 - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
-- The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).
+- ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118 (no chamber yet).
 - Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
@@ -4477,6 +4477,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - A colonist who dies on a layer and is still lying there when the layer goes (surfacing, going down the hole, or the layer let go empty) was lost with everything else; their weapon already went to the lost property office
 - Now the body is kept (PitBottles.fallen, saved whole) and floats up to the cesspit's beach at the water's edge three to eight hours later, with a letter, so it can be carried home and buried; if there is no room on the sand it waits for the next hour
 - PitStrand.Sink (from PitLost.Left) and PitStrand.GiveBack (PitBottles' hourly tick); ErrorOnce 81224379, 81224380
+
+### Round 1118 (11 Dec), the bends
+- Coming up a layer from layer 3 or deeper as soon as the minute's wait is over (on that layer less than two minutes, PitBends.Linger) gives the diver the bends (OS_PitBends): +0.06 severity per layer below 2 they came from, added again for each quick climb
+- Mild (pain, moving), aching from 0.35 (more pain, moving, manipulation), severe from 0.7 (consciousness and breathing too); it wears off at 1.5 a day, so within a day at worst
+- A reason to linger on the way up; a message the first time. CesspitDive.OnLayer; PitBends.cs; the decompression chamber on the beach is still an idea
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

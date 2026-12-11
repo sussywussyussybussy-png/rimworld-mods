@@ -319,6 +319,50 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the bends (PitBends.cs, round 1118) -->
+  <HediffDef>
+    <defName>OS_PitBends</defName>
+    <label>the bends</label>
+    <description>Came up out of the deep layers too quickly, without stopping to let the pressure out a little at a time. The joints ache as if packed with sand, and the deeper they came from, the worse it is. It wears off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.6, 0.5)</defaultLabelColor>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.5</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.05</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>aching</label>
+        <painOffset>0.2</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.1</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>severe</label>
+        <painOffset>0.35</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.3</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.15</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.1</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ ambushers (PitAmbush.cs, round 560) -->
   <HediffDef>
     <defName>OS_PitAmbush</defName>
