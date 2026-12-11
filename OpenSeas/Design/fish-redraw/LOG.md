@@ -564,3 +564,8 @@
 - PitBankWord: Bank comments (a text line over Bank) when a colonist within 20 cells eats an imagined dish, by tier and creature; eater gets OS_PitBankWord (+3, 1 day). Once an hour at most.
 - Hooked in PitFeast.Ate. Compiled clean; XML parsed. No art needed.
 - Files: Source/PitBankWord.cs, Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 116: every cesspit creature can be fished from the crystal water (phase 2, user request)
+- PitShoreFishing: a catch on the cesspit's surface becomes any cesspit creature; layer drawn with weight 0.55^depth (shallows ~45%, strata ~0.2%), rare visitors 1/6 weight in their layer; deep catches come singly.
+- Compiled clean.
+- Files: Source/PitShoreFishing.cs, Design/Cesspit.md

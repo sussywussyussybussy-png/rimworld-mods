@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1230 (11 Dec), every creature on the line (the user's word)
+Fishing the crystal water now lands any of the cesspit's creatures, from any layer, not only the shallows' fish. A layer is drawn first, each one down 0.55 times as likely as the one above: the shallows about 45% of the time, layer 1 25%, layer 2 14%, layer 3 8%, layer 4 4%, then 2%, 1%, under 1% for layers 7 and 8, and the strata below the unbottom together about 0.2%. Then a creature of that layer, a rare visitor a sixth as likely as the others. The shallows' fish come half as many as the catch (a full catch while the shoal boils); anything from below comes up alone.
+Files: Source/PitShoreFishing.cs.
+
 ### Round 1229 (11 Dec), Bank's word on it
 When a colonist eats one of Bank's imagined dishes and Bank is awake on the same map within twenty cells, Bank says something short about it over Bank's head, by the dish's tier and the creature's name ("Cut right, the lumenfish. Leave it alone."; "The ghost crab. My last word on it."), and the eater gets "Bank had a word about it" (+3, a day). Bank eating Bank's own dish only frowns ("Not yet."). At most once an hour. From PitFeast.Ate.
 Files: Source/PitBankWord.cs (new), Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitBankWord).
