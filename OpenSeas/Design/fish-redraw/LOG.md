@@ -1032,3 +1032,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 223: the dead-letter office (phase 2)
 - A locked DEAD LETTERS door in the sea's post office (new feature, new art): opened with the postmaster there, or at night once the dead-letter ray is gone, it gives two handfuls of drowned letters and a mailbag, once a dive (PitPost.DeadLetters).
 - Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/DeadLetterDoor/; Design/Cesspit.md round 1336. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 224: good morning, goldfish (phase 2)
+- Colonists near a goldfish bowl in the morning greet it (+1, once a day); two bowls in one room watch each other (motes, inspect line) (Building_PitGoldfishBowl).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1337. Compiles clean. Not tested in the game.

@@ -672,8 +672,8 @@ What it means for the build:
 - A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).
 - The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
 - The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.
-- A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".
-- Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.
+- ~~A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".~~ Done in round 1337.
+- ~~Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.~~ Done in round 1337.
 - A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.
 - Dodgem ray leather at home: red and chrome-spotted, makes a jacket that looks like a fairground car.
 - At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1337 (11 Dec), good morning, goldfish
+Between six and nine in the morning, a colonist awake within five cells of a goldfish bowl, in its room, says good morning to it ("morning, Big Steve" over them), once a day each: "said good morning to the goldfish" (+1, half a day). And two goldfish bowls in one room: the fish look at each other now and then ("*looks at Goldie*"), and each bowl's inspect line says so (Building_PitGoldfishBowl.TickRare, Other).
+Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1336 (11 Dec), the dead-letter office
 At the start of a dive into the sea's post office a door marked DEAD LETTERS stands by a wall (OS_PitFeature_DeadLetterDoor, three variants of new art). It is locked (a message the first time a diver tries it): it opens, to a diver who stays at it two looks, once a dive, while the postmaster is on the layer and up (he has the key), or at night when there is no dead-letter ray alive on the layer. Behind it, the letters whose answers never came: two handfuls of drowned letters (perhaps one to a colonist by name) and an unopened mailbag, with a letter (PitPost.DeadLetters; PitPost.SpawnByWall now shared with the scales).

@@ -30048,4 +30048,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
 
+
+  <!-- GOOD MORNING (round 1337, Building_PitGoldfishBowl) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GoodMorningFish</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>said good morning to the goldfish</label>
+        <description>First thing, I said good morning to the goldfish. It came to the glass. I'm almost sure it came to the glass.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

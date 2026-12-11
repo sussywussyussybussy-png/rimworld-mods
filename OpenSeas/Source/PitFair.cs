@@ -459,20 +459,59 @@ namespace OpenSeas
             Scribe_Values.Look(ref fishName, "osBowlName", null);
             Scribe_Values.Look(ref winner, "osBowlWinner", null);
             Scribe_Values.Look(ref wonTick, "osBowlWon", -1);
+            Scribe_Values.Look(ref greetDay, "osBowlGreetDay", -1);
+            Scribe_Collections.Look(ref greeted, "osBowlGreeted", LookMode.Value);
+            if (greeted == null) greeted = new List<int>();
         }
 
         public override string LabelNoCount { get { return fishName.NullOrEmpty() ? base.LabelNoCount : base.LabelNoCount + " (" + fishName + ")"; } }
 
+        // GOOD MORNING (round 1337): between six and nine in the morning, a colonist awake within five cells of the bowl,
+        // in its room, says good morning to the goldfish, once a day each ("said good morning to the goldfish", +1).
+        // And two bowls in one room: the goldfish swim to the near sides of their bowls and look at each other.
+        int greetDay = -1;
+        List<int> greeted = new List<int>();
+
         public override void TickRare()
         {
             base.TickRare();
-            if (Spawned && Rand.Chance(0.05f)) MoteMaker.ThrowText(DrawPos, Map, "*blub*", 1.5f);
+            if (!Spawned) return;
+            try
+            {
+                Building_PitGoldfishBowl other = Other();
+                if (other != null && Rand.Chance(0.06f)) MoteMaker.ThrowText(DrawPos, Map, "*looks at " + (other.fishName.NullOrEmpty() ? "the other one" : other.fishName) + "*", 2.5f);
+                else if (Rand.Chance(0.05f)) MoteMaker.ThrowText(DrawPos, Map, "*blub*", 1.5f);
+                int h = GenLocalDate.HourOfDay(Map);
+                if (h < 6 || h >= 9) return;
+                int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+                if (day != greetDay) { greetDay = day; greeted.Clear(); }
+                Room room = this.GetRoom();
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.Downed || greeted.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(Position, 5f) || p.GetRoom() != room) continue;
+                    greeted.Add(p.thingIDNumber);
+                    PitThoughts.Give(p, "OS_PitThought_GoodMorningFish");
+                    MoteMaker.ThrowText(p.DrawPos, Map, "morning, " + (fishName.NullOrEmpty() ? "fish" : fishName), 2.5f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] good morning to the goldfish: " + e, 81224542); }
+        }
+
+        Building_PitGoldfishBowl Other()
+        {
+            Room room = this.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return null;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(def))
+                if (t != this && t.Spawned && t.GetRoom() == room) return t as Building_PitGoldfishBowl;
+            return null;
         }
 
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
             string mine = (fishName.NullOrEmpty() ? "A goldfish" : fishName) + ", won at hoopla at the bottom of the sea" + (winner.NullOrEmpty() ? "" : " by " + winner) + (wonTick >= 0 ? ", " + (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay + " days ago" : "") + ". It goes round and round, and blows bubbles.";
+            Building_PitGoldfishBowl other = Spawned ? Other() : null;
+            if (other != null) mine += " It spends a lot of time at the near side of its bowl, looking at " + (other.fishName.NullOrEmpty() ? "the other goldfish" : other.fishName) + ".";
             return s.NullOrEmpty() ? mine : s + "\n" + mine;
         }
     }
