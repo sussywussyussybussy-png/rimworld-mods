@@ -68,6 +68,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -464,6 +465,49 @@ namespace OpenSeas
             if (c != null) c.signer = star.LabelShort;
             if (diner == null || diner.inventory == null || !diner.inventory.innerContainer.TryAdd(napkin)) GenPlace.TryPlaceThing(napkin, bar.Position, bar.Map, ThingPlaceMode.Near);
             if (diner != null && diner.IsColonist) PitThoughts.Give(diner, "OS_PitThought_SignedNapkin");
+            if (diner != null && !diner.IsColonist && diner.Spawned && diner.Map == star.Map && !diner.HostileTo(Faction.OfPlayer))
+                fans.Add(new Fan { fan = diner, star = star, until = Find.TickManager.TicksGame + FanTicks });
+        }
+
+        // THE STAR'S FANS (round 1377). A visitor who took a signed napkin home from the bar does not go straight home:
+        // for half a day they trail after the star wherever they go on the cesspit's beach, keeping a few steps off
+        // (a walk, every few seconds, when they fall behind). If the star walks down into the crystal water to dive, the
+        // fan waves them off from the shore, and the star is glad of it (OS_PitThought_SeenOff, +3). Short-lived, so
+        // kept in memory only: a load forgets them, which is harmless.
+        public const int FanTicks = 30000;
+        public const string SeenOffThought = "OS_PitThought_SeenOff";
+        class Fan { public Pawn fan, star; public int until; public bool waved; }
+        static readonly List<Fan> fans = new List<Fan>();
+
+        public static void Fans()
+        {
+            if (fans.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            for (int i = fans.Count - 1; i >= 0; i--)
+            {
+                Fan f = fans[i];
+                Pawn p = f.fan, s = f.star;
+                if (now > f.until || p == null || s == null || !p.Spawned || p.Dead || p.Downed || p.InMentalState || p.HostileTo(Faction.OfPlayer) || s.Dead)
+                { fans.RemoveAt(i); continue; }
+                if (!s.Spawned || s.Map != p.Map) continue;
+                Map map = s.Map;
+                bool shore = Cesspit.IsSurface(map) && CesspitFish.IsCrystal(s.Position, map);
+                if (shore && !f.waved)
+                {
+                    f.waved = true;
+                    MoteMaker.ThrowText(p.DrawPos, map, "*waves*", 4f);
+                    PitThoughts.Give(s, SeenOffThought);
+                    Messages.Message(p.LabelShort + ", who got " + s.LabelShort + "'s autograph at the bar, has followed them all the way down to the beach, and stands at the edge of the crystal water waving them off.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (shore || p.Position.InHorDistOf(s.Position, 5f) || p.CurJobDef == JobDefOf.Goto) continue;
+                IntVec3 c = CellFinder.RandomClosewalkCellNear(s.Position, map, 3, delegate(IntVec3 x) { return !CesspitFish.IsCrystal(x, map); });
+                if (!c.IsValid || !p.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.Goto, c);
+                j.locomotionUrgency = LocomotionUrgency.Walk;
+                p.jobs.StartJob(j, JobCondition.InterruptForced);
+                if (Rand.Chance(0.3f)) MoteMaker.ThrowText(p.DrawPos, map, Rand.Bool ? "*hurries after*" : "*clutches napkin*", 2.5f);
+            }
         }
 
         public const string UsherDef = "Fish_Pit_Usherfish", ProgrammeDef = "OS_PitProgramme";

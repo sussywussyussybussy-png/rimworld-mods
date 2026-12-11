@@ -1192,3 +1192,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 263: a recipe for nothing (phase 2)
 - PitImagine.Impossible, first in FromCard: 1 in 6 while Bank's cooldown runs, a letter, OS_PitThought_ImpossibleRecipe (-3, 2 days) on Bank, readyAt reset to now.
 - Files: Source/PitImagine.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 264: the star's fans (phase 2)
+- PitStage.Napkin registers a non-colonist diner as a fan for half a day; PitStage.Fans (every 250 ticks from PitBottles) walks them after the star, and waves them off at the crystal water: OS_PitThought_SeenOff (+3). ErrorOnce 81224566 used.
+- Struck the theatre-bar idea (the interval tray, round 1356, already does it).
+- Files: Source/PitStage.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

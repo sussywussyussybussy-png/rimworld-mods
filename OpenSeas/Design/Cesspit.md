@@ -548,7 +548,7 @@ What it means for the build:
 - Traders from the deep who only take bathhouse tokens.
 - ~~The diva singing a duet with a diver on the stage.~~ Done in round 652.
 - ~~Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).~~ Done in round 651.
-- A theatre bar at the interval that serves the colony's sushi.
+- ~~A theatre bar at the interval that serves the colony's sushi.~~ Done in round 1356 (the interval tray).
 - ~~The understudy taking over a diver who leaves the stage mid-show.~~ Done in round 1355.
 - ~~Programmes: printed sheets that tell what is on tonight, and change the creatures that come.~~ Done in round 655.
 - ~~A curtain call: stay on the stage after the bow and the house calls for an encore.~~ Done in round 1348.
@@ -558,7 +558,7 @@ What it means for the build:
 - ~~A greasepainted colonist going down to the theatre and the understudy recognising them.~~ Done in round 1353.
 - ~~The understudy, applauded enough times over many dives, following a diver home.~~ Done in round 1354.
 - ~~A signed napkin as an item diners keep, and come back for more.~~ The keeping half done in round 1357.
-- A star's fans following them from the bar to the beach.
+- ~~A star's fans following them from the bar to the beach.~~ Done in round 1377.
 - ~~A full set of all fourteen programmes framed at home.~~ Done in round 1351.
 - ~~The play on the programme deciding which creatures come to watch.~~ Done in round 1350.
 - ~~The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.~~ Done in round 1347.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1377 (11 Dec), the star's fans
+
+A visitor who got a signed napkin from a star at the pit sushi bar does not go straight home: for half a day they trail after the star around the cesspit's beach, a few steps behind (*hurries after*, *clutches napkin*). If the star walks into the crystal water to dive, the fan waves them off from the shore, with a message, and the star is glad of it ("seen off by a fan", +3). Fans are held in memory only, so a load forgets them. Also struck the theatre-bar idea as already done by the interval tray (round 1356).
+
+Files: Source/PitStage.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1376 (11 Dec), a recipe for nothing
 
