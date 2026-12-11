@@ -109,7 +109,7 @@
       <driftHigh>OS_PitSilt</driftHigh>
       <driftLow>OS_PitShingle</driftLow>
       <rock>Marble</rock>
-      <spireRock>Marble</spireRock>
+      <spireRock>OS_PitGlassSpire</spireRock>
       <spires>45</spires>
       <boulders>3</boulders>
     </genStep>
@@ -25799,5 +25799,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- the glass forest's spires as real glass, mined for pit glass (round 1171) -->
+  <ThingDef ParentName="RockBase">
+    <defName>OS_PitGlassSpire</defName>
+    <label>glass spire</label>
+    <description>A spire of pale, cloudy glass grown up out of the glass forest's floor, cold to the touch, with the light caught in it in pieces.</description>
+    <graphicData>
+      <color>(172,222,232)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>OS_PitGlass</mineableThing>
+      <mineableYield>12</mineableYield>
+      <mineableDropChance>1</mineableDropChance>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGlass</defName>
+    <label>pit glass</label>
+    <description>Shards of pale glass broken from the spires of the glass forest, far down the cesspit. It is clearer than any glass made above, and it never quite warms up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
 
 </Defs>

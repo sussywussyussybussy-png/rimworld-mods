@@ -315,3 +315,8 @@
 ## 2026-12-11, round 56: company in the pressing dark (phase 2)
 - On the Dark biome an awake diver with no colonist within 6 cells is "alone in the pressing dark" (-3); with one within 3, "a hand on my shoulder in the dark" (+1); renewed, 0.1 days
 - Files: Source/PitDarkCompany.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224422), Source/staged/files/Defs/Cesspit.xml (two thoughts), Design/Cesspit.md
+
+## 2026-12-11, round 57: the glass forest's spires are glass (phase 2)
+- Glass forest spires now OS_PitGlassSpire (RockBase, tinted pale cyan, resource rock, scatter 0) instead of Marble; mined they give OS_PitGlass (12 each), a new resource with new art
+- Not testable here: relies on Core's abstract RockBase; if it were missing the genstep falls back to Limestone (CesspitDive R()) but a def error would show
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitglass), Textures/OpenSeas/Cesspit/PitGlass.png, Design/Cesspit.md (round entry, idea struck)

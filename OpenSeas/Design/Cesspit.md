@@ -257,7 +257,7 @@ What it means for the build:
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
 - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
-- Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
+- ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
 - Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
 - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1171 (11 Dec), the glass forest's spires are glass
+- The glass forest's 45 spires were marble; now they are real glass: OS_PitGlassSpire, a natural rock on the game's rock atlas tinted pale cyan (no new wall art), which never scatters on ordinary maps
+- Mined, a spire gives pit glass (OS_PitGlass, new art PitGlass.png: three pale cyan shards; 12 a spire, 4 silver each): a reason to bring a miner to the glass forest. A use for it (pit suits, the gear bench) is left for later
+- Defs only and art: Cesspit.xml (the spire, the item, the genstep's spireRock), pitglass() in CesspitArt.py
 
 ### Round 1170 (11 Dec), company in the pressing dark
 - Down in the pressing dark nobody wants to be on their own: an awake diver with no other colonist within six cells is "alone in the pressing dark" (-3); one with another within three has "a hand on my shoulder in the dark" (+1). Both renew while they hold and fade a tenth of a day after
