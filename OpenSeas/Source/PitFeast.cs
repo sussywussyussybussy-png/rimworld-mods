@@ -97,7 +97,11 @@ namespace OpenSeas
         // first. Forbid the jars to keep them back. From Building_SushiBar.Finished, beside Judge.
         public const string Pitch = "OS_PitCaviar", Gold = "OS_PitGoldRoe";
 
-        public static float Caviar(Building_SushiBar bar, ref string why)
+        public static float Caviar(Building_SushiBar bar, ref string why) { return Caviar(bar, null, ref why); }
+
+        // round 1295: the drowned reviewer pushes pitch caviar away (it tastes of the tar they drowned in); the jar is
+        // not opened, and the plate is a little the worse for having been offered it. Gold roe they eat as anybody does.
+        public static float Caviar(Building_SushiBar bar, Pawn diner, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
             Thing jar = Jar(bar, Gold);
@@ -111,6 +115,13 @@ namespace OpenSeas
                 if (salt.stackCount > 1) salt.SplitOff(1).Destroy(DestroyMode.Vanish); else salt.Destroy(DestroyMode.Vanish);
                 why += ", finished with a pinch of rose salt from the cathedral below the cesspit";
                 return 0.25f;
+            }
+            bool drowned = false;
+            try { drowned = diner != null && Reviewers.Drowned(diner); } catch (Exception) { }
+            if (!gold && drowned)
+            {
+                why += ", and pushed the pitch caviar away untouched: it tasted, they said, of the tar they drowned in";
+                return -0.5f;
             }
             if (jar.stackCount > 1) jar.SplitOff(1).Destroy(DestroyMode.Vanish); else jar.Destroy(DestroyMode.Vanish);
             why += gold ? ", with a spoon of the egg mother's gold roe on the side, still warm" : ", with a spoon of pitch caviar on the side";

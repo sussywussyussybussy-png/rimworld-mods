@@ -410,10 +410,10 @@ What it means for the build:
 - ~~The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).~~ Done in round 602 (looked into and changed, without the day away).
 - ~~Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.~~ Done in round 1288.
 - The music stage, from the user (round 1289 built the zone, the band, the right-click, recreation and reviews). Still to do, one a round: ~~stage instruments to build~~ (five built in round 1290; a bone xylophone from the cesspit's bones still open), ~~a voice of its own for each instrument~~ (round 1291); ~~a concertgoer diner~~ (round 1292); ~~band members paid wages; a finer stage inspect~~ (round 1293). ~~A bone xylophone from the cesspit~~ (round 1294).
-- Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
-- The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
+- ~~Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.~~ Done in round 603 (caviar on the side).
+- ~~The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.~~ Done in round 603 (it hatches when not frozen).
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
-- Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).
+- ~~Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).~~ Done in round 1295.
 - The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.
 - After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.
 - A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1295 (11 Dec), the drowned reviewer and the pitch caviar
+Caviar on the side (round 603) now knows the drowned reviewer: offered pitch caviar, they push it away untouched ("it tasted, they said, of the tar they drowned in"), the jar is not used, and the plate is half a star worse for it. The egg mother's gold roe they eat as anyone does, and it is still served first. Two stale ideas (caviar service, roe hatching) struck as done in round 603.
+Files: Source/PitFeast.cs (Caviar with the diner), Source/SushiBar.cs (the call).
 
 ### Round 1294 (11 Dec), the bone xylophone
 The bone choir now feeds the stage. A chorister butchered gives two or three singing bones (hollow, ivory, with holes worn by the current), and twelve of them with some wood build a bone xylophone on the Recreation tab: the best of the stage instruments (+15%), with its own voice (struck hollow bone, quick bright notes in the old scale) and its own art. Since killing a chorister mid-song breaks a concert (round 1287), the bones are best taken between songs.

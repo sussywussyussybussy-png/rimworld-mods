@@ -864,3 +864,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 181: the bone xylophone (phase 2)
 - Choristers butchered give singing bones; 12 build a bone xylophone stage instrument (+15%) with its own art and voice.
 - Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/staged/files/Defs/BarStage.xml, Source/AudioGen/cloud/StageArt.py, StageAudio.py, Textures/OpenSeas/Cesspit/PitSingingBone.png, Textures/OpenSeas/Cooking/StageBoneXylophone.png, Sounds/OpenSeas/Bar/BoneXylophone1-2.wav; Design/Cesspit.md round 1294. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 182: the drowned reviewer refuses pitch caviar (phase 2)
+- PitFeast.Caviar takes the diner: the drowned reviewer pushes pitch caviar away (-0.5, jar kept); gold roe still fine. Struck two ideas done in round 603.
+- Files: Source/PitFeast.cs, Source/SushiBar.cs; Design/Cesspit.md round 1295. Compiles clean. Not tested in the game.
