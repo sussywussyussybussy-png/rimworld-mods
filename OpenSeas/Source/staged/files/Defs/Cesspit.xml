@@ -1037,6 +1037,7 @@
         <disappearsAfterTicks>60000</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>
       </li>
+      <li Class="OpenSeas.HediffCompProperties_Squint" />
     </comps>
   </HediffDef>
 
@@ -29431,6 +29432,56 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>dreamt of where it came from</label>
         <description>I dreamt I was somewhere deep and very old, and it was home. Not mine. Whatever I ate's. I could still taste the salt when I woke.</description>
         <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- SQUINTING BY DAY (round 1304, PitGlow: HediffComp_Squint, ThoughtWorker_DarkBelow) -->
+  <HediffDef>
+    <defName>OS_PitSquinting</defName>
+    <label>squinting</label>
+    <description>Eyes gone black as the light-eater's, out in the full sun. Everything is white and too much.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.9, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>500</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Squinting</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_PitSquinting</hediff>
+    <stages>
+      <li>
+        <label>the sun is too much</label>
+        <description>My eyes are still the light-eater's. Up here the sun is a white noise. I want to go back down where it is dark.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_DarkBelow</defName>
+    <workerClass>OpenSeas.ThoughtWorker_DarkBelow</workerClass>
+    <stages>
+      <li>
+        <label>at home in the dark</label>
+        <description>With these black eyes the cesspit is not dark at all. It is soft and blue and easy, and nothing is looking at me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

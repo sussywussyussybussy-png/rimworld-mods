@@ -449,7 +449,7 @@ What it means for the build:
 - ~~A night watch of light-eater-eyed divers: dives at night with the eyes are safer from the hunters, who cannot see them either.~~ Done in round 617.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
-- Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.
+- ~~Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.~~ Done in round 1304.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1304 (11 Dec), squinting by day
+The light-eater's eyes cut both ways. Out under the open sky in bright daylight (ground glow 70% or more, not roofed, not on a cesspit layer), a colonist with the light-eater's eyes squints (new hediff OS_PitSquinting: sight -25%, a few seconds at a time and renewed while they stay in the sun; -3, "the sun is too much"), so they work slower up there; back down in the cesspit they are at home in the dark (+3, new ThoughtWorker_DarkBelow). The check is a new comp on OS_PitLightEaten (HediffComp_Squint, PitGlow.cs).
+Files: Source/PitGlow.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1303 (11 Dec), the salt dream
 Salt-baking a rare visitor: when the fish of a salt-baked pit catch (CompDish.fish) is one of the cesspit's rare visitors, the crust keeps something of it. Whoever eats it carries a salt dream (new hediff OS_PitSaltDreaming with HediffComp_SaltDream, which keeps the creature and its home layer, saved), and the next time they are asleep it goes home and takes them with it: a letter, "A dream of (the layer)", with the layer's own description, and +5 for two days ("dreamt of where it came from"). Then the dream is gone. So a rose window ray baked in its own cathedral's salt sends the diner back to the salt cathedral for a night.

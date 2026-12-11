@@ -201,4 +201,53 @@ namespace OpenSeas
         static void Glow_Post(Thing __0, ref bool __result) { if (__result && SeesInDark(__0 as Pawn)) __result = false; }
         static void Dark_Post(Pawn __0, ref ThoughtState __result) { if (__result.Active && SeesInDark(__0)) __result = ThoughtState.Inactive; }
     }
+
+    // ------------------------------------------------------------------ squinting by day (round 1304)
+    // With the light-eater's eyes, the full surface sun is too much: out under the open sky in bright daylight they
+    // squint (OS_PitSquinting, sight -25% for a few seconds at a time, renewed while they stay in it, -3), and back down
+    // in the cesspit they are glad of the dark (+3, ThoughtWorker_DarkBelow).
+    public class HediffComp_Squint : HediffComp
+    {
+        public const string Squinting = "OS_PitSquinting";
+        public const float Bright = 0.7f;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            Pawn p = Pawn;
+            if (p == null || !p.Spawned || !p.IsHashIntervalTick(250) || !p.Awake()) return;
+            try
+            {
+                Map map = p.Map;
+                if (CesspitLayers.DepthOf(map) >= 1 || p.Position.Roofed(map)) return;
+                if (map.glowGrid.GroundGlowAt(p.Position, false, false) < Bright) return;
+                HediffDef sq = DefDatabase<HediffDef>.GetNamedSilentFail(Squinting);
+                if (sq == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(sq);
+                if (had == null) p.health.AddHediff(sq);
+                else
+                {
+                    HediffComp_Disappears gone = had.TryGetComp<HediffComp_Disappears>();
+                    if (gone != null) gone.ticksToDisappear = 500;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] squinting by day: " + e, 81224520); }
+        }
+    }
+
+    public class HediffCompProperties_Squint : HediffCompProperties
+    {
+        public HediffCompProperties_Squint() { compClass = typeof(HediffComp_Squint); }
+    }
+
+    public class ThoughtWorker_DarkBelow : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.health == null) return ThoughtState.Inactive;
+            HediffDef eyes = DefDatabase<HediffDef>.GetNamedSilentFail(PitGlow.Eaten);
+            if (eyes == null || !p.health.hediffSet.HasHediff(eyes)) return ThoughtState.Inactive;
+            return CesspitLayers.DepthOf(p.Map) >= 1 ? ThoughtState.ActiveDefault : ThoughtState.Inactive;
+        }
+    }
 }
