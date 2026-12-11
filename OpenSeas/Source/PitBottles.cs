@@ -31,6 +31,7 @@ namespace OpenSeas
         public const int Every = 240000;
         public int next = -1;
         public List<int> read = new List<int>();
+        public bool ticketed;                        // a fair ticket for postage instead (round 1397)
         public bool stamped;                         // a stamp on the note: postage paid (round 1368)
         public int replyAt = -1, replies;           // writing back (round 605)
         public bool bound;                          // Letters from the Well, made (round 1296)
@@ -104,6 +105,7 @@ namespace OpenSeas
             if (read == null) read = new List<int>();
             Scribe_Values.Look(ref replyAt, "osBottleReplyAt", -1);
             Scribe_Values.Look(ref stamped, "osBottleStamped", false);
+            Scribe_Values.Look(ref ticketed, "osBottleTicketed", false);
             Scribe_Values.Look(ref replies, "osBottleReplies", 0);
             Scribe_Values.Look(ref writer, "osBottleWriter");
             Scribe_Values.Look(ref replyFor, "osBottleReplyFor");
@@ -340,8 +342,28 @@ namespace OpenSeas
                     }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a stamp on a note: " + e, 81224564); }
-            Messages.Message(usedBy.LabelShort + " has written a note, " + (pb.stamped ? "licked one of the drowned stamps and stuck it in the corner, " : "") + "corked it into the bottle and thrown it into the crystal water. It sank at once, straight down."
-                + (pb.stamped ? " Postage paid: it will go first class." : "")
+            // POSTAGE IN TICKETS (round 1397): no clean stamp, but a drowned fair ticket in the pocket, and that will do:
+            // the post office below takes the fairground's tickets as well. First class all the same; no stamp comes back.
+            pb.ticketed = false;
+            if (!pb.stamped)
+            {
+                try
+                {
+                    ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.TicketDef);
+                    if (td != null && usedBy.inventory != null)
+                        foreach (Thing t in usedBy.inventory.innerContainer)
+                        {
+                            if (t.def != td) continue;
+                            t.SplitOff(1).Destroy(DestroyMode.Vanish);
+                            pb.ticketed = true;
+                            pb.replyAt = Find.TickManager.TicksGame + Rand.Range(10000, 20000);
+                            break;
+                        }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a ticket for postage: " + e, 81237078); }
+            }
+            Messages.Message(usedBy.LabelShort + " has written a note, " + (pb.stamped ? "licked one of the drowned stamps and stuck it in the corner, " : pb.ticketed ? "having no stamp, pinned one of the drowned fair's tickets to it for the postage, " : "") + "corked it into the bottle and thrown it into the crystal water. It sank at once, straight down."
+                + (pb.stamped || pb.ticketed ? " Postage paid: it will go first class." : "")
                 + (now && !was ? " They have written down so often now that somebody below looks out for their hand: they write to the deep." : ""), usedBy, MessageTypeDefOf.NeutralEvent, false);
         }
     }
@@ -367,6 +389,11 @@ namespace OpenSeas
             else { ThingDef c = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCharm"); if (c != null) { gift = ThingMaker.MakeThing(c); what = "a pressure charm, knotted the old way"; } }
             if (gift != null && usedBy.Spawned) GenPlace.TryPlaceThing(gift, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
             string postage = "";
+            if (pb.ticketed)
+            {
+                pb.ticketed = false;
+                postage = "\n\nThe fair ticket it went down with is pinned to the reply, punched through: ADMIT ONE. Somebody down there went to the fair on it.";
+            }
             if (pb.stamped)
             {
                 pb.stamped = false;

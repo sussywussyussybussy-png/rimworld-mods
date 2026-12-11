@@ -1274,3 +1274,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 283: the whole fair again (phase 2)
 - PitFair.Ticket: after PitLog.fairDone, goes go into PitLog.fairAgain (saved); all Goes -> clear, fairRounds++ (saved), PitFair.Again places another minified OS_PitCarouselHorse with a letter (the 4th total mentions a carousel of its own).
 - Files: Source/PitFair.cs, Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 284: postage in tickets (phase 2)
+- PitBottles throw: with no clean stamp, an OS_PitFairTicket in the writer's inventory is used (PitBottles.ticketed, saved): reply in 10000-20000 ticks, a punched-ticket line in the reply letter. ErrorOnce 81237078.
+- Files: Source/PitBottles.cs, Design/Cesspit.md.
