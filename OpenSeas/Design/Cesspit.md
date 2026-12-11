@@ -287,7 +287,7 @@ What it means for the build:
 - Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
 - Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).
 - Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.
-- Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.
+- ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
 - A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
 - Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.
 - Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
@@ -4495,6 +4495,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1121 (11 Dec), the sunsucker's warm belly
 - A sunsucker (the crystal shallows' gold flatfish, the fish item) carried down in hand or in the pack is still warm with the surface's sun: the diver stands water 4° colder (CesspitBody.WetMin; one is enough, more do not add)
 - Their status line on Dive, Surface and Down the hole says "warmed by a sunsucker"; a reason to fish the shallows before a winter dive
+
+### Round 1122 (11 Dec), bell kelp floats
+- A diver carrying ten or more bell kelp (hand and pack together) is held up by the golden floats and uses a tenth less air (CesspitBody.Buoyed, in the air drain and in AirLeft, so the buttons' air left shows it)
+- Their status line says "buoyed by bell kelp"; a reason to harvest the garden and the sunken city before going deeper
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

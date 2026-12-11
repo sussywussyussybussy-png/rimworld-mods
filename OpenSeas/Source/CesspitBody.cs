@@ -206,7 +206,26 @@ namespace OpenSeas
             Defs();
             Hediff h = breathDef == null ? null : p.health.hediffSet.GetFirstHediffOfDef(breathDef);
             float used = h == null ? 0f : h.Severity;
-            return Mathf.RoundToInt((1f - used) * Air(p) / AirUse(depth));
+            return Mathf.RoundToInt((1f - used) * Air(p) / (AirUse(depth) * Buoyed(p)));
+        }
+
+        // BELL KELP FLOATS (round 1122): a diver carrying ten or more bell kelp (in hand and pack together) is held up by
+        // the golden floats, swims with less effort and uses a tenth less air.
+        public const string BellKelp = "OS_PitHarvest_BellKelp";
+        public const int FloatsNeeded = 10;
+        public static float Buoyed(Pawn p) { return CountOf(p, BellKelp) >= FloatsNeeded ? 0.9f : 1f; }
+
+        public static int CountOf(Pawn p, string defName)
+        {
+            if (p == null) return 0;
+            int n = 0;
+            if (p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def.defName == defName) n += p.carryTracker.CarriedThing.stackCount;
+            if (p.inventory != null)
+            {
+                ThingOwner inv = p.inventory.innerContainer;
+                for (int i = 0; i < inv.Count; i++) if (inv[i].def.defName == defName) n += inv[i].stackCount;
+            }
+            return n;
         }
 
         public static string Time(int ticks)
@@ -224,7 +243,8 @@ namespace OpenSeas
             float t = CesspitLayers.Temperature(depth), x = Exposure(p, t);
             return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "")
                 + (x < 0f ? ", chilled by " + t.ToString("0") + "°C water (" + (-x).ToString("0") + "° too cold)" : x > 0f ? ", scalded by " + t.ToString("0") + "°C water (" + x.ToString("0") + "° too hot)" : "")
-                + (CarriesSunsucker(p) ? ", warmed by a sunsucker" : "");
+                + (CarriesSunsucker(p) ? ", warmed by a sunsucker" : "")
+                + (Buoyed(p) < 1f ? ", buoyed by bell kelp" : "");
         }
 
         // Every Step ticks, for everyone of the colony on the layer.
@@ -259,7 +279,7 @@ namespace OpenSeas
                 Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
                 if (b == null) { b = HediffMaker.MakeHediff(breathDef, p); b.Severity = 0.001f; p.health.AddHediff(b); }
                 float before = b.Severity;
-                b.Severity = Mathf.Min(1f, b.Severity + Step * use / Air(p));
+                b.Severity = Mathf.Min(1f, b.Severity + Step * use * Buoyed(p) / Air(p));
                 if (before < 0.6f && b.Severity >= 0.6f && p.IsColonist)
                     Messages.Message(p.LabelShort + " is running short of air (" + Time(AirLeft(p, CesspitDive.Get.depth)) + " left).", p, MessageTypeDefOf.NegativeEvent, false);
                 if (b.Severity >= 1f)

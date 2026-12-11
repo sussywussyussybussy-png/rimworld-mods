@@ -52,3 +52,8 @@ One entry per round: date, what changed, files.
 - Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
 - A diver carrying a sunsucker (hand or pack) stands cesspit water 4° colder; shown on their status line. Compiled clean.
 - Files: Source/CesspitBody.cs (CarriesSunsucker, WetMin, Status), Design/Cesspit.md (round 1121; idea struck).
+
+## 2026-12-11, round 8: bell kelp floats (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- Ten or more bell kelp carried: a tenth less air used on the layers; shown on the status line. Compiled clean.
+- Files: Source/CesspitBody.cs (Buoyed, CountOf; air drain, AirLeft, Status), Design/Cesspit.md (round 1122; idea struck).
