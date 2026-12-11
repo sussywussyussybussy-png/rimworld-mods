@@ -68,7 +68,7 @@ namespace OpenSeas
             {
                 ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCrystalCase");
                 if (d == null || d.building == null) return;
-                List<ThingDef> fish = FishTiers.AllFish;
+                List<ThingDef> fish = LiveFish.AllLive;         // live fish (the user, 11 Dec; round 1267)
                 Narrow(d.building.fixedStorageSettings, fish);
                 Narrow(d.building.defaultStorageSettings, fish);
             }

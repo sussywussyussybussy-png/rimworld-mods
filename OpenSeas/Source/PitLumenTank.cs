@@ -15,6 +15,14 @@ namespace OpenSeas
         public const string Fish = "Fish_Pit_Lumenfish";
         bool had, looked;
 
+        // a lumenfish, live or not (round 1267: the tank holds live ones)
+        static bool Is(ThingDef d)
+        {
+            if (d == null) return false;
+            ThingDef f = LiveFish.IsLive(d) ? LiveFish.FishOf(d) : d;
+            return f != null && f.defName == Fish;
+        }
+
         bool HasFish()
         {
             if (!parent.Spawned) return false;
@@ -22,7 +30,7 @@ namespace OpenSeas
             {
                 List<Thing> here = c.GetThingList(parent.Map);
                 for (int i = 0; i < here.Count; i++)
-                    if (here[i] != null && here[i].def.defName == Fish) return true;
+                    if (here[i] != null && Is(here[i].def)) return true;
             }
             return false;
         }
@@ -45,7 +53,7 @@ namespace OpenSeas
                     for (int i = 0; i < here.Count; i++)
                     {
                         Thing t = here[i];
-                        if (t == null || t.def.defName != Fish) continue;
+                        if (t == null || !Is(t.def)) continue;
                         has = true;
                         CompRottable rot = t.TryGetComp<CompRottable>();
                         if (rot != null && rot.RotProgress > -FishTiers.LiveRot) rot.RotProgress = -FishTiers.LiveRot;

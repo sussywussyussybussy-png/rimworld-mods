@@ -27785,7 +27785,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitCrystalCase</defName>
     <label>crystal-water case</label>
-    <description>A small case of thick glass filled with the pit's own water, which is clearer than any water has a right to be. Fish laid in it seem to forget they have been caught, and take their time about spoiling.</description>
+    <description>A small case of thick glass filled with the pit's own water, which is clearer than any water has a right to be. Fish let into it seem to forget they have been caught, and swim about as if they were still down below.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitCrystalCase</texPath>
@@ -27842,6 +27842,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="OpenSeas.CompProperties_PitCrystalCase" />
     </comps>
+    <!-- it holds live fish (LiveFish.cs; round 1267) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <anyFish>true</anyFish>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 
@@ -27882,19 +27888,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
       <maxItemsInCell>1</maxItemsInCell>
       <fixedStorageSettings>
-        <filter>
-          <thingDefs>
-            <li>Fish_Pit_Lumenfish</li>
-          </thingDefs>
-        </filter>
+        <filter />
       </fixedStorageSettings>
       <defaultStorageSettings>
         <priority>Important</priority>
-        <filter>
-          <thingDefs>
-            <li>Fish_Pit_Lumenfish</li>
-          </thingDefs>
-        </filter>
+        <filter />
       </defaultStorageSettings>
     </building>
     <inspectorTabs>
@@ -27910,6 +27908,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <glowColor>(120,220,255,0)</glowColor>
       </li>
     </comps>
+    <!-- it holds live lumenfish (LiveFish.cs, LiveFishPen.only; round 1267) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <only>Fish_Pit_Lumenfish</only>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 

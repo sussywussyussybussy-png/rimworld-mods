@@ -753,3 +753,7 @@
 ## 2026-12-11, round 153: the wedding sponge (phase 2)
 - A butchered basket shrimp drops OS_PitShrimpSponge half the time. A colonist with a partner has "Give the shrimp sponge": partner +12 mood and +25 opinion, giver +4. CompPitShrimpSponge remembers who gave it to whom.
 - Files: Source/PitShrimpSponge.cs (new), PitKeepsakes.cs, CesspitDive.cs, Defs/Cesspit.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitShrimpSponge.png; Design/Cesspit.md round 1266 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 154: every fish tank holds live fish (user request, phase 2)
+- OS_FishTank, OS_PitCrystalCase and OS_PitLumenTank now take live fish (LiveFishPen; the lumen tank through the new LiveFishPen.only). Their setup filters use LiveFish.AllLive. The lumen tank's glow recognises a live lumenfish. The fish tank's and case's descriptions are now flavour only. The ice box and pickling crock are unchanged (flesh).
+- Files: Source/LiveFish.cs, BarProgress.cs, PitCrystalCase.cs, PitLumenTank.cs, Defs/Cooking.xml, Defs/Cesspit.xml; Design/Cesspit.md round 1267. Compiles clean, XML parses. Not tested in the game.

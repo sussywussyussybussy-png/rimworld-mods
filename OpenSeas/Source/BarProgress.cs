@@ -1540,10 +1540,10 @@ namespace OpenSeas
             {
                 ThingDef tank = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishTank");
                 List<ThingDef> fish = FishTiers.AllFish;
-                if (tank != null && tank.building != null)
+                if (tank != null && tank.building != null)      // the fish tank holds live fish too (the user, 11 Dec; round 1267)
                 {
-                    Narrow(tank.building.fixedStorageSettings, fish);
-                    Narrow(tank.building.defaultStorageSettings, fish);
+                    Fill(tank.building.fixedStorageSettings, LiveFish.AllLive);
+                    Fill(tank.building.defaultStorageSettings, LiveFish.AllLive);
                 }
                 ThingDef show = DefDatabase<ThingDef>.GetNamedSilentFail(BarProgress.ShowTankName);
                 if (show != null && show.building != null)      // the show tank holds live fish (the user, 11 Dec; round 1265)

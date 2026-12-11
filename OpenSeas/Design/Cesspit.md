@@ -4549,6 +4549,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1267 (11 Dec), every fish tank holds live fish (user request)
+"Switch everything that takes just fish items" to live fish, after the show tank (round 1265). These now take live fish only and carry the cage marker (LiveFishPen), so the fish stay alive in them:
+- the fish tank, any fish (BarSetup fills its storage list with every live fish);
+- the crystal-water case, any fish (PitCrystalCaseSetup);
+- the lumenfish tank, live lumenfish only (the new LiveFishPen.only; its XML filter is left empty for LiveFishSetup to fill). Its glow and its hold on rot count a live lumenfish.
+Live fish do not rot, so the tanks' freshness and the case's slower spoiling no longer do anything. The fish tank's and the case's descriptions are now flavour only. The ice box and the pickling crock keep the fish items (sashimi), since they are for flesh.
+Files: Source/LiveFish.cs (only), Source/BarProgress.cs (BarSetup), Source/PitCrystalCase.cs, Source/PitLumenTank.cs, Defs/Cooking.xml (OS_FishTank), Defs/Cesspit.xml (OS_PitCrystalCase, OS_PitLumenTank).
+
 ### Round 1266 (11 Dec), the wedding sponge
 A butchered basket shrimp leaves, half the time, the glass sponge the pair lived in (PitKeepsakes: OS_PitShrimpSponge, a white lattice vase with the two shrimp dried inside; art `shrimpsponge`; beauty 10). Such sponges are given at weddings. A colonist with a lover, fiancé or spouse on the same map has "Give the shrimp sponge" while an ungiven one lies unforbidden there. They fetch it and give it (JobDriver_PitGiveSponge, OS_PitGiveSponge). The partner gets OS_PitSpongeGiven (+12, ten days) and OS_PitSpongeFrom (+25 opinion of the giver, thirty days); the giver gets OS_PitSpongeGave (+4). The sponge is set down by the partner and is labelled as theirs ever after (CompPitShrimpSponge). One gift a sponge.
 Files: Source/PitShrimpSponge.cs (new), Source/PitKeepsakes.cs, Source/CesspitDive.cs (the button), Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitShrimpSponge.png.
