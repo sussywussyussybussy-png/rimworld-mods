@@ -109,7 +109,7 @@
       <driftHigh>OS_PitSilt</driftHigh>
       <driftLow>OS_PitShingle</driftLow>
       <rock>Marble</rock>
-      <spireRock>Marble</spireRock>
+      <spireRock>OS_PitGlassSpire</spireRock>
       <spires>45</spires>
       <boulders>3</boulders>
     </genStep>
@@ -25743,5 +25743,470 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <reportString>opening a giant clam.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- waking in the amber (round 1168, PitAmberWake.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AmberWake</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw something wake in the amber</label>
+        <description>The stone cracked beside me and the thing inside it swam out. It had been in there since before anyone. It looked at me, I think, and then it went off into the trench as if it had somewhere to be.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a lit window in the sunken city, left by the lamplighter octopus (round 1169, PitLamplighter.cs) -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitCityLamp</defName>
+    <label>a lit window</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.6</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- company in the pressing dark (round 1170, PitDarkCompany.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AloneInDark</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>alone in the pressing dark</label>
+        <description>Nobody near me, and the water pushing on my chest, and the rock leaning in. I kept thinking I could hear someone breathing who was not me.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HandInDark</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hand on my shoulder in the dark</label>
+        <description>Down in the pressing dark there was someone right beside me the whole time. I could feel them there even when I could not see them.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the glass forest's spires as real glass, mined for pit glass (round 1171) -->
+  <ThingDef ParentName="RockBase">
+    <defName>OS_PitGlassSpire</defName>
+    <label>glass spire</label>
+    <description>A spire of pale, cloudy glass grown up out of the glass forest's floor, cold to the touch, with the light caught in it in pieces.</description>
+    <graphicData>
+      <color>(172,222,232)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>OS_PitGlass</mineableThing>
+      <mineableYield>12</mineableYield>
+      <mineableDropChance>1</mineableDropChance>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGlass</defName>
+    <label>pit glass</label>
+    <description>Shards of pale glass broken from the spires of the glass forest, far down the cesspit. It is clearer than any glass made above, and it never quite warms up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 1172: a use for pit glass, the glass-faced pit helmet -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitGlassHelmet</defName>
+    <label>glass-faced pit helmet</label>
+    <description>A pit helmet with its little porthole cut out and a wide faceplate of pit glass bolted in its place, glass from the cesspit's own spires. It takes the water's weight better than anything made above, and the diver inside can see the whole of the dark at once.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitGlassHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>8000</WorkToMake>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>2.5</Mass>
+      <Flammability>0</Flammability>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <OS_PitGlass>20</OS_PitGlass>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>1.5</pressure>
+        <air>2500</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- sea fire in the shallows (round 1175, PitSeaFire.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaFire</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the sea lit up under my feet</label>
+        <description>I walked out into the crystal water in the dark and every step lit it up blue, little sparks swirling round my ankles. I walked up and down for a while just to watch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- meeting the rare visitors (round 1178, PitRareMeet.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DugongFlower</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>picked a flower off a dugong</label>
+        <description>A sea cow with a garden on its back came grazing past, and let me pick one of its flowers. It did not even look up.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MantaLoop</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the golden manta looped over me</label>
+        <description>The golden manta came over the reef and turned a whole slow loop around me, gold all over, close enough to touch. I will remember that all my life.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ManulGlare</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>glared at by a snowball</label>
+        <description>There was a snowball on a ledge in the ice grotto, and it opened its eyes and hissed at me. It was a cat, round as a cushion and cross as anything. I could not stop laughing.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- meeting the rare visitors, the other nine (round 1179, PitRareMeet.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PhantomPassed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the phantom jelly passed over</label>
+        <description>Something as big as a cart came over me in the pressing dark, dark red, with curtains for arms, and went on past without a sound. It never knew I was there.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HellbenderSoak</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>met the brimstone hellbender</label>
+        <description>A giant salamander was lying in the hottest spring with only its nose out, perfectly happy. It smelled like the end of the world. I have never seen anything so content.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_AukBlinked</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a great auk blinked at me</label>
+        <description>A bird that died out a long time ago came up out of the brine lake beside me, salted white, and blinked at me as if it did not know what year it was. Neither did I, for a moment.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SpongeEyes</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sponge looked back</label>
+        <description>I put my hand out to one of the sponges and it looked at me, with eyes on stalks. It was a crab in a sponge. My heart has not quite settled since.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ArgonautPassed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>let past by the kraken's garden</label>
+        <description>A little octopus in a paper shell went by, and the great tentacles curled away to let her pass, and let me pass too. For a moment I was one of theirs.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_NamelessColours</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw colours with no names</label>
+        <description>A kingfisher made of split light dropped past me in the prism caves, and afterwards I saw colours there are no words for. I keep trying to describe them.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WhichEnd</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>which end was its head?</label>
+        <description>Something walked across the fossil bed on fourteen legs with spines all down its back. I watched it all the way past and I still could not tell which end was its head.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MoonHare</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the moon hare grazed by my boots</label>
+        <description>A soft grey thing with ears like a hare came hopping over the craters and grazed the dust round my boots, slowly, and went on. It was the most peaceful thing I have ever seen.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TitanOver</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fish older than trees swam over me</label>
+        <description>A fish cased in bone, older than trees, came down the trench with its mouth hanging open and swam right over my head. There were no teeth in it. I was not afraid at all.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- meeting the rare visitors, five more (round 1180, PitRareMeet.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GlassStag</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bowed to the glass stag</label>
+        <description>A pale crab with antlers of glass walked through the forest, and the spires rang where it brushed them, and every crab bowed. I bowed too. It seemed only right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Hummingfish</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the hummingfish</label>
+        <description>Everyone says you only ever see where the hummingfish just was. I saw it, sipping from a glass flower, green as an emerald, for a whole second.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KettleMother</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the kettle octopus and her eggs</label>
+        <description>She sits over her eggs in water hot enough to cook her, never eating, for years. She looked at me and did not move. I think about her a lot.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Thunderbird</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the thunderbird flew over</label>
+        <description>A bird as wide as a boat went over me in the drowned sky with lightning down its wings, and every beat of them was thunder. I felt it in my teeth.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RotiferThaw</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched something wake after a thousand years</label>
+        <description>A soft blue thing came out of the ice, and the little wheels on its head started turning again, after thousands of years. It just went on with its day.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- taken into the tar (round 1182, PitTarCroc.cs): lying downed in tar; it only grows while they lie there -->
+  <HediffDef>
+    <defName>OS_PitTarSinking</defName>
+    <label>sinking in tar</label>
+    <description>Lying in the black tar of the cesspit's tar pits, too hurt to get up, and going down into it a little at a time. Somebody has to pull them out.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.35, 0.2)</defaultLabelColor>
+    <lethalSeverity>1</lethalSeverity>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <label>to the waist</label>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>to the chest</label>
+        <capMods>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>to the chin</label>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.6</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- the sunken shrine landmark (round 1184, PitLandmarks.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Shrine</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood at the sunken shrine</label>
+        <description>A stone diver on old tiles, and coins and pearls at its feet that nobody has taken. I left them where they were. Somebody down there was hoping for the same thing I was.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the shell midden landmark (round 1185, PitLandmarks.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShellHeap</defName>
+    <label>shell heap</label>
+    <description>A low heap of old shells, cockles and whelks and clam halves, cracked open and thrown down by something that ate here for longer than anyone has been diving.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShellHeap</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
 
 </Defs>

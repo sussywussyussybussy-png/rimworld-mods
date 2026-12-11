@@ -74,6 +74,8 @@ namespace OpenSeas
             { "Fish_Pit_Constellation", Shed },              // a basket star that lets go an arm
             // the salt cathedral (redesign round 3); the saltfin was already its own fish
             { "Fish_Pit_HaliteCrab", Shy },                  // a salt-crusted horseshoe crab
+            { "Fish_Pit_Saltfin", Alarm },                   // round 1180: the little congregation at a pillar scatters as one
+            { "Fish_Pit_SeaAngel", Dazzle },                 // round 1180: its orange heart flares like a struck spark
             { "Fish_Pit_SaltSunfish", Ink },                 // a cow-sized sea hare
             { "Fish_Pit_PillarEel", Brood },                 // a seahorse father
             { "Fish_Pit_BrineShark", Spines },               // a salt-toothed sawfish, its skin rough as a salt block

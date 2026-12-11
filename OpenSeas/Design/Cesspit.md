@@ -240,7 +240,7 @@ What it means for the build:
 - A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - A lost diver's gear, found on a deeper layer, from someone who never came up.
-- A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.
+- ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
 - The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
@@ -252,24 +252,24 @@ What it means for the build:
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
 - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
-- Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
-- Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
+- ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
+- ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
 - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
-- Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
+- ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
-- Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
+- ~~Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.~~ Done in round 537 (PitLandmarks' air pocket).
 - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
 - ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118; the chamber in round 1119.
-- Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
+- ~~Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).~~ Dropped (round 1176 check): the bubble carp lives in the crystal shallows, where nobody needs air; its bubble got a use in round 1154 instead.
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
-- Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
+- Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
 - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
-- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.
+- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
 - Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
 - Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
@@ -279,12 +279,12 @@ What it means for the build:
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
 - Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
-- Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.
+- ~~Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.~~ Done in spirit by redesign 56 (the inkwing's Ink way: a cloud in the attacker's face, and it is gone).
 - ~~Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).~~ Done in round 1128 (an extra twinfish, not a dish).
 - ~~The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.~~ Done in round 1127.
 - ~~Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.~~ Done in round 1126.
 - ~~A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).~~ Done in round 1130.
-- Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
+- ~~Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.~~ Done: OS_PitPlant_DeepLantern has had a teal CompGlower (radius 4).
 - ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
 - ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
@@ -294,10 +294,10 @@ What it means for the build:
 - The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
 - A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
-- A bestiary page listing each biome seen, its season and the creatures met by day and by night.
+- ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
 - Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
-- The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.
+- ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
 - A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
@@ -305,14 +305,14 @@ What it means for the build:
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
-- A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.
+- ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
-- The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.
+- ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
-- More landmarks: a sunken shrine (a mood for divers who visit it), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
-- A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.
+- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
+- ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
 - A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
@@ -386,7 +386,7 @@ What it means for the build:
 - Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
 - Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
 - A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.
-- Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.
+- ~~Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.~~ Done in round 1174.
 - The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
@@ -449,7 +449,7 @@ What it means for the build:
 - Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
-- Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.
+- ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
 - The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
 - Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
@@ -4547,6 +4547,103 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1185 (11 Dec), the shell midden
+A sixth landmark kind in PitLandmarks (weight 2, any layer): 4 to 7 shell heaps (new OS_PitFeature_ShellHeap,
+pass-through, art ShellHeap A to C from CesspitArt.shellheap: cockles, whelks and clam halves on a low mound), 1 to 3
+giant clams still shut among them (opened with the clam gizmo, round 1167), two or three piles of tide shells, and
+3 times in 10 a pearl. Message: "a shell midden. Something has eaten here for a very long time."
+Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/Features/ShellHeap/.
+
+### Round 1184 (11 Dec), the sunken shrine
+A fifth landmark kind in PitLandmarks (weight 1.5, any layer): a stone diver (OS_PitFeature_Statue) on a ring of
+OS_PitRuinTile, a drowned column at each corner (one may have fallen), and an offering at its feet (pearls, gold or
+silver). Found like the others, within ten cells. Once found, a colonist who comes within three cells gets
+OS_PitThought_Shrine (+4, a day), once a visit each, with a soft glow over the statue.
+Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1183 (11 Dec), the wrecks' logbooks
+- One find in six from the ship graveyard's wrecks (round 1166), while any are left, is a logbook instead of salvage: a letter with two pages from a boat that went down the cesspit, seven boats in all, always in the same order (PitLog.wreckLogs, saved). The Margery lowered down the well on ropes; the Patience finding them all empty, and a hole in the floor as if it were made; the Sister Ann and the bell they did not have; the Goodwife's book with their own boat in its pictures; the Long Hope's line pulled three times like a bell-pull; the Wren, who think they are the fish now; and one with no name: "We looked back."
+- PitGraveyard.cs (Logs, Logbook), PitLog.cs (wreckLogs)
+
+### Round 1182 (11 Dec), taken into the tar
+- The tar crocodile beside a colonist it has downed drags them into the nearest tar within four cells, once per crocodile a visit, with a message ("somebody has to go in and pull them out")
+- A colonist lying downed in tar is sinking (OS_PitTarSinking: to the waist, to the chest, to the chin; breathing goes, and it kills in about four hours). Carried out, standing again, or out of the tar, it is gone at once
+- PitTarCroc.cs, from PitHunt's 250-tick list; HediffDef OS_PitTarSinking; ErrorOnce 81224429
+
+### Round 1181 (11 Dec), dusk and dawn below
+- The first time ever a party is down on a layer when the night life comes up (the two hours after 20:00), a letter, "Night comes down", says what is happening, naming the place: the day's creatures slipping away, others coming up, and some of the night's life hunts. The first time they are down at dawn, "Morning comes down". Once a game each (PitLog.duskTold, dawnTold, saved)
+- Also checked: every one of the 656 roster creatures has its item icon and all three animal views
+- PitDuskDawn.cs, from PitHunt's 250-tick list; ErrorOnce 81224428
+
+### Round 1180 (11 Dec), the last idle creatures
+- A second sweep of every roster creature against the code found seven more with nothing of their own. Five rare visitors join the meetings table, each with its thought: the glass stag walks past and the crabs bow, and so does the diver (+3); the hummingfish is seen where it is for once (+3); the kettle octopus over her eggs in the hottest crack (+2); the thunderbird goes over the drowned sky, its wingbeats the thunder (+5); the brinicle rotifer thaws and its crowns start to spin (+3)
+- Two day creatures get ways (PitWays): the saltfin's congregation scatters as one (Alarm); the sea angel's orange heart flares (Dazzle)
+- Every creature on every roster now has a way, a hunt, a meeting or a script of its own
+- PitRareMeet.cs, PitWays.cs; five thoughts
+
+### Round 1179 (11 Dec), meeting the rare visitors, the other nine
+- The table of meetings (PitRareMeet) is complete: every rare visitor that had nothing to do now has its moment with the first diver to come within reach on a visit, each with its own thought:
+- the phantom jelly drifts over without noticing (+3); the brimstone hellbender soaks, content, in the hottest spring (+2); the great auk of the brine lake blinks as if to ask what year it is (+3); the sponge hermit's eyes come up out of the sponge a diver reaches for (+2); the paper argonaut is let past by the kraken's garden, and the diver with her (+4); the prism kingfisher drops past and leaves colours with no names (+4); hallucigenia walks past and nobody can tell which end is its head (+2); the moon hare grazes the dust round a diver's boots (+3); the titanichthys swims over, toothless jaw open (+4)
+- PitRareMeet.cs (nine more rows); nine thoughts in Cesspit.xml
+
+### Round 1178 (11 Dec), meeting the rare visitors, layer 1
+- Twelve rare visitors had nothing to do but be there (checked against the code: the bloomback dugong, golden manta, snowball sunfish, phantom jelly, brimstone hellbender, pickled plesiosaur, sponge hermit, paper argonaut, prism cuttle, hallucigenia, moon hare, titanichthys). A table of meetings now gives each a moment, the first time a diver comes within reach on a visit: a mote, a message and a thought of its own. Layer 1's three first:
+- The bloomback dugong lets the diver pick a flower off its back ("picked a flower off a dugong", +4 for two days)
+- The golden manta turns a slow loop over the diver while the reef watches ("the golden manta looped over me", +5 for three days)
+- The snowball sunfish, a frosted manul, glares down from a ledge and hisses ("glared at by a snowball", +2 for a day)
+- Also checked: things left behind on a layer already go to the lost property office (PitLost.Left, round 639), so that old idea is struck
+- PitRareMeet.cs, from PitHunt's 250-tick list; three thoughts; ErrorOnce 81224427
+
+### Round 1177 (11 Dec), silt clouds
+- The soft floors (pit silt, dark silt) are fine as flour: anyone on them who is fighting hand to hand, has just been hurt, or is fleeing kicks up a cloud that hangs and blocks sight for a few seconds (a little of the game's own blinding smoke), "*silt*" over the first of a look; at most a dozen clouds a look
+- Fights on the garden's silt and the deeper dark silt go murky, for both sides; the rock and sand floors stay clear
+- PitSiltCloud.cs, from PitHunt's 250-tick list; ErrorOnce 81224426
+
+### Round 1176 (11 Dec), the backlog checked against the code
+- Before building more from the old idea lists, each open line was checked against the source; six were already done or no longer fit and are struck with a note saying where: the catch log and the bestiary page (the pit log), air pockets (PitLandmarks), the deep lantern's light (its glower), the inkwing's ink (its Ink way), and the bubble carp's breath (dropped: it lives where nobody needs air)
+- No code changed; the art check of every OpenSeas texture path in the defs found nothing missing (the "missing" ones live in Source/staged/files/Textures and are placed by install.ps1)
+
+### Round 1175 (11 Dec), sea fire in the shallows
+- The surface's own small life: two nights in three the crystal water is full of the tiny things that light up when stirred. A colonist moving through it at night leaves blue light round their feet, and the first time each night has "the sea lit up under my feet" (+2 for a day); the first of a night gets a message
+- PitSeaFire.cs, from PitHunt's 250-tick list (the surface too); thought OS_PitThought_SeaFire; ErrorOnce 81224425
+
+### Round 1174 (11 Dec), the weed sprites go up
+- At dusk on the drowned garden (the two hours after 20:00, when the day's life gives way to the night's) the weed sprites do not slip away out of sight like the rest: the whole flock swims to the hole together, flickering green, and goes up it with a puff of bubbles. A message the first evening a colonist is there to see it
+- They go to the open cell beside the hole nearest each (the hole is solid)
+- PitSpriteRise.cs, from PitHunt's 250-tick list; ErrorOnce 81224424
+
+### Round 1173 (11 Dec), the vents breathe
+- The vent crust shimmers: every look, a few crust cells near each diver throw a heat glow
+- About once an hour the vents breathe out together: every diver standing on vent crust hears "*hiss*" and is scalded a little (burn 3) unless their gear cools them, so it pays to step off the crust
+- Gold in the crust: a diver on vent crust may scrape out a few flecks of gold (2 to 5, "*scrape*", a message), laid down by the water as real vents lay down metal; at most three a visit. A reason to stand on the crust anyway
+- PitVents.cs, from PitHunt's 250-tick list; ErrorOnce 81224423
+
+### Round 1172 (11 Dec), the glass-faced pit helmet
+- A use for pit glass: the glass-faced pit helmet (OS_PitGlassHelmet), the pit helmet with its porthole cut out and a wide faceplate of pit glass bolted in. Pressure +1.5 (the pit helmet's is +1), the same air; 40 steel, 20 pit glass and a component at a machining table, Crafting 5, Machining
+- New icon (pitglasshelmet() in CesspitArt.py: brass, a pale cyan faceplate ringed with bolts); worn, it uses the game's advanced helmet like the pit helmet
+- Defs and art only
+
+### Round 1171 (11 Dec), the glass forest's spires are glass
+- The glass forest's 45 spires were marble; now they are real glass: OS_PitGlassSpire, a natural rock on the game's rock atlas tinted pale cyan (no new wall art), which never scatters on ordinary maps
+- Mined, a spire gives pit glass (OS_PitGlass, new art PitGlass.png: three pale cyan shards; 12 a spire, 4 silver each): a reason to bring a miner to the glass forest. A use for it (pit suits, the gear bench) is left for later
+- Defs only and art: Cesspit.xml (the spire, the item, the genstep's spireRock), pitglass() in CesspitArt.py
+
+### Round 1170 (11 Dec), company in the pressing dark
+- Down in the pressing dark nobody wants to be on their own: an awake diver with no other colonist within six cells is "alone in the pressing dark" (-3); one with another within three has "a hand on my shoulder in the dark" (+1). Both renew while they hold and fade a tenth of a day after
+- A reason to dive the pressing dark in pairs
+- PitDarkCompany.cs, from PitHunt's 250-tick list; thoughts OS_PitThought_AloneInDark, OS_PitThought_HandInDark; ErrorOnce 81224422
+
+### Round 1169 (11 Dec), the lamplighter's round
+- At night in the sunken city the lamplighter octopus leaves its lamps lit behind it: beside a standing wall it may light a window there ("*lit*"), a warm glow that stays (OS_PitCityLamp), no two within four cells, at most fourteen on the layer; the first of a visit gets a message
+- At dawn every window goes dark again
+- PitLamplighter.cs, from PitHunt's 250-tick list; ErrorOnce 81224421
+
+### Round 1168 (11 Dec), waking in the amber
+- Once a visit to the amber trench, a diver standing within two cells of an amber stone may see it crack ("*crack*", an amber dust puff): what was caught in it swims out alive beside it, an amber ammonite, an orthocone or an anomalocaris (the gentler old things, never the trench's hunters), "as if it had only closed its eyes"
+- The diver who saw it has "saw something wake in the amber" (+3 for two days)
+- PitAmberWake.cs, from PitHunt's 250-tick list; thought OS_PitThought_AmberWake; ErrorOnce 81224420
 
 ### Round 1167 (11 Dec), opening the giant clams
 - Each giant clam on the pearl beds has an "Open the clam" gizmo until it is opened: the nearest colonist on the layer who can reach it goes and works it open with a knife (OS_PitOpenClam, about five seconds, a progress bar)

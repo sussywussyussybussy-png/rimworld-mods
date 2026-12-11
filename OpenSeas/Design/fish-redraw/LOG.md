@@ -303,3 +303,79 @@
 ## 2026-12-11, round 53: opening the giant clams (phase 2)
 - OS_PitFeature_Clam gets CompPitClam: an "Open the clam" gizmo sends the nearest colonist who can reach it (job OS_PitOpenClam, 300 ticks); 30% a sea pearl (15% of those two), 1 in 12 it snaps (4 blunt), else empty; once per clam
 - Files: Source/PitClams.cs (new), Source/staged/files/Defs/Cesspit.xml (clam comp, JobDef OS_PitOpenClam), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 54: waking in the amber (phase 2)
+- On the Amber biome, once a visit, an OS_PitFeature_AmberStone within 2 cells of a diver may crack (1 in 30 a look) and an amber ammonite, orthocone or anomalocaris swims out beside it; message, amber dust, thought OS_PitThought_AmberWake (+3)
+- Files: Source/PitAmberWake.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224420), Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md
+
+## 2026-12-11, round 55: the lamplighter's round (phase 2)
+- On the City biome at night a lamplighter octopus beside a built wall may light a window (OS_PitCityLamp, warm glower, 4 cells apart, max 14); first of a visit messages; all go dark at dawn
+- Files: Source/PitLamplighter.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224421), Source/staged/files/Defs/Cesspit.xml (OS_PitCityLamp), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 56: company in the pressing dark (phase 2)
+- On the Dark biome an awake diver with no colonist within 6 cells is "alone in the pressing dark" (-3); with one within 3, "a hand on my shoulder in the dark" (+1); renewed, 0.1 days
+- Files: Source/PitDarkCompany.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224422), Source/staged/files/Defs/Cesspit.xml (two thoughts), Design/Cesspit.md
+
+## 2026-12-11, round 57: the glass forest's spires are glass (phase 2)
+- Glass forest spires now OS_PitGlassSpire (RockBase, tinted pale cyan, resource rock, scatter 0) instead of Marble; mined they give OS_PitGlass (12 each), a new resource with new art
+- Not testable here: relies on Core's abstract RockBase; if it were missing the genstep falls back to Limestone (CesspitDive R()) but a def error would show
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitglass), Textures/OpenSeas/Cesspit/PitGlass.png, Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 58: the glass-faced pit helmet (phase 2)
+- New apparel OS_PitGlassHelmet (copy of OS_PitHelmet): pit-glass faceplate, PitGear pressure 1.5, cost Steel 40 + OS_PitGlass 20 + 1 component, machining table; new icon Gear/OS_PitGlassHelmet.png, checked by eye
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitglasshelmet), Textures/OpenSeas/Cesspit/Gear/OS_PitGlassHelmet.png, Design/Cesspit.md
+
+## 2026-12-11, round 59: the vents breathe (phase 2)
+- On the Vents biome: heat glows on OS_PitVentCrust near divers; ~hourly breath scalds divers on crust (Burn 3, unless PitGear cool); 1 in 40 a look a diver on crust scrapes 2-5 gold, max 3 a visit
+- Files: Source/PitVents.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224423), Design/Cesspit.md
+
+## 2026-12-11, round 60: the weed sprites go up (phase 2)
+- On the Garden biome at dusk (ChangingNow and NightNow) every wild weed sprite goes (Goto, jog) to the open cell beside the hole nearest it and vanishes there with an air puff; green flickers on the way; message once a visit
+- Files: Source/PitSpriteRise.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224424), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 61: sea fire in the shallows (phase 2, surface)
+- On the cesspit surface, two nights in three, colonists moving through crystal water throw a blue glow at their feet; first time a night each gets OS_PitThought_SeaFire (+2); message once a night
+- Also struck the stale "throwing a wish" idea in Design/Cesspit.md (already done in round 619)
+- Files: Source/PitSeaFire.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224425), Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md
+
+## 2026-12-11, round 62: the backlog checked against the code (phase 2, polish)
+- Checked every OpenSeas texPath / worn / icon path in the shipped defs: none missing (16 apparent misses are in Source/staged/files/Textures, placed on install)
+- Checked the open idea lines in Design/Cesspit.md against the source and struck six that were done or no longer fit (catch log, bestiary page, air pockets, deep lantern light, inkwing ink, bubble carp breath), each with a note
+- Files: Design/Cesspit.md
+
+## 2026-12-11, round 63: silt clouds (phase 2)
+- On any layer, a pawn on OS_PitSilt / OS_PitDarkSilt in melee, fleeing, or hurt in the last 250 ticks adds BlindSmoke (60) at its cell; max 12 a look; "*silt*" mote
+- Files: Source/PitSiltCloud.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224426), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 64: meeting the rare visitors, layer 1 (phase 2)
+- Found 12 rare visitors with no behaviour anywhere in the code; new table-driven PitRareMeet: first diver within reach once a visit gets a mote, message and own thought. Done: bloomback dugong (flower, +4), golden manta (loop, +5), snowball sunfish/manul (hiss, +2). Nine left for later rounds
+- Struck the "left behind washes up" idea (PitLost.Left already does it)
+- Files: Source/PitRareMeet.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224427), Source/staged/files/Defs/Cesspit.xml (3 thoughts), Design/Cesspit.md
+
+## 2026-12-11, round 65: meeting the rare visitors, the other nine (phase 2)
+- PitRareMeet table gets the remaining nine idle rare visitors (phantom jelly, brimstone hellbender, pickled plesiosaur/great auk, sponge hermit, paper argonaut, prism cuttle/kingfisher, hallucigenia, moon hare, titanichthys), each with mote, message and own thought (+2 to +4)
+- Files: Source/PitRareMeet.cs, Source/staged/files/Defs/Cesspit.xml (9 thoughts), Design/Cesspit.md
+
+## 2026-12-11, round 66: the last idle creatures (phase 2)
+- Swept every roster creature against the code again: 5 more idle rare visitors added to PitRareMeet (glass stag, hummingfish, kettle octopus, thunderbird, brinicle rotifer; 5 thoughts) and 2 day creatures given PitWays (saltfin Alarm, sea angel Dazzle)
+- Files: Source/PitRareMeet.cs, Source/PitWays.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 67: dusk and dawn below (phase 2)
+- First dusk and first dawn changeover with a party on a layer each send a letter once a game (PitLog.duskTold/dawnTold, saved); checked all 656 roster creatures have icon + three animal views
+- Files: Source/PitDuskDawn.cs (new), Source/PitLog.cs (two saved bools), Source/PitHunt.cs (hook, ErrorOnce 81224428), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 68: taken into the tar (phase 2)
+- Tar crocodile drags an adjacent downed colonist into the nearest OS_PitTar cell (once per croc); a downed colonist in tar gains OS_PitTarSinking (+0.025 a look, lethal at 1), removed when no longer downed in tar
+- Files: Source/PitTarCroc.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224429), Source/staged/files/Defs/Cesspit.xml (hediff), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 69: the wrecks' logbooks (phase 2)
+- PitGraveyard salvage: 1 in 6 finds (while any left) is a logbook letter, 7 boats in order, saved in PitLog.wreckLogs
+- Files: Source/PitGraveyard.cs, Source/PitLog.cs, Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 70: the sunken shrine (phase 2)
+- New landmark kind "shrine": statue on ruin tiles, four columns, an offering; standing by it gives OS_PitThought_Shrine (+4), once a visit each
+- Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md (round entry, idea partly struck)
+
+## 2026-12-11, round 71: the shell midden (phase 2)
+- New landmark kind "midden": shell heaps (new feature OS_PitFeature_ShellHeap with art), shut clams to open, tide shells, sometimes a pearl
+- Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (shellheap), Textures/OpenSeas/Cesspit/Features/ShellHeap/ShellHeapA-C.png, Design/Cesspit.md

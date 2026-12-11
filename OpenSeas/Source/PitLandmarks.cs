@@ -8,6 +8,11 @@
 //  - A NEST: a clutch of pit eggs (an ingredient) and the biome's own creatures guarding it; come within five cells
 //    and the guards turn.
 //  - A LAIR: a ring of rock round a floor of bones, with something big and rare in it, and what it has collected.
+//  - A SUNKEN SHRINE (round 1184): a statue of a diver on a floor of old tiles, four columns round it, and an
+//    offering at its feet. A colonist who comes within a few cells of it once it is found feels better for it, once a
+//    visit each.
+//  - A SHELL MIDDEN (round 1185): low heaps of old shells where something ate for years, a few giant clams still
+//    shut among them (to be opened: PitClams), tide shells to pick up and now and then a pearl.
 // Each is found when a colonist first comes within ten cells of it: a message says what it is. Layers are not kept,
 // so neither are their landmarks once the party has gone deeper or up.
 //
@@ -27,6 +32,7 @@ namespace OpenSeas
         List<string> kinds = new List<string>();
         List<IntVec3> cells = new List<IntVec3>();
         List<int> state = new List<int>();          // 0 not found, 1 found, 2 (a nest) its guards have turned
+        HashSet<int> knelt = new HashSet<int>();    // who has stood at the shrine this visit (not saved: a visit's worth)
 
         public PitLandmarks(Map map) : base(map) { }
 
@@ -70,6 +76,12 @@ namespace OpenSeas
                         state[i] = 1;
                         Messages.Message(d.LabelShort + " has found " + Words(kinds[i]), new LookTargets(cells[i], map), MessageTypeDefOf.PositiveEvent, false);
                     }
+                    if (kinds[i] == "shrine" && state[i] == 1 && d.Position.InHorDistOf(cells[i], 3f) && !knelt.Contains(d.thingIDNumber))
+                    {
+                        knelt.Add(d.thingIDNumber);
+                        PitThoughts.Give(d, "OS_PitThought_Shrine");
+                        FleckMaker.ThrowLightningGlow(cells[i].ToVector3Shifted(), map, 0.8f);
+                    }
                     if (kinds[i] == "nest" && state[i] == 1 && d.Position.InHorDistOf(cells[i], 5f))
                     {
                         state[i] = 2;
@@ -88,6 +100,8 @@ namespace OpenSeas
                 case "air": return "an air pocket: a diver standing in it can breathe.";
                 case "nest": return "a nest of eggs. Whatever laid them is close.";
                 case "lair": return "a lair. Something big lives in it.";
+                case "midden": return "a shell midden. Something has eaten here for a very long time.";
+                case "shrine": return "a sunken shrine. Someone left offerings at the statue's feet.";
             }
             return "something.";
         }
@@ -113,13 +127,13 @@ namespace OpenSeas
             PitLandmarks here = map.GetComponent<PitLandmarks>();
             if (here == null) return;
             int n = 1 + (Rand.Chance(0.4f) ? 1 : 0) + (depth >= 5 && Rand.Chance(0.3f) ? 1 : 0);
-            var pool = new List<string> { "wreck", "air", "nest", "lair" };
+            var pool = new List<string> { "wreck", "air", "nest", "lair", "shrine", "midden" };
             var placed = new List<IntVec3>();
             for (int k = 0; k < n && pool.Count > 0; k++)
             {
                 string kind = pool.RandomElementByWeight(delegate(string s)
                 {
-                    return s == "wreck" ? 3f : s == "air" ? 2f + depth * 0.5f : s == "nest" ? 2f : depth >= 2 ? 2f : 0.5f;
+                    return s == "wreck" ? 3f : s == "air" ? 2f + depth * 0.5f : s == "nest" ? 2f : s == "shrine" ? 1.5f : s == "midden" ? 2f : depth >= 2 ? 2f : 0.5f;
                 });
                 pool.Remove(kind);
                 IntVec3 at;
@@ -130,6 +144,8 @@ namespace OpenSeas
                     if (kind == "wreck") Wreck(map, at);
                     else if (kind == "air") Air(map, at);
                     else if (kind == "nest") Nest(map, at, depth);
+                    else if (kind == "shrine") Shrine(map, at);
+                    else if (kind == "midden") Midden(map, at);
                     else Lair(map, at, depth, rock);
                     here.Add(kind, at);
                 }
@@ -254,6 +270,52 @@ namespace OpenSeas
             Drop(map, "Gold", 15, 40, at, 3f);
             Drop(map, "Silver", 40, 160, at, 3f);
             if (Rand.Chance(0.3f)) Drop(map, "OS_PitCharm", 1, 1, at, 3f);
+        }
+
+        // a statue on old tiles, a column at each corner, an offering at its feet (round 1184)
+        static void Shrine(Map map, IntVec3 at)
+        {
+            TerrainDef tiles = Floor("OS_PitRuinTile");
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 4.2f, true))
+            {
+                if (!c.InBounds(map)) continue;
+                Clear(map, c);
+                if (tiles != null && c.InHorDistOf(at, 3.7f) && Rand.Chance(0.9f)) map.terrainGrid.SetTerrain(c, tiles);
+            }
+            ThingDef statue = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Statue");
+            ThingDef column = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Column");
+            if (statue != null) GenSpawn.Spawn(statue, at, map);
+            if (column != null)
+            {
+                IntVec3[] corners = { new IntVec3(3, 0, 3), new IntVec3(-3, 0, 3), new IntVec3(3, 0, -3), new IntVec3(-3, 0, -3) };
+                for (int i = 0; i < corners.Length; i++)
+                {
+                    IntVec3 c = at + corners[i];
+                    if (c.InBounds(map) && Rand.Chance(0.8f)) GenSpawn.Spawn(column, c, map);      // one may have fallen
+                }
+            }
+            if (Rand.Chance(0.4f)) Drop(map, "OS_SeaPearl", 1, 2, at, 1.5f);
+            else if (Rand.Chance(0.5f)) Drop(map, "Gold", 3, 8, at, 1.5f);
+            else Drop(map, "Silver", 25, 70, at, 1.5f);
+        }
+
+        // heaps of old shells, a few clams still shut among them, loose tide shells, now and then a pearl (round 1185)
+        static void Midden(Map map, IntVec3 at)
+        {
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 4.5f, true)) if (c.InBounds(map)) Clear(map, c);
+            ThingDef heap = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_ShellHeap");
+            ThingDef clam = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Clam");
+            int heaps = Rand.RangeInclusive(4, 7), clams = Rand.RangeInclusive(1, 3);
+            for (int i = 0; i < heaps + clams; i++)
+            {
+                ThingDef d = i < heaps ? heap : clam;
+                if (d == null) continue;
+                IntVec3 c = at + GenRadial.RadialPattern[Rand.Range(0, GenRadial.NumCellsInRadius(3.9f))];
+                if (c.InBounds(map) && c.GetEdifice(map) == null && c.Standable(map)) GenSpawn.Spawn(d, c, map);
+            }
+            int piles = Rand.RangeInclusive(2, 3);
+            for (int i = 0; i < piles; i++) Drop(map, "OS_TideShell", 8, 25, at, 3.5f);
+            if (Rand.Chance(0.3f)) Drop(map, "OS_SeaPearl", 1, 1, at, 3.5f);
         }
 
         // Who guards a nest (the biome's own predators) or keeps a lair (a hunter of divers, the biome's own if it has

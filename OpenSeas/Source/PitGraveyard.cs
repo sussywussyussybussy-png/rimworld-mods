@@ -4,6 +4,8 @@
 //    them: a rotted purse of silver, iron fittings, a sealed box of parts, a ship's medicine chest, now and then a little
 //    gold. A small mote and a message telling what it was. Each timber gives once, at most four a visit to the layer.
 //  - Now and then (one look in sixty) the timbers nearest a diver groan as something moves the water ("*groan*").
+//  - Round 1183: one find in six, while any are left, is a wreck's logbook instead: a letter with two pages from a boat
+//    that went down the cesspit, seven in all, always in the same order (PitLog.wreckLogs, saved).
 // Per layer map, not saved. ErrorOnce 81224418. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
@@ -53,8 +55,35 @@ namespace OpenSeas
             }
         }
 
+        // round 1183: the wrecks' logbooks, the last pages of boats that went down the cesspit, found in order (PitLog.wreckLogs)
+        public static readonly string[] Logs =
+        {
+            "THE MARGERY, out of the town on the hill. Day 1. Lowered the boat down the well-shaft on ropes, as agreed. Water clear as glass. Fish everywhere. The men are singing.|Day 2. The ropes do not reach the bottom. We have let them go. The well is bigger inside than out.",
+            "THE PATIENCE. We came down after the Margery. We have found her, here, with the others. There are a great many others. Nobody is aboard any of them.|We are going on down. There is a hole in the floor, round, as if it were made.",
+            "THE SISTER ANN. Bilge pump broke on the third layer. Water hot as a bath. Tom says he saw a fish on fire. Tom says a great many things.|Something rang a bell under us all night. We have no bell.",
+            "THE GOODWIFE. Have reached a place where the books float. Took one aboard. It is in no tongue any of us know, but the pictures are of this boat.|We have put it back.",
+            "THE LONG HOPE. We dropped a line to sound the bottom of the hole. Two hundred fathoms and still running. Then something took the weight off the end and pulled, gently, three times, like a bell-pull.|We cut it.",
+            "THE WREN. Nobody will read this. I am writing it anyway. We have been down so long that the light from above is a story the cook tells. The fish have stopped being afraid of us.|I think we are the fish now.",
+            "No name. Only one line, in a careful hand, at the top of an empty page:|We looked back.",
+        };
+
+        // a logbook instead of salvage, one wreck in six, while there are pages not yet found; true if it was
+        static bool Logbook(Pawn p, Thing timber, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.wreckLogs >= Logs.Length || !Rand.Chance(1f / 6f)) return false;
+            string[] parts = Logs[log.wreckLogs].Split('|');
+            log.wreckLogs++;
+            MoteMaker.ThrowText(timber.DrawPos, map, "*a logbook*", Weed, 3f);
+            Find.LetterStack.ReceiveLetter("A wreck's logbook",
+                p.LabelShort + " has found a logbook in the weed of a wreck in the ship graveyard, swollen shut, and got two pages of it open:\n\n\"" + parts[0] + "\"\n\n\"" + parts[1] + "\"\n\n(" + log.wreckLogs + " of " + Logs.Length + ")",
+                LetterDefOf.NeutralEvent, new LookTargets(p));
+            return true;
+        }
+
         static void Salvage(Pawn p, Thing timber, Map map)
         {
+            if (Logbook(p, timber, map)) return;
             string what, def;
             int count;
             float r = Rand.Value;

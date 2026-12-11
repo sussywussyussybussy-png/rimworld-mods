@@ -2223,6 +2223,36 @@ def _feature(kind, rnd):
             col = [(240, 160, 120), (140, 190, 220), (240, 220, 120)][k]
             d.ellipse([fx - 8, fy - 4, fx + 6, fy + 4], fill=col, outline=OUTLINE)
             d.polygon([(fx + 6, fy), (fx + 11, fy - 4), (fx + 11, fy + 4)], fill=col, outline=OUTLINE)
+    elif kind == 'ShellHeap':
+        # round 1185: a midden, a low mound of old shells, cockles and whelks and broken clam halves, thrown down
+        # by something that ate here for a long time
+        import math
+        cx, cy = 100, 128
+        d.ellipse([cx - 86, cy - 44, cx + 86, cy + 58], fill=(196, 186, 168, 255), outline=OUTLINE, width=5)
+        d.ellipse([cx - 60, cy - 64, cx + 62, cy + 20], fill=(214, 204, 186, 255), outline=OUTLINE, width=4)
+        tones = [(236, 226, 206), (226, 196, 170), (240, 214, 196), (200, 190, 176), (222, 170, 150), (180, 196, 200)]
+        spots = []
+        for k in range(26):
+            a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 1) ** 0.7
+            x = cx + math.cos(a) * r * 74; y = cy - 12 + math.sin(a) * r * 46
+            spots.append((y, x))
+        for y, x in sorted(spots):                                                   # back to front
+            c = rnd.choice(tones); dk = tuple(int(v * 0.72) for v in c)
+            t = rnd.random()
+            if t < 0.5:                                                              # a cockle: a fan with ribs
+                w = rnd.randint(10, 15)
+                d.pieslice([x - w, y - w, x + w, y + w], 180, 360, fill=c + (255,), outline=OUTLINE, width=3)
+                for j in range(-2, 3):
+                    d.line([(x, y), (x + j * w * 0.38, y - w * 0.85)], fill=dk + (255,), width=2)
+            elif t < 0.8:                                                            # a whelk: a spiral cone
+                w = rnd.randint(8, 12); sg = rnd.choice((-1, 1))
+                d.polygon([(x - w, y + w * 0.5), (x + sg * w * 1.8, y - w * 0.2), (x - w, y - w * 0.8)], fill=c + (255,), outline=OUTLINE)
+                d.ellipse([x - w * 1.5, y - w * 0.8, x - w * 0.3, y + w * 0.6], fill=c + (255,), outline=OUTLINE, width=2)
+                d.arc([x - w * 1.3, y - w * 0.6, x - w * 0.5, y + w * 0.4], 0, 300, fill=dk + (255,), width=2)
+            else:                                                                    # a broken clam half, pearly inside
+                w = rnd.randint(11, 16)
+                d.chord([x - w, y - w * 0.6, x + w, y + w * 0.6], 0, 200, fill=(214, 220, 226, 255), outline=OUTLINE, width=3)
+                d.chord([x - w * 0.7, y - w * 0.35, x + w * 0.6, y + w * 0.35], 10, 180, fill=(236, 232, 244, 255))
     return im
 
 
@@ -5068,7 +5098,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap']
 
 def features():
     import os
@@ -5689,6 +5719,54 @@ def pitfossil():
     im.save(OUT + 'PitFossil.png')
 
 
+def pitglass():
+    # round 1171: pit glass from the glass forest's spires, three clear pale-cyan shards with bright edges
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    shards = [
+        ([(30, 92), (44, 30), (62, 22), (58, 70), (46, 104)], (150, 214, 226)),
+        ([(60, 100), (66, 46), (86, 26), (96, 60), (84, 106)], (176, 230, 238)),
+        ([(18, 104), (30, 78), (52, 84), (48, 110)], (130, 196, 212)),
+    ]
+    for pts, col in shards:
+        d.polygon([(x + 4, y + 5) for x, y in pts], fill=(0, 0, 0, 60))
+    for pts, col in shards:
+        d.polygon(pts, fill=col + (215,))
+        d.line([pts[0], pts[1], pts[2]], fill=(240, 252, 255, 255), width=3)                                # light on the upper-left edges
+        d.line(pts + [pts[0]], fill=OUTLINE, width=3)
+    d.line([(70, 52), (80, 38)], fill=(255, 255, 255, 230), width=2)                                         # glints
+    d.line([(48, 40), (54, 32)], fill=(255, 255, 255, 230), width=2)
+    im.save(OUT + 'PitGlass.png')
+
+
+def pitglasshelmet():
+    # round 1172: the pit helmet with a wide faceplate of pit glass from the glass forest, in its own colours (not tinted)
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    brass, dark = (196, 156, 82, 255), (120, 88, 40, 255)
+    d.ellipse([18, 14, 110, 106], fill=brass, outline=OUTLINE, width=4)
+    d.arc([26, 22, 102, 98], 190, 260, fill=(236, 206, 140, 255), width=5)                                    # light, upper left
+    d.rectangle([24, 92, 104, 112], fill=dark, outline=OUTLINE, width=3)                                      # the collar
+    d.ellipse([32, 28, 96, 92], fill=(150, 214, 226, 235), outline=(232, 244, 248, 255), width=5)            # the pit-glass faceplate
+    d.ellipse([32, 28, 96, 92], outline=OUTLINE, width=2)
+    d.polygon([(44, 44), (58, 36), (52, 56)], fill=(245, 252, 255, 220))                                      # glint
+    d.line([(74, 74), (84, 62)], fill=(240, 250, 255, 200), width=2)
+    for a in range(10):                                                                                         # the bolts round the plate
+        ang = a * math.pi / 5; x, y = 64 + 37 * math.cos(ang), 60 + 37 * math.sin(ang)
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(248, 232, 180, 255), outline=dark)
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.split()[3].point(lambda v: int(v * 0.35)))
+    out = Image.new('RGBA', im.size, (0, 0, 0, 0)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2)), (2, 3)); out.alpha_composite(im)
+    out.save(OUT + 'Gear/OS_PitGlassHelmet.png')
+
+
+def shellheap():
+    # round 1185: only the new midden heap, so the other features are not redrawn
+    import os
+    folder = OUT + 'Features/ShellHeap/'
+    os.makedirs(folder, exist_ok=True)
+    for v in range(3):
+        _feature('ShellHeap', random.Random(sum(map(ord, 'ShellHeap')) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'ShellHeap' + chr(ord('A') + v) + '.png')
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
