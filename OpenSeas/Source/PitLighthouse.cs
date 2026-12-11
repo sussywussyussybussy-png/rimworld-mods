@@ -61,6 +61,8 @@
 //  - COUNTING THE STEPS (round 738). By day, a diver who keeps beside a stair wallcreeper (within Reach + 1) EelLooks looks
 //    goes down with it, counting, once a dive (stepsCounted): there are BaseSteps + PitLog.stairSteps steps, one more
 //    than the last time anyone counted, every time. "counted the lighthouse steps" (+2), and the keeper's log notes it.
+//    Round 1455: one count in MiscountOdds comes out wrong (off by a step or three), and the log corrects itself: the
+//    number the diver wrote fades and the right one comes up in its place, in the keeper's hand.
 //  - RELIEVED OF DUTY (round 739, the finale). When the keeper's log reaches ReliefEntries entries, once ever
 //    (PitLog.keeperRelieved), the keeper writes one more: relieved of duty, the light is the colony's now. A letter,
 //    "the light is ours" (+5) for every colonist, the keeper's brass telescope (OS_PitKeeperTelescope, minified, with
@@ -87,6 +89,7 @@ namespace OpenSeas
         public const float RainbowStars = 0.1f, LureSight = 9f;
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
         public const int EelLooks = 2, BaseSteps = 112;
+        public const float MiscountOdds = 0.2f;
         public const string EelDef = "Fish_Pit_StairEel";
         public const int KeeperLooks = 2, FogFrom = 3, FogTo = 20, FogHours = 3;
         public const float FogSight = 0.5f, CodReach = 6f, WickReach = 3f;
@@ -345,6 +348,19 @@ namespace OpenSeas
                 if (log != null) log.stairSteps++;
                 int steps = BaseSteps + before + 1;
                 PitThoughts.Give(p, "OS_PitThought_CountedSteps");
+                if (before > 0 && Rand.Chance(MiscountOdds))
+                {
+                    int off = Rand.RangeInclusive(1, 3) * (Rand.Bool ? 1 : -1);
+                    int said = steps + off;
+                    MoteMaker.ThrowText(p.DrawPos, map, said + "?", 4f);
+                    if (log != null && log.keeperLog.Count > 0)
+                    {
+                        int h0 = GenLocalDate.HourOfDay(map);
+                        log.keeperLog.Add("Same day, " + (h0 < 10 ? "0" : "") + h0 + ":00. " + p.LabelShort + " counted the stair: " + steps + ". (" + said + " struck out.) Easy to lose count on the turn. " + steps + ".");
+                    }
+                    Messages.Message(p.LabelShort + " has gone down a spiral stair of the drowned lighthouse behind a stair wallcreeper, counting, and made it " + said + " steps to the lamp, and wrote it in the keeper's log beside the last count. While they watched, the ink of their " + said + " went thin and grey and ran, and under it, in the keeper's square hand, was " + steps + ". It is always one more than last time. The log knows.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    return;
+                }
                 MoteMaker.ThrowText(p.DrawPos, map, steps.ToString(), 4f);
                 if (log != null && log.keeperLog.Count > 0)
                 {
