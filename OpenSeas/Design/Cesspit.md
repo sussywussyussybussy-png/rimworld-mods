@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1271 (11 Dec), tank stacks hidden
+At the user's request, the stacks kept in a fish tank or a show tank are no longer drawn lying on the glass, nor is their count: what a tank holds is shown only by the fish swimming in it. TankHide.cs prefixes Thing/ThingWithComps Print, DynamicDrawPhaseAt and DrawGUIOverlay and skips any item standing on a tank. The swim drawing (BarMap.DrawTankFish) now also takes live fish (it looked their tier up on the live def, so they did not swim). ErrorOnce 81224491. Not tested in the game.
+Files: Source/TankHide.cs (new), Source/SushiBar.cs.
+
 ### Round 1270 (11 Dec), Bank's streak gift
 Bank now remembers who brought in each ordinary bounty of a streak, and what it was (PitBounty.streakBy and streakFish; cleared when the streak ends). At five in a row, Bank gives something back: a name. The latest creature of the streak that has no name yet is named after the colonist who brought most of the five in (PitLog.bankNamed). A letter says so, and from then on the pit log lists it as "Stacy's tuna (named by Bank, ...)". In the pit log only.
 Files: Source/PitBounty.cs (streakBy, streakFish, Gift), Source/PitLog.cs (bankNamed, Name).

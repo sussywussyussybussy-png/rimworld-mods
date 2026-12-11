@@ -16401,7 +16401,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                         for (int k = 0; k < here.Count && shown < 6; k++)
                         {
                             Thing t = here[k];
-                            if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0 || t.def.graphic == null) continue;
+                            if (t == null || t.def.category != ThingCategory.Item || t.def.graphic == null) continue;
+                            if (FishTiers.Of(LiveFish.IsLive(t.def) ? LiveFish.FishOf(t.def) : t.def) < 0) continue;     // a live fish swims as its fish (round 1271)
                             Material m = t.def.graphic.MatSingle;
                             CompFishGrade g = t.TryGetComp<CompFishGrade>();
                             if (g != null) m = FishGrade.VariantNow(m, g.look);

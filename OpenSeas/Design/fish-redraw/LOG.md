@@ -769,3 +769,6 @@
 ## 2026-12-11, round 157: Bank's streak gift (phase 2)
 - PitBounty tracks who brought in each bounty of a streak and what it was. At five in a row, Gift() names the latest unnamed creature of the streak after whoever brought in the most, in PitLog.bankNamed (saved), and sends a letter. The pit log shows "<name>'s <creature> (named by Bank)".
 - Files: Source/PitBounty.cs, Source/PitLog.cs; Design/Cesspit.md round 1270 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 158: tank stacks hidden, only the swimming fish show (phase 2)
+User request: items kept in the fish tank and show tank are no longer drawn on it (nor their count label); only the swimming fish show. Live fish now swim too (the tier lookup used the live def). Compiled clean. Files: Source/TankHide.cs (new), Source/SushiBar.cs, Design/Cesspit.md.
