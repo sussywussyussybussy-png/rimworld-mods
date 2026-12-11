@@ -187,3 +187,7 @@
 ## 2026-12-11, round 30: the black maw closes (phase 2)
 - Once a visit, the black maw shakes and three rows of new teeth rise far from the hole. Compiled clean.
 - Files: Source/PitMaw.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1144; idea struck).
+
+## 2026-12-11, round 31: the leviathan's road shakes (phase 2)
+- Tremors on the leviathan's road: screen shake, message, divers stagger, loose items slide a cell. Compiled clean.
+- Files: Source/PitRoad.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1145; idea struck).

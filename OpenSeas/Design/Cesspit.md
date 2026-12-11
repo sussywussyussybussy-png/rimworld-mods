@@ -320,7 +320,7 @@ What it means for the build:
 - The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).
 - The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
-- The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.
+- ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
 - The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
 - The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1145 (11 Dec), the leviathan's road shakes
+- Now and then on the leviathan's road (more often at night, when it goes about) the ground shakes as something enormous passes far below: the screen shakes, a message (one of three) says so, dust goes up round every diver and they stagger a moment, and up to a dozen loose things on the floor slide a cell along. Nothing is hurt
+- PitRoad.cs, from PitHunt's 250-tick list (one in sixty each few seconds by day, one in twenty-five by night); ErrorOnce 81224400
 
 ### Round 1144 (11 Dec), the black maw closes
 - Once a visit to the black maw, a while after the party comes down (once a diver has been there an hour, then one chance in twenty each few seconds), the floor shakes and three curved rows of new teeth stand up out of it far from the hole (22 cells or more), each closing in a little of the layer, with a message: it is safest near the hole
