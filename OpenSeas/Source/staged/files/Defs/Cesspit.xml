@@ -30134,4 +30134,22 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- A DANCE (round 1341, Building_PitSteamOrgan.Dance) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DancedTogether</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>danced with me to the steam organ</label>
+        <description>We danced a turn to the steam organ one evening. Neither of us can dance. It didn't matter.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

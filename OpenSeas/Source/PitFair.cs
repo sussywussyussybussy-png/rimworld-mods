@@ -414,6 +414,28 @@ namespace OpenSeas
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastHour, "osOrganHour", -1);
+            Scribe_Values.Look(ref danceDay, "osOrganDance", -1);
+        }
+
+        // A DANCE (round 1341): once an evening, while it plays, two colonists awake and free within earshot, now and
+        // then (DanceChance a rare tick), take each other's hands and dance a turn: a social memory each way, "danced
+        // with me to the steam organ" (+8 opinion, +3 mood, ten days), and a message.
+        public const float DanceChance = 0.06f;
+        int danceDay = -1;
+
+        void Dance(List<Pawn> heard)
+        {
+            int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+            if (day == danceDay || heard.Count < 2 || !Rand.Chance(DanceChance)) return;
+            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_DancedTogether");
+            if (td == null) return;
+            danceDay = day;
+            heard.Shuffle();
+            Pawn a = heard[0], b = heard[1];
+            if (a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(td, b);
+            if (b.needs != null && b.needs.mood != null) b.needs.mood.thoughts.memories.TryGainMemory(td, a);
+            MoteMaker.ThrowText(a.DrawPos, Map, "*one-two-three*", 3f);
+            Messages.Message(a.LabelShort + " and " + b.LabelShort + " have taken each other's hands and danced a turn to the steam organ, round and round, badly and gladly, while it played the galop the carousels always play.", new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static bool Playing(Map map)
@@ -441,12 +463,15 @@ namespace OpenSeas
                 int hour = GenLocalDate.HourOfDay(Map) + 24 * GenLocalDate.DayOfYear(Map);
                 bool joy = hour != lastHour;
                 lastHour = hour;
+                var heard = new List<Pawn>();
                 foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
                 {
                     if (!p.Awake() || !p.Position.InHorDistOf(Position, Earshot)) continue;
                     PitThoughts.Give(p, "OS_PitThought_SteamOrgan");
                     if (joy && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + joyNow);
+                    if (!p.Downed && !p.Drafted && !p.InMentalState && p.RaceProps.Humanlike) heard.Add(p);
                 }
+                Dance(heard);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the steam organ: " + e, 81224093); }
         }

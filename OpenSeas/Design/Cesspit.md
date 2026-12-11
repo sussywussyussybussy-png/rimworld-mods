@@ -666,7 +666,7 @@ What it means for the build:
 - ~~A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".~~ Done in round 1340.
 - ~~The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).~~ Done in round 1340.
 - The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
-- A dance in the evening: two colonists near the organ dance (a social thought between them).
+- ~~A dance in the evening: two colonists near the organ dance (a social thought between them).~~ Done in round 1341.
 - The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).
 - The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.
 - A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1341 (11 Dec), a dance to the steam organ
+Once an evening, while the steam organ at home plays (six to nine), two colonists awake and free within its earshot now and then take each other's hands and dance a turn: a social memory each way, "danced with me to the steam organ" (+8 opinion, +3 mood, ten days), and a message (Building_PitSteamOrgan.Dance).
+Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1340 (11 Dec), a whole tune
 When the calliope iguana plays a whole tune in the drowned fairground, a diver on a carousel horse then (within a step and a half of one) has "rode the carousel to a whole tune" (+5, three days), with a message; and everyone who heard it is "humming the fairground tune" for a day after (+1) (PitFair.Calliope). The social version of the humming was left out: one thought each is enough.
