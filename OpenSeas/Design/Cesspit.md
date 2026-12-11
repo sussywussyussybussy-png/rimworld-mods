@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1269 (11 Dec), nets bring their fish up alive (user request)
+"Net fishing yields sashimi, it makes no sense, have it yield live fish." Hauling in a ship's fishing net (Building_FishingNet.TakeAll) now gives one live fish for every fish in it, each with a rarity rolled for itself. The whale-mended net still lifts each one a grade. A fish with no live twin still comes up as before. The net's contents read "12 live tuna". Rod fishing from the ship ("Fish here") already landed live fish.
+Files: Source/FishingNet.cs.
+
 ### Round 1268 (11 Dec), a whitecoat on the ledge
 On about one dive in three into the ice grotto by day, a harp seal pup lies out on the ice near the harp seals, alone, with a message. It is a real animal (OS_PitHarpSealPup), unlike the cesspit's swimming creatures, so it is tamed the game's own way: wildness 0.85, so a small chance a try. Trainability is intermediate, and it is a very petable carnivore that nuzzles and likes the cold. Art: Bestiary.py `harp_pup`, a fat white ball of fluff with great black eyes, in three views. Tamed, it goes down and up the hole with the party, which already took the colony's animals along. When the last colonist leaves layer 1 for the beach, or goes up the tether line from it, the colony's animals still on the layer now come up with them (PitSealPup.Bring) instead of being lost with it. It stays a pup.
 Files: Source/PitSealPup.cs (new), Source/CesspitDive.cs (SurfaceUp), Source/PitHaulLine.cs (Ride), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitHarpSealPup race and kind), Source/AudioGen/cloud/Bestiary.py, Textures/OpenSeas/FishAnimal/OS_PitHarpSealPup_east/south/north.png.

@@ -761,3 +761,7 @@
 ## 2026-12-11, round 155: a whitecoat on the ledge (phase 2)
 - New tameable animal OS_PitHarpSealPup (race and kind, wildness 0.85). It spawns on a third of daytime ice grotto dives (PitSealPup.Tick). When the last colonist surfaces from layer 1 or rides the tether up from it, the colony's animals on the layer come up too (PitSealPup.Bring). Art: Bestiary.py harp_pup.
 - Files: Source/PitSealPup.cs (new), CesspitDive.cs, PitHaulLine.cs, PitHunt.cs, Defs/Cesspit.xml, Bestiary.py, Textures/OpenSeas/FishAnimal/OS_PitHarpSealPup_*.png; Design/Cesspit.md round 1268 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 156: nets bring their fish up alive (user request, phase 2)
+- Building_FishingNet.TakeAll makes one live fish per fish (LiveFish.Alive, each graded on its own; the whale-mended bump applies). Contents() says "live". Fish without a live twin are unchanged.
+- Files: Source/FishingNet.cs; Design/Cesspit.md round 1269. Compiles clean. Not tested in the game.
