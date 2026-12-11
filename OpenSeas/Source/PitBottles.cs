@@ -31,10 +31,27 @@ namespace OpenSeas
         public const int Every = 240000;
         public int next = -1;
         public List<int> read = new List<int>();
+        public bool stamped;                         // a stamp on the note: postage paid (round 1368)
         public int replyAt = -1, replies;           // writing back (round 605)
         public bool bound;                          // Letters from the Well, made (round 1296)
         public string askDef, askFrom, askName, thanksFor;     // a quest by bottle (PitBottleAsk, round 1297)
         public Pawn writerPawn;                     // who wrote the note out (a pen-friend below, round 1298)
+        // the reply to a stamped note brings a stamp back: one the album hasn't got, if any (round 1368)
+        public static string Franked(Pawn usedBy)
+        {
+            PitLog log = PitLog.Get;
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.StampDef);
+            if (sd == null || !usedBy.Spawned) return "";
+            var missing = new List<int>();
+            for (int i = 0; i < PitPost.Stamps.Length; i++) if (log == null || !log.stamps.Contains(i)) missing.Add(i);
+            Thing s = ThingMaker.MakeThing(sd);
+            CompPitStamp c = s.TryGetComp<CompPitStamp>();
+            if (c == null) return "";
+            c.design = missing.Count > 0 ? missing.RandomElement() : Rand.Range(0, PitPost.Stamps.Length);
+            GenPlace.TryPlaceThing(s, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            return "\n\nThe note had come back first class, and on the corner of the reply, stuck on very straight, is a stamp: " + c.Name + "." + (missing.Count > 0 ? " The album hasn't got that one." : "");
+        }
+
         public const string PenFriend = "OS_PitPenFriend";
         public const float PenFriendAt = 3f;
         public static bool IsPenFriend(Pawn p)
@@ -86,6 +103,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref read, "osBottleRead", LookMode.Value);
             if (read == null) read = new List<int>();
             Scribe_Values.Look(ref replyAt, "osBottleReplyAt", -1);
+            Scribe_Values.Look(ref stamped, "osBottleStamped", false);
             Scribe_Values.Look(ref replies, "osBottleReplies", 0);
             Scribe_Values.Look(ref writer, "osBottleWriter");
             Scribe_Values.Look(ref replyFor, "osBottleReplyFor");
@@ -293,7 +311,26 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a pen-friend below: " + e, 81224515); }
             bool now = PitBottles.IsPenFriend(usedBy);
             pb.replyAt = Find.TickManager.TicksGame + (now ? Rand.Range(60000, 120000) : Rand.Range(120000, 240000));
-            Messages.Message(usedBy.LabelShort + " has written a note, corked it into the bottle and thrown it into the crystal water. It sank at once, straight down."
+            // POSTAGE PAID (round 1368): a clean drowned stamp in the writer's pocket goes on the note. The post office below
+            // takes it: the reply comes in half a day, and the answer comes with a stamp the album hasn't got, if there is one.
+            pb.stamped = false;
+            try
+            {
+                ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.StampDef);
+                if (sd != null && usedBy.inventory != null)
+                    foreach (Thing t in usedBy.inventory.innerContainer)
+                    {
+                        CompPitStamp c = t.def == sd ? t.TryGetComp<CompPitStamp>() : null;
+                        if (c == null || c.cancelled) continue;
+                        t.SplitOff(1).Destroy(DestroyMode.Vanish);
+                        pb.stamped = true;
+                        pb.replyAt = Find.TickManager.TicksGame + Rand.Range(10000, 20000);
+                        break;
+                    }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a stamp on a note: " + e, 81224564); }
+            Messages.Message(usedBy.LabelShort + " has written a note, " + (pb.stamped ? "licked one of the drowned stamps and stuck it in the corner, " : "") + "corked it into the bottle and thrown it into the crystal water. It sank at once, straight down."
+                + (pb.stamped ? " Postage paid: it will go first class." : "")
                 + (now && !was ? " They have written down so often now that somebody below looks out for their hand: they write to the deep." : ""), usedBy, MessageTypeDefOf.NeutralEvent, false);
         }
     }
@@ -318,10 +355,17 @@ namespace OpenSeas
             else if (r < 0.7f) { ThingDef p = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"); if (p != null) { gift = ThingMaker.MakeThing(p); gift.stackCount = Rand.RangeInclusive(1, 2); what = gift.stackCount == 1 ? "a sea pearl" : "two sea pearls"; } }
             else { ThingDef c = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCharm"); if (c != null) { gift = ThingMaker.MakeThing(c); what = "a pressure charm, knotted the old way"; } }
             if (gift != null && usedBy.Spawned) GenPlace.TryPlaceThing(gift, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            string postage = "";
+            if (pb.stamped)
+            {
+                pb.stamped = false;
+                try { postage = PitBottles.Franked(usedBy); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a stamp in a reply: " + e, 81224565); }
+            }
             ThingDef empty = DefDatabase<ThingDef>.GetNamedSilentFail(PitBottles.Empty);
             if (empty != null && usedBy.Spawned) GenPlace.TryPlaceThing(ThingMaker.MakeThing(empty), usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("A reply from below",
-                usedBy.LabelShort + " has broken the red seal on the bottle. The reply is in a hand nobody knows, on paper that is still wet:\n\n\"" + text + "\"\n\n(signed: " + from + ")" + (what != null ? "\n\nWith it, wrapped in the note: " + what + "." : "") + (thanks ?? "") + (ask ?? ""),
+                usedBy.LabelShort + " has broken the red seal on the bottle. The reply is in a hand nobody knows, on paper that is still wet:\n\n\"" + text + "\"\n\n(signed: " + from + ")" + (what != null ? "\n\nWith it, wrapped in the note: " + what + "." : "") + postage + (thanks ?? "") + (ask ?? ""),
                 LetterDefOf.PositiveEvent, usedBy);
         }
     }
