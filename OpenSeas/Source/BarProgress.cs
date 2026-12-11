@@ -1039,6 +1039,8 @@ namespace OpenSeas
         {
             BarWorld w = BarWorld.Get;
             if (w == null) return;
+            try { PitBar.Served(bar); }          // the pit bar's first plate (round 1222)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's first plate: " + e, 81224449); }
             w.plates++;
             for (int i = 0; i < lockedRecipes.Length; i++)
             {

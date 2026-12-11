@@ -294,7 +294,7 @@ What it means for the build:
 - Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
 - The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
 - ~~A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").~~ Done in round 1221.
-- The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
+- ~~The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").~~ Done in round 1222.
 - ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
 - ~~Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.~~ Covered: PitFilters gives every biome its tint and two moving motifs.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1222 (11 Dec), the first plate at the edge of the sea
+
+The first plate ever served at a pit sushi bar (PitBar.Served, from BarProgress.Served; saved as osPitBarFirstPlate) sends a letter ("they came to the edge of the sea to eat"), naming the bar by its sign, and the word of it gives that bar a burst of fame: reputation +8, as far as 100. Once a game.
+Files: Source/PitBar.cs, Source/BarProgress.cs.
 
 ### Round 1221 (11 Dec), the pit bar's sign
 

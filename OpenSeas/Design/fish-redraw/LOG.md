@@ -528,3 +528,7 @@
 ## 2026-12-11, round 107: the pit bar's sign (phase 2)
 - Pit sushi bar's inspect pane names it for the deepest layer reached ("The Twilight Shelf Counter"), repainted with a message on each depth record; ordinary bars show PitBar.Progress while the pit bar is locked
 - Files: Source/PitBarSign.cs (new), Source/CesspitDive.cs, Source/Cesspit.cs, Design/Cesspit.md
+
+## 2026-12-11, round 108: the pit bar's first plate (phase 2)
+- First plate ever served at a pit sushi bar: a letter and reputation +8 for that bar, once (saved)
+- Files: Source/PitBar.cs, Source/BarProgress.cs, Design/Cesspit.md
