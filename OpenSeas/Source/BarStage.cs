@@ -639,9 +639,16 @@ namespace OpenSeas
         HashSet<int> bandStepping = new HashSet<int>();
         int bandStepTold = -999999;
 
+        // THE CONCERTGOERS (round 1292, BarParties.Concert): a party that comes for the music on the bar's stage. They are
+        // the one kind of diner who expects it: served while the stage plays, the stage's stars count half again for
+        // them; served with the stage quiet, they mark the bar down a star and a half.
+        public List<int> concertgoers = new List<int>();
+
         void BandScribe()
         {
             Scribe_Collections.Look(ref band, "osBand", LookMode.Reference);
+            Scribe_Collections.Look(ref concertgoers, "osConcertgoers", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && concertgoers == null) concertgoers = new List<int>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (band == null) band = new List<Pawn>();
@@ -809,13 +816,20 @@ namespace OpenSeas
         }
 
         // for a diner's review: the stars the stage adds, and the words for it
-        float StageStars(out string why)
+        float StageStars(Pawn diner, out string why)
         {
             why = "";
-            if (stagePlayersNow == 0 || stageStandingNow <= 0f) return 0f;
+            bool came = diner != null && concertgoers.Remove(diner.thingIDNumber);
+            if (concertgoers.Count > 60) concertgoers.RemoveRange(0, concertgoers.Count - 60);
+            if (stagePlayersNow == 0 || stageStandingNow <= 0f)
+            {
+                if (!came) return 0f;
+                why = ", having come for the music, to a stage with nobody on it";
+                return -1.5f;
+            }
             float st = stageStandingNow;
-            why = ", with " + MusicStage.Words(st) + " performance on the stage" + (stagePlayersNow > 1 ? " by " + stagePlayersNow + " players" : "");
-            return MusicStage.Stars(st);
+            why = (came ? ", having come for the music and got " : ", with ") + MusicStage.Words(st) + " performance on the stage" + (stagePlayersNow > 1 ? " by " + stagePlayersNow + " players" : "");
+            return MusicStage.Stars(st) * (came ? 1.5f : 1f);
         }
     }
 }

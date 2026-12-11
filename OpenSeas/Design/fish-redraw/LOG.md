@@ -852,3 +852,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 178: the instruments' voices (user request, phase 2)
 - Two synthesised phrases for each stage instrument (taiko, koto, shakuhachi, biwa, conch); the stage plays its players' instruments in turn, joining in under the bar musician's tunes.
 - Files: Source/AudioGen/cloud/StageAudio.py, Sounds/OpenSeas/Bar/{Taiko,Koto,Shakuhachi,Biwa,Conch}{1,2}.wav, Source/staged/files/Defs/BarStage.xml, Source/BarStage.cs; Design/Cesspit.md round 1291. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 179: the concertgoers (user request, phase 2)
+- New party kind for bars with a music stage: concertgoers expect music; stage stars x1.5 for them when it plays, -1.5 stars when it is quiet.
+- Files: Source/BarParties.cs, Source/BarStage.cs, Source/SushiBar.cs; Design/Cesspit.md round 1292. Compiles clean. Not tested in the game.

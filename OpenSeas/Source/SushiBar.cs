@@ -12300,8 +12300,8 @@ namespace OpenSeas
             try      // THE MUSIC STAGE (BarStage.cs): nobody expects it, but a performance on the stage lifts the review
             {
                 string stageWhy;
-                float stageStars = StageStars(out stageWhy);
-                if (stageStars > 0f) { stars += stageStars; why += stageWhy; music = true; }
+                float stageStars = StageStars(diner, out stageWhy);
+                if (stageStars != 0f) { stars += stageStars; why += stageWhy; if (stageStars > 0f) music = true; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stage in a review: " + e, 81224512); }
             if (music) waited = waited * 3 / 4;

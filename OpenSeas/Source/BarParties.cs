@@ -126,8 +126,8 @@ namespace OpenSeas
 
     public static class BarParties
     {
-        public const int Lone = 0, Couple = 1, Family = 2, Friends = 3, Crew = 4, Elders = 5, Celebration = 6, Kinds = 7;
-        public static readonly string[] KindNames = { "a lone diner", "a couple", "a family", "friends", "a work crew", "elders", "a celebration" };
+        public const int Lone = 0, Couple = 1, Family = 2, Friends = 3, Crew = 4, Elders = 5, Celebration = 6, Concert = 7, Kinds = 8;
+        public static readonly string[] KindNames = { "a lone diner", "a couple", "a family", "friends", "a work crew", "elders", "a celebration", "concertgoers" };
 
         // weights by BarHours band: dawn, lunch, afternoon, evening, night
         static readonly float[][] weights =
@@ -139,6 +139,7 @@ namespace OpenSeas
             new[] { 3f, 5f, 1f, 0.5f, 0.3f },       // work crew
             new[] { 1.5f, 1f, 3f, 1f, 0.1f },       // elders
             new[] { 0f, 0.1f, 0.3f, 1f, 0.4f },     // celebration
+            new[] { 0f, 0.2f, 0.6f, 2.5f, 1.5f },   // concertgoers (round 1292): only to a bar with a music stage (BarStage.cs)
         };
 
         static readonly string[] numbers = { "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" };
@@ -189,6 +190,7 @@ namespace OpenSeas
             w[Family] *= kids ? 0.7f + 0.6f * r : 0f;
             w[Celebration] *= bar.reputation < 30f ? 0f : 0.5f + 1.5f * r;
             if (bar.FestivalNow) { w[Friends] *= 2f; w[Family] *= 2f; w[Celebration] *= 2f; }
+            w[Concert] *= bar.Stage() == null ? 0f : bar.musician != null ? 1f + 0.4f * Mathf.Min(bar.band.Count, 3) : 0.4f;
             float sum = 0f;
             for (int k = 0; k < Kinds; k++) sum += w[k];
             if (sum <= 0f) return Friends;
@@ -363,7 +365,7 @@ namespace OpenSeas
                 }
                 return party;
             }
-            int n = kind == Friends ? Rand.RangeInclusive(3, 5) : kind == Crew ? Rand.RangeInclusive(3, 6) : kind == Elders ? Rand.RangeInclusive(2, 3) : Rand.RangeInclusive(6, 8);
+            int n = kind == Friends ? Rand.RangeInclusive(3, 5) : kind == Crew ? Rand.RangeInclusive(3, 6) : kind == Elders ? Rand.RangeInclusive(2, 3) : kind == Concert ? Rand.RangeInclusive(2, 4) : Rand.RangeInclusive(6, 8);
             for (int i = 0; i < n; i++)
             {
                 PawnKindDef k = AdultKind(f);
@@ -392,6 +394,7 @@ namespace OpenSeas
                 case Crew: return "A work crew of " + Number(n) + from + " has come " + (BarHours.Now(bar) == BarHours.Lunch ? "for lunch" : "to eat") + " at " + at + ".";
                 case Elders: return Cap(Number(n)) + " elders" + from + " have come to eat at " + at + ".";
                 case Celebration: return "A party of " + Number(n) + from + " has come to celebrate at " + at + ".";
+                case Concert: return Cap(Number(n)) + " concertgoers" + from + " have come to " + at + " for the music on its stage" + (bar.stagePlayersNow > 0 ? ", and it is playing." : ", and the stage is quiet: they will want somebody playing on it before their plates come.");
                 default: return Cap(Number(n)) + " friends" + from + " have come to eat at " + at + ".";
             }
         }
@@ -442,6 +445,7 @@ namespace OpenSeas
                 if (kind == Lone) stay = Rand.Range(7000, 12000);
                 else if (kind == Crew) stay = Rand.Range(6000, 9000);
                 LordMaker.MakeNewLord(f, new LordJob_VisitColony(f, goal, stay), map, spawned);
+                if (kind == Concert) for (int i = 0; i < spawned.Count; i++) bar.concertgoers.Add(spawned[i].thingIDNumber);      // THE CONCERTGOERS (BarStage.cs)
                 Messages.Message(Arrival(kind, spawned.Count, paired, f, bar), new LookTargets(spawned[0]), MessageTypeDefOf.PositiveEvent, false);
                 return true;
             }

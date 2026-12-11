@@ -409,7 +409,7 @@ What it means for the build:
 - ~~The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.~~ Done in round 1165.
 - ~~The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).~~ Done in round 602 (looked into and changed, without the day away).
 - ~~Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.~~ Done in round 1288.
-- The music stage, from the user (round 1289 built the zone, the band, the right-click, recreation and reviews). Still to do, one a round: ~~stage instruments to build~~ (five built in round 1290; a bone xylophone from the cesspit's bones still open), ~~a voice of its own for each instrument~~ (round 1291); a concertgoer diner who comes for the music, asks for it, and marks the bar down without it; band members paid wages as staff; a finer stage inspect (who is on which instrument).
+- The music stage, from the user (round 1289 built the zone, the band, the right-click, recreation and reviews). Still to do, one a round: ~~stage instruments to build~~ (five built in round 1290; a bone xylophone from the cesspit's bones still open), ~~a voice of its own for each instrument~~ (round 1291); ~~a concertgoer diner~~ (round 1292); band members paid wages as staff; a finer stage inspect (who is on which instrument).
 - Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
 - The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1292 (11 Dec), the concertgoers
+A new kind of party for the sushi bar: two to four concertgoers, who only come to a bar with a music stage (mostly of an evening, more often the more musicians it has). Their arrival message says whether the stage is playing, or that it is quiet and they will want somebody on it before their plates come. They are the one diner who expects music: served while the stage plays, the stage's stars count half again for them ("having come for the music and got a fine performance"); served with the stage quiet, they mark the bar down a star and a half. Everybody else still loses nothing without music.
+Files: Source/BarParties.cs (Concert kind, weights, size, arrival), Source/BarStage.cs (concertgoers, saved; StageStars by diner), Source/SushiBar.cs (the review).
 
 ### Round 1291 (11 Dec), the instruments' voices
 Each stage instrument has a voice of its own, two phrases each, synthesised in the old five-note scale: the taiko's don and ka (a falling low thud, and the stick on the rim), the koto's plucked arpeggios with a pressed, bending note, the shakuhachi's breathy notes that slide up into pitch, the biwa's buzzing low strings (its sawari) and the conch's long horn call. The stage plays one of its players' instruments in turn (three times in four, else a shamisen tune); while the bar's own musician plays the bar's tunes, only the other instruments join in.
