@@ -351,3 +351,7 @@
 - Found 12 rare visitors with no behaviour anywhere in the code; new table-driven PitRareMeet: first diver within reach once a visit gets a mote, message and own thought. Done: bloomback dugong (flower, +4), golden manta (loop, +5), snowball sunfish/manul (hiss, +2). Nine left for later rounds
 - Struck the "left behind washes up" idea (PitLost.Left already does it)
 - Files: Source/PitRareMeet.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224427), Source/staged/files/Defs/Cesspit.xml (3 thoughts), Design/Cesspit.md
+
+## 2026-12-11, round 65: meeting the rare visitors, the other nine (phase 2)
+- PitRareMeet table gets the remaining nine idle rare visitors (phantom jelly, brimstone hellbender, pickled plesiosaur/great auk, sponge hermit, paper argonaut, prism cuttle/kingfisher, hallucigenia, moon hare, titanichthys), each with mote, message and own thought (+2 to +4)
+- Files: Source/PitRareMeet.cs, Source/staged/files/Defs/Cesspit.xml (9 thoughts), Design/Cesspit.md

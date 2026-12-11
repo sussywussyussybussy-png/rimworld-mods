@@ -25956,4 +25956,122 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- meeting the rare visitors, the other nine (round 1179, PitRareMeet.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PhantomPassed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the phantom jelly passed over</label>
+        <description>Something as big as a cart came over me in the pressing dark, dark red, with curtains for arms, and went on past without a sound. It never knew I was there.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HellbenderSoak</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>met the brimstone hellbender</label>
+        <description>A giant salamander was lying in the hottest spring with only its nose out, perfectly happy. It smelled like the end of the world. I have never seen anything so content.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_AukBlinked</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a great auk blinked at me</label>
+        <description>A bird that died out a long time ago came up out of the brine lake beside me, salted white, and blinked at me as if it did not know what year it was. Neither did I, for a moment.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SpongeEyes</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sponge looked back</label>
+        <description>I put my hand out to one of the sponges and it looked at me, with eyes on stalks. It was a crab in a sponge. My heart has not quite settled since.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ArgonautPassed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>let past by the kraken's garden</label>
+        <description>A little octopus in a paper shell went by, and the great tentacles curled away to let her pass, and let me pass too. For a moment I was one of theirs.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_NamelessColours</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw colours with no names</label>
+        <description>A kingfisher made of split light dropped past me in the prism caves, and afterwards I saw colours there are no words for. I keep trying to describe them.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WhichEnd</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>which end was its head?</label>
+        <description>Something walked across the fossil bed on fourteen legs with spines all down its back. I watched it all the way past and I still could not tell which end was its head.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MoonHare</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the moon hare grazed by my boots</label>
+        <description>A soft grey thing with ears like a hare came hopping over the craters and grazed the dust round my boots, slowly, and went on. It was the most peaceful thing I have ever seen.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TitanOver</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fish older than trees swam over me</label>
+        <description>A fish cased in bone, older than trees, came down the trench with its mouth hanging open and swam right over my head. There were no teeth in it. I was not afraid at all.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
