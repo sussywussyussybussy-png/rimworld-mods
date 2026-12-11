@@ -7,6 +7,8 @@
 //  - THE COLLECTOR. At 10, 25, 50, 75 and 100 creatures seen, and at all of them, a collector of such things pays
 //    for the colony's notes, in silver, more each time.
 //
+//  - CHAPTERS (round 1217): when every day and night creature of one place (a biome) is in the log, a letter closes
+//    its chapter, listing them, and the collector pays 100 silver for it. Once a place (chapters, saved).
 //  - WHAT THE CESSPIT REMEMBERS (round 600): the pieces of its history learned so far (PitHistory).
 //
 // Not tested in the game. C# 5.
@@ -25,6 +27,7 @@ namespace OpenSeas
     {
         public Dictionary<string, int> seen = new Dictionary<string, int>();   // creature (its item's defName) -> tick first seen
         public int deepest;
+        public List<string> chapters = new List<string>();                         // places whose every creature is in the log (round 1217)
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
@@ -185,6 +188,8 @@ namespace OpenSeas
             if (seen == null) seen = new Dictionary<string, int>();
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
+            Scribe_Collections.Look(ref chapters, "osPitLogChapters", LookMode.Value);
+            if (chapters == null) chapters = new List<string>();
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
             Scribe_Values.Look(ref tanks, "osPitLogTanks", 0);
@@ -507,6 +512,8 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("A rare visitor: " + f.Fish.label, by.LabelShort + " has seen " + Find.ActiveLanguageWorker.WithIndefiniteArticle(f.Fish.label) + ", " + (home == null ? "in the cesspit" : PitBiomes.WhereWords(home, f.Fish.defName)) + ". It is not often there; most dives it is not there at all.\n\n" + f.Fish.description,
                     LetterDefOf.PositiveEvent, new LookTargets(f));
             }
+            try { Chapters(f.Fish.defName, by); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log's chapters: " + e, 81224445); }
             if (!AllCreatures().Contains(f.Fish.defName)) return;      // one of the open eye's: not counted, so no collector (round 601)
             int mark = -1;
             for (int i = 0; i < Marks.Length; i++) if (n == Marks[i]) mark = i;
@@ -526,6 +533,37 @@ namespace OpenSeas
                     : n + " creatures of the cesspit are in the colony's log now.\n\n")
                 + "A collector of such things has paid " + silver + " silver for a copy of the colony's notes; it is with " + by.LabelShort + ".",
                 LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        // every place this creature lives whose day and night life are now all in the log closes its chapter (round 1217)
+        void Chapters(string def, Pawn by)
+        {
+            for (int i = 0; i < PitBiomes.All.Count; i++)
+            {
+                PitBiome b = PitBiomes.All[i];
+                if (chapters.Contains(b.key) || b.key == PitEye.Key) continue;
+                if (Array.IndexOf(b.day, def) < 0 && Array.IndexOf(b.night, def) < 0) continue;
+                var names = new List<string>();
+                bool all = true;
+                foreach (string[] side in new[] { b.day, b.night })
+                    for (int j = 0; j < side.Length && all; j++)
+                    {
+                        if (!Seen(side[j])) { all = false; break; }
+                        ThingDef t = DefDatabase<ThingDef>.GetNamedSilentFail(side[j]);
+                        string n = t == null ? side[j] : t.label;
+                        if (!names.Contains(n)) names.Add(n);
+                    }
+                if (!all || names.Count == 0) continue;
+                chapters.Add(b.key);
+                Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
+                s.stackCount = 100;
+                GenPlace.TryPlaceThing(s, by.Position, by.Map, ThingPlaceMode.Near);
+                Find.LetterStack.ReceiveLetter("The pit log: " + b.name,
+                    "Every creature of " + b.name + " (" + (b.Stratum ? "below the unbottom" : "layer " + b.depth) + (b.season < 0 ? "" : ", in " + PitBiomes.SeasonName(b.season)) + "), by day and by night, is in the colony's log now:\n\n"
+                    + GenText.ToCommaList(names, true) + ".\n\nThat chapter is closed. The collector has paid 100 silver for it; it is with " + by.LabelShort + ".\n\n"
+                    + chapters.Count + " places done.",
+                    LetterDefOf.PositiveEvent, new LookTargets(by));
+            }
         }
 
         // ---------------------------------------------------------------- the button, on colonists in the cesspit and on its holes

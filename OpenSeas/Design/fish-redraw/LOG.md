@@ -461,3 +461,62 @@
 ## 2026-12-11, round 91: drawn to the lamp (phase 2)
 - At night a lit diver's lamp draws small wild non-hunting creatures in from 12 cells until six hang round the diver; a message the first time on a layer
 - Files: Source/PitDiverLamp.cs, Design/Cesspit.md
+
+## 2026-12-11, round 92: someone who never came up (phase 2)
+- New landmark (layer 2+): a lost diver's worn helmet, maybe a lamp and flares, a few coins on dark silt; a letter with one of six last notes when found
+- Files: Source/PitLandmarks.cs, Design/Cesspit.md
+
+## 2026-12-11, note
+- The user asked for every open idea in Design/Cesspit.md built, one a round, except night-only dishes (struck as dropped)
+
+## 2026-12-11, round 93: the tether winch (phase 2)
+- New beach building OS_PitTether: divers on layers within its line's reach skip the breath wait and are not drawn by the angler's lure; starts at 2 layers, "Lengthen the line" adds one for steel and cloth on the map, doubling each time, for ever
+- Files: Source/PitTether.cs (new), Source/CesspitDive.cs, Source/PitLure.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTether.png, Design/Cesspit.md
+
+## 2026-12-11, round 94: the rope ladder (phase 2)
+- New item OS_PitRopeLadder (crafting spot/tailor: cloth, wood, steel); "Hang the rope ladder" on a diver carrying one clears the breath wait for the whole party on the layer, used up
+- Files: Source/PitLadder.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRopeLadder.png, Design/Cesspit.md
+
+## 2026-12-11, round 95: buddy breathing (phase 2)
+- "Share air with ..." on a diver beside a colonist shorter of air (by 0.15+): their breath used is averaged; icon art
+- Files: Source/PitBuddy.cs (new), Source/CesspitDive.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBuddy.png, Design/Cesspit.md
+
+## 2026-12-11, round 96: suit wear (phase 2)
+- Down the hole to pressure 2+ past a diver's rating: their suit loses a seventh of its hit points; under 40% it is cracked and they use air twice as fast (status line and messages)
+- Files: Source/PitSuitWear.cs (new), Source/CesspitBody.cs, Source/CesspitDive.cs, Design/Cesspit.md
+
+## 2026-12-11, round 97: weighted boots (phase 2)
+- New apparel OS_PitWeightedBoots (feet; tailor's bench; leather + steel): -0.5 move speed worn, +1.1 on cesspit layers via StatPart_PitBoots on MoveSpeed
+- Files: Source/PitBoots.cs (new), Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitWeightedBoots.png, Design/Cesspit.md
+
+## 2026-12-11, round 98: the heated stone (phase 2)
+- New item OS_PitHeatedStone (campfire: stone blocks + wood): carried, +6 degrees warmth on the layers for about two hours, then it goes cold and is gone
+- Files: Source/PitHeatedStone.cs (new), Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitHeatedStone.png, Design/Cesspit.md
+
+## 2026-12-11, round 99: the pit diver title (phase 2)
+- Colonists who reach layer 5+ get hediff OS_PitDiverTitle ("pit diver", PitGear pressure +0.25 for good) and a letter, once each
+- Files: Source/PitDiverTitle.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 100: the depth gauge (phase 2)
+- On-screen panel at the top middle while a layer is viewed: layer and place, pressure, water temperature, day/night, tether reach, and each colonist's air and surfacing state; click to fold
+- Files: Source/PitGauge.cs (new), Design/Cesspit.md
+
+## 2026-12-11, round 101: darker past the unbottom (phase 2)
+- Past layer 8 each layer's light is a little dimmer (0.22 down to 0.1) and more indigo; the depth gauge says how far below the unbottom (and no longer repeats the place's name)
+- Files: Source/PitLight.cs, Source/PitGauge.cs, Design/Cesspit.md
+
+## 2026-12-11, round 102: the whirlpool turns (phase 2)
+- The cesspit's world-map icon rotates slowly with the game clock (CesspitSite.ExpandingIconRotation override)
+- Files: Source/Cesspit.cs, Design/Cesspit.md
+
+## 2026-12-11, round 103: the pit log's chapters (phase 2)
+- When every day and night creature of a place is in the pit log, a letter closes its chapter (lists them; 100 silver from the collector), once a place, saved
+- Files: Source/PitLog.cs, Design/Cesspit.md
+
+## 2026-12-11, round 104: night creatures sulk by day (phase 2)
+- Colony-owned night-only cesspit creatures get hediff OS_PitSulking by day (move x0.7, market value x1.3), removed at night; a message the first time
+- Files: Source/PitSulk.cs (new), Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 105: the krakenling grows (phase 2)
+- A colony-kept krakenling: warning letter after a year; after two it becomes a wild manhunting kraken of its grade (threat letter); saved
+- Files: Source/PitKrakenling.cs (new), Design/Cesspit.md

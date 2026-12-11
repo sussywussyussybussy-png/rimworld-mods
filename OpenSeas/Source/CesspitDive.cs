@@ -566,6 +566,7 @@ namespace OpenSeas
         {
             int t;
             if (p == null || !ready.TryGetValue(p, out t)) return 0;
+            if (PitTether.Holds(depth)) return 0;                  // clipped on to the tether line (round 1207)
             return Mathf.Max(0, t - Find.TickManager.TicksGame);
         }
 
@@ -915,6 +916,10 @@ namespace OpenSeas
                         try { Record(d, down, party); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the depth record: " + e, 81224388); }
                     }
+                    try { PitSuitWear.Dove(party, down); }      // suits worn past their depth (round 1210)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] suit wear: " + e, 81224442); }
+                    try { PitDiverTitle.Earn(party, down); }     // the pit diver's name (round 1213)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit diver title: " + e, 81224443); }
                     try { CesspitFish.Followed(m, drifters); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
@@ -1122,6 +1127,14 @@ namespace OpenSeas
             try { bait = PitBait.Button(__instance); }       // a bait line in the pack (PitBait.cs, round 1194)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bait button: " + e, 81224437); }
             if (bait != null) mine.Add(bait);
+            Command ladder = null;
+            try { ladder = PitLadder.Button(__instance); }   // a rope ladder in the pack (PitLadder.cs, round 1208)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ladder button: " + e, 81224440); }
+            if (ladder != null) mine.Add(ladder);
+            Command buddy = null;
+            try { buddy = PitBuddy.Button(__instance); }     // buddy breathing (PitBuddy.cs, round 1209)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the share-air button: " + e, 81224441); }
+            if (buddy != null) mine.Add(buddy);
             return mine;
         }
     }

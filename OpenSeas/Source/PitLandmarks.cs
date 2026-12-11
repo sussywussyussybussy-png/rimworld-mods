@@ -16,6 +16,9 @@
 //  - A GEYSER (round 1204): a squat cone of crust round a vent, on a ring of vent crust. Once found it blows every
 //    2000 ticks (it hisses a look before): a colonist within two and a half cells is thrown up off the floor in the
 //    plume and is ready to go straight back up, without waiting for their breath (CesspitDive.Ready).
+//  - A LOST DIVER (round 1206, layer 2 down): the last of someone who never came up, on a patch of dark silt: their
+//    helmet, worn through, sometimes their lamp, a flare or two, a few coins. When found, a letter with the note they
+//    left (one of six).
 // A lair's keeper, once dead, leaves a trophy by its body: its fang (OS_PitKeeperFang, round 1186).
 // Each is found when a colonist first comes within ten cells of it: a message says what it is. Layers are not kept,
 // so neither are their landmarks once the party has gone deeper or up.
@@ -86,6 +89,7 @@ namespace OpenSeas
                         state[i] = 1;
                         Messages.Message(d.LabelShort + " has found " + Words(kinds[i]), new LookTargets(cells[i], map), MessageTypeDefOf.PositiveEvent, false);
                         PitWonder.Play(cells[i], map);                       // heard (round 1201)
+                        if (kinds[i] == "lostdiver") LastNote(d, cells[i]);
                     }
                     if (kinds[i] == "shrine" && state[i] == 1 && d.Position.InHorDistOf(cells[i], 3f) && !knelt.Contains(d.thingIDNumber))
                     {
@@ -127,6 +131,23 @@ namespace OpenSeas
             }
         }
 
+        // the note a lost diver left (round 1206)
+        static readonly string[] notes = {
+            "\"Air for ten minutes. The way up is behind the thing that is waiting. If you find this, it was not your fault either. Tell Marta the boat is hers.\"",
+            "\"Went one layer too far. The light up there looks very far away. It is quite beautiful here. I did not expect that.\"",
+            "\"Day three. The pocket of air is smaller every time I come back to it. The little fish have stopped being afraid of me.\"",
+            "\"Whoever you are: do not follow the singing. I am writing this so that one of us does not.\"",
+            "\"Lost the line. Lost the lamp. Found this place, and some quiet. Leave my helmet where it is, unless you need it more than I do.\"",
+            "\"I only came down for one more look.\"" };
+
+        void LastNote(Pawn finder, IntVec3 at)
+        {
+            Find.LetterStack.ReceiveLetter("Someone who never came up",
+                finder.LabelShort + " has found what is left of a diver, a long way down: a helmet worn through, and a note scratched on a slate, still legible.\n\n"
+                + notes[Rand.Range(0, notes.Length)] + "\n\nNobody up top knows who they were.",
+                LetterDefOf.NeutralEvent, new LookTargets(at, map));
+        }
+
         // a dead keeper's fang, dropped by its body (round 1186)
         void Trophies()
         {
@@ -158,6 +179,7 @@ namespace OpenSeas
                 case "lair": return "a lair. Something big lives in it.";
                 case "midden": return "a shell midden. Something has eaten here for a very long time.";
                 case "geyser": return "a geyser. Every so often it blows, and anyone standing by it is thrown up off the floor.";
+                case "lostdiver": return "what is left of a diver who never came up.";
                 case "shrine": return "a sunken shrine. Someone left offerings at the statue's feet.";
             }
             return "something.";
@@ -184,13 +206,13 @@ namespace OpenSeas
             PitLandmarks here = map.GetComponent<PitLandmarks>();
             if (here == null) return;
             int n = 1 + (Rand.Chance(0.4f) ? 1 : 0) + (depth >= 5 && Rand.Chance(0.3f) ? 1 : 0);
-            var pool = new List<string> { "wreck", "air", "nest", "lair", "shrine", "midden", "geyser" };
+            var pool = new List<string> { "wreck", "air", "nest", "lair", "shrine", "midden", "geyser", "lostdiver" };
             var placed = new List<IntVec3>();
             for (int k = 0; k < n && pool.Count > 0; k++)
             {
                 string kind = pool.RandomElementByWeight(delegate(string s)
                 {
-                    return s == "wreck" ? 3f : s == "air" ? 2f + depth * 0.5f : s == "nest" ? 2f : s == "shrine" ? 1.5f : s == "midden" ? 2f : s == "geyser" ? 1.5f : depth >= 2 ? 2f : 0.5f;
+                    return s == "wreck" ? 3f : s == "air" ? 2f + depth * 0.5f : s == "nest" ? 2f : s == "shrine" ? 1.5f : s == "midden" ? 2f : s == "geyser" ? 1.5f : s == "lostdiver" ? (depth >= 2 ? 1.5f : 0f) : depth >= 2 ? 2f : 0.5f;
                 });
                 pool.Remove(kind);
                 IntVec3 at;
@@ -204,6 +226,7 @@ namespace OpenSeas
                     else if (kind == "shrine") Shrine(map, at);
                     else if (kind == "midden") Midden(map, at);
                     else if (kind == "geyser") Geyser(map, at);
+                    else if (kind == "lostdiver") LostDiver(map, at);
                     Pawn keeper = null;
                     if (kind == "lair") keeper = Lair(map, at, depth, rock);
                     here.Add(kind, at, keeper == null ? -1 : keeper.thingIDNumber);
@@ -390,6 +413,28 @@ namespace OpenSeas
             }
             ThingDef vent = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Geyser");
             if (vent != null) GenSpawn.Spawn(vent, at, map);
+        }
+
+        // the last of a diver: a worn helmet, maybe a lamp, a flare or two, a few coins, on dark silt (round 1206)
+        static void LostDiver(Map map, IntVec3 at)
+        {
+            TerrainDef silt = Floor(CesspitLayers.DarkSilt);
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 2.6f, true))
+            {
+                if (!c.InBounds(map)) continue;
+                Clear(map, c);
+                if (silt != null && Rand.Chance(0.8f)) map.terrainGrid.SetTerrain(c, silt);
+            }
+            ThingDef helm = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitHelmet");
+            if (helm != null)
+            {
+                Thing h = ThingMaker.MakeThing(helm, helm.MadeFromStuff ? GenStuff.DefaultStuffFor(helm) : null);
+                if (h.def.useHitPoints) h.HitPoints = Mathf.Max(1, Mathf.RoundToInt(h.MaxHitPoints * Rand.Range(0.2f, 0.45f)));
+                GenPlace.TryPlaceThing(h, at, map, ThingPlaceMode.Near);
+            }
+            if (Rand.Chance(0.5f)) Drop(map, PitDiverLamp.LampDef, 1, 1, at, 1.5f);
+            if (Rand.Chance(0.6f)) Drop(map, "OS_PitFlare", 1, 2, at, 1.5f);
+            Drop(map, "Silver", 8, 30, at, 1.5f);
         }
 
         // Who guards a nest (the biome's own predators) or keeps a lair (a hunter of divers, the biome's own if it has

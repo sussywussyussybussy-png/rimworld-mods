@@ -212,6 +212,7 @@ namespace OpenSeas
             float warm = 0f;
             foreach (PitGear g in Gear(p)) warm += g.warm;
             if (CarriesSunsucker(p)) warm += SunsuckerWarmth;
+            if (CompPitHeatedStone.Carries(p)) warm += CompPitHeatedStone.Warmth;        // a heated stone in the pack (round 1212)
             return bare + Mathf.Min(0f, worn - bare) * 0.5f - warm;
         }
 
@@ -261,7 +262,7 @@ namespace OpenSeas
             Defs();
             Hediff h = breathDef == null ? null : p.health.hediffSet.GetFirstHediffOfDef(breathDef);
             float used = h == null ? 0f : h.Severity;
-            return Mathf.RoundToInt((1f - used) * Air(p) / (AirUse(depth) * Buoyed(p)));
+            return Mathf.RoundToInt((1f - used) * Air(p) / (AirUse(depth) * Buoyed(p) * PitSuitWear.Leak(p)));
         }
 
         // BELL KELP FLOATS (round 1122): a diver carrying ten or more bell kelp (in hand and pack together) is held up by
@@ -299,7 +300,9 @@ namespace OpenSeas
             return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "")
                 + (x < 0f ? ", chilled by " + t.ToString("0") + "°C water (" + (-x).ToString("0") + "° too cold)" : x > 0f ? ", scalded by " + t.ToString("0") + "°C water (" + x.ToString("0") + "° too hot)" : "")
                 + (CarriesSunsucker(p) ? ", warmed by a sunsucker" : "")
-                + (Buoyed(p) < 1f ? ", buoyed by bell kelp" : "");
+                + (CompPitHeatedStone.Carries(p) ? ", warmed by a heated stone" : "")
+                + (Buoyed(p) < 1f ? ", buoyed by bell kelp" : "")
+                + (PitSuitWear.IsCracked(p) ? ", suit cracked and leaking" : "");
         }
 
         // Every Step ticks, for everyone of the colony on the layer.
@@ -334,7 +337,7 @@ namespace OpenSeas
                 Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
                 if (b == null) { b = HediffMaker.MakeHediff(breathDef, p); b.Severity = 0.001f; p.health.AddHediff(b); }
                 float before = b.Severity;
-                b.Severity = Mathf.Min(1f, b.Severity + Step * use * Buoyed(p) / Air(p));
+                b.Severity = Mathf.Min(1f, b.Severity + Step * use * Buoyed(p) * PitSuitWear.Leak(p) / Air(p));      // a cracked suit leaks (round 1210)
                 if (before < 0.6f && b.Severity >= 0.6f && p.IsColonist)
                     Messages.Message(p.LabelShort + " is running short of air (" + Time(AirLeft(p, CesspitDive.Get.depth)) + " left).", p, MessageTypeDefOf.NegativeEvent, false);
                 if (b.Severity >= 1f)

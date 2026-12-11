@@ -236,49 +236,50 @@ What it means for the build:
     Strike as built and add more.
 
 ## Ideas (add to this every round)
-- A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
-- A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
+- **The user (11 Dec): build every open idea below, one a round, except night-only dishes (not worth it).**
+- ~~A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).~~ Done in round 1214.
+- ~~A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.~~ Done in round 1207 (the tether winch, lengthened for ever at a doubling cost).
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
-- A lost diver's gear, found on a deeper layer, from someone who never came up.
+- ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
-- The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
+- ~~The whirlpool on the world map turns slowly (a dynamic drawer for the world object).~~ Done in round 1216 (its icon's rotation).
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
-- A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
+- ~~A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.~~ The pit log is that bestiary (a message for each new creature); round 1217 gave it chapters, a letter for each place completed.
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
 - ~~The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.~~ Done in round 1154.
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
-- A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
+- ~~A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.~~ Done in round 1214 as the on-screen gauge (the dive buttons already list each diver's status).
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
 - ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
-- A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
+- ~~A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).~~ Done in round 1208 (carried in the pack, hung from a button).
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
-- The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
+- ~~The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).~~ Done in round 1215 (the light, not the floor, deepens; the gauge counts).
 - ~~Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.~~ Done in round 537 (PitLandmarks' air pocket).
-- A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
+- ~~A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.~~ Done in round 1209.
 - ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118; the chamber in round 1119.
 - ~~Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).~~ Dropped (round 1176 check): the bubble carp lives in the crystal shallows, where nobody needs air; its bubble got a use in round 1154 instead.
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
-- A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
+- ~~A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.~~ Done in round 1212.
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
 - A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
-- Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
+- ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
-- Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
-- A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
+- ~~Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.~~ Done in round 1211.
+- ~~A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).~~ Done in round 1213.
 - ~~Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).~~ Done in round 1133.
 - Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
-- Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
+- ~~Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).~~ Covered by the pit log and its chapters (round 1217); letters cannot hold a drawing.
 - ~~Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.~~ Done in spirit by redesign 56 (the inkwing's Ink way: a cloud in the attacker's face, and it is gone).
 - ~~Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).~~ Done in round 1128 (an extra twinfish, not a dish).
 - ~~The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.~~ Done in round 1127.
@@ -306,8 +307,8 @@ What it means for the build:
 - ~~A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.~~ The lure done in round 1194 (bait line).
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
-- Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
-- Night-only dishes: some recipes want a creature that only comes out at night.
+- ~~Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.~~ Done in round 1218.
+- ~~Night-only dishes: some recipes want a creature that only comes out at night.~~ Dropped (the user, 11 Dec: hard and not worth it).
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - ~~The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.~~ Done in round 1191 (a hide carried in the pack).
@@ -322,9 +323,9 @@ What it means for the build:
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
 - ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
 - ~~The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.~~ Done in round 1148.
-- A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
+- ~~A krakenling raised from small (tamed) grows, over years, into something nobody should keep.~~ Done in round 1219.
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
-- A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
+- ~~A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.~~ Done as the pit log (round 1217: the letter for each place completed).
 - ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
 - ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
@@ -4547,6 +4548,76 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1219 (11 Dec), the krakenling grows
+
+A krakenling kept by the colony (lassoed, tamed) is counted from the day it was first the colony's (PitKrakenling.cs, a GameComponent, saved). After a year a letter: it is the size of a dog now, darker, with gold lights coming in along its arms, and it watches whoever feeds it; somebody should think about letting it go. After two it is what it always was going to be: the krakenling is gone, and a kraken of its grade stands in its place, nobody's, hunting everyone near (permanent manhunter), with a threat letter ("Something nobody should keep"). Release it or sell it before then.
+Files: Source/PitKrakenling.cs (new).
+
+### Round 1218 (11 Dec), night creatures sulk by day
+
+A creature of the cesspit that only ever comes out at night (in some place's night life and no place's day life), kept by the colony (lassoed, tamed), sulks by day wherever it is (6 to 20 by that map's clock): hediff OS_PitSulking, move speed x0.7 and, a curiosity few have seen awake by daylight, market value x1.3. At night it is itself again. A message the first time each one sulks (this session). PitSulk.cs, a GameComponent looking every 2500 ticks over every map.
+Files: Source/PitSulk.cs (new), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1217 (11 Dec), the pit log's chapters
+
+The pit log was already the cesspit's bestiary (every creature seen, place by place, day and night, "???" for the rest). Now it has chapters (PitLog.Chapters, saved as osPitLogChapters): when every day and night creature of one place is in the log, a letter closes that place's chapter, lists them all by name, and the collector pays 100 silver for it ("12 places done"). Once a place; the open eye has none. A reason to go back at night to a place seen only by day, or in another season.
+Files: Source/PitLog.cs.
+
+### Round 1216 (11 Dec), the whirlpool turns
+
+The cesspit's spiral icon on the world map now turns slowly (CesspitSite.ExpandingIconRotation), with the game's clock: one turn in two minutes at normal speed, faster at higher speeds, still while paused. The "something turns slowly, like water going down a drain" of its description, seen from orbit.
+Files: Source/Cesspit.cs.
+
+### Round 1215 (11 Dec), darker past the unbottom
+
+Below layer 8 every layer is a little darker than the one above (PitLight.Glow: from the unbottom's 0.22 down by 0.012 a layer to a floor of 0.1, about layer 18, where it stays; before, every layer past 8 had the same 0.14), and its light a little more abyss-indigo (PitLight's sky colour, 6% more a layer, up to 60%). The depth gauge's first line counts it ("layer 12, the drowned library, 4 below the unbottom"); it also no longer says the place's name twice. The floor's own colour is the stratum's; it is the light that deepens.
+Files: Source/PitLight.cs, Source/PitGauge.cs.
+
+### Round 1214 (11 Dec), the depth gauge
+
+While a cesspit layer is on screen, a small dark-blue panel at the top middle of the screen reads it (PitGauge.cs, a MapComponent drawn in MapComponentOnGUI, not in the world view or screenshots): the layer and its place; pressure, the water's temperature, day or night and how far the tether line reaches; and for each colonist on the layer (up to eight) their air left (white, yellow under half, red under a quarter) and whether they can go up yet ("breath 40s", "can go up", or "clipped on" within the tether's reach). Click it to fold it to its first line and back.
+Files: Source/PitGauge.cs (new).
+
+### Round 1213 (11 Dec), the pit diver
+
+A colonist who comes down the hole to layer 5 or deeper earns the name (PitDiverTitle.cs): a lasting mark in their health tab (hediff OS_PitDiverTitle, "pit diver", pale blue), and their body has learned the depth, standing a quarter more pressure for good (the hediff carries PitGear pressure 0.25, which CesspitBody.Rating already counts). A letter names those who earned it on that dive, once each.
+Files: Source/PitDiverTitle.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1212 (11 Dec), the heated stone
+
+A heated stone (OS_PitHeatedStone, recipe OS_PitHeatStone at a campfire: 2 stone blocks, 4 wood; art CesspitArt.py `heatedstone`), a stone taken hot out of the embers and wrapped in a rag. Carried down in the pack (or in hand) it keeps a diver 6 degrees warmer in the cold layers (CesspitBody.WetMin, as the sunsucker's warm belly; the status line says "warmed by a heated stone") for about two hours from when it came out of the fire (CompPitHeatedStone, saved). Then it has gone cold and is let fall (a message if it was in a diver's pack on a layer). A reason to keep a campfire going on the beach.
+Files: Source/PitHeatedStone.cs (new), Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitHeatedStone.png.
+
+### Round 1211 (11 Dec), weighted boots
+
+Weighted boots (OS_PitWeightedBoots, feet, shell layer; made at a tailor's bench from 30 plain leather and 25 steel; art CesspitArt.py `weightedboots`): lead in the soles, brass toecaps. On land they drag (move speed -0.5 while worn); on a cesspit layer they keep the diver's feet on the floor and they stride along, +1.1 move speed there (StatPart_PitBoots on MoveSpeed, added at startup), +0.6 in all. Something to change into on the beach.
+Files: Source/PitBoots.cs (new), Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitWeightedBoots.png.
+
+### Round 1210 (11 Dec), suit wear
+
+Going down the hole to a layer whose pressure is two or more past what a diver can stand now costs their suit (PitSuitWear.cs; the worn pit gear that adds the most pressure, else air) a seventh of its hit points ("*creak*", a message). A suit under 40% of its hit points is cracked: its wearer uses air twice as fast (CesspitBody's air step and AirLeft), the dive status line says "suit cracked and leaking", and a message says when it happens. A suit is mended as any apparel is. A reason not to push far past one's gear, besides the crushing.
+Files: Source/PitSuitWear.cs (new), Source/CesspitBody.cs, Source/CesspitDive.cs.
+
+### Round 1209 (11 Dec), buddy breathing
+
+On a layer, a diver standing next to a colonist who is shorter of air than they are (by at least a sixth of a tank) gets a button, "Share air with ..." (PitBuddy.cs; icon CesspitArt.py `buddy`, two helmets on one hose). The two breathe from one mouthpiece until they are even: each is left with the same share of their air (their OS_PitBreath severities averaged). It saves the one in trouble at the cost of the pair.
+Files: Source/PitBuddy.cs (new), Source/CesspitDive.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBuddy.png.
+
+### Round 1208 (11 Dec), the rope ladder
+
+A rope ladder (OS_PitRopeLadder, recipe OS_PitMakeRopeLadder at a crafting spot or tailor's bench: 20 cloth, 10 wood, 2 steel; art CesspitArt.py `ropeladder`) goes in a diver's pack. On a layer, a button on the diver, "Hang the rope ladder", lets it down: the whole party on the layer gets their breath at once and can go straight up (CesspitDive.Ready). The ladder stays behind, so it is used up. Below the tether line's reach it is the one way to hurry; the button is greyed where the tether already reaches, or when nobody is waiting.
+Files: Source/PitLadder.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRopeLadder.png.
+
+### Round 1207 (11 Dec), the tether winch
+
+A tether winch (OS_PitTether, Building_PitTether in PitTether.cs; Misc, beach only; 60 steel, 40 wood, 30 cloth; art CesspitArt.py `tether`) pays a line down the whirlpool. While the party is on a layer the line reaches, every diver is clipped on: they come straight up without waiting for their breath (CesspitDive.WaitLeft), and the deep angler's lure cannot draw them off (PitLure). The line starts two layers long. The user asked for it to lengthen for ever at a cost that grows exponentially: a button on the winch, "Lengthen the line", splices on one more layer for steel and cloth taken from the beach map, each layer twice the one before (50 steel and 25 cloth for the third, 100 and 50 for the fourth, 200 and 100 for the fifth, 3200 and 1600 for the ninth, and on down the unbottom). The longest line on the beach counts; its inspect pane says how far it reaches.
+Files: Source/PitTether.cs (new), Source/CesspitDive.cs, Source/PitLure.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTether.png.
+
+### Round 1206 (11 Dec), someone who never came up
+
+An eighth landmark (PitLandmarks.cs, weight 1.5, layer 2 and down): what is left of a diver who never came up, on a patch of dark silt. Their pit helmet, worn through (a fifth to under half its hit points), half the time their diver's lamp, often a flare or two, a few coins. When a colonist finds it, a letter with the note they scratched on a slate, one of six ("I only came down for one more look."). No new art: the things are the mod's own.
+Files: Source/PitLandmarks.cs.
 
 ### Round 1205 (11 Dec), drawn to the lamp
 
