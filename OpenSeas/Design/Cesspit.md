@@ -668,7 +668,7 @@ What it means for the build:
 - The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
 - ~~A dance in the evening: two colonists near the organ dance (a social thought between them).~~ Done in round 1341.
 - The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).
-- The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.
+- ~~The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.~~ Done in round 1344.
 - A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).
 - The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
 - ~~The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.~~ Done in round 1339.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1344 (11 Dec), the one in the mirror
+In the drowned fairground's hall of mirrors, when one reflection is not the diver (three times in ten), and the colony has dead of its own whom the diver did not dislike, it is one of them, by name: they look well, and smile, and lift a hand. Not only sad: "saw them in the mirror" (+2, three days), and the diver's grief for them eases (PitLost.Soften). With no dead, it is still a stranger (-2), as before (PitFair.TheirDead, Mirrors).
+Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1343 (11 Dec), the barker comes for its due
 A barker cormorant sees a diver carrying anything won at the drowned fair (fair tickets, a goldfish in a bag, in their pack) from 1.75 times as far, as if they owed it (PitFair.Owed, a factor on the sight distance in PitHunt.Watch). Winning at the fair now has a small cost on the way out.

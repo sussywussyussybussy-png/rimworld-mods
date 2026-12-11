@@ -30152,4 +30152,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE ONE IN THE MIRROR (round 1344, PitFair.Mirrors) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MirrorDead</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw them in the mirror</label>
+        <description>In the hall of mirrors at the bottom of the sea, in one of the moths, there was somebody we lost, standing where I stood. They looked well. They smiled at me. I don't know what it was. I'm glad I saw it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

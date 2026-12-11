@@ -1060,3 +1060,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 230: the barker comes for its due (phase 2)
 - Barker cormorants spot divers carrying fair tickets or a bagged goldfish from 1.75x as far (PitFair.Owed in PitHunt.Watch).
 - Files: Source/PitFair.cs, Source/PitHunt.cs; Design/Cesspit.md round 1343. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 231: the one in the mirror (phase 2)
+- The stranger in the hall of mirrors is now one of the colony's dead, by name, when there are any: +2 and their grief eases (PitFair.TheirDead).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1344. Compiles clean. Not tested in the game.

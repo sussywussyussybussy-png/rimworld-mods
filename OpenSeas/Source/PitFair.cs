@@ -237,6 +237,20 @@ namespace OpenSeas
             }
         }
 
+        // one of the colony's dead whom p thought well of (or did not know), at random, or null
+        static Pawn TheirDead(Pawn p)
+        {
+            var dead = new List<Pawn>();
+            foreach (Pawn x in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            {
+                if (x == null || !x.Dead || x == p || x.Faction != Faction.OfPlayer || !x.RaceProps.Humanlike) continue;
+                int op = 0;
+                try { if (p.relations != null) op = p.relations.OpinionOf(x); } catch { }
+                if (op >= 0) dead.Add(x);
+            }
+            return dead.Count > 0 ? dead.RandomElement() : null;
+        }
+
         static void Mirrors(Map map, PitMapMemory mem)
         {
             List<FishPawn> carp = All(map, CarpDef);
@@ -249,6 +263,18 @@ namespace OpenSeas
                 if (near < MirrorCount) continue;
                 mem.mirrored.Add(p.thingIDNumber);
                 bool laugh = Rand.Chance(0.7f);
+                Pawn dead = laugh ? null : TheirDead(p);
+                if (dead != null)
+                {
+                    // round 1344: the someone in the mirror is one of the colony's dead, by name, and seeing them is not
+                    // only sad: "saw them in the mirror" (+2), and the grief for them eases a little (PitLost.Soften)
+                    PitThoughts.Give(p, "OS_PitThought_MirrorDead");
+                    PitLost.Soften(p, dead);
+                    Ticket(p, "hall of mirrors");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*" + dead.LabelShort + "?*", 3f);
+                    Messages.Message(p.LabelShort + " is in among the mirror sea moths in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched and squashed. Except one. In one of them, standing just where " + p.LabelShort + " is standing, is " + dead.LabelShort + ", who died. " + dead.LabelShort + " looked well. They smiled, and lifted a hand. Then the moth turned, and it was gone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    continue;
+                }
                 PitThoughts.Give(p, "OS_PitThought_HallOfMirrors", laugh ? 0 : 1);
                 Ticket(p, "hall of mirrors");
                 MoteMaker.ThrowText(p.DrawPos, map, laugh ? "*ha!*" : "*...who's that?*", 3f);
