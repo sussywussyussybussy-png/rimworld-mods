@@ -271,7 +271,7 @@ What it means for the build:
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
 - A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
-- Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
+- ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
 - Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
 - A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1210 (11 Dec), suit wear
+
+Going down the hole to a layer whose pressure is two or more past what a diver can stand now costs their suit (PitSuitWear.cs; the worn pit gear that adds the most pressure, else air) a seventh of its hit points ("*creak*", a message). A suit under 40% of its hit points is cracked: its wearer uses air twice as fast (CesspitBody's air step and AirLeft), the dive status line says "suit cracked and leaking", and a message says when it happens. A suit is mended as any apparel is. A reason not to push far past one's gear, besides the crushing.
+Files: Source/PitSuitWear.cs (new), Source/CesspitBody.cs, Source/CesspitDive.cs.
 
 ### Round 1209 (11 Dec), buddy breathing
 

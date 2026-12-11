@@ -916,6 +916,8 @@ namespace OpenSeas
                         try { Record(d, down, party); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the depth record: " + e, 81224388); }
                     }
+                    try { PitSuitWear.Dove(party, down); }      // suits worn past their depth (round 1210)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] suit wear: " + e, 81224442); }
                     try { CesspitFish.Followed(m, drifters); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);

@@ -480,3 +480,7 @@
 ## 2026-12-11, round 95: buddy breathing (phase 2)
 - "Share air with ..." on a diver beside a colonist shorter of air (by 0.15+): their breath used is averaged; icon art
 - Files: Source/PitBuddy.cs (new), Source/CesspitDive.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBuddy.png, Design/Cesspit.md
+
+## 2026-12-11, round 96: suit wear (phase 2)
+- Down the hole to pressure 2+ past a diver's rating: their suit loses a seventh of its hit points; under 40% it is cracked and they use air twice as fast (status line and messages)
+- Files: Source/PitSuitWear.cs (new), Source/CesspitBody.cs, Source/CesspitDive.cs, Design/Cesspit.md
