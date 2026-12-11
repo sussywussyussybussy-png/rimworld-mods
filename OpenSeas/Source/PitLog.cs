@@ -59,6 +59,7 @@ namespace OpenSeas
         public bool nurseryAsleep;                                                 // every cradle rocked in one dive (PitNursery, round 689)
         public List<string> posted = new List<string>();                            // letters posted to the colony's dead, "dead|writer|deadName|writerName" (PitPost, round 691)
         public List<string> written = new List<string>();                           // "writer|dead": who has written to whom
+        public bool philatelistCame;                                                // the philatelist's visit for the framed album (round 1367)
         public List<int> stamps = new List<int>();                                  // stamp designs stuck into the colony's album (PitPost, round 698)
         public int sortedLetters;
         public List<string> fairGone = new List<string>();                          // the drowned fairground's goes the colony has had (PitFair, round 709)
@@ -440,6 +441,7 @@ namespace OpenSeas
             if (stationsSeen == null) stationsSeen = new List<string>();
             Scribe_Values.Look(ref lineDone, "osPitLogLineDone", false);
             Scribe_Collections.Look(ref stamps, "osPitLogStamps", LookMode.Value);
+            Scribe_Values.Look(ref philatelistCame, "osPitLogPhilatelist", false);
             if (stamps == null) stamps = new List<int>();
             Scribe_Values.Look(ref springHotUntil, "osPitLogSpringHot", 0);
             Scribe_Values.Look(ref springTipped, "osPitLogSpringTipped", false);

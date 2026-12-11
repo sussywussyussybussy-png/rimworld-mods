@@ -834,6 +834,64 @@ namespace OpenSeas
             }
         }
 
+        // THE PHILATELIST (round 1367): word of a full album of the sea's stamps gets round. Once, some afternoon after the
+        // album is framed and standing at home (spawned), a philatelist turns up at the door with a magnifying glass and
+        // offers a fortune for it: PhilatelistOffer silver, less the more it has faded (CompPitAlbumFade). The colony
+        // chooses: sell (the frame goes, the silver is left where it stood) or keep it ("refused the philatelist", +3 to all).
+        public const int PhilatelistOffer = 4000;
+        public const float PhilatelistHourly = 1f / 192f;      // about one afternoon in eight
+
+        public static void Philatelist()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.philatelistCame || log.stamps.Count < Stamps.Length) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FrameDef);
+            if (def == null) return;
+            Thing frame = null;
+            foreach (Map m in Find.Maps)
+            {
+                if (!m.IsPlayerHome) continue;
+                List<Thing> all = m.listerThings.ThingsOfDef(def);
+                if (all.Count > 0) { frame = all[0]; break; }
+            }
+            if (frame == null) return;
+            int h = GenLocalDate.HourOfDay(frame.Map);
+            if (h < 13 || h > 17 || !Rand.Chance(PhilatelistHourly)) return;
+            log.philatelistCame = true;
+            CompPitAlbumFade fc = frame.TryGetComp<CompPitAlbumFade>();
+            float fade = fc != null ? fc.Fade : 0f;
+            int offer = (int)(PhilatelistOffer * (1f - 0.75f * fade));
+            Map map = frame.Map;
+            IntVec3 at = frame.Position;
+            string state = fade < 0.05f ? "every colour as bright as the day it was printed" : fade < 0.5f ? "a little faded, which he tuts at" : "faded, badly, which nearly makes him weep";
+            DiaNode root = new DiaNode("A thin man in a long coat has come to the door with a magnifying glass on a ribbon round his neck. A philatelist: he has heard, he will not say how, that the colony has a complete set of the stamps from the bottom of the sea, framed, the Shark's Shadow upside down and the Last Letter that was never issued.\n\nHe has looked at it for a long time, very close, " + state + ". He offers " + offer + " silver for it, frame and all, at once.");
+            DiaOption sell = new DiaOption("Sell him the album (" + offer + " silver)");
+            sell.action = delegate
+            {
+                try
+                {
+                    if (frame.Destroyed) return;
+                    frame.Destroy(DestroyMode.Vanish);
+                    Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    silver.stackCount = offer;
+                    GenPlace.TryPlaceThing(silver, at, map, ThingPlaceMode.Near);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] selling the album: " + e, 81224563); }
+            };
+            sell.link = new DiaNode("He counts it out on the table, coin by coin, and wraps the frame in a blanket as if it were a child, and goes off down the road with it under his arm, not looking back. The wall where it stood looks very bare.");
+            sell.link.options.Add(DiaOption.DefaultOK);
+            DiaOption keep = new DiaOption("Keep it");
+            keep.action = delegate
+            {
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_KeptAlbum");
+            };
+            keep.link = new DiaNode("He looks at it a little longer, and sighs, and puts the magnifying glass back inside his coat. \"Quite right,\" he says. \"Quite right. I wouldn't either.\" And he goes. Everyone looks at the album a little differently afterwards.");
+            keep.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(sell);
+            root.options.Add(keep);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The philatelist"));
+        }
+
         // THE DEAD-LETTER OFFICE (round 1336). At the start of a dive a door with a frosted glass panel, DEAD LETTERS on
         // it in gold, stands by a wall (OS_PitFeature_DeadLetterDoor). It is locked: the postmaster has the key, and at
         // night the dead-letter ray has the run of the room. It opens to a diver who stands at it DoorLooks looks, once a
@@ -1073,6 +1131,7 @@ namespace OpenSeas
     {
         public const float Bright = 0.6f, FadeDays = 60f, FadeBeauty = 0.7f;
         float fade;
+        public float Fade { get { return fade; } }
 
         public override void PostExposeData()
         {

@@ -647,7 +647,7 @@ What it means for the build:
 - A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.
 - ~~Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.~~ Done in round 1363.
 - A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
-- A philatelist visitor who comes to see the framed album and offers a fortune for it.
+- ~~A philatelist visitor who comes to see the framed album and offers a fortune for it.~~ Done in round 1367.
 - ~~The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.~~ Done in round 1366.
 - Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.
 - The calliope whale alive makes every carousel horse rideable at night too, and its breath plays a tune that lifts everyone on the layer.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1367 (11 Dec), the philatelist
+
+Once, some afternoon after the stamp album is full and its frame stands at home, a philatelist turns up at the door with a magnifying glass on a ribbon and offers a fortune for it: 4000 silver, less the more it has faded in the light. A dialog lets the colony choose: sell (the frame goes, the silver is left where it stood) or keep it ("refused the philatelist", +3 to everyone, three days).
+
+Files: Source/PitPost.cs, Source/PitLog.cs, Source/PitBottles.cs, Defs/Cesspit.xml.
 
 ### Round 1366 (11 Dec), the album fades in the light
 
