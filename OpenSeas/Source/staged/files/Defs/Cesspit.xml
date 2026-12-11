@@ -25637,4 +25637,20 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </HediffDef>
 
+  <!-- lights that swim (round 1155, PitLiveLight.cs): the unseen light a glowing creature carries at night; its colour
+       is set to the creature's own when it is made -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitCreatureLight</defName>
+    <label>a creature's light</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(170,230,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

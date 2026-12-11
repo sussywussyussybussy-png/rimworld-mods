@@ -1,0 +1,92 @@
+// LIGHTS THAT SWIM (round 1155). The creatures of the cesspit that make their own light (PitGlow's list: the lumenfish,
+// the ember goby, the lantern jelly, the firefly squid, the lamp-jaw's lamp and the rest) only lit their dishes. Now,
+// at night on a layer, every one of them that is alive carries a small light of its own colour with it: an unseen
+// glower (OS_PitCreatureLight) that is moved to where the creature is every 250 ticks (from PitHunt), so the dark of
+// the layer is pricked with moving lights. At most MaxLights at once, the nearest to the divers first; by day, and when
+// a creature dies or goes, its light goes out. Kept per map, not saved: lights left lying from before (a loaded game) are put out
+// first. ErrorOnce 81224407. Not tested in the game. C# 5.
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitLiveLight
+    {
+        public const string LightDef = "OS_PitCreatureLight";
+        public const int MaxLights = 24;
+        static readonly Dictionary<int, Thing> lights = new Dictionary<int, Thing>();     // creature id -> its light
+        static Map last;
+
+        public static void Tick(Map map)
+        {
+            if (map == null || CesspitLayers.DepthOf(map) < 1) return;
+            ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(LightDef);
+            if (ld == null) return;
+            if (map != last)
+            {
+                // a new layer, or a game loaded: any light left lying from before is nobody's now
+                lights.Clear(); last = map;
+                List<Thing> old = new List<Thing>(map.listerThings.ThingsOfDef(ld));
+                for (int i = 0; i < old.Count; i++) Out(old[i]);
+            }
+            if (!PitBiomes.NightNow()) { Clear(); return; }
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            var glowing = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && !f.Dead && f.Spawned && f.Fish != null && PitGlow.LightOf(f.Fish.defName) != null) glowing.Add(f);
+            }
+            if (glowing.Count > MaxLights && ours.Count > 0)
+                glowing.Sort(delegate(Pawn a, Pawn b) { return Near(a, ours).CompareTo(Near(b, ours)); });
+            var keep = new HashSet<int>();
+            for (int i = 0; i < glowing.Count && i < MaxLights; i++)
+            {
+                Pawn f = glowing[i];
+                keep.Add(f.thingIDNumber);
+                Thing l;
+                if (lights.TryGetValue(f.thingIDNumber, out l) && l != null && l.Spawned)
+                {
+                    if (l.Position == f.Position) continue;
+                    l.DeSpawn();
+                    GenSpawn.Spawn(l, f.Position, map);
+                    continue;
+                }
+                l = ThingMaker.MakeThing(ld);
+                CompGlower g = ((ThingWithComps)l).GetComp<CompGlower>();
+                ColorInt? c = PitGlow.LightOf(((FishPawn)f).Fish.defName);
+                if (g != null && c.HasValue) g.GlowColor = c.Value;
+                GenSpawn.Spawn(l, f.Position, map);
+                lights[f.thingIDNumber] = l;
+            }
+            List<int> gone = null;
+            foreach (KeyValuePair<int, Thing> kv in lights)
+                if (!keep.Contains(kv.Key)) { if (gone == null) gone = new List<int>(); gone.Add(kv.Key); }
+            if (gone != null) for (int i = 0; i < gone.Count; i++) { Out(lights[gone[i]]); lights.Remove(gone[i]); }
+        }
+
+        static float Near(Pawn f, IReadOnlyList<Pawn> ours)
+        {
+            float best = float.MaxValue;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                float d = (ours[i].Position - f.Position).LengthHorizontalSquared;
+                if (d < best) best = d;
+            }
+            return best;
+        }
+
+        static void Clear()
+        {
+            foreach (KeyValuePair<int, Thing> kv in lights) Out(kv.Value);
+            lights.Clear();
+        }
+
+        static void Out(Thing l)
+        {
+            if (l != null && !l.Destroyed) l.Destroy(DestroyMode.Vanish);
+        }
+    }
+}

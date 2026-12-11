@@ -238,3 +238,9 @@
 - The first ranged shot at each bubble carp is absorbed by its bubble. Compiled clean.
 - Files: Source/PitBubble.cs (new), Source/FishSwim.cs (PreApplyDamage hook), Source/PitWays.cs (comment),
   Design/Cesspit.md (round 1154; idea struck).
+
+## 2026-12-11, round 41: lights that swim (phase 2)
+- At night on a layer, glowing creatures carry a moving light of their own colour (up to 24, nearest the divers).
+  Lantern jelly and lamplighter octopus added to PitGlow's lights. Compiled clean; Cesspit.xml parses.
+- Files: Source/PitLiveLight.cs (new), Source/PitGlow.cs (LightOf, two colours), Source/PitHunt.cs (hook),
+  Source/staged/files/Defs/Cesspit.xml (OS_PitCreatureLight), Design/Cesspit.md (round 1155; idea struck).

@@ -315,7 +315,7 @@ What it means for the build:
 - A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.
 - A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
-- Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.
+- ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
 - Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
 - The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).
 - The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1155 (11 Dec), lights that swim
+- The creatures that make their own light (PitGlow's list, now with the lantern jelly and the lamplighter octopus too) only lit their dishes. Now at night on a layer each one alive carries a small light of its own colour with it (radius 3.5), moved to where it is every few seconds, so the dark is pricked with moving lights and a diver can see what is coming. At most 24 at once, the nearest to the divers first; by day they go out
+- PitLiveLight.cs from PitHunt's 250-tick list, an unseen glower OS_PitCreatureLight; lights left from a loaded game are put out; ErrorOnce 81224407
 
 ### Round 1154 (11 Dec), the bubble carp's bubble
 - The bubble carp of the crystal shallows blows its bubble when threatened, and it was said never to work. Once, it does: the first shot fired at each carp from a ranged weapon is lost in the bubble ("pop!", a puff of bubbles) and does it no harm. After that the bubble is gone; blades are never stopped

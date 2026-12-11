@@ -25,6 +25,14 @@ namespace OpenSeas
 {
     public static class PitGlow
     {
+        // the colour of a creature's own light, or null if it makes none (PitLiveLight, round 1155)
+        public static ColorInt? LightOf(string defName)
+        {
+            ColorInt c;
+            if (defName != null && Lights.TryGetValue(defName, out c)) return c;
+            return null;
+        }
+
         // creature -> the colour of its light (r, g, b)
         static readonly Dictionary<string, ColorInt> Lights = new Dictionary<string, ColorInt>
         {
@@ -35,6 +43,8 @@ namespace OpenSeas
             { "Fish_Pit_AuroraLongneck", new ColorInt(110, 255, 170, 0) },
             { "Fish_Pit_MirrorStar", new ColorInt(230, 240, 255, 0) },      // a mirror urchin (redesign 57)
             { "Fish_Pit_FrostKrill", new ColorInt(160, 220, 255, 0) },
+            { "Fish_Pit_LanternJelly", new ColorInt(255, 200, 120, 0) },      // round 1155: its lantern
+            { "Fish_Pit_LamplighterOctopus", new ColorInt(255, 214, 140, 0) },     // round 1155: the lamps it carries
             { "Fish_Pit_AuroraStar", new ColorInt(120, 255, 190, 0) },
             { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder bombardier beetle (redesign 54)
             { "Fish_Pit_LavaNewt", new ColorInt(255, 110, 40, 0) },
