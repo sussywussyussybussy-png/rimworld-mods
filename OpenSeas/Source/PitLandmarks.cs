@@ -13,6 +13,7 @@
 //    visit each.
 //  - A SHELL MIDDEN (round 1185): low heaps of old shells where something ate for years, a few giant clams still
 //    shut among them (to be opened: PitClams), tide shells to pick up and now and then a pearl.
+// A lair's keeper, once dead, leaves a trophy by its body: its fang (OS_PitKeeperFang, round 1186).
 // Each is found when a colonist first comes within ten cells of it: a message says what it is. Layers are not kept,
 // so neither are their landmarks once the party has gone deeper or up.
 //
@@ -32,6 +33,7 @@ namespace OpenSeas
         List<string> kinds = new List<string>();
         List<IntVec3> cells = new List<IntVec3>();
         List<int> state = new List<int>();          // 0 not found, 1 found, 2 (a nest) its guards have turned
+        List<int> keepers = new List<int>();        // a lair's keeper (its thingIDNumber), -1 when none or its trophy was given
         HashSet<int> knelt = new HashSet<int>();    // who has stood at the shrine this visit (not saved: a visit's worth)
 
         public PitLandmarks(Map map) : base(map) { }
@@ -44,9 +46,12 @@ namespace OpenSeas
             if (kinds == null) kinds = new List<string>();
             if (cells == null) cells = new List<IntVec3>();
             if (state == null) state = new List<int>();
+            Scribe_Collections.Look(ref keepers, "osLmKeepers", LookMode.Value);
+            if (keepers == null) keepers = new List<int>();
+            while (keepers.Count < kinds.Count) keepers.Add(-1);          // saves from before round 1186
         }
 
-        public void Add(string kind, IntVec3 at) { kinds.Add(kind); cells.Add(at); state.Add(0); }
+        public void Add(string kind, IntVec3 at, int keeper) { kinds.Add(kind); cells.Add(at); state.Add(0); keepers.Add(keeper); }
 
         public static bool IsAir(Pawn p)
         {
@@ -64,6 +69,7 @@ namespace OpenSeas
 
         void Look()
         {
+            Trophies();
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < kinds.Count; i++)
             {
@@ -88,6 +94,27 @@ namespace OpenSeas
                         Stir(cells[i], d);
                         break;
                     }
+                }
+            }
+        }
+
+        // a dead keeper's fang, dropped by its body (round 1186)
+        void Trophies()
+        {
+            for (int i = 0; i < keepers.Count; i++)
+            {
+                if (keepers[i] < 0) continue;
+                List<Thing> bodies = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+                for (int j = 0; j < bodies.Count; j++)
+                {
+                    Corpse c = bodies[j] as Corpse;
+                    if (c == null || c.InnerPawn == null || c.InnerPawn.thingIDNumber != keepers[i] || !c.Spawned) continue;
+                    keepers[i] = -1;
+                    ThingDef fang = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitKeeperFang");
+                    if (fang == null) break;
+                    GenPlace.TryPlaceThing(ThingMaker.MakeThing(fang), c.Position, map, ThingPlaceMode.Near);
+                    Messages.Message("The keeper of the lair is dead. Its fang lies by the body: something to show, up top.", new LookTargets(c.Position, map), MessageTypeDefOf.PositiveEvent, false);
+                    break;
                 }
             }
         }
@@ -146,8 +173,9 @@ namespace OpenSeas
                     else if (kind == "nest") Nest(map, at, depth);
                     else if (kind == "shrine") Shrine(map, at);
                     else if (kind == "midden") Midden(map, at);
-                    else Lair(map, at, depth, rock);
-                    here.Add(kind, at);
+                    Pawn keeper = null;
+                    if (kind == "lair") keeper = Lair(map, at, depth, rock);
+                    here.Add(kind, at, keeper == null ? -1 : keeper.thingIDNumber);
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] placing a cesspit landmark: " + e, 81223956); }
             }
@@ -252,7 +280,7 @@ namespace OpenSeas
             for (int i = 0; i < g && guard != null; i++) Spawn(map, guard, at, 5f, FishGrade.RollGrade());
         }
 
-        static void Lair(Map map, IntVec3 at, int depth, ThingDef rock)
+        static Pawn Lair(Map map, IntVec3 at, int depth, ThingDef rock)
         {
             TerrainDef bones = Floor(CesspitLayers.BoneSand);
             Vector3 out_ = (map.Center - at).ToVector3().normalized;
@@ -266,10 +294,11 @@ namespace OpenSeas
                 else if (r < 7.6f && !mouth && rock != null && c.GetEdifice(map) == null) GenSpawn.Spawn(rock, c, map);
             }
             ThingDef beast = Guard(depth, true);
-            if (beast != null) Spawn(map, beast, at, 1.5f, Rand.Chance(0.3f) ? FishGrade.Epic : FishGrade.Rare);
+            Pawn keeper = beast == null ? null : Spawn(map, beast, at, 1.5f, Rand.Chance(0.3f) ? FishGrade.Epic : FishGrade.Rare);
             Drop(map, "Gold", 15, 40, at, 3f);
             Drop(map, "Silver", 40, 160, at, 3f);
             if (Rand.Chance(0.3f)) Drop(map, "OS_PitCharm", 1, 1, at, 3f);
+            return keeper;
         }
 
         // a statue on old tiles, a column at each corner, an offering at its feet (round 1184)
@@ -350,10 +379,10 @@ namespace OpenSeas
             return best;
         }
 
-        static void Spawn(Map map, ThingDef fish, IntVec3 at, float radius, int grade)
+        static Pawn Spawn(Map map, ThingDef fish, IntVec3 at, float radius, int grade)
         {
             FishInfo info = FishKinds.OfFish(fish);
-            if (info == null || info.kind == null) return;
+            if (info == null || info.kind == null) return null;
             IntVec3 c = at;
             for (int i = 0; i < 16; i++)
             {
@@ -363,6 +392,7 @@ namespace OpenSeas
             Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
             FishGrade.Give(p, grade, FishGrade.RollLook(grade));
             GenSpawn.Spawn(p, c, map, Rot4.Random);
+            return p;
         }
     }
 }

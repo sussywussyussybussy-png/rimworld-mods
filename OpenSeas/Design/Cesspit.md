@@ -311,9 +311,9 @@ What it means for the build:
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
-- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
+- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, ~~a cage of a creature that can be freed and tamed~~ (the drowned menagerie's cages, round 710).
 - ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
-- A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
+- ~~A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.~~ Done in round 1186.
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
 - Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
@@ -326,7 +326,7 @@ What it means for the build:
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
 - A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
 - The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.
-- The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".
+- ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
 - Bank could comment on the dish when one is eaten, with a short thought from him.
 - More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
@@ -337,7 +337,7 @@ What it means for the build:
 - ~~The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.~~ Done in round 1147.
 - ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
 - The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
-- The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
+- ~~The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).~~ Covered: its bite scalds (PitWays).
 - ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
@@ -4547,6 +4547,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1186 (11 Dec), the keeper's fang
+A lair's keeper is now remembered by its landmark (PitLandmarks keeps its thingIDNumber, saved as osLmKeepers; older
+saves pad with -1). When its corpse lies on the layer, a keeper's fang (new item OS_PitKeeperFang, value 120,
+beauty 8, art PitKeeperFang from CesspitArt.keeperfang) is dropped by the body with a message. Once per keeper.
+Struck three stale ideas (the star whale's song, the magma wyrm's smoulder, the freeable cage).
+Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitKeeperFang.png.
 
 ### Round 1185 (11 Dec), the shell midden
 A sixth landmark kind in PitLandmarks (weight 2, any layer): 4 to 7 shell heaps (new OS_PitFeature_ShellHeap,

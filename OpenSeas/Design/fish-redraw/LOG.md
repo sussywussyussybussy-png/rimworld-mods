@@ -379,3 +379,8 @@
 ## 2026-12-11, round 71: the shell midden (phase 2)
 - New landmark kind "midden": shell heaps (new feature OS_PitFeature_ShellHeap with art), shut clams to open, tide shells, sometimes a pearl
 - Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (shellheap), Textures/OpenSeas/Cesspit/Features/ShellHeap/ShellHeapA-C.png, Design/Cesspit.md
+
+## 2026-12-11, round 72: the keeper's fang (phase 2)
+- A lair keeper's death drops OS_PitKeeperFang (new trophy item with art) by its corpse; keeper ids saved in PitLandmarks
+- Struck 3 stale ideas in Design/Cesspit.md
+- Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (keeperfang), Textures/OpenSeas/Cesspit/PitKeeperFang.png, Design/Cesspit.md

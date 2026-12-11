@@ -26209,4 +26209,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </statBases>
   </ThingDef>
 
+  <!-- a dead lair keeper's trophy (round 1186, PitLandmarks.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKeeperFang</defName>
+    <label>keeper's fang</label>
+    <description>A fang as long as a forearm, curved, ivory going brown at the root, from the thing that kept a lair at the bottom of the cesspit. Whoever holds it ends up telling the story again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKeeperFang</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>120</MarketValue>
+      <Mass>0.8</Mass>
+      <Beauty>8</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>
