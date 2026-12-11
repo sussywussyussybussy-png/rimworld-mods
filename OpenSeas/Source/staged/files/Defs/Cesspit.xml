@@ -27156,4 +27156,183 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </HediffDef>
 
+  <!-- dive meals (round 1220): antifreeze stew for the cold layers, vent broth for the hot -->
+  <HediffDef>
+    <defName>OS_PitAntifreeze</defName>
+    <label>antifreeze stew</label>
+    <description>A bowl of frost hake and lumenfish stew is in this one, and the cold-water fish's blood that never freezes with it. The deep cold does not bite until it wears off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <warm>10</warm>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitVentBroth</defName>
+    <label>vent broth</label>
+    <description>A bowl of ember goby broth is in this one, black and peppery. Whatever lets the gobies sit on a hot vent has got into them too. The scalding water does not bite until it wears off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.6, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <cool>10</cool>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitAntifreezeStew</defName>
+    <label>antifreeze stew</label>
+    <description>A pale, clear stew of frost hake and lumenfish that stays cold in the bowl however long it simmers. Divers going down into the frozen layers eat it the night before and swear by it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAntifreezeStew</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_PitAntifreeze</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_AntifreezeStew</defName>
+    <label>cook antifreeze stew</label>
+    <description>Simmer frost hake or lumenfish with vegetables into a stew for the cold layers.</description>
+    <jobString>Cooking antifreeze stew.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_FrostHake</li><li>Fish_Pit_Lumenfish</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_FrostHake</li><li>Fish_Pit_Lumenfish</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitAntifreezeStew>1</OS_PitAntifreezeStew>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitVentBroth</defName>
+    <label>vent broth</label>
+    <description>A black, peppery broth of ember gobies with little orange flecks floating in it that never quite stop glowing. Divers going down to the hot vents drink it first and say it keeps the scald off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitVentBroth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_PitVentBroth</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_VentBroth</defName>
+    <label>cook vent broth</label>
+    <description>Boil ember gobies with vegetables into a broth for the hot layers.</description>
+    <jobString>Cooking vent broth.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_EmberGoby</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_EmberGoby</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitVentBroth>1</OS_PitVentBroth>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

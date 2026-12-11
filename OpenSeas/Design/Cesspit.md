@@ -267,8 +267,8 @@ What it means for the build:
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
 - ~~A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.~~ Done in round 1212.
-- Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
-- Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
+- ~~Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.~~ Done in round 1220 (antifreeze stew).
+- ~~Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.~~ Done in round 1220.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
 - A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
 - ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1220 (11 Dec), dive meals
+
+Two meals cooked at a stove for the dive ahead (Cesspit.xml; art CesspitArt.py `divemeals`): antifreeze stew (frost hake or lumenfish, half a meal's worth, and a little vegetable), a pale stew that stays cold in the bowl, gives OS_PitAntifreeze, +10 degrees of warmth in the water (PitGear warm, read by CesspitBody) for 20000 ticks; vent broth (ember gobies and vegetable), black and peppery with glowing flecks, gives OS_PitVentBroth, +10 degrees of cooling (PitGear cool) as long. Fine meals; they keep four days. Reasons to catch those three fish.
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAntifreezeStew.png, PitVentBroth.png.
 
 ### Round 1219 (11 Dec), the krakenling grows
 
