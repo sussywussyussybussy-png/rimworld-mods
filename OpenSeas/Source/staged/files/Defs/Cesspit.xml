@@ -25610,4 +25610,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- tar pools hold on (round 1143, PitTarPools.cs) -->
+  <HediffDef>
+    <defName>OS_PitTarStuck</defName>
+    <label>stuck in tar</label>
+    <description>Black tar from the floor of the cesspit has got round this one's legs and holds on. Every step pulls. It will come off in a while, once out of it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.25, 0.2)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1250~1250</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.5</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

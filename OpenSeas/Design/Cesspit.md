@@ -309,7 +309,7 @@ What it means for the build:
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
 - The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.
-- Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.
+- ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
 - More landmarks: a sunken shrine (a mood for divers who visit it), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
 - A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1143 (11 Dec), tar pools hold on
+- The tar pools (on the tar pits of layer 4 and the black maw) were only slow ground. Now anything that does not fly and stands in tar is "stuck in tar": moving halved, wearing off about twenty seconds after it gets out ("stuck!" over a diver newly caught)
+- A creature that wanders into a pool is stuck the same way, slow enough to catch or spear: a reason to drive things toward the tar
+- PitTarPools.cs, from PitHunt's 250-tick list; hediff OS_PitTarStuck; ErrorOnce 81224398
 
 ### Round 1142 (11 Dec), pairs and packs avenge
 - The ironclaw sea scorpions of the amber trench hunt in pairs now: when one turns on a diver, the other of its pair turns with it ("and the other of its pair with it")

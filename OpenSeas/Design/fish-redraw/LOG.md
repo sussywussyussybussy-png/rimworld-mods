@@ -177,3 +177,9 @@
   the divers. Struck the aurora orca pack idea (done back in round 553). Compiled clean.
 - Files: Source/PitHunt.cs (Packs, message, Avenge), Source/FishSwim.cs (FishPawn.Kill hook), Design/Cesspit.md
   (round 1142; two ideas struck).
+
+## 2026-12-11, round 29: tar pools hold on (phase 2)
+- Standing in tar on a layer now gives "stuck in tar" (moving halved, wears off ~20 s after leaving), to divers and
+  creatures alike. Compiled clean; Cesspit.xml parses.
+- Files: Source/PitTarPools.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml (OS_PitTarStuck),
+  Design/Cesspit.md (round 1143; idea struck).
