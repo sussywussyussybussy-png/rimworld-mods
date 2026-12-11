@@ -355,3 +355,7 @@
 ## 2026-12-11, round 65: meeting the rare visitors, the other nine (phase 2)
 - PitRareMeet table gets the remaining nine idle rare visitors (phantom jelly, brimstone hellbender, pickled plesiosaur/great auk, sponge hermit, paper argonaut, prism cuttle/kingfisher, hallucigenia, moon hare, titanichthys), each with mote, message and own thought (+2 to +4)
 - Files: Source/PitRareMeet.cs, Source/staged/files/Defs/Cesspit.xml (9 thoughts), Design/Cesspit.md
+
+## 2026-12-11, round 66: the last idle creatures (phase 2)
+- Swept every roster creature against the code again: 5 more idle rare visitors added to PitRareMeet (glass stag, hummingfish, kettle octopus, thunderbird, brinicle rotifer; 5 thoughts) and 2 day creatures given PitWays (saltfin Alarm, sea angel Dazzle)
+- Files: Source/PitRareMeet.cs, Source/PitWays.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md

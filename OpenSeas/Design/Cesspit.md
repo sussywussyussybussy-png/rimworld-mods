@@ -4548,6 +4548,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1180 (11 Dec), the last idle creatures
+- A second sweep of every roster creature against the code found seven more with nothing of their own. Five rare visitors join the meetings table, each with its thought: the glass stag walks past and the crabs bow, and so does the diver (+3); the hummingfish is seen where it is for once (+3); the kettle octopus over her eggs in the hottest crack (+2); the thunderbird goes over the drowned sky, its wingbeats the thunder (+5); the brinicle rotifer thaws and its crowns start to spin (+3)
+- Two day creatures get ways (PitWays): the saltfin's congregation scatters as one (Alarm); the sea angel's orange heart flares (Dazzle)
+- Every creature on every roster now has a way, a hunt, a meeting or a script of its own
+- PitRareMeet.cs, PitWays.cs; five thoughts
+
 ### Round 1179 (11 Dec), meeting the rare visitors, the other nine
 - The table of meetings (PitRareMeet) is complete: every rare visitor that had nothing to do now has its moment with the first diver to come within reach on a visit, each with its own thought:
 - the phantom jelly drifts over without noticing (+3); the brimstone hellbender soaks, content, in the hottest spring (+2); the great auk of the brine lake blinks as if to ask what year it is (+3); the sponge hermit's eyes come up out of the sponge a diver reaches for (+2); the paper argonaut is let past by the kraken's garden, and the diver with her (+4); the prism kingfisher drops past and leaves colours with no names (+4); hallucigenia walks past and nobody can tell which end is its head (+2); the moon hare grazes the dust round a diver's boots (+3); the titanichthys swims over, toothless jaw open (+4)

@@ -26074,4 +26074,70 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- meeting the rare visitors, five more (round 1180, PitRareMeet.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GlassStag</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bowed to the glass stag</label>
+        <description>A pale crab with antlers of glass walked through the forest, and the spires rang where it brushed them, and every crab bowed. I bowed too. It seemed only right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Hummingfish</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the hummingfish</label>
+        <description>Everyone says you only ever see where the hummingfish just was. I saw it, sipping from a glass flower, green as an emerald, for a whole second.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KettleMother</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the kettle octopus and her eggs</label>
+        <description>She sits over her eggs in water hot enough to cook her, never eating, for years. She looked at me and did not move. I think about her a lot.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Thunderbird</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the thunderbird flew over</label>
+        <description>A bird as wide as a boat went over me in the drowned sky with lightning down its wings, and every beat of them was thunder. I felt it in my teeth.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RotiferThaw</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched something wake after a thousand years</label>
+        <description>A soft blue thing came out of the ice, and the little wheels on its head started turning again, after thousands of years. It just went on with its day.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

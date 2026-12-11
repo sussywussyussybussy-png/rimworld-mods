@@ -10,6 +10,8 @@
 //    auk of the brine lake blinks; the sponge hermit's eyes come up; the paper argonaut is let past the kraken's garden;
 //    the prism kingfisher flashes colours with no names; hallucigenia walks past (which end?); the moon hare grazes round
 //    the diver's boots; the titanichthys swims over, jaw open.
+//  - round 1180, five more found idle: the glass stag (the glass forest), the hummingfish (the glass garden), the kettle
+//    octopus (the brine vents), the thunderbird (the drowned sky), the brinicle rotifer (the brinicle field).
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -55,6 +57,16 @@ namespace OpenSeas
                 "The moon hare has hopped across the craters to {0}, slowly, and grazed the dust round their boots, and hopped on. It did not hurry.", "OS_PitThought_MoonHare"),
             new Meet("Fish_Pit_Titanichthys", 4f, "*gape*", new Color(0.95f, 0.75f, 0.4f),
                 "The titanichthys has come down the amber trench with its great jaw hanging open and swum right over {0}. There are no teeth in it at all, and it was older than trees.", "OS_PitThought_TitanOver"),
+            new Meet("Fish_Pit_GlassStag", 3f, "*ting*", new Color(0.8f, 0.95f, 1f),
+                "The glass stag has walked past {0} through the glass forest, its antlers brushing the spires so they rang, and every crab there bowed its claws. {0} found they had bowed too.", "OS_PitThought_GlassStag"),
+            new Meet("Fish_Pit_Hummingfish", 3f, "*hum*", new Color(0.3f, 1f, 0.5f),
+                "For once {0} has seen the hummingfish where it is, and not where it just was: hanging at a glass flower an arm's length away, sipping, green as an emerald. Then it was gone.", "OS_PitThought_Hummingfish"),
+            new Meet("Fish_Pit_KettleOctopus", 3f, "*simmer*", new Color(0.75f, 0.45f, 0.9f),
+                "{0} has found the kettle octopus over her eggs in the hottest crack of the vents. She did not move, and will not, until they hatch; she only watched them, and let them watch her.", "OS_PitThought_KettleMother"),
+            new Meet("Fish_Pit_ThunderRay", 6f, "*thunder*", new Color(1f, 1f, 0.75f),
+                "The thunderbird has gone over {0} in the drowned sky, slow and huge, sparks crackling from wingtip to wingtip, and its wingbeat was the thunder.", "OS_PitThought_Thunderbird"),
+            new Meet("Fish_Pit_WhiteWaterBear", 2.5f, "*whirr*", new Color(0.7f, 0.85f, 1f),
+                "{0} has found the brinicle rotifer thawing out of the ice, its two little crowns starting to spin again after however many thousand years. It does not seem to mind the wait.", "OS_PitThought_RotiferThaw"),
         };
 
         static readonly HashSet<string> met = new HashSet<string>();     // map id / fish def
