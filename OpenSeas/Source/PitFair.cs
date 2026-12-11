@@ -319,12 +319,47 @@ namespace OpenSeas
                 Knock(p, r.Position, map);
                 MoteMaker.ThrowText(p.DrawPos, map, "*bonk!*", 2f);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + BumpJoy);
+                BumpBack(p, r, map, mem);
                 if (mem.bumped.Contains(p.thingIDNumber)) continue;
                 mem.bumped.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Dodgem");
                 Ticket(p, "dodgems");
                 Messages.Message("A dodgem porcupinefish has bumbled up to " + p.LabelShort + " in the drowned fairground and bumped right into them, bonk, on purpose, and puffed up round, and gone off, and come back round for another go. The dodgem porcupinefish bump everything: divers, each other, and, now and then, a barker cormorant, which doesn't like it at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // A DIVER WHO BUMPS BACK (round 1346): a diver good at melee, once bumped, squares up and bumps the porcupinefish back,
+        // once a dive. It is a proper contest, melee against a coin: the loser is knocked flat and laughing, the fish stunned
+        // or the diver sat down for a moment. Both ways the diver gets the laugh.
+        public const int BumpBackMelee = 10;
+        public const int BumpBackDown = 180;
+
+        static void BumpBack(Pawn p, FishPawn r, Map map, PitMapMemory mem)
+        {
+            try
+            {
+                if (p.skills == null || mem.bumpedBack.Contains(p.thingIDNumber)) return;
+                SkillRecord melee = p.skills.GetSkill(SkillDefOf.Melee);
+                if (melee == null || melee.TotallyDisabled || melee.Level < BumpBackMelee) return;
+                mem.bumpedBack.Add(p.thingIDNumber);
+                bool won = Rand.Chance(Math.Min(0.9f, 0.3f + melee.Level * 0.03f));
+                if (won)
+                {
+                    if (r.stances != null && r.stances.stunner != null) r.stances.stunner.StunFor(SharkBonk, null, false, false, false);
+                    Knock(r, p.Position, map);
+                    MoteMaker.ThrowText(r.DrawPos, map, "*BONK!*", 3f);
+                    PitThoughts.Give(p, "OS_PitThought_BumpedBack", 0);
+                    Messages.Message(p.LabelShort + " has squared up to the dodgem porcupinefish and bumped it back, hard, shoulder to spines, and the porcupinefish has gone spinning off round as a ball, dizzy, with a look of great respect. " + p.LabelShort + " can't stop laughing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else
+                {
+                    if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(BumpBackDown, null, false, false, false);
+                    MoteMaker.ThrowText(p.DrawPos, map, "*oof!*", 3f);
+                    PitThoughts.Give(p, "OS_PitThought_BumpedBack", 1);
+                    Messages.Message(p.LabelShort + " has squared up to the dodgem porcupinefish and bumped it back, and the porcupinefish has bumped back harder, and " + p.LabelShort + " has sat down hard on the fairground floor, laughing too much to get up.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[OpenSeas] dodgem bump back: " + e, 81224544); }
         }
 
         public const string TicketDef = "OS_PitFairTicket";

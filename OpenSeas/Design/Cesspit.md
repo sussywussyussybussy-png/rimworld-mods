@@ -674,7 +674,7 @@ What it means for the build:
 - ~~The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.~~ Done in round 1339.
 - ~~A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".~~ Done in round 1337.
 - ~~Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.~~ Done in round 1337.
-- A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.
+- ~~A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.~~ Done in round 1346.
 - Dodgem ray leather at home: red and chrome-spotted, makes a jacket that looks like a fairground car.
 - At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).
 - A prize booth at home: a building where tickets are cashed in, with a top shelf that shows the big prize (a carousel horse, at 100 tickets).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1346 (11 Dec), a diver who bumps back
+
+When a dodgem porcupinefish bumps a diver with Melee 10 or more, the diver squares up and bumps it back, once a dive. It's a proper contest, won more often the better the fighter: a win stuns the fish and knocks it a tile ("*BONK!*"), a loss sits the diver down for three seconds ("*oof!*"). Either way they laugh about it (+3, two stages, two days).
+
+Files: Source/PitFair.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1345 (11 Dec), a sea moth hand mirror
 A butchered mirror sea moth leaves its polished silver plates set in a driftwood handle (OS_PitHandMirror, PitKeepsakes; art PitHandMirror.png; Beauty 5). Set down at home, a colonist awake within two cells now and then looks in it, once a day each: "checked myself in the hand mirror" (+1), or, for the good-looking (Beauty trait above zero), "admired myself" (+3). The ugly do not look (CompPitHandMirror, in PitFair.cs).

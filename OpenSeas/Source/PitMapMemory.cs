@@ -76,6 +76,7 @@ namespace OpenSeas
         public int tunes;
         public Dictionary<int, int> ghostFollow = new Dictionary<int, int>();   // round 705: diver -> looks following a ghost-train olm
         public List<int> ghostRode = new List<int>(), jumped = new List<int>(), mirrored = new List<int>();
+        public List<int> bumpedBack = new List<int>();                           // round 1346: divers who bumped a dodgem back this dive
         public List<int> bumped = new List<int>();                               // round 707: divers bumped by a dodgem porcupinefish this dive                                                   // round 703: the calliope whale's tunes played this dive
         public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla penguin
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
@@ -702,6 +703,8 @@ namespace OpenSeas
             if (mirrored == null) mirrored = new List<int>();
             Scribe_Collections.Look(ref bumped, "osBumped", LookMode.Value);
             if (bumped == null) bumped = new List<int>();
+            Scribe_Collections.Look(ref bumpedBack, "osBumpedBack", LookMode.Value);
+            if (bumpedBack == null) bumpedBack = new List<int>();
             Scribe_Collections.Look(ref throwing, "osThrowing", LookMode.Value, LookMode.Value);
             if (throwing == null) throwing = new Dictionary<int, int>();
             Scribe_Collections.Look(ref hooplaWon, "osHooplaWon", LookMode.Value);

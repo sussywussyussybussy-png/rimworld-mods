@@ -1753,6 +1753,23 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_BumpedBack</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won a bumping contest</label>
+        <description>The dodgem porcupinefish bumped me, so I bumped it back, properly, and it went spinning off like a dropped ball. It came back later to try again. I think we're friends now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>lost a bumping contest</label>
+        <description>The dodgem porcupinefish bumped me, so I bumped it back, and it bumped back harder, and I sat down in the sand and couldn't get up for laughing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WholeFair</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
