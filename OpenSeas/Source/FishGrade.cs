@@ -36,7 +36,10 @@
 // seconds after the creature arrives, when that mod has settled its rank, from FishSwimMap).
 //
 // THE ITEM (CompFishGrade, put on every fish at startup by Attach, sashimi excepted, and on the meat of every
-// sea creature by AttachMeat). Fish stack only with the same rarity and variant. Price follows rarity
+// sea creature by AttachMeat, Ocean Floor's and Ocean Overhaul's among them, with Ocean Overhaul's raw fish,
+// shellfish and vent mussels, which are landed and so roll a quality as a fish does). Its quality is in its label,
+// common too: "pufferfish meat (common)".
+// Fish stack only with the same rarity and variant. Price follows rarity
 // (ValueFactor), and a dish is judged a step finer for what went into it (Dishes.Judge asks MeanGrade).
 //
 // FISHER'S EYE (FisherEye.cs; fisher, in RollOnce): the Animals skill of whoever lands a fish moves its roll.
@@ -275,9 +278,19 @@ namespace OpenSeas
                 // and every meat that has a sea specialty (Specialties.cs), so it carries a meat quality
                 List<ThingDef> special = Specialties.Meats;
                 for (int i = 0; i < special.Count; i++) if (!seaMeats.Contains(special[i])) seaMeats.Add(special[i]);
+                // and Ocean Overhaul's sea food that no creature is butchered for (raw fish, shellfish, vent mussels)
+                for (int i = 0; i < ExtraMeats.Length; i++)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(ExtraMeats[i]);
+                    if (d == null || seaMeats.Contains(d) || FishTiers.AllFish.Contains(d)) continue;
+                    if (d.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(d.thingClass)) continue;
+                    seaMeats.Add(d);
+                }
                 return seaMeats;
             }
         }
+
+        static readonly string[] ExtraMeats = { "AC_RawFish", "AC_Shellfish", "AC_VentMussels" };
 
         public static bool IsSeaMeat(ThingDef d) { return d != null && SeaMeats.Contains(d); }
 
@@ -288,7 +301,8 @@ namespace OpenSeas
             {
                 if (meat.comps == null) meat.comps = new List<CompProperties>();
                 if (HasComp(meat)) continue;
-                meat.comps.Add(new CompProperties_FishGrade { meat = true });
+                // Ocean Overhaul's raw fish, shellfish and mussels are landed, not cut: they roll a quality as a fish does
+                meat.comps.Add(new CompProperties_FishGrade { meat = Array.IndexOf(ExtraMeats, meat.defName) < 0 });
                 n++;
             }
             return n;
@@ -1180,7 +1194,7 @@ namespace OpenSeas
 
         public override string TransformLabel(string label)
         {
-            if (Meat && grade <= FishGrade.Common) return label;
+            if (!Meat && LiveFish.HasLive(parent.def)) label += " sashimi";         // the flesh of a fish that is caught alive (LiveFish.cs)
             return label + " (" + FishGrade.Words(grade, look) + ")";
         }
 

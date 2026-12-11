@@ -309,7 +309,7 @@ namespace OpenSeas
             if (!Has(look, Volatile) || p == null || !p.Spawned) return;
             try
             {
-                GenExplosion.DoExplosion(p.Position, p.Map, 2.2f, DamageDefOf.Blunt, p, damAmount: 8, ignoredThings: new List<Thing> { p });
+                GenExplosion.DoExplosion(p.Position, p.Map, 2.2f, DamageDefOf.Blunt, p, damAmount: 8, explosionSound: DamageDefOf.Bomb.soundExplosion, ignoredThings: new List<Thing> { p });      // Blunt has no sound of its own
                 Messages.Message("The " + p.LabelNoCount + " bursts.", new LookTargets(p.Position, p.Map), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a bloated creature bursting: " + e, 81223732); }

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE SUB-HAULER (Source\PitCatch.cs, PitSub): a small submarine. It sails water like any boat, dives the cesspit's
+     whirlpool with its crew aboard (who need no air while it has fuel), and, parked on the surface, answers a diver's
+     call for a submarine strike. This folder loads only with Vehicle Framework. Art: Source\AudioGen\SubArt.ps1. -->
+<Defs>
+
+  <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
+    <defName>OS_SubHauler</defName>
+    <label>sub-hauler</label>
+    <description>A stubby salvage submarine in white and sea-green, with a glass nose, twin lamps and a grab arm folded under its belly. Its crew ride in dry air as long as the air plant has fuel to burn.\n\nCrew: pilot x1, passengers x3</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/SubVehicle</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.6,3.9)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <nameable>true</nameable>
+    <buildDef>OS_SubHauler_Blueprint</buildDef>
+    <size>(2,3)</size>
+    <vehicleCategory>Transport</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Sea</vehicleType>
+    <statBases>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Heat>1</ArmorRating_Heat>
+      <MarketValue>2200</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+    <vehicleStats>
+      <Mass>140</Mass>
+      <MoveSpeed>5.5</MoveSpeed>
+      <CargoCapacity>200</CargoCapacity>
+      <RepairRate>1</RepairRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>2.2</baseBodySize>
+    </race>
+    <properties>
+      <diagonalRotation>false</diagonalRotation>
+      <track Class="Vehicles.VehicleTrack_Wake">
+        <size>0.5</size>
+        <speed>1</speed>
+      </track>
+      <riverCost>1</riverCost>
+      <roles>
+        <li>
+          <key>pilot</key>
+          <label>pilot</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <side>Front</side>
+          </hitbox>
+        </li>
+        <li>
+          <key>passenger</key>
+          <label>passenger</label>
+          <slots>3</slots>
+          <hitbox>
+            <side>Body</side>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <li>
+        <key>Hull</key>
+        <label>pressure hull</label>
+        <health>240</health>
+        <depth>External</depth>
+        <hitbox>
+          <side>Body</side>
+        </hitbox>
+      </li>
+      <li>
+        <key>Motor</key>
+        <label>motor and propeller</label>
+        <health>80</health>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <depth>Internal</depth>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+        <hitbox>
+          <side>Back</side>
+        </hitbox>
+      </li>
+      <li>
+        <key>AirPlant</key>
+        <label>air plant</label>
+        <health>70</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <side>Body</side>
+        </hitbox>
+      </li>
+      <li>
+        <key>Nose</key>
+        <label>glass nose</label>
+        <health>60</health>
+        <depth>External</depth>
+        <hitbox>
+          <side>Front</side>
+        </hitbox>
+      </li>
+    </components>
+    <comps>
+      <!-- no CompProperties_Glower: Vehicle Interior Framework's glower patch casts every glower's parent to its portal building, and on a vehicle that throws mid-spawn (the user, 10 Dec: the interface vanished on selecting the sub) -->
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>10</fuelConsumptionRate>
+        <fuelCapacity>100</fuelCapacity>
+        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBoatBaseBuildable">
+    <defName>OS_SubHauler_Blueprint</defName>
+    <label>sub-hauler</label>
+    <description>A stubby salvage submarine, built on water. It sails like any boat, dives the cesspit's whirlpool with its crew aboard, and hauls up great fish alive.\n\nCrew: pilot x1, passengers x3</description>
+    <graphicData>
+      <texPath>OpenSeas/LiveFish/SubVehicle</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.6,3.9)</drawSize>
+    </graphicData>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <size>(2,3)</size>
+    <researchPrerequisites>
+      <li>OS_SubHauler</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <costList>
+      <Steel>220</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Plasteel>20</Plasteel>
+    </costList>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <thingToSpawn>OS_SubHauler</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+
+</Defs>

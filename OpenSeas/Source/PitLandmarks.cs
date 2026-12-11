@@ -101,7 +101,7 @@ namespace OpenSeas
             {
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || f.Downed || f.Faction != null || f.InMentalState || !f.Position.InHorDistOf(at, 9f)) continue;
-                if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) n++;
+                if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true)) n++;
             }
             if (n > 0) Messages.Message("The nest's guards have seen " + by.LabelShort + ".", new LookTargets(at, map), MessageTypeDefOf.ThreatBig, false);
         }
@@ -157,7 +157,7 @@ namespace OpenSeas
         static void Clear(Map map, IntVec3 c)
         {
             Building b = c.GetEdifice(map);
-            if (b != null) b.Destroy(DestroyMode.Vanish);
+            if (b != null && !(b is CesspitHole)) { if (b.def.destroyable) b.Destroy(DestroyMode.Vanish); else b.DeSpawn(DestroyMode.Vanish); }      // features that cannot be destroyed are taken away instead; never the hole
             Plant p = c.GetPlant(map);
             if (p != null) p.Destroy(DestroyMode.Vanish);
         }

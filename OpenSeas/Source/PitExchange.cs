@@ -469,7 +469,7 @@ namespace OpenSeas
         // How much further (or less far) the party-line serval finds a diver than it would see them; 1 for anything else.
         public static float Listening(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || f.def.defName != SharkDef) return 1f;
+            if (d == null || f == null || map == null || PitHunt.FishName(f) != SharkDef) return 1f;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
             return d.Drafted ? ListenQuiet : ListenLoud;

@@ -210,6 +210,13 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's scavengers: " + e, 81223974); }
         }
 
+        // The kind of fish a creature is ("Fish_Pit_X"); its race is "OS_FishRace_Fish_Pit_X", so f.def.defName never matched.
+        public static string FishName(Thing t)
+        {
+            FishPawn fp = t as FishPawn;
+            return fp != null && fp.Fish != null ? fp.Fish.defName : null;
+        }
+
         static bool Wild(Pawn p)
         {
             return p != null && p.Spawned && !p.Dead && !p.Downed && p.Faction == null && !p.InMentalState;
@@ -362,7 +369,7 @@ namespace OpenSeas
                     if (PitBoatyard.SealedBehind(d, f, map)) continue;      // caulking termites have caulked the way behind them, against hunters further off (round 1027)
                     if (PitMill.InTheChaff(f, map)) continue;               // a chaff quelea flock went up round it and it lost them (round 1031)
                     if (PitSmithy.Lucky(d, f, map)) continue;               // a horseshoe gecko's luck, used up the first time it is needed (round 1051)
-                    if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
+                    if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true))
                     {
                         turned.Add(f);
                         try { PitWaxworks.EyesTurn(d, f, map); }            // the wax figures' glass eyes turn to look at it (round 946)
@@ -393,7 +400,7 @@ namespace OpenSeas
             {
                 FishPawn o = all[i] as FishPawn;
                 if (o == first || !Wild(o) || o.Fish != first.Fish || !o.Position.InHorDistOf(first.Position, PackRange)) continue;
-                if (o.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) n++;
+                if (o.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true)) n++;
             }
             return n;
         }

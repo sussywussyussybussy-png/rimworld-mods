@@ -587,10 +587,10 @@ namespace OpenSeas
                         int n = Mathf.Max(1, Mathf.RoundToInt(CatchSize(Stock(t), Stat(p, StatDefOf.FishingYield, 0.75f))));
                         if (d != null)
                         {
-                            Thing f = ThingMaker.MakeThing(d);
-                            f.stackCount = Mathf.Min(n, Mathf.Max(1, d.stackLimit));
+                            Thing f = LiveFish.AliveOf(d) ?? ThingMaker.MakeThing(d);        // caught alive (LiveFish.cs)
+                            if (!LiveFish.IsLive(f.def)) f.stackCount = Mathf.Min(n, Mathf.Max(1, d.stackLimit));
                             Take(t, f.stackCount);
-                            string label = f.stackCount + " " + d.label;
+                            string label = f.stackCount + " " + f.def.label;
                             Stow(c, f, null);
                             if (IsUncommon(t, d)) Messages.Message(p.LabelShort + " landed " + label + " from " + c.LabelCap + ".", c, MessageTypeDefOf.PositiveEvent, false);
                         }

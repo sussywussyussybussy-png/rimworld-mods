@@ -1,8 +1,9 @@
 // DIVING THE CESSPIT
 //
 // The cesspit's crystal water has its own way down, apart from the sea floor mods' (Diving.cs never offers itself
-// here: crystal water is not the sea's). A colonist standing in crystal water on the cesspit's surface has one
-// button, "Dive into the cesspit", which takes them (and every selected colonist standing in it) to layer 1. There
+// here: crystal water is not the sea's). A colonist in the great whirlpool in the middle of the surface (CesspitWhirl) has one
+// button, "Dive into the cesspit", which takes them (and every selected colonist in it) to layer 1; elsewhere in the crystal
+// water they get "Swim to the whirlpool". There
 // is no choice of where: the cesspit has only its own layers.
 //
 // A layer is a pocket map made fresh each time it is entered and taken away as soon as no colonist is left in it:
@@ -25,6 +26,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 using Verse.Noise;
 
 namespace OpenSeas
@@ -267,15 +269,28 @@ namespace OpenSeas
             Perlin rim = new Perlin(0.08, 2.0, 0.5, 3, seed ^ 0x55, QualityMode.Medium);
             IntVec3 mid = map.Center;
             int w = map.Size.x, h = map.Size.z;
-            foreach (IntVec3 c in map.AllCells)
+            // the layers are as big as the surface now (the user, 9 Dec): what was counted for 100 x 100 grows with it
+            float grow = Mathf.Clamp(w * h / 10000f, 1f, 4f);
+            // each place's own shape (PitLayouts); the old floor of noise for anything without one
+            PitPlan plan = new PitPlan { map = map, mid = mid, W = w, H = h, main = main, hi = hi, lo = lo, rock = wallRock };
+            plan.pool = poolFloor.NullOrEmpty() ? null : T(poolFloor, null);
+            plan.stuff = DefDatabase<ThingDef>.GetNamedSilentFail("Blocks" + (wallRock == null ? "Granite" : wallRock.defName)) ?? DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
+            string key = LayoutKey(map);
+            bool laid = false;
+            try { laid = key != null && PitLayouts.Lay(plan, key); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout for " + key + ": " + e, 81229121); }
+            if (!laid)
             {
-                float d = (float)drift.GetValue(c.x, 0, c.z);
-                map.terrainGrid.SetTerrain(c, d > high ? hi : d < low ? lo : main);
-                int edge = Mathf.Min(Mathf.Min(c.x, w - 1 - c.x), Mathf.Min(c.z, h - 1 - c.z));
-                if (wallRock != null && edge < wall + (float)rim.GetValue(c.x, 0, c.z) * 4f) GenSpawn.Spawn(wallRock, c, map);
+                foreach (IntVec3 c in map.AllCells)
+                {
+                    float d = (float)drift.GetValue(c.x, 0, c.z);
+                    map.terrainGrid.SetTerrain(c, d > high ? hi : d < low ? lo : main);
+                    int edge = Mathf.Min(Mathf.Min(c.x, w - 1 - c.x), Mathf.Min(c.z, h - 1 - c.z));
+                    if (wallRock != null && edge < wall + (float)rim.GetValue(c.x, 0, c.z) * 4f) GenSpawn.Spawn(wallRock, c, map);
+                }
+                for (int k = 0; k < boulders * grow; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
+                for (int k = 0; k < spires * grow; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
             }
-            for (int k = 0; k < boulders; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
-            for (int k = 0; k < spires; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
             for (int k = 0; k < vents; k++)
             {
                 IntVec3 c0;
@@ -284,19 +299,37 @@ namespace OpenSeas
                     if (c.InBounds(map) && Rand.Chance(0.8f)) map.terrainGrid.SetTerrain(c, crust);
             }
             if (!trench.NullOrEmpty()) Trench(map, T(trench, lo));
-            for (int k = 0; k < pools; k++) Pool(map, T(poolFloor, lo), mid);
-            for (int k = 0; k < ruins; k++) Ruin(map, wallRock, T(ruinFloor, main), mid);
+            for (int k = 0; k < pools * grow; k++) Pool(map, T(poolFloor, lo), mid);
+            if (!laid) for (int k = 0; k < ruins * grow; k++) Ruin(map, wallRock, T(ruinFloor, main), mid);
             ThingDef feat = feature.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(feature);
-            if (ribcage) Ribs(map, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib") ?? feat, mid);
+            if (ribcage && !laid) Ribs(map, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib") ?? feat, mid);
+            int featureCount = features >= 10 ? Mathf.RoundToInt(features * Mathf.Min(grow, 3f)) : features;
+            int placedFeatures = 0;
+            // the shape's own places for them first, a little apart (PitLayouts' slots)
+            if (feat != null && plan.slots.Count > 0)
+            {
+                plan.slots.Shuffle();
+                List<IntVec3> used = new List<IntVec3>();
+                for (int i = 0; i < plan.slots.Count && placedFeatures < featureCount; i++)
+                {
+                    IntVec3 s = plan.slots[i];
+                    bool close = false;
+                    for (int u = 0; u < used.Count; u++) if (used[u].InHorDistOf(s, 3f)) { close = true; break; }
+                    if (close || !Fits(map, feat, s)) continue;
+                    GenSpawn.Spawn(feat, s, map);
+                    used.Add(s);
+                    placedFeatures++;
+                }
+            }
             if (feat != null)
-                for (int k = 0; k < features; )
+                for (int k = placedFeatures; k < featureCount; )
                 {
                     IntVec3 c0;
                     if (!Open(map, mid, out c0)) break;
                     int n = Rand.RangeInclusive(1, Mathf.Max(1, featureCluster));
                     foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 2.5f, true))
                     {
-                        if (n <= 0 || k >= features) break;
+                        if (n <= 0 || k >= featureCount) break;
                         if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || !Rand.Chance(0.45f)) continue;
                         GenSpawn.Spawn(feat, c, map);
                         n--; k++;
@@ -305,7 +338,7 @@ namespace OpenSeas
                 }
             ThingDef grows = plant.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(plant);
             if (grows != null)
-                for (int k = 0; k < plantPatches; k++)
+                for (int k = 0; k < plantPatches * grow; k++)
                 {
                     IntVec3 c0;
                     if (!Open(map, mid, out c0)) continue;
@@ -329,8 +362,67 @@ namespace OpenSeas
                 if (pp != null) pp.Destroy(DestroyMode.Vanish);
                 map.terrainGrid.SetTerrain(c, lo);
             }
+            // round 27: rubble and silt fallen along the walls and rock, so the shapes look worn rather than drawn
+            try { Rubble(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout, rubble: " + e, 81229123); }
+            // nothing shut in: every open part joined to the middle (PitLayouts.Connect)
+            try { PitLayouts.Connect(plan); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's layout, joining it up: " + e, 81229122); }
             ThingDef hole = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);
             if (hole != null) GenSpawn.Spawn(hole, mid, map);
+        }
+
+        // Rubble at the feet of rock and walls: about one cell in 120 is looked at, and those against something solid
+        // (and clear of the hole) mostly get a little.
+        static void Rubble(Map map)
+        {
+            ThingDef rub = ThingDefOf.Filth_RubbleRock;
+            if (rub == null) return;
+            int tries = map.Area / 120;
+            for (int k = 0; k < tries; k++)
+            {
+                IntVec3 c = CellFinder.RandomCell(map);
+                if (!c.Standable(map) || c.InHorDistOf(map.Center, 7f) || !Rand.Chance(0.7f)) continue;
+                bool against = false;
+                for (int i = 0; i < 8 && !against; i++)
+                {
+                    IntVec3 n = c + GenAdj.AdjacentCells[i];
+                    Building b = n.InBounds(map) ? n.GetEdifice(map) : null;
+                    against = b != null && b.def.passability == Traversability.Impassable;
+                }
+                if (against) FilthMaker.TryMakeFilth(c, map, rub, Rand.RangeInclusive(1, 2));
+            }
+        }
+
+        // Which place this layer is: its generator's suffix (OS_CesspitLayer9_Nursery), or for a layer's first
+        // generator the place that is that layer all year or in spring.
+        public static string LayoutKey(Map map)
+        {
+            if (!PitBiomes.Forced.NullOrEmpty()) return PitBiomes.Forced;
+            string g = map.generatorDef == null ? null : map.generatorDef.defName;
+            if (g == null || !g.StartsWith("OS_CesspitLayer")) return null;
+            int us = g.IndexOf('_', "OS_CesspitLayer".Length);
+            if (us > 0) return g.Substring(us + 1);
+            int d;
+            if (!int.TryParse(g.Substring("OS_CesspitLayer".Length), out d)) return null;
+            for (int i = 0; i < PitBiomes.All.Count; i++)
+            {
+                PitBiome b = PitBiomes.All[i];
+                if (b.depth == d && b.season <= 0 && !b.Stratum) return b.key;
+            }
+            return null;
+        }
+
+        // A feature fits at c if every cell it covers is open ground.
+        static bool Fits(Map map, ThingDef def, IntVec3 c)
+        {
+            foreach (IntVec3 o in GenAdj.OccupiedRect(c, def.defaultPlacingRot, def.size))
+            {
+                if (!o.InBounds(map) || !o.Standable(map) || o.GetEdifice(map) != null || o.InHorDistOf(map.Center, 7f)) return false;
+                TerrainDef t = o.GetTerrain(map);
+                if (def.terrainAffordanceNeeded != null && t != null && !t.affordances.Contains(def.terrainAffordanceNeeded)) return false;
+            }
+            return true;
         }
 
         static void Trench(Map map, TerrainDef floor)
@@ -514,6 +606,7 @@ namespace OpenSeas
             {
                 Pawn p = all[i];
                 if (p.Faction == Faction.OfPlayer && !p.Dead && p.RaceProps != null && p.RaceProps.Humanlike) return false;
+                if (p.Faction == Faction.OfPlayer && PitSub.Is(p) && PitSub.Crew(p) > 0) return false;      // a sub-hauler with people aboard
             }
             return true;
         }
@@ -540,6 +633,8 @@ namespace OpenSeas
         {
             MethodInfo giz = AccessTools.Method(typeof(Pawn), "GetGizmos");
             if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(CesspitDiving), "Gizmos_Post"));
+            MethodInfo vg = PitSub.VehicleGizmos;
+            if (vg != null) h.Patch(vg, null, new HarmonyMethod(typeof(CesspitDiving), "VehGizmos_Post"));        // the sub-hauler dives too (PitCatch.cs)
             else notes.Add("the cesspit: the colonists' buttons were not found, so nobody can dive it");
             PitLight.Patch(h, notes);       // night below (PitLight.cs)
         }
@@ -553,12 +648,18 @@ namespace OpenSeas
 
         static bool InCrystal(Pawn p)
         {
-            return Diving.Diver(p) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map);
+            return (Diving.Diver(p) || PitSub.Is(p)) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map) && CesspitWhirl.In(p.Position, p.Map);      // the sub-hauler dives with its crew (PitCatch.cs)
+        }
+
+        // in the crystal water but not in the whirlpool: the only way down is in the middle
+        static bool OutsideWhirl(Pawn p)
+        {
+            return Diving.Diver(p) && Cesspit.IsSurface(p.Map) && CesspitFish.IsCrystal(p.Position, p.Map) && !CesspitWhirl.In(p.Position, p.Map);
         }
 
         static bool Below(Pawn p, CesspitDive d)
         {
-            return Diving.Diver(p) && d != null && d.Layer != null && p.Map == d.Layer;
+            return (Diving.Diver(p) || PitSub.Is(p)) && d != null && d.Layer != null && p.Map == d.Layer;
         }
 
         // ---- where one comes out
@@ -588,6 +689,7 @@ namespace OpenSeas
             bool selected = Find.Selector.IsSelected(p);
             Map was = p.Map; Vector3 wasAt = p.DrawPos;
             Decks.StepOnto(p, to, at);
+            try { PitCatch.Moved(p, was, to); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a lassoed fish between layers: " + e, 81224320); }      // THE LASSO (PitCatch.cs)
             try { if (Cesspit.IsSurface(was)) FleckMaker.WaterSplash(wasAt, was, 1.6f, 4f); } catch { }
             try { if (Cesspit.IsSurface(to)) FleckMaker.WaterSplash(p.DrawPos, to, 1.6f, 4f); } catch { }
             if (Cesspit.IsSurface(to)) CesspitBody.Breathe(p);
@@ -609,7 +711,9 @@ namespace OpenSeas
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m;
-            try { m = PocketMapUtility.GeneratePocketMap(new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize), gen, null, surface); }
+            // as big as the surface it lies under (the user, 9 Dec), never smaller than it was
+            IntVec3 size = surface != null && surface.Size.x >= CesspitDive.LayerSize ? new IntVec3(surface.Size.x, 1, surface.Size.z) : new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize);
+            try { m = PocketMapUtility.GeneratePocketMap(size, gen, null, surface); }
             finally { PitBiomes.Forced = null; }
             if (m != null && b != null && b.key == PitEye.Key) PitEye.Opened(m);
             if (m != null) Log.Message("[Open Seas] the cesspit: made layer " + depth + ", " + (b == null ? "?" : b.name + " (" + PitBiomes.SeasonName(b.season) + ")") + ", from " + gen.defName + " (map " + m.uniqueID + ")" + (rare ? ", with its rare visitor" : "") + ".");
@@ -681,7 +785,8 @@ namespace OpenSeas
                     PitBends.Ascent(p, d.depth, d.OnLayer(p));
                     try
                     {
-                        IntVec3 at = Spot(surface, Scale(p.Position, from, surface), true);
+                        IntVec3 at = CesspitWhirl.SpotIn(surface);         // up out of the whirlpool
+                        if (!at.IsValid) at = Spot(surface, Scale(p.Position, from, surface), true);
                         if (at.IsValid) Move(p, surface, at);
                     }
                     catch (Exception e) { Log.Error("[Open Seas] surfacing from the cesspit: " + e); }
@@ -896,11 +1001,31 @@ namespace OpenSeas
                         if (d.WaitLeft(o) > 0) { c.Disable(o.LabelShort + " is still getting their breath: " + Mathf.CeilToInt(d.WaitLeft(o) / 60f) + "s. The party comes up together."); break; }
                 return c;
             }
+            if (OutsideWhirl(p))
+            {
+                var swim = new Command_Action
+                {
+                    defaultLabel = "Swim to the whirlpool",
+                    defaultDesc = "The only way down into the cesspit is the great whirlpool in the middle of the crystal water. Every selected colonist in the crystal water swims to it; once in it, they can dive.",
+                    icon = Icon(true),
+                    action = delegate
+                    {
+                        if (!FirstPress()) return;
+                        foreach (Pawn x in Chosen(p, OutsideWhirl))
+                        {
+                            IntVec3 to = CesspitWhirl.SpotIn(x.Map);
+                            if (to.IsValid) x.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobTag.Misc);
+                        }
+                    }
+                };
+                if (d.Layer != null && d.depth > 1) swim.Disable("The party is down in " + CesspitLayers.Label(d.depth) + ". Nobody can reach them until they come back up to layer 1.");
+                return swim;
+            }
             if (!InCrystal(p)) return null;
             var dive = new Command_Action
             {
                 defaultLabel = "Dive into the cesspit",
-                defaultDesc = "Go down through the crystal water to the cesspit's first layer, " + CesspitLayers.Name(1) + ". Every selected colonist standing in crystal water goes too.\n\nNothing down there is kept: the layer is made new on the way down and is gone once nobody is left in it. A diver needs a minute after arriving before they can surface.\n\nNobody breathes down there: a diver has about four hours of air, plus what their gear carries, used faster the deeper they go. Out of air, they drown. Past the pressure they can stand, the water starts to crush them.\n\n" + CesspitBody.Status(p, 1),
+                defaultDesc = "Go down the whirlpool to the cesspit's first layer, " + CesspitLayers.Name(1) + ". Every selected colonist in the whirlpool goes too.\n\nNothing down there is kept: the layer is made new on the way down and is gone once nobody is left in it. A diver needs a minute after arriving before they can surface.\n\nNobody breathes down there: a diver has about four hours of air, plus what their gear carries, used faster the deeper they go. Out of air, they drown. Past the pressure they can stand, the water starts to crush them.\n\n" + CesspitBody.Status(p, 1),
                 icon = Icon(true),
                 action = delegate
                 {
@@ -915,12 +1040,26 @@ namespace OpenSeas
         static IEnumerable<Gizmo> Gizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
         {
             foreach (Gizmo g in __result) yield return g;
+            if (Mover.IsVehicle(__instance) && PitSub.LeaveVehicles) yield break;      // a vehicle's buttons come from its own patch (VehGizmos_Post)
+            foreach (Gizmo g in Mine(__instance)) yield return g;
+        }
+
+        static IEnumerable<Gizmo> VehGizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            foreach (Gizmo g in Mine(__instance)) yield return g;
+        }
+
+        static List<Gizmo> Mine(Pawn __instance)
+        {
+            var mine = new List<Gizmo>();
             Command c = null;
             extra = null;
             try { c = ButtonFor(__instance); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
-            if (c != null) yield return c;
-            if (extra != null) yield return extra;
+            if (c != null) mine.Add(c);
+            if (extra != null) mine.Add(extra);
+            return mine;
         }
     }
 }

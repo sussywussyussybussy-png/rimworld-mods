@@ -119,6 +119,10 @@
       <li>ApparelUtility</li>
     </thingCategories>
     <apparel>
+      <wornGraphicPath>OpenSeas/Worn/GodWatch</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <scoreOffset>10</scoreOffset>
       <careIfWornByCorpse>false</careIfWornByCorpse>

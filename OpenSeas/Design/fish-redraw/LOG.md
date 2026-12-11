@@ -1,6 +1,9 @@
-# Fish redraw and cesspit loop: log
+# Fish redraw / cesspit loop log
 
-One entry per round: date, what changed, files.
+- 2026-12-10 (Windows session): fallback for fish animals with no picture switched to the item icon (FishKinds.cs Graphic_FishAnimal); VCEF_RawLobster taken out of the hand-drawn set; 46 reference item pictures copied to items/. Nothing redrawn yet.
+- 2026-12-10 (Windows session): all 46 drawn by hand in Source/AudioGen/cloud/RedrawArt.py (one function per creature, each checked beside its item picture), written to Textures/OpenSeas/FishAnimal/<def>_east/_south/_north.png; wired through FishKinds.Redrawn (VCEF_RawLobster included) and 46 measured FishFillData entries (the old RawLobster entry replaced). OpenSeas.dll built and installed. Phase 1 is done.
+
+## Cloud session rounds (phase 2)
 
 ## 2026-12-11, round 1: setup, and phase 2 started (the strand)
 - Phase 1 is blocked: Design/fish-redraw/TODO.md, the item reference pictures (items/<defName>.png) and
@@ -70,7 +73,6 @@ One entry per round: date, what changed, files.
 - Between layers twelve degrees or more apart, a thermocline message and "cold!"/"warm!" over each diver. Compiled clean.
 - Files: Source/CesspitDive.cs (Thermocline, called from going down and coming up), Design/Cesspit.md (round 1124; idea struck).
 
-## 2026-12-11, note: phase 1 handed to another agent
-- The user had another agent draw the 46 fish animals. This loop no longer does phase 1, and keeps out of its files
-  (Source/FishKinds.cs, Source/FishFillData.cs, Textures/OpenSeas/FishAnimal/, Design/fish-redraw/TODO.md and items/)
-  so the two do not collide. Phase 2 (the cesspit) goes on.
+## 2026-12-11, note: phase 1 merged
+- The 46 fish (another session, entries above) merged in from cooking-update. Phase 2 (the cesspit) goes on. The cloud
+  rounds above ran before the merge; round 1's "phase 1 is blocked" was true only on the branches pushed then.

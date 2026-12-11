@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the Feeder leaves behind (Source/FeederLoot.cs). Three when it is driven off, three when it dies; the
+       Drifter (Drifter/ load folder) always comes with the second three. None of it can be made, bought or found. -->
+
+  <!-- ============================================================ Hammerfall -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>OS_Hammerfall</defName>
+    <label>Hammerfall</label>
+    <description>The arm that tore off the Feeder's hammer, lashed to a haft of its own bone. It is longer than the one who carries it is tall three times over, and it should not be possible to lift. It is.
+
+Every blow lands like a falling wall. Whoever bears it can leap a long way and come down hammer first (on water the sea is thrown out in every direction and will not touch the bearer; on land the ground itself ripples outward), sweep everything in front of them away in one great swing, or whirl with it, faster and faster, until nothing near is left standing.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/Hammerfall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.3</drawSize>
+      <onGroundRandomRotateAngle>0</onGroundRandomRotateAngle>
+    </graphicData>
+    <uiIconScale>1</uiIconScale>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Blunt</meleeHitSound>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleeBlunt</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>20</Beauty>
+      <MarketValue>14000</MarketValue>
+      <Mass>22</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeDodgeChance>-4</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <tools>
+      <li>
+        <label>haft</label>
+        <capacities>
+          <li>Poke</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>1.8</cooldownTime>
+        <armorPenetration>0.4</armorPenetration>
+        <chanceFactor>0.25</chanceFactor>
+      </li>
+      <li>
+        <label>head</label>
+        <labelUsedInLogs>false</labelUsedInLogs>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>96</power>
+        <cooldownTime>2.7</cooldownTime>
+        <armorPenetration>1.4</armorPenetration>
+        <extraMeleeDamages>
+          <li>
+            <def>Stun</def>
+            <amount>14</amount>
+            <chance>0.5</chance>
+          </li>
+        </extraMeleeDamages>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Hammerfall" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_HammerfallBearer</defName>
+    <label>bearing Hammerfall</label>
+    <description>Hammerfall is in this one's hands. It weighs what it should, and it moves as if it did not: there is something of the Feeder's strength still in it, and it lends that to whoever holds it.</description>
+    <hediffClass>OpenSeas.Hediff_Hammerfall</hediffClass>
+    <defaultLabelColor>(0.75, 0.78, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>6</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PawnFlyerBase">
+    <defName>OS_HammerLeapFlyer</defName>
+    <label>leaping</label>
+    <thingClass>OpenSeas.HammerLeapFlyer</thingClass>
+    <pawnFlyer>
+      <flightDurationMin>0.55</flightDurationMin>
+      <flightSpeed>16</flightSpeed>
+      <heightFactor>3.2</heightFactor>
+    </pawnFlyer>
+  </ThingDef>
+
+  <!-- ============================================================ feeder ampullae -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FeederAmpullae</defName>
+    <label>feeder ampullae</label>
+    <description>A strip of the Feeder's brow, set with the jelly-filled pits it hunted by. They still twitch toward anything with a heartbeat. Pressed against the skull they take root on their own, and whoever carries them feels the living world the way it did: every muscle that tenses nearby, a moment before it moves.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/Ampullae</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>6500</MarketValue>
+      <Mass>1.2</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Graft the feeder ampullae</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>OS_FeederAmpullaeGraft</hediffDef>
+        <bodyPart>Head</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_FeederAmpullaeGraft</defName>
+    <label>feeder ampullae</label>
+    <description>The Feeder's sensing pits, rooted along the brow. Every living thing nearby is felt before it is seen: where it is, which way it leans, when it is about to move.</description>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <defaultLabelColor>(0.62, 0.8, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.6</offset>
+          </li>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>0.4</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ShootingAccuracyPawn>14</ShootingAccuracyPawn>
+          <MeleeHitChance>14</MeleeHitChance>
+          <MeleeDodgeChance>22</MeleeDodgeChance>
+          <PsychicSensitivity>0.4</PsychicSensitivity>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.55</AimingDelayFactor>
+          <HuntingStealth>1.5</HuntingStealth>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ gullet stone -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>OS_GulletStone</defName>
+    <label>gullet stone</label>
+    <description>One of the stones the Feeder carried in its gut to grind what it swallowed, worn round and slick, with a tooth and a few bones bedded in it. It is far heavier than it looks until it leaves the hand: then it flies like a sling bullet and comes down like a boulder, and it is always back, wet, by the time the arm is ready again.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/GulletStone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Grenade</soundInteract>
+    <thingCategories>
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Ranged</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>5</Beauty>
+      <MarketValue>7000</MarketValue>
+      <Mass>6</Mass>
+      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <label>throw gullet stone</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>30.9</range>
+        <forcedMissRadius>0.9</forcedMissRadius>
+        <warmupTime>1.1</warmupTime>
+        <noiseRadius>6</noiseRadius>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>OS_GulletStoneThrown</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stone</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>24</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>OS_GulletStoneThrown</defName>
+    <label>gullet stone</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/GulletStone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Thump</damageDef>
+      <damageAmountBase>70</damageAmountBase>
+      <armorPenetrationBase>1.2</armorPenetrationBase>
+      <stoppingPower>3</stoppingPower>
+      <explosionRadius>2.9</explosionRadius>
+      <speed>46</speed>
+      <arcHeightFactor>1.6</arcHeightFactor>
+      <shadowSize>0.8</shadowSize>
+      <flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+
+  <!-- ============================================================ feeder hide -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FeederHide</defName>
+    <label>feeder hide</label>
+    <description>A slab of the Feeder's plated hide, still supple, still warm on the inside. It is not armour and cannot be cut into armour. It is worn once: laid over the shoulders it closes of its own accord and never opens again.
+
+Whoever wears it becomes a small Feeder: plated from brow to tail, the head spread into a hammer, eyes where no eyes were. Blades and bullets mostly fail on them, they strike with the weight of something far larger, the waves pass them by, and they are hungry all the time.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/FeederHide</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>16000</MarketValue>
+      <Mass>14</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Put on the Feeder's hide (it does not come off)</useLabel>
+        <useDuration>480</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_FeederHide</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_FeederHide</defName>
+    <label>feeder hide</label>
+    <description>The Feeder's hide has closed over this one and become their own. They are plated, hammer-browed, many-eyed: a small Feeder that walks. Almost nothing gets through the plates; what does hurts less and closes fast. They hit like the thing they have become, the sea's waves pass them by, and they must eat far more than a person should.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.6, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <renderNodeProperties>
+      <li>
+        <texPath>OpenSeas/Feederkin/Feederkin</texPath>
+        <parentTagDef>Root</parentTagDef>
+        <baseLayer>66</baseLayer>
+        <overrideMeshSize>1</overrideMeshSize>
+        <drawSize>2</drawSize>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>hammer brow</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>44</power>
+            <cooldownTime>2</cooldownTime>
+            <armorPenetration>0.9</armorPenetration>
+          </li>
+          <li>
+            <label>maw</label>
+            <capacities>
+              <li>Bite</li>
+            </capacities>
+            <power>36</power>
+            <cooldownTime>1.8</cooldownTime>
+            <armorPenetration>0.7</armorPenetration>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.25</painFactor>
+        <totalBleedFactor>0.2</totalBleedFactor>
+        <hungerRateFactor>2.4</hungerRateFactor>
+        <naturalHealingFactor>3</naturalHealingFactor>
+        <statOffsets>
+          <ArmorRating_Sharp>1.7</ArmorRating_Sharp>
+          <ArmorRating_Blunt>1.7</ArmorRating_Blunt>
+          <ArmorRating_Heat>1.0</ArmorRating_Heat>
+          <MoveSpeed>0.8</MoveSpeed>
+          <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+          <ComfyTemperatureMax>20</ComfyTemperatureMax>
+          <ToxicResistance>0.8</ToxicResistance>
+          <CarryingCapacity>120</CarryingCapacity>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.4</IncomingDamageFactor>
+          <MeleeDamageFactor>3</MeleeDamageFactor>
+          <StaggerDurationFactor>0.1</StaggerDurationFactor>
+          <SocialImpact>0.5</SocialImpact>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.3</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ second heart -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FeederSecondHeart</defName>
+    <label>feeder's second heart</label>
+    <description>The Feeder had two hearts. This is the small one, the one that kept beating when the great one was struck: a fist of black muscle ringed with cartilage, still closing and opening in the hand. Laid against an open chest it finds its own place and its own vessels. Whoever carries it bleeds little, mends in days what should take a season, and does not tire.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/SecondHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>9000</MarketValue>
+      <Mass>4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Take the second heart</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>OS_FeederSecondHeartGraft</hediffDef>
+        <bodyPart>Torso</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_FeederSecondHeartGraft</defName>
+    <label>second heart</label>
+    <description>The Feeder's lesser heart beats beside this one's own, slow and enormous. Blood is driven hard, wounds close quickly, sickness burns out fast, and rest is needed far less.</description>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <defaultLabelColor>(0.85, 0.45, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <totalBleedFactor>0.15</totalBleedFactor>
+        <naturalHealingFactor>5</naturalHealingFactor>
+        <regeneration>120</regeneration>
+        <capMods>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <offset>0.8</offset>
+          </li>
+          <li>
+            <capacity>BloodFiltration</capacity>
+            <offset>0.5</offset>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>0.3</offset>
+          </li>
+        </capMods>
+        <statFactors>
+          <ImmunityGainSpeed>2.5</ImmunityGainSpeed>
+          <RestFallRateFactor>0.4</RestFallRateFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ lament horn -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_LamentHorn</defName>
+    <label>lament horn</label>
+    <description>A horn cut from one of the Feeder's teeth. Blown, it does not sound like a horn: it sounds like the Feeder did at the end, and everything that means you harm hears it the way you once did. Worn at the belt.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/LamentHorn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>7500</MarketValue>
+      <Mass>2.5</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <wornGraphicPath>OpenSeas/Worn/LamentHorn</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <scoreOffset>4</scoreOffset>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <comps>
+      <li Class="OpenSeas.CompProperties_LamentHorn">
+        <radius>34</radius>
+        <cooldownTicks>3600</cooldownTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

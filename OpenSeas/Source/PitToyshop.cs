@@ -511,7 +511,7 @@ namespace OpenSeas
                     if (!f.Position.InHorDistOf(p.Position, JackHeard)) continue;
                     MoteMaker.ThrowText(f.DrawPos, map, "*?*", 3f);
                     if (!Rand.Chance(JackTurnChance)) continue;
-                    if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) came++;
+                    if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true)) came++;
                 }
                 Messages.Message(p.LabelShort + " stepped over a crack in the drowned toyshop's floor in the dark, and out of it, all at once, bolt upright, paws up, shrieking, sprang a jack-in-the-box meerkat, right in their face. " + p.LabelShort + " froze." + (came > 0 ? " Everything in the shop heard it. " + (came == 1 ? "Something" : came + " things") + " in the dark turned round, and is coming." : ""), new LookTargets(p), came > 0 ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
             }

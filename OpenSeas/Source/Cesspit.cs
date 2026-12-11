@@ -94,7 +94,9 @@ namespace OpenSeas
             Map m = Find.AnyPlayerHomeMap;
             if (m != null && m.Tile.Valid) return m.Tile;
             List<Settlement> ss = Find.WorldObjects.Settlements;
-            for (int i = 0; i < ss.Count; i++) if (ss[i].Faction == Faction.OfPlayer) return ss[i].Tile;
+            // (asked without Faction.OfPlayer: while a new world is made there is no player faction yet, and that logs an
+            // error for every settlement)
+            for (int i = 0; i < ss.Count; i++) if (ss[i].Faction != null && ss[i].Faction.IsPlayer) return ss[i].Tile;
             return PlanetTile.Invalid;
         }
 
@@ -230,6 +232,64 @@ namespace OpenSeas
     public static class Cesspit
     {
         public const string SiteDef = "OS_Cesspit", WaterDef = "OS_CrystalWater";
+        public const string MidDef = "OS_CrystalWaterMid", DeepDef = "OS_CrystalWaterDeep";
+
+        static void Deeper(TerrainDef from, string name, string label, string desc, Color col, float cost)
+        {
+            if (DefDatabase<TerrainDef>.GetNamedSilentFail(name) != null) return;
+            TerrainDef t = (TerrainDef)cloner.Invoke(from, null);
+            t.defName = name;
+            t.label = label;
+            t.description = desc;
+            t.color = col;
+            t.pathCost = Mathf.RoundToInt(Mathf.Max(from.pathCost, 8) * cost);
+            t.generated = true;
+            t.shortHash = 0;
+            t.modContentPack = null;
+            DefDatabase<TerrainDef>.Add(t);
+            t.PostLoad();
+        }
+
+        // The crystal water's own faint light was tried (10 Dec) and dropped by the user the same day. Maps that had
+        // it laid have its unseen glowers taken away again; the defs stay so those saves load without complaint.
+        public static void Unlight(Map map)
+        {
+            if (map == null) return;
+            int n = 0;
+            foreach (string name in new[] { "OS_CrystalGlow", "OS_CrystalGlowDim" })
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                if (d == null) continue;
+                foreach (Thing t in new List<Thing>(map.listerThings.ThingsOfDef(d))) { t.Destroy(DestroyMode.Vanish); n++; }
+            }
+            if (n > 0) Log.Message("[Open Seas] the cesspit: took away the crystal water's " + n + " points of light.");
+        }
+
+        // The crystal water deepening toward the whirlpool: three bands with ragged edges, the deepest over the
+        // whirlpool itself. Only shallow crystal water is touched (sand, bridges and anything built stay as they are).
+        // Laid when the map is made, and on a map made before this (CesspitWhirl.FinalizeInit) once.
+        public static void Deepen(Map map)
+        {
+            TerrainDef shallow = DefDatabase<TerrainDef>.GetNamedSilentFail(WaterDef), mid = DefDatabase<TerrainDef>.GetNamedSilentFail(MidDef), deep = DefDatabase<TerrainDef>.GetNamedSilentFail(DeepDef);
+            if (shallow == null || mid == null || deep == null || map == null) return;
+            foreach (IntVec3 c in map.AllCells) if (map.terrainGrid.TerrainAt(c) == mid || map.terrainGrid.TerrainAt(c) == deep) return;     // done already
+            IntVec3 mouth = CesspitWhirl.Center(map);
+            float reach = Mathf.Min(map.Size.x, map.Size.z) * 0.5f;
+            float deepR = Mathf.Max(CesspitWhirl.Radius + 4f, reach * 0.26f), midR = Mathf.Max(deepR + 8f, reach * 0.58f);
+            System.Random r = new System.Random(map.Tile * 7919 + 31);
+            float a1 = (float)r.NextDouble() * 6.28f, a2 = (float)r.NextDouble() * 6.28f, a3 = (float)r.NextDouble() * 6.28f;
+            foreach (IntVec3 c in map.AllCells)
+            {
+                if (map.terrainGrid.TerrainAt(c) != shallow) continue;
+                float dx = c.x - mouth.x, dz = c.z - mouth.z, d = Mathf.Sqrt(dx * dx + dz * dz), th = Mathf.Atan2(dz, dx);
+                float wob = 1f + 0.12f * Mathf.Sin(3f * th + a1) + 0.07f * Mathf.Sin(5f * th + a2) + 0.04f * Mathf.Sin(11f * th + a3);
+                float jitter = Mathf.Abs((c.x * 73856093) ^ (c.z * 19349663)) % 100 / 100f * 1.6f - 0.8f;      // a cell's own, so edges are ragged
+                float e = d / wob + jitter;
+                if (e <= deepR || d <= CesspitWhirl.Radius + 1f) map.terrainGrid.SetTerrain(c, deep);
+                else if (e <= midR) map.terrainGrid.SetTerrain(c, mid);
+            }
+        }
+
 
         public static bool IsSurface(Map m) { return m != null && m.Parent is CesspitSite; }
 
@@ -292,6 +352,10 @@ namespace OpenSeas
                 t.modContentPack = null;
                 DefDatabase<TerrainDef>.Add(t);
                 t.PostLoad();
+                // deeper crystal water toward the middle (the user, 10 Dec: "crystal water that gets deeper the closer
+                // you are to the center"): the same water, still waded, darker and slower to go through
+                Deeper(t, MidDef, "deep crystal water", "The cesspit's crystal water, deeper here: the sand is further down, the green going blue, and wading it is slow, chest-high work.", new Color(0.36f, 0.78f, 0.80f), 1.5f);
+                Deeper(t, DeepDef, "crystal depths", "The deepest of the cesspit's crystal water, over the whirlpool's mouth: dark blue-green and still clear enough to see far down, and only just wadeable.", new Color(0.18f, 0.52f, 0.62f), 2.1f);
             }
             catch (Exception e) { Log.Error("[Open Seas] the cesspit, making crystal water: " + e); }
             CesspitLayers.MakeTerrains();         // the layers' floors (CesspitDive.cs)

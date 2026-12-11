@@ -86,7 +86,7 @@ namespace OpenSeas
         {
             if (map == null || !c.InBounds(map)) return false;
             TerrainDef t = c.GetTerrain(map);
-            return t != null && t.defName == Cesspit.WaterDef;
+            return t != null && (t.defName == Cesspit.WaterDef || t.defName == Cesspit.MidDef || t.defName == Cesspit.DeepDef);     // any depth of it
         }
 
         // The fish that swim on this map of the cesspit; null if it is not the cesspit.
@@ -210,6 +210,7 @@ namespace OpenSeas
                 if (info == null || !CesspitFish.IsPitFish(info.fish) || Array.IndexOf(now, info.fish.defName) >= 0) continue;
                 if (info.fish.defName == rare) continue;        // the rare visitor stays, day and night
                 if (map.designationManager.DesignationOn(p, DesignationDefOf.Hunt) != null) continue;
+                if (p.MentalStateDef == MentalStateDefOf.ManhunterPermanent) continue;      // still hunting a diver: it does not slip away mid-hunt
                 bool seen = false;
                 for (int j = 0; j < ours.Count && !seen; j++) if (ours[j].Position.InHorDistOf(p.Position, 16f)) seen = true;
                 if (seen || !Rand.Chance(chance)) continue;
@@ -226,10 +227,11 @@ namespace OpenSeas
             SlipAway(now);
             Visitor();
             int have = Count();
-            if (have >= Stock) return;
+            int stock = CesspitLayers.DepthOf(map) >= 1 ? Mathf.RoundToInt(Stock * Mathf.Clamp(map.Area / 10000f, 1f, 3f)) : Stock;      // more water, more life: the layers grew to the surface's size
+            if (have >= stock) return;
             // a fresh map is stocked all at once; after that, a shoal or a pair at a time
             int rounds = have == 0 ? 8 : PitBiomes.ChangingNow() ? 3 : 1;
-            for (int r = 0; r < rounds && have < Stock; r++)
+            for (int r = 0; r < rounds * (stock / Stock) && have < stock; r++)
             {
                 ThingDef fish = CesspitFish.Pick(map);
                 FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
@@ -237,7 +239,7 @@ namespace OpenSeas
                 IntVec3 at;
                 if (!Spot(out at)) return;
                 IntRange g = info.kind.wildGroupSize;
-                int n = Mathf.Clamp(g.max > 0 ? g.RandomInRange : 1, 1, Stock - have);
+                int n = Mathf.Clamp(g.max > 0 ? g.RandomInRange : 1, 1, stock - have);
                 for (int i = 0; i < n; i++)
                 {
                     IntVec3 c = at;

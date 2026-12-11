@@ -543,7 +543,7 @@ namespace OpenSeas
 
         public static bool Thimbled(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || f.def.defName != SharkDef) return false;
+            if (d == null || f == null || map == null || PitHunt.FishName(f) != SharkDef) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             PitMapMemory mem = PitMapMemory.Of(map);

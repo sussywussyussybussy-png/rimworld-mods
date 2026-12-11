@@ -83,7 +83,7 @@ namespace OpenSeas
             Map map = f.Map;
             f.Destroy(DestroyMode.Vanish);
             GenSpawn.Spawn(v, at, map, Rot4.Random);
-            v.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            v.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true);
             Messages.Message("That was no tooth fangblenny: a viperfish was hiding in its tooth, and it has come out at " + by.LabelShort + ".", new LookTargets(v), MessageTypeDefOf.ThreatSmall, false);
         }
 

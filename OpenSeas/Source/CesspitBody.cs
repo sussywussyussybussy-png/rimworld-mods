@@ -1,6 +1,7 @@
 // THE CESSPIT AND THE BODY: air, and pressure.
 //
-// Air. Under the crystal water nobody breathes (unless they can breathe water). A diver on a layer holds their
+// Air. Under the crystal water nobody breathes (unless they can breathe water: the AC_WaterBreathing stat full;
+// part of it, from a rebreather or a diving suit of Ocean Overhaul or Ocean Floor, makes the air last longer). A diver on a layer holds their
 // breath: the "holding breath" hediff fills from nothing to full over their air, about four hours for anyone
 // (10000 ticks) plus what their gear carries (PitGear.air), used faster the deeper they are (a sixth faster for
 // every point of pressure past the first). Full, they start drowning: "drowning" grows to death in about an hour
@@ -8,7 +9,7 @@
 // comes back at once on the surface.
 //
 // Pressure. Each layer has a pressure (CesspitLayers.Pressure). What a diver can stand is 1 (the first layer), plus
-// half for the Tough, plus what their gear gives (PitGear.pressure). Past that, "crushing pressure" grows, faster
+// half for the Tough, plus what their gear gives (PitGear.pressure), plus Ocean Overhaul's depth rating. Past that, "crushing pressure" grows, faster
 // the further past, and kills at full; it eases over a day or two once the diver is up.
 //
 // Temperature. Each layer's water has its own temperature (CesspitLayers.Temperature: from 48°C at the brine vents
@@ -67,6 +68,19 @@ namespace OpenSeas
         }
     }
 
+    // The chill, scald and crush ease only once the diver is out of the layers. While they are down, the fading fought
+    // the slow build of mild water (0.0015 a degree a step against 0.006 a step of fading), so the hediff fell to nothing
+    // and came back every few seconds.
+    public class HediffComp_PitEase : HediffComp_SeverityPerDay
+    {
+        public override float SeverityChangePerDay()
+        {
+            Pawn p = Pawn;
+            if (p != null && p.Spawned && CesspitLayers.DepthOf(p.Map) >= 1) return 0f;
+            return base.SeverityChangePerDay();
+        }
+    }
+
     public static class CesspitBody
     {
         public const int BaseAir = 10000;
@@ -118,12 +132,50 @@ namespace OpenSeas
             return string.Join(", ", parts.ToArray());
         }
 
+        // WATER BREATHING, shared by Ocean Overhaul and Ocean Floor (through OceanBridge): the AC_WaterBreathing stat,
+        // 0 to 1, from genes, races, hediffs and diving gear (rebreathers about 0.6, diving suits 0.9, hard suits 0.95).
+        // Full (or Ocean Overhaul's own reckoning full) breathes down here freely; anything less makes the air last
+        // longer: 1 / (1 - breathing), at most twelve times as long.
+        static StatDef wbStat, depthStat;
+        static bool statsLooked;
+        static void Stats()
+        {
+            if (statsLooked) return;
+            statsLooked = true;
+            wbStat = DefDatabase<StatDef>.GetNamedSilentFail("AC_WaterBreathing");
+            depthStat = DefDatabase<StatDef>.GetNamedSilentFail("AC_DepthRating");
+        }
+
+        public static float WaterBreathing(Pawn p)
+        {
+            float wb = 0f;
+            try
+            {
+                Stats();
+                if (wbStat != null) wb = p.GetStatValue(wbStat, true, 250);
+            }
+            catch { }
+            if (wb < 0.999f && Diving.BreathesWater(p)) wb = 1f;
+            return Mathf.Clamp01(wb);
+        }
+
+        // Ocean Overhaul's depth rating (0 to 3, from its dive and hard suits) adds to the pressure a diver stands.
+        public static float DepthRating(Pawn p)
+        {
+            try
+            {
+                Stats();
+                return depthStat == null ? 0f : Mathf.Max(0f, p.GetStatValue(depthStat, true, 250));
+            }
+            catch { return 0f; }
+        }
+
         public static bool Breathes(Pawn p)
         {
             if (p == null || p.RaceProps == null) return true;
             if (!p.RaceProps.IsFlesh) return true;                  // mechanoids and the like
             if (FishKinds.OfRace(p.def) != null) return true;       // fish
-            return Diving.BreathesWater(p);
+            return WaterBreathing(p) >= 0.999f;
         }
 
         static TraitDef tough;
@@ -137,6 +189,7 @@ namespace OpenSeas
             }
             catch { }
             foreach (PitGear g in Gear(p)) r += g.pressure;
+            r += DepthRating(p);
             return r;
         }
 
@@ -144,6 +197,8 @@ namespace OpenSeas
         {
             int a = BaseAir;
             foreach (PitGear g in Gear(p)) a += g.air;
+            float wb = WaterBreathing(p);
+            if (wb > 0f) a = Mathf.RoundToInt(a / Mathf.Max(1f - wb, 1f / 12f));
             return a;
         }
 
@@ -258,7 +313,7 @@ namespace OpenSeas
             for (int i = 0; i < pawns.Count; i++)
             {
                 Pawn p = pawns[i];
-                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || p.health == null) continue;
+                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || p.health == null || Mover.IsVehicle(p)) continue;      // a vehicle does not breathe; its crew are inside
                 try { One(p, use, pressure); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit, air and pressure: " + e, 81223949); }
             }

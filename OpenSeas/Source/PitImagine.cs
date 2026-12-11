@@ -31,6 +31,32 @@ namespace OpenSeas
         public const float Reach = 10f;
         public const string PlantPrefix = "OS_PitPlant_Make_", GeneralPrefix = "OS_PitGeneral_Make_";
         public const string RecipePrefix = "OS_PitDish_Make_", PatternPrefix = "OS_PitDish_Pattern_", DishPrefix = "OS_PitDish_";
+        // The patterns' names end in a word, not a digit (the game will not have a ThingDef name end in a digit); a
+        // save made when they were OS_PitDish_Pattern_1 to _3 is read with the new names (Renamed, on BackCompatibility).
+        static readonly string[] tierWords = { "", "One", "Two", "Three" };
+        public static string PatternName(int tier) { return PatternPrefix + tierWords[tier]; }
+        public static int PatternTier(string defName)
+        {
+            if (defName == null || !defName.StartsWith(PatternPrefix)) return -1;
+            return Array.IndexOf(tierWords, defName.Substring(PatternPrefix.Length));
+        }
+        public static void Renamed(ref string __result, string defName)
+        {
+            if (defName == null || !defName.StartsWith(PatternPrefix)) return;
+            int k;
+            if (int.TryParse(defName.Substring(PatternPrefix.Length), out k) && k >= 1 && k <= 3) __result = PatternName(k);
+        }
+        public static void PatchRenames(Harmony h)
+        {
+            try
+            {
+                foreach (MethodInfo m in typeof(BackCompatibility).GetMethods(BindingFlags.Public | BindingFlags.Static))
+                    if (m.Name == "BackCompatibleDefName" && m.ReturnType == typeof(string) && Array.Exists(m.GetParameters(), p => p.Name == "defName"))
+                        h.Patch(m, null, new HarmonyMethod(typeof(PitImagine), "Renamed"));
+            }
+            catch (Exception e) { Log.Warning("[Open Seas] imagined dishes, old pattern names: " + e.Message); }
+        }
+
 
         public Pawn bank;
         public bool bankCame;
@@ -368,7 +394,7 @@ namespace OpenSeas
 
         static void Make()
         {
-            for (int k = 1; k <= 3; k++) patterns[k] = DefDatabase<ThingDef>.GetNamedSilentFail(PitImagine.PatternPrefix + k);
+            for (int k = 1; k <= 3; k++) patterns[k] = DefDatabase<ThingDef>.GetNamedSilentFail(PitImagine.PatternName(k));
             if (patterns[1] == null || patterns[2] == null || patterns[3] == null) { Log.Error("[Open Seas] imagined dishes: the patterns are missing."); return; }
             int n = 0;
             foreach (ThingDef fish in new List<ThingDef>(DefDatabase<ThingDef>.AllDefsListForReading))
@@ -465,7 +491,8 @@ namespace OpenSeas
         {
             if (made == null || !IsPattern(made.def) || used == null) return null;
             int tier;
-            if (!int.TryParse(made.def.defName.Substring(PitImagine.PatternPrefix.Length), out tier)) return null;
+            tier = PitImagine.PatternTier(made.def.defName);
+            if (tier < 1) return null;
             ThingDef dish = null;
             float most = 0f;
             for (int i = 0; i < used.Count; i++)
