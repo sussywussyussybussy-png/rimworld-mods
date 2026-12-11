@@ -76,6 +76,7 @@ namespace OpenSeas
         public bool stormSpared;            // THE DROWNED REVIEWER: the next storm is turned aside
         public int encoreBar = -1, encoreUntil;     // THE ENCORE's curtain calls (round 622)
         public int lastBow;
+        public int encoreCalls;                     // A STANDING OVATION: curtain calls in this encore (round 1311)
 
         public ReviewerWorld(World world) : base(world) { }
 
@@ -89,6 +90,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stormSpared, "stormSpared");
             Scribe_Values.Look(ref encoreBar, "encoreBar", -1);
             Scribe_Values.Look(ref encoreUntil, "encoreUntil");
+            Scribe_Values.Look(ref encoreCalls, "encoreCalls");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (list == null) list = new List<Reviewer>();
@@ -633,7 +635,34 @@ namespace OpenSeas
                 PitThoughts.Give(bar.host, "OS_PitThought_TookABow");
                 MoteMaker.ThrowText(bar.host.DrawPos, bar.host.Map, "takes a bow", new Color(1f, 0.85f, 0.5f), 3f);
             }
+            w.encoreCalls++;
+            if (w.encoreCalls == Ovation) Ovation_(bar);
             return 0.25f;
+        }
+
+        // A STANDING OVATION (round 1311): the third curtain call of one encore and The Limelight sends someone back to
+        // see it for themselves, and prints a second review: the bar's reputation rises again (+4), and the bar's host
+        // is glad of it (+6).
+        public const int Ovation = 3;
+        public const float OvationRep = 4f;
+
+        static void Ovation_(Building_SushiBar bar)
+        {
+            try
+            {
+                bar.reputation = Mathf.Min(100f, bar.reputation + OvationRep);
+                string[] lines =
+                {
+                    "We went back. We had to. A third curtain call, and the whole room on its feet, and the cook in the doorway not knowing where to look.",
+                    "One review was not enough. The second night was better than the first, and the first was the best dinner of the year.",
+                    "A standing ovation, at a sushi bar, for a plate. Our critic has asked to be sent again. We have said no; somebody else's turn.",
+                };
+                Find.LetterStack.ReceiveLetter("The Limelight: a second review",
+                    "Three curtain calls in one encore at " + bar.Label + ", and word got back to The Limelight. They have printed a second review, which they never do:\n\n\"" + lines.RandomElement() + "\"\n\nReputation +" + OvationRep.ToString("0") + ", now " + bar.reputation.ToString("0") + ".",
+                    LetterDefOf.PositiveEvent, new LookTargets(bar));
+                if (bar.host != null && bar.host.Spawned) PitThoughts.Give(bar.host, "OS_PitThought_StandingOvation");
+            }
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] a standing ovation: " + e, 81224524); }
         }
 
         static ThingDef encoreDef;          // what the impresario was served, from Judge to Verdict (not saved)
@@ -669,7 +698,7 @@ namespace OpenSeas
                 bar.talkUntil = now + Day * 3;
                 bar.talkBig = true;
                 bar.nextDiners = Math.Min(bar.nextDiners, now + Day / 6);
-                w.encoreBar = bar.thingIDNumber; w.encoreUntil = now + Day;
+                w.encoreBar = bar.thingIDNumber; w.encoreUntil = now + Day; w.encoreCalls = 0;
                 encore = "\n\nEncore! The Limelight has booked a second night: a large party of its readers is coming within a few hours, and they will want the " + encoreDef.label + ". Have one in the stock, and give them a show.";
             }
             encoreDef = null;

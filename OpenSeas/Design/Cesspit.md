@@ -464,21 +464,21 @@ What it means for the build:
 - ~~Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.~~ Done in round 622.
 - ~~A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).~~ Done in round 1307.
 - ~~Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.~~ Done in round 1308.
-- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.
+- ~~A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.~~ Done in round 1311.
 - ~~A diver who stands still while a penny shark rattles past is not seen.~~ Done in round 1307.
 - ~~Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.~~ Done in round 1308.
 - ~~The curator ray inspects a diver: if it stops at one long enough, the diver is given a label, and is a little famous among the aquarium's fish for the rest of the dive (they follow).~~ Done in round 624.
 - ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
-- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- ~~A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.~~ Done in round 1311.
 - ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - ~~The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.~~ Done in round 625.
-- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- ~~A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.~~ Done in round 1311.
 - ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).~~ Done in round 1309.
 - ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
-- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- ~~A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.~~ Done in round 1311.
 - ~~Killing the turnkey crab on the aquarium leaves its key: an iron key that opens one of the dry tanks, and inside, a dry room with something in it that has been waiting a long time.~~ Done in round 627.
 - ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled, and the room is an exhibit.~~ Done in round 1309.
-- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- ~~A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.~~ Done in round 1311.
 - ~~The last exhibit misses the glass: sometimes stands very still in a doorway at noon, waiting to be fed, and colonists who see it are unsettled; a sushi bar diner who sees them, though, tips.~~ Done in round 628.
 - The painted town on the back wall: a later door that opens on to the painted town itself, a small dry layer of its own, painted streets and one painted shop.
 - ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled.~~ Done in round 1309.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1311 (11 Dec), a standing ovation
+The impresario's encore (round 620) now has a top: the third curtain call of one encore (a show served on the encore night, round 622; counted in ReviewerWorld.encoreCalls, reset when an encore is booked, saved) and The Limelight prints a second review, which it never does: a letter with one of three lines, the bar's reputation +4, and the bar's host +6 for four days ("a standing ovation"). Once an encore.
+Files: Source/Reviewers.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1310 (11 Dec), the curator knows them
 The last exhibit, taken back down to the upturned aquarium, does not need the curator's long look. As soon as the curator ray comes within six steps of them it knows them (PitAquarium.Known, before the ordinary inspection): it gives them back their old label, green with age (a new brass plaque at their feet, "what it was given, through the glass, at noon"), and every fish on the layer that does not hunt leaves what it was doing and comes to look. A letter, "The curator knows them", with the label ("THE LAST EXHIBIT. Returned."); +6 for four days; and they are the labelled diver for the rest of the dive, so the fish keep coming to them first.

@@ -29551,4 +29551,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- A STANDING OVATION (round 1311, Reviewers.CurtainCall) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_StandingOvation</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a standing ovation</label>
+        <description>Three curtain calls in one night, and the papers came back to write about it again. I have never been clapped for in my life. I could get used to it.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

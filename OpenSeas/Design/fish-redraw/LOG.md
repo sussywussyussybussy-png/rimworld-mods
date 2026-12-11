@@ -928,3 +928,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 197: the curator knows them (phase 2)
 - On the upturned aquarium the curator ray recognises the last exhibit at once (within 6 cells): their old label back (new plaque), every non-hunting fish on the layer comes to look, +6 for four days, labelled for the dive.
 - Files: Source/PitAquarium.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1310. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 198: a standing ovation (phase 2)
+- The third curtain call of one encore: The Limelight prints a second review (letter), reputation +4, the host +6 for four days. ReviewerWorld.encoreCalls (saved).
+- Files: Source/Reviewers.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1311. Compiles clean. Not tested in the game.
