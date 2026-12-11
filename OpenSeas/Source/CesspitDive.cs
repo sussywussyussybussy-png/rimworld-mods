@@ -1102,6 +1102,10 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
             if (c != null) mine.Add(c);
             if (extra != null) mine.Add(extra);
+            Command fl = null;
+            try { fl = PitFlares.Button(__instance); }       // a flare in the pack (PitFlares.cs, round 1189)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the flare button: " + e, 81224430); }
+            if (fl != null) mine.Add(fl);
             return mine;
         }
     }

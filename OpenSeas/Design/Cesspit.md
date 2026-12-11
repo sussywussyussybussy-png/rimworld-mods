@@ -316,7 +316,7 @@ What it means for the build:
 - ~~A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.~~ Done in round 1186.
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
-- Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
+- ~~Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.~~ Done in round 1189.
 - ~~The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).~~ Done in round 1167.
 - ~~The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.~~ Done in round 1159 (it keeps; no new pickled item).
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
@@ -4547,6 +4547,17 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1189 (11 Dec), diver's flares
+A diver's flare (OS_PitFlare, art PitFlare from CesspitArt.pitflare: a red tube with a black striker cap), three
+packed at a machining table from 10 chemfuel and 4 steel (OS_PitMakeFlares). A colonist on a cesspit layer with
+one in their pack (or in hand) gets a button, "Light a flare": it burns red where they stand for an hour
+(OS_PitFlareLight, glow radius 9, warm sparks now and then). Small wild creatures (body size under 2) in its light
+that were hunting stop, start ("*startled*") and run off; for the hour, PitHunt lets no small hunter in the light
+turn on anyone. The big ones do not care. Kept per map, not saved; a flare lit before a load is put out.
+Files: Source/PitFlares.cs (new), Source/PitHunt.cs (hook and hunt check, ErrorOnce 81224431),
+Source/CesspitDive.cs (button, ErrorOnce 81224430), Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFlare.png.
 
 ### Round 1188 (11 Dec), the shelled ones' shells
 Butchering the three shelled cephalopods now also gives their shell, whole (PitKeepsakes): the pearl nautilus a

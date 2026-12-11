@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitFlares.Tick(map); }      // flares burning down (PitFlares.cs, round 1189)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a flare: " + e, 81224431); }
             try { PitTarCroc.Tick(map); }       // taken into the tar (PitTarCroc.cs, round 1182)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tar crocodile: " + e, 81224429); }
             try { PitDuskDawn.Tick(map); }      // dusk and dawn below, the first time (PitDuskDawn.cs, round 1181)
@@ -384,6 +386,7 @@ namespace OpenSeas
                 if (sight > 0f && PitRink.Dazzled(map)) sight *= PitRink.HokeySight;              // the spinning spots after the hokey-cokey (round 865)
                 if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)
                 if (sight <= 0f) continue;
+                if (PitFlares.Keeps(f, map)) continue;     // a burning flare keeps the smaller hunters off (round 1189)
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];

@@ -393,3 +393,7 @@
 ## 2026-12-11, round 74: the shelled ones' shells (phase 2)
 - PitKeepsakes: pearl nautilus, amber ammonite and orthocone give their shells when butchered (3 new items with art)
 - Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (_coil, nautilusshell, ammoniteshell, orthoconeshell), Textures/OpenSeas/Cesspit/Pit{Nautilus,Ammonite,Orthocone}Shell.png, Design/Cesspit.md
+
+## 2026-12-11, round 75: diver's flares (phase 2)
+- New item OS_PitFlare (recipe at the machining table, 3 per bill) and "Light a flare" button for a diver carrying one on a layer: red light for an hour, small hunters startled off and kept off
+- Files: Source/PitFlares.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitflare), Textures/OpenSeas/Cesspit/PitFlare.png, Design/Cesspit.md
