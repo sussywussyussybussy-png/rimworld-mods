@@ -106,6 +106,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea fire: " + e, 81224425); }
             try { PitSpriteRise.Tick(map); }    // the weed sprites go up at dusk (PitSpriteRise.cs, round 1174)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the weed sprites: " + e, 81224424); }
+            try { PitHardened.Tick(map); }      // the pit-born at home (PitHardened.cs, round 1251)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit-born down there: " + e, 81224471); }
             try { PitGrudge.Tick(map); }        // the leviathan sings far off (PitGrudge.cs, round 1249)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan singing far off: " + e, 81224470); }
             try { PitKettleClutch.Tick(map); }  // the kettle's young rise (PitKettleClutch.cs, round 1247)

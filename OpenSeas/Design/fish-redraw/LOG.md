@@ -670,3 +670,7 @@
 ## 2026-12-11, round 136: pit-hardened divers as teachers (phase 2)
 - PitHardened gained Marks(p) and Teacher(diver). In PitAmbush.Strike, a diver with no marks who has a pit-hardened colonist on the same layer is stunned for half as long, and the teacher's mote says "Like I told you!".
 - Files: Source/PitHardened.cs, Source/PitAmbush.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 137: pit-born (phase 2)
+- At 10 pit marks a diver is pit-born. OS_PitMarks gained a stage at 10 (MentalBreakThreshold -0.08). It sends a letter, adds a PitLog.pitBorn name list (saved and shown in the Pit Log), and gives OS_PitBornDive (+6) on layers, from PitHardened.Tick via PitHunt (ErrorOnce 81224471).
+- Files: Source/PitHardened.cs, Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.

@@ -584,7 +584,7 @@
   <HediffDef>
     <defName>OS_PitMarks</defName>
     <label>marks of the pit</label>
-    <description>The cesspit has done its worst to this diver more than once: ambushed, stung, bitten, drunk from. Each time they came back up. From the third, they are pit-hardened, and do not frighten easily any more.</description>
+    <description>The cesspit has done its worst to this diver more than once: ambushed, stung, bitten, drunk from. Each time they came back up. From the third, they are pit-hardened, and do not frighten easily any more. From the tenth, the pit log calls them pit-born.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.75, 0.8)</defaultLabelColor>
     <isBad>false</isBad>
@@ -601,6 +601,13 @@
         <label>pit-hardened</label>
         <statOffsets>
           <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>pit-born</label>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
         </statOffsets>
       </li>
     </stages>
@@ -28631,6 +28638,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>it's looking for us</label>
         <description>Somewhere below, the leviathan is singing. It has been singing since we killed its calf. It knows we come down here.</description>
         <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- pit-born (round 1251, PitHardened.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitBornDive</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pit-born, down in the pit</label>
+        <description>Ten times it has done its worst to me, and ten times I came back up. Down here I know where to put my feet. Down here I am home.</description>
+        <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

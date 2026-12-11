@@ -385,7 +385,7 @@ What it means for the build:
 - ~~The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").~~ Done in round 1249.
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
 - ~~Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.~~ Done in round 1250.
-- Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
+- ~~Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.~~ Done in round 1251.
 - A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.
 - ~~Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.~~ Done in round 1174.
 - The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1251 (11 Dec), pit-born
+The tenth mark of the pit makes a diver pit-born: a new stage of the marks (pit-born, mental break threshold -8%), a letter, their name on a "Pit-born:" line at the top of the Pit Log (PitLog.pitBorn), and, on every layer they are down on, "pit-born, down in the pit" (+6: "Down here I am home"), refreshed while they stay (PitHardened.Tick).
+Files: Source/PitHardened.cs, Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1250 (11 Dec), pit-hardened divers as teachers
 A new diver (no pit marks yet) on a layer where a pit-hardened colonist (three marks or more) is also down has been told what to watch for: an ambusher's stun lasts half as long, and the teacher calls out "Like I told you!" over their head (PitHardened.Teacher, from PitAmbush.Strike). Everything else about the ambush is as before: the new diver is still caught, still gets their first mark, and learns the hard way the rest.
