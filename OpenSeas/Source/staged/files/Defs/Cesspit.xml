@@ -27522,4 +27522,68 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </statBases>
   </ThingDef>
 
+
+  <!-- the crystal-water case (round 1226, PitCrystalCase.cs); its storage is narrowed to fish when the game starts -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCrystalCase</defName>
+    <label>crystal-water case</label>
+    <description>A small case of thick glass filled with the pit's own water, which is clearer than any water has a right to be. Fish laid in it seem to forget they have been caught, and take their time about spoiling.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCrystalCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <Steel>20</Steel>
+      <OS_PitPrismSand>10</OS_PitPrismSand>
+    </costList>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>2</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitCrystalCase" />
+    </comps>
+  </ThingDef>
+
 </Defs>

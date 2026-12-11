@@ -544,3 +544,8 @@
 ## 2026-12-11, round 111: the beach planter and sunglass weed (phase 2)
 - New beach-only OS_PitBeachPlanter (plant grower, sow tag OS_PitBeach); new plant sunglass weed and its harvest; bell kelp now sowable there; art for all
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBeachPlanter.png, Plants/SunglassWeed/*, Harvest/SunglassWeed.png, Design/Cesspit.md
+
+## 2026-12-11, round 112: the crystal-water case (phase 2)
+- OS_PitCrystalCase: a beach-only glass case of pit water that takes fish only; fish in it rot at half pace (CompPitCrystalCase), so live fish stay live twice as long.
+- Art drawn (crystalcase). Compiled clean; XML parsed.
+- Files: Source/PitCrystalCase.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCrystalCase.png, Design/Cesspit.md

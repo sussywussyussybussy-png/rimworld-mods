@@ -292,7 +292,7 @@ What it means for the build:
 - ~~A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.~~ Done in round 1225 (sunglass weed and bell kelp).
 - ~~Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.~~ Done in round 1221 (on the old bars' inspect panes).
 - Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
-- The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
+- ~~The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.~~ Done in round 1226.
 - ~~A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").~~ Done in round 1221.
 - ~~The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").~~ Done in round 1222.
 - ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1226 (11 Dec), the crystal-water case
+A small glass case of the pit's clear water for the beach, beside the pit counter (OS_PitCrystalCase: 20 steel and 10 prism sand, Furniture, beach only, two fish a cell). It takes fish only (narrowed when the game starts, as the fish tank is). Unlike a tank it does not hold a fish still: each rare tick it takes back half of what every fish's rot grew since the last look, so a live fish set in it stays live twice as long, and a dead one keeps twice as long. Its inspect line says so.
+Files: Source/PitCrystalCase.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (crystalcase), Textures/OpenSeas/Cesspit/PitCrystalCase.png.
 
 ### Round 1225 (11 Dec), the beach planter and sunglass weed
 
