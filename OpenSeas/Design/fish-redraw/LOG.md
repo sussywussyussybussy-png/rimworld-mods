@@ -328,3 +328,7 @@
 ## 2026-12-11, round 59: the vents breathe (phase 2)
 - On the Vents biome: heat glows on OS_PitVentCrust near divers; ~hourly breath scalds divers on crust (Burn 3, unless PitGear cool); 1 in 40 a look a diver on crust scrapes 2-5 gold, max 3 a visit
 - Files: Source/PitVents.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224423), Design/Cesspit.md
+
+## 2026-12-11, round 60: the weed sprites go up (phase 2)
+- On the Garden biome at dusk (ChangingNow and NightNow) every wild weed sprite goes (Goto, jog) to the open cell beside the hole nearest it and vanishes there with an air puff; green flickers on the way; message once a visit
+- Files: Source/PitSpriteRise.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224424), Design/Cesspit.md (round entry, idea struck)

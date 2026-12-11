@@ -386,7 +386,7 @@ What it means for the build:
 - Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
 - Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
 - A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.
-- Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.
+- ~~Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.~~ Done in round 1174.
 - The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1174 (11 Dec), the weed sprites go up
+- At dusk on the drowned garden (the two hours after 20:00, when the day's life gives way to the night's) the weed sprites do not slip away out of sight like the rest: the whole flock swims to the hole together, flickering green, and goes up it with a puff of bubbles. A message the first evening a colonist is there to see it
+- They go to the open cell beside the hole nearest each (the hole is solid)
+- PitSpriteRise.cs, from PitHunt's 250-tick list; ErrorOnce 81224424
 
 ### Round 1173 (11 Dec), the vents breathe
 - The vent crust shimmers: every look, a few crust cells near each diver throw a heat glow
