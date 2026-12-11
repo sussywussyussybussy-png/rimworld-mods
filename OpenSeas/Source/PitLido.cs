@@ -22,6 +22,10 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - TODAY'S SPECIAL (round 1450). When the café opens (IceHour) the menu board has a special chalked up, a different
+//    one each dive, and one diver orders it (Special): a bubble wafer (full of air: breath topped right up), a
+//    sixpence sundae (a coin in it: a little silver), an ink ripple (their tongue goes black, "my tongue's gone
+//    black", +1), or a knickerbocker gloom (it tastes of rain, "the knickerbocker gloom", -1).
 //  - THE HIGH CHAIR (round 1449). Laying each pool also stands a lifeguard's chair (OS_PitFeature_LifeguardChair) at
 //    its far corner. A diver who comes within Reach of one climbs up, once a dive each (chairSat), and from up there
 //    sees the whole lido: every wild hunter on the layer is marked (*seen*) and named in a message, and they are "up in
@@ -122,6 +126,8 @@ namespace OpenSeas
                     MoteMaker.ThrowText(d.DrawPos, map, "*lick*", 3f);
                     had.Add(d.LabelShort);
                 }
+                try { Special(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido café's special: " + e, 81237130); }
                 if (had.Count > 0) Messages.Message("Eleven o'clock at the drowned lido: the shutters of the café on the terrace went up, rattling, and there was a freezer, humming, at the bottom of the sea, and ices in it. " + string.Join(", ", had.ToArray()) + (had.Count == 1 ? " had one" : " had one each") + ": a wafer, or a cone, or a lolly on a stick that tasted of strawberries and salt.", MessageTypeDefOf.PositiveEvent, false);
             }
             try { Turnstiles(map, mem); }
@@ -413,6 +419,49 @@ namespace OpenSeas
         {
             int h = GenLocalDate.HourOfDay(map);
             return h >= OpenHour && h < CloseHour;
+        }
+
+        // ---------------------------------------------------------------- today's special (round 1450)
+        static readonly string[] Specials = { "BUBBLE WAFER", "SIXPENCE SUNDAE", "INK RIPPLE", "KNICKERBOCKER GLOOM" };
+        static void Special(Map map)
+        {
+            var ours = new List<Pawn>();
+            foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) if (!d.Downed) ours.Add(d);
+            if (ours.Count == 0) return;
+            Pawn p = ours[Rand.Range(0, ours.Count)];
+            int k = Rand.Range(0, Specials.Length);
+            string what;
+            if (k == 0)
+            {
+                HediffDef bd = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitBreath");
+                Hediff b = bd == null ? null : p.health.hediffSet.GetFirstHediffOfDef(bd);
+                if (b != null) p.health.RemoveHediff(b);
+                PitThoughts.Give(p, "OS_PitThought_CafeSpecial", 0);
+                MoteMaker.ThrowText(p.DrawPos, map, "*burp*", 3f);
+                what = "It was a wafer blown up like a balloon, all air, good clean air from somewhere, and " + p.LabelShort + " breathed the whole thing in. Their lungs are full again.";
+            }
+            else if (k == 1)
+            {
+                Thing coin = ThingMaker.MakeThing(ThingDefOf.Silver);
+                coin.stackCount = Rand.Range(5, 16);
+                GenPlace.TryPlaceThing(coin, p.Position, map, ThingPlaceMode.Near);
+                PitThoughts.Give(p, "OS_PitThought_CafeSpecial", 0);
+                MoteMaker.ThrowText(p.DrawPos, map, "*clink*", 3f);
+                what = "There was a coin at the bottom of the glass, as there always used to be, and " + p.LabelShort + " fished it out with the long spoon. It was " + coin.stackCount + " silver, somehow.";
+            }
+            else if (k == 2)
+            {
+                PitThoughts.Give(p, "OS_PitThought_CafeSpecial", 1);
+                MoteMaker.ThrowText(p.DrawPos, map, "*bleh*", 3f);
+                what = "It was vanilla with squid ink rippled through it, and very good, and " + p.LabelShort + "'s tongue and teeth went black as a boot and will stay that way all day.";
+            }
+            else
+            {
+                PitThoughts.Give(p, "OS_PitThought_CafeSpecial", 2);
+                MoteMaker.ThrowText(p.DrawPos, map, "*...*", 3f);
+                what = "It came in a tall glass, grey layer on grey layer, and tasted of rain on a promenade and a holiday that didn't go well. " + p.LabelShort + " ate it all anyway. It was the special.";
+            }
+            Messages.Message("Chalked on the menu board by the café hatch at the drowned lido, under the prices, in a round hand: TODAY'S SPECIAL, " + Specials[k] + ". " + p.LabelShort + " ordered it. " + what, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- pulled out (round 1448)

@@ -739,7 +739,7 @@ What it means for the build:
 - Round 741 ideas: the whistle blown at home calls every colonist out of the water (out of a swimming area, if Open Seas has one) at once; the lifeguard's chair as a feature, and a diver who sits in it watches the whole pool and sees what's coming (hunters marked); a drowning diver at the lido pulled out by the lifeguard, alive, once. (Round 1447: the whistle at home is built.) (Round 1448: the drowning diver pulled out is built.) (Round 1449: the lifeguard's chair as a feature is built; all three are done.)
 - Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area. (Round 1444: the seafront and the deckchair that folds are built.)
 - Round 743 ideas: opening time at eight, the turnstile eels let divers through a turnstile in a click and the first in gets a "first in the pool" mood; a diver who leaves before the bell gets an "out before closing" small mood; after closing, the pools' air goes stale and stops refilling breath until morning. (Round 1445: first in the pool is built.) (Round 1446: the stale air after closing is built.)
-- Round 744 ideas: a freezer from the café brought home that keeps food frozen with no power, very slowly melting; an ice-cream van that comes to the colony once a season playing its tune (a trader with only ices and pit things); the café's menu board, chalked, with a special that changes each dive, and a diver who orders it gets something odd.
+- Round 744 ideas: a freezer from the café brought home that keeps food frozen with no power, very slowly melting; an ice-cream van that comes to the colony once a season playing its tune (a trader with only ices and pit things); the café's menu board, chalked, with a special that changes each dive, and a diver who orders it gets something odd. (Round 1450: the café's menu special is built.)
 - Turnstile eels that count divers through and refuse a second turn without a ticket from the station
 - A lost-property box at the lido with one thing from every earlier stratum in it
 - A diving gala as the lido finale: every board dived off in one dive, judges' cards held up by costume mullets
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1450 (11 Dec), today's special
+When the lido café opens at eleven, the menu board has a special chalked up, and one diver orders it. Bubble wafer: all air, their breath is topped right up. Sixpence sundae: a coin at the bottom, 5 to 15 silver. Ink ripple: tongue black as a boot, "my tongue's gone black" (+1). Knickerbocker gloom: tastes of rain, "the knickerbocker gloom" (-1). The two good ones give "had the special" (+3). A message names the special.
+Files: Source/PitLido.cs (Special), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_CafeSpecial).
 
 ### Round 1449 (11 Dec), the lifeguard's high chair
 Each pool of air now has a lifeguard's high chair (OS_PitFeature_LifeguardChair: white legs, red seat, striped sunshade) at its far corner, stood there when the pools are laid. A diver who comes up to one climbs into it, once a dive each: every wild hunter on the layer is marked *seen* and named in a message with how far off it is, and the diver is "up in the lifeguard's chair" (+2). New feature art, three variants.

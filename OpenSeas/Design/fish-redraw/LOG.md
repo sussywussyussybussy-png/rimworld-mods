@@ -1513,3 +1513,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 336: the lifeguard's high chair (phase 2)
 - Lido pools get a lifeguard's high chair feature; a diver who climbs it (once a dive) sees and names every hunter on the layer, +2 thought. New feature art (3 variants). Design round 1449.
 - Files: Source/PitLido.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/LifeguardChair/, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 337: today's special at the lido cafe (phase 2)
+- At 11h one diver orders the cafe's chalked special: bubble wafer (breath refilled), sixpence sundae (silver), ink ripple (+1), knickerbocker gloom (-1). Design round 1450.
+- Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
