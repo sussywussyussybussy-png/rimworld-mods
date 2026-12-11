@@ -244,6 +244,8 @@ namespace OpenSeas
                 try { Nightlights(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey frogfish and the light: " + e, 81224074); }
             }
+            try { Horse(map, mem, cradles, night); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nursery's rocking horse: " + e, 81224534); }
             int looks = maid != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -458,6 +460,55 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, and the cloud of cradle lancelets over it came down into it, all " + n + " of them, and settled on the faded blanket, and went to sleep. " + p.LabelShort + " has lifted the whole sleeping catch out at once: " + (n * 2) + " cradle lancelets.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE NURSERY'S ROCKING HORSE (round 1329): at the start of a dive a rocking horse (the toyshop's, OS_PitFeature_
+        // RockingHorse) stands among the cradles (PitMapMemory horsePlaced, horseNear and horseRidden: the nursery is its
+        // own layer, so the toyshop's fields serve). Once a dive a diver who stays at it HorseLooks looks climbs on: by day
+        // it only rocks them, and the cradles creak along (recreation, the toyshop's "rode the rocking horse" +4); at
+        // night every cradle in the nursery rocks with it, all at once: each counts as rocked (and so towards the nursery
+        // sleeping), and the lullaby comes out of the rider, and everything within earshot of them sleeps.
+        public const int HorseLooks = 3;
+
+        static void Horse(Map map, PitMapMemory mem, List<Thing> cradles, bool night)
+        {
+            ThingDef hd = DefDatabase<ThingDef>.GetNamedSilentFail(PitToyshop.HorseDef);
+            if (hd == null) return;
+            if (!mem.horsePlaced)
+            {
+                mem.horsePlaced = true;
+                Thing by = cradles.RandomElement();
+                IntVec3 c;
+                if (CellFinder.TryFindRandomCellNear(by.Position, map, 5, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null, out c))
+                    GenSpawn.Spawn(hd, c, map);
+                return;
+            }
+            if (mem.horseRidden.Count > 0) return;
+            List<Thing> horses = map.listerThings.ThingsOfDef(hd);
+            if (horses.Count == 0) return;
+            Thing horse = horses[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(horse.Position, Reach)) { mem.horseNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.horseNear.TryGetValue(p.thingIDNumber, out n);
+                mem.horseNear[p.thingIDNumber] = ++n;
+                if (n < HorseLooks) { MoteMaker.ThrowText(horse.DrawPos, map, "*creak*", 2f); continue; }
+                mem.horseNear.Clear();
+                mem.horseRidden.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.2f, JoyKindDefOf.Meditative);
+                PitThoughts.Give(p, "OS_PitThought_RockingHorse");
+                MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
+                int rocked = 0;
+                for (int i = 0; i < cradles.Count; i++)
+                {
+                    MoteMaker.ThrowText(cradles[i].DrawPos, map, night ? "*rock, rock*" : "*creak*", 3f);
+                    if (night && !mem.rocked.Contains(cradles[i].thingIDNumber)) { mem.rocked.Add(cradles[i].thingIDNumber); rocked++; }
+                }
+                if (night) { Lullaby(p, horse, map); return; }
+                Messages.Message(p.LabelShort + " has climbed up onto the rocking horse among the drowned nursery's cradles, far too big for it, and rocked, and every cradle in the room creaked along with it, a little, the way they do by day. At night, they say, they would all rock.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         // THE NURSERY SLEEPS (round 689): once, when twelve cradles (or all there are) have been rocked in one dive, the
         // whole nursery goes still: every cradle stops, the pipefish stop humming, and the painted ducks and boats on the
         // ceiling come loose and sail away up into the dark. A letter; every colonist "the drowned nursery sleeps" (+3,
@@ -502,6 +553,11 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_Lullaby");
             MoteMaker.ThrowText(p.DrawPos, map, "*hush now*", 4f);
+            if (cradle.def.defName != CradleDef)        // the rocking horse (round 1329)
+            {
+                Messages.Message(p.LabelShort + " has climbed up onto the rocking horse in the drowned nursery and rocked, and every cradle in the room rocked with it, all at once, creaking together like a ship, and " + p.LabelShort + " found themselves singing the lullaby. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
     }

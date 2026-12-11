@@ -607,21 +607,21 @@ What it means for the build:
 - ~~A rattle from a rattle crab's shell: a baby at home given one stops crying at once.~~ Done in round 686.
 - ~~The bogey shark, dead: its teeth under a child's pillow, and the child is never afraid of the dark again.~~ Done in round 1324.
 - ~~The nursemaid, dead: her whiskers, which make a brush that soothes any animal at home it is used on.~~ Done in round 683.
-- A rocking horse in the nursery that a diver can ride: it rocks them a little way across the floor and back.
+- ~~A rocking horse in the nursery that a diver can ride: it rocks them a little way across the floor and back.~~ Done in round 1329.
 - ~~The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark (no dark-room mood penalty).~~ Done in round 1324.
-- A rocking horse in the nursery that a diver can ride a little way across the floor.
+- ~~A rocking horse in the nursery that a diver can ride a little way across the floor.~~ Done in round 1329.
 - ~~The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark.~~ Done in round 1324.
 - ~~Rattle crab shells as rattles: a baby at home given one is happy all day.~~ Done in round 686.
 - ~~Rattle crab shells as rattles: a baby at home given one is happy all day; shaken at a bogey shark, it scares it off.~~ Done in round 686.
-- A rocking horse in the nursery that a diver can ride a little way across the floor and back.
-- A rocking horse in the nursery: a diver who climbs on rocks a little way across the floor and back, and every cradle in the room rocks with it.
+- ~~A rocking horse in the nursery that a diver can ride a little way across the floor and back.~~ Done in round 1329.
+- ~~A rocking horse in the nursery: a diver who climbs on rocks a little way across the floor and back, and every cradle in the room rocks with it.~~ Done in round 1329.
 - Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.
 - ~~Cradle fry: rocked to sleep in a cradle by day, a cloud of them settles in it, and a diver can lift the cradle's whole sleeping catch out at once.~~ Done in round 688.
-- A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
+- ~~A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.~~ Done in round 1329.
 - ~~Round 689, the nursery's last: every cradle rocked in one dive, and the nursery's ceiling of painted ducks and boats comes alive and sails away.~~ Done in round 689.
-- A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
+- ~~A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.~~ Done in round 1329.
 - ~~The sea's post office (690): pigeonholes to the ceiling, letters to the drowned in bottles, a postmaster crab, and answers that come back.~~ Done in round 690.
-- Rocking horse: a diver who climbs on rocks every cradle in the room at once (perhaps when the nursery is revisited).
+- ~~Rocking horse: a diver who climbs on rocks every cradle in the room at once (perhaps when the nursery is revisited).~~ Done in round 1329.
 - ~~Writing back: a colonist at home writes a letter to one of the colony's own dead, and a diver posts it in the sea's post office; dives later, an answer.~~ Done in round 691.
 - ~~The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.~~ Done in round 692.
 - ~~The postmaster, alive: he hands each diver who comes near him a letter addressed to them, from someone at home.~~ Done in round 692.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1329 (11 Dec), the nursery's rocking horse
+At the start of a dive into the drowned nursery, a rocking horse (the toyshop's feature, OS_PitFeature_RockingHorse) stands among the cradles. Once a dive a diver who stays at it three looks climbs on (recreation, "rode the rocking horse" +4). By day the cradles only creak along. At night every cradle in the room rocks with it at once: each counts as rocked (towards the nursery sleeping), and the lullaby comes out of the rider, so everything within earshot sleeps for an hour (PitNursery.Horse; the toyshop's horse fields in PitMapMemory serve, the nursery being its own layer).
+Files: Source/PitNursery.cs.
 
 ### Round 1328 (11 Dec), the matron's soap
 Once the bath matron has come up the beach spring's pipe, she keeps count (PitLog.bathedLast: the last hot bath of each colonist, in the spring, a bathhouse pool or a salt soak). A colonist fifteen days without one, asleep in their own bed between one and four in the morning, wakes to a bar of her soap beside it and a wet footprint (Building_PitHotSpring.Soap, one a night; then she gives them another fortnight). The soap (OS_PitMatronSoap, art PitMatronSoap.png) can be used for a proper wash: "washed properly" (+4 for a day), and it counts as a bath.

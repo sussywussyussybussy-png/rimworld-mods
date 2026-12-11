@@ -1000,3 +1000,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 215: the matron's soap (phase 2)
 - After the bath matron has come up the beach spring, a colonist 15 days without a hot bath finds a bar of her soap by their bed in the night; washing with it gives +4 (Building_PitHotSpring.Soap, PitBath.Bathed, PitLog.bathedLast; OS_PitMatronSoap with new art).
 - Files: Source/PitBath.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitMatronSoap.png; Design/Cesspit.md round 1328. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 216: the nursery's rocking horse (phase 2)
+- A rocking horse now stands among the drowned nursery's cradles; ridden at night, every cradle rocks at once (all count as rocked) and the rider sings the lullaby (PitNursery.Horse). Reuses the toyshop horse's def and art.
+- Files: Source/PitNursery.cs; Design/Cesspit.md round 1329. Compiles clean. Not tested in the game.
