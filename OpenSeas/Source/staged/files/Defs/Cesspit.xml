@@ -29301,4 +29301,38 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </requiredCapacities>
   </JoyGiverDef>
 
+  <!-- A PEN-FRIEND BELOW (round 1298, PitBottles.cs): one more for every note thrown down; shows from the third -->
+  <HediffDef>
+    <defName>OS_PitPenFriend</defName>
+    <label>writes to the deep</label>
+    <description>Writes letters, seals them in bottles and throws them into the cesspit's crystal water, and somebody far below writes back. They keep the replies in a tin, and read them again when it rains.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>99</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PenFriendReply</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter from my pen-friend below</label>
+        <description>A bottle came up with my name on it, in that hand I know now. They answered everything I asked, and asked after me.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -876,3 +876,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 184: a quest by bottle (phase 2)
 - Every third reply asks for something (fine meal, beer, cloth, chocolate, herbal medicine); left by the crystal water it sinks, and a thank-you reply brings gold and pearls.
 - Files: Source/PitBottleAsk.cs (new), Source/PitBottles.cs; Design/Cesspit.md round 1297. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 185: a pen-friend below (phase 2)
+- Throwing notes builds a hediff, visible from the third as "writes to the deep": faster replies and +6 mood when one comes.
+- Files: Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1298. Compiles clean. Not tested in the game.

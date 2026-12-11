@@ -10,6 +10,9 @@
 // sinks at once. Two to four days later a bottle with a red-sealed cork washes up: a reply, to them by name, from
 // somewhere below (the field of bells, the drowned library, the egg orchard, the open eye, if the colony has been),
 // and there is always something in it with the reply. One letter out at a time.
+// A PEN-FRIEND BELOW (round 1298). Every note a colonist throws down adds to "writes to the deep" (OS_PitPenFriend), a
+// hediff that shows from the third: from then on the replies to them come back sooner (one to two days, not two to
+// four), and opening one addressed to them is a lift (OS_PitThought_PenFriendReply, +6 for three days).
 // LETTERS FROM THE WELL (round 1296). The note that completes the set (every one of the old divers' notes read once)
 // is the last: whoever reads it binds the lot into a book, and it is put down beside them, packed to be placed. The
 // book stands open on a little stand: something to look at (beauty), and a quiet recreation for whoever sits by it and
@@ -31,6 +34,16 @@ namespace OpenSeas
         public int replyAt = -1, replies;           // writing back (round 605)
         public bool bound;                          // Letters from the Well, made (round 1296)
         public string askDef, askFrom, askName, thanksFor;     // a quest by bottle (PitBottleAsk, round 1297)
+        public Pawn writerPawn;                     // who wrote the note out (a pen-friend below, round 1298)
+        public const string PenFriend = "OS_PitPenFriend";
+        public const float PenFriendAt = 3f;
+        public static bool IsPenFriend(Pawn p)
+        {
+            if (p == null || p.health == null) return false;
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(PenFriend);
+            Hediff got = h == null ? null : p.health.hediffSet.GetFirstHediffOfDef(h);
+            return got != null && got.Severity >= PenFriendAt;
+        }
         public int askCount;
         public string writer, replyFor;
         public string wishBy;                       // a wish thrown down the well from the beach (PitWishes, round 619)
@@ -84,6 +97,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref askName, "osBottleAskName");
             Scribe_Values.Look(ref askCount, "osBottleAskCount");
             Scribe_Values.Look(ref thanksFor, "osBottleThanksFor");
+            Scribe_References.Look(ref writerPawn, "osBottleWriterPawn");
             Scribe_Collections.Look(ref fallen, "osPitFallen", LookMode.Deep);
             Scribe_Collections.Look(ref fallenAt, "osPitFallenAt", LookMode.Value);
             if (fallen == null) fallen = new List<Thing>();
@@ -256,8 +270,23 @@ namespace OpenSeas
             PitBottles pb = PitBottles.Get;
             if (pb == null || usedBy == null) return;
             pb.writer = usedBy.LabelShort;
-            pb.replyAt = Find.TickManager.TicksGame + Rand.Range(120000, 240000);
-            Messages.Message(usedBy.LabelShort + " has written a note, corked it into the bottle and thrown it into the crystal water. It sank at once, straight down.", usedBy, MessageTypeDefOf.NeutralEvent, false);
+            pb.writerPawn = usedBy;
+            bool was = PitBottles.IsPenFriend(usedBy);
+            try      // A PEN-FRIEND BELOW (round 1298)
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(PitBottles.PenFriend);
+                if (h != null && usedBy.health != null)
+                {
+                    Hediff got = usedBy.health.hediffSet.GetFirstHediffOfDef(h);
+                    if (got == null) { got = HediffMaker.MakeHediff(h, usedBy); got.Severity = 1f; usedBy.health.AddHediff(got); }
+                    else got.Severity += 1f;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a pen-friend below: " + e, 81224515); }
+            bool now = PitBottles.IsPenFriend(usedBy);
+            pb.replyAt = Find.TickManager.TicksGame + (now ? Rand.Range(60000, 120000) : Rand.Range(120000, 240000));
+            Messages.Message(usedBy.LabelShort + " has written a note, corked it into the bottle and thrown it into the crystal water. It sank at once, straight down."
+                + (now && !was ? " They have written down so often now that somebody below looks out for their hand: they write to the deep." : ""), usedBy, MessageTypeDefOf.NeutralEvent, false);
         }
     }
 
@@ -271,6 +300,7 @@ namespace OpenSeas
             if (pb == null || usedBy == null) return;
             string from;
             string text = pb.NextReply(out from);
+            if (pb.writerPawn != null && PitBottles.IsPenFriend(pb.writerPawn)) PitThoughts.Give(pb.writerPawn, "OS_PitThought_PenFriendReply");      // A PEN-FRIEND BELOW
             string thanks = null, ask = null;
             try { thanks = PitBottleAsk.Thanks(pb, usedBy); ask = PitBottleAsk.Ask(pb, from); }      // A QUEST BY BOTTLE (round 1297)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a request in a reply: " + e, 81224514); }
