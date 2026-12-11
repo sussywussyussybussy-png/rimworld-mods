@@ -539,6 +539,54 @@ namespace OpenSeas
         }
     }
 
+    // A HAND MIRROR (round 1345): a butchered mirror sea moth's silver plates, polished, make a hand mirror
+    // (OS_PitHandMirror, PitKeepsakes). Set down at home, a colonist awake within two cells now and then looks in it, once
+    // a day each: "checked myself in the hand mirror" (+1), or, for the good-looking (the Beauty trait above zero),
+    // stage 1 (+3: they like what they see). The ugly do not look.
+    public class CompPitHandMirror : ThingComp
+    {
+        int day = -1;
+        List<int> looked = new List<int>();
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref day, "osMirrorDay", -1);
+            Scribe_Collections.Look(ref looked, "osMirrorLooked", LookMode.Value);
+            if (looked == null) looked = new List<int>();
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned || !Rand.Chance(0.3f)) return;
+                Map map = parent.Map;
+                int today = GenLocalDate.DayOfYear(map) + 60 * GenLocalDate.Year(map);
+                if (today != day) { day = today; looked.Clear(); }
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.Downed || looked.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(parent.Position, 2f)) continue;
+                    int looks = 0;
+                    if (p.story != null && p.story.traits != null)
+                    {
+                        TraitDef beauty = DefDatabase<TraitDef>.GetNamedSilentFail("Beauty");
+                        if (beauty != null && p.story.traits.HasTrait(beauty)) looks = p.story.traits.DegreeOfTrait(beauty);
+                    }
+                    looked.Add(p.thingIDNumber);
+                    if (looks < 0) continue;
+                    PitThoughts.Give(p, "OS_PitThought_HandMirror", looks > 0 ? 1 : 0);
+                    MoteMaker.ThrowText(p.DrawPos, map, looks > 0 ? "*hello, you*" : "*tidies hair*", 2f);
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hand mirror: " + e, 81224543); }
+        }
+    }
+
+    public class CompProperties_PitHandMirror : CompProperties { public CompProperties_PitHandMirror() { compClass = typeof(CompPitHandMirror); } }
+
     // a goldfish bowl, the hoopla goldfish grown out of its bag (round 706)
     public class Building_PitGoldfishBowl : Building
     {

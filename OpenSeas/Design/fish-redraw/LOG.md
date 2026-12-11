@@ -1064,3 +1064,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 231: the one in the mirror (phase 2)
 - The stranger in the hall of mirrors is now one of the colony's dead, by name, when there are any: +2 and their grief eases (PitFair.TheirDead).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1344. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 232: a sea moth hand mirror (phase 2)
+- Butchered mirror sea moths leave OS_PitHandMirror; at home colonists check themselves in it once a day (+1, +3 for the good-looking) (CompPitHandMirror). New art.
+- Files: Source/PitFair.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitHandMirror.png; Design/Cesspit.md round 1345. Compiles clean. Not tested in the game.
