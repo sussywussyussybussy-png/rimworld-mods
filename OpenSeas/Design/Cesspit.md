@@ -444,13 +444,13 @@ What it means for the build:
 - ~~The light-eater: a dish of it that darkens the table instead, and the impresario's review of a plate nobody could see.~~ Done in round 616.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~The light-eater's dish: it darkens whatever it is set near, so a lantern supper can be put out by one plate; a diner who eats it sees in the dark for a day.~~ Done in round 616.
-- A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
+- ~~A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.~~ Done in round 1306.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~A night watch of light-eater-eyed divers: dives at night with the eyes are safer from the hunters, who cannot see them either.~~ Done in round 617.
-- A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
+- ~~A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.~~ Done in round 1306.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.~~ Done in round 1304.
-- A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
+- ~~A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.~~ Done in round 1306.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
 - ~~The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.~~ Done in round 1305.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1306 (11 Dec), the menu board takes the dishes' light
+The pit menu board (round 1239) now ticks (rarely) and looks at the glowing pit dishes lying on its map: its ink lights up in the colour of whichever creature's light is most in stock (counted by stack; PitGlow.LightOf), so a counter stocked with firefly squid turns the board blue and a run of ember dishes turns it orange. With none, it goes back to its own blue-green. The inspect pane adds whose light it has taken. The light-eater's dish is not counted (it has no light to give).
+Files: Source/PitInk.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1305 (11 Dec), the penny shark's stomach
 While the colony's own wish is down the well (round 619), one penny shark in three that is butchered has swallowed it on its way down to the wishing floor: among the coins in its stomach is the thrower's coin, with their wish on it. The well's odds hold (three times in four the wish comes true at home, the thrower +8; otherwise the butcher keeps it for luck), and the wish is no longer waiting on the floor. PitWishes.Swallowed, called from PitKeepsakes when a penny shark is butchered; Grant now takes its opening line.

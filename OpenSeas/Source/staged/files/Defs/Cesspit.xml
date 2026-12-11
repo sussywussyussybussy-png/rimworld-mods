@@ -28127,6 +28127,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
 
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitMenuBoard</defName>
+    <tickerType>Rare</tickerType>
     <label>pit menu board</label>
     <description>A slate board on a driftwood easel with the day's dishes written up in pit ink. By day it is just a menu. At night the writing glows, and people read it from across the beach.</description>
     <thingClass>Building</thingClass>

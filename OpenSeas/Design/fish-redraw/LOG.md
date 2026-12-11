@@ -908,3 +908,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 192: the penny shark's stomach (phase 2)
 - Butchering a penny shark while the colony's wish is down the well: 1 in 3 it swallowed the colony's coin, and the wish is granted (same odds as the wishing floor).
 - Files: Source/PitWishes.cs, Source/PitKeepsakes.cs; Design/Cesspit.md round 1305. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 193: the menu board takes the dishes' light (phase 2)
+- The pit menu board glows in the colour of the most-stocked glowing pit dish on its map (CompGlower.GlowColor), else its own blue-green; inspect says whose light. Board ticks rarely now.
+- Files: Source/PitInk.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1306. Compiles clean. Not tested in the game.
