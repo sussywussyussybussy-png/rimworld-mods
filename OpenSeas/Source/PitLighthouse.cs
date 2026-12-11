@@ -29,6 +29,10 @@
 //    (TrueLight, from PitHunt). A diver who has not is warned once a dive (lured) when they first see it within
 //    LureSight. Butchered, it leaves its lure (OS_PitFalseLight, PitKeepsakes): a warm yellow light at home that needs
 //    no fuel, and is honest now.
+//    Round 1442 (CompPitFalseLight): at home, set down out of doors at night (LureFrom to LureTo), the false light goes
+//    back to its old trade: once an hour up to LureCount wild animals that are not predators, within LureReach, come
+//    walking to it, slowly, as if to a lit window ("*a light*"), a hunter's bait. A message the first night it draws one
+//    (PitLog.lureTold). Indoors it is only a warm light.
 //  - TRIMMING THE WICK (round 734). A diver who keeps beside the lightkeeper (the rare visitor, alive) KeeperLooks
 //    looks is led down a stair by it to trim the lamp's wick, once a dive (wickTrimmed): "trimmed the lamp's wick" (+5),
 //    a line in the keeper's log, and from then on the lamp burns brighter and its beam goes round the whole layer every
@@ -672,6 +676,64 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has drawn the cork from the jar of fog from the drowned lighthouse, and it came out, and out, far more than a jar could hold, thick and white and cold, and rolled off over the whole colony. Somewhere a foghorn sounded, very far away.", new LookTargets(usedBy), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a jar of fog: " + e, 81237122); }
+        }
+    }
+
+    // the wrecker's false light at home, outdoors at night: it draws wild animals in (round 1442)
+    public class CompProperties_PitFalseLight : CompProperties
+    {
+        public CompProperties_PitFalseLight() { compClass = typeof(CompPitFalseLight); }
+    }
+
+    public class CompPitFalseLight : ThingComp
+    {
+        public const int LureFrom = 20, LureTo = 5, LureCount = 2;
+        public const float LureReach = 45f;
+        int lastHour = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref lastHour, "osFalseLightHour", -1);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (!parent.Spawned) return;
+            try
+            {
+                Map map = parent.Map;
+                if (!map.IsPlayerHome) return;
+                int h = GenLocalDate.HourOfDay(map);
+                if (h < LureFrom && h > LureTo) return;
+                int hour = h + 24 * GenLocalDate.DayOfYear(map);
+                if (hour == lastHour) return;
+                lastHour = hour;
+                Room room = parent.GetRoom();
+                if (room != null && !room.PsychologicallyOutdoors) return;
+                int drawn = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (drawn >= LureCount) break;
+                    if (a.Faction != null || a.Dead || a.Downed || a.RaceProps == null || !a.RaceProps.Animal || a.RaceProps.predator || a.InMentalState || a.jobs == null) continue;
+                    if (!a.Position.InHorDistOf(parent.Position, LureReach) || a.Position.InHorDistOf(parent.Position, 4f)) continue;
+                    IntVec3 to = CellFinder.StandableCellNear(parent.Position, map, 3f);
+                    if (!to.IsValid || !a.CanReach(to, Verse.AI.PathEndMode.OnCell, Danger.Some)) continue;
+                    Verse.AI.Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    job.locomotionUrgency = Verse.AI.LocomotionUrgency.Walk;
+                    a.jobs.StartJob(job, Verse.AI.JobCondition.InterruptForced);
+                    MoteMaker.ThrowText(a.DrawPos, map, "*a light*", 2.5f);
+                    drawn++;
+                }
+                PitLog log = PitLog.Get;
+                if (drawn > 0 && log != null && !log.lureTold)
+                {
+                    log.lureTold = true;
+                    Messages.Message("The false light out in the dark has gone back to its old trade: something out there has seen it, a warm window on a shore, and is coming to it, slowly. Whoever is good with a gun might wait by it.", new LookTargets(parent), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the false light at home: " + e, 81237124); }
         }
     }
 }

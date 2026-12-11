@@ -1481,3 +1481,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 328: the home lamp's wick (phase 2)
 - Design round 1441. A colonist who trimmed the real lighthouse wick trims the home lighthouse lamp when passing (once a season): for a season its beam reaches 1.5x and dazzles 2x.
 - Files: Source/PitLighthouse.cs. Compiled clean.
+
+## 2026-12-11, round 329: a hunter's bait (phase 2)
+- Design round 1442. The false light set outdoors at home draws up to two wild non-predator animals an hour to it at night.
+- Files: Source/PitLighthouse.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean; ErrorOnce 81237124 used (next free 81237125).

@@ -196,6 +196,7 @@ namespace OpenSeas
         public bool loftDone;                                                       // round 1416: every bird in the race book is home; the racing clock came home
         public bool broomBarTold;                                                   // round 1411: the broom has swept the sushi bar on its own (a message the first time)
         public List<int> trimIds = new List<int>(), trimDives = new List<int>(); public int assistantKeeper = -1;   // round 1440: dives each diver trimmed the lighthouse wick; the assistant keeper
+        public bool lureTold;                                                       // round 1442: the false light has drawn an animal in at home (a message, once)
         public int stationCatId; public bool catRatTold;                           // round 1435: which pawn the station cat is; it has been seen to catch a rat
         public bool globesSet;                                                      // round 1434: all eight snow globes in one room; the ninth (the colony's own) came
         public string foreWeather; public int foreMap = -1;                         // round 1431: tomorrow's weather, seen through the keeper's telescope with the astronomer's eye, and for which map
@@ -333,6 +334,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref globesSet, "osPitLogGlobesSet", false);
             Scribe_Values.Look(ref stationCatId, "osPitLogStationCatId", 0);
             Scribe_Values.Look(ref catRatTold, "osPitLogCatRatTold", false);
+            Scribe_Values.Look(ref lureTold, "osPitLogLureTold", false);
             Scribe_Collections.Look(ref trimIds, "osPitLogTrimIds", LookMode.Value);
             Scribe_Collections.Look(ref trimDives, "osPitLogTrimDives", LookMode.Value);
             if (trimIds == null || trimDives == null || trimIds.Count != trimDives.Count) { trimIds = new List<int>(); trimDives = new List<int>(); }

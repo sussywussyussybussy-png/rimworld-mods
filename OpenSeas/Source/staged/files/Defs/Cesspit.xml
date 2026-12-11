@@ -16294,7 +16294,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitFalseLight</defName>
     <label>false light</label>
-    <description>The lure of a wrecker angler from the drowned lighthouse, a round bulb on a short dark stalk, still glowing a warm yellow like a lit window on a shore, the light it used to draw divers onto the rocks. It needs no fuel and never goes out.\n\nSet down at home, it lights a room warmly, and honestly now.</description>
+    <description>The lure of a wrecker angler from the drowned lighthouse, a round bulb on a short dark stalk, still glowing a warm yellow like a lit window on a shore, the light it used to draw divers onto the rocks. It needs no fuel and never goes out.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFalseLight</texPath>
@@ -16319,6 +16319,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <glowRadius>6</glowRadius>
         <glowColor>(255,210,120,0)</glowColor>
       </li>
+      <li Class="OpenSeas.CompProperties_PitFalseLight" />
     </comps>
   </ThingDef>
   <!-- round 737: a wick-light, from a wick firehawk (a wick octopus until redesign 83; PitKeepsakes, PitLighthouse) -->
