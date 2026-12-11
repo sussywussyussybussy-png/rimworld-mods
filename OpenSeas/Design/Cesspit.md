@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1166 (11 Dec), the ship graveyard's holds
+- A diver standing beside wreck timbers in the ship graveyard may feel about in the weed and find something: a rotted purse of silver, iron fittings, a sealed box of machine parts, a ship's medicine chest, now and then a little gold ("*found*", a message saying what). Each timber gives once, at most four finds a visit
+- The timbers nearest a diver now and then groan as something moves the water ("*groan*")
+- PitGraveyard.cs, from PitHunt's 250-tick list; ErrorOnce 81224418
+
 ### Round 1165 (11 Dec), reading the drowned books
 - A diver with Intellectual 8 or more who stays by the same drowned bookshelf for about half an hour reads it ("*reading*") and learns from it (Intellectual experience); each shelf is read once
 - Once a visit to the drowned library, that reading gives the next piece of the cesspit's history ("made out, between the lines of a drowned book,"), the fourth way to learn it after the mosaics, the bookworm and the salt pillars; otherwise a quiet message

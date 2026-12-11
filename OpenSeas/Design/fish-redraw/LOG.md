@@ -295,3 +295,7 @@
 ## 2026-12-11, round 51: reading the drowned books (phase 2)
 - On the Library biome a diver with Intellectual 8+ who stays by one bookshelf six looks reads it: Intellectual XP, and once a visit the next PitHistory piece (otherwise a message); each shelf once
 - Files: Source/PitLibrary.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224417), Source/PitHistory.cs (comment), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 52: the ship graveyard's holds (phase 2)
+- On the Graveyard biome a diver beside OS_PitFeature_Wreck timbers may find salvage (silver, steel, components, medicine, rarely gold) with a message; once per timber, four per visit; timbers groan now and then
+- Files: Source/PitGraveyard.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224418), Design/Cesspit.md
