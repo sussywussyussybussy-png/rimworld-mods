@@ -30063,4 +30063,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- TOO COLD, TOO HOT (round 1338, CompPitGoldfish.Died) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldfishDied</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the fairground goldfish died</label>
+        <description>The goldfish I won at the bottom of the sea died in its bag, because somebody left it out. Because I left it out. It was only a goldfish. It was my goldfish.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -1036,3 +1036,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 224: good morning, goldfish (phase 2)
 - Colonists near a goldfish bowl in the morning greet it (+1, once a day); two bowls in one room watch each other (motes, inspect line) (Building_PitGoldfishBowl).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1337. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 225: too cold, too hot (phase 2)
+- A bagged fairground goldfish left out below freezing or above 40 degrees for an hour dies; its winner gets -3 for three days (CompPitGoldfish.Died).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1338. Compiles clean. Not tested in the game.

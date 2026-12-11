@@ -531,6 +531,29 @@ namespace OpenSeas
             Scribe_Values.Look(ref wonTick, "osGoldfishWon", -1);
             Scribe_Values.Look(ref winner, "osGoldfishWinner", null);
             Scribe_Values.Look(ref name, "osGoldfishName", null);
+            Scribe_Values.Look(ref badAir, "osGoldfishBadAir", 0);
+        }
+
+        // TOO COLD, TOO HOT (round 1338): a goldfish still in its bag, lying somewhere below freezing or above forty
+        // degrees for BadChecks rare ticks running (about an hour), dies. Whoever won it is sad ("the fairground
+        // goldfish died", -3 for three days), and a message names it. A bowl is safe; a bag is not.
+        public const int BadChecks = 10;
+        public const float Cold = 0f, Hot = 40f;
+        int badAir;
+
+        bool Died()
+        {
+            float t = parent.AmbientTemperature;
+            if (t > Cold && t < Hot) { badAir = 0; return false; }
+            if (++badAir < BadChecks) return false;
+            Map map = parent.Map;
+            Pawn won = null;
+            if (!winner.NullOrEmpty())
+                foreach (Pawn p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) if (p.LabelShort == winner) { won = p; break; }
+            if (won != null) PitThoughts.Give(won, "OS_PitThought_GoldfishDied");
+            Messages.Message((name.NullOrEmpty() ? "The fairground goldfish" : name + ", the fairground goldfish,") + " has died in its bag, left out in the " + (t <= Cold ? "cold" : "heat") + ". It was won at hoopla at the bottom of the sea" + (winner.NullOrEmpty() ? "" : " by " + winner + ", who is taking it badly") + ".", new LookTargets(parent.Position, map), MessageTypeDefOf.NegativeEvent, false);
+            parent.Destroy(DestroyMode.Vanish);
+            return true;
         }
 
         public override string TransformLabel(string label) { return name.NullOrEmpty() ? label : label + " (" + name + ")"; }
@@ -540,7 +563,9 @@ namespace OpenSeas
             base.CompTickRare();
             try
             {
-                if (wonTick < 0 || !parent.Spawned || (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay < Outgrow) return;
+                if (!parent.Spawned) return;
+                if (Died()) return;
+                if (wonTick < 0 || (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay < Outgrow) return;
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BowlDef);
                 if (def == null) return;
                 Map map = parent.Map; IntVec3 at = parent.Position;

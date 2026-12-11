@@ -656,7 +656,7 @@ What it means for the build:
 - Candyfloss jelly at the sushi bar as a dessert plate that dissolves.
 - The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.
 - The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.
-- A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").
+- ~~A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").~~ Done in round 1338.
 - Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.
 - The barker shark comes for a diver who has won something, as if they owed it.
 - A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1338 (11 Dec), too cold, too hot
+A fairground goldfish still in its bag, lying somewhere at or below freezing or at forty degrees and above for about an hour running (ten rare ticks), dies: a message names it, and whoever won it at hoopla is sad ("the fairground goldfish died", -3 for three days). Carried in a pack it is safe; a bowl is safe (CompPitGoldfish.Died).
+Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1337 (11 Dec), good morning, goldfish
 Between six and nine in the morning, a colonist awake within five cells of a goldfish bowl, in its room, says good morning to it ("morning, Big Steve" over them), once a day each: "said good morning to the goldfish" (+1, half a day). And two goldfish bowls in one room: the fish look at each other now and then ("*looks at Goldie*"), and each bowl's inspect line says so (Building_PitGoldfishBowl.TickRare, Other).
