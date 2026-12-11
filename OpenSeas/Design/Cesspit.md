@@ -362,7 +362,7 @@ What it means for the build:
 - ~~A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.~~ Done in round 1241, as a stove meal for divers.
 - ~~Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.~~ Done in round 1242 (the squid already carried their lights).
 - ~~A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.~~ Done in round 1243 (the float lamp).
-- A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
+- ~~A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.~~ Done in round 1273.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
 - ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1273 (11 Dec), a whale fall in small
+A big carcass the scavengers came to (PitHunt.Scavenge) and that is left lying is picked to the bones: about two thirds of a day after death (or once dried out) the carcass is gone and its bones lie where it was (OS_PitSmallFall, "bones of a <creature>"), with two bone worms already on them and one more each day, up to five near the bones. They stay for the rest of the dive. A carcass butchered or carried off first leaves nothing. ErrorOnce 81224493. Not tested in the game.
+Files: Source/PitSmallFall.cs (new), Source/PitHunt.cs (Watch in Scavenge; the tick), Defs/Cesspit.xml (OS_PitSmallFall), CesspitArt.py smallfall, Textures/OpenSeas/Cesspit/PitSmallFall.png.
 
 ### Round 1272 (11 Dec), the ink squids' index
 At night in the drowned library an ink squid now and then leaves a line of its marks on the floor where it is (OS_PitInkMark, a filth that can be mopped; at most a dozen at once). A colonist within four cells who can see a line copies it down before it runs, and it is gone. Every four lines copied, one more line of what the squids are writing can be read: ten lines in all, the library's own index (letters let go into the sea, filed by how much the hand shook; under D, for divers, a line for everyone who comes down). Each new line comes with a message, the last with a letter, and the pit log shows them under "The ink squids' index". ErrorOnce 81224492. Not tested in the game.

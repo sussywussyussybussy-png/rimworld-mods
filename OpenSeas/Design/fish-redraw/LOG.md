@@ -776,3 +776,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 159: the ink squids' index (phase 2)
 - Ink squids leave lines of marks (OS_PitInkMark filth) on the drowned library floor at night; colonists who see one copy it (PitLog.inkRead, saved). Every 4 copied unlocks one of 10 lines of the squids' writing: message per line, letter at the end, shown in the pit log.
 - Files: Source/PitInkMarks.cs (new), Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitInkMark.png; Design/Cesspit.md round 1272 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 160: a whale fall in small (phase 2)
+- A big carcass scavengers came to and left lying turns into picked bones (OS_PitSmallFall) after ~40000 ticks or once dried out, with 2 bone worms, one more a day up to 5.
+- Files: Source/PitSmallFall.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSmallFall.png; Design/Cesspit.md round 1273 (idea struck). Compiles clean. Not tested in the game.

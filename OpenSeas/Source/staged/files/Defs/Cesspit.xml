@@ -29106,4 +29106,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </filth>
   </ThingDef>
 
+  <!-- A WHALE FALL IN SMALL (PitSmallFall.cs, round 1273) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSmallFall</defName>
+    <label>picked bones</label>
+    <description>The bones of something big, picked clean by the things that came out of the dark for it and left lying where it fell. Little red worms are already waving on them like feathers.</description>
+    <thingClass>OpenSeas.Building_PitSmallFall</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSmallFall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Beauty>-3</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+
 </Defs>

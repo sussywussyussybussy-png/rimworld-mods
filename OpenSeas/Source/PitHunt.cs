@@ -182,6 +182,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the harp seal pup: " + e, 81224489); }
             try { PitInkMarks.Tick(map); }        // the ink squids' marks (PitInkMarks.cs, round 1272)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ink squids' marks: " + e, 81224492); }
+            try { PitSmallFall.Tick(map); }        // a whale fall in small (PitSmallFall.cs, round 1273)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a whale fall in small: " + e, 81224493); }
             try { PitLostStatue.Tick(map); }        // a statue of one of the colony's own (PitLostStatue.cs, round 1262)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the statue of a lost diver: " + e, 81224485); }
             try { PitTidy.Tick(map); }
@@ -694,6 +696,7 @@ namespace OpenSeas
                 f.jobs.StartJob(j, JobCondition.InterruptForced);
                 came++;
             }
+            if (came > 0) PitSmallFall.Watch(big);        // a whale fall in small, if it is left lying (round 1273)
             if (came == 0 || told.Contains(big.thingIDNumber)) return;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < ours.Count; i++)
