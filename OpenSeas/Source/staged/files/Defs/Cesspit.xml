@@ -29717,4 +29717,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- THE DIVA ON THE BEACH (round 1317, PitStage.DivaRises) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DivaOnTheBeach</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the diva came up to sing</label>
+        <description>She heard her song all the way down there, and she came up out of the crystal water to sing it back to us. The whole beach. I will never hear anything like it again until next year.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

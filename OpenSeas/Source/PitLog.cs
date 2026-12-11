@@ -52,6 +52,7 @@ namespace OpenSeas
         public bool springTipped;                                                  // and its next burp is generous
         public List<int> duet = new List<int>();                                   // sang with the diva (PitStage, round 652)
         public bool duetTold;
+        public int duetDay = -1, divaYear = -1;                                    // THE DIVA ON THE BEACH: the day of the first duet, the last year she came up (PitStage, round 1317)
         public List<string> plays = new List<string>();                             // plays on programmes collected (PitStage, round 657)
         public List<string> charted = new List<string>();                         // constellations charted in the drowned observatory (round 670)
         public bool nurseryAsleep;                                                 // every cradle rocked in one dive (PitNursery, round 689)
@@ -233,6 +234,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref duet, "osPitLogDuet", LookMode.Value);
             if (duet == null) duet = new List<int>();
             Scribe_Values.Look(ref duetTold, "osPitLogDuetTold", false);
+            Scribe_Values.Look(ref duetDay, "osPitLogDuetDay", -1);
+            Scribe_Values.Look(ref divaYear, "osPitLogDivaYear", -1);
             Scribe_Collections.Look(ref plays, "osPitLogPlays", LookMode.Value);
             if (plays == null) plays = new List<string>();
             Scribe_Values.Look(ref company, "osPitLogCompany", 0);

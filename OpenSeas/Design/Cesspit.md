@@ -553,7 +553,7 @@ What it means for the build:
 - ~~Programmes: printed sheets that tell what is on tonight, and change the creatures that come.~~ Done in round 655.
 - A curtain call: stay on the stage after the bow and the house calls for an encore.
 - Reviews in a drowned newspaper the next morning on the surface.
-- The diva's song calling the diva herself up the cesspit, to the beach, once a year.
+- ~~The diva's song calling the diva herself up the cesspit, to the beach, once a year.~~ Done in round 1317.
 - ~~Two divers who both sang with her singing in harmony at dusk, for more.~~ Done in round 1316.
 - A greasepainted colonist going down to the theatre and the understudy recognising them.
 - The understudy, applauded enough times over many dives, following a diver home.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1317 (11 Dec), the diva on the beach
+Once a year, on the day of the colony's first duet with the diva (PitLog.duetDay, set by the duet; divaYear the last year she came), when one of her partners is awake on the cesspit's beach map at dusk to sing her song, she hears it all the way down and comes up to answer: she rises out of the crystal water near the hole (a great splash, "*the diva sings*"), sings it back through once, and goes down again. Everyone awake on that map is moved (+8 for three days, "the diva came up to sing"), and a letter says she will come again on that day as long as somebody sings her song. Older saves start counting from the first dusk song after this round (PitStage.DivaRises, from Dusk).
+Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1316 (11 Dec), in harmony
 The diva's song at dusk (round 652) can now be sung in two voices: when a second colonist who sang with the diva is awake within twelve steps of the one who starts it, they take the other part ("*takes the other part*"). The song then carries eighteen steps instead of twelve, everyone who hears it gets "heard the diva's song in two voices" (+6 instead of +3), and the two singers are glad of it too (+5, "sang the diva's song in harmony"). The first time, a message (PitLog.harmonyTold).

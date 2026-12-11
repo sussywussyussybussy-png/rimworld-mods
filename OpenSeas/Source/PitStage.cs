@@ -186,6 +186,7 @@ namespace OpenSeas
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, 6000f, true);
                 PitLog log = PitLog.Get;
                 if (log != null && !log.duet.Contains(p.thingIDNumber)) log.duet.Add(p.thingIDNumber);
+                if (log != null && log.duetDay < 0) { log.duetDay = GenLocalDate.DayOfYear(map); log.divaYear = GenLocalDate.Year(map); }
                 MoteMaker.ThrowText(diva.DrawPos, map, "*sings*", 4f);
                 prompt += " And the diva herself came up onto the stage beside them and sang, and they sang with her, a duet, and the whole house wept. " + p.LabelShort + " will remember her song for the rest of their life.";
             }
@@ -467,6 +468,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             if (log == null || log.duet.Count == 0) return;
+            try { DivaRises(log); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the diva on the beach: " + e, 81224527); }
             List<Map> maps = Find.Maps;
             for (int m = 0; m < maps.Count; m++)
             {
@@ -509,6 +512,40 @@ namespace OpenSeas
                     Messages.Message("As the sun goes down, " + singer.LabelShort + " has started to sing the song the diva sang with them at the bottom of the sea. Everyone near enough has stopped what they were doing to listen. They will sing it every evening.", new LookTargets(singer), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
+        }
+
+        // THE DIVA ON THE BEACH (round 1317): once a year, on the day of the colony's first duet with her, when her song
+        // is sung at dusk on the cesspit's beach, the diva hears it, all the way down, and comes up the cesspit to answer
+        // it: she rises out of the crystal water and sings it back. Everyone awake on the beach map is moved (+8 for
+        // three days), and a letter. Older saves start counting from the day the song is first sung after this round.
+        static void DivaRises(PitLog log)
+        {
+            Map m = CesspitDiving.Surface();
+            if (m == null || !m.IsPlayerHome || GenLocalDate.HourOfDay(m) != 19) return;
+            int day = GenLocalDate.DayOfYear(m), year = GenLocalDate.Year(m);
+            if (log.duetDay < 0) { log.duetDay = day; log.divaYear = year; return; }
+            if (day != log.duetDay || year <= log.divaYear) return;
+            Pawn singer = null;
+            foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+                if (log.duet.Contains(p.thingIDNumber) && p.Awake() && !p.Downed) { singer = p; break; }
+            if (singer == null) return;
+            log.divaYear = year;
+            IntVec3 c;
+            Thing hole = CesspitDiving.HoleOn(m);
+            IntVec3 near = hole != null ? hole.Position : singer.Position;
+            if (!CellFinder.TryFindRandomCellNear(near, m, 12, x => CesspitFish.IsCrystal(x, m), out c) && !CellFinder.TryFindRandomCell(m, x => CesspitFish.IsCrystal(x, m), out c)) c = near;
+            FleckMaker.WaterSplash(c.ToVector3Shifted(), m, 4f, 6f);
+            MoteMaker.ThrowText(c.ToVector3Shifted(), m, "*the diva sings*", new UnityEngine.Color(0.85f, 0.75f, 1f), 6f);
+            int n = 0;
+            foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Awake() || p.Dead) continue;
+                PitThoughts.Give(p, "OS_PitThought_DivaOnTheBeach");
+                n++;
+            }
+            Find.LetterStack.ReceiveLetter("The diva on the beach",
+                "A year ago today, at the bottom of the sea, the diva sang with " + (log.duet.Count > 1 ? "one of the colony" : "a diver of the colony") + " on the drowned theatre's stage. Tonight, when " + singer.LabelShort + " began her song at dusk as they always do, the crystal water went quite still, and then she came up out of it, all the way up the cesspit, streaming, enormous, and sang it back.\n\nShe sang it through once, to the whole beach, and went down again. " + (n > 1 ? "Everyone who heard it" : singer.LabelShort) + " will remember it. She will come again, on this day, as long as somebody here sings her song.",
+                LetterDefOf.PositiveEvent, new LookTargets(c, m));
         }
 
         public const string BouquetDef = "OS_PitBouquet";

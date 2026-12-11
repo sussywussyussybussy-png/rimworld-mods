@@ -952,3 +952,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 203: in harmony (phase 2)
 - Two of the diva's duet partners awake near each other at dusk sing her song in harmony: reach 18 cells, listeners +6 (instead of +3), singers +5; first-time message.
 - Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1316. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 204: the diva on the beach (phase 2)
+- Once a year on the anniversary of the first duet, at dusk on the cesspit's beach with a duet partner awake, the diva rises from the crystal water and sings: everyone awake +8 for three days, letter. PitLog.duetDay / divaYear (saved).
+- Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1317. Compiles clean. Not tested in the game.
