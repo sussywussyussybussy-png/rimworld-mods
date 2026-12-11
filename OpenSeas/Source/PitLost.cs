@@ -461,6 +461,8 @@ namespace OpenSeas
                 log.filed.Add(eq);
                 fallen.Add(dead.LabelShort + "'s " + eq.LabelNoCount);
             }
+            try { PitStrand.Sink(corpses); }        // and the fallen themselves float up to the beach later (round 1117)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fallen left on a layer: " + e, 81224380); }
             var left = new List<Thing>();
             foreach (Thing t in m.listerThings.AllThings)
                 if (t.Spawned && t.def.category == ThingCategory.Item && t.def.EverHaulable && !(t is Corpse) && t.MarketValue * t.stackCount >= 15f) left.Add(t);

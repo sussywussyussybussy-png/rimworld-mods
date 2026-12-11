@@ -28,6 +28,8 @@ namespace OpenSeas
         public string writer, replyFor;
         public string wishBy;                       // a wish thrown down the well from the beach (PitWishes, round 619)
         public int wishKind = -1;
+        public List<Thing> fallen = new List<Thing>();      // colonists' bodies left on a layer, rising to the beach (PitStrand, round 1117)
+        public List<int> fallenAt = new List<int>();
         public const string Empty = "OS_PitBottleEmpty", Reply = "OS_PitBottleReply";
 
         public static readonly string[] Notes =
@@ -68,6 +70,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref replyFor, "osBottleReplyFor");
             Scribe_Values.Look(ref wishBy, "osWishBy");
             Scribe_Values.Look(ref wishKind, "osWishKind", -1);
+            Scribe_Collections.Look(ref fallen, "osPitFallen", LookMode.Deep);
+            Scribe_Collections.Look(ref fallenAt, "osPitFallenAt", LookMode.Value);
+            if (fallen == null) fallen = new List<Thing>();
+            if (fallenAt == null) fallenAt = new List<int>();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && fallenAt.Count != fallen.Count) { fallen.Clear(); fallenAt.Clear(); }
         }
 
         public override void GameComponentTick()
@@ -87,6 +94,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the diva's song at dusk: " + e, 81224044); }
             try { PitAquarium.Noon(); }        // the last exhibit at noon (PitAquarium.cs, round 628)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last exhibit at noon: " + e, 81224018); }
+            try { PitStrand.GiveBack(); }        // the fallen float up (PitStrand.cs, round 1117)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fallen floating up: " + e, 81224379); }
             try { PitStrand.Dawn(); }        // what the cesspit leaves on its strand at dawn (PitStrand.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the strand at dawn: " + e, 81224378); }
         }

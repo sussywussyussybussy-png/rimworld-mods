@@ -18,3 +18,10 @@ One entry per round: date, what changed, files.
   rise into the crystal water after dark and sink at dawn; a message for the first each night. Compiled clean.
 - Files: Source/CesspitFish.cs (For on the surface by night, Risers, IsRiser; CesspitLife.Rise, osRose, SlipAway on
   the surface), Design/Cesspit.md (round 1116).
+
+## 2026-12-11, round 3: the cesspit gives back its dead (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- Colonists' bodies left on a layer when it goes used to vanish with it; now they float up to the surface beach 3 to 8
+  hours later, with a letter (an idea from the Cesspit.md list, struck). Compiled clean.
+- Files: Source/PitStrand.cs (Sink, GiveBack), Source/PitBottles.cs (fallen, fallenAt, hook), Source/PitLost.cs (Left
+  calls Sink), Design/Cesspit.md (round 1117).

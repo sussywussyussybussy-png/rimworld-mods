@@ -263,7 +263,7 @@ What it means for the build:
 - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
 - The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).
 - Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
-- Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.
+- ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
 - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
@@ -4472,6 +4472,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - The crystal shallows had only their five day fish, all night too. Now after dark a few of layer 1's night life rise into the crystal water, as layer 1 is this season (the drowned garden's sleepy grouper, moon cuttle and firefly squid; the reef's night moray; the kelp's kelp dragon, wolf eel and horn shark; the grotto's frost krill and snow crab), never a hunter and never a rare visitor
 - They come up with the shallows' own fish (CesspitFish.For on the surface at night, Risers) and sink again at dawn out of sight (SlipAway now also runs on the surface; the shallows' fish are never taken)
 - The first to come up each night, with a colonist on the map, gets a message naming the place below it rose from; CesspitLife saves osRose
+
+### Round 1117 (11 Dec), the cesspit gives back its dead
+- A colonist who dies on a layer and is still lying there when the layer goes (surfacing, going down the hole, or the layer let go empty) was lost with everything else; their weapon already went to the lost property office
+- Now the body is kept (PitBottles.fallen, saved whole) and floats up to the cesspit's beach at the water's edge three to eight hours later, with a letter, so it can be carried home and buried; if there is no room on the sand it waits for the next hour
+- PitStrand.Sink (from PitLost.Left) and PitStrand.GiveBack (PitBottles' hourly tick); ErrorOnce 81224379, 81224380
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

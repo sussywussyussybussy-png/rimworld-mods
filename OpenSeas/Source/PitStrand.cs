@@ -5,7 +5,9 @@
 //  - Sometimes one of layer 1's day fish, washed up dead (never a rare visitor).
 //  - Now and then a little of a deeper layer's plant (layers 2 to 4, as they are this season), come up a long way.
 // A message names the find and the place below it came from. From PitBottles' hourly tick, at six in the morning.
-// ErrorOnce 81224378. Not tested in the game. C# 5.
+// THE FALLEN (round 1117). A colonist who dies on a layer and is left there when the layer goes is not lost with it: the
+// body is kept (PitBottles.fallen) and floats up to the cesspit's beach three to eight hours later, so it can be buried.
+// ErrorOnce 81224378 to 81224380. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -41,6 +43,46 @@ namespace OpenSeas
             string what = t.stackCount > 1 ? t.stackCount + " " + t.def.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(t.def.label);
             string deep = from.depth > 1 ? ", come up a long way from " + from.name + " on layer " + from.depth : ", washed up from " + from.name + " below";
             Messages.Message("At dawn the cesspit has left something on its strand: " + what + deep + ".", new LookTargets(t), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // the layer is going: its fallen colonists are taken off it, to come up later
+        public static void Sink(List<Corpse> corpses)
+        {
+            PitBottles b = PitBottles.Get;
+            if (b == null || corpses == null) return;
+            int now = Find.TickManager.TicksGame;
+            for (int i = 0; i < corpses.Count; i++)
+            {
+                Corpse c = corpses[i];
+                if (c == null || c.Destroyed || !c.Spawned) continue;
+                c.DeSpawn();
+                b.fallen.Add(c);
+                b.fallenAt.Add(now + Rand.Range(3, 9) * GenDate.TicksPerHour);
+            }
+        }
+
+        // the hour has come: each one due floats up onto the beach, at the water's edge
+        public static void GiveBack()
+        {
+            PitBottles b = PitBottles.Get;
+            if (b == null || b.fallen.Count == 0) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null) return;
+            int now = Find.TickManager.TicksGame;
+            for (int i = b.fallen.Count - 1; i >= 0; i--)
+            {
+                if (now < b.fallenAt[i]) continue;
+                Corpse c = b.fallen[i] as Corpse;
+                IntVec3 at = IntVec3.Invalid;
+                if (c != null && !c.Destroyed && !PitBottles.Shore(m, out at)) continue;      // no room on the sand yet: next hour
+                b.fallen.RemoveAt(i);
+                b.fallenAt.RemoveAt(i);
+                if (c == null || c.Destroyed || !GenPlace.TryPlaceThing(c, at, m, ThingPlaceMode.Near)) continue;
+                string name = c.InnerPawn == null ? "one of the colony's dead" : c.InnerPawn.LabelShort;
+                Find.LetterStack.ReceiveLetter("The cesspit gives back " + name,
+                    "The crystal water has brought " + name + " up from below and laid them on the cesspit's beach, at the edge of the water, as gently as the tide could manage. They can be carried home and buried.",
+                    LetterDefOf.NeutralEvent, new LookTargets(c));
+            }
         }
 
         // a handful of the harvest of the biome's own plant
