@@ -705,3 +705,6 @@
 - CesspitWhirl keeps a sustainer of OS_Pit_WhirlPull at the whirlpool's centre, maintained each tick while the surface map is current (ErrorOnce 81224481). The SoundDef is sustained with distRange 3 to 55, so it gets louder nearer the centre.
 - New Source/AudioGen/cloud/PitWhirlAudio.py makes Sounds/OpenSeas/Cesspit/WhirlPull.wav, an 8-second seamless loop.
 - Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, fix (user report): the submarine strike button looked stretched
+- Submarine.png is 560x320 and the gizmo squashed it square. New Source/staged/files/Textures/OpenSeas/LiveFish/SubmarineIcon.png pads it to a square. The "Call submarine strike" button and the other sub-hauler button in PitCatch.cs now use it, and the submarine's drawn material still uses Submarine.png. Compiles clean.

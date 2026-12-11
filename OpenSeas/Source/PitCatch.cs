@@ -567,7 +567,7 @@ namespace OpenSeas
                 {
                     defaultLabel = "Let the catch out (" + n + ")",
                     defaultDesc = "Put the live fish in the hold into cages on this map that have room for them.",
-                    icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/Submarine", false) ?? BaseContent.BadTex,
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/SubmarineIcon", false) ?? BaseContent.BadTex,
                     action = delegate { Unload(sub); },
                 };
         }
@@ -805,7 +805,7 @@ namespace OpenSeas
             {
                 defaultLabel = "Call submarine strike",
                 defaultDesc = "Mark a 3x3 area of water. Ten seconds later the sub-hauler comes down, takes every downed fish in it alive into its hold, and goes back up to the surface.",
-                icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/Submarine", false) ?? BaseContent.BadTex,
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/SubmarineIcon", false) ?? BaseContent.BadTex,
             };
             if (PitSub.ReadyIn(sub) > 0) { c.Disable("The sub-hauler is ready again in " + PitSub.ReadyIn(sub).ToStringTicksToPeriod() + "."); return c; }
             c.action = delegate
