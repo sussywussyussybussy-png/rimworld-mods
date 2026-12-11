@@ -196,3 +196,9 @@
 - Pilotfish seen by day on the leviathan's road foretell the leviathan; that night it comes in from the edge if not
   already there, and the road shakes. Compiled clean.
 - Files: Source/PitRoad.cs (Omen, Comes, Shake split out), Design/Cesspit.md (round 1146; idea struck).
+
+## 2026-12-11, round 33: the carving and the clear one (phase 2)
+- Gargoyle ray hides as a still carving by day until a diver is within 3 cells; the glass octopus stays unseen until a
+  diver is within 2.5 cells. Compiled clean.
+- Files: Source/PitAmbush.cs (Ambushers, Startle, Still, day-only hiding, messages), Design/Cesspit.md (round 1147;
+  two ideas struck).

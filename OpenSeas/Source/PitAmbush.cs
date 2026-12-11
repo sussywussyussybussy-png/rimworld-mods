@@ -14,6 +14,10 @@
 //  - The bobbit worm (round 562) waits buried in the blazing reef's sand at night, still, its feelers up like weed.
 //  - KNOWN (round 561). If the Pit Log already has the creature, the diver knows what to look for: no stun.
 //  - REVEALED for good once it is hunting, hurt, downed or dead (FishPawn.PostApplyDamage and Kill call Reveal).
+//  - Round 1147: the gargoyle ray, caught on the sunken city's roofs by daylight, sits there as a carving, still and
+//    unseen, until a diver comes within three cells: then it opens its eyes and glides off (by night it is seen, and
+//    hunts as it always did). The glass octopus is all but invisible: unseen while calm, it shows itself only when a
+//    diver comes right up to it (2.5 cells), and slips back into the sponges.
 //
 // Only in the cesspit. Not tested in the game. C# 5.
 using System;
@@ -27,13 +31,15 @@ namespace OpenSeas
 {
     public static class PitAmbush
     {
-        public static readonly string[] Ambushers = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_ShelfMoray", "Fish_Pit_Dragonfish", "Fish_Pit_TarCroc", "Fish_Pit_MimicOctopus", "Fish_Pit_BobbitWorm" };
+        public static readonly string[] Ambushers = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_ShelfMoray", "Fish_Pit_Dragonfish", "Fish_Pit_TarCroc", "Fish_Pit_MimicOctopus", "Fish_Pit_BobbitWorm",
+            "Fish_Pit_GargoyleRay", "Fish_Pit_GlassOctopus" };      // round 1147
+        public const string Gargoyle = "Fish_Pit_GargoyleRay", GlassOctopus = "Fish_Pit_GlassOctopus";
         // not hunters: these only show themselves when a diver comes right up to them, and swim off
-        static readonly string[] Startle = { "Fish_Pit_MimicOctopus" };
+        static readonly string[] Startle = { "Fish_Pit_MimicOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_GlassOctopus" };
         public const float StartleRange = 2.5f;
         public const int ShownTicks = 2500;      // once seen, it stays seen for about an hour
         static readonly Dictionary<int, int> shown = new Dictionary<int, int>();
-        static readonly string[] Still = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_BobbitWorm" };
+        static readonly string[] Still = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_BobbitWorm", "Fish_Pit_GargoyleRay" };
         public const int StunTicks = 90;
 
         static HediffDef def;
@@ -69,17 +75,18 @@ namespace OpenSeas
                 int at;
                 bool calm = !f.Dead && !f.Downed && f.Faction == null && !f.InMentalState
                     && (f.mindState == null || now - f.mindState.lastHarmTick > 2500)
-                    && !(shown.TryGetValue(f.thingIDNumber, out at) && now - at < ShownTicks);
+                    && !(shown.TryGetValue(f.thingIDNumber, out at) && now - at < ShownTicks)
+                    && !(f.Fish.defName == Gargoyle && PitBiomes.NightNow());        // a carving by day only
                 if (!calm) { Reveal(f); continue; }
                 if (!Hidden(f)) f.health.AddHediff(Def);
-                if (Array.IndexOf(Startle, f.Fish.defName) >= 0) { Startled(f, map); continue; }
-                Feel(f, map);
                 if (Array.IndexOf(Still, f.Fish.defName) >= 0 && f.CurJobDef != JobDefOf.Wait)
                 {
-                    Job wait = JobMaker.MakeJob(JobDefOf.Wait);
-                    wait.expiryInterval = 600;
-                    f.jobs.StartJob(wait, JobCondition.InterruptForced);
+                    Job sit = JobMaker.MakeJob(JobDefOf.Wait);
+                    sit.expiryInterval = 600;
+                    f.jobs.StartJob(sit, JobCondition.InterruptForced);
                 }
+                if (Array.IndexOf(Startle, f.Fish.defName) >= 0) { Startled(f, map); continue; }
+                Feel(f, map);
             }
         }
 
@@ -94,11 +101,15 @@ namespace OpenSeas
             {
                 Pawn d = all[i];
                 if (d == null || d.Dead || d.Faction != Faction.OfPlayer || d.RaceProps == null || !d.RaceProps.Humanlike) continue;
-                if (!d.Position.InHorDistOf(f.Position, StartleRange)) continue;
+                if (!d.Position.InHorDistOf(f.Position, f.Fish.defName == Gargoyle ? 3f : StartleRange)) continue;
                 Reveal(f);
                 shown[f.thingIDNumber] = Find.TickManager.TicksGame;
-                Messages.Message("A stone beside " + d.LabelShort + " changes colour, grows arms and swims off: it was a mimic octopus.",
-                    new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
+                string text;
+                if (f.Fish.defName == Gargoyle) text = "A carving on the roof beside " + d.LabelShort + " opens its eyes, spreads wings of skin and glides off over the street: it was a gargoyle ray.";
+                else if (f.Fish.defName == GlassOctopus) text = "The water beside " + d.LabelShort + " moves, and there are eyes in it, and a gut: a glass octopus, all but invisible, slipping back into the sponges.";
+                else text = "A stone beside " + d.LabelShort + " changes colour, grows arms and swims off: it was a mimic octopus.";
+                if (f.jobs != null && f.Fish.defName == Gargoyle) f.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                Messages.Message(text, new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
         }
@@ -164,6 +175,8 @@ namespace OpenSeas
                 case "Fish_Pit_TarCroc": return "A log in the tar beside " + who + " opens its jaws: it was a tar croc." + knew;
                 case "Fish_Pit_ShelfMoray": return "A book scorpion comes out of the books beside " + who + "." + knew;
                 case "Fish_Pit_Dragonfish": return "Two red lights in the dark: a dragonfish has been watching " + who + ", and it is coming.";
+                case "Fish_Pit_GargoyleRay": return "A carving on the roof over " + who + " drops on them with its claws out: it was a gargoyle ray." + knew;
+                case "Fish_Pit_GlassOctopus": return "The water beside " + who + " closes round them in clear arms: a glass octopus." + knew;
             }
             return null;
         }

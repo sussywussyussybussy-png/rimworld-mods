@@ -323,7 +323,7 @@ What it means for the build:
 - ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
 - The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
-- The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.
+- ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
 - A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
 - The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.
 - The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".
@@ -334,7 +334,7 @@ What it means for the build:
 - The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.
 - A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
 - A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
-- The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.
+- ~~The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.~~ Done in round 1147.
 - ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
 - The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
 - The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1147 (11 Dec), the carving and the clear one
+- The gargoyle ray, caught on the sunken city's roofs by daylight, sits there as a carving, still and unseen, until a diver comes within three cells; then it opens its eyes, spreads its wings of skin and glides off, with a message. By night it is seen and hunts as before
+- The glass octopus of the sponge garden is all but invisible: unseen while calm, it shows itself only when a diver comes right up to it, and slips back into the sponges
+- Both join PitAmbush's ambushers (startled ones, like the mimic octopus); if either turns on a diver while hidden, the strike has its own words
 
 ### Round 1146 (11 Dec), the pilotfish's omen
 - By day on the leviathan's road, the first time a diver comes within ten cells of a pilotfish, a message: a striped school swimming ahead of nothing; they go before the leviathan, and it will pass along the road tonight
