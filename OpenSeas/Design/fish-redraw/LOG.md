@@ -708,3 +708,6 @@
 
 ## 2026-12-11, fix (user report): the submarine strike button looked stretched
 - Submarine.png is 560x320 and the gizmo squashed it square. New Source/staged/files/Textures/OpenSeas/LiveFish/SubmarineIcon.png pads it to a square. The "Call submarine strike" button and the other sub-hauler button in PitCatch.cs now use it, and the submarine's drawn material still uses Submarine.png. Compiles clean.
+
+## 2026-12-11, fix (user report): the depth gauge sat over the colonist bar
+- PitGauge.cs: the panel now draws at the bottom middle, just above the main tab bar, not at the top middle. Compiles clean.
