@@ -32,6 +32,10 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - THE STATION CAT AT HOME (round 1435, CatHour). Hourly (from PitBottles), the station cat (PitLog.stationCatId; on
+//    an old save, the colony's cat with one of CatNames) does what station cats did. Of an evening (CoalFrom on), if
+//    there is ever-coal on its map, it goes and sits by it ("*purr*"), the way it sat by the waiting-room stove. And a
+//    wild rat on its map within RatReach of it is caught ("*pounce*"; a message the first time, PitLog.catRatTold).
 //  - THE FULL SET (round 1434, Globes). Hourly (from PitBottles): snow globes from all eight of Places in one room at
 //    home are the full set, once ever (PitLog.globesSet): a ninth globe turns up among them, from a place everybody
 //    has heard of, the colony's own name, with a tiny colony inside it; "a present from everywhere" (+3) for everyone
@@ -306,10 +310,62 @@ namespace OpenSeas
             if (home == null) return null;
             MoteMaker.ThrowText(near.ToVector3Shifted(), map, "*mrrp*", 4f);
             GenSpawn.Spawn(cat, DropCellFinder.TradeDropSpot(home), home, Rot4.Random);
+            if (PitLog.Get != null) PitLog.Get.stationCatId = cat.thingIDNumber;
             return cat;
         }
 
         public static string Place() { return Places[Rand.Range(0, Places.Length)]; }
+
+        public const int CoalFrom = 18;
+        public const float RatReach = 20f;
+        static readonly string[] Vermin = { "Rat" };
+
+        static Pawn StationCat()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !log.stationCat) return null;
+            foreach (Map map in Find.Maps)
+                foreach (Pawn p in map.mapPawns.SpawnedColonyAnimals)
+                {
+                    if (log.stationCatId > 0) { if (p.thingIDNumber == log.stationCatId) return p; continue; }
+                    if (p.def.defName == "Cat" && p.Name != null && Array.IndexOf(CatNames, p.Name.ToStringShort) >= 0) { log.stationCatId = p.thingIDNumber; return p; }
+                }
+            return null;
+        }
+
+        // hourly: the station cat at home, by the ever-coal and after the rats (round 1435)
+        public static void CatHour()
+        {
+            Pawn cat = StationCat();
+            if (cat == null || cat.Dead || cat.Downed || !cat.Spawned || cat.InMentalState || cat.jobs == null) return;
+            Map map = cat.Map;
+            PitLog log = PitLog.Get;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                if (x.Faction != null || x.Dead || Array.IndexOf(Vermin, x.def.defName) < 0 || !x.Position.InHorDistOf(cat.Position, RatReach)) continue;
+                MoteMaker.ThrowText(x.DrawPos, map, "*pounce*", 3f);
+                x.Kill(null);
+                if (log != null && !log.catRatTold)
+                {
+                    log.catRatTold = true;
+                    Messages.Message(cat.LabelShort + ", the cat off the drowned train, has caught a rat, the way station cats always did, and left it on the step for somebody to admire.", new LookTargets(cat), MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (GenLocalDate.HourOfDay(map) < CoalFrom || !cat.Awake() || cat.CurJobDef == JobDefOf.LayDown) return;
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(CoalDef);
+            if (cd == null) return;
+            List<Thing> coal = map.listerThings.ThingsOfDef(cd);
+            Thing best = null;
+            for (int i = 0; i < coal.Count; i++) if (coal[i].Spawned && (best == null || coal[i].Position.DistanceToSquared(cat.Position) < best.Position.DistanceToSquared(cat.Position))) best = coal[i];
+            if (best == null) return;
+            if (cat.Position.InHorDistOf(best.Position, 1.5f)) { if (Rand.Chance(0.5f)) MoteMaker.ThrowText(cat.DrawPos, map, "*purr*", 2.5f); return; }
+            IntVec3 to = CellFinder.StandableCellNear(best.Position, map, 1.5f);
+            if (!to.IsValid || !cat.CanReach(to, Verse.AI.PathEndMode.OnCell, Danger.Some)) return;
+            Verse.AI.Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = Verse.AI.LocomotionUrgency.Walk;
+            cat.jobs.StartJob(job, Verse.AI.JobCondition.InterruptForced);
+        }
 
         // hourly: the full set of snow globes in one room at home (round 1434)
         public static void Globes()

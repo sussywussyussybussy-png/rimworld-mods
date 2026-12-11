@@ -151,6 +151,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the morning paper's review: " + e, 81224551); }
             try { PitStage.UnderstudyUp(); }        // the understudy follows the applause home (PitStage.cs, round 1354)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy on the beach: " + e, 81224553); }
+            try { PitStation.CatHour(); }        // the station cat at home (PitStation.cs, round 1435)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the station cat at home: " + e, 81237117); }
             try { PitStation.Globes(); }        // the full set of snow globes (PitStation.cs, round 1434)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the full set of snow globes: " + e, 81237116); }
             try { PitStars.Forecast(); }        // the weather coming, through the keeper's telescope (PitStars.cs, round 1431)

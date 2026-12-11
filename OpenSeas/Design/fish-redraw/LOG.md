@@ -1453,3 +1453,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 321: a present from everywhere (phase 2)
 - Design round 1434. All eight station snow globes in one room at home give, once ever, a ninth globe from the colony itself, +3 for everyone on the map and a letter.
 - Files: Source/PitStation.cs, Source/PitBottles.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_GlobeSet). Compiled clean; ErrorOnce 81237116 used (next free 81237117).
+
+## 2026-12-11, round 322: the station cat at home (phase 2)
+- Design round 1435. The station cat catches wild rats within 20 cells and, of an evening, sits by any ever-coal on its map.
+- Files: Source/PitStation.cs, Source/PitBottles.cs, Source/PitLog.cs. Compiled clean; ErrorOnce 81237117 used (next free 81237118).
