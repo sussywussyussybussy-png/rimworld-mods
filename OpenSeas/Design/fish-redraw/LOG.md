@@ -932,3 +932,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 198: a standing ovation (phase 2)
 - The third curtain call of one encore: The Limelight prints a second review (letter), reputation +4, the host +6 for four days. ReviewerWorld.encoreCalls (saved).
 - Files: Source/Reviewers.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1311. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 199: kept by a friend (phase 2)
+- A dead colonist's claimed lost thing in a fond friend's bedroom (opinion 20+): their grief softens once (halved) and +4 for five days (PitLost.Kept, hourly with Graves).
+- Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1312. Compiles clean. Not tested in the game.

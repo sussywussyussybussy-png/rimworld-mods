@@ -29565,4 +29565,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- KEPT BY A FRIEND (round 1312, PitLost.Kept) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeptTheirThing</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>kept their lost thing</label>
+        <description>The thing they lost when they were small, called for at last, and they were not here to call for it. So it's mine to keep now. It's on the shelf by my bed.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

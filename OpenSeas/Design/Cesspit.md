@@ -490,7 +490,7 @@ What it means for the build:
 - ~~The curator ray seeing the last exhibit on a dive: it knows them, and the aquarium's fish all come to the glass.~~ Done in round 1310.
 - ~~Ring the bell on the counter: the clerk crab comes, and a diver can report something the colony has lost (a colonist who left, an animal that ran off) and get a claim ticket; some dives later it is on the shelf.~~ Done in round 631.
 - ~~The night porter takes unclaimed things: anything left on the floor of the lost property office at night is gone in the morning, and a diver who falls asleep there wakes up tagged.~~ Done in round 632.
-- A lost thing given to its owner's grieving friend, if the owner has died: they keep it, and the grief is softer.
+- ~~A lost thing given to its owner's grieving friend, if the owner has died: they keep it, and the grief is softer.~~ Done in round 1312.
 - ~~The night porter takes unclaimed things: anything left on the lost property office's floor at night is gone by morning, and a diver who falls asleep there wakes up tagged.~~ Done in round 632.
 - ~~A dead colonist's lost thing set on their grave: their friends who visit the grave are comforted.~~ Done in round 633.
 - ~~A ticket for "something not lost yet" that the colony later does lose (a colonist dies): claimed afterwards, it gives their lost thing at once, as if the shelves had known.~~ Done in round 631.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1312 (11 Dec), kept by a friend
+A dead colonist's lost thing, claimed with a ticket (round 631), need not go on the grave: set down in the bedroom of somebody who was fond of them (the room's bed is theirs, opinion 20 or more), it is kept. The first time they are in the room with it (checked hourly with the graves), their grief eases as it does at the grave (what is left of it halved, PitLost.Soften), they are glad to have it (+4 for five days, OS_PitThought_KeptTheirThing), and a message says it is on the shelf by their bed. Once a colonist, in the same list as those comforted at the grave.
+Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1311 (11 Dec), a standing ovation
 The impresario's encore (round 620) now has a top: the third curtain call of one encore (a show served on the encore night, round 622; counted in ReviewerWorld.encoreCalls, reset when an encore is booked, saved) and The Limelight prints a second review, which it never does: a letter with one of three lines, the bar's reputation +4, and the bar's host +6 for four days ("a standing ovation"). Once an encore.

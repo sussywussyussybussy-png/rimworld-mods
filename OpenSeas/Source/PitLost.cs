@@ -302,7 +302,12 @@ namespace OpenSeas
                     CompLostThing cl = t.TryGetComp<CompLostThing>();
                     if (cl == null || cl.dead < 0 || !t.Spawned) continue;
                     Building_Grave grave = GraveOf(t, map, cl.dead);
-                    if (grave == null) continue;
+                    if (grave == null)
+                    {
+                        try { Kept(t, cl, map); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost thing kept by a friend: " + e, 81224525); }
+                        continue;
+                    }
                     Pawn dead = grave.Corpse.InnerPawn;
                     foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                     {
@@ -316,6 +321,36 @@ namespace OpenSeas
                         Soften(p, dead);
                         Messages.Message(p.LabelShort + " has stopped by " + dead.LabelShort + "'s grave and seen " + dead.LabelShort + "'s " + (cl.what ?? "lost thing") + " lying on it, called for at last, and stood a while. It is a little easier now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
+                }
+            }
+        }
+
+        // KEPT BY A FRIEND (round 1312): a dead colonist's lost thing, set down in the bedroom of somebody who was fond of
+        // them (the room's bed is theirs, and they thought well of the dead, opinion 20 or more): they keep it. The first
+        // time they are home with it, their grief eases as it does at the grave (Soften), and they are glad to have it
+        // (+4 for five days). Once a colonist; kept in the same list as those comforted at the grave.
+        static void Kept(Thing t, CompLostThing cl, Map map)
+        {
+            Room room = t.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return;
+            Pawn dead = null;
+            foreach (Pawn x in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead) if (x.thingIDNumber == cl.dead) { dead = x; break; }
+            if (dead == null) return;
+            foreach (Building_Bed bed in room.ContainedBeds)
+            {
+                List<Pawn> owners = bed.OwnersForReading;
+                for (int i = 0; i < owners.Count; i++)
+                {
+                    Pawn p = owners[i];
+                    if (p == null || p.Dead || !p.Spawned || p.Map != map || cl.comforted.Contains(p.thingIDNumber)) continue;
+                    if (p.GetRoom() != room) continue;
+                    int op = 0;
+                    try { if (p.relations != null) op = p.relations.OpinionOf(dead); } catch { }
+                    if (op < 20) continue;
+                    cl.comforted.Add(p.thingIDNumber);
+                    Soften(p, dead);
+                    PitThoughts.Give(p, "OS_PitThought_KeptTheirThing");
+                    Messages.Message(p.LabelShort + " has found " + dead.LabelShort + "'s " + (cl.what ?? "lost thing") + " in their room, and has kept it, on the shelf by the bed. It is a little easier now.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
