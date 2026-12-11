@@ -569,3 +569,8 @@
 - PitShoreFishing: a catch on the cesspit's surface becomes any cesspit creature; layer drawn with weight 0.55^depth (shallows ~45%, strata ~0.2%), rare visitors 1/6 weight in their layer; deep catches come singly.
 - Compiled clean.
 - Files: Source/PitShoreFishing.cs, Design/Cesspit.md
+
+## 2026-12-11, round 117: four more general pit dishes (phase 2)
+- OS_PitGeneral_Make_9..12 and their dishes: vent-coal skewers (27 imagined), ink moss dumplings (30), bone-choir consommé (33), mirror-floor bento (36). Flavour-only descriptions.
+- Art added to CHECKPOINT_DISHES and drawn. XML parsed, compiled clean.
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Dishes/General{Skewers,InkDumplings,Consomme,MirrorBento}.png, Design/Cesspit.md

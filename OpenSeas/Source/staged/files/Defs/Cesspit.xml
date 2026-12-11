@@ -14549,6 +14549,249 @@
       <li>OS_PitSushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+  <!-- more general pit dishes (round 1231) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_Skewers</defName>
+    <label>vent-coal skewers</label>
+    <description>Pieces of cesspit creature threaded on stiff glass-kelp stems and seared over coals carried up from the brine vents. They come to the table still ticking with heat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralSkewers</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>180</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_9</defName>
+    <label>cook vent-coal skewers</label>
+    <description>Cook vent-coal skewers at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 27 dishes.</description>
+    <jobString>Cooking vent-coal skewers.</jobString>
+    <workAmount>1600</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_Skewers>1</OS_PitGeneral_Skewers>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_InkDumplings</defName>
+    <label>ink moss dumplings</label>
+    <description>Black dumplings, the dough stained with ink moss, each holding a spoonful of cesspit creature and a breath of the dark it lived in. They taste of the sea at night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralInkDumplings</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>200</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>1700</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_10</defName>
+    <label>cook ink moss dumplings</label>
+    <description>Cook ink moss dumplings at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 30 dishes.</description>
+    <jobString>Cooking ink moss dumplings.</jobString>
+    <workAmount>1700</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_BellKelp</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_BellKelp</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_InkDumplings>1</OS_PitGeneral_InkDumplings>
+    </products>
+    <skillRequirements>
+      <Cooking>13</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_Consomme</defName>
+    <label>bone-choir consommé</label>
+    <description>A clear gold broth, simmered so long over cesspit bones that it hums faintly in the cup, with a choir lily petal floating on top. People lower their voices when it comes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralConsomme</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>1900</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_11</defName>
+    <label>cook bone-choir consommé</label>
+    <description>Cook bone-choir consommé at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 33 dishes.</description>
+    <jobString>Cooking bone-choir consommé.</jobString>
+    <workAmount>1900</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_Consomme>1</OS_PitGeneral_Consomme>
+    </products>
+    <skillRequirements>
+      <Cooking>14</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_MirrorBento</defName>
+    <label>mirror-floor bento</label>
+    <description>A lacquered box in two halves that are each other's reflection: the same creature cut two ways, pearlweed on one side, deep lantern on the other, and roe down the seam. Nobody agrees which half is the real one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralMirrorBento</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <Nutrition>1.4</Nutrition>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_12</defName>
+    <label>cook mirror-floor bento</label>
+    <description>Cook mirror-floor bento at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 36 dishes.</description>
+    <jobString>Cooking mirror-floor bento.</jobString>
+    <workAmount>2400</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>1.0</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.3</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>EggsUnfertilized</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+      <categories>
+        <li>EggsUnfertilized</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_MirrorBento>1</OS_PitGeneral_MirrorBento>
+    </products>
+    <skillRequirements>
+      <Cooking>15</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 
   <!-- ============================================================ landmarks (PitLandmarks.cs) -->
   <ThingDef ParentName="OS_PitFeatureBase">

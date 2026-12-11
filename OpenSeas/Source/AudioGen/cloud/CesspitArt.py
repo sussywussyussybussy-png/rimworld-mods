@@ -2355,6 +2355,10 @@ CHECKPOINT_DISHES = [
     ('GeneralOmakase', 'slate', (40, 44, 56), [('courses', None), ('glow', (250, 220, 120))], 11),
     ('GeneralCuredFillet', 'slate', (70, 78, 86), [('fillet', (246, 170, 140)), ('fronds', (220, 236, 250))], 12),
     ('GeneralWholePit', 'platter', (40, 44, 56), [('feast', None), ('glow', (150, 250, 200))], 13),
+    ('GeneralSkewers', 'board', (176, 130, 84), [('fritters', (200, 120, 70)), ('glow', (255, 150, 70))], 14),       # round 1231
+    ('GeneralInkDumplings', 'bowl', (232, 228, 214), [('broth', (200, 214, 206)), ('pearls', (36, 34, 50)), ('fronds', (240, 196, 70))], 15),
+    ('GeneralConsomme', 'cup', (232, 228, 214), [('broth', (236, 200, 110)), ('petals', (252, 250, 242))], 16),
+    ('GeneralMirrorBento', 'slate', (40, 44, 56), [('courses', None), ('pearls', (210, 216, 228)), ('glow', (150, 250, 200))], 17),
 ]
 
 def checkpoint_dishes():
