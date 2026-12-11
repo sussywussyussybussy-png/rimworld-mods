@@ -212,6 +212,7 @@ namespace OpenSeas
             float warm = 0f;
             foreach (PitGear g in Gear(p)) warm += g.warm;
             if (CarriesSunsucker(p)) warm += SunsuckerWarmth;
+            if (CompPitHeatedStone.Carries(p)) warm += CompPitHeatedStone.Warmth;        // a heated stone in the pack (round 1212)
             return bare + Mathf.Min(0f, worn - bare) * 0.5f - warm;
         }
 
@@ -299,6 +300,7 @@ namespace OpenSeas
             return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "")
                 + (x < 0f ? ", chilled by " + t.ToString("0") + "°C water (" + (-x).ToString("0") + "° too cold)" : x > 0f ? ", scalded by " + t.ToString("0") + "°C water (" + x.ToString("0") + "° too hot)" : "")
                 + (CarriesSunsucker(p) ? ", warmed by a sunsucker" : "")
+                + (CompPitHeatedStone.Carries(p) ? ", warmed by a heated stone" : "")
                 + (Buoyed(p) < 1f ? ", buoyed by bell kelp" : "")
                 + (PitSuitWear.IsCracked(p) ? ", suit cracked and leaking" : "");
         }

@@ -27062,4 +27062,63 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeMaker>
   </ThingDef>
 
+  <!-- the heated stone (round 1212, PitHeatedStone.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitHeatedStone</defName>
+    <label>heated stone</label>
+    <description>A smooth stone taken hot out of the embers and wrapped in a rag, still too warm to hold for long. Tucked inside a suit, it is a little piece of the campfire to take down into the cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHeatedStone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitHeatedStone">
+        <warmTicks>5000</warmTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitHeatStone</defName>
+    <label>heat a stone</label>
+    <description>Heat a stone in the embers and wrap it for a diver's pack.</description>
+    <jobString>Heating a stone.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredients>
+      <li>
+        <filter><categories><li>StoneBlocks</li></categories></filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>StoneBlocks</li></categories>
+      <thingDefs><li>WoodLog</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitHeatedStone>1</OS_PitHeatedStone>
+    </products>
+    <recipeUsers>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

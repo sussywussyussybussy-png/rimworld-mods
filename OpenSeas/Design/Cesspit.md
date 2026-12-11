@@ -266,7 +266,7 @@ What it means for the build:
 - ~~Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).~~ Dropped (round 1176 check): the bubble carp lives in the crystal shallows, where nobody needs air; its bubble got a use in round 1154 instead.
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
-- A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
+- ~~A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.~~ Done in round 1212.
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1212 (11 Dec), the heated stone
+
+A heated stone (OS_PitHeatedStone, recipe OS_PitHeatStone at a campfire: 2 stone blocks, 4 wood; art CesspitArt.py `heatedstone`), a stone taken hot out of the embers and wrapped in a rag. Carried down in the pack (or in hand) it keeps a diver 6 degrees warmer in the cold layers (CesspitBody.WetMin, as the sunsucker's warm belly; the status line says "warmed by a heated stone") for about two hours from when it came out of the fire (CompPitHeatedStone, saved). Then it has gone cold and is let fall (a message if it was in a diver's pack on a layer). A reason to keep a campfire going on the beach.
+Files: Source/PitHeatedStone.cs (new), Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitHeatedStone.png.
 
 ### Round 1211 (11 Dec), weighted boots
 
