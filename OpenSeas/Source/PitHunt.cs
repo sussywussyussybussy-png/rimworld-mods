@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitDiverLamp.Tick(map); }    // the divers' lamps (PitDiverLamp.cs, round 1193)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver's lamp: " + e, 81224435); }
             try { PitNewtHide.Tick(map); }     // a lava newt's hide keeps a diver warm (PitNewtHide.cs, round 1191)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lava newt's hide: " + e, 81224434); }
             try { PitFlares.Tick(map); }      // flares burning down (PitFlares.cs, round 1189)
@@ -409,6 +411,7 @@ namespace OpenSeas
                     seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench desman (round 1055)
                     seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier rattlesnake, clanking (round 1056)
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in the chimney swifts' cloud (round 1092)
+                    seen *= PitDiverLamp.Seen(d, night);                                                  // a lit lamp in the dark is seen from further (round 1193)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)

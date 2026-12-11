@@ -1106,6 +1106,10 @@ namespace OpenSeas
             try { fl = PitFlares.Button(__instance); }       // a flare in the pack (PitFlares.cs, round 1189)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the flare button: " + e, 81224430); }
             if (fl != null) mine.Add(fl);
+            Command lamp = null;
+            try { lamp = PitDiverLamp.Button(__instance); }   // a lamp in the pack (PitDiverLamp.cs, round 1193)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp button: " + e, 81224436); }
+            if (lamp != null) mine.Add(lamp);
             return mine;
         }
     }

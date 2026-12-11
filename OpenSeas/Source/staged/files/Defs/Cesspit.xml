@@ -26512,4 +26512,75 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeMaker>
   </ThingDef>
 
+  <!-- the diver's lamp (round 1193, PitDiverLamp.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitDiverLamp</defName>
+    <label>diver's lamp</label>
+    <description>A squat brass lantern with a thick round glass front and a cage over it, made to burn under any weight of water. By its light the cesspit's night is only a room with the curtains drawn. Everything in the room can see it too.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDiverLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>1</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitMakeDiverLamp</defName>
+    <label>make diver's lamp</label>
+    <description>Make a diver's lamp.</description>
+    <jobString>Making a diver's lamp.</jobString>
+    <workAmount>1500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitDiverLamp>1</OS_PitDiverLamp>
+    </products>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitDiverLight</defName>
+    <label>a diver's lamp</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,236,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

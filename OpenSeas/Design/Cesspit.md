@@ -301,7 +301,7 @@ What it means for the build:
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
 - ~~A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.~~ Done in round 1190.
 - ~~A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.~~ Shells done in round 1188.
-- A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
+- ~~A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.~~ Done in round 1193 (a lamp carried in the pack, with a lit/dark button).
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
@@ -314,7 +314,7 @@ What it means for the build:
 - More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, ~~a cage of a creature that can be freed and tamed~~ (the drowned menagerie's cages, round 710).
 - ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
 - ~~A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.~~ Done in round 1186.
-- A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
+- ~~A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.~~ Done in round 1193 (a lamp carried in the pack, with a lit/dark button).
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
 - ~~Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.~~ Done in round 1189.
 - ~~The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).~~ Done in round 1167.
@@ -4547,6 +4547,17 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1193 (11 Dec), the diver's lamp
+A diver's lamp (OS_PitDiverLamp, made at a machining table from 20 steel and a component; art PitDiverLamp from
+CesspitArt.diverlamp, a squat brass lantern with a lit round glass) carried in a colonist's pack lights the way at
+night on a layer: a warm white light of radius 6 goes with them (OS_PitDiverLight, moved every 250 ticks). But at
+night the hunters see a diver with a lit lamp 1.4 times as far (PitHunt). A button on the colonist on a layer,
+"Lamp: lit" / "Lamp: dark", puts it out to go dark and slip by. Lamps start lit; put-out lamps are kept for the
+session only.
+Files: Source/PitDiverLamp.cs (new), Source/PitHunt.cs (hook ErrorOnce 81224435, sight), Source/CesspitDive.cs
+(button, ErrorOnce 81224436), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitDiverLamp.png.
 
 ### Round 1192 (11 Dec), the prowler's teeth
 Butchered, a reef prowler gives up 2 to 4 teeth (OS_PitProwlerTooth, PitKeepsakes). Five strung on a cord at a
