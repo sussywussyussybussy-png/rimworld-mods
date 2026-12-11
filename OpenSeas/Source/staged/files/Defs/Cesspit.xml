@@ -31417,4 +31417,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- FIRST IN THE POOL (round 1445, PitLido.cs FirstIn) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FirstIn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>first in the pool</label>
+        <description>First in the pool at the drowned lido, before anyone, before the humbugs, while it was still flat and clean as a sheet. Nobody can take that off me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

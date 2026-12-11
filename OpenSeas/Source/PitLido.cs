@@ -22,6 +22,8 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - FIRST IN THE POOL (round 1445). While the lido is open, the first colonist in a dive to stand in a pool (FirstIn,
+//    mem.firstIn) gets "first in the pool" (+3), a *SPLASH* and a message: the water's never better than first thing.
 //  - CLOSING TIME (round 743). The lido is open from OpenHour to CloseHour. At CloseHour, once a dive (lidoClosed),
 //    the closing bell rings: a message, and a drain snakehead comes up out of the deep end of a pool (spawned there). The
 //    lifeguard keeps the pools only while the lido is open (Open): after closing, anyone still in is on their own.
@@ -111,6 +113,8 @@ namespace OpenSeas
             }
             try { Turnstiles(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile caecilian: " + e, 81224131); }
+            try { FirstIn(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] first in the pool: " + e, 81237125); }
             try { Chlorine(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine goby: " + e, 81224130); }
             if (!mem.wavesOn && GenLocalDate.HourOfDay(map) == WaveHour)
@@ -340,6 +344,21 @@ namespace OpenSeas
         {
             int h = GenLocalDate.HourOfDay(map);
             return h >= OpenHour && h < CloseHour;
+        }
+
+        // ---------------------------------------------------------------- first in the pool (round 1445)
+        static void FirstIn(Map map, PitMapMemory mem)
+        {
+            if (mem.firstIn || !Open(map)) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !InPool(p.Position, map)) continue;
+                mem.firstIn = true;
+                PitThoughts.Give(p, "OS_PitThought_FirstIn");
+                MoteMaker.ThrowText(p.DrawPos, map, "*SPLASH*", 3.5f);
+                Messages.Message(p.LabelShort + " was first in the pool at the drowned lido: the air in it still flat and clean as a sheet, not a ripple, and the humbugs not yet up. It's never better than first thing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- closing time (round 743)

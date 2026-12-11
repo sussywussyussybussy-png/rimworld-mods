@@ -1493,3 +1493,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 331: the seafront and a folding deckchair (phase 2)
 - Four or more deckchairs together make a seafront (+5 sit thought); 1% a look a deckchair folds up on its sitter (*CLACK*, -1, a little joy, chair fine). Design round 1444.
 - Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 332: first in the pool (phase 2)
+- Lido: the first colonist into a pool while the lido is open gets "first in the pool" (+3), a splash and a message, once a dive. Design round 1445.
+- Files: Source/PitLido.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
