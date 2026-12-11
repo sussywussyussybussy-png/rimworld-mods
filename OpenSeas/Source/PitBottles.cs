@@ -120,6 +120,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a fortune coming true: " + e, 81224537); }
             try { PitLost.Graves(); }        // a lost thing on its owner's grave (PitLost.cs, round 633)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost thing on a grave: " + e, 81224024); }
+            try { PitStage.Notices(); }        // the morning paper's review (PitStage.cs, round 1352)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the morning paper's review: " + e, 81224551); }
             try { PitStage.Company(); }        // the drowned company on the beach (PitStage.cs, round 657)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned company: " + e, 81224050); }
             try { PitStage.Dusk(); }        // the diva's song at dusk (PitStage.cs, round 652)

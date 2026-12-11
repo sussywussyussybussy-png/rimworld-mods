@@ -149,7 +149,12 @@ namespace OpenSeas
                 }
                 mem.onStage.Remove(p.thingIDNumber);
                 mem.bowed.Add(p.thingIDNumber);
-                if (Bow(p, stage, map) && !mem.ovation.Contains(p.thingIDNumber)) mem.ovation.Add(p.thingIDNumber);
+                if (Bow(p, stage, map) && !mem.ovation.Contains(p.thingIDNumber))
+                {
+                    mem.ovation.Add(p.thingIDNumber);
+                    PitLog log = PitLog.Get;
+                    if (log != null) log.notices[p.thingIDNumber] = Programme(p) ?? "";
+                }
             }
         }
 
@@ -448,6 +453,44 @@ namespace OpenSeas
             Thing frame = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
             Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(frame) : frame;
             return GenPlace.TryPlaceThing(mini, dry, m, ThingPlaceMode.Near) ? mini : null;
+        }
+
+        // THE MORNING PAPER (round 1352): a standing ovation on the drowned stage gets a notice. At seven the next morning a
+        // drowned newspaper washes up by the cesspit's hole (OS_PitTheatreReview, CompPitReview: who, and in what), with a
+        // review of the performance, and the performer, if they are alive, reads it: "a good notice" (+4, three days).
+        public const string ReviewDef = "OS_PitTheatreReview";
+        static readonly string[] Raves = { "TRIUMPH AT THE DROWNED THEATRE", "THE HOUSE ON ITS FINS", "A STAR IS DROWNED", "NOT A DRY SEAT IN THE HOUSE", "BRAVO, FROM THE BOTTOM OF THE SEA" };
+
+        public static void Notices()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.notices.Count == 0) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null || GenLocalDate.HourOfDay(m) != 7) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ReviewDef);
+            Thing hole = CesspitDiving.HoleOn(m);
+            if (def == null || hole == null) return;
+            var due = new List<KeyValuePair<int, string>>(log.notices);
+            log.notices.Clear();
+            foreach (KeyValuePair<int, string> kv in due)
+            {
+                Pawn star = null;
+                foreach (Pawn w in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+                    if (w.thingIDNumber == kv.Key) { star = w; break; }
+                if (star == null) continue;
+                Thing paper = ThingMaker.MakeThing(def);
+                CompPitReview c = paper.TryGetComp<CompPitReview>();
+                if (c != null)
+                {
+                    c.star = star.LabelShort;
+                    c.play = kv.Value;
+                    c.headline = Raves[Rand.Range(0, Raves.Length)];
+                }
+                if (!GenPlace.TryPlaceThing(paper, hole.Position, m, ThingPlaceMode.Near)) continue;
+                string inWhat = kv.Value.NullOrEmpty() ? "" : " in " + kv.Value;
+                if (!star.Dead) PitThoughts.Give(star, "OS_PitThought_GoodNotice");
+                Messages.Message("A drowned newspaper has come up the cesspit in the night and lies by the hole this morning, soaked, still readable: \"" + (c != null ? c.headline : "TRIUMPH AT THE DROWNED THEATRE") + "\", and a whole column about " + star.LabelShort + inWhat + ". The critic was a lobster. It was a rave.", new LookTargets(paper), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // the play on a programme the diver is carrying, or null
@@ -833,6 +876,30 @@ namespace OpenSeas
     }
 
     public class CompProperties_PitProgramme : CompProperties { public CompProperties_PitProgramme() { compClass = typeof(CompPitProgramme); } }
+
+    // a drowned newspaper's review of a performance on the drowned stage (round 1352)
+    public class CompPitReview : ThingComp
+    {
+        public string star, play, headline;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref star, "osStar", null);
+            Scribe_Values.Look(ref play, "osPlay", null);
+            Scribe_Values.Look(ref headline, "osHeadline", null);
+        }
+
+        public override string TransformLabel(string label) { return star.NullOrEmpty() ? label : label + " (" + star + ")"; }
+
+        public override string CompInspectStringExtra()
+        {
+            if (star.NullOrEmpty()) return null;
+            return (headline.NullOrEmpty() ? "" : headline + ": ") + star + (play.NullOrEmpty() ? "" : " in " + play) + ", reviewed.";
+        }
+    }
+
+    public class CompProperties_PitReview : CompProperties { public CompProperties_PitReview() { compClass = typeof(CompPitReview); } }
 
     // THE GHOST LIGHT (round 1315): the ghost-light fennec, butchered, gives up the bare bulb it carried about the
     // drowned theatre at night (OS_PitGhostBulb). On a pole at home (OS_PitGhostLight) it is a theatre's ghost light:

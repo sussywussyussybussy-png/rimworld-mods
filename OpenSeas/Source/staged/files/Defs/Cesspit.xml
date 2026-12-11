@@ -30286,4 +30286,43 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>BuildingsArt</li>
     </thingCategories>
   </ThingDef>
+  <!-- round 1352: a drowned newspaper with a review of a performance on the drowned stage (PitStage.Notices) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitTheatreReview</defName>
+    <label>drowned newspaper</label>
+    <description>A newspaper nobody printed, soaked through and come up the cesspit in the night, the ink run but still readable. Under a headline in capitals there is a whole column about one performance on the drowned stage, and a little smudged picture of somebody bowing. The critic signs as "A Lobster".</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTheatreReview</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Beauty>2</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitReview" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GoodNotice</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a good notice</label>
+        <description>There was a newspaper by the hole this morning, soaked, with a whole column about me on the drowned stage. The critic was a lobster. It said I was luminous.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

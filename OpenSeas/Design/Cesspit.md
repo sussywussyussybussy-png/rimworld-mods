@@ -552,7 +552,7 @@ What it means for the build:
 - The understudy taking over a diver who leaves the stage mid-show.
 - ~~Programmes: printed sheets that tell what is on tonight, and change the creatures that come.~~ Done in round 655.
 - ~~A curtain call: stay on the stage after the bow and the house calls for an encore.~~ Done in round 1348.
-- Reviews in a drowned newspaper the next morning on the surface.
+- ~~Reviews in a drowned newspaper the next morning on the surface.~~ Done in round 1352.
 - ~~The diva's song calling the diva herself up the cesspit, to the beach, once a year.~~ Done in round 1317.
 - ~~Two divers who both sang with her singing in harmony at dusk, for more.~~ Done in round 1316.
 - A greasepainted colonist going down to the theatre and the understudy recognising them.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1352 (11 Dec), the morning paper
+
+A standing ovation on the drowned stage gets a notice. At seven the next morning a drowned newspaper (OS_PitTheatreReview) washes up by the cesspit's hole, soaked but readable: a headline in capitals ("A STAR IS DROWNED", "NOT A DRY SEAT IN THE HOUSE"...), a column about the performer and the play they knew by heart, signed by a lobster. Its label names the performer; its inspect line gives the headline. The performer, if alive, gets "a good notice" (+4, three days). A keepsake. New art.
+
+Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTheatreReview.png.
 
 ### Round 1351 (11 Dec), the framed season
 
