@@ -13,6 +13,9 @@
 //    visit each.
 //  - A SHELL MIDDEN (round 1185): low heaps of old shells where something ate for years, a few giant clams still
 //    shut among them (to be opened: PitClams), tide shells to pick up and now and then a pearl.
+//  - A GEYSER (round 1204): a squat cone of crust round a vent, on a ring of vent crust. Once found it blows every
+//    2000 ticks (it hisses a look before): a colonist within two and a half cells is thrown up off the floor in the
+//    plume and is ready to go straight back up, without waiting for their breath (CesspitDive.Ready).
 // A lair's keeper, once dead, leaves a trophy by its body: its fang (OS_PitKeeperFang, round 1186).
 // Each is found when a colonist first comes within ten cells of it: a message says what it is. Layers are not kept,
 // so neither are their landmarks once the party has gone deeper or up.
@@ -23,6 +26,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -89,6 +93,7 @@ namespace OpenSeas
                         PitThoughts.Give(d, "OS_PitThought_Shrine");
                         FleckMaker.ThrowLightningGlow(cells[i].ToVector3Shifted(), map, 0.8f);
                     }
+                    if (kinds[i] == "geyser" && state[i] == 1 && j == 0) Blow(i);
                     if (kinds[i] == "nest" && state[i] == 1 && d.Position.InHorDistOf(cells[i], 5f))
                     {
                         state[i] = 2;
@@ -96,6 +101,29 @@ namespace OpenSeas
                         break;
                     }
                 }
+            }
+        }
+
+        // the geyser hisses, then blows: whoever stands by it rides the plume and is ready to go up at once (round 1204)
+        void Blow(int i)
+        {
+            long beat = (Find.TickManager.TicksGame / 250 + i * 3) % 8;
+            IntVec3 at = cells[i];
+            if (beat == 7) { for (int k = 0; k < 3; k++) FleckMaker.ThrowAirPuffUp(at.ToVector3Shifted(), map); return; }
+            if (beat != 0) return;
+            for (int k = 0; k < 8; k++) FleckMaker.ThrowAirPuffUp(at.ToVector3Shifted() + new Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.6f, 0.6f)), map);
+            FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 2.4f, 6f);
+            try { SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_ShoalSplash"); if (s != null) s.PlayOneShot(new TargetInfo(at, map)); } catch { }
+            CesspitDive dv = CesspitDive.Get;
+            if (dv == null) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                if (!d.Position.InHorDistOf(at, 2.5f)) continue;
+                bool waiting = dv.WaitLeft(d) > 0;
+                dv.Ready(d);
+                if (waiting) Messages.Message("The geyser blew under " + d.LabelShort + " and threw them up off the floor: they can go straight back up, without waiting for their breath.", d, MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -129,6 +157,7 @@ namespace OpenSeas
                 case "nest": return "a nest of eggs. Whatever laid them is close.";
                 case "lair": return "a lair. Something big lives in it.";
                 case "midden": return "a shell midden. Something has eaten here for a very long time.";
+                case "geyser": return "a geyser. Every so often it blows, and anyone standing by it is thrown up off the floor.";
                 case "shrine": return "a sunken shrine. Someone left offerings at the statue's feet.";
             }
             return "something.";
@@ -155,13 +184,13 @@ namespace OpenSeas
             PitLandmarks here = map.GetComponent<PitLandmarks>();
             if (here == null) return;
             int n = 1 + (Rand.Chance(0.4f) ? 1 : 0) + (depth >= 5 && Rand.Chance(0.3f) ? 1 : 0);
-            var pool = new List<string> { "wreck", "air", "nest", "lair", "shrine", "midden" };
+            var pool = new List<string> { "wreck", "air", "nest", "lair", "shrine", "midden", "geyser" };
             var placed = new List<IntVec3>();
             for (int k = 0; k < n && pool.Count > 0; k++)
             {
                 string kind = pool.RandomElementByWeight(delegate(string s)
                 {
-                    return s == "wreck" ? 3f : s == "air" ? 2f + depth * 0.5f : s == "nest" ? 2f : s == "shrine" ? 1.5f : s == "midden" ? 2f : depth >= 2 ? 2f : 0.5f;
+                    return s == "wreck" ? 3f : s == "air" ? 2f + depth * 0.5f : s == "nest" ? 2f : s == "shrine" ? 1.5f : s == "midden" ? 2f : s == "geyser" ? 1.5f : depth >= 2 ? 2f : 0.5f;
                 });
                 pool.Remove(kind);
                 IntVec3 at;
@@ -174,6 +203,7 @@ namespace OpenSeas
                     else if (kind == "nest") Nest(map, at, depth);
                     else if (kind == "shrine") Shrine(map, at);
                     else if (kind == "midden") Midden(map, at);
+                    else if (kind == "geyser") Geyser(map, at);
                     Pawn keeper = null;
                     if (kind == "lair") keeper = Lair(map, at, depth, rock);
                     here.Add(kind, at, keeper == null ? -1 : keeper.thingIDNumber);
@@ -346,6 +376,20 @@ namespace OpenSeas
             int piles = Rand.RangeInclusive(2, 3);
             for (int i = 0; i < piles; i++) Drop(map, "OS_TideShell", 8, 25, at, 3.5f);
             if (Rand.Chance(0.3f)) Drop(map, "OS_SeaPearl", 1, 1, at, 3.5f);
+        }
+
+        // a squat cone of crust round a vent, on a ring of vent crust (round 1204)
+        static void Geyser(Map map, IntVec3 at)
+        {
+            TerrainDef crust = Floor(CesspitLayers.VentCrust);
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 3.6f, true))
+            {
+                if (!c.InBounds(map)) continue;
+                Clear(map, c);
+                if (crust != null && c.InHorDistOf(at, 3.2f) && Rand.Chance(0.85f)) map.terrainGrid.SetTerrain(c, crust);
+            }
+            ThingDef vent = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Geyser");
+            if (vent != null) GenSpawn.Spawn(vent, at, map);
         }
 
         // Who guards a nest (the biome's own predators) or keeps a lair (a hunter of divers, the biome's own if it has

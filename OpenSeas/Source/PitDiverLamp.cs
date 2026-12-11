@@ -3,13 +3,18 @@
 // moved to where they are every 250 ticks, as PitLiveLight moves the creatures' lights). But a light in the dark is
 // seen: at night, the hunters see a diver with a lit lamp from LitSight times as far (PitHunt). A button on the
 // colonist, "Lamp: lit" / "Lamp: dark", puts it out to go dark and slip by, and lights it again. Lamps start lit;
-// which are put out is kept for the session only (a loaded game has them lit). From PitHunt's 250-tick list,
+// which are put out is kept for the session only (a loaded game has them lit).
+// DRAWN TO THE LAMP (round 1205): at night the small wild things of a layer that do not hunt (a body under half a
+// person's, as the sea angels, comb jellies and shrimp are) come in to a lit lamp from up to 12 cells, as moths do,
+// one look in three each, until six of them hang round it: a little drifting cloud about the diver. The first time
+// on a layer a message says so. From PitHunt's 250-tick list,
 // ErrorOnce 81224435 and 81224436. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -33,6 +38,50 @@ namespace OpenSeas
         public static float Seen(Pawn d, bool night)
         {
             return night && Lit(d) ? LitSight : 1f;
+        }
+
+        public const float MothReach = 12f, MothSize = 0.5f;
+        public const int MothCloud = 6;
+        static readonly HashSet<int> toldMoths = new HashSet<int>();      // layer maps where the cloud has been told
+
+        static bool Moth(FishPawn f)
+        {
+            return f != null && f.Spawned && !f.Dead && !f.Downed && f.Faction == null && f.Fish != null && !f.InMentalState && f.BodySize <= MothSize
+                && PitCreatures.Sight(f.Fish.defName, true) <= 0f && PitCreatures.Sight(f.Fish.defName, false) <= 0f;
+        }
+
+        // the small things come in to a lit lamp at night, until a little cloud hangs round it
+        static void Moths(Map map, Pawn p)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            var near = new List<FishPawn>();
+            int round = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (!Moth(f) || !f.Position.InHorDistOf(p.Position, MothReach)) continue;
+                if (f.Position.InHorDistOf(p.Position, 3f)) round++; else near.Add(f);
+            }
+            for (int i = 0; i < near.Count && round < MothCloud; i++)
+            {
+                FishPawn f = near[i];
+                if (!Rand.Chance(0.35f)) continue;
+                if (f.CurJob != null && f.CurJob.def == JobDefOf.Goto && f.CurJob.targetA.Cell.InHorDistOf(p.Position, 3f)) { round++; continue; }
+                IntVec3 to = IntVec3.Invalid;
+                for (int k = 0; k < 8 && !to.IsValid; k++)
+                {
+                    IntVec3 c = p.Position + GenRadial.RadialPattern[Rand.Range(1, GenRadial.NumCellsInRadius(2.5f))];
+                    if (c.InBounds(map) && c.Standable(map)) to = c;
+                }
+                if (!to.IsValid || !f.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) continue;
+                f.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced);
+                round++;
+                if (!toldMoths.Contains(map.uniqueID))
+                {
+                    toldMoths.Add(map.uniqueID);
+                    Messages.Message("Little things are coming in out of the dark to " + p.LabelShort + "'s lamp, the way moths come to a window.", p, MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
         }
 
         public static Command Button(Pawn p)
@@ -76,6 +125,7 @@ namespace OpenSeas
                 Pawn p = ours[i];
                 if (!Lit(p)) continue;
                 keep.Add(p.thingIDNumber);
+                Moths(map, p);
                 Thing l;
                 if (lights.TryGetValue(p.thingIDNumber, out l) && l != null && l.Spawned)
                 {

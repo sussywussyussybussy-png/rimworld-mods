@@ -453,3 +453,11 @@
 ## 2026-12-11, round 89: the shallows' own sounds (phase 2)
 - New ambient sound OS_Pit_Shallows on the cesspit's surface map (5 generated clips: lapping waves, glassy minnow plinks; plus 2 existing gull cries)
 - Files: Source/PitDeepSounds.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitShallowsAudio.py (new), Sounds/OpenSeas/Cesspit/ShallowLap1-3.wav, ShallowPlink1-2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 90: the geyser landmark (phase 2)
+- New landmark: a geyser (crust cone on vent crust) that, once found, blows every 2000 ticks; colonists by it ride the plume and can surface at once without the breath wait
+- Files: Source/PitLandmarks.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/Geyser/GeyserA-C.png, Design/Cesspit.md
+
+## 2026-12-11, round 91: drawn to the lamp (phase 2)
+- At night a lit diver's lamp draws small wild non-hunting creatures in from 12 cells until six hang round the diver; a message the first time on a layer
+- Files: Source/PitDiverLamp.cs, Design/Cesspit.md
