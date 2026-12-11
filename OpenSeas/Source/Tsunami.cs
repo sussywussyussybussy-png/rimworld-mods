@@ -11,8 +11,9 @@
 //  - it does not stop at the shore: it comes out of the water and tears on across the land in its lane to the far
 //    edge of the map, a little weaker the farther it is from the sea (never below LandForce of its strength; under a
 //    roof, less again). Its lane is marked over the land as well as the water.
-// Step out of its lane and it passes you by. Inland is no refuge, but indoors is: someone inside a closed, roofed
-// room is not battered or carried off (Indoors) while its walls stand; the building itself still takes the pounding.
+// Step out of its lane and it passes you by. Inland is no refuge, but indoors is: people and loose items inside a
+// closed, roofed room are not battered or carried off (Indoors) while its walls stand; the building itself still
+// takes the pounding.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -276,11 +277,11 @@ namespace OpenSeas
         }
 
         // Inside a closed room with a roof over it: not out in the open, not in a room open to the weather.
-        static bool Indoors(Pawn p)
+        static bool Indoors(Thing t)
         {
-            Map map = p.Map;
-            if (map == null || !p.Position.Roofed(map)) return false;
-            Room r = p.GetRoom();
+            Map map = t.Map;
+            if (map == null || !t.Position.Roofed(map)) return false;
+            Room r = t.GetRoom();
             return r != null && !r.PsychologicallyOutdoors && !r.UsesOutdoorTemperature;
         }
 
@@ -318,6 +319,7 @@ namespace OpenSeas
             }
             if (t.def.category == ThingCategory.Item)
             {
+                if (Indoors(t)) return;                                  // stored safe behind walls and under a roof
                 float mass = Mathf.Max(0.5f, t.GetStatValue(StatDefOf.Mass, true, -1) * t.stackCount);
                 int cells = Mathf.Clamp(Mathf.RoundToInt(F * 1.3f / Mathf.Max(1f, Mathf.Sqrt(mass / 15f))), 12, 90);
                 SwellSystem.Catch(ev, s, t, F, cells);
