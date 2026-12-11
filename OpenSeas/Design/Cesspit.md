@@ -400,7 +400,7 @@ What it means for the build:
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 - ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
-- Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).
+- ~~Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).~~ Done in round 1283.
 - Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
 - The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1283 (11 Dec), what falls up
+In the upside-down sea, whatever a diver sets down falls up: an item lying on the floor that was not there when the layer was made lifts off ten seconds after it is set down ("*falls up*") and is gone into the dark overhead, with a message the first time each dive. Corpses, live fish and stone chunks stay. It is not lost: what fell up (PitLog.fellUp, kept whole, thirty at most) comes down again on the next layer deeper than the one it fell from, around one of the divers, the first time they are there, with a message naming it. ErrorOnce 81224500. Not tested in the game.
+Files: Source/PitFallUp.cs (new), Source/PitLog.cs (fellUp, fellFrom, saved), Source/PitHunt.cs (the tick).
 
 ### Round 1282 (11 Dec), today's catch
 A chalk board for the pit sushi bar (OS_PitCatchBoard, 25 wood, built on the cesspit's beach once the pit bar is unlocked) names any of Bank's dishes made of a rare visitor (PitBiomes.Rares) lying in stock on its map, on its inspect pane: "Today's catch: ...". While it names one, word goes further: the next pit pilgrims come within a day instead of in five to eight, one more of them comes, and their message says what is on the board. ErrorOnce 81224499. Not tested in the game.

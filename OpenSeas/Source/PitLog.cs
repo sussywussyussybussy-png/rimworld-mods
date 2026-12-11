@@ -172,6 +172,8 @@ namespace OpenSeas
         public bool paradeDone;                                                     // the drowned menagerie's last parade has gone round (PitMenagerie, round 719)                                                       // ... and the big wheel has stopped for them                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int company;                                                         // the drowned company's visits: 1 at seven plays, 2 at the full season
         public bool matronUp;                                                      // she has come up the pipes to the beach spring
+        public List<Thing> fellUp = new List<Thing>();                             // what fell up in the upside-down sea, to come down again (PitFallUp, round 1283)
+        public int fellFrom;
         public List<Thing> filed = new List<Thing>();                              // filed by the night porter, to be handed back (round 632)
         public List<int> reported = new List<int>();                               // dead colonists reported lost to the clerk shrimp (round 631)
         public List<int> lostOwn = new List<int>();                                // divers who have found their own lost thing (PitLost, round 630)
@@ -208,6 +210,10 @@ namespace OpenSeas
             if (lostOwn == null) lostOwn = new List<int>();
             Scribe_Collections.Look(ref reported, "osPitLogReported", LookMode.Value);
             if (reported == null) reported = new List<int>();
+            Scribe_Collections.Look(ref fellUp, "osPitLogFellUp", LookMode.Deep);
+            if (fellUp == null) fellUp = new List<Thing>();
+            fellUp.RemoveAll(x => x == null);
+            Scribe_Values.Look(ref fellFrom, "osPitLogFellFrom", 0);
             Scribe_Collections.Look(ref filed, "osPitLogFiled", LookMode.Deep);
             if (filed == null) filed = new List<Thing>();
             filed.RemoveAll(x => x == null);

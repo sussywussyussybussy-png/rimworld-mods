@@ -188,6 +188,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale fall turning: " + e, 81224494); }
             try { PitCookiecutter.Tick(map); }        // cookiecutter marks (PitCookiecutter.cs, round 1281)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cookiecutter marks: " + e, 81224498); }
+            try { PitFallUp.Tick(map); }        // what falls up (PitFallUp.cs, round 1283)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] what falls up: " + e, 81224500); }
             try { PitLostStatue.Tick(map); }        // a statue of one of the colony's own (PitLostStatue.cs, round 1262)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the statue of a lost diver: " + e, 81224485); }
             try { PitTidy.Tick(map); }
