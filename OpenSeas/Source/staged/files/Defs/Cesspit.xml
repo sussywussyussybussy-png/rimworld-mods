@@ -30424,4 +30424,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MatronFavour</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the matron's favour</label>
+        <description>I tipped the bath matron a gold token and she took it in her whiskers and harrumphed at me. I think that was approval. Nothing in her bathhouse will touch me now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

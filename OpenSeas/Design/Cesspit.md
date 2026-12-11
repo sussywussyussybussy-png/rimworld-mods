@@ -543,7 +543,7 @@ What it means for the build:
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
 - ~~The steam eel surfacing in the spring at night.~~ Done in round 1314.
 - ~~The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.~~ Done in round 1328.
-- A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.
+- ~~A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.~~ Done in round 1360.
 - ~~A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.~~ Done in round 1358 (five tokens).
 - Traders from the deep who only take bathhouse tokens.
 - ~~The diva singing a duet with a diver on the stage.~~ Done in round 652.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1360 (11 Dec), the matron's favour
+
+A diver who comes up to the bath matron (within 3) with a bathhouse token in their pocket tips her one, the old way ("*harrumph*"). For a day her order holds in the bathhouse even when she isn't in it: nothing hunts there, and anything hunting gives it up. The diver is "in the matron's favour" (+3, a day). One token buys one day; another can be given when it runs out.
+
+Files: Source/PitBath.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1359 (11 Dec), the bathhouse lost-and-found
 

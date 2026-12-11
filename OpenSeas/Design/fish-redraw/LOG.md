@@ -1124,3 +1124,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 246: the bathhouse lost-and-found (phase 2)
 - PitLaunderette.LostAndFound, from PitBath.Furnace once a dive (mem.basketLooked saved): one sock, 50% the partner of a waiting odd sock (pair, drawer, all-paired check), else a random odd sock; usual thoughts and a message.
 - Files: Source/PitBath.cs, Source/PitLaunderette.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 247: the matron's favour (phase 2)
+- PitBath.Tip: a diver within 3 of the matron with an OS_PitBathToken pays one; mem.favourUntil (saved) = now + a day; PitBath.Order and Behave also hold while favoured (matron absent too); OS_PitThought_MatronFavour (+3).
+- Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

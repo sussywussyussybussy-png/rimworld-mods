@@ -86,7 +86,41 @@ namespace OpenSeas
         }
 
         // for PitHunt.Watch: nothing hunts while she is here
-        public static bool Order(Map map) { return Matron(map) != null; }
+        public static bool Order(Map map) { return Matron(map) != null || Favoured(map); }
+
+        // THE MATRON'S FAVOUR (round 1360): a diver who comes up to the bath matron (within 3) with a bathhouse token in
+        // their pocket tips her one, once a dive, the old way. She takes it in her whiskers and harrumphs, and for a day her
+        // order holds in the bathhouse even when she is not in it: nothing hunts there (PitMapMemory.favourUntil). The
+        // diver is "in the matron's favour" (+3).
+        public const int FavourTicks = 60000;
+
+        public static bool Favoured(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (map == null || cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && Find.TickManager.TicksGame < mem.favourUntil;
+        }
+
+        static void Tip(Map map, FishPawn matron, PitMapMemory mem)
+        {
+            if (Find.TickManager.TicksGame < mem.favourUntil) return;
+            ThingDef token = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef);
+            if (token == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || !p.Position.InHorDistOf(matron.Position, 3f)) continue;
+                Thing t = null;
+                foreach (Thing x in p.inventory.innerContainer) if (x.def == token) { t = x; break; }
+                if (t == null) continue;
+                t.SplitOff(1).Destroy(DestroyMode.Vanish);
+                mem.favourUntil = Find.TickManager.TicksGame + FavourTicks;
+                MoteMaker.ThrowText(matron.DrawPos, map, "*harrumph*", 3.5f);
+                PitThoughts.Give(p, "OS_PitThought_MatronFavour");
+                Messages.Message(p.LabelShort + " has tipped the bath matron a gold token, the old way, and she has taken it in her whiskers, and looked at it, and at them, and harrumphed. For a day the bathhouse keeps her order even when she is not in it: nothing will hunt here.", new LookTargets(matron), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
 
         public static void Tick(Map map)
         {
@@ -95,7 +129,12 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             FishPawn matron = Matron(map);
-            if (matron != null) Behave(map, matron, mem);
+            if (matron != null)
+            {
+                try { Tip(map, matron, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] tipping the matron: " + e, 81224559); }
+            }
+            if (matron != null || Find.TickManager.TicksGame < mem.favourUntil) Behave(map, matron, mem);
             try { Furnace(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse furnace: " + e, 81224038); }
             ThingDef poolDef = DefDatabase<ThingDef>.GetNamedSilentFail(Pool);
@@ -449,7 +488,7 @@ namespace OpenSeas
                 f.mindState.mentalStateHandler.CurState.RecoverFromState();
                 n++;
             }
-            if (n > 0 && !mem.toldMatron)
+            if (n > 0 && matron != null && !mem.toldMatron)
             {
                 mem.toldMatron = true;
                 Messages.Message("The bath matron has heaved herself into the bathhouse, and looked round, slowly, with her whiskers forward, and everything that was hunting has stopped, and gone quiet, and is behaving. Nothing hunts in her bathhouse while she is in it.", new LookTargets(matron), MessageTypeDefOf.PositiveEvent, false);
