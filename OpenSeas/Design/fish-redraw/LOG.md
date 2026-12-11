@@ -968,3 +968,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 207: riding the walrus down (phase 2)
 - New dive gizmo "Ride the walrus down" when the walrus is claimed and the colony has reached layer 3: the party starts the dive at layer 3. Once every three days (PitLog.walrusRode). Dive(pawns, start) overload.
 - Files: Source/CesspitDive.cs, Source/PitLog.cs; Design/Cesspit.md round 1320. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 208: a tick timer by the stove (phase 2)
+- A tick crab timer within ~4 cells of the workbench a cook is doing a bill at: CookSpeed x1.1 (StatPart_PitTickTimer, added at startup).
+- Files: Source/PitClock.cs, Source/Cooking.cs; Design/Cesspit.md round 1321. Compiles clean. Not tested in the game.

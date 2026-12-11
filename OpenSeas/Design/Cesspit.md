@@ -578,7 +578,7 @@ What it means for the build:
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
 - A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
-- A tick crab timer by a cook's stove making them work in time, a little faster.
+- ~~A tick crab timer by a cook's stove making them work in time, a little faster.~~ Done in round 1321.
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
 - ~~A music box left playing by the cesspit hole calling the cogfish up to the beach.~~ Done in round 1318.
 - The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1321 (11 Dec), a tick timer by the stove
+A tick crab timer (round 666) set down within about four steps of the stove or counter a cook is working a bill at keeps them in time, click by click: cooking speed x1.1 while they work there (new StatPart_PitTickTimer on CookSpeed, added at startup with the other stat parts; the stat's explanation names it). So the timers are useful in the kitchen as well as at the bar.
+Files: Source/PitClock.cs, Source/Cooking.cs.
 
 ### Round 1320 (11 Dec), riding the walrus down
 With the unclaimed walrus claimed and living in the beach's crystal water (round 636), a colonist in the whirlpool has a second button beside "Dive into the cesspit": "Ride the walrus down" (CesspitDive.RideButton). The selected party holds on to it and goes straight down to layer 3, past the first two, made fresh as any first layer is (Dive now takes the layer to start in). It is offered once the colony has been to layer 3 before, not while a party is already down, and once every three days (PitLog.walrusRode, saved; the button says how long it is resting). The way back up is one layer at a time, as ever; the button's tooltip gives the diver's air and pressure at layer 3.

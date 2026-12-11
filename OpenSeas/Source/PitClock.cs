@@ -540,4 +540,42 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] hourglass sand: " + e, 81224056); }
         }
     }
+
+    // A TICK TIMER BY THE STOVE (round 1321): a tick crab timer set down within three steps of the stove a cook is
+    // working at keeps them in time, click by click, and they cook a little faster (cooking speed x1.1).
+    public class StatPart_PitTickTimer : StatPart
+    {
+        public const float Factor = 1.1f, Reach = 3.9f;
+
+        static bool Timed(StatRequest req)
+        {
+            Pawn p = req.HasThing ? req.Thing as Pawn : null;
+            if (p == null || !p.Spawned || p.CurJob == null || p.CurJob.def != JobDefOf.DoBill) return false;
+            Thing at = p.CurJob.targetA.Thing;
+            if (at == null || !at.Spawned || at.Map != p.Map) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.TimerDef);
+            if (def == null) return false;
+            List<Thing> all = p.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(at.Position, Reach)) return true;
+            return false;
+        }
+
+        public override void TransformValue(StatRequest req, ref float val) { if (Timed(req)) val *= Factor; }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            return Timed(req) ? "A tick crab timer by the stove: x" + Factor.ToStringPercent() : null;
+        }
+
+        public static void Add()
+        {
+            StatDef stat = DefDatabase<StatDef>.GetNamedSilentFail("CookSpeed");
+            if (stat == null) return;
+            if (stat.parts == null) stat.parts = new List<StatPart>();
+            for (int i = 0; i < stat.parts.Count; i++) if (stat.parts[i] is StatPart_PitTickTimer) return;
+            var p = new StatPart_PitTickTimer();
+            p.parentStat = stat;
+            stat.parts.Add(p);
+        }
+    }
 }

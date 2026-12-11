@@ -772,6 +772,8 @@ namespace OpenSeas
             }
             AddPart(StatDefOf.MarketValue, true);
             AddPart(StatDefOf.Nutrition, false);
+            try { StatPart_PitTickTimer.Add(); }      // a tick crab timer by the stove (PitClock.cs, round 1321)
+            catch (Exception e) { Log.Error("[Open Seas] the tick timer stat: " + e); }
             try { StatPart_FameScroll.Add(); }
             catch (Exception e) { Log.Warning("[Open Seas] the scroll of names: " + e.Message); }
             try { StatPart_RunnerUp.Add(); }        // THE RUNNER-UP (SushiBar.cs)
