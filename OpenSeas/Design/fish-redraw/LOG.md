@@ -244,3 +244,9 @@
   Lantern jelly and lamplighter octopus added to PitGlow's lights. Compiled clean; Cesspit.xml parses.
 - Files: Source/PitLiveLight.cs (new), Source/PitGlow.cs (LightOf, two colours), Source/PitHunt.cs (hook),
   Source/staged/files/Defs/Cesspit.xml (OS_PitCreatureLight), Design/Cesspit.md (round 1155; idea struck).
+
+## 2026-12-11, round 42: the shoal boils (phase 2)
+- On the surface at dawn/dusk (one day in two) a glass minnow shoal boils near the beach for an hour; fishing gives a
+  full catch meanwhile. Compiled clean.
+- Files: Source/PitBoil.cs (new), Source/PitHunt.cs (hook), Source/PitShoreFishing.cs (full catch while boiling),
+  Design/Cesspit.md (round 1156).

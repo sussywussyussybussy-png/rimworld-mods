@@ -25,7 +25,8 @@ namespace OpenSeas
                 ThingDef pit = DefDatabase<ThingDef>.GetNamedSilentFail(here[Rand.Range(0, here.Length)]);
                 if (pit == null) continue;
                 Thing n = ThingMaker.MakeThing(pit);
-                n.stackCount = System.Math.Max(1, System.Math.Min(pit.stackLimit, t.stackCount / 2));
+                int count = PitBoil.Boiling(who.Map) ? t.stackCount : t.stackCount / 2;      // a full catch while the shoal boils (PitBoil, round 1156)
+                n.stackCount = System.Math.Max(1, System.Math.Min(pit.stackLimit, count));
                 got[i] = n;
                 if (!t.Destroyed) t.Destroy(DestroyMode.Vanish);
             }

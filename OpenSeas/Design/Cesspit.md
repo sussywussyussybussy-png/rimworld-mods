@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1156 (11 Dec), the shoal boils
+- On the cesspit's own sea, at dawn and at dusk, one day in two, a shoal of glass minnows comes up in the shallow crystal water near the beach and boils there for an hour: the water froths silver over a patch of it, six to ten glass minnows are in it, and a message says fishing there will be good
+- While it boils, fishing on the cesspit lands a full catch of its fish instead of half (PitShoreFishing): a reason to have a fisher on the beach at first light
+- PitBoil.cs, from PitHunt's 250-tick list on the surface; per map, not saved; ErrorOnce 81224408
+
 ### Round 1155 (11 Dec), lights that swim
 - The creatures that make their own light (PitGlow's list, now with the lantern jelly and the lamplighter octopus too) only lit their dishes. Now at night on a layer each one alive carries a small light of its own colour with it (radius 3.5), moved to where it is every few seconds, so the dark is pricked with moving lights and a diver can see what is coming. At most 24 at once, the nearest to the divers first; by day they go out
 - PitLiveLight.cs from PitHunt's 250-tick list, an unseen glower OS_PitCreatureLight; lights left from a loaded game are put out; ErrorOnce 81224407
