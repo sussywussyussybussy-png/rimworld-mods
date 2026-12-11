@@ -1160,3 +1160,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 255: postage paid (phase 2)
 - CompUseEffect_PitBottleThrow uses one clean OS_PitStamp from the writer's inventory (PitBottles.stamped saved): reply in 10000-20000 ticks; the reply (PitBottles.Franked) adds a stamp of a design the album lacks and a line in the letter.
 - Files: Source/PitBottles.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 256: fix, franked mailbags kept apart (phase 2)
+- Audit of stackable items with OpenSeas comps. CompPitMailbag gets AllowStackWith (franked must match) and PostSplitOff (copies franked). Others fine.
+- Files: Source/PitPost.cs, Design/Cesspit.md.

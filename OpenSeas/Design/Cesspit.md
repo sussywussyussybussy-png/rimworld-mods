@@ -4551,6 +4551,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1369 (11 Dec), fix: franked mailbags kept apart
+
+A stacking audit of every stackable cesspit item with saved state. Mailbags (stack 5) had no stacking rule, so a franked bag merged with plain ones lost or spread its mark (and now its collector's value). Franked and unfranked bags no longer stack, and a bag split off a stack keeps its mark. Everything else checked was fine (stamps fixed in round 1363; the rest are stack 1 or stateless).
+
+Files: Source/PitPost.cs.
+
 ### Round 1368 (11 Dec), postage paid
 
 A colonist who writes back in a bottle with a clean drowned stamp in their pocket licks it and sticks it on the note: postage paid, first class. The reply comes in a few hours instead of days, and on the corner of the reply is a stamp, one the album hasn't got if there is one (placed by the reader, named in the letter). Cancelled stamps won't do.

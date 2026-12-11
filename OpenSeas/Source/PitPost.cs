@@ -1109,6 +1109,21 @@ namespace OpenSeas
             Scribe_Values.Look(ref franked, "osBagFranked", false);
         }
 
+        // franked and unfranked bags never stack (the franked mark was lost in the merge), and a bag split off a stack
+        // keeps the mark (round 1369)
+        public override bool AllowStackWith(Thing other)
+        {
+            CompPitMailbag o = other.TryGetComp<CompPitMailbag>();
+            return o != null && o.franked == franked && base.AllowStackWith(other);
+        }
+
+        public override void PostSplitOff(Thing piece)
+        {
+            base.PostSplitOff(piece);
+            CompPitMailbag c = piece.TryGetComp<CompPitMailbag>();
+            if (c != null && c != this) c.franked = franked;
+        }
+
         public override string CompInspectStringExtra() { return (franked ? "Franked: a round dark mark across the buckle.\n" : "") + "Still sealed. A collector would give more for it as it is than whatever is inside."; }
 
         // SEALED, FOR COLLECTORS (round 1365): a drowned mailbag, unopened, sells for more than its contents (SealedWorth
