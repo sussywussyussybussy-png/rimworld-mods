@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitHollow.Tick(map); }        // the hollow moon's quiet, moon dust (PitHollow.cs, round 1162)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hollow moon: " + e, 81224414); }
             try { PitSulphur.Tick(map); }        // the sulphur springs smell (PitSulphur.cs, round 1161)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sulphur springs: " + e, 81224413); }
             try { PitBrinicle.Tick(map); }        // the brinicles freeze (PitBrinicle.cs, round 1160)

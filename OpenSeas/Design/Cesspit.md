@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1162 (11 Dec), the hollow moon's quiet
+- Moon dust floats up at a step and hangs: on any layer that has it, a diver walking on it raises a slow pale puff where they are
+- On the hollow moon every awake diver has "the quiet of the hollow moon" (+2: no sound at all but their own breathing), renewed while they stay and lasting a quarter of a day after
+- PitHollow.cs, from PitHunt's 250-tick list; thought OS_PitThought_HollowQuiet; ErrorOnce 81224414
+
 ### Round 1161 (11 Dec), the sulphur springs smell
 - On the sulphur springs every awake diver has "the smell of the sulphur springs" (-2: rotten eggs and struck matches, through the helmet), renewed while they stay and lasting a quarter of a day after
 - The sulphur chimneys now and then belch a sour yellow cloud ("hiss"); a diver within three cells breathes some of it (a little toxic buildup, "cough"): keep off the chimneys

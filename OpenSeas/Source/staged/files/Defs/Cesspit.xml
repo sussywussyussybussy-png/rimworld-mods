@@ -25681,4 +25681,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- the hollow moon's quiet (round 1162, PitHollow.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HollowQuiet</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the quiet of the hollow moon</label>
+        <description>No sound down there at all, but my own breathing. The dust I kicked up just hung in the water and did not come down. I have never been anywhere so still.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

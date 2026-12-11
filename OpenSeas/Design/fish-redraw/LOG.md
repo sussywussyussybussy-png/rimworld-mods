@@ -276,3 +276,8 @@
   buildup. Compiled clean; Cesspit.xml parses.
 - Files: Source/PitSulphur.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
   (OS_PitThought_SulphurSmell), Design/Cesspit.md (round 1161).
+
+## 2026-12-11, round 48: the hollow moon's quiet (phase 2)
+- Moon dust floats up at a step and hangs: divers walking on OS_PitMoondust raise slow pale puffs
+- On the Hollow biome every awake diver has "the quiet of the hollow moon" (+2), renewed while they stay
+- Files: Source/PitHollow.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224414), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_HollowQuiet), Design/Cesspit.md
