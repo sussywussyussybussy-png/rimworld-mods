@@ -586,7 +586,7 @@ What it means for the build:
 - ~~The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.~~ Done in round 1386.
 - ~~Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.~~ Done in round 1322.
 - ~~A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.~~ Done in round 1384.
-- The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
+- ~~The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.~~ Done in round 1431.
 - ~~The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.~~ Done in round 674.
 - ~~The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.~~ Done in round 674.
 - ~~A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.~~ Done in round 676.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1431 (11 Dec), the weather coming
+At home, the astronomer's eye (loose, or set in a star lamp) within three cells of the lighthouse keeper's telescope lets the telescope see tomorrow: at six every evening, if nothing is pending, it shows the next day's weather coming over the edge of the world (a mote and a message), picked by the biome's own weather odds from what today's temperature allows. At six next morning that weather arrives (TransitionTo) and a message says so. It doesn't hold the weather afterwards. One forecast at a time (PitLog.foreWeather, foreMap), dropped if its map is gone.
+Files: Source/PitStars.cs (Forecast, Scope, Pick), Source/PitLog.cs (foreWeather, foreMap), Source/PitBottles.cs (hourly hook).
 
 ### Round 1430 (11 Dec), the top shelf
 Every fair ticket cashed in at home is now counted, ever (PitLog.ticketsCashed). The cash-in that makes a hundred wins the prize off the top shelf instead of an ordinary one, once ever (PitLog.topShelf): a carousel horse, boxed at the winner's feet, with a letter and a bell. No booth building was needed; the ticket's own use is the booth.

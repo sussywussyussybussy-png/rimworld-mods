@@ -1437,3 +1437,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 317: the top shelf (phase 2)
 - Design round 1430. Fair tickets cashed in are counted; the cash-in that reaches 100 gives the top-shelf prize once ever, a boxed carousel horse, with a letter.
 - Files: Source/PitFair.cs, Source/PitLog.cs. Compiled clean; ErrorOnce 81237112 used (next free 81237113).
+
+## 2026-12-11, round 318: the weather coming (phase 2)
+- Design round 1431. The keeper's telescope with the astronomer's eye (or a star lamp) within 3 cells forecasts tomorrow's weather at 18h and makes it arrive at 6h.
+- Files: Source/PitStars.cs, Source/PitLog.cs, Source/PitBottles.cs. Compiled clean; ErrorOnce 81237113 used (next free 81237114).

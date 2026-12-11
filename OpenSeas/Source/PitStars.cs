@@ -37,6 +37,11 @@
 //  - THE WHOLE DROWNED SKY (round 679, Whole). Charting the twelfth: every telescope swings up, the dome opens on
 //    lights far above, a letter; every colonist everywhere "the drowned sky is mapped" (+4, five days); and the great
 //    star chart (OS_PitGreatStarChart), all twelve on one sheet, which the bar's planetarium counts as all twelve.
+//  - THE WEATHER COMING (round 1431, Forecast). At home, the astronomer's eye (loose, or in a star lamp) within EyeReach
+//    of the lighthouse keeper's telescope makes the telescope see further than the sky: at ForeHour every evening, if
+//    no forecast is pending, it shows tomorrow's weather coming over the edge of the world (a message, picked by the
+//    biome's own odds from what the season allows, PitLog.foreWeather/foreMap), and at DueHour next morning that is the
+//    weather (TransitionTo). The weather comes when it was said it would; it does not stay any longer than it likes.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -634,6 +639,75 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] star chart: " + e, 81224062); }
             try { if (Charted() == Constellations.Length) Whole(p, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the whole drowned sky: " + e, 81224069); }
+        }
+
+        public const int ForeHour = 18, DueHour = 6;
+        public const float EyeReach = 3f;
+
+        // hourly (PitBottles): the keeper's telescope with the astronomer's eye by it shows tomorrow's weather (round 1431)
+        public static void Forecast()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            if (!log.foreWeather.NullOrEmpty())         // a forecast for a map that is gone is forgotten
+            {
+                bool there = false;
+                foreach (Map m in Find.Maps) if (m.uniqueID == log.foreMap) there = true;
+                if (!there) { log.foreWeather = null; log.foreMap = -1; }
+            }
+            foreach (Map map in Find.Maps)
+            {
+                if (!map.IsPlayerHome) continue;
+                int h = GenLocalDate.HourOfDay(map);
+                if (h == DueHour && log.foreMap == map.uniqueID && !log.foreWeather.NullOrEmpty())
+                {
+                    WeatherDef due = DefDatabase<WeatherDef>.GetNamedSilentFail(log.foreWeather);
+                    log.foreWeather = null; log.foreMap = -1;
+                    if (due == null) continue;
+                    if (map.weatherManager.curWeather != due) map.weatherManager.TransitionTo(due);
+                    Messages.Message("The weather the keeper's telescope saw coming last night has come, " + due.label + ", on the hour, as it said.", MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (h != ForeHour || !log.foreWeather.NullOrEmpty()) continue;
+                Thing scope = Scope(map);
+                if (scope == null) continue;
+                WeatherDef next = Pick(map);
+                if (next == null) continue;
+                log.foreWeather = next.defName; log.foreMap = map.uniqueID;
+                MoteMaker.ThrowText(scope.DrawPos, map, "*tomorrow: " + next.label + "*", 5f);
+                Messages.Message("Through the keeper's telescope, with the astronomer's eye set by it, you can see further than the sky goes: tomorrow, coming up over the edge of the world in the dusk, small and plain. It will be " + next.label + " by morning.", new LookTargets(scope), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        static Thing Scope(Map map)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.TelescopeDef);
+            if (sd == null) return null;
+            List<Thing> scopes = map.listerThings.ThingsOfDef(sd);
+            string[] eyes = { EyeDef, LampDef };
+            for (int i = 0; i < scopes.Count; i++)
+            {
+                if (!scopes[i].Spawned) continue;
+                for (int e = 0; e < eyes.Length; e++)
+                {
+                    ThingDef ed = DefDatabase<ThingDef>.GetNamedSilentFail(eyes[e]);
+                    if (ed == null) continue;
+                    List<Thing> all = map.listerThings.ThingsOfDef(ed);
+                    for (int k = 0; k < all.Count; k++) if (all[k].Spawned && all[k].Position.InHorDistOf(scopes[i].Position, EyeReach)) return scopes[i];
+                }
+            }
+            return null;
+        }
+
+        static WeatherDef Pick(Map map)
+        {
+            if (map.Biome == null || map.Biome.baseWeatherCommonalities == null) return null;
+            float temp = map.mapTemperature.OutdoorTemp;
+            var ok = new List<WeatherCommonalityRecord>();
+            foreach (WeatherCommonalityRecord r in map.Biome.baseWeatherCommonalities)
+                if (r != null && r.weather != null && r.commonality > 0f && r.weather.temperatureRange.Includes(temp)) ok.Add(r);
+            if (ok.Count == 0) return null;
+            return ok.RandomElementByWeight(delegate (WeatherCommonalityRecord r) { return r.commonality; }).weather;
         }
 
         // round 671: the diver draws the constellation out, and the chart comes home in their hands
