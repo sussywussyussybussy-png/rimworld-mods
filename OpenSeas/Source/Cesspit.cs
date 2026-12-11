@@ -168,6 +168,13 @@ namespace OpenSeas
     // ------------------------------------------------------------------ the world object on it
     public class CesspitSite : MapParent
     {
+        // the whirlpool turns slowly on the world map, with the game's clock (round 1216): one turn in two minutes at
+        // normal speed, faster when the game is, still when it is paused
+        public override float ExpandingIconRotation
+        {
+            get { return Find.TickManager == null ? 0f : -(Find.TickManager.TicksGame % 7200) * 0.05f; }
+        }
+
         public override bool ShouldRemoveMapNow(out bool alsoRemoveWorldObject)
         {
             alsoRemoveWorldObject = false;

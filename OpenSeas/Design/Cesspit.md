@@ -244,7 +244,7 @@ What it means for the build:
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
-- The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
+- ~~The whirlpool on the world map turns slowly (a dynamic drawer for the world object).~~ Done in round 1216 (its icon's rotation).
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
 - A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1216 (11 Dec), the whirlpool turns
+
+The cesspit's spiral icon on the world map now turns slowly (CesspitSite.ExpandingIconRotation), with the game's clock: one turn in two minutes at normal speed, faster at higher speeds, still while paused. The "something turns slowly, like water going down a drain" of its description, seen from orbit.
+Files: Source/Cesspit.cs.
 
 ### Round 1215 (11 Dec), darker past the unbottom
 
