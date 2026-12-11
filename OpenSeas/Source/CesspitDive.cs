@@ -1151,6 +1151,10 @@ namespace OpenSeas
             try { lift = PitStoneCarp.Button(__instance); }  // lift the stone carp while it is a statue (PitStoneCarp.cs, round 1253)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift-the-stone-carp button: " + e, 81224474); }
             if (lift != null) mine.Add(lift);
+            Command sift = null;
+            try { sift = PitBoneMound.Button(__instance); }  // sift the sextons' bone mound (PitBoneMound.cs, round 1254)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sift-the-mound button: " + e, 81224478); }
+            if (sift != null) mine.Add(sift);
             return mine;
         }
     }

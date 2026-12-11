@@ -20,7 +20,14 @@ namespace OpenSeas
         {
             if (Find.TickManager.TicksGame % 2000 >= 250) return;
             CesspitDive d = CesspitDive.Get;
-            if (d == null || d.layer != map || d.biome != "Hall" || !PitBiomes.NightNow()) return;
+            if (d == null || d.layer != map || d.biome != "Hall") return;
+            PitMapMemory mem0 = PitMapMemory.Of(map);
+            if (mem0 != null)
+            {
+                try { PitBoneMound.Tick(map, mem0); }         // the heap grown into a mound (PitBoneMound.cs, round 1254)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the sextons' bone mound: " + e, 81224477); }
+            }
+            if (!PitBiomes.NightNow()) return;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
@@ -50,6 +57,7 @@ namespace OpenSeas
                     c.DeSpawn();
                     if (!GenPlace.TryPlaceThing(c, pile, map, ThingPlaceMode.Near)) { c.Destroy(); continue; }
                     moved++;
+                    PitBoneMound.Swept();
                     break;      // one carcass per sexton at a time
                 }
             }

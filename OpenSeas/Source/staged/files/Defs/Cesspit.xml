@@ -28689,4 +28689,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <size>(1,1)</size>
   </ThingDef>
 
+
+  <!-- the sextons' bone mound (round 1254, PitBoneMound.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBoneMound</defName>
+    <label>bone mound</label>
+    <description>Where the sextons take everything that dies in the drowned hall: a mound of bones higher than a person, sorted, stacked and patted down, years of tidying, with little red bone worms waving out of it like feathers.</description>
+    <thingClass>OpenSeas.Building_PitBoneMound</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBoneMound</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Beauty>-4</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+
 </Defs>

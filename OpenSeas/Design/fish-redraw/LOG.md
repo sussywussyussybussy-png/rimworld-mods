@@ -683,3 +683,8 @@
 - New Source/PitStoneCarp.cs. A colonist adjacent to a still stone carp gets a "Lift the stone carp" button (CesspitDive buttons), which gives a minified OS_PitStoneCarpStatue. Left alone on a layer, it may wake back into a carp (from PitHunt). ErrorOnce ids 81224473 to 81224475.
 - Art: CesspitArt.py stonecarpstatue gives Textures/OpenSeas/Cesspit/PitStoneCarpStatue.png.
 - Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 140: the sextons' bone mound (phase 2)
+- New Source/PitBoneMound.cs: a GameComponent counting the carcasses the sextons have swept, plus Building_PitBoneMound. From 6 swept, each drowned hall raises a mound at the heap with bone worms (from PitTidy.Tick, which now runs by day too for this). Colonists get a "Sift the bone mound" button that gives silver and sometimes a megalodon tooth. ErrorOnce ids 81224476 to 81224478.
+- Art: CesspitArt.py bonemound gives Textures/OpenSeas/Cesspit/PitBoneMound.png.
+- Compiles clean and the XML parses. Not tested in the game.
