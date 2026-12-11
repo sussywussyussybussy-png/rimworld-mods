@@ -137,6 +137,11 @@ namespace OpenSeas
                     mem.toldStage = true;
                     Messages.Message(p.LabelShort + " has climbed up onto the drowned theatre's stage, and the golden pheasants on the curtain rail have shuffled apart. Out in the dark, things are coming in and taking their seats. If they stay up there a while, they will have to do something.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
+                if (n == 1 && !mem.guestsCame)
+                {
+                    try { Guests(p, stage, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the play's own audience: " + e, 81224548); }
+                }
                 if (n < Looks)
                 {
                     MoteMaker.ThrowText(p.DrawPos, map, n == Looks - 1 ? "*the last scene*" : Line(), 2.5f);
@@ -320,6 +325,45 @@ namespace OpenSeas
         public static readonly string[] Plays = { "The Barnacle King", "Whale Overboard!", "The Kelp Duchess", "Three Sisters and an Eel", "The Last Bath of Lady Gristle",
             "Dinner for a Hundred Fathoms", "Low Tide at the Opera", "The Lighthouse Keeper's Other Wife", "Salt: a Tragedy", "A Crab in Every Port", "The Drowning of Mr Plum",
             "Seven Wet Weddings", "The Understudy Goes On", "Night of the Ghost Light" };
+
+        // THE PLAY'S OWN AUDIENCE (round 1350): a diver who climbs onto the stage with a programme on them is putting on that
+        // play, and word gets round the cesspit. Each play has its own following, harmless creatures from other layers
+        // (the bathhouse comes for The Last Bath of Lady Gristle, the crabs for A Crab in Every Port): two of them come in
+        // and take seats in the house, where they count at the bow like anyone else. Once a dive (PitMapMemory.guestsCame).
+        static readonly string[] Following = { "Fish_Pit_FrankingCrab", "Fish_Pit_TowelRay", "Fish_Pit_Lensfish", "Fish_Pit_LullabyEel",
+            "Fish_Pit_LoofahCrab", "Fish_Pit_Stampfish", "Fish_Pit_MoonSnail", "Fish_Pit_NightlightSnail", "Fish_Pit_Soapfish", "Fish_Pit_TickCrab",
+            "Fish_Pit_PlugSnail", "Fish_Pit_CradleFry", "Fish_Pit_RattleCrab", "Fish_Pit_Cogfish" };
+        public const int GuestCount = 2;
+
+        static void Guests(Pawn p, Thing stage, Map map, PitMapMemory mem)
+        {
+            string play = Programme(p);
+            if (play == null) return;
+            int k = Array.IndexOf(Plays, play);
+            if (k < 0 || k >= Following.Length) return;
+            mem.guestsCame = true;
+            string defName = Following[k];
+            if (PitCreatures.Sight(defName, false) > 0f) return;     // never bring a hunter into the house
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (info == null || info.kind == null) return;
+            int made = 0;
+            for (int i = 0; i < GuestCount; i++)
+            {
+                IntVec3 c = CellFinder.RandomClosewalkCellNear(stage.Position, map, 9);
+                if (!c.IsValid || c.InHorDistOf(stage.Position, 3f)) c = CellFinder.StandableCellNear(stage.Position + IntVec3.South * 6, map, 4f);
+                if (!c.IsValid) continue;
+                Pawn g = PawnGenerator.GeneratePawn(info.kind, null);
+                if (g == null) continue;
+                int grade = FishGrade.RollGrade();
+                FishGrade.Give(g, grade, FishGrade.RollLook(grade));
+                GenSpawn.Spawn(g, c, map, Rot4.Random);
+                MoteMaker.ThrowText(g.DrawPos, map, "*takes a seat*", 3f);
+                made++;
+            }
+            if (made == 0) return;
+            Messages.Message("Word has got round the cesspit that tonight it is " + play + ", and it has its following: " + (made == 1 ? "a " + fish.label + " has" : made + " " + Find.ActiveLanguageWorker.Pluralize(fish.label, made) + " have") + " come down from somewhere far off in the dark and taken seats in the house, for " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
 
         // an usherfish nearby hands a diver tonight's programme (round 655)
         static void Usher(Pawn p, Map map, PitMapMemory mem)

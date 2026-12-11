@@ -1084,3 +1084,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 236: the understudy steps aside (phase 2)
 - PitStage.StepAside, from Ghosts when a diver's dead is among the ghosts: an understudy within 6 of a stage stops hunting, "*steps aside*", and stays calm for the dive (mem.understudyStepped saved, checked in Understudy).
 - Files: Source/PitStage.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 237: the play's own audience (phase 2)
+- PitStage.Guests on a diver's first look on the stage with a programme: the play's Following creature (one per play, harmless, from other layers; skipped if PitCreatures.Sight > 0) spawns twice in the house; once a dive (mem.guestsCame saved).
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

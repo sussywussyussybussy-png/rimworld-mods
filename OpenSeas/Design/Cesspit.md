@@ -560,7 +560,7 @@ What it means for the build:
 - A signed napkin as an item diners keep, and come back for more.
 - A star's fans following them from the bar to the beach.
 - A full set of all fourteen programmes framed at home.
-- The play on the programme deciding which creatures come to watch.
+- ~~The play on the programme deciding which creatures come to watch.~~ Done in round 1350.
 - ~~The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.~~ Done in round 1347.
 - Selling the colony's sushi at the interval from a tray.
 - After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1350 (11 Dec), the play's own audience
+
+A diver who climbs onto the stage by day with a programme on them is putting on that play, and each of the fourteen plays has its own following from another layer: franking crabs for The Barnacle King, towel rays for Whale Overboard!, loofah crabs for The Last Bath of Lady Gristle, tick crabs for A Crab in Every Port, and so on. Two of them come in and take seats in the house ("*takes a seat*"), where they count at the bow like the rest. Never a hunter. Once a dive.
+
+Files: Source/PitStage.cs, Source/PitMapMemory.cs.
 
 ### Round 1349 (11 Dec), the understudy steps aside
 
