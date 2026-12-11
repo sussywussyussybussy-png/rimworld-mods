@@ -1209,3 +1209,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 267: the proscenium (phase 2)
 - PitStage.Proscenium, hourly from PitBottles: after the gala (log.company >= 2), at 18h once a day (PitLog.prosceniumDay saved) tops the surface's Fish_Pit_CurtainJelly up to 4 in crystal water (all 4 the first time, with a message). Uses PitMenagerie.Spawn (now internal). ErrorOnce 81237066.
 - Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/PitMenagerie.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 268: the proscenium stays (phase 2, bug fix)
+- CesspitFish.SlipAway removed off-roster pit creatures from the surface, which would have emptied round 267's proscenium. PitStage.Stays exempts Fish_Pit_CurtainJelly on the surface once log.company >= 2.
+- Files: Source/CesspitFish.cs, Source/PitStage.cs, Design/Cesspit.md.

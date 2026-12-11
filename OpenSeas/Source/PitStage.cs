@@ -630,6 +630,14 @@ namespace OpenSeas
         // its place in the row (once a day, prosceniumDay); the first evening after the gala they all come at once.
         public const int ProsceniumSize = 4;
 
+        // the proscenium's curtain jellies on the surface are not part of its day or night: they never slip away (round 1381)
+        public static bool Stays(string fish, Map map)
+        {
+            if (fish != CurtainDef || !Cesspit.IsSurface(map)) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.company >= 2;
+        }
+
         public static void Proscenium()
         {
             PitLog log = PitLog.Get;

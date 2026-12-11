@@ -4551,6 +4551,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1381 (11 Dec), the proscenium stays
+
+Bug fix for round 1380. The surface's day and night (CesspitFish.SlipAway) quietly sends away any cesspit creature not on the hour's roster when no colonist is within sixteen cells, so the proscenium's curtain jellies would have gone within hours of coming and the row would never fill. After the gala, curtain jellies on the surface are exempt (PitStage.Stays). Also checked: crystal water is wadeable, so they can be placed in it.
+
+Files: Source/CesspitFish.cs, Source/PitStage.cs.
+
 ### Round 1380 (11 Dec), the proscenium
 
 After the gala the curtain jellies (golden pheasants) do not all go home. The first evening after it, at six, four of them come up the cesspit again without the company and settle in a row along the crystal water off the beach, a proscenium around nothing (a message). From then on, any evening at six with fewer than four about on the surface, one more comes up to take its place in the row (*takes its place*), so the proscenium stays for good.

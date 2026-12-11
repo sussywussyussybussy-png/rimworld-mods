@@ -255,6 +255,7 @@ namespace OpenSeas
                 if (info == null || !CesspitFish.IsPitFish(info.fish) || Array.IndexOf(now, info.fish.defName) >= 0) continue;
                 if (info.fish.defName == rare) continue;        // the rare visitor stays, day and night
                 if (PitWhaleFallTurn.OnBones(p)) continue;      // bone worms on bones stay (round 1276)
+                if (PitStage.Stays(info.fish.defName, map)) continue;      // the proscenium on the surface stays (round 1381)
                 if (map.designationManager.DesignationOn(p, DesignationDefOf.Hunt) != null) continue;
                 if (p.MentalStateDef == MentalStateDefOf.ManhunterPermanent) continue;      // still hunting a diver: it does not slip away mid-hunt
                 if (p.CurJobDef == JobDefOf.AttackMelee) continue;      // nor mid-fight (the rivals, the dawn battle: round 1152)
