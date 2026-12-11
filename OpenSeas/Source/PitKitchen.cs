@@ -242,6 +242,17 @@ namespace OpenSeas
         {
             base.DoEffect(usedBy);
             if (usedBy == null || !usedBy.Spawned) return;
+            // THE EMPTY JAR (round 1300): one jar in six has nothing in it but brine, under a label nobody can read. The
+            // next layer the colony goes down to that has a rare visitor in its place has it, waiting.
+            CesspitDive dv = CesspitDive.Get;
+            if (dv != null && !dv.promised && Rand.Chance(1f / 6f))
+            {
+                dv.promised = true;
+                Find.LetterStack.ReceiveLetter("An empty jar",
+                    usedBy.LabelShort + " has cut the wax off the jar from the drowned kitchen, and it is empty: clear brine, smelling of dill, and nothing in it at all.\n\nThe label is in the same old brown hand as the others, but the name on it has run in the damp and nobody can make it out, and the season is not one of the four. Whatever was put up in this jar has not been caught yet.\n\nThe next time the colony goes down to a place that has a rare visitor, it will be there.",
+                    LetterDefOf.NeutralEvent, usedBy);
+                return;
+            }
             int now = PitBiomes.SeasonNow();
             var other = new List<KeyValuePair<PitBiome, ThingDef>>();
             var any = new List<KeyValuePair<PitBiome, ThingDef>>();

@@ -426,7 +426,7 @@ What it means for the build:
 - Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.
 - ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
 - A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.
-- A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.
+- ~~A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.~~ Done in round 1300.
 - ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
 - The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.
 - The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1300 (11 Dec), the empty jar
+One pickle jar in six from the drowned kitchen is empty: clear brine smelling of dill, under a label whose name has run in the damp and a season that is not one of the four. A letter says so. The colony then holds a promise (CesspitDive.promised, saved), and the next layer it goes down to whose biome has a rare visitor is made with that visitor in it, as the phoenix is for the lava. Only one promise is held at a time; jars opened while one is pending are ordinary.
+Files: Source/PitKitchen.cs, Source/CesspitDive.cs.
 
 ### Round 1299 (11 Dec), the pale cook's ladle
 Once a game, the pale cook (round 608) leaves its ladle behind: one time in three for a diver it lets stand beside it, else one morning in a hundred when nobody went near. A letter says so. Kept within a sushi bar's decor reach, every plate served there is the better for it: half a star for a dish of a cesspit creature ("served with the pale cook's ladle, as it was meant to be"), a quarter for anything else. Art: a long bone-pale ladle with a little stock and a wisp of steam. Stale kitchen ideas (rounds 607 to 609) struck as done.

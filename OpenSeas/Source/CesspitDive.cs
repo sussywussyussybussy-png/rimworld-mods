@@ -523,6 +523,7 @@ namespace OpenSeas
         public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
         public bool rare, rareCome;                 // this layer has its place's rare visitor (PitBiomes.Rares); and it has come
         public bool calfKilled;
+        public bool promised;                       // an empty pickle jar was opened: the next layer made with a rare visitor has it (PitKitchen, round 1300)
         public bool phoenix;                        // the phoenix fish burned to ash: the next lava gardens has one (round 588)                     // the leviathan calf was killed: its mother waits on the leviathan's road (round 585)
         public List<string> seen = new List<string>();      // the biomes the colony has been in
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
@@ -543,6 +544,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rareCome, "osPitRareCome", false);
             Scribe_Values.Look(ref calfKilled, "osPitCalfKilled", false);
             Scribe_Values.Look(ref phoenix, "osPitPhoenix", false);
+            Scribe_Values.Look(ref promised, "osPitPromised", false);
             Scribe_Collections.Look(ref seen, "osPitSeen", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && seen == null) seen = new List<string>();
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });
@@ -731,6 +733,7 @@ namespace OpenSeas
             // the phoenix fish always rises again (round 588)
             CesspitDive dv = CesspitDive.Get;
             if (b != null && b.key == "Lava" && dv != null && dv.phoenix) { rare = true; dv.phoenix = false; }
+            if (dv != null && dv.promised && PitBiomes.RareOf(b) != null) { rare = true; dv.promised = false; }      // the empty jar's promise (round 1300)
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m;
