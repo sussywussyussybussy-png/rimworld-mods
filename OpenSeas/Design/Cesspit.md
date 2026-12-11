@@ -321,7 +321,7 @@ What it means for the build:
 - The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
 - ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
-- The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.
+- ~~The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.~~ Done in round 1148.
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
 - A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1148 (11 Dec), the kraken's arms
+- The great tentacles of the kraken's garden lie still until the kraken is on the layer; then those within twenty cells of it stir (silt rising off them now and then), and the first time each visit a message says the garden has begun to move, like the fingers of a waking hand
+- A diver passing right beside a stirring tentacle may be grabbed (each tentacle at most once an hour): it curls round them and squeezes, a little crushing and a three-second hold, "grabbed!", and lets go slowly, as if it had only wanted to know what they were
+- PitKrakenArms.cs, from PitHunt's 250-tick list; per layer map, not saved; ErrorOnce 81224402
 
 ### Round 1147 (11 Dec), the carving and the clear one
 - The gargoyle ray, caught on the sunken city's roofs by daylight, sits there as a carving, still and unseen, until a diver comes within three cells; then it opens its eyes, spreads its wings of skin and glides off, with a message. By night it is seen and hunts as before

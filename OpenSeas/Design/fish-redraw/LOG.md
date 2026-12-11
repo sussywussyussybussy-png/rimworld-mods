@@ -202,3 +202,8 @@
   diver is within 2.5 cells. Compiled clean.
 - Files: Source/PitAmbush.cs (Ambushers, Startle, Still, day-only hiding, messages), Design/Cesspit.md (round 1147;
   two ideas struck).
+
+## 2026-12-11, round 34: the kraken's arms (phase 2)
+- With a kraken on the layer, the garden's great tentacles stir and can grab a diver passing beside one (small crush,
+  3 s hold). Compiled clean.
+- Files: Source/PitKrakenArms.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1148; idea struck).
