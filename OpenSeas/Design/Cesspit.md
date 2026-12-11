@@ -319,7 +319,7 @@ What it means for the build:
 - Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
 - The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).
 - The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
-- The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.
+- ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
 - The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.
 - The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1144 (11 Dec), the black maw closes
+- Once a visit to the black maw, a while after the party comes down (once a diver has been there an hour, then one chance in twenty each few seconds), the floor shakes and three curved rows of new teeth stand up out of it far from the hole (22 cells or more), each closing in a little of the layer, with a message: it is safest near the hole
+- New teeth never come up on a pawn, an item or a building, nor within twelve cells of the hole
+- PitMaw.cs, from PitHunt's 250-tick list; once per layer map, not saved; ErrorOnce 81224399
 
 ### Round 1143 (11 Dec), tar pools hold on
 - The tar pools (on the tar pits of layer 4 and the black maw) were only slow ground. Now anything that does not fly and stands in tar is "stuck in tar": moving halved, wearing off about twenty seconds after it gets out ("stuck!" over a diver newly caught)

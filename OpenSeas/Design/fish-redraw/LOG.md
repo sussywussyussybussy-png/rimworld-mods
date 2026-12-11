@@ -183,3 +183,7 @@
   creatures alike. Compiled clean; Cesspit.xml parses.
 - Files: Source/PitTarPools.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml (OS_PitTarStuck),
   Design/Cesspit.md (round 1143; idea struck).
+
+## 2026-12-11, round 30: the black maw closes (phase 2)
+- Once a visit, the black maw shakes and three rows of new teeth rise far from the hole. Compiled clean.
+- Files: Source/PitMaw.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1144; idea struck).
