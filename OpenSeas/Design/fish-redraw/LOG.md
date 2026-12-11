@@ -1417,3 +1417,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 312: one more go round (phase 2)
 - Design round 1425. The parade drum carried to the menagerie calls the let-out creatures back (at least six) to walk a ring round the drummer; +3 for everyone on the layer, once a dive. Struck the already-built escapologist's-joke idea.
 - Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_Encore). Compiled clean; ErrorOnce 81237107 used (next free 81237108).
+
+## 2026-12-11, round 313: new boards, painted after (phase 2)
+- Design round 1426. After the mermaid or the man-eater has been found, menagerie cages can carry new boards, THE MERMAID (GENUINE, REALLY) and THE MAN-EATER (NO, REALLY), with ledger truths. The sideshow count only uses the original eight boards.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs. Compiled clean.

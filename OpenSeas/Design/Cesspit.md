@@ -711,7 +711,7 @@ What it means for the build:
 - ~~The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.~~ Done in round 719.
 - ~~The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.~~ Done in round 1423.
 - The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
-- A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).
+- ~~A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).~~ Done in round 1426.
 - ~~The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.~~ Done in round 1425.
 - A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.
 - The menagerie comes back after a year with new boards and new things in the cages.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1426 (11 Dec), new boards, painted after
+Each true board the colony finds makes a new one: after the mermaid has been found (PitLog.mermaidFound, or her scale already given back), menagerie cages may say THE MERMAID (GENUINE, REALLY); after the man-eater has come out of a cage (PitLog.manEaterMet), THE MAN-EATER (NO, REALLY). They join the draw beside the old eight (PitMenagerie.Pick), come home as painted boards like the rest, and the ledger's reader sees their truth too ("she was. Nobody here ever believed it either."). The sushi bar's sideshow still needs the old eight and no longer counts the new ones towards them.
+Files: Source/PitMenagerie.cs (Pick, Truth, Sign, Open, Mermaid), Source/PitLog.cs (mermaidFound, manEaterMet).
 
 ### Round 1425 (11 Dec), one more go round
 The parade drum carried back down to the drowned menagerie beats once on its own when its diver comes within reach of a cage (once a dive, PitMapMemory.encore). Everything that was let out comes back to the ring: every live keeper wrasse, peanut crab, sawdust flounder and escapologist on the layer, plus enough more out of the dark (from the farthest cage) to make six. Each walks to its own place on a ring four cells round the drummer. Everyone on the layer gets "one more go round" (+3, two days), and a message. Also struck the escapologist's-joke idea, built in round 1394.

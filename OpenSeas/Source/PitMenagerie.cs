@@ -54,6 +54,11 @@
 //    re-aimed each look), unless he has gone home to his cage.
 //    Round 1424: a peanut thrown to him on a dive counts as much as a pat (one a dive either way), and when his
 //    favourite rests (lies down, or is down) he lies down beside them, and stays: "old jumbo lay down by me" (+3), once a dive.
+//  - NEW BOARDS (round 1426, Board words, Truer). Each time the colony finds a board telling the truth, somebody down
+//    there paints a new one: after the mermaid (PitLog.mermaidFound) cages may say THE MERMAID (GENUINE, REALLY), and
+//    after the man-eater (PitLog.manEaterMet) THE MAN-EATER (NO, REALLY). They are in the draw beside the old eight;
+//    painted boards of them come home like the rest, and the ledger's reader is told the truth of them too. The
+//    sideshow still counts only the old eight.
 //  - ONE MORE GO ROUND (round 1425, Encore). The parade drum carried back down to the drowned menagerie, by a diver
 //    within Reach of a cage, beats on its own the first look: everything let out comes back to the ring (every live
 //    keeper wrasse, peanut crab, sawdust flounder and escapologist on the layer, and enough more out of the dark to make
@@ -210,7 +215,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 Building_PitMenagerieBoard b = all[i] as Building_PitMenagerieBoard;
-                if (b != null && b.Spawned && b.words != null && b.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) seen.Add(b.words);
+                if (b != null && b.Spawned && b.words != null && Array.IndexOf(Boards, b.words) >= 0 && b.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) seen.Add(b.words);
             }
             if (seen.Count >= Boards.Length)
             {
@@ -547,8 +552,22 @@ namespace OpenSeas
             "a herring.",
         };
 
+        public const string MermaidReally = "THE MERMAID (GENUINE, REALLY)", ManEaterReally = "THE MAN-EATER (NO, REALLY)";
+
+        // the boards in the draw: the old eight, and a truer one for each true board the colony has found (round 1426)
+        static string Pick()
+        {
+            var all = new List<string>(Boards);
+            PitLog log = PitLog.Get;
+            if (log != null && (log.mermaidFound || log.mermaidBack)) all.Add(MermaidReally);
+            if (log != null && log.manEaterMet) all.Add(ManEaterReally);
+            return all[Rand.Range(0, all.Count)];
+        }
+
         public static string Truth(string words)
         {
+            if (words == MermaidReally) return "she was. Nobody here ever believed it either. Painted after.";
+            if (words == ManEaterReally) return "still true. Still fed at seven. Painted after, by somebody who'd met it.";
             int i = Array.IndexOf(Boards, words);
             return i >= 0 && i < Truths.Length ? Truths[i] : null;
         }
@@ -783,6 +802,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScaleDef);
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(cage.DrawPos, map, "*...*", 5f);
+            if (PitLog.Get != null) PitLog.Get.mermaidFound = true;
             Find.LetterStack.ReceiveLetter("The mermaid (genuine)", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says THE MERMAID (GENUINE), expecting what every other board has been, a lie: a dugong, a stitched-up fish, nothing.\n\nShe was there. She was sitting in the straw at the back with her tail curled round her, and she looked at " + p.LabelShort + " for a long time, and said nothing at all. Then she came out, past " + p.LabelShort + ", close enough to touch, and was gone into the dark, and the cage was empty.\n\nIn the straw where she'd been sitting there was a single scale, as big as a hand, green and silver and every colour.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
@@ -892,7 +912,7 @@ namespace OpenSeas
 
         static void Open(Pawn p, Map map, Thing cage)
         {
-            string board = Boards[Rand.Range(0, Boards.Length)];
+            string board = Pick();
             MoteMaker.ThrowText(cage.DrawPos, map, "*creak*", 3f);
             if (Rand.Chance(BoardOdds))
             {
@@ -908,6 +928,7 @@ namespace OpenSeas
             if (roll < ManEater && jumbo == null)
             {
                 FishPawn shark = Spawn(SharkDef, map, cage.Position);
+                if (PitLog.Get != null) PitLog.Get.manEaterMet = true;
                 PitMapMemory m = PitMapMemory.Of(map);
                 if (m != null) { m.manEaterCage = cage.thingIDNumber; m.manEaterAt = Find.TickManager.TicksGame; }
                 if (shark != null && shark.mindState != null && Friend(map) == null) shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true);
