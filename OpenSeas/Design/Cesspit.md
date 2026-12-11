@@ -455,18 +455,18 @@ What it means for the build:
 - ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
 - ~~The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.~~ Done in round 1305.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
-- Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
+- ~~Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.~~ Done in round 1308.
 - ~~The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.~~ Done in round 621.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~Curtain calls: during an encore night, each diner served a show (salt crust cracked, a live cut, a glowing plate) applauds, and the cook who made it takes a bow (a small joy and a thought).~~ Done in round 622.
-- Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
+- ~~Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.~~ Done in round 1308.
 - ~~The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.~~ Done in round 621.
 - ~~Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.~~ Done in round 622.
 - ~~A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).~~ Done in round 1307.
-- Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
+- ~~Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.~~ Done in round 1308.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.
 - ~~A diver who stands still while a penny shark rattles past is not seen.~~ Done in round 1307.
-- Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
+- ~~Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.~~ Done in round 1308.
 - ~~The curator ray inspects a diver: if it stops at one long enough, the diver is given a label, and is a little famous among the aquarium's fish for the rest of the dive (they follow).~~ Done in round 624.
 - ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1308 (11 Dec), a stranger's wish
+One handful in five off the wishing floor that has no blank coin in it has a stranger's coin instead (new item OS_PitStrangerCoin, with art: bright silver, a hole punched for a string, a wish scratched across it): from a settlement the colony knows (any faction that is not hidden, not the player and not a permanent enemy), named on the coin with a wish of its own ("that the rain comes to (place) before the harvest", "that my son comes home", "that she says yes"...). Its label and inspect line say whose. Thrown back into the crystal water from the cesspit's beach, wishing their wish for them, it is granted: a letter, and that faction's goodwill +8, though nobody there knows why. If the faction is gone, the letter says so. PitWishes.Stranger, CompStrangerCoin, CompUseEffect_PitStrangerCoin.
+Files: Source/PitWishes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (strangercoin), Textures/OpenSeas/Cesspit/PitStrangerCoin.png.
 
 ### Round 1307 (11 Dec), hold still for the penny shark
 The penny shark hunts by the jingle of pockets as much as by sight, and every diver on the wishing floor has pockets full of it. A diver who is standing still (not walking, not downed) is not seen by a penny shark at all (PitWishes.Still, a sight factor of 0 in PitHunt.Watch); walking, they are seen as before. The first time in a dive that one holds still within earshot of a shark, "*holds still*" floats up. So when the rattling comes nearer, stop. Also struck 21 stale ideas of the upturned aquarium and the lost property office, built in rounds 624 to 636.

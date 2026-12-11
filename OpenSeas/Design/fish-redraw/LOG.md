@@ -916,3 +916,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 194: hold still for the penny shark (phase 2)
 - A diver standing still is not seen by a penny shark (PitWishes.Still in PitHunt.Watch; "*holds still*" mote once). 21 stale aquarium / lost property ideas struck.
 - Files: Source/PitWishes.cs, Source/PitHunt.cs; Design/Cesspit.md round 1307. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 195: a stranger's wish (phase 2)
+- The wishing floor sometimes gives a stranger's wishing coin from a known settlement (OS_PitStrangerCoin); thrown back into the crystal water it grants their wish: that faction +8 goodwill.
+- Files: Source/PitWishes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStrangerCoin.png; Design/Cesspit.md round 1308. Compiles clean. Not tested in the game.

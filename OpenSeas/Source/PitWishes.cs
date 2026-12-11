@@ -19,6 +19,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace OpenSeas
@@ -79,6 +80,7 @@ namespace OpenSeas
                         if (p.story == null || p.story.traits == null || !p.story.traits.HasTrait(TraitDefOf.Psychopath)) PitThoughts.Give(p, "OS_PitThought_TookWish");
                         ThingDef blank = DefDatabase<ThingDef>.GetNamedSilentFail(Coin);
                         if (blank != null && Rand.Chance(0.25f)) GenPlace.TryPlaceThing(ThingMaker.MakeThing(blank), p.Position, map, ThingPlaceMode.Near);
+                        else if (Rand.Chance(StrangerChance)) Stranger(p, map);
                     }
                 }
             }
@@ -101,6 +103,46 @@ namespace OpenSeas
                     break;
                 }
             }
+        }
+
+        // ------------------------------------------------------------------ a stranger's wish (round 1308)
+        // One handful in five that has no blank coin in it has a coin from a settlement the colony knows instead: bright
+        // silver with a hole punched for a string, and a wish scratched on it in a stranger's hand, naming the place
+        // (OS_PitStrangerCoin, CompStrangerCoin). Thrown back into the crystal water from the cesspit's beach, the wish
+        // is granted: the faction does not know why, but things go well for them, and they think better of the colony.
+        public const string StrangerCoin = "OS_PitStrangerCoin";
+        public const float StrangerChance = 0.2f;
+        public const int StrangerGoodwill = 8;
+        static readonly string[] StrangerWishes =
+        {
+            "that the rain comes to {0} before the harvest",
+            "that my son comes home to {0}",
+            "that nobody in {0} goes hungry this winter",
+            "that the raiders pass {0} by",
+            "that my mother's cough goes",
+            "for a horse of my own, in {0}",
+            "that the well at {0} never runs dry",
+            "that she says yes",
+        };
+
+        static void Stranger(Pawn p, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StrangerCoin);
+            if (def == null) return;
+            var known = new List<Settlement>();
+            foreach (Settlement s in Find.WorldObjects.Settlements)
+                if (s.Faction != null && !s.Faction.IsPlayer && !s.Faction.Hidden && !s.Faction.def.permanentEnemy) known.Add(s);
+            if (known.Count == 0) return;
+            Settlement from = known.RandomElement();
+            Thing t = ThingMaker.MakeThing(def);
+            CompStrangerCoin c = ((ThingWithComps)t).GetComp<CompStrangerCoin>();
+            if (c == null) return;
+            c.faction = from.Faction;
+            c.place = from.LabelCap;
+            c.wish = string.Format(StrangerWishes.RandomElement(), from.LabelCap);
+            if (!GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near)) return;
+            Messages.Message("In the same handful, " + p.LabelShort + " finds a coin that is not like the others: bright silver, with a hole punched in it for a string, from " + c.place + " (" + c.faction.Name + "). Scratched on it: \"" + c.wish + ".\"",
+                new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string Shark = "Fish_Pit_PennyShark";
@@ -290,6 +332,67 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("A wish down the well",
                 usedBy.LabelShort + " has scratched a wish on the blank coin, \"" + PitWishes.KindWords[pb.wishKind] + "\", and thrown it into the crystal water. It went down and down, glinting, and did not stop.\n\nSomewhere below the unbottom is a floor of every coin ever thrown down a well. When a diver next scoops up coins there, this one will be among them.",
                 LetterDefOf.NeutralEvent, usedBy);
+        }
+    }
+
+    // A STRANGER'S WISH COIN (round 1308): whose wish it is, and the granting of it
+    public class CompProperties_StrangerCoin : CompProperties
+    {
+        public CompProperties_StrangerCoin() { compClass = typeof(CompStrangerCoin); }
+    }
+
+    public class CompStrangerCoin : ThingComp
+    {
+        public Faction faction;
+        public string place, wish;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_References.Look(ref faction, "osStrangerFaction");
+            Scribe_Values.Look(ref place, "osStrangerPlace");
+            Scribe_Values.Look(ref wish, "osStrangerWish");
+        }
+
+        public override bool AllowStackWith(Thing other) { return false; }
+
+        public override string TransformLabel(string label)
+        {
+            return place == null ? label : label + " (" + place + ")";
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (wish == null) return null;
+            return "Scratched on it: \"" + wish + ".\"" + (faction == null ? "" : "\nFrom " + (place ?? "somewhere") + ", of " + faction.Name + ".");
+        }
+    }
+
+    public class CompUseEffect_PitStrangerCoin : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            Map m = parent.MapHeld;
+            if (m == null || m != CesspitDiving.Surface()) return "Only from the cesspit's beach.";
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.PositionHeld, 3f, true))
+                if (c.InBounds(m) && CesspitFish.IsCrystal(c, m)) return true;
+            return "Only within a few steps of the crystal water.";
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            CompStrangerCoin c = parent.GetComp<CompStrangerCoin>();
+            if (c == null || usedBy == null) return;
+            string body = usedBy.LabelShort + " has thrown the stranger's coin back into the crystal water, wishing it, for them, \"" + (c.wish ?? "whatever it was") + "\". It went down and down, glinting.";
+            if (c.faction != null && !c.faction.defeated && !c.faction.IsPlayer)
+            {
+                try { c.faction.TryAffectGoodwillWith(Faction.OfPlayer, PitWishes.StrangerGoodwill, false, false); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a stranger's wish: " + e, 81224523); }
+                body += "\n\nFar off, in " + (c.place ?? "a place the colony knows") + ", something has gone right for somebody, and nobody there can say why. But they have started to think a little better of the colony by the sea. (" + c.faction.Name + ": goodwill +" + PitWishes.StrangerGoodwill + ")";
+            }
+            else body += "\n\nWhoever wished it is gone now, and so are the people they wished it for. Still.";
+            Find.LetterStack.ReceiveLetter("A stranger's wish", body, LetterDefOf.PositiveEvent, usedBy);
         }
     }
 }

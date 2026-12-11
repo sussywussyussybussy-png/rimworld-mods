@@ -29487,4 +29487,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- A STRANGER'S WISH (round 1308, PitWishes.Stranger, CompStrangerCoin) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitStrangerCoin</defName>
+    <label>stranger's wishing coin</label>
+    <description>A bright silver coin off the wishing floor, not like the brown bronze around it, with a hole punched through it for a string. Somebody in a settlement far from the sea wore it round their neck for a long time, and then scratched a wish on it and threw it down a well.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStrangerCoin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>15</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_StrangerCoin" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Throw it back in, wishing their wish</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitStrangerCoin</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
 </Defs>
