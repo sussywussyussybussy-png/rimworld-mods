@@ -359,7 +359,7 @@ What it means for the build:
 - ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
 - ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
 - ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
-- A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
+- ~~A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.~~ Done in round 1241, as a stove meal for divers.
 - Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1241 (11 Dec), the caught-off-guard stew
+A stove meal of any of the cesspit's hiders (the reflection, plinth baboon, shelf moray, dragonfish, tar croc, mimic and glass octopus, bobbit worm, gargoyle ray) with vegetables (OS_PitCook_AmbushStew, OS_PitAmbushStew). Whoever eats it is "keen-eyed" (+3, a day) and for a day carries OS_PitKeenEyed: like a lit lamp, they get the feeling of a hidden ambusher at 14 cells and are not stunned when one strikes (PitAmbush.KeenEyed).
+Files: Source/PitAmbush.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (divemeals), Textures/OpenSeas/Cesspit/PitAmbushStew.png.
 
 ### Round 1240 (11 Dec), yeti crab farming
 A yeti crab kept by the colony that is warm (within three cells of anything with a heat pusher, a heater, campfire or stove, or anywhere over 30 degrees) grows a crop in the hair of its arms: after a day of warm looks it combs them clean ("*combs its arms*") and leaves 2 to 4 vent paste at its feet (OS_PitVentPaste: raw food a cook uses as vegetables, so it goes in the vent broth and antifreeze stew too; rots in six days). Progress saved per crab; a cold crab keeps what it has grown. A message the first time this session.

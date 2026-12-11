@@ -6197,6 +6197,7 @@ def _divebowl(name, soup, soupd, bits, bitglow, steam=True):
 def divemeals():
     _divebowl('PitAntifreezeStew', (214, 232, 240), (236, 248, 252), (240, 240, 232), (120, 200, 240), False)
     _divebowl('PitVentBroth', (52, 40, 34), (78, 62, 52), (120, 90, 60), (255, 150, 50))
+    _divebowl('PitAmbushStew', (70, 58, 74), (96, 82, 100), (170, 160, 150), (230, 200, 120))      # round 1241: the hiders' stew, a statue-grey and an eye-gold
 
 def stuffedcoelacanth():
     # round 1223: the coelacanth, stuffed and varnished, on a dark wooden board with a brass plate, for the pit bar's wall

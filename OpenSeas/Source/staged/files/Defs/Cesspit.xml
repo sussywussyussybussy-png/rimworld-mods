@@ -28173,4 +28173,103 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- the caught-off-guard stew (round 1241, PitAmbush: OS_PitKeenEyed) -->
+  <HediffDef>
+    <defName>OS_PitKeenEyed</defName>
+    <label>keen-eyed</label>
+    <description>Ate the meat of something that hides for a living, and now sees hiding everywhere.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.9, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitKeenEyedMeal</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>keen-eyed</label>
+        <description>I ate a stew of something that was pretending to be something else. Now every rock looks like it might have eyes, and I am the one who will notice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitAmbushStew</defName>
+    <label>caught-off-guard stew</label>
+    <description>A dark stew of the cesspit's hiders: the things that lie as statues, logs, books and floors until it is too late. Divers say a bowl of it the night before makes them look twice at everything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAmbushStew</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <tasteThought>OS_PitKeenEyedMeal</tasteThought>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_PitKeenEyed</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_AmbushStew</defName>
+    <label>cook caught-off-guard stew</label>
+    <description>Stew the meat of one of the cesspit's hiders with vegetables.</description>
+    <jobString>Cooking caught-off-guard stew.</jobString>
+    <workAmount>700</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Reflection</li><li>Fish_Pit_PlinthOctopus</li><li>Fish_Pit_ShelfMoray</li><li>Fish_Pit_Dragonfish</li><li>Fish_Pit_TarCroc</li><li>Fish_Pit_MimicOctopus</li><li>Fish_Pit_BobbitWorm</li><li>Fish_Pit_GargoyleRay</li><li>Fish_Pit_GlassOctopus</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Reflection</li><li>Fish_Pit_PlinthOctopus</li><li>Fish_Pit_ShelfMoray</li><li>Fish_Pit_Dragonfish</li><li>Fish_Pit_TarCroc</li><li>Fish_Pit_MimicOctopus</li><li>Fish_Pit_BobbitWorm</li><li>Fish_Pit_GargoyleRay</li><li>Fish_Pit_GlassOctopus</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitAmbushStew>1</OS_PitAmbushStew>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

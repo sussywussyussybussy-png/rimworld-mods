@@ -620,3 +620,8 @@
 - PitYetiFarm: colony-owned yeti crabs kept warm (heat pusher within 3 cells or >30 C) give 2-4 OS_PitVentPaste (PlantFoodRaw) per warm day; progress saved.
 - Art drawn (ventpaste, redrawn once as a lumpy heap). XML parsed, compiled clean.
 - Files: Source/PitYetiFarm.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitVentPaste.png, Design/Cesspit.md
+
+## 2026-12-11, round 127: the caught-off-guard stew (phase 2)
+- OS_PitAmbushStew (stove meal from any ambusher's meat): +3 "keen-eyed" taste thought and hediff OS_PitKeenEyed for a day, which PitAmbush treats like a lit lamp (feeling at 14, no stun).
+- Art drawn (divemeals bowl). XML parsed, compiled clean.
+- Files: Source/PitAmbush.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAmbushStew.png, Design/Cesspit.md
