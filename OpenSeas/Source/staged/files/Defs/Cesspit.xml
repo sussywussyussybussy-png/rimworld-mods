@@ -31457,4 +31457,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE LIFEGUARD'S HIGH CHAIR (round 1449, PitLido.cs HighChair; laid beside each pool by PitLido.Lay) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LifeguardChair</defName>
+    <label>lifeguard's chair</label>
+    <description>A lifeguard's high chair on tall white legs, with a ladder up the front, a red seat worn shiny, and a red-and-white striped sunshade over it that has not seen the sun in a very long time. There is a little round dent in the seat, the shape of a capybara.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LifeguardChair</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HighChair</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>up in the lifeguard's chair</label>
+        <description>I sat up in the lifeguard's high chair at the drowned lido, under the striped shade, and could see the whole place laid out below me. Everybody ought to have a go in one of those.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

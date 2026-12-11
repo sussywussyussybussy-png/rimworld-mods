@@ -22,6 +22,10 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - THE HIGH CHAIR (round 1449). Laying each pool also stands a lifeguard's chair (OS_PitFeature_LifeguardChair) at
+//    its far corner. A diver who comes within Reach of one climbs up, once a dive each (chairSat), and from up there
+//    sees the whole lido: every wild hunter on the layer is marked (*seen*) and named in a message, and they are "up in
+//    the lifeguard's chair" (+2).
 //  - PULLED OUT (round 1448). Once ever (PitLog.lidoPulled), while the lifeguard is in the high chair and on duty, a
 //    colonist drowning (OS_PitDrowning at PullAt or worse) within PullReach of a pool is hauled out by the scruff and
 //    dumped in the pool of air: drowning gone, "pulled out by the lifeguard" (+6), and a letter.
@@ -122,6 +126,8 @@ namespace OpenSeas
             }
             try { Turnstiles(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile caecilian: " + e, 81224131); }
+            try { HighChair(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's high chair: " + e, 81237129); }
             try { Pulled(map, boards); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lifeguard pulling a diver out: " + e, 81237127); }
             try { FirstIn(map, mem); }
@@ -170,6 +176,49 @@ namespace OpenSeas
             {
                 if (!c.InBounds(map) || c.GetEdifice(map) != null) continue;
                 map.terrainGrid.SetTerrain(c, pool);
+            }
+            try
+            {
+                ThingDef chair = DefDatabase<ThingDef>.GetNamedSilentFail(HighChairDef);
+                IntVec3 at = new IntVec3(board.x + PoolW + 1, 0, board.z + PoolH - PoolH / 2);
+                if (chair != null && at.InBounds(map) && at.GetEdifice(map) == null && at.Standable(map)) GenSpawn.Spawn(ThingMaker.MakeThing(chair), at, map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's high chair: " + e, 81237128); }
+        }
+
+        // ---------------------------------------------------------------- the high chair (round 1449)
+        public const string HighChairDef = "OS_PitFeature_LifeguardChair";
+        static void HighChair(Map map, PitMapMemory mem)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HighChairDef);
+            if (def == null) return;
+            List<Thing> chairs = map.listerThings.ThingsOfDef(def);
+            if (chairs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.chairSat.Contains(p.thingIDNumber)) continue;
+                Thing chair = null;
+                for (int i = 0; i < chairs.Count; i++) if (chairs[i].Position.InHorDistOf(p.Position, Reach)) { chair = chairs[i]; break; }
+                if (chair == null) continue;
+                mem.chairSat.Add(p.thingIDNumber);
+                bool night = PitBiomes.NightNow();
+                var hunters = new List<Pawn>();
+                var names = new List<string>();
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = a as FishPawn;
+                    if (f == null || f.Dead || f.Faction != null || f.Fish == null) continue;
+                    if (PitCreatures.Sight(f.Fish.defName, night) <= 0f && !f.InMentalState) continue;
+                    hunters.Add(f);
+                    names.Add(f.LabelShort + " (" + (int)f.Position.DistanceTo(p.Position) + " away)");
+                    MoteMaker.ThrowText(f.DrawPos, map, "*seen*", 4f);
+                }
+                PitThoughts.Give(p, "OS_PitThought_HighChair");
+                MoteMaker.ThrowText(chair.DrawPos, map, "*up*", 3f);
+                if (hunters.Count == 0)
+                    Messages.Message(p.LabelShort + " climbed up into the lifeguard's high chair at the drowned lido and looked out over the whole place, terraces and huts and pools and all, under the striped shade. Nothing hunting, anywhere. A quiet day at the baths.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                else
+                    Messages.Message(p.LabelShort + " climbed up into the lifeguard's high chair at the drowned lido, under the striped shade, and from up there could see everything moving in the whole place: " + names.ToCommaList(true) + ".", new LookTargets(hunters.ToArray()), MessageTypeDefOf.ThreatSmall, false);
             }
         }
 

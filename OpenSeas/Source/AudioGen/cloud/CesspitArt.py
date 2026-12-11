@@ -1042,6 +1042,31 @@ def _feature(kind, rnd):
         d.line([(bx - 18, by), (bx - 18, by - 90)], fill=OUTLINE, width=3)
         d.polygon([(bx - 6, by - 98), (bx + 130, by - 92), (bx + 130, by - 80), (bx - 6, by - 84)], fill=(236, 224, 190, 255), outline=OUTLINE)
         d.polygon([(bx + 116, by - 93), (bx + 130, by - 92), (bx + 130, by - 80), (bx + 116, by - 81)], fill=(200, 56, 50, 255))
+    elif kind == 'LifeguardChair':
+        # round 1449: the lifeguard's high chair, seen a little from the side: two tall white legs splayed out with cross
+        # braces and a ladder rung or two, a red seat on top with a back, and a red-and-white striped sunshade over it
+        cx, by = 94 + rnd.randint(-5, 5), 190 + rnd.randint(-3, 3)
+        white = rnd.choice([(238, 238, 232), (226, 234, 238), (240, 230, 216)])
+        red = rnd.choice([(204, 52, 46), (220, 70, 50), (190, 44, 56)])
+        top = by - 84
+        for lx, tx in ((cx - 40, cx - 18), (cx + 40, cx + 18)):                                          # the legs
+            d.line([(lx, by), (tx, top)], fill=OUTLINE, width=11); d.line([(lx, by), (tx, top)], fill=white + (255,), width=6)
+        for k, y in enumerate((by - 22, by - 46, by - 68)):                                               # rungs, braces
+            f = (by - y) / 84.0
+            x0, x1 = cx - 40 + 22 * f, cx + 40 - 22 * f
+            d.line([(x0, y), (x1, y)], fill=OUTLINE, width=7); d.line([(x0, y), (x1, y)], fill=white + (255,), width=3)
+        d.rectangle([cx - 26, top - 8, cx + 26, top + 6], fill=red + (255,), outline=OUTLINE, width=3)   # the seat
+        d.rectangle([cx - 24, top - 44, cx - 14, top - 6], fill=red + (255,), outline=OUTLINE, width=3)  # its back
+        d.line([(cx + 20, top - 6), (cx + 20, top - 78)], fill=OUTLINE, width=5)                          # the shade pole
+        d.line([(cx + 20, top - 6), (cx + 20, top - 78)], fill=(200, 200, 196, 255), width=2)
+        pts = [(cx - 40, top - 56), (cx + 20, top - 86), (cx + 80, top - 56)]                            # the sunshade
+        d.polygon(pts, fill=white + (255,), outline=OUTLINE)
+        for k in range(4):
+            a0 = cx - 40 + k * 30
+            d.polygon([(a0, top - 56), (cx + 20, top - 86), (a0 + 15, top - 56)], fill=red + (255,))
+        d.line(pts + [pts[0]], fill=OUTLINE, width=3)
+        d.line([(cx - 36, top - 60), (cx + 6, top - 80)], fill=(255, 255, 255, 120), width=2)             # light upper left
+        d.ellipse([cx - 4, top - 2, cx + 6, top + 4], fill=(240, 220, 140, 255))                          # the whistle, left on the seat
     elif kind == 'Escalator':
         # round 750: an escalator seen from above and to the side, going down to the right: two brass-capped black
         # balustrades running diagonally, the grey ribbed steps between them, and a glow at the bottom where it goes
@@ -5151,7 +5176,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap', 'PostScales', 'DeadLetterDoor']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse', 'FortuneTeller', 'BakersOven', 'PortraitCamera', 'FrontDesk', 'SkateHire', 'IceCreamCounter', 'BarberChair', 'DispensingCounter', 'CuttingTable', 'TailorsDummy', 'Bandstand', 'Switchboard', 'PrintingPress', 'WaxFigure', 'FireEngine', 'PawnCounter', 'BowlingLane', 'WardBed', 'InstrumentScreen', 'Noticeboard', 'PetrolPump', 'Slipway', 'Millstones', 'BottleKiln', 'Anvil', 'Cask', 'CheesePress', 'RopeCoil', 'Skep', 'LockGate', 'Dovecote', 'ShellHeap', 'PostScales', 'DeadLetterDoor', 'LifeguardChair']
 
 def features():
     import os

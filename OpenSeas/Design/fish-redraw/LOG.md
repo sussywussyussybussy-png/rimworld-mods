@@ -1509,3 +1509,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 335: pulled out by the lifeguard (phase 2)
 - Once ever, the on-duty lifeguard hauls a badly drowning colonist near the lido into a pool of air: drowning removed, +6 thought, letter. Design round 1448.
 - Files: Source/PitLido.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 336: the lifeguard's high chair (phase 2)
+- Lido pools get a lifeguard's high chair feature; a diver who climbs it (once a dive) sees and names every hunter on the layer, +2 thought. New feature art (3 variants). Design round 1449.
+- Files: Source/PitLido.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/LifeguardChair/, Design/Cesspit.md. Compiled clean.

@@ -153,6 +153,7 @@ namespace OpenSeas
         public Dictionary<int, int> rayNear = new Dictionary<int, int>();    // round 745: diver -> looks beside a chlorine goby
         public List<int> chlorinated = new List<int>();
         public List<int> turnstiled = new List<int>();
+        public List<int> chairSat = new List<int>();
         public bool wavesOn;
         public Dictionary<int, int> sealNear = new Dictionary<int, int>();     // round 752: diver -> looks beside the grotto reindeer
         public List<int> presented = new List<int>();
@@ -851,6 +852,8 @@ namespace OpenSeas
             if (chlorinated == null) chlorinated = new List<int>();
             Scribe_Collections.Look(ref turnstiled, "osTurnstiled", LookMode.Value);
             if (turnstiled == null) turnstiled = new List<int>();
+            Scribe_Collections.Look(ref chairSat, "osChairSat", LookMode.Value);
+            if (chairSat == null) chairSat = new List<int>();
             Scribe_Values.Look(ref wavesOn, "osWavesOn", false);
             Scribe_Values.Look(ref storeFloor, "osStoreFloor", 0);
             Scribe_Values.Look(ref roofTea, "osRoofTea", false);
