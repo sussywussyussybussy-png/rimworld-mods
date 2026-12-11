@@ -64,6 +64,8 @@
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -134,10 +136,49 @@ namespace OpenSeas
 
         static string Tag() { return "Lost " + Where.RandomElement() + " by " + Owners.RandomElement() + ", " + Rand.RangeInclusive(3, 400) + " years ago. Unclaimed."; }
 
+        // ---------------------------------------------------------------- a lost umbrella, worn as a hat (round 1326)
+        // One find in eight off the shelves (or from the walrus) is an old black umbrella with its handle cut short and a
+        // strap on it (OS_PitLostUmbrella, headgear). Whoever wears it is never "soaking wet" from the rain: the memory
+        // is refused when it is gained (a prefix on MemoryThoughtHandler.TryGainMemory / TryGainMemoryFast).
+        public const string UmbrellaDef = "OS_PitLostUmbrella";
+        public const float UmbrellaOdds = 0.125f;
+        static ThingDef umbrellaDef;
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo fast = AccessTools.Method(typeof(MemoryThoughtHandler), "TryGainMemoryFast", new Type[] { typeof(ThoughtDef), typeof(Precept) });
+                if (fast != null) h.Patch(fast, new HarmonyMethod(typeof(PitLost), "Wet_Pre"));
+                MethodInfo gain = AccessTools.Method(typeof(MemoryThoughtHandler), "TryGainMemory", new Type[] { typeof(ThoughtDef), typeof(Pawn), typeof(Precept) });
+                if (gain != null) h.Patch(gain, new HarmonyMethod(typeof(PitLost), "Wet_Pre"));
+                if (fast == null && gain == null) notes.Add("the lost umbrella: the memory methods were not found, so it does not keep the rain off");
+            }
+            catch (Exception e) { notes.Add("the lost umbrella: NOT made: " + e.Message); }
+        }
+
+        static bool Wet_Pre(MemoryThoughtHandler __instance, ThoughtDef __0)
+        {
+            try
+            {
+                if (__0 == null || __0 != ThoughtDefOf.SoakingWet || __instance == null) return true;
+                Pawn p = __instance.pawn;
+                if (p == null || p.apparel == null) return true;
+                if (umbrellaDef == null) umbrellaDef = DefDatabase<ThingDef>.GetNamedSilentFail(UmbrellaDef);
+                if (umbrellaDef == null) return true;
+                List<Apparel> worn = p.apparel.WornApparel;
+                for (int i = 0; i < worn.Count; i++) if (worn[i].def == umbrellaDef) return false;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lost umbrella: " + e, 81224531); }
+            return true;
+        }
+
         // something off the shelves (round 636: shared with the walrus)
         static Thing Gift()
         {
             Thing t = null;
+            ThingDef brolly = DefDatabase<ThingDef>.GetNamedSilentFail(UmbrellaDef);      // round 1326: an old umbrella, sometimes
+            if (brolly != null && Rand.Chance(UmbrellaOdds)) return ThingMaker.MakeThing(brolly);
             float r = Rand.Value;
             if (r < 0.2f) { t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.RangeInclusive(20, 60); }
             else if (r < 0.35f) { t = ThingMaker.MakeThing(ThingDefOf.MedicineIndustrial); t.stackCount = Rand.RangeInclusive(1, 2); }

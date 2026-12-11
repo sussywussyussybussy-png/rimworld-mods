@@ -29800,4 +29800,43 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- A LOST UMBRELLA, WORN AS A HAT (round 1326, PitLost.Gift and PitLost.Wet_Pre) -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitLostUmbrella</defName>
+    <label>lost umbrella</label>
+    <description>An old black umbrella off the shelves of the lost property office, with its handle sawn short and a leather strap fixed on so it sits on the head. The brown paper tag is still tied to one rib. Nobody ever came back for it, and it rains on everyone.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLostUmbrella</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <MarketValue>40</MarketValue>
+      <Mass>0.6</Mass>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>-0.02</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Headgear</li>
+    </thingCategories>
+    <apparel>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitUmbrellaHat</wornGraphicPath>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
 </Defs>

@@ -988,3 +988,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 212: a towel ray brought home (phase 2)
 - A tame towel ray at the sushi bar, or one in a tank beside it, gives every diner a warm towel: +2 mood, +0.15 review star (PitBath.TowelAtBar).
 - Files: Source/PitBath.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1325. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 213: a lost umbrella worn as a hat (phase 2)
+- New headgear OS_PitLostUmbrella, 1 in 8 finds on the lost property shelves; its wearer never gets the "soaking wet" mood (PitLost.Wet_Pre, Harmony prefix on the memory gain). Icon and worn art drawn.
+- Files: Source/PitLost.cs, Source/Cesspit.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Source/AudioGen/cloud/PitWornArt.py, Textures/OpenSeas/Cesspit/PitLostUmbrella.png, Textures/OpenSeas/Cesspit/Worn/PitUmbrellaHat_*.png; Design/Cesspit.md round 1326. Compiles clean. Not tested in the game.

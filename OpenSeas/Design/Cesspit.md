@@ -501,14 +501,14 @@ What it means for the build:
 - ~~The unclaimed whale claimed with a ticket: it follows the party to the hole and is gone, and the colony's fishers find it at sea afterwards, friendly.~~ Done in round 636.
 - Lost things on graves draw the colony's dead-relatives: once a year, on the day of the dive, the grave has fresh flowers nobody put there.
 - ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.~~ Done in round 636.
-- A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).
+- ~~A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).~~ Done in round 1326.
 - ~~The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).~~ Done in round 635.
 - ~~A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.~~ Done in round 637.
 - ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.~~ Done in round 636.
-- A lost umbrella from the shelves, worn as a hat, keeps the rain off.
+- ~~A lost umbrella from the shelves, worn as a hat, keeps the rain off.~~ Done in round 1326.
 - ~~Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.~~ Done in round 1320.
 - ~~Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.~~ Done in round 637.
-- A lost umbrella worn as a hat keeps the rain off.
+- ~~A lost umbrella worn as a hat keeps the rain off.~~ Done in round 1326.
 - ~~Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.~~ Done in round 1320.
 - ~~A left-behind thing never called for (its owner dead, or gone hostile) goes, in the end, to the lost property office: it turns up on the shelves with the colony's tag on it.~~ Done in round 638.
 - ~~The last exhibit as a coat-check attendant: standing very still by the coats, they are the best attendant there ever was (another quarter star).~~ Done in round 638.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1326 (11 Dec), a lost umbrella worn as a hat
+One find in eight off the lost property office's shelves (and from the unclaimed walrus, which shares the pool) is an old black umbrella with its handle sawn short and a strap fixed on (OS_PitLostUmbrella, headgear, Overhead layer; icon PitLostUmbrella.png, worn art PitUmbrellaHat_*.png with the brown paper tag still on a rib). Whoever wears it never gets "soaking wet" from the rain (PitLost.Wet_Pre, a prefix on MemoryThoughtHandler.TryGainMemoryFast / TryGainMemory that refuses SoakingWet).
+Files: Source/PitLost.cs, Source/Cesspit.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (lostumbrella), Source/AudioGen/cloud/PitWornArt.py (umbrellahat), Textures/OpenSeas/Cesspit/PitLostUmbrella.png, Textures/OpenSeas/Cesspit/Worn/PitUmbrellaHat_*.png.
 
 ### Round 1325 (11 Dec), a towel ray brought home
 A tame towel ray at the sushi bar (the colony's own, alive within the bar's reach) or one in a fish tank beside it hands every diner a warm towel before the meal: "a warm towel" over them, OS_PitThought_TowelAtTheBar (+2 for a quarter day), and +0.15 star in the review. The live one goes over to the diner first (PitBath.TowelAtBar, hooked into the sushi bar's review).

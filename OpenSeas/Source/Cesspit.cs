@@ -335,6 +335,7 @@ namespace OpenSeas
                 PitImagine.Patch(h, notes);     // Bank and Imagine (PitImagine.cs)
                 PitCarve.Patch(h, notes);       // carving a big carcass where it lies (PitCarve.cs, round 1190)
                 PitDishes.Patch(h, notes); PitLog.Patch(h, notes);
+                PitLost.Patch(h, notes);        // the lost umbrella keeps the rain off (PitLost.cs, round 1326)
                 PitGlow.Patch(h, notes);        // the light-eater's eyes (PitGlow.cs, round 616)
                 notes.Add("the cesspit: on");
             }
