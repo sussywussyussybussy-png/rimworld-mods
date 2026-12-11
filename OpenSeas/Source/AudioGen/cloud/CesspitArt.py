@@ -5812,6 +5812,68 @@ def megtooth():
     d.line(shape + [shape[0]], fill=OUTLINE, width=4)
     im.save(OUT + 'PitMegalodonTooth.png')
 
+def _coil(d, cx, cy, R, turns, base, stripe, ribs, aperture=True):
+    # a planispiral shell seen from the side: an outer whorl that grows from the centre, striped across
+    pts = []
+    for k in range(361):
+        t = k / 360.0; a = -math.pi / 2 + t * turns * 2 * math.pi
+        r = R * math.exp(-1.0 * (1 - t) * turns * 0.9)
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a), r, a))
+    d.ellipse([cx - R + 4, cy - R + 6, cx + R + 4, cy + R + 6], fill=(0, 0, 0, 70))                        # shadow
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=base, outline=OUTLINE, width=4)
+    for k in range(0, 360, ribs):                                                                          # stripes across the whorl
+        x, y, r, a = pts[k]
+        ro = min(R - 3, r * math.exp(0.9))                                                                  # out to the next whorl
+        d.line([(x, y), (cx + ro * math.cos(a), cy + ro * math.sin(a))], fill=stripe, width=4)
+    d.line([(x, y) for x, y, r, a in pts[60:]], fill=OUTLINE, width=3)                                     # the suture
+
+def nautilusshell():
+    # round 1188: a pearl nautilus's shell, white with rust-brown flame stripes, the opening pearly on the right
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy, R = 62, 64, 50
+    d.ellipse([cx - R + 4, cy - R + 6, cx + R + 4, cy + R + 6], fill=(0, 0, 0, 70))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(244, 238, 226, 255))
+    d.pieslice([cx - R, cy - R, cx + R, cy + R], 190, 260, fill=(255, 252, 244, 255))                    # light upper left
+    for k in range(6):                                                                                     # flame stripes from the navel
+        a = math.pi * (0.62 + k * 0.17)
+        d.line([(cx + 10 * math.cos(a), cy + 10 * math.sin(a)), (cx + R * 0.55 * math.cos(a + 0.3), cy + R * 0.55 * math.sin(a + 0.3)),
+                (cx + (R - 4) * math.cos(a + 0.2), cy + (R - 4) * math.sin(a + 0.2))], fill=(176, 84, 44, 255), width=6, joint='curve')
+    d.chord([cx - R, cy - R, cx + R, cy + R], -62, 62, fill=(206, 214, 232, 255))                          # the aperture, nacre
+    d.chord([cx - R + 8, cy - R + 8, cx + R - 6, cy + R - 8], -50, 50, fill=(236, 232, 248, 255))
+    d.line([(cx + R * math.cos(math.radians(-62)), cy + R * math.sin(math.radians(-62))), (cx + R * math.cos(math.radians(62)), cy + R * math.sin(math.radians(62)))], fill=OUTLINE, width=3)
+    d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=(120, 70, 50, 255), outline=OUTLINE, width=3)          # the navel
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=OUTLINE, width=4)
+    im.save(OUT + 'PitNautilusShell.png')
+
+def ammoniteshell():
+    # round 1188: an amber ammonite's shell, coiled tight, ribbed, banded amber and brown
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy, R = 64, 64, 48
+    _coil(d, cx, cy, R, 3.2, (226, 160, 70, 255), (130, 78, 36, 255), 9)
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=OUTLINE, width=4)
+    im.save(OUT + 'PitAmmoniteShell.png')
+
+def orthoconeshell():
+    # round 1188: an orthocone's shell, a long straight cone, rust with darker bands, the chambers showing at the break
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    a0, a1 = (18, 106), (114, 18)                                                                          # the open end and the point
+    L = math.hypot(a1[0] - a0[0], a1[1] - a0[1]); ux, uy = (a1[0] - a0[0]) / L, (a1[1] - a0[1]) / L; nx, ny = -uy, ux
+    def at(t, w): return (a0[0] + ux * L * t + nx * w, a0[1] + uy * L * t + ny * w)
+    shape = [at(0, 15), at(1, 1.5), at(1, -1.5), at(0, -15)]
+    d.polygon([(x + 4, y + 5) for x, y in shape], fill=(0, 0, 0, 70))
+    d.polygon(shape, fill=(184, 96, 56, 255))
+    d.polygon([at(0.02, 14), at(0.98, 1.5), at(0.98, 0), at(0.02, 4)], fill=(214, 136, 90, 255))           # lit side
+    for k in range(1, 11):                                                                                 # bands
+        t = k / 11.0; w = 15 * (1 - t) + 1.5
+        d.line([at(t, w), at(t + 0.025, 0), at(t, -w)], fill=(120, 58, 34, 255), width=3)
+    d.line(shape + [shape[0]], fill=OUTLINE, width=4)
+    d.ellipse([a0[0] - 12, a0[1] - 12, a0[0] + 12, a0[1] + 12], fill=(232, 220, 206, 255), outline=OUTLINE, width=3)   # the opening
+    d.ellipse([a0[0] - 6, a0[1] - 6, a0[0] + 6, a0[1] + 6], fill=(70, 40, 30, 255))
+    im.save(OUT + 'PitOrthoconeShell.png')
+
 def shellheap():
     # round 1185: only the new midden heap, so the other features are not redrawn
     import os
@@ -5821,5 +5883,5 @@ def shellheap():
         _feature('ShellHeap', random.Random(sum(map(ord, 'ShellHeap')) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'ShellHeap' + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'keeperfang', 'megtooth', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

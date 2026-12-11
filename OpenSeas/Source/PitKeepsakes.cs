@@ -15,6 +15,7 @@
 // Round 627: the turnkey crab gives up its key (OS_PitTankKey), which opens a dry tank on the upturned aquarium.
 // Round 1151: a sea otter butchered has its pearl on it one time in three (and PitOtter.cs: one may give a diver one).
 // Round 1187: the scaly-foot snail's iron scales (steel) and the megalodon's teeth (OS_PitMegalodonTooth).
+// Round 1188: the shelled ones' shells, whole: the pearl nautilus, the amber ammonite and the orthocone (a trophy).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -34,6 +35,10 @@ namespace OpenSeas
                 // round 1187: the scaly-foot snail's iron scales come away as steel; the megalodon's mouth has a tooth or two loose in it
                 case "Fish_Pit_ScalyFoot": Add(made, ThingDefOf.Steel, 10); break;
                 case "Fish_Pit_Megalodon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitMegalodonTooth"), Rand.RangeInclusive(1, 2)); break;
+                // round 1188: the shells of the shelled ones, whole and emptied, to keep
+                case "Fish_Pit_Nautilus": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitNautilusShell"), 1); break;
+                case "Fish_Pit_AmberAmmonite": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitAmmoniteShell"), 1); break;
+                case "Fish_Pit_Orthocone": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitOrthoconeShell"), 1); break;
                 case "Fish_Pit_CrownedCrab": Add(made, ThingDefOf.Gold, 6); break;
                 case "Fish_Pit_ToothFairy": Add(made, ThingDefOf.Silver, 12); break;
                 case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;

@@ -300,7 +300,7 @@ What it means for the build:
 - ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
-- A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
+- ~~A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.~~ Shells done in round 1188.
 - A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
@@ -4547,6 +4547,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1188 (11 Dec), the shelled ones' shells
+Butchering the three shelled cephalopods now also gives their shell, whole (PitKeepsakes): the pearl nautilus a
+nautilus shell (OS_PitNautilusShell, 70), the amber ammonite an ammonite shell (OS_PitAmmoniteShell, 90), the
+orthocone its long straight shell (OS_PitOrthoconeShell, 160, beauty 9, a trophy). Their descriptions already said
+the shell was worth keeping; now it is. Art from CesspitArt.nautilusshell / ammoniteshell / orthoconeshell.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitNautilusShell.png, PitAmmoniteShell.png, PitOrthoconeShell.png.
 
 ### Round 1187 (11 Dec), iron scales and a megalodon's teeth
 Two more butchering keepsakes in PitKeepsakes: the scaly-foot snail's iron scales come away as 10 steel, and a

@@ -26257,4 +26257,74 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- the shelled ones' shells, from butchering them (round 1188, PitKeepsakes.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitNautilusShell</defName>
+    <label>nautilus shell</label>
+    <description>A pearl nautilus's shell, white with rust-brown flames, the inside all nacre. Held to the ear it does not sound like the sea. It sounds like the pearl beds at night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitNautilusShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>5</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitAmmoniteShell</defName>
+    <label>ammonite shell</label>
+    <description>An amber ammonite's coiled shell, ribbed and banded amber and brown, light and whole. Everyone else's ammonites are stone. This one was lived in until the day before yesterday.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAmmoniteShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>6</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitOrthoconeShell</defName>
+    <label>orthocone shell</label>
+    <description>The long straight shell of an orthocone, rust-red and banded, a cone as tall as a person. It wants a wall to hang on and somebody to say they caught it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOrthoconeShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>4</Mass>
+      <Beauty>9</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

@@ -389,3 +389,7 @@
 - PitKeepsakes: scaly-foot snail gives 10 steel; megalodon gives 1-2 OS_PitMegalodonTooth (new item with art)
 - Struck 4 ideas in Design/Cesspit.md (2 done, 2 stale)
 - Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (megtooth), Textures/OpenSeas/Cesspit/PitMegalodonTooth.png, Design/Cesspit.md
+
+## 2026-12-11, round 74: the shelled ones' shells (phase 2)
+- PitKeepsakes: pearl nautilus, amber ammonite and orthocone give their shells when butchered (3 new items with art)
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (_coil, nautilusshell, ammoniteshell, orthoconeshell), Textures/OpenSeas/Cesspit/Pit{Nautilus,Ammonite,Orthocone}Shell.png, Design/Cesspit.md
