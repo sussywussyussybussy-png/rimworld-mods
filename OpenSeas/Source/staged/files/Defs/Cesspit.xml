@@ -28602,4 +28602,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- the leviathan's grudge, longer (round 1249, PitGrudge.cs): the whale song's clips played low and far -->
+  <SoundDef>
+    <defName>OS_Pit_LeviathanFar</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhaleSong1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhaleSong2</clipPath></li>
+        </grains>
+        <volumeRange><min>26</min><max>32</max></volumeRange>
+        <pitchRange><min>0.5</min><max>0.58</max></pitchRange>
+        <distRange><min>40</min><max>200</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_PitLeviathanGrudge</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it's looking for us</label>
+        <description>Somewhere below, the leviathan is singing. It has been singing since we killed its calf. It knows we come down here.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

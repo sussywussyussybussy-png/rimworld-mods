@@ -382,7 +382,7 @@ What it means for the build:
 - ~~The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.~~ Done in round 1248.
 - ~~A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.~~ Done in round 1246.
 - ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
-- The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
+- ~~The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").~~ Done in round 1249.
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
 - Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
 - Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1249 (11 Dec), the leviathan's grudge, longer
+Killing the leviathan calf now starts a grudge (PitGrudge, a GameComponent) that lasts until the leviathan is killed or a season (15 days) has passed. Every dive at layer 8 or deeper hears it singing far off: the mourning whale's song clips played low and slow (OS_Pit_LeviathanFar), the first time with a message and then now and then. Colonists down there carry "it's looking for us" (-4), refreshed while they stay. Killing the leviathan ends it ("Nothing down there is looking for you any more"). The mother still waits on the next leviathan's road dive, as before.
+Files: Source/PitGrudge.cs (new), Source/PitLog.cs, Source/FishSwim.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1248 (11 Dec), the bookworm's story
 Butchered, the bookworm leaves its skin (PitKeepsakes, OS_PitBookwormSkin: cured flat as a page, beauty 6, 220 silver). The words that showed through it are one of sixteen short tales (PitBookwormSkin.Tales: the librarian who stayed, the diver and the rope, how the kettle got her name, the map of the unbottom, the bell under the sea, a recipe...), picked the first time the skin is looked at and kept on it. Selected, it has "Read the bookworm's skin", and its inspect line names its tale.

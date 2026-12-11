@@ -421,6 +421,8 @@ namespace OpenSeas
                 if (d != null && !d.calfKilled)
                 {
                     d.calfKilled = true;
+                    try { PitGrudge.Start(); }                       // and the grudge lasts (PitGrudge.cs, round 1249)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan's grudge: " + e, 81224468); }
                     Messages.Message("Somewhere far below, something very large has stopped, and is listening.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
                 }
             }

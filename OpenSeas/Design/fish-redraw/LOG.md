@@ -661,3 +661,8 @@
 - A butchered bookworm leaves OS_PitBookwormSkin (via PitKeepsakes). Its comp (CompPitBookwormSkin) keeps one of 16 tales, has a "Read the bookworm's skin" gizmo, and shows the tale's title in the inspect line. New file Source/PitBookwormSkin.cs.
 - Art: CesspitArt.py bookwormskin gives Textures/OpenSeas/Cesspit/PitBookwormSkin.png.
 - Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 135: the leviathan's grudge, longer (phase 2)
+- New Source/PitGrudge.cs: a GameComponent that keeps `grudgeUntil`. Killing the calf starts it (from PitLog.Killed), and killing the leviathan ends it (from FishSwim Kill).
+- While the grudge lasts, dives at depth 8 or deeper hear OS_Pit_LeviathanFar (a new SoundDef reusing the whale song clips, pitched low) and carry OS_PitLeviathanGrudge (-4). It ticks from PitHunt. ErrorOnce ids 81224468 to 81224470.
+- Compiles clean and the XML parses. Not tested in the game.
