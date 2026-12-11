@@ -708,6 +708,58 @@ namespace OpenSeas
         }
     }
 
+    // lens glass held up to the sun at home lights the nearest fire that wants fuel, filling it (round 1454)
+    public class CompUseEffect_PitLensSun : CompUseEffect
+    {
+        public const float Reach = 12f, SunGlow = 0.6f;
+        int lastDay = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref lastDay, "osLensSunDay", -1);
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            Map map = p.MapHeld;
+            if (map == null) return false;
+            if (lastDay == GenLocalDate.DayOfYear(map) + GenLocalDate.Year(map) * 60) return "The glass is still warm from today.";
+            if (map.skyManager.CurSkyGlow < SunGlow || (map.weatherManager.curWeather != null && map.weatherManager.curWeather.rainRate > 0f)) return "Needs a clear, bright sun.";
+            return base.CanBeUsedBy(p);
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                lastDay = GenLocalDate.DayOfYear(map) + GenLocalDate.Year(map) * 60;
+                CompRefuelable best = null;
+                float bestD = Reach * Reach;
+                foreach (Building b in map.listerBuildings.allBuildingsColonist)
+                {
+                    if (b.def.GetCompProperties<CompProperties_FireOverlay>() == null) continue;
+                    CompRefuelable r = b.TryGetComp<CompRefuelable>();
+                    if (r == null || r.IsFull) continue;
+                    float d = (b.Position - usedBy.Position).LengthHorizontalSquared;
+                    if (d <= bestD) { bestD = d; best = r; }
+                }
+                if (best == null)
+                {
+                    Messages.Message(usedBy.LabelShort + " held the lens glass up to the sun and a little white point of light burned on the ground, too bright to look at, and found nothing to catch. (There was no fire near that wanted lighting.)", new LookTargets(usedBy), MessageTypeDefOf.NeutralEvent, false);
+                    return;
+                }
+                best.Refuel(best.Props.fuelCapacity);
+                MoteMaker.ThrowText(best.parent.DrawPos, map, "*fwoomp*", 3.5f);
+                Messages.Message(usedBy.LabelShort + " held the lens glass from the drowned lighthouse up to the sun, carefully, the way the keeper must have done on bright days, and the point of light it made lit the " + best.parent.LabelShort + " at once and filled it with a fire that needed nothing to burn on.", new LookTargets(best.parent), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] lighting a fire with the lens glass: " + e, 81237135); }
+        }
+    }
+
     // a jar of the drowned lighthouse's fog, opened at home (round 1439)
     public class CompUseEffect_PitFogJar : CompUseEffect
     {

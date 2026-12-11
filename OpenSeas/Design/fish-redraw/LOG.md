@@ -1529,3 +1529,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 340: a lit path (phase 2)
 - At night, walking past outdoor wick-lights with 4+ separate ones within 8 cells gives "a lit path" (+2). Design round 1453.
 - Files: Source/PitLighthouse.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 341: a fire from the sun (phase 2)
+- Lens glass is usable at home under a bright clear sky, once a day: fills the nearest fire building within 12 cells with fuel. Description trimmed. Design round 1454.
+- Files: Source/PitLighthouse.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.

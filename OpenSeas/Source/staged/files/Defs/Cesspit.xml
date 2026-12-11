@@ -16263,7 +16263,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLensGlass</defName>
     <label>lens glass</label>
-    <description>A curved piece of thick clear glass, ridged in rings on one side like a piece cut from the great lens of a lighthouse, left behind in a lens jelly from the drowned lighthouse. It has a faint light of its own, and it splits any other light that goes through it into rainbows.\n\nBeautiful in a room. Near the sushi bar it throws rainbows across the counter, and the reviews say so.</description>
+    <description>A curved piece of thick clear glass, ridged in rings on one side like a piece cut from the great lens of a lighthouse, left behind in a lens jelly from the drowned lighthouse. It has a faint light of its own, and it splits any other light that goes through it into rainbows; held up to a bright sun, it burns.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitLensGlass</texPath>
@@ -16287,6 +16287,14 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Glower">
         <glowRadius>2</glowRadius>
         <glowColor>(220,230,255,0)</glowColor>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Light a fire with the sun</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitLensSun</compClass>
       </li>
     </comps>
   </ThingDef>
