@@ -238,7 +238,7 @@ What it means for the build:
 ## Ideas (add to this every round)
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
 - A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
-- The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.
+- ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - A lost diver's gear, found on a deeper layer, from someone who never came up.
 - A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1134 (11 Dec), the hole breathes
+- Every two to four hours on a layer the hole breathes out: splashes and "the hole breathes out" over it, and everything swimming within six cells of it (but the great ones, body size over 3) is pushed three cells back
+- A third of the time the breath brings up a little of the layer below's plant as it is this season (1 or 2, left by the hole) with a message naming the place: a look at what is down there before going
+- PitBreath.cs, from PitHunt's 250-tick list (when it next breathes is kept per map, not saved); PitStrand.Harvest shared; ErrorOnce 81224390
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

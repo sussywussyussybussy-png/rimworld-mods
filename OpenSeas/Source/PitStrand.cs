@@ -86,7 +86,7 @@ namespace OpenSeas
         }
 
         // a handful of the harvest of the biome's own plant
-        static Thing Harvest(PitBiome b, int min, int max)
+        public static Thing Harvest(PitBiome b, int min, int max)
         {
             ThingDef plant = PlantOf(b);
             if (plant == null || plant.plant == null || plant.plant.harvestedThingDef == null) return null;

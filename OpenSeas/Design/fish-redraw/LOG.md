@@ -123,3 +123,9 @@
   Compiled clean.
 - Files: Source/PitLure.cs (new), Source/PitHunt.cs (hook), Source/PitGlow.cs (LampJaw light), Design/Cesspit.md
   (round 1133; idea struck).
+
+## 2026-12-11, round 20: the hole breathes (phase 2)
+- Every few hours the hole pushes swimmers within six cells three cells back, and sometimes brings up a little of the
+  layer below's plant. Compiled clean.
+- Files: Source/PitBreath.cs (new), Source/PitHunt.cs (hook), Source/PitStrand.cs (Harvest public), Design/Cesspit.md
+  (round 1134; idea struck).
