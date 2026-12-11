@@ -9,8 +9,9 @@
 // has its own information card, can be hunted, tamed by those who can, and butchered.
 //
 //  - PICTURE. The fourteen fish of the game are drawn by hand (FishArt.Known) and their pictures are shipped
-//    in Textures/OpenSeas/FishAnimal (made by Design/fish-preview/tool). Any other fish is drawn when it is
-//    first seen (Graphic_FishAnimal), its shape guessed from its name and its colours from its item's picture.
+//    in Textures/OpenSeas/FishAnimal (made by Design/fish-preview/tool), as are Vanilla Fishing Expanded's and the
+//    cesspit's. Any other fish (and VE's lobster) shows its own item's picture (Graphic_FishAnimal); a shape
+//    guessed from its name is painted only for an item with no picture.
 //  - BUTCHERED, a fish animal gives its fish (FishPawn), of a quality that follows its rarity and how cleanly
 //    it was killed (FishGrade.cs).
 //  - EACH HAS A BEST WAY OF BEING TAKEN (Method): harpoon, blade, shot, blast or magic.
@@ -42,6 +43,20 @@ namespace OpenSeas
     {
         public const string Pattern = "OS_Fish";
         public const string TexFolder = "OpenSeas/FishAnimal/";
+
+        // Other mods' fish drawn by hand as animals (Source/AudioGen/cloud/RedrawArt.py): their pictures ship in TexFolder.
+        static readonly HashSet<string> Redrawn = new HashSet<string>
+        {
+            "BMT_BlindCatfish", "BMT_BlindTetra", "BMT_Boneblade", "BMT_CaveAngelFish", "BMT_DevilsPupfish", "BMT_GhostShrimp",
+            "BMT_GiantCaveCrab", "BMT_GlowCuttlefish", "BMT_Lumineel", "BMT_RockLobster", "BMT_Rocktooth", "BMT_StoneSalamander",
+            "DA_Fish_SnappingTadpole", "Fish_Decacrab", "Fish_GGazer", "Fish_Gutfish", "Fish_Lumiox", "Fish_MarshGrabber",
+            "Fish_Mudreg", "Fish_Nightcod", "VCEF_AbyssalEel", "VCEF_ArapaimaItem", "VCEF_BloodLeech", "VCEF_BorealSardine",
+            "VCEF_ButterFishItem", "VCEF_CrayfishItem", "VCEF_DuskySprat", "VCEF_FlyingFishItem", "VCEF_ForsakenAnglerfish",
+            "VCEF_FreshwaterStingrayItem", "VCEF_FrigidSwimmer", "VCEF_GiantPolarPrawn", "VCEF_HabdakLongfin", "VCEF_Jellyfungus",
+            "VCEF_MudSplasherCarp", "VCEF_MutantFlatfish", "VCEF_OcularFish", "VCEF_PinkBlobfish", "VCEF_PropaneBag",
+            "VCEF_RawLobster", "VCEF_ShadowFry", "VCEF_ShortfinMakoSharkItem", "VCEF_Slimefish", "VCEF_Spiderfish",
+            "VCEF_Spinyfish", "VCEF_Sturgeon"
+        };
 
         static readonly Dictionary<ThingDef, FishInfo> byRace = new Dictionary<ThingDef, FishInfo>();
         static readonly Dictionary<ThingDef, FishInfo> byFish = new Dictionary<ThingDef, FishInfo>();
@@ -867,7 +882,7 @@ namespace OpenSeas
             string raceName = "OS_FishRace_" + fish.defName, kindName = "OS_FishKind_" + fish.defName;
             if (DefDatabase<ThingDef>.GetNamedSilentFail(raceName) != null) return null;
             Trait t = TraitOf(fish);
-            var info = new FishInfo { fish = fish, size = t.size, draw = t.draw, speed = t.speed, method = t.method, known = FishArt.Known(fish.defName) != null || PitCreatures.Drawn(fish.defName) };
+            var info = new FishInfo { fish = fish, size = t.size, draw = t.draw, speed = t.speed, method = t.method, known = (FishArt.Known(fish.defName) != null && fish.defName != "VCEF_RawLobster") || PitCreatures.Drawn(fish.defName) || Redrawn.Contains(fish.defName) };      // the lobster was painted as a fish: it is in Redrawn now
             string label = fish.label ?? fish.defName;
 
             // ---- the race
@@ -1098,6 +1113,15 @@ namespace OpenSeas
             Shader shader = req.shader ?? ShaderDatabase.Cutout;
             try
             {
+                // its own item's picture, the creature as its mod drew it (a guessed fish shape made crabs and
+                // shrimp into tinted sardines); painted only if the item has none
+                FishInfo info = FishKinds.OfPath(path);
+                Texture2D icon = info == null || info.fish == null ? null : info.fish.uiIcon;
+                if (icon != null && icon != BaseContent.BadTex)
+                {
+                    east = south = north = MaterialPool.MatFrom(new MaterialRequest(icon, shader, color));
+                    return;
+                }
                 Texture2D[] t = FishKinds.Textures(path);
                 east = MaterialPool.MatFrom(new MaterialRequest(t[0], shader, color));
                 south = MaterialPool.MatFrom(new MaterialRequest(t[1], shader, color));
