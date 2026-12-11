@@ -388,12 +388,49 @@ namespace OpenSeas
     {
         public const int Plays = 60000;
         int until = -1;
+        bool cogsCame;          // THE COGFISH COME UP (round 1318): once a winding
         static Texture2D icon;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref until, "osPlaysUntil", -1);
+            Scribe_Values.Look(ref cogsCame, "osCogsCame", false);
+        }
+
+        // THE COGFISH COME UP (round 1318): a music box left playing within twelve steps of the crystal water on the
+        // cesspit's beach is heard all the way down in the drowned clockworks. Once a winding, some hours in, the
+        // cogfish come up the cesspit to it: the crystal water by the box splashes and clicks, they turn round and round
+        // in time to the tune, and they leave a few brass cogs on the sand when they go. Everyone awake within twelve
+        // steps who sees it is delighted (+4 for a day).
+        public const float CogReach = 12f;
+
+        void Cogfish()
+        {
+            if (cogsCame || Map != CesspitDiving.Surface() || until - Find.TickManager.TicksGame > Plays - 7500 || !Rand.Chance(0.05f)) return;
+            IntVec3 water = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, CogReach, true))
+                if (c.InBounds(Map) && CesspitFish.IsCrystal(c, Map)) { water = c; break; }
+            if (!water.IsValid) return;
+            cogsCame = true;
+            for (int k = 0; k < 3; k++) FleckMaker.WaterSplash(water.ToVector3Shifted() + new Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f)), Map, 1.5f, 2f);
+            MoteMaker.ThrowText(water.ToVector3Shifted(), Map, "*click, click, click*", new Color(0.95f, 0.8f, 0.4f), 4f);
+            ThingDef cog = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCog");
+            int left = Rand.RangeInclusive(1, 3);
+            if (cog != null)
+            {
+                Thing t = ThingMaker.MakeThing(cog);
+                t.stackCount = left;
+                GenPlace.TryPlaceThing(t, water, Map, ThingPlaceMode.Near, null, c => !CesspitFish.IsCrystal(c, Map));
+            }
+            int saw = 0;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Awake() || !p.Position.InHorDistOf(water, CogReach) || !GenSight.LineOfSight(p.Position, water, Map)) continue;
+                PitThoughts.Give(p, "OS_PitThought_CogfishDanced");
+                saw++;
+            }
+            Messages.Message("The music box has been heard all the way down in the drowned clockworks: a school of cogfish has come up the cesspit to it, and is turning round and round in the crystal water in time to the tune, clicking. When they went down again they left " + (left == 1 ? "a brass cog" : left + " brass cogs") + " on the sand." + (saw > 0 ? "" : " Nobody was there to see it."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         bool Playing { get { return Find.TickManager.TicksGame < until; } }
@@ -421,7 +458,7 @@ namespace OpenSeas
                 defaultLabel = "Wind the music box",
                 defaultDesc = "Wind the music box. It plays for a day, and everyone awake nearby hears it.",
                 icon = icon,
-                action = delegate { until = Find.TickManager.TicksGame + Plays; MoteMaker.ThrowText(DrawPos, Map, "*wound*", 2.5f); }
+                action = delegate { until = Find.TickManager.TicksGame + Plays; cogsCame = false; MoteMaker.ThrowText(DrawPos, Map, "*wound*", 2.5f); }
             };
         }
 
@@ -435,6 +472,7 @@ namespace OpenSeas
                 if (Rand.Chance(0.15f)) MoteMaker.ThrowText(DrawPos, Map, diva ? "*the diva's song*" : "*plink, plink*", 2f);
                 foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
                     if (p.Awake() && p.Position.InHorDistOf(Position, 7f)) PitThoughts.Give(p, diva ? "OS_PitThought_HeardDiva" : "OS_PitThought_MusicBox");
+                Cogfish();
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the music box: " + e, 81224060); }
         }

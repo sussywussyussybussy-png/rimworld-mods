@@ -580,7 +580,7 @@ What it means for the build:
 - A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
 - A tick crab timer by a cook's stove making them work in time, a little faster.
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
-- A music box left playing by the cesspit hole calling the cogfish up to the beach.
+- ~~A music box left playing by the cesspit hole calling the cogfish up to the beach.~~ Done in round 1318.
 - The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
 - A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.
 - The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1318 (11 Dec), the cogfish come up
+The cog music box (round 668), wound and left playing on the cesspit's beach within twelve steps of the crystal water, is heard all the way down in the drowned clockworks. Once a winding, some hours in (after three hours, a small chance each rare tick), the cogfish come up: the crystal water by the box splashes and clicks ("*click, click, click*"), they turn round in time to the tune, and they leave one to three brass cogs on the sand when they go (OS_PitCog, placed off the water). Everyone awake within twelve steps who can see the water is delighted (+4 for a day, "the cogfish danced to the music box"), and a message. Rewinding the box lets them come again (Building_PitMusicBox.Cogfish, cogsCame saved).
+Files: Source/PitClock.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1317 (11 Dec), the diva on the beach
 Once a year, on the day of the colony's first duet with the diva (PitLog.duetDay, set by the duet; divaYear the last year she came), when one of her partners is awake on the cesspit's beach map at dusk to sing her song, she hears it all the way down and comes up to answer: she rises out of the crystal water near the hole (a great splash, "*the diva sings*"), sings it back through once, and goes down again. Everyone awake on that map is moved (+8 for three days, "the diva came up to sing"), and a letter says she will come again on that day as long as somebody sings her song. Older saves start counting from the first dusk song after this round (PitStage.DivaRises, from Dusk).
