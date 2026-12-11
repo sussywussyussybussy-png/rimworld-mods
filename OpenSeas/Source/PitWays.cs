@@ -855,6 +855,7 @@ namespace OpenSeas
 
         static void Bite(Pawn by, int w, Pawn victim)
         {
+            if (by.def.defName == "Fish_Pit_BrineShark") SaltBite(victim);
             if ((w & Venom) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.ToxicBuildup, 0.05f);
             if ((w & Numb) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.Anesthetic, 0.06f);
             if ((w & Chill) != 0 && !PitNewtHide.Warms(victim)) HealthUtility.AdjustSeverity(victim, HediffDefOf.Hypothermia, 0.04f);     // a lava newt's hide in the pack (round 1191)
@@ -875,6 +876,35 @@ namespace OpenSeas
                 }
                 if (worst != null) worst.Heal(3f);
             }
+        }
+
+        // ------------------------------------------------------------------ the brine shark's bite cures (round 1301)
+        // Its saw is toothed with salt: whatever it opens does not bleed, the salt packs it shut (every bleeding wound
+        // not yet tended is tended, roughly), but the bitten is salted through and thirsty for a day.
+        public const string SaltBitten = "OS_PitSaltBitten";
+
+        static void SaltBite(Pawn victim)
+        {
+            if (victim == null || victim.Dead || victim.health == null) return;
+            List<Hediff> hs = victim.health.hediffSet.hediffs;
+            bool salted = false;
+            for (int i = 0; i < hs.Count; i++)
+            {
+                Hediff_Injury inj = hs[i] as Hediff_Injury;
+                if (inj == null || inj.IsTended() || !inj.Bleeding) continue;
+                inj.Tended(Rand.Range(0.25f, 0.45f), 0.45f, 0);
+                salted = true;
+            }
+            HediffDef thirst = DefDatabase<HediffDef>.GetNamedSilentFail(SaltBitten);
+            if (thirst == null) return;
+            Hediff had = victim.health.hediffSet.GetFirstHediffOfDef(thirst);
+            if (had != null)
+            {
+                HediffComp_Disappears gone = had.TryGetComp<HediffComp_Disappears>();
+                if (gone != null) gone.ticksToDisappear = 60000;
+            }
+            else victim.health.AddHediff(thirst);
+            if (salted && victim.Spawned) MoteMaker.ThrowText(victim.DrawPos, victim.Map, "Salted shut", new Color(0.92f, 0.85f, 0.82f), 2.5f);
         }
 
         static void Hurt(FishPawn f, int w, Pawn by, DamageInfo d)

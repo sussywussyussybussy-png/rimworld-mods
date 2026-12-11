@@ -428,40 +428,40 @@ What it means for the build:
 - A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.
 - ~~A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.~~ Done in round 1300.
 - ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
-- The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.
-- The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.
-- A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.
+- ~~The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.~~ Done in round 611.
+- ~~The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.~~ Done in round 1301.
+- ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
 - Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.
 - A diver who has heard every voice is asked, by the last one, not to look back on the way up: if their dive ends with them fleeing, a new pillar is in the cathedral next time, with their face.
-- A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.
+- ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
 - Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
-- A reviewer who comes only for the cracking: a critic who judges a bar by its theatre, and gives a star for a dish cracked open at the table.
+- ~~A reviewer who comes only for the cracking: a critic who judges a bar by its theatre, and gives a star for a dish cracked open at the table.~~ Done in round 613 (the impresario).
 - Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes for one evening, all wanting the same dish cracked at the table.
-- A pit creature served still glowing (a veil jelly, a firefly squid) counts as theatre too.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes for one evening, all wanting the same dish cracked at the table.~~ Done in round 620.
+- ~~A pit creature served still glowing (a veil jelly, a firefly squid) counts as theatre too.~~ Done in round 614.
 - Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
-- A bar lit only by its dishes: on a night with the lights off, a counter of glowing plates is a sight diners come for.
-- The light-eater: a dish of it that darkens the table instead, and the impresario's review of a plate nobody could see.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
-- The light-eater's dish: it darkens whatever it is set near, so a lantern supper can be put out by one plate; a diner who eats it sees in the dark for a day.
+- ~~A bar lit only by its dishes: on a night with the lights off, a counter of glowing plates is a sight diners come for.~~ Done in round 615 (a lantern supper).
+- ~~The light-eater: a dish of it that darkens the table instead, and the impresario's review of a plate nobody could see.~~ Done in round 616.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
+- ~~The light-eater's dish: it darkens whatever it is set near, so a lantern supper can be put out by one plate; a diner who eats it sees in the dark for a day.~~ Done in round 616.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
-- A night watch of light-eater-eyed divers: dives at night with the eyes are safer from the hunters, who cannot see them either.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
+- ~~A night watch of light-eater-eyed divers: dives at night with the eyes are safer from the hunters, who cannot see them either.~~ Done in round 617.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
 - The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
 - Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
-- The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.
-- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
-- Curtain calls: during an encore night, each diner served a show (salt crust cracked, a live cut, a glowing plate) applauds, and the cook who made it takes a bow (a small joy and a thought).
+- ~~The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.~~ Done in round 621.
+- ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.~~ Done in round 620.
+- ~~Curtain calls: during an encore night, each diner served a show (salt crust cracked, a live cut, a glowing plate) applauds, and the cook who made it takes a bow (a small joy and a thought).~~ Done in round 622.
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
-- The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.
-- Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.
+- ~~The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.~~ Done in round 621.
+- ~~Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.~~ Done in round 622.
 - A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.
@@ -471,7 +471,7 @@ What it means for the build:
 - A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 - A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
-- The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.
+- ~~The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.~~ Done in round 625.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 - A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).
 - A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1301 (11 Dec), the brine shark's bite salts shut
+The brine shark's saw is toothed with salt, and its bite cures: every bleeding wound on whoever it bites that is not yet tended is packed shut by the salt (tended, roughly, at 25 to 45 percent), and "Salted shut" floats up. But the salt is in them: a day of salt thirst (new hediff OS_PitSaltBitten: hunger a quarter faster, -4 mood through a hediff thought, OS_PitThought_SaltBitten; a second bite starts the day again). So in the salt cathedral at night the hunter that bites is the one that does not kill by bleeding, and a bitten diver comes up thirsty, not pale. Also struck 21 stale duplicate ideas (salt-baked dishes, the impresario and encore, glowing plates, the lantern supper, the light-eater's dish and eyes, rattles, curtain calls, the curator's label, the pillar voices), all built long ago.
+Files: Source/PitWays.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1300 (11 Dec), the empty jar
 One pickle jar in six from the drowned kitchen is empty: clear brine smelling of dill, under a label whose name has run in the damp and a season that is not one of the four. A letter says so. The colony then holds a promise (CesspitDive.promised, saved), and the next layer it goes down to whose biome has a rare visitor is made with that visitor in it, as the phoenix is for the lava. Only one promise is held at a time; jars opened while one is pending are ordinary.

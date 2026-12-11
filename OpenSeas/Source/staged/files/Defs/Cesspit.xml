@@ -29359,4 +29359,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- THE BRINE SHARK'S BITE CURES (round 1301, PitWays.SaltBite) -->
+  <HediffDef>
+    <defName>OS_PitSaltBitten</defName>
+    <label>salted by the brine shark</label>
+    <description>Bitten by the brine shark's salt-toothed saw. The wound did not bleed: the salt packed it shut. The salt is in them now, and they cannot drink enough.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.82, 0.8)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <label>thirsty</label>
+        <hungerRateFactorOffset>0.25</hungerRateFactorOffset>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SaltBitten</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_PitSaltBitten</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>salt thirst</label>
+        <description>The brine shark bit me and I didn't bleed, the salt shut it. But it is in me now. My mouth is a salt pan. I drink and drink.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -888,3 +888,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 187: the empty jar (phase 2)
 - One pickle jar in six is empty under an unreadable label; the next layer with a rare visitor is made with it there (CesspitDive.promised, saved).
 - Files: Source/PitKitchen.cs, Source/CesspitDive.cs; Design/Cesspit.md round 1300. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 188: the brine shark's bite salts shut (phase 2)
+- A brine shark's bite tends the victim's bleeding wounds (roughly) with salt and gives a day of salt thirst (OS_PitSaltBitten, hunger +25%, -4 mood). 21 stale duplicate ideas struck in Design/Cesspit.md.
+- Files: Source/PitWays.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1301. Compiles clean. Not tested in the game.
