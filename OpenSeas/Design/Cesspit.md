@@ -396,7 +396,7 @@ What it means for the build:
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
 - ~~Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.~~ Done in round 1279.
-- A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
+- ~~A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.~~ Done in round 1280.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 - ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1280 (11 Dec), the yolk scar
+A hatchling of the egg orchard that grows up into some other creature keeps a mark of it: a yolk scar on its belly (OS_PitYolkScar, a harmless hediff that shows on its health tab), and the grow-up message says so. The pit log remembers every kind of creature seen grown out of a hatchling (PitLog.yolkScarred, saved) and notes it beside that creature: "has grown out of an orchard hatchling: yolk scar". ErrorOnce 81224497. Not tested in the game.
+Files: Source/PitOrchard.cs (Grow), Source/PitLog.cs, Defs/Cesspit.xml (OS_PitYolkScar).
 
 ### Round 1279 (11 Dec), the warden's row
 In the egg orchard, an egg warden that dies leaves the egg trees within ten cells of where it fell unguarded, with a message. Until morning a diver standing under one of them is sure to have its ripe eggs fall to them (three to six, more than a guarded tree gives). By morning (day again, and at least an hour after the warden died) the egg thieves have stripped whatever is left: those trees are bare, there is jelly in the silt under them, and a few egg thieves (up to four) are still nosing among the shells, with a message. Kept in PitMapMemory (wardensDead, unguarded, stripAfter). ErrorOnce 81224496. Not tested in the game.

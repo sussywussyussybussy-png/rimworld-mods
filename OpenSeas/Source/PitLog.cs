@@ -31,6 +31,7 @@ namespace OpenSeas
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
         public Dictionary<string, string> bankNamed = new Dictionary<string, string>();   // creature defName -> the colonist Bank named it after (PitBounty, round 1270)
         public List<string> pitBorn = new List<string>();                            // divers with ten marks, by name (PitHardened, round 1251)
+        public List<string> yolkScarred = new List<string>();                     // creatures seen grown out of an orchard hatchling (PitOrchard, round 1280)
         public int inkRead;                                                        // lines of the ink squids' marks copied (PitInkMarks, round 1272)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
@@ -189,6 +190,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref seen, "osPitLogSeen", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref deepest, "osPitLogDeepest", 0);
             Scribe_Values.Look(ref inkRead, "osPitLogInkRead", 0);
+            Scribe_Collections.Look(ref yolkScarred, "osPitLogYolkScarred", LookMode.Value);
+            if (yolkScarred == null) yolkScarred = new List<string>();
             if (seen == null) seen = new Dictionary<string, int>();
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
@@ -658,6 +661,7 @@ namespace OpenSeas
             if (Array.IndexOf(PitHunt.Scavengers, defName) >= 0) notes.Add("comes to carcasses");
             string who;
             if (log.taken.TryGetValue(defName, out who)) notes.Add("first taken by " + who);
+            if (log.yolkScarred.Contains(defName)) notes.Add("has grown out of an orchard hatchling: yolk scar");
             string label = d == null ? defName : d.label;
             string named;
             if (log.bankNamed.TryGetValue(defName, out named)) { label = named + "'s " + label; notes.Add("named by Bank"); }

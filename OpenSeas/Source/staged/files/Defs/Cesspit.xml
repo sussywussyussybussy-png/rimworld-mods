@@ -29136,4 +29136,15 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </building>
   </ThingDef>
 
+  <!-- THE YOLK SCAR (PitOrchard.Grow, round 1280) -->
+  <HediffDef>
+    <defName>OS_PitYolkScar</defName>
+    <label>yolk scar</label>
+    <description>A round, pale yellow scar on the belly, where the yolk sac was. Whatever this grew up into, it came out of an egg in the orchard below the unbottom, not very long ago.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
 </Defs>

@@ -23,7 +23,7 @@ namespace OpenSeas
         public const string Key = "Orchard", Hatchling = "Fish_Pit_Hatchling", Mother = "Fish_Pit_EggMother";
         public const int GrowAfter = 15000, MostGrown = 4, LayEvery = 2500, MostHatchlings = 20;
         public const float Told = 20f;
-        public const string Tree = "OS_PitFeature_EggTree", Eel = "Fish_Pit_BroodEel";
+        public const string Tree = "OS_PitFeature_EggTree", Eel = "Fish_Pit_BroodEel", YolkScar = "OS_PitYolkScar";
         public const float FallChance = 0.125f, HatchChance = 0.025f, EelSees = 8f;
 
         public static void Tick(Map map)
@@ -136,11 +136,20 @@ namespace OpenSeas
             mem.grown++;
             f.Destroy(DestroyMode.Vanish);
             GenSpawn.Spawn(adult, at, map, Rot4.Random);
+            // THE YOLK SCAR (round 1280): what grew up out of the orchard keeps a mark of it, and the pit log remembers
+            try
+            {
+                HediffDef scar = DefDatabase<HediffDef>.GetNamedSilentFail(YolkScar);
+                if (scar != null && adult.health != null) adult.health.AddHediff(scar);
+                PitLog log = PitLog.Get;
+                if (log != null && !log.yolkScarred.Contains(into)) log.yolkScarred.Add(into);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the yolk scar: " + e, 81224497); }
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int j = 0; j < ours.Count; j++)
                 if (ours[j].Position.InHorDistOf(at, Told))
                 {
-                    Messages.Message("A hatchling in the egg orchard has grown up, all at once, into " + Find.ActiveLanguageWorker.WithIndefiniteArticle(adult.def.label) + ". So that is what they become; or one of the things.",
+                    Messages.Message("A hatchling in the egg orchard has grown up, all at once, into " + Find.ActiveLanguageWorker.WithIndefiniteArticle(adult.def.label) + ". So that is what they become; or one of the things. It still has the yolk scar on its belly.",
                         new LookTargets(adult), MessageTypeDefOf.NeutralEvent, false);
                     break;
                 }
