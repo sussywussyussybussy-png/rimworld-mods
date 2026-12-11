@@ -270,7 +270,7 @@ What it means for the build:
 - ~~Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.~~ Done in round 1220 (antifreeze stew).
 - ~~Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.~~ Done in round 1220.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
-- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
+- ~~A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.~~ Done in round 1237. (Round 1172 gave pit glass its first use: the glass-faced pit helmet.)
 - ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
 - ~~Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.~~ Done in round 1211.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1237 (11 Dec), the pit gear bench
+A heavy bench for the cesspit's beach (OS_PitGearBench: 60 steel, 30 wood, 2 components, Misc, beach only). Its button, "Refit a diver's gear", lists colonists within three cells wearing a piece of pit gear that stands pressure and has not been refitted; picking one takes ten pit glass from the beach map and gives that piece new seals and pit-glass ports: +0.5 pressure (CesspitBody.Rating asks PitRefit.Bonus), once a piece, for good. Refitted pieces are saved by thing id (PitRefit, a game component).
+Files: Source/PitRefit.cs (new), Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (gearbench), Textures/OpenSeas/Cesspit/PitGearBench.png.
 
 ### Round 1236 (11 Dec), the vents' current
 Now and then on the brine vents (one look in 120 while none runs, about twice a day) the vents breathe hard and draw a warm current across the floor toward the hole for half an hour: a message, then every 500 ticks each diver on their feet is tugged a cell toward the hole ("*tug*"), never onto it, unless they wear weighted boots, which hold them. Per layer map, not saved; from PitVents.Tick. (The bone choir's hum was already in, PitChorus, round 1127.)

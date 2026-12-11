@@ -189,6 +189,7 @@ namespace OpenSeas
             }
             catch { }
             foreach (PitGear g in Gear(p)) r += g.pressure;
+            try { r += PitRefit.Bonus(p); } catch { }        // refitted at the pit gear bench (round 1237)
             r += DepthRating(p);
             return r;
         }

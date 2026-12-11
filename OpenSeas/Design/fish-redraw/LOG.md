@@ -600,3 +600,8 @@
 - PitVentCurrent: on the brine vents a current sometimes runs for 1500 ticks, tugging unbooted divers a cell toward the hole every 500 ticks. Weighted boots resist.
 - Layer-events idea struck (hum and reflection already existed). Compiled clean.
 - Files: Source/PitVentCurrent.cs, Source/PitVents.cs, Design/Cesspit.md
+
+## 2026-12-11, round 123: the pit gear bench (phase 2)
+- OS_PitGearBench: beach-only; gizmo refits one worn pit-gear piece of a nearby colonist for 10 pit glass, +0.5 pressure once per piece (PitRefit game component, CesspitBody.Rating).
+- Art drawn (gearbench). XML parsed, compiled clean.
+- Files: Source/PitRefit.cs, Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGearBench.png, Design/Cesspit.md

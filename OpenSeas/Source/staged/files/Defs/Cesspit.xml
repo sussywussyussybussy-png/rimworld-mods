@@ -28042,4 +28042,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- the pit gear bench (round 1237, PitRefit.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGearBench</defName>
+    <label>pit gear bench</label>
+    <description>A heavy bench on the beach, cluttered with seal rings, gaskets, files and a box of pale glass shards sorted by size. Old divers say a suit is only as good as its seals, and that the pit's own glass is the only glass that does not mind going down.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGearBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <Steel>60</Steel>
+      <WoodLog>30</WoodLog>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>2500</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <size>(2,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Misc</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitGearBench" />
+    </comps>
+  </ThingDef>
+
 </Defs>
