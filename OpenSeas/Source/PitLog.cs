@@ -55,6 +55,7 @@ namespace OpenSeas
         public bool duetTold;
         public int duetDay = -1, divaYear = -1;                                    // THE DIVA ON THE BEACH: the day of the first duet, the last year she came up (PitStage, round 1317)
         public List<string> plays = new List<string>();                             // plays on programmes collected (PitStage, round 657)
+        public List<int> chartStudied = new List<int>();                            // round 1384: colonists who have studied a star chart
         public List<string> charted = new List<string>();                         // constellations charted in the drowned observatory (round 670)
         public bool nurseryAsleep;                                                 // every cradle rocked in one dive (PitNursery, round 689)
         public List<string> posted = new List<string>();                            // letters posted to the colony's dead, "dead|writer|deadName|writerName" (PitPost, round 691)
@@ -256,6 +257,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref understudyApplause, "osPitLogUnderstudyApplause", 0);
             Scribe_Values.Look(ref understudyCame, "osPitLogUnderstudyCame", 0);
             Scribe_Collections.Look(ref charted, "osPitLogCharted", LookMode.Value);
+            Scribe_Collections.Look(ref chartStudied, "osPitLogChartStudied", LookMode.Value);
+            if (chartStudied == null) chartStudied = new List<int>();
             if (charted == null) charted = new List<string>();
             Scribe_Values.Look(ref nurseryAsleep, "osPitLogNurseryAsleep", false);
             Scribe_Collections.Look(ref posted, "osPitLogPosted", LookMode.Value);

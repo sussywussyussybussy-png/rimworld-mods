@@ -70,6 +70,7 @@ namespace OpenSeas
             try { Blaze(map, mem, scopes); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the floor blazing: " + e, 81237068); }
             bool blazing = Find.TickManager.TicksGame < mem.blazeUntil;
+            PitLog log = PitLog.Get;
             bool night = PitBiomes.NightNow();
             FishPawn astro = Astronomer(map);
             bool lit = night || astro != null || blazing;
@@ -111,10 +112,15 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                // A STUDIED EYE (round 1384): a colonist who has studied a star chart at home knows how the floor is read,
+                // and finds a constellation in two looks instead of four (no help when it is already quicker).
+                int need = looks;
+                bool studied = log != null && log.chartStudied.Contains(p.thingIDNumber);
+                if (studied && need > StudiedLooks) need = StudiedLooks;
                 int n;
                 mem.gazing.TryGetValue(p.thingIDNumber, out n);
                 mem.gazing[p.thingIDNumber] = ++n;
-                if (n < looks) { MoteMaker.ThrowText(p.DrawPos, map, "*looks down*", 2f); continue; }
+                if (n < need) { MoteMaker.ThrowText(p.DrawPos, map, studied && need < looks ? "*knows where to look*" : "*looks down*", 2f); continue; }
                 mem.gazing.Remove(p.thingIDNumber);
                 mem.charting.Add(p.thingIDNumber);
                 if (dark) { Shadow(p, map); continue; }
@@ -296,7 +302,7 @@ namespace OpenSeas
         // every light it was covering comes on at once, and every other light in the floor with it, brighter than they
         // have ever been: for an hour the whole layer is lit as if by day (PitLight takes Blazing), and a constellation
         // can be charted at a glance, one look, at any hour. Once a dive (blazed, blazeUntil).
-        public const int BlazeTicks = 2500;
+        public const int BlazeTicks = 2500, StudiedLooks = 2;
         static Map blazeMap;
         static int blazeEnds;
 
@@ -562,6 +568,8 @@ namespace OpenSeas
             {
                 CompPitStarChart c = parent.TryGetComp<CompPitStarChart>();
                 if (c != null) c.readers.Add(usedBy.thingIDNumber);
+                PitLog log = PitLog.Get;
+                if (log != null && !log.chartStudied.Contains(usedBy.thingIDNumber)) log.chartStudied.Add(usedBy.thingIDNumber);      // round 1384
                 string name = c != null && !c.constellation.NullOrEmpty() ? c.constellation : "a constellation";
                 if (usedBy.skills != null) usedBy.skills.Learn(SkillDefOf.Intellectual, PitStars.ReadXp, true);
                 PitThoughts.Give(usedBy, "OS_PitThought_ReadStarChart");

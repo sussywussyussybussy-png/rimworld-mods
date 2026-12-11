@@ -1222,3 +1222,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 270: the floor blazes (phase 2)
 - PitStars.Blaze: a fresh Fish_Pit_EclipseShark corpse (Age <= 600) within EclipseRange of a telescope sets mem.blazed/blazeUntil (+2500 ticks, saved); while blazing, charting is lit and takes 1 look; PitLight.Target_Post sets glow 1 and a pale-gold sky through PitStars.Blazing (static, restored from mem after a load). ErrorOnce 81237068.
 - Files: Source/PitStars.cs, Source/PitLight.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 271: a studied eye (phase 2)
+- CompUseEffect_PitStarChart adds the reader to PitLog.chartStudied (saved); PitStars.Tick caps their looks at StudiedLooks (2) with a "*knows where to look*" mote.
+- Files: Source/PitStars.cs, Source/PitLog.cs, Design/Cesspit.md.

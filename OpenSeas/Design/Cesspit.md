@@ -585,7 +585,7 @@ What it means for the build:
 - A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.
 - The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
 - ~~Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.~~ Done in round 1322.
-- A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.
+- ~~A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.~~ Done in round 1384.
 - The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
 - ~~The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.~~ Done in round 674.
 - ~~The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.~~ Done in round 674.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1384 (11 Dec), a studied eye
+
+A colonist who has studied a star chart at home (any constellation) knows how the drowned observatory's floor is read: back at a telescope they chart in two looks instead of four (*knows where to look*). No help when something already makes it quicker (the astronomer, a full moon, the blazing floor). Kept in the Pit Log (chartStudied); charts studied before this update do not count until a chart is studied again.
+
+Files: Source/PitStars.cs, Source/PitLog.cs.
 
 ### Round 1383 (11 Dec), the floor blazes
 
