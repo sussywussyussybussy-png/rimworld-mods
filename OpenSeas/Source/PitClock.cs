@@ -175,6 +175,7 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_TimeStopped");
             MoteMaker.ThrowText(winder.DrawPos, map, "BONG", 5f);
             string left = mem.strikes >= MaxStrikes ? " The spring is wound as tight as it will go now; it will take no more this dive." : "";
+            if (mem.strikes >= MaxStrikes && Follows(map)) left += " Somewhere in the works the grandfather has lifted his old head and is looking at the divers, as if he had been waiting a long time for somebody to do that properly.";
             if (mem.strikes == 1)
                 Find.LetterStack.ReceiveLetter("The clock strikes", "The drowned clockworks have been wound enough, and the clock has struck, once, a sound so deep the divers felt it in their teeth rather than heard it. And while it strikes, time has stopped: every creature on the layer, " + held + " of them, the hunters too, is hanging still in the water where it was, mid-swim, mouths open, and the bubbles are standing still. Only the divers can move.\n\nIt will last about an hour. Wind it again and it will strike again." + left, LetterDefOf.PositiveEvent, new LookTargets(winder));
             else
@@ -182,6 +183,62 @@ namespace OpenSeas
         }
 
         public const string GrandfatherDef = "Fish_Pit_Grandfather";
+
+        // THE GRANDFATHER COMES UP (round 1382). A party that winds the clock all the way, to its third strike in one dive,
+        // while the grandfather is alive on the layer, has done what nobody has done for him in years. He follows them up:
+        // once the dive is over he comes up out of the cesspit and settles in the shallows at the edge of the beach, for
+        // good (PitLog.grandfatherComing, then grandfatherHome; he does not slip away with the surface's day and night,
+        // PitStage.Stays). On every hour, he ticks. Once a game.
+        static bool Follows(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.grandfatherComing || log.grandfatherHome) return false;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == GrandfatherDef) { log.grandfatherComing = true; return true; }
+            }
+            return false;
+        }
+
+        public static void GrandfatherUp()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null) return;
+            if (log.grandfatherHome)
+            {
+                foreach (Pawn x in m.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == GrandfatherDef) { MoteMaker.ThrowText(f.DrawPos, m, GenLocalDate.HourOfDay(m) == 12 ? "*BONG*" : "*tick*", 2.5f); break; }
+                }
+                return;
+            }
+            if (!log.grandfatherComing) return;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd != null && cd.Layer != null) return;         // not while the party is still down there
+            IntVec3 c;
+            if (!CellFinder.TryFindRandomCell(m, delegate(IntVec3 x) { return x.Standable(m) && CesspitFish.IsCrystal(x, m) && x.GetTerrain(m).defName == Cesspit.WaterDef && Shore(x, m); }, out c)
+                && !CellFinder.TryFindRandomCell(m, delegate(IntVec3 x) { return x.Standable(m) && CesspitFish.IsCrystal(x, m); }, out c)) return;
+            FishPawn g = PitMenagerie.Spawn(GrandfatherDef, m, c);
+            if (g == null) return;
+            log.grandfatherComing = false;
+            log.grandfatherHome = true;
+            FleckMaker.WaterSplash(g.DrawPos, m, 3f, 6f);
+            Find.LetterStack.ReceiveLetter("The grandfather came up", "Something very old and very slow has come up out of the cesspit and waded to the edge of the beach: the grandfather, the great turtle of the drowned clockworks, his shell of dark varnished wood seamed in gold like the face of a clock.\n\nThe colony wound his clock all the way, three strikes, the way it was meant to be wound, and he has followed them up to see who did it. He has settled in the shallows where he can see the colony's lights, and he does not seem to mean to go back. On every hour, if you stand near, you can hear him tick.", LetterDefOf.PositiveEvent, new LookTargets(g));
+        }
+
+        static bool Shore(IntVec3 c, Map m)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 n = c + GenAdj.CardinalDirections[i];
+                if (n.InBounds(m) && !CesspitFish.IsCrystal(n, m)) return true;
+            }
+            return false;
+        }
 
         // the grandfather sets a stopped watch going, or gives his own to whoever wound his clock (round 662)
         static void Grandfather(Map map, PitMapMemory mem)

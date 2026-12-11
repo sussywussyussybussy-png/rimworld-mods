@@ -573,7 +573,7 @@ What it means for the build:
 - ~~A pocket watch from the grandfather that stops time once at home.~~ Done in round 661.
 - ~~The pendulum: stand under it at the wrong moment.~~ Done in round 665.
 - ~~A stopped watch taken back down to the clockworks and set going again by the grandfather.~~ Done in round 662.
-- The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.
+- ~~The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.~~ Done in round 1382.
 - ~~Hourglass sand poured on a crop to give it back the hour of growth a blight took.~~ Done in round 1319.
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1382 (11 Dec), the grandfather comes up
+
+A party that winds the drowned clock all the way in one dive, to its third strike, while the grandfather is alive on the layer, has done what nobody has done for him in years: the strike's message says he is watching them. Once the dive is over he comes up out of the cesspit and settles in the shallow crystal water at the beach's edge, for good (a letter). He does not slip away with the surface's day and night, and on every hour he ticks (*tick*; *BONG* at noon). Once a game.
+
+Files: Source/PitClock.cs, Source/PitLog.cs, Source/PitStage.cs (Stays), Source/PitBottles.cs.
 
 ### Round 1381 (11 Dec), the proscenium stays
 

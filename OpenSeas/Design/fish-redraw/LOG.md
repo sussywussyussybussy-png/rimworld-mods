@@ -1213,3 +1213,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 268: the proscenium stays (phase 2, bug fix)
 - CesspitFish.SlipAway removed off-roster pit creatures from the surface, which would have emptied round 267's proscenium. PitStage.Stays exempts Fish_Pit_CurtainJelly on the surface once log.company >= 2.
 - Files: Source/CesspitFish.cs, Source/PitStage.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 269: the grandfather comes up (phase 2)
+- PitClock.Strike: the third strike with the grandfather alive sets PitLog.grandfatherComing; PitClock.GrandfatherUp (hourly from PitBottles) spawns him in shoreline crystal shallows once no dive is active (grandfatherHome, letter), then ticks hourly. PitStage.Stays exempts him from SlipAway. ErrorOnce 81237067.
+- Also checked the other surface spawns for SlipAway: the station cat is the player's (exempt); the theatre's guests are per-dive. Nothing else to fix.
+- Files: Source/PitClock.cs, Source/PitLog.cs, Source/PitStage.cs, Source/PitBottles.cs, Design/Cesspit.md.

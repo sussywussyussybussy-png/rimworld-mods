@@ -633,9 +633,11 @@ namespace OpenSeas
         // the proscenium's curtain jellies on the surface are not part of its day or night: they never slip away (round 1381)
         public static bool Stays(string fish, Map map)
         {
-            if (fish != CurtainDef || !Cesspit.IsSurface(map)) return false;
+            if (!Cesspit.IsSurface(map)) return false;
             PitLog log = PitLog.Get;
-            return log != null && log.company >= 2;
+            if (log == null) return false;
+            if (fish == PitClock.GrandfatherDef) return log.grandfatherHome;      // the grandfather on the beach (round 1382)
+            return fish == CurtainDef && log.company >= 2;
         }
 
         public static void Proscenium()
