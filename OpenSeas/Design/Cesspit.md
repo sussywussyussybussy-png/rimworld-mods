@@ -393,7 +393,7 @@ What it means for the build:
 - ~~Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).~~ Done in round 1255.
 - ~~Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).~~ Done in round 1256.
 - ~~A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.~~ Done: the puffer in round 594 (dishes below excellent may poison), the snowball in round 1257.
-- The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
+- ~~The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.~~ Done in round 1282.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
 - ~~Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.~~ Done in round 1279.
 - ~~A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.~~ Done in round 1280.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1282 (11 Dec), today's catch
+A chalk board for the pit sushi bar (OS_PitCatchBoard, 25 wood, built on the cesspit's beach once the pit bar is unlocked) names any of Bank's dishes made of a rare visitor (PitBiomes.Rares) lying in stock on its map, on its inspect pane: "Today's catch: ...". While it names one, word goes further: the next pit pilgrims come within a day instead of in five to eight, one more of them comes, and their message says what is on the board. ErrorOnce 81224499. Not tested in the game.
+Files: Source/PitCatchBoard.cs (new), Source/PitPilgrims.cs, Source/PitImagine.cs (PitDishes.FishOfDish), Source/PitBar.cs (hidden until unlocked), Defs/Cesspit.xml (OS_PitCatchBoard), CesspitArt.py catchboard, Textures/OpenSeas/Cesspit/PitCatchBoard.png.
 
 ### Round 1281 (11 Dec), cookiecutter marks
 The big creatures of the deep (body size 2.5 or more, on layer 8 and below) are pitted with round scars where cookiecutter sharks have twisted plugs out of them: most come with one to four already (OS_PitCookieBite, a harmless hediff whose severity is the number of marks, up to eight), a hint of what lives down there. On any layer with cookiecutters, now and then one goes for the nearest big creature within twenty cells and, once beside it, takes another plug: one more mark, a small bite, a puff of red, and a message the first time a diver sees it. The marks are drawn over the creature (PitCookieDraw, PitCookieScar.png: pale rings with a healed pit), at places fixed for each creature, along its body for the way it faces. ErrorOnce 81224498. Not tested in the game.

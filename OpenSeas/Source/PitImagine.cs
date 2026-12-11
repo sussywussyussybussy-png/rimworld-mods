@@ -364,6 +364,8 @@ namespace OpenSeas
 
         public static string BillLabel(int tier) { return tier == 1 ? "cook an imagined dish (first)" : tier == 2 ? "cook an imagined dish (second)" : "cook an imagined dish (best)"; }
 
+        public static ThingDef FishOfDish(ThingDef dish) { ThingDef f; return dish != null && fishOf.TryGetValue(dish, out f) ? f : null; }
+
         public static ThingDef DishOf(ThingDef fish, int tier)
         {
             ThingDef d;

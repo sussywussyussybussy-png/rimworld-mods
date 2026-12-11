@@ -29160,4 +29160,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <everCurableByItem>false</everCurableByItem>
   </HediffDef>
 
+  <!-- TODAY'S CATCH (PitCatchBoard.cs, round 1282) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCatchBoard</defName>
+    <label>today's catch board</label>
+    <description>A chalk board on two legs for the cesspit's beach, with "TODAY'S CATCH" painted across the top and the rest left for the chalk. Whatever rare thing came up the hole today goes on it, and people come a long way to read it.</description>
+    <thingClass>OpenSeas.Building_PitCatchBoard</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCatchBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <rotatable>false</rotatable>
+    <designationCategory>Furniture</designationCategory>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>800</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>5</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isInert>true</isInert>
+    </building>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+  </ThingDef>
+
 </Defs>

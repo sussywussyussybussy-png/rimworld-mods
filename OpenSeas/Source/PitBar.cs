@@ -137,7 +137,7 @@ namespace OpenSeas
             try
             {
                 BuildableDef d = __instance.PlacingDef;
-                if (d != null && (d.defName == PitBar.BarDef || d.defName == PitBar.CounterDef || d.defName == "OS_PitHotSpring" || d.defName == PitStage.FootlightDef || d.defName == PitClock.HourglassDef || d.defName == PitClock.MusicBoxDef || d.defName == PitStars.LampDef || d.defName == PitPost.BoxDef || d.defName == PitFair.OrganDef || d.defName == PitLighthouse.HomeLampDef) && !PitBar.Unlocked) __result = false;
+                if (d != null && (d.defName == PitBar.BarDef || d.defName == PitBar.CounterDef || d.defName == "OS_PitHotSpring" || d.defName == PitStage.FootlightDef || d.defName == PitClock.HourglassDef || d.defName == PitClock.MusicBoxDef || d.defName == PitStars.LampDef || d.defName == PitPost.BoxDef || d.defName == PitFair.OrganDef || d.defName == PitLighthouse.HomeLampDef || d.defName == PitCatchBoard.Def) && !PitBar.Unlocked) __result = false;
             }
             catch { }
         }

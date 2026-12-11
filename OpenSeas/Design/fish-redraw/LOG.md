@@ -812,3 +812,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 168: cookiecutter marks (phase 2)
 - Big creatures (size >= 2.5) on layer 8+ often carry 1-4 cookiecutter marks (OS_PitCookieBite); cookiecutters on any layer go for big creatures and add marks. Marks drawn over the creature at runtime (PitCookieDraw MapComponent).
 - Files: Source/PitCookiecutter.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCookieScar.png; Design/Cesspit.md round 1281 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 169: today's catch board (phase 2)
+- OS_PitCatchBoard on the cesspit beach lists rare-visitor dishes in stock; while it lists one, pit pilgrims come within a day, one extra comes, and the message names the dish.
+- Files: Source/PitCatchBoard.cs (new), Source/PitPilgrims.cs, Source/PitImagine.cs, Source/PitBar.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCatchBoard.png; Design/Cesspit.md round 1282 (idea struck). Compiles clean. Not tested in the game.

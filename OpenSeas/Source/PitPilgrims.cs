@@ -43,6 +43,11 @@ namespace OpenSeas
             try
             {
                 if (next < 0) { next = now + Rand.Range(5, 9) * Day; return; }
+                if (next - now > Day)       // TODAY'S CATCH (round 1282): a rare dish on the board brings them sooner
+                {
+                    Building_SushiBar b0 = Bar();
+                    if (b0 != null && PitCatchBoard.Line(b0.Map) != null) next = now + Rand.Range(Day / 4, Day);
+                }
                 if (now < next) return;
                 Building_SushiBar bar = Bar();
                 if (bar == null) return;
@@ -86,7 +91,8 @@ namespace OpenSeas
             IntVec3 edge;
             TraverseParms walk = TraverseParms.For(TraverseMode.PassDoors);
             if (!RCellFinder.TryFindRandomPawnEntryCell(out edge, map, CellFinder.EdgeRoadChance_Neutral) || !map.reachability.CanReach(edge, bar.InteractionCell, PathEndMode.OnCell, walk)) return false;
-            int n = Rand.RangeInclusive(1, 3);
+            string catchLine = PitCatchBoard.Line(map);
+            int n = Rand.RangeInclusive(1, 3) + (catchLine != null ? 1 : 0);
             var party = new List<Pawn>();
             int[] count = new int[3];
             for (int i = 0; i < n; i++)
@@ -109,7 +115,8 @@ namespace OpenSeas
             if (count[Collector] > 0) who.Add(count[Collector] == 1 ? "a collector of strange plates who wants to say they have eaten here" : count[Collector] + " collectors of strange plates who want to say they have eaten here");
             if (count[Seeker] > 0) who.Add(count[Seeker] == 1 ? "someone who has heard that the deepest fish there is comes up this hole" : count[Seeker] + " people who have heard that the deepest fish there is comes up this hole");
             string list = who.Count == 1 ? who[0] : who.Count == 2 ? who[0] + ", and " + who[1] : who[0] + ", " + who[1] + ", and " + who[2];
-            Messages.Message("Pit pilgrims of " + f.Name + " have come to " + bar.Label + " and nowhere else: " + list + ".", new LookTargets(party[0]), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Pit pilgrims of " + f.Name + " have come to " + bar.Label + " and nowhere else: " + list + "."
+                + (catchLine != null ? " They have heard what is on today's board: " + catchLine + "." : ""), new LookTargets(party[0]), MessageTypeDefOf.PositiveEvent, false);
             Tidy();
             return true;
         }
