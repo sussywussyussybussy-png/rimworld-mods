@@ -912,3 +912,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 193: the menu board takes the dishes' light (phase 2)
 - The pit menu board glows in the colour of the most-stocked glowing pit dish on its map (CompGlower.GlowColor), else its own blue-green; inspect says whose light. Board ticks rarely now.
 - Files: Source/PitInk.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1306. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 194: hold still for the penny shark (phase 2)
+- A diver standing still is not seen by a penny shark (PitWishes.Still in PitHunt.Watch; "*holds still*" mote once). 21 stale aquarium / lost property ideas struck.
+- Files: Source/PitWishes.cs, Source/PitHunt.cs; Design/Cesspit.md round 1307. Compiles clean. Not tested in the game.

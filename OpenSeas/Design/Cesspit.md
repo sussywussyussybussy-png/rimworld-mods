@@ -462,49 +462,49 @@ What it means for the build:
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
 - ~~The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.~~ Done in round 621.
 - ~~Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.~~ Done in round 622.
-- A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).
+- ~~A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).~~ Done in round 1307.
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.
-- A diver who stands still while a penny shark rattles past is not seen.
+- ~~A diver who stands still while a penny shark rattles past is not seen.~~ Done in round 1307.
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
-- The curator ray inspects a diver: if it stops at one long enough, the diver is given a label, and is a little famous among the aquarium's fish for the rest of the dive (they follow).
-- A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
+- ~~The curator ray inspects a diver: if it stops at one long enough, the diver is given a label, and is a little famous among the aquarium's fish for the rest of the dive (they follow).~~ Done in round 624.
+- ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
-- A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
+- ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - ~~The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.~~ Done in round 625.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 - A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).
-- A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
+- ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
-- Killing the turnkey crab on the aquarium leaves its key: an iron key that opens one of the dry tanks, and inside, a dry room with something in it that has been waiting a long time.
+- ~~Killing the turnkey crab on the aquarium leaves its key: an iron key that opens one of the dry tanks, and inside, a dry room with something in it that has been waiting a long time.~~ Done in round 627.
 - A wall of labels: three curator's labels by one bar and the bar itself is labelled, and the room is an exhibit.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
-- The last exhibit misses the glass: sometimes stands very still in a doorway at noon, waiting to be fed, and colonists who see it are unsettled; a sushi bar diner who sees them, though, tips.
+- ~~The last exhibit misses the glass: sometimes stands very still in a doorway at noon, waiting to be fed, and colonists who see it are unsettled; a sushi bar diner who sees them, though, tips.~~ Done in round 628.
 - The painted town on the back wall: a later door that opens on to the painted town itself, a small dry layer of its own, painted streets and one painted shop.
 - A wall of labels: three curator's labels by one bar and the bar itself is labelled.
-- Feeding the last exhibit at noon: a colonist who brings them a meal in the doorway breaks the habit for good, and both get a good thought; the exhibit then cooks at noon instead.
+- ~~Feeding the last exhibit at noon: a colonist who brings them a meal in the doorway breaks the habit for good, and both get a good thought; the exhibit then cooks at noon instead.~~ Done in round 629.
 - The painted town behind a later painted door, as a small dry layer of its own.
 - The curator ray seeing the last exhibit on a dive: it knows them, and they get their old label back.
-- The noon meal the exhibit cooks is an "exhibit's lunch": eaten by someone at a door at noon, a small good thought.
+- ~~The noon meal the exhibit cooks is an "exhibit's lunch": eaten by someone at a door at noon, a small good thought.~~ Done in round 629.
 - The painted town behind a later painted door, as a small dry layer of its own.
 - The curator ray seeing the last exhibit on a dive: it knows them, and the aquarium's fish all come to the glass.
-- Ring the bell on the counter: the clerk crab comes, and a diver can report something the colony has lost (a colonist who left, an animal that ran off) and get a claim ticket; some dives later it is on the shelf.
-- The night porter takes unclaimed things: anything left on the floor of the lost property office at night is gone in the morning, and a diver who falls asleep there wakes up tagged.
+- ~~Ring the bell on the counter: the clerk crab comes, and a diver can report something the colony has lost (a colonist who left, an animal that ran off) and get a claim ticket; some dives later it is on the shelf.~~ Done in round 631.
+- ~~The night porter takes unclaimed things: anything left on the floor of the lost property office at night is gone in the morning, and a diver who falls asleep there wakes up tagged.~~ Done in round 632.
 - A lost thing given to its owner's grieving friend, if the owner has died: they keep it, and the grief is softer.
-- The night porter takes unclaimed things: anything left on the lost property office's floor at night is gone by morning, and a diver who falls asleep there wakes up tagged.
-- A dead colonist's lost thing set on their grave: their friends who visit the grave are comforted.
-- A ticket for "something not lost yet" that the colony later does lose (a colonist dies): claimed afterwards, it gives their lost thing at once, as if the shelves had known.
-- A tagged diver on the surface: the label on their ankle reads, for anybody who looks, "found on the floor after closing", and the curator ray, on the aquarium, takes them for one of its own.
-- A dead colonist's lost thing set on their grave: friends who visit the grave are comforted.
-- The unclaimed whale: a diver who stays by it for a while claims it with a ticket, and it follows the party to the hole and is gone; the colony's fishers find it at sea afterwards.
-- A tagged diver (woke up tagged) taken for an exhibit by the curator ray on the aquarium: labelled at once.
-- The unclaimed whale claimed with a ticket: it follows the party to the hole and is gone, and the colony's fishers find it at sea afterwards, friendly.
+- ~~The night porter takes unclaimed things: anything left on the lost property office's floor at night is gone by morning, and a diver who falls asleep there wakes up tagged.~~ Done in round 632.
+- ~~A dead colonist's lost thing set on their grave: their friends who visit the grave are comforted.~~ Done in round 633.
+- ~~A ticket for "something not lost yet" that the colony later does lose (a colonist dies): claimed afterwards, it gives their lost thing at once, as if the shelves had known.~~ Done in round 631.
+- ~~A tagged diver on the surface: the label on their ankle reads, for anybody who looks, "found on the floor after closing", and the curator ray, on the aquarium, takes them for one of its own.~~ Done in round 634.
+- ~~A dead colonist's lost thing set on their grave: friends who visit the grave are comforted.~~ Done in round 633.
+- ~~The unclaimed whale: a diver who stays by it for a while claims it with a ticket, and it follows the party to the hole and is gone; the colony's fishers find it at sea afterwards.~~ Done in round 636.
+- ~~A tagged diver (woke up tagged) taken for an exhibit by the curator ray on the aquarium: labelled at once.~~ Done in round 634.
+- ~~The unclaimed whale claimed with a ticket: it follows the party to the hole and is gone, and the colony's fishers find it at sea afterwards, friendly.~~ Done in round 636.
 - Lost things on graves draw the colony's dead-relatives: once a year, on the day of the dive, the grave has fresh flowers nobody put there.
-- The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.
+- ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.~~ Done in round 636.
 - A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).
-- The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).
+- ~~The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).~~ Done in round 635.
 - A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.
-- The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.
+- ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.~~ Done in round 636.
 - A lost umbrella from the shelves, worn as a hat, keeps the rain off.
 - Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.
 - Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1307 (11 Dec), hold still for the penny shark
+The penny shark hunts by the jingle of pockets as much as by sight, and every diver on the wishing floor has pockets full of it. A diver who is standing still (not walking, not downed) is not seen by a penny shark at all (PitWishes.Still, a sight factor of 0 in PitHunt.Watch); walking, they are seen as before. The first time in a dive that one holds still within earshot of a shark, "*holds still*" floats up. So when the rattling comes nearer, stop. Also struck 21 stale ideas of the upturned aquarium and the lost property office, built in rounds 624 to 636.
+Files: Source/PitWishes.cs, Source/PitHunt.cs.
 
 ### Round 1306 (11 Dec), the menu board takes the dishes' light
 The pit menu board (round 1239) now ticks (rarely) and looks at the glowing pit dishes lying on its map: its ink lights up in the colour of whichever creature's light is most in stock (counted by stack; PitGlow.LightOf), so a counter stocked with firefly squid turns the board blue and a run of ember dishes turns it orange. With none, it goes back to its own blue-green. The inspect pane adds whose light it has taken. The light-eater's dish is not counted (it has no light to give).

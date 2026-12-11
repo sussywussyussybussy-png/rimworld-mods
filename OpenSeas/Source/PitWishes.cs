@@ -115,6 +115,24 @@ namespace OpenSeas
             return Compass[((int)UnityEngine.Mathf.Round(a / 45f)) % 8];
         }
 
+        // HOLD STILL (round 1307): the penny shark hunts by the sound of coins as much as by sight, and every diver's
+        // pockets are full of the floor. A diver who is standing still (not walking) makes no jingle, and it does not
+        // find them: they are not seen by it at all. The first time in a dive, "*holds still*" floats up over them.
+        static readonly HashSet<int> stillTold = new HashSet<int>();      // divers shown the mote (not saved)
+
+        public static float Still(Pawn d, Pawn f, Map map)
+        {
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != Shark || d == null || d.pather == null) return 1f;
+            if (d.pather.Moving || d.Downed) return 1f;
+            if (!stillTold.Contains(d.thingIDNumber) && d.Spawned && d.Position.InHorDistOf(f.Position, Hear))
+            {
+                stillTold.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(d.DrawPos, map, "*holds still*", new UnityEngine.Color(0.55f, 0.8f, 0.68f), 3f);
+            }
+            return 0f;
+        }
+
         static void Rattle(Map map, IReadOnlyList<Pawn> ours)
         {
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
