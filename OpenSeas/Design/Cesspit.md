@@ -4551,6 +4551,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1400 (11 Dec), fans forget other games
+
+Bug fix for round 1377. The star's fans were kept in a static list, which outlives a loaded game: load another save within half a game-day and the old game's fans (pawns of a world no longer running) could still be walked about and given jobs. The list now belongs to one game and is cleared as soon as another is loaded. Checked the other static state added lately (the blazing floor's map, old jumbo, the garibaldi and the light-eater): each already resets with its map.
+
+Files: Source/PitStage.cs.
+
 ### Round 1399 (11 Dec), staying with the company
 
 A colonist who has given the drowned theatre's house three encores (over any dives) is asked, once, by the whole company on the stage, ghosts and all, to stay for good. It is the player's choice. Stay: they leave the colony for ever (their pack dropped on the stage), everyone at home is proud of them ("one of ours joined the drowned company", +3 for six days), and from then on, whenever the company comes up to the beach (half a season, the gala), they are in the leading part and wave to the colony. Not yet: the company bows and never asks again. Only one colonist can ever join.

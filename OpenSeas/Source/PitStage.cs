@@ -512,6 +512,7 @@ namespace OpenSeas
             if (c != null) c.signer = star.LabelShort;
             if (diner == null || diner.inventory == null || !diner.inventory.innerContainer.TryAdd(napkin)) GenPlace.TryPlaceThing(napkin, bar.Position, bar.Map, ThingPlaceMode.Near);
             if (diner != null && diner.IsColonist) PitThoughts.Give(diner, "OS_PitThought_SignedNapkin");
+            FansFor();
             if (diner != null && !diner.IsColonist && diner.Spawned && diner.Map == star.Map && !diner.HostileTo(Faction.OfPlayer))
                 fans.Add(new Fan { fan = diner, star = star, until = Find.TickManager.TicksGame + FanTicks });
         }
@@ -525,9 +526,18 @@ namespace OpenSeas
         public const string SeenOffThought = "OS_PitThought_SeenOff";
         class Fan { public Pawn fan, star; public int until; public bool waved; }
         static readonly List<Fan> fans = new List<Fan>();
+        static Game fansGame;       // round 1400: the fans belong to one game; loading another forgets them
+
+        static void FansFor()
+        {
+            if (fansGame == Current.Game) return;
+            fans.Clear();
+            fansGame = Current.Game;
+        }
 
         public static void Fans()
         {
+            FansFor();
             if (fans.Count == 0) return;
             int now = Find.TickManager.TicksGame;
             for (int i = fans.Count - 1; i >= 0; i--)

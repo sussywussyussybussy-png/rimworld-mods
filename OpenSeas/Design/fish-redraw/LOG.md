@@ -1286,3 +1286,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 286: staying with the company (phase 2)
 - PitStage.Encore -> Asked: PitLog.encoreTally (saved); at the 3rd encore a Dialog_NodeTree; Join drops inventory, SetFaction(null), DeSpawn, PassToWorld KeepForever, PitLog.joinedCompany (saved reference), OS_PitThought_JoinedCompany (+3) for all colonists; PitStage.Company's letter names them. ErrorOnce 81237080.
 - Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 287: fans forget other games (phase 2, bug fix)
+- PitStage.fans (static) could carry pawns from a previous game into a newly loaded one. Added fansGame + FansFor() (clears when Current.Game changes), called from Napkin and Fans. Audited other static Map/Pawn fields in Pit*/Cesspit*: they reset per map.
+- Files: Source/PitStage.cs, Design/Cesspit.md.
