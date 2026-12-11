@@ -347,7 +347,7 @@ What it means for the build:
 - ~~Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.~~ Done in round 1205 for every small non-hunter on any layer (the lamp gives the light).
 - ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
-- The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
+- ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1233 (11 Dec), the pit log on a shelf
+A fair copy of the pit log in sealskin on a little driftwood shelf for the cesspit's beach (OS_PitLogShelf: 30 wood and 10 leather, Furniture, beach only). Anyone within five cells of it, colonist or diner, leafs through it (OS_PitLogRead, a day), the more pleased the fuller the log: under a quarter of the creatures +1, under half +2, under three quarters +3, more +5. Looked over every 2500 ticks; its inspect line says how many are written in.
+Files: Source/PitLogShelf.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (logshelf), Textures/OpenSeas/Cesspit/PitLogShelf.png.
 
 ### Round 1232 (11 Dec), tasting the layers
 Whoever eats a general pit dish gets a thought naming the layers its creatures came from ("Tasted the twilight shelf and the brine vents"), from the dish's ingredients where the game kept them, else the one creature it was mostly made of. One layer +2, two +3, three or more +5, for a day; a new one replaces the last (OS_PitLayerTaste, thought class Thought_PitLayers, which carries the words and is saved). From PitFeast.Ate.

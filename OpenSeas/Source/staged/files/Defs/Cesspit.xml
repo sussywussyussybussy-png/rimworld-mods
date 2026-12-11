@@ -27938,4 +27938,71 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- the pit log on a shelf (round 1233, PitLogShelf.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLogShelf</defName>
+    <label>pit log shelf</label>
+    <description>A little driftwood shelf with a fair copy of the pit log on it, bound in sealskin, fat with pages, every creature of the cesspit that anyone has seen drawn and named in it. People pick it up meaning to look at one page and put it down an hour later.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLogShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Leather_Plain>10</Leather_Plain>
+    </costList>
+    <statBases>
+      <WorkToBuild>1200</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitLogShelf" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitLogRead</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>leafed through the pit log</label>
+        <description>A book of the cesspit's creatures, mostly empty pages still. The few that are in it are very strange.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>read in the pit log</label>
+        <description>A book of the cesspit's creatures, a good few of them drawn and named. I kept turning back to look at one again.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>lost in the pit log</label>
+        <description>A fat book of the cesspit's creatures, layer under layer of them. I meant to look at one page.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>read the whole pit in a book</label>
+        <description>Nearly every creature of the cesspit, drawn and named, from the shallows to below the unbottom. I have been all the way down without getting wet.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

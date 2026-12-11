@@ -579,3 +579,8 @@
 - Eating a general pit dish gives OS_PitLayerTaste, labelled with the layers its creatures came from (+2/+3/+5 by count). Thought_PitLayers keeps the words.
 - Hooked in PitFeast.Ate. XML parsed, compiled clean. No art.
 - Files: Source/PitLayerTaste.cs, Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 119: the pit log on a shelf (phase 2)
+- OS_PitLogShelf: beach-only shelf with the pit log; pawns within 5 cells get OS_PitLogRead (+1/+2/+3/+5 by share of creatures seen).
+- Art drawn (logshelf). XML parsed, compiled clean.
+- Files: Source/PitLogShelf.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLogShelf.png, Design/Cesspit.md
