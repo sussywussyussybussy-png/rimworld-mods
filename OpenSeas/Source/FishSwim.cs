@@ -267,6 +267,8 @@ namespace OpenSeas
             try { PitLog l = PitLog.Get; if (l != null) l.Killed(this, dinfo); }           // TAKEN BY, THE CALF'S MOTHER (PitLog.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log on a kill: " + e, 81223984); }
             base.Kill(dinfo, exactCulprit);
+            try { PitTun.Died(this); }                              // the dust bear waits it out (PitTun.cs, round 1149)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dust bear drying: " + e, 81224403); }
         }
 
         // Butchered, it is the fish it was: so many of them, of the quality of its rarity and its kill.

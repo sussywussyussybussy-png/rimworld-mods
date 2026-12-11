@@ -207,3 +207,8 @@
 - With a kraken on the layer, the garden's great tentacles stir and can grab a diver passing beside one (small crush,
   3 s hold). Compiled clean.
 - Files: Source/PitKrakenArms.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1148; idea struck).
+
+## 2026-12-11, round 35: the dust bear waits it out (phase 2)
+- A dust bear killed for the first time on a layer comes back to life an hour later unless butchered. Compiled clean.
+- Files: Source/PitTun.cs (new), Source/FishSwim.cs (Kill hook), Source/PitHunt.cs (hook), Design/Cesspit.md
+  (round 1149; idea struck).

@@ -344,7 +344,7 @@ What it means for the build:
 - The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.
 - Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
 - Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
-- The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.
+- ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1149 (11 Dec), the dust bear waits it out
+- The first time a dust bear of the hollow moon dies on a layer it has only dried up into a barrel ("dries up" over it). If its body is still lying there an hour later, not butchered, it drinks the water, uncurls and ambles off, with a message. The second time it is dead
+- So butcher it soon, or come back for it: an hour is all it needs (the idea said a day, but a layer seldom lasts that long)
+- PitTun.cs (Died from FishPawn.Kill, Tick from PitHunt); kept per game session, not saved; ErrorOnce 81224403, 81224404
 
 ### Round 1148 (11 Dec), the kraken's arms
 - The great tentacles of the kraken's garden lie still until the kraken is on the layer; then those within twenty cells of it stir (silt rising off them now and then), and the first time each visit a message says the garden has begun to move, like the fingers of a waking hand
