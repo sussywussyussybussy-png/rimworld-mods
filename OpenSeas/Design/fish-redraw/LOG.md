@@ -1405,3 +1405,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 309: the peanut-seller's tray (phase 2)
 - Design round 1422. An empty menagerie cage may hold the peanut-seller's tray (25%, once a game). Hourly, a colonist carrying it has the peanut crabs in their pack reset to fresh. Struck three already-built menagerie ideas in Cesspit.md.
 - Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitPeanutTray), Source/AudioGen/cloud/CesspitArt.py (peanuttray), Textures/OpenSeas/Cesspit/PitPeanutTray.png. Compiled clean; ErrorOnce 81237103-104 used (next free 81237105).
+
+## 2026-12-11, round 310: the mermaid, again (phase 2)
+- Design round 1423. Once ever, a diver carrying the mermaid's scale by a menagerie cage at night meets her again: she takes the scale back and leaves her comb (Beauty 30). +5 thought and a letter.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitMermaidComb, OS_PitThought_MermaidBack), Source/AudioGen/cloud/CesspitArt.py (mermaidcomb), Textures/OpenSeas/Cesspit/PitMermaidComb.png. Compiled clean; ErrorOnce 81237105 used (next free 81237106).

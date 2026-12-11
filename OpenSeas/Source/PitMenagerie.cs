@@ -52,6 +52,9 @@
 //    (PitLog.jumboPatDives) is his favourite for good (PitLog.jumboFriend), with a letter: from then, whenever he comes
 //    back and they are on the layer, he heaves himself up and plods after them wherever they go (a Goto beside them,
 //    re-aimed each look), unless he has gone home to his cage.
+//  - THE MERMAID SEEN AGAIN (round 1423, Return). Once ever (PitLog.mermaidBack), at night, a diver carrying her
+//    scale within Reach of any cage meets her there: she takes the scale back (it is gone), and leaves her comb in its
+//    place (OS_PitMermaidComb, a beautiful thing to keep). "gave the mermaid back her scale" (+5), and a letter.
 //  - THE PEANUT TRAY (round 1422, Tray, Trays). An empty cage, opened, may have the peanut-seller's tray in the straw
 //    instead (TrayOdds, once a game: PitLog.trayFound; OS_PitPeanutTray). Hourly (from PitBottles), any colonist,
 //    at home, in a caravan or below, who carries the tray keeps the peanut crabs in their pack fresh: their rot goes
@@ -113,6 +116,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a bars eel: " + e, 81224104); }
                 try { ShutIn(map, mem, cages); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the escapologist's joke: " + e, 81237076); }
+                try { Return(map, cages); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the mermaid seen again: " + e, 81237105); }
             }
             try { Jumbo(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81237001); }
@@ -744,6 +749,38 @@ namespace OpenSeas
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(cage.DrawPos, map, "*...*", 5f);
             Find.LetterStack.ReceiveLetter("The mermaid (genuine)", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says THE MERMAID (GENUINE), expecting what every other board has been, a lie: a dugong, a stitched-up fish, nothing.\n\nShe was there. She was sitting in the straw at the back with her tail curled round her, and she looked at " + p.LabelShort + " for a long time, and said nothing at all. Then she came out, past " + p.LabelShort + ", close enough to touch, and was gone into the dark, and the cage was empty.\n\nIn the straw where she'd been sitting there was a single scale, as big as a hand, green and silver and every colour.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public const string CombDef = "OS_PitMermaidComb";
+
+        // the mermaid seen again: her scale brought back to the menagerie at night (round 1423)
+        static void Return(Map map, List<Thing> cages)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.mermaidBack) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing scale = null;
+                if (p.inventory != null)
+                {
+                    ThingOwner<Thing> inv = p.inventory.innerContainer;
+                    for (int i = 0; i < inv.Count; i++) if (inv[i].def.defName == ScaleDef) { scale = inv[i]; break; }
+                }
+                if (scale == null && p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def.defName == ScaleDef) scale = p.carryTracker.CarriedThing;
+                if (scale == null) continue;
+                Thing cage = null;
+                for (int i = 0; i < cages.Count; i++) if (cages[i].Position.InHorDistOf(p.Position, Reach)) { cage = cages[i]; break; }
+                if (cage == null) continue;
+                log.mermaidBack = true;
+                if (scale.stackCount > 1) scale.SplitOff(1).Destroy(DestroyMode.Vanish); else scale.Destroy(DestroyMode.Vanish);
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CombDef);
+                if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(cage.DrawPos, map, "*...*", 5f);
+                PitThoughts.Give(p, "OS_PitThought_MermaidBack");
+                Find.LetterStack.ReceiveLetter("The mermaid, again", p.LabelShort + " brought her scale back down to the drowned menagerie, and at night, by the cages, she was there again: sitting on the roof of a wagon with her tail hanging down over the painted board, as if she had been waiting.\n\nShe held out her hand, and " + p.LabelShort + " gave her the scale, and she turned it over and looked at it a long time, and put it back where it had come from, on her tail, where there was a gap. She still said nothing.\n\nThen she took the comb out of her hair and put it in " + p.LabelShort + "'s hand, and slid off the wagon into the dark, and that was the last of her.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
         }
 
         public const int AllCages = 12, ParadeSize = 8;

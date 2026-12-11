@@ -31101,4 +31101,43 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- THE MERMAID SEEN AGAIN (round 1423, PitMenagerie.Return): her comb, left for her scale -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMermaidComb</defName>
+    <label>mermaid's comb</label>
+    <description>A comb of pink shell, fanned like a scallop, with a pearl set in its back and a little green weed still caught in its long teeth. The mermaid of the drowned menagerie took it out of her hair and gave it in exchange for her scale.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMermaidComb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>30</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MermaidBack</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave the mermaid back her scale</label>
+        <description>She was waiting for it, on the wagon by the cages. She put it back where it came from, and gave me her comb. She never said a word. She didn't need to.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

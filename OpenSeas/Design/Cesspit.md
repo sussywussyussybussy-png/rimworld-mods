@@ -709,7 +709,7 @@ What it means for the build:
 - Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
 - ~~A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.~~ Done in round 1422.
 - ~~The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.~~ Done in round 719.
-- The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.
+- ~~The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.~~ Done in round 1423.
 - The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
 - A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).
 - The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1423 (11 Dec), the mermaid, again
+Once ever (PitLog.mermaidBack), at night, a diver carrying the mermaid's scale within reach of any menagerie cage meets her: she is sitting on a wagon roof, waiting. She takes the scale back (it is gone, and so is its dreaming) and gives her comb instead (OS_PitMermaidComb: pink shell, a pearl, weed in the teeth; Beauty 30, worth 400). "gave the mermaid back her scale" (+5, three days), and a letter. New art: PitMermaidComb.
+Files: Source/PitMenagerie.cs (Return), Source/PitLog.cs (mermaidBack), Source/staged/files/Defs/Cesspit.xml (OS_PitMermaidComb, OS_PitThought_MermaidBack), Source/AudioGen/cloud/CesspitArt.py (mermaidcomb), Textures/OpenSeas/Cesspit/PitMermaidComb.png.
 
 ### Round 1422 (11 Dec), the peanut-seller's tray
 An empty menagerie cage that has not given up the feeding bucket may have the peanut-seller's tray in the straw instead (1 in 4, once a game: PitLog.trayFound): a wooden neck tray striped red and white, PEANUTS, three paper twists still in it. Every hour, any colonist carrying it (at home, in a caravan or below) has the peanut crabs in their pack set back to fresh. A message the first time it does (PitLog.trayTold). Also struck three menagerie ideas that were already built (jumbo's broom, peanuts thrown to jumbo, the last parade). New art: PitPeanutTray.
