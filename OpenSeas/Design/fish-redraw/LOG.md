@@ -397,3 +397,7 @@
 ## 2026-12-11, round 75: diver's flares (phase 2)
 - New item OS_PitFlare (recipe at the machining table, 3 per bill) and "Light a flare" button for a diver carrying one on a layer: red light for an hour, small hunters startled off and kept off
 - Files: Source/PitFlares.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitflare), Textures/OpenSeas/Cesspit/PitFlare.png, Design/Cesspit.md
+
+## 2026-12-11, round 76: carved where it lies (phase 2)
+- PitCarve: "Cut meat from it" button on big pit creature corpses on a layer; 4 cuts of a quarter each, the last is the full butcher and removes the carcass; new JobDef OS_PitCarve, thought OS_PitThought_Carved
+- Files: Source/PitCarve.cs (new), Source/Cesspit.cs (patch call), Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md

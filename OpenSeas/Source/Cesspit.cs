@@ -325,6 +325,7 @@ namespace OpenSeas
                 CesspitDiving.Patch(h, notes);
                 PitBarPatches.Patch(h, notes);
                 PitImagine.Patch(h, notes);     // Bank and Imagine (PitImagine.cs)
+                PitCarve.Patch(h, notes);       // carving a big carcass where it lies (PitCarve.cs, round 1190)
                 PitDishes.Patch(h, notes); PitLog.Patch(h, notes);
                 PitGlow.Patch(h, notes);        // the light-eater's eyes (PitGlow.cs, round 616)
                 notes.Add("the cesspit: on");

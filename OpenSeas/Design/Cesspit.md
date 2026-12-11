@@ -299,7 +299,7 @@ What it means for the build:
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
 - ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
-- A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
+- ~~A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.~~ Done in round 1190.
 - ~~A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.~~ Shells done in round 1188.
 - A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
@@ -4547,6 +4547,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1190 (11 Dec), carved where it lies
+A big creature killed on a layer (a FishPawn of body size 2.5 or more) has a button on its corpse, "Cut meat from
+it": the nearest colonist who can reach it carves a quarter of its fish away where it lies (OS_PitCarve, ten
+seconds, butchering effect), of its grade and look. The fourth cut takes the rest as a butcher would (with whatever
+it swallowed and its keepsakes, less the fish already taken), gives "carved a giant where it lay" (+3) and the
+carcass is gone. Cuts are kept per corpse, not saved. Patch on Corpse's buttons (PitCarve.Patch, from Cesspit.cs).
+Files: Source/PitCarve.cs (new, ErrorOnce 81224432-81224433), Source/Cesspit.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1189 (11 Dec), diver's flares
 A diver's flare (OS_PitFlare, art PitFlare from CesspitArt.pitflare: a red tube with a black striker cap), three

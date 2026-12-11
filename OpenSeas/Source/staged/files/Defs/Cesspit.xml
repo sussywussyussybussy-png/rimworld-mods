@@ -26397,4 +26397,25 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- carving a big carcass where it lies (round 1190, PitCarve.cs) -->
+  <JobDef>
+    <defName>OS_PitCarve</defName>
+    <driverClass>OpenSeas.JobDriver_PitCarve</driverClass>
+    <reportString>carving TargetA where it lies.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Carved</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>carved a giant where it lay</label>
+        <description>I cut it up on the sea floor, a piece at a time, with the dark all round and the little things coming in to see. It took everything I had. There is nothing left of it now but the bones.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
