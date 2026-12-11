@@ -176,6 +176,23 @@ namespace OpenSeas
         }
 
         public const string BroomDef = "OS_PitJumboBroom";
+
+        // THE BROOM GOES HOME (round 1374): old jumbo's broom, carried down and swept round on the drowned menagerie's
+        // own floor, turns up what the sawdust has hidden there for years: a handful of dropped peanuts (peanut crabs,
+        // curled up asleep in it) and a lost fair ticket from the fairground next door. Once a dive (sweptMenagerie).
+        public static string SweptHome(Pawn p, Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return "";
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null || mem.sweptMenagerie) return "";
+            mem.sweptMenagerie = true;
+            ThingDef nut = DefDatabase<ThingDef>.GetNamedSilentFail(PeanutDef), ticket = DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.TicketDef);
+            int n = Rand.RangeInclusive(3, 6);
+            if (nut != null) { Thing t = ThingMaker.MakeThing(nut); t.stackCount = Math.Min(n, nut.stackLimit); GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near); }
+            if (ticket != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(ticket), p.PositionHeld, map, ThingPlaceMode.Near);
+            return p.LabelShort + " has swept round the drowned menagerie's own floor with old jumbo's whisker broom, the floor it was made for, and the sawdust has given up what it has been hiding for years: " + (nut != null ? n + " peanut crabs, curled up asleep in it, " : "") + (ticket != null ? "and a fair ticket, dropped by somebody on their way from the fairground next door, still good." : "and nothing else.");
+        }
         public const float Cowed = 8f, PatReach = 2f, SweepRadius = 9f;
         public const int CowedTicks = 400, PatLooks = 3;
         static FishPawn jumbo;
@@ -537,6 +554,10 @@ namespace OpenSeas
                 }
                 for (int i = 0; i < filth.Count; i++) filth[i].Destroy(DestroyMode.Vanish);
                 MoteMaker.ThrowText(usedBy.DrawPos, map, "*swish, swish*", 3f);
+                string home = "";
+                try { home = PitMenagerie.SweptHome(usedBy, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the broom on the menagerie floor: " + e, 81224566); }
+                if (home.Length > 0) { Messages.Message(home, new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false); return; }
                 Messages.Message(usedBy.LabelShort + " has swept round with old jumbo's whisker broom, and " + (filth.Count == 0 ? "there was nothing to sweep, but it swept anyway, and something nobody could see went out of the door in a little cloud." : "it's all gone, " + filth.Count + " lots of it, and some sawdust nobody could see besides, out of the door in a little cloud."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo's broom: " + e, 81224103); }
