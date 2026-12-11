@@ -350,7 +350,7 @@ What it means for the build:
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
-- Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
+- ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1139 (11 Dec), the pulse fleas leap on the beat
+- On the beating heart, on the very tick the floor swells (the first pulse PitStir draws, every 150 ticks), every pulse flea that is not fleeing leaps at once, one or two cells, with a puff where it lands, and then sits quite still until the next beat
+- Fleeing ones (Alarm) are left to run, beat or no beat
+- PitPulse.cs, from PitHunt.MapComponentTick at now % 150 == 13; ErrorOnce 81224395
 
 ### Round 1138 (11 Dec), fishing the crystal water
 - Fishing from the cesspit's beach used to land ordinary sea fish (crystal water is the game's shallow ocean made over). Now the game's fishing on the cesspit's own map lands what swims there at that hour: the shallows' five by day, with the night risers from layer 1 after dark

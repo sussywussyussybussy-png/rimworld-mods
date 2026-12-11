@@ -57,6 +57,11 @@ namespace OpenSeas
         public override void MapComponentTick()
         {
             int now = Find.TickManager.TicksGame;
+            if (now % PitPulse.Beat == PitPulse.Phase && IsPit())
+            {
+                try { PitPulse.OnBeat(map); }        // the pulse fleas leap on the beat (PitPulse.cs, round 1139)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the pulse fleas: " + e, 81224395); }
+            }
             if (now % 250 != 137) return;
             if (!IsPit()) return;
             try { Dusk(); }

@@ -155,3 +155,9 @@
   not ordinary sea fish. Compiled clean.
 - Files: Source/PitShoreFishing.cs (new), Source/FisherEye.cs (call in Catches_Post, header note), Design/Cesspit.md
   (round 1138; idea struck).
+
+## 2026-12-11, round 25: the pulse fleas leap on the beat (phase 2)
+- On the beating heart every pulse flea leaps together on each heartbeat (in step with the drawn pulse) and sits
+  still between beats. Compiled clean.
+- Files: Source/PitPulse.cs (new), Source/PitHunt.cs (beat hook in MapComponentTick), Design/Cesspit.md (round 1139;
+  idea struck).
