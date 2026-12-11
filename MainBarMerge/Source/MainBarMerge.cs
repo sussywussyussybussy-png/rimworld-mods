@@ -34,7 +34,9 @@ namespace MainBarMerge
             catch (Exception e) { Log.Warning("[Main Bar Merge] could not merge buttons: " + e); }
         }
 
-        static void Run()
+        // Some mods add their button only when a game starts (Character Editor), after the merge at startup: the merge
+        // runs again then (MergeOnLoad). A button already in its group is left where it is.
+        public static void Run()
         {
             Type barT = AccessTools.TypeByName("UIRethemed.MainBar.MainBar");
             Type nodeT = AccessTools.TypeByName("UIRethemed.MainBar.ButtonNode");
@@ -70,15 +72,24 @@ namespace MainBarMerge
                 IList into = (IList)childrenF.GetValue(grp);
 
                 var keys = new List<string>(rule.buttons);
+                var all = new List<MainButtonDef>(DefDatabase<MainButtonDef>.AllDefs);
+                FieldInfo inOrder = AccessTools.Field(typeof(MainButtonsRoot), "allButtonsInOrder");
+                IEnumerable shown = Current.ProgramState == ProgramState.Playing && Find.MainButtonsRoot != null && inOrder != null ? inOrder.GetValue(Find.MainButtonsRoot) as IEnumerable : null;
+                if (shown != null)
+                    foreach (object o in shown)
+                    {
+                        MainButtonDef b = o as MainButtonDef;
+                        if (b != null && !all.Contains(b)) all.Add(b);
+                    }
                 foreach (string label in rule.buttonLabels)
-                    foreach (MainButtonDef b in DefDatabase<MainButtonDef>.AllDefs)
+                    foreach (MainButtonDef b in all)
                         if (b.label != null && string.Equals(b.label.Trim(), label.Trim(), StringComparison.OrdinalIgnoreCase) && !keys.Contains(b.defName))
                             keys.Add(b.defName);
 
                 foreach (string key in keys)
                 {
                     IList from; object node = FindNode(nodes, key, out from);
-                    if (node == null) { report.Add(key + ": not on the bar"); continue; }
+                    if (node == null) { if (!rule.buttons.Contains(key) || DefDatabase<MainButtonDef>.GetNamedSilentFail(key) != null) report.Add(key + ": not on the bar"); continue; }
                     if (from == into) continue;
                     from.Remove(node);
                     into.Add(node);
@@ -128,6 +139,18 @@ namespace MainBarMerge
             }
             parent = null;
             return null;
+        }
+    }
+
+    // Runs the merge again once a game has started, for buttons added then.
+    public class MergeOnLoad : GameComponent
+    {
+        public MergeOnLoad(Game game) { }
+
+        public override void FinalizeInit()
+        {
+            try { Merger.Run(); }
+            catch (Exception e) { Log.Warning("[Main Bar Merge] could not merge buttons: " + e); }
         }
     }
 }

@@ -15,9 +15,6 @@
       <li>NLFaceSelectTab</li>
       <li>Rimblings_VoiceEditor</li>
     </groupHint>
-    <buttonLabels>
-      <li>Character</li>
-    </buttonLabels>
   </MainBarMerge.MergeDef>
 
   <MainBarMerge.MergeDef>
@@ -45,7 +42,27 @@
       <li>BN_MainButton</li>          <!-- Breaking News -->
       <li>DeltaV_Fleets</li>          <!-- RimExodus: Delta-V fleet management -->
       <li>ISEKAI_PlayerTowns</li>     <!-- ISEKAI Towns: Colony / Towns window -->
+      <li>HOL_Tournaments</li>        <!-- ISEKAI Hall of Legends: tournaments -->
     </buttons>
+  </MainBarMerge.MergeDef>
+
+  <MainBarMerge.MergeDef>
+    <defName>MBM_Population</defName>
+    <group>Population</group>
+    <groupHint>
+      <li>FamilyTree</li>
+      <li>Patients</li>
+      <li>Guests</li>
+    </groupHint>
+    <buttons>
+      <li>Rimesis_Chronicle</li>      <!-- Rimesis -->
+      <li>IA_ArmoryDesigner</li>      <!-- ISEKAI Armory: armory (dev) -->
+      <li>TabCharacter</li>           <!-- Character Editor (added in code; one of these two names) -->
+      <li>CharacterEditorButton</li>
+    </buttons>
+    <buttonLabels>
+      <li>Character</li>
+    </buttonLabels>
   </MainBarMerge.MergeDef>
 
 </Defs>
