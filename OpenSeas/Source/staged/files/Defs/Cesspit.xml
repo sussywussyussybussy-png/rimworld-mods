@@ -25744,4 +25744,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!-- waking in the amber (round 1168, PitAmberWake.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AmberWake</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw something wake in the amber</label>
+        <description>The stone cracked beside me and the thing inside it swam out. It had been in there since before anyone. It looked at me, I think, and then it went off into the trench as if it had somewhere to be.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

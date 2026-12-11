@@ -303,3 +303,7 @@
 ## 2026-12-11, round 53: opening the giant clams (phase 2)
 - OS_PitFeature_Clam gets CompPitClam: an "Open the clam" gizmo sends the nearest colonist who can reach it (job OS_PitOpenClam, 300 ticks); 30% a sea pearl (15% of those two), 1 in 12 it snaps (4 blunt), else empty; once per clam
 - Files: Source/PitClams.cs (new), Source/staged/files/Defs/Cesspit.xml (clam comp, JobDef OS_PitOpenClam), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 54: waking in the amber (phase 2)
+- On the Amber biome, once a visit, an OS_PitFeature_AmberStone within 2 cells of a diver may crack (1 in 30 a look) and an amber ammonite, orthocone or anomalocaris swims out beside it; message, amber dust, thought OS_PitThought_AmberWake (+3)
+- Files: Source/PitAmberWake.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224420), Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md

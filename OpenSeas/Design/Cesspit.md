@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1168 (11 Dec), waking in the amber
+- Once a visit to the amber trench, a diver standing within two cells of an amber stone may see it crack ("*crack*", an amber dust puff): what was caught in it swims out alive beside it, an amber ammonite, an orthocone or an anomalocaris (the gentler old things, never the trench's hunters), "as if it had only closed its eyes"
+- The diver who saw it has "saw something wake in the amber" (+3 for two days)
+- PitAmberWake.cs, from PitHunt's 250-tick list; thought OS_PitThought_AmberWake; ErrorOnce 81224420
+
 ### Round 1167 (11 Dec), opening the giant clams
 - Each giant clam on the pearl beds has an "Open the clam" gizmo until it is opened: the nearest colonist on the layer who can reach it goes and works it open with a knife (OS_PitOpenClam, about five seconds, a progress bar)
 - Three in ten hold a sea pearl (now and then two, "a pearl!"); one in twelve snaps shut on the diver's hand first ("*snap*", a small bruise, nothing in it); the rest are "empty". Each clam opens once
