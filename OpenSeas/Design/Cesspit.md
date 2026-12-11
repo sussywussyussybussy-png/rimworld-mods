@@ -549,7 +549,7 @@ What it means for the build:
 - ~~The diva singing a duet with a diver on the stage.~~ Done in round 652.
 - ~~Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).~~ Done in round 651.
 - A theatre bar at the interval that serves the colony's sushi.
-- The understudy taking over a diver who leaves the stage mid-show.
+- ~~The understudy taking over a diver who leaves the stage mid-show.~~ Done in round 1355.
 - ~~Programmes: printed sheets that tell what is on tonight, and change the creatures that come.~~ Done in round 655.
 - ~~A curtain call: stay on the stage after the bow and the house calls for an encore.~~ Done in round 1348.
 - ~~Reviews in a drowned newspaper the next morning on the surface.~~ Done in round 1352.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1355 (11 Dec), the understudy goes on
+
+A diver who walks off the stage by day halfway through their show (two looks or more, no bow) leaves the part spare, and if the understudy is in the house and not hunting, it is up there at once ("*goes on*"), word-perfect, and finishes the show to a standing ovation. The diver is "upstaged by the understudy" (-1, a day). Once a dive.
+
+Files: Source/PitStage.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1354 (11 Dec), the understudy follows the applause home
 

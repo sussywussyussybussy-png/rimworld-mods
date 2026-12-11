@@ -111,7 +111,16 @@ namespace OpenSeas
                 for (int i = 0; i < stages.Count; i++) if (stages[i].Position.InHorDistOf(p.Position, Reach)) { stage = stages[i]; break; }
                 if (stage == null)
                 {
-                    if (!night && mem.onStage.Remove(p.thingIDNumber)) MoteMaker.ThrowText(p.DrawPos, map, "*exits, pursued*", 2f);     // round 669: off the boards, the show is over
+                    int had;
+                    if (!night && mem.onStage.TryGetValue(p.thingIDNumber, out had) && mem.onStage.Remove(p.thingIDNumber))
+                    {
+                        MoteMaker.ThrowText(p.DrawPos, map, "*exits, pursued*", 2f);     // round 669: off the boards, the show is over
+                        if (had >= 2 && !mem.bowed.Contains(p.thingIDNumber))
+                        {
+                            try { GoesOn(p, map, mem, stages); }
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy going on: " + e, 81224554); }
+                        }
+                    }
                     continue;
                 }
                 if (night)
@@ -256,6 +265,29 @@ namespace OpenSeas
 
         public const string UnderstudyDef = "Fish_Pit_Understudy", PaintDef = "OS_PitGreasepaint";
         static readonly string[] Soliloquy = { "*a soliloquy*", "*dies, at length*", "*both parts at once*", "*a curtsey*", "*weeps*", "*the king's speech*" };
+
+        // THE UNDERSTUDY GOES ON (round 1355): a diver who walks off the stage by day halfway through their show (two
+        // looks or more, no bow) leaves the part going spare, and if the understudy is in the house it is up there at
+        // once: it finishes the show, and the house applauds it, not them. The diver is "upstaged by the understudy" (-1,
+        // a day). Once a dive (PitMapMemory.understudyWentOn). A hunting understudy is too busy.
+        static void GoesOn(Pawn p, Map map, PitMapMemory mem, List<Thing> stages)
+        {
+            if (mem.understudyWentOn) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != UnderstudyDef || Hunting(f)) continue;
+                bool near = false;
+                for (int i = 0; i < stages.Count && !near; i++) near = stages[i].Position.InHorDistOf(f.Position, House);
+                if (!near) continue;
+                mem.understudyWentOn = true;
+                MoteMaker.ThrowText(f.DrawPos, map, "*goes on*", 3.5f);
+                for (int i = 0; i < stages.Count; i++) FleckMaker.WaterSplash(stages[i].DrawPos, map, 2f, 4f);
+                PitThoughts.Give(p, "OS_PitThought_Upstaged");
+                Messages.Message(p.LabelShort + " has walked off the drowned stage halfway through, and before they were down the steps the understudy was up them, in the part, word-perfect, as if it had been waiting its whole life for this. It finished the show. The house gave it a standing ovation.", new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
 
         // THE UNDERSTUDY KNOWS ITS COLOURS (round 1353): a colonist who has put on the understudy's greasepaint at home
         // (within PaintDays) goes down wearing its own tawny and black. The understudy never hunts them (PitHunt.Watch),

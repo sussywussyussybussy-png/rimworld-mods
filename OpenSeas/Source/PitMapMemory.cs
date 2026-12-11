@@ -40,6 +40,7 @@ namespace OpenSeas
         public int knocks, baked;                                          // the boiler room (round 645)
         public bool toldStage, toldGhostLight;                             // the drowned theatre (round 650)
         public List<int> understudyKnew = new List<int>();                // round 1353: greasepainted divers the understudy has known this dive
+        public bool understudyWentOn;                                      // round 1355: the understudy took over a show this dive
         public bool guestsCame;                                            // round 1350: the play's own audience came this dive
         public bool understudyStepped;                                     // round 1349: the understudy stood aside for a colonist's ghost this dive
         public int understudyWatched, understudyApplauded = -1;           // the understudy's big night (round 653)
@@ -626,6 +627,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref understudyApplauded, "osUnderstudyApplauded", -1);
             Scribe_Values.Look(ref understudyStepped, "osUnderstudyStepped", false);
             Scribe_Values.Look(ref guestsCame, "osGuestsCame", false);
+            Scribe_Values.Look(ref understudyWentOn, "osUnderstudyWentOn", false);
             Scribe_Collections.Look(ref understudyKnew, "osUnderstudyKnew", LookMode.Value);
             if (understudyKnew == null) understudyKnew = new List<int>();
             Scribe_Collections.Look(ref bowed, "osBowed", LookMode.Value);

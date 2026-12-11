@@ -1104,3 +1104,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 241: the understudy follows the applause home (phase 2)
 - PitLog.understudyApplause counts applauded dives; PitStage.UnderstudyUp (hourly from PitBottles, 22h, once: PitLog.understudyCame) gives awake colonists OS_PitThought_UnderstudyCame (+4) and joy, a letter, and 3 greasepaint by the hole.
 - Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 242: the understudy goes on (phase 2)
+- PitStage.GoesOn when a diver leaves the stage by day after 2+ looks without bowing: a non-hunting understudy within House of the stage takes over ("*goes on*", splash, message), OS_PitThought_Upstaged (-1); once a dive (mem.understudyWentOn saved).
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

@@ -30349,4 +30349,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Upstaged</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>upstaged by the understudy</label>
+        <description>I stepped off the drowned stage for one moment and the understudy was straight up there in my part, word-perfect. They gave it a standing ovation. It was my show.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
