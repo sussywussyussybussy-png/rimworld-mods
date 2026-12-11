@@ -835,6 +835,8 @@ namespace OpenSeas
         {
             if (busy || victim == null) return;
             Pawn by = d.Instigator as Pawn;
+            try { Grouper(victim as FishPawn, by); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sleepy grouper: " + e, 81224386); }
             int hit = by == null || by == victim ? 0 : Of(by);
             int hurt = Of(victim);
             if (hit == 0 && hurt == 0) return;
@@ -956,6 +958,44 @@ namespace OpenSeas
                 if (made > 0) Messages.Message("The " + f.LabelNoCount + " is dead, and the young it carried swim free.", new LookTargets(at, map), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWays.OnDeath: " + e, 81224375); }
+        }
+
+        // ------------------------------------------------------------------ THE SLEEPY GROUPER (round 1129)
+        // It hardly moves; it wakes to swallow. Hurt, it wakes for good and angry, once: if a weed sprite is near it
+        // swallows that first ("gulp", and it is the better for it), then it turns on whoever is about (a manhunter
+        // until it calms down).
+        public const string GrouperDef = "Fish_Pit_SleepyGrouper", Sprite = "Fish_Pit_WeedSprite";
+        static readonly HashSet<int> woken = new HashSet<int>();
+
+        static void Grouper(FishPawn g, Pawn by)
+        {
+            if (g == null || by == null || by == g || g.Dead || g.Downed || !g.Spawned || g.Fish == null || g.Fish.defName != GrouperDef) return;
+            if (woken.Contains(g.thingIDNumber) || g.InMentalState || !InPit(g.Map)) return;
+            if (woken.Count > 500) woken.Clear();
+            woken.Add(g.thingIDNumber);
+            Map map = g.Map;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn s = all[i] as FishPawn;
+                if (s == null || s.Dead || s.Fish == null || s.Fish.defName != Sprite || !s.Position.InHorDistOf(g.Position, 4f)) continue;
+                s.Destroy(DestroyMode.Vanish);
+                MoteMaker.ThrowText(g.DrawPos, map, "gulp", new Color(0.7f, 0.85f, 0.6f), 2.5f);
+                List<Hediff> hs = g.health.hediffSet.hediffs;
+                float heal = 8f;
+                for (int j = hs.Count - 1; j >= 0 && heal > 0f; j--)
+                {
+                    Hediff_Injury inj = hs[j] as Hediff_Injury;
+                    if (inj == null) continue;
+                    float h = Mathf.Min(heal, inj.Severity);
+                    inj.Heal(h);
+                    heal -= h;
+                }
+                break;
+            }
+            MoteMaker.ThrowText(g.DrawPos + new Vector3(0f, 0f, 0.4f), map, "it wakes!", new Color(1f, 0.6f, 0.4f), 3f);
+            if (g.mindState != null && g.mindState.mentalStateHandler != null)
+                g.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true);
         }
 
         // ------------------------------------------------------------------ THE TWINFISH (round 1128)

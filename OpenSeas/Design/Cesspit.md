@@ -276,7 +276,7 @@ What it means for the build:
 - A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
 - Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).
 - Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
-- Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.
+- ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
 - Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
 - Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.
@@ -4527,6 +4527,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - When a twinfish dies, its twin (the nearest other within 25 cells) bolts far and fast ("its twin!")
 - If the twin is taken too within the hour, the pair is matched: one more twinfish is left with it, and a message says so ("worth more together than two odd ones"); a reason to go after the second rather than let it go
 - PitWays.Twin, from OnDeath (before the brood); ErrorOnce 81224385
+
+### Round 1129 (11 Dec), the sleepy grouper wakes
+- Hurt, a sleepy grouper wakes for good and angry, once ("it wakes!"): if a weed sprite is within four cells it swallows that first ("gulp"), and heals a little for it; then it turns on whoever is about, a manhunter until it calms down
+- So the drowned garden's big easy catch is not quite free; PitWays.Grouper, from OnDamage; ErrorOnce 81224386
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

@@ -98,3 +98,7 @@
 ## 2026-12-11, round 14: the twinfish pair (phase 2)
 - A twinfish's death sends its twin bolting; taking the twin within the hour leaves one more twinfish. Compiled clean.
 - Files: Source/PitWays.cs (Twin, from OnDeath), Design/Cesspit.md (round 1128; idea struck).
+
+## 2026-12-11, round 15: the sleepy grouper wakes (phase 2)
+- Hurt once, the grouper swallows a nearby weed sprite (heals a little) and goes manhunter until it calms. Compiled clean.
+- Files: Source/PitWays.cs (Grouper, from OnDamage), Design/Cesspit.md (round 1129; idea struck).
