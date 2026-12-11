@@ -370,7 +370,7 @@ What it means for the build:
 - ~~A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.~~ Done in round 1268.
 - ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
 - ~~The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.~~ Done in round 1276.
-- The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
+- ~~The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.~~ Done in round 1417.
 - ~~Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.~~ Done in round 1266.
 - ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
 - ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1417 (11 Dec), the pit log by place
+
+The pit log window now has two tabs. "Everything" is the old long text. "By place" lists every place down the side (each layer in each season, then the strata below the unbottom, and the open eye once it has been), greyed until visited. Clicking one shows a page: its name, its description (or "only its name is known" until visited), and rows by day, at night and the rare visitor, each creature as a picture with its label once seen (a tooltip with the log's notes on it), a "?" box otherwise. Code only, in Window_PitLog.
+
+Files: Source/PitLog.cs.
 
 ### Round 1416 (11 Dec), the pigeon loft: every bird home
 

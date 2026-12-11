@@ -722,6 +722,13 @@ namespace OpenSeas
         Vector2 scroll;
         string text;
         float height;
+        // BY PLACE (round 1417): a second tab, a page per place with its description and the pictures of what has
+        // been seen there (unseen ones as a "?"), picked from a list down the side
+        int tab;
+        PitBiome place;
+        List<PitBiome> places;
+        Vector2 listScroll, placeScroll;
+        float placeHeight;
 
         public Window_PitLog()
         {
@@ -835,7 +842,13 @@ namespace OpenSeas
             Text.Font = GameFont.Medium;
             Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 36f), "The pit log");
             Text.Font = GameFont.Small;
-            Rect outRect = new Rect(inRect.x, inRect.y + 42f, inRect.width, inRect.height - 42f);
+            Rect outRect = new Rect(inRect.x, inRect.y + 42f + TabDrawer.TabHeight, inRect.width, inRect.height - 42f - TabDrawer.TabHeight);
+            var tabs = new List<TabRecord>();
+            tabs.Add(new TabRecord("Everything", delegate { tab = 0; }, tab == 0));
+            tabs.Add(new TabRecord("By place", delegate { tab = 1; }, tab == 1));
+            TabDrawer.DrawTabs(outRect, tabs);
+            outRect = outRect.ContractedBy(6f);
+            if (tab == 1) { Places(outRect); return; }
             if (text == null)
             {
                 text = Build();
@@ -845,6 +858,110 @@ namespace OpenSeas
             Widgets.BeginScrollView(outRect, ref scroll, view, true);
             Widgets.Label(view, text);
             Widgets.EndScrollView();
+        }
+
+        List<PitBiome> Places()
+        {
+            if (places != null) return places;
+            places = new List<PitBiome>();
+            for (int depth = 1; depth <= CesspitLayers.Unbottom; depth++)
+                for (int s = 0; s < 4; s++)
+                {
+                    PitBiome b = PitBiomes.For(depth, s);
+                    if (b != null && !places.Contains(b)) places.Add(b);
+                }
+            foreach (PitBiome b in PitBiomes.Strata()) if (!places.Contains(b)) places.Add(b);
+            PitLog log = PitLog.Get;
+            PitBiome eye = PitBiomes.Named(PitEye.Key);
+            if (eye != null && log != null && log.answered && !places.Contains(eye)) places.Add(eye);
+            return places;
+        }
+
+        string PlaceLabel(PitBiome b)
+        {
+            return b.Stratum ? b.name.CapitalizeFirst() : CesspitLayers.Label(b.depth).CapitalizeFirst() + ", " + PitBiomes.SeasonName(Math.Max(0, b.season)) + ": " + b.name;
+        }
+
+        const float Icon = 56f;
+
+        void Places(Rect r)
+        {
+            PitLog log = PitLog.Get;
+            List<PitBiome> all = Places();
+            if (place == null && all.Count > 0) place = all[0];
+            // the list down the side
+            Rect left = new Rect(r.x, r.y, 230f, r.height);
+            Rect leftView = new Rect(0f, 0f, left.width - 18f, all.Count * 26f);
+            Widgets.BeginScrollView(left, ref listScroll, leftView, true);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Rect row = new Rect(0f, i * 26f, leftView.width, 24f);
+                bool been = Visited(all[i], log);
+                if (all[i] == place) Widgets.DrawHighlightSelected(row);
+                else if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
+                GUI.color = been ? Color.white : new Color(0.6f, 0.6f, 0.6f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(row.x + 4f, row.y, row.width - 4f, row.height), PlaceLabel(all[i]).Truncate(row.width - 8f));
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
+                if (Widgets.ButtonInvisible(row)) { place = all[i]; placeScroll = Vector2.zero; }
+            }
+            Widgets.EndScrollView();
+            if (place == null) return;
+            // the page
+            Rect right = new Rect(left.xMax + 10f, r.y, r.width - left.width - 10f, r.height);
+            Rect view = new Rect(0f, 0f, right.width - 18f, Math.Max(placeHeight, right.height));
+            Widgets.BeginScrollView(right, ref placeScroll, view, true);
+            float y = 0f;
+            bool visited = Visited(place, log);
+            Text.Font = GameFont.Medium;
+            string title = PlaceLabel(place);
+            float th = Text.CalcHeight(title, view.width);
+            Widgets.Label(new Rect(0f, y, view.width, th), title);
+            Text.Font = GameFont.Small;
+            y += th + 4f;
+            string about = visited ? place.about : "Nobody from the colony has been here yet. Only its name is known.";
+            float ah = Text.CalcHeight(about ?? "", view.width);
+            Widgets.Label(new Rect(0f, y, view.width, ah), about ?? "");
+            y += ah + 10f;
+            y = Row(view.width, y, "By day", place.day, log, visited);
+            y = Row(view.width, y, "At night", place.night, log, visited);
+            string rare = PitBiomes.RareOf(place);
+            if (rare != null) y = Row(view.width, y, place.Stratum ? "Very rarely" : "Now and then", new string[] { rare }, log, visited);
+            placeHeight = y + 10f;
+            Widgets.EndScrollView();
+        }
+
+        float Row(float width, float y, string heading, string[] kinds, PitLog log, bool visited)
+        {
+            Widgets.Label(new Rect(0f, y, width, 24f), "<b>" + heading + "</b>");
+            y += 24f;
+            float cell = Icon + 72f;
+            int perRow = Math.Max(1, (int)(width / cell));
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                float x = (i % perRow) * cell;
+                float top = y + (i / perRow) * (Icon + 44f);
+                Rect box = new Rect(x + (cell - Icon) / 2f, top, Icon, Icon);
+                Widgets.DrawBoxSolid(box, new Color(0.08f, 0.12f, 0.16f, 0.8f));
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(kinds[i]);
+                bool seen = log != null && log.Seen(kinds[i]) && d != null;
+                if (seen && d.uiIcon != null) GUI.DrawTexture(box.ContractedBy(4f), d.uiIcon, ScaleMode.ScaleToFit);
+                else
+                {
+                    Text.Font = GameFont.Medium; Text.Anchor = TextAnchor.MiddleCenter;
+                    GUI.color = new Color(0.6f, 0.6f, 0.6f);
+                    Widgets.Label(box, "?");
+                    GUI.color = Color.white; Text.Anchor = TextAnchor.UpperLeft; Text.Font = GameFont.Small;
+                }
+                Text.Font = GameFont.Tiny; Text.Anchor = TextAnchor.UpperCenter;
+                string label = seen ? d.label : (visited ? "???" : "");
+                Widgets.Label(new Rect(x, top + Icon + 2f, cell, 40f), label);
+                Text.Anchor = TextAnchor.UpperLeft; Text.Font = GameFont.Small;
+                if (seen) TooltipHandler.TipRegion(box, Name(kinds[i], log, visited));
+            }
+            int rows = kinds.Length == 0 ? 0 : (kinds.Length + perRow - 1) / perRow;
+            return y + rows * (Icon + 44f) + 8f;
         }
     }
 }

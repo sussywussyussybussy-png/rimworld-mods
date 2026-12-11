@@ -1378,3 +1378,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - CompPitRacingClock: at 18h once a day at home, OS_PitThought_RacingClock (+2) within 9.
 - Art: CesspitArt.py racingclock (looked at it). ErrorOnce 81237097-98; next free 81237099.
 - Files: Source/PitLoft.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRacingClock.png, Design/Cesspit.md.
+
+## 2026-12-11, round 304: the pit log by place (phase 2)
+- Window_PitLog: tabs "Everything" (old text) and "By place" (place list + page with description and creature icons, "?" for unseen, tooltip notes).
+- Files: Source/PitLog.cs, Design/Cesspit.md.
