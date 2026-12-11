@@ -7,11 +7,14 @@
 // ten cells of a pilotfish on the road, a message: they are an omen, and the leviathan will pass tonight. And it does:
 // that night, if no leviathan is on the layer, one comes in from near the edge (once), with a message, and the road
 // shakes at once. Remembered per layer map, not saved. ErrorOnce 81224401.
+// THE RUMBLE (round 1196): each shake is heard, a deep rumble with stones rattling (OS_Pit_Rumble, two clips from
+// Source/AudioGen/cloud/PitRumbleAudio.py).
 // Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -27,7 +30,7 @@ namespace OpenSeas
             "Far below, something drags itself along the trench. The floor shakes, and settles."
         };
 
-        public const string Pilot = "Fish_Pit_Pilotfish", Leviathan = "Fish_Pit_Leviathan";
+        public const string Pilot = "Fish_Pit_Pilotfish", Leviathan = "Fish_Pit_Leviathan", Rumble = "OS_Pit_Rumble";
         public const float OmenSight = 10f;
         static readonly HashSet<int> omened = new HashSet<int>(), came = new HashSet<int>();     // layer maps
 
@@ -100,6 +103,8 @@ namespace OpenSeas
         static void Shake(Map map, IReadOnlyList<Pawn> ours)
         {
             if (Find.CurrentMap == map) Find.CameraDriver.shaker.DoShake(1.2f);
+            SoundDef rumble = DefDatabase<SoundDef>.GetNamedSilentFail(Rumble);            // the deep rumble (round 1196)
+            if (rumble != null && ours.Count > 0) try { rumble.PlayOneShot(new TargetInfo(ours[0].Position, map)); } catch { }
             for (int i = 0; i < ours.Count; i++)
             {
                 Pawn p = ours[i];

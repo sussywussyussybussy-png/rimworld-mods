@@ -421,3 +421,7 @@
 ## 2026-12-11, round 81: the bait line redrawn (phase 2)
 - PitBaitLine.png redrawn: meat no longer clipped, a clear J-hook with barb, coil and lead weight
 - Files: Source/AudioGen/cloud/CesspitArt.py (baitline), Textures/OpenSeas/Cesspit/PitBaitLine.png, Design/Cesspit.md
+
+## 2026-12-11, round 82: the road rumbles (phase 2)
+- New sound OS_Pit_Rumble (2 generated clips) played when the leviathan's road shakes
+- Files: Source/PitRoad.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitRumbleAudio.py (new), Sounds/OpenSeas/Cesspit/Rumble1.wav, Rumble2.wav, Design/Cesspit.md
