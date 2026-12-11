@@ -6,8 +6,6 @@
 // that one in with pollution).
 using System;
 using System.Collections.Generic;
-using System.Reflection;
-using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -86,48 +84,6 @@ namespace OpenSeas
                 n++;
             }
             return n;
-        }
-    }
-
-    // A map's waters pick their fish once, when the map is made, and the save keeps that choice: an ocean map made
-    // before its biome had fish keeps empty waters forever. On loading a game, any body of water with no fish on a map
-    // whose biome now lists some is asked to choose again (WaterBody.SetFishTypes); if it still says it should hold
-    // none, it is told it should, and chooses once more.
-    public class OceanFishOnLoad : GameComponent
-    {
-        public OceanFishOnLoad(Game game) { }
-
-        public override void FinalizeInit()
-        {
-            int fixedBodies = 0;
-            try
-            {
-                FieldInfo should = AccessTools.Field(typeof(WaterBody), "shouldHaveFish");
-                foreach (Map map in Find.Maps)
-                {
-                    if (map == null || map.waterBodyTracker == null || map.Biome == null || map.Biome.fishTypes == null) continue;
-                    foreach (WaterBody wb in map.waterBodyTracker.Bodies)
-                    {
-                        if (wb == null || Any(wb.CommonFish)) continue;
-                        wb.SetFishTypes();
-                        if (!Any(wb.CommonFish) && should != null)
-                        {
-                            should.SetValue(wb, true);
-                            wb.SetFishTypes();
-                        }
-                        if (Any(wb.CommonFish)) fixedBodies++;
-                    }
-                }
-            }
-            catch (Exception e) { Log.Warning("[Open Seas] giving old waters their fish: " + e.Message); }
-            if (fixedBodies > 0) Log.Message("[Open Seas] " + fixedBodies + " bodies of water that had no fish now hold their biome's fish.");
-        }
-
-        static bool Any(IEnumerable<ThingDef> fish)
-        {
-            if (fish == null) return false;
-            foreach (ThingDef d in fish) if (d != null) return true;
-            return false;
         }
     }
 }
