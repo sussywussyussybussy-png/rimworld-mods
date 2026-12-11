@@ -800,3 +800,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 165: cages no longer spit live fish out (user bug)
 - LiveFish.InPen now checks for a cage building on the fish's cell (storage mods change the slot group parent, so every caged fish was released). PenHolds resolves a storage group owner to its first cage.
 - Files: Source/LiveFish.cs; Design/Cesspit.md round 1278. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 166: the warden's row (phase 2)
+- A dead egg warden leaves the egg trees within 10 cells unguarded: divers under them get 3-6 eggs for sure until morning; by morning the egg thieves strip the rest (trees bare, slime filth, up to 4 thieves spawned). Saved in PitMapMemory.
+- Files: Source/PitEggWarden.cs (new), Source/PitOrchard.cs, Source/PitMapMemory.cs; Design/Cesspit.md round 1279 (idea struck). Compiles clean. Not tested in the game.

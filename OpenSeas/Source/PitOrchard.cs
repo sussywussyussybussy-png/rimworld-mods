@@ -46,6 +46,8 @@ namespace OpenSeas
             for (int i = 0; i < hatchlings.Count; i++) Grow(hatchlings[i], now, mem);
             if (mother != null && now % LayEvery < 250 && hatchlings.Count < MostHatchlings) Lay(mother);
             Fall(map, mem);
+            try { PitEggWarden.Tick(map, mem); }        // the warden's row (PitEggWarden.cs, round 1279)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the warden's row: " + e, 81224496); }
             if (PitBiomes.NightNow() && hatchlings.Count < MostHatchlings) Hatch(map, mem);
         }
 

@@ -395,7 +395,7 @@ What it means for the build:
 - ~~A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.~~ Done: the puffer in round 594 (dishes below excellent may poison), the snowball in round 1257.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
-- Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
+- ~~Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.~~ Done in round 1279.
 - A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 - ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1279 (11 Dec), the warden's row
+In the egg orchard, an egg warden that dies leaves the egg trees within ten cells of where it fell unguarded, with a message. Until morning a diver standing under one of them is sure to have its ripe eggs fall to them (three to six, more than a guarded tree gives). By morning (day again, and at least an hour after the warden died) the egg thieves have stripped whatever is left: those trees are bare, there is jelly in the silt under them, and a few egg thieves (up to four) are still nosing among the shells, with a message. Kept in PitMapMemory (wardensDead, unguarded, stripAfter). ErrorOnce 81224496. Not tested in the game.
+Files: Source/PitEggWarden.cs (new), Source/PitOrchard.cs (the call), Source/PitMapMemory.cs.
 
 ### Round 1278 (11 Dec), cages no longer spit fish out
 Bug the user found: live fish put into a cage (the leviathan pen, the small cages, nearly all of them) were let go as animals the moment they were in. The check that keeps a set-down live fish (LiveFish.InPen) asked the cell's slot group for its cage, and with storage mods loaded (Adaptive Storage Framework, stockpile groups) that slot group's parent need not be the cage. It now looks for a cage building (any LiveFishPen, or the fishing crate) on the fish's own cell, falling back to the old check. Storage settings owned by a linked storage group now find their first cage too (OwnerThing). Not tested in the game.

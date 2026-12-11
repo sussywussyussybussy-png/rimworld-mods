@@ -27,6 +27,9 @@ namespace OpenSeas
         public Dictionary<int, int> gazed = new Dictionary<int, int>();     // the upside-down sea: steps by the moon-gazers, or -1 (round 597)
         public bool toldBubbles;
         public List<int> picked = new List<int>();                          // egg trees that have dropped their ripe eggs (round 598)
+        public List<int> wardensDead = new List<int>();                     // egg wardens whose deaths have been seen to (PitEggWarden, round 1279)
+        public List<int> unguarded = new List<int>();                       // egg trees left unguarded by a dead warden, till morning (round 1279)
+        public int stripAfter;                                              // and not stripped before this tick (round 1279)
         public bool toldEggs, toldHatch;
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
@@ -570,6 +573,11 @@ namespace OpenSeas
             Scribe_Collections.Look(ref gazed, "osGazed", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref toldBubbles, "osToldBubbles", false);
             Scribe_Collections.Look(ref picked, "osPicked", LookMode.Value);
+            Scribe_Collections.Look(ref wardensDead, "osWardensDead", LookMode.Value);
+            if (wardensDead == null) wardensDead = new List<int>();
+            Scribe_Collections.Look(ref unguarded, "osUnguarded", LookMode.Value);
+            if (unguarded == null) unguarded = new List<int>();
+            Scribe_Values.Look(ref stripAfter, "osStripAfter", 0);
             Scribe_Values.Look(ref toldEggs, "osToldEggs", false);
             Scribe_Values.Look(ref toldHatch, "osToldHatch", false);
             Scribe_Values.Look(ref concertUntil, "osConcertUntil", -1);
