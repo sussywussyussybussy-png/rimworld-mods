@@ -186,6 +186,9 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             string s = "Crystal water over the whole of it, a few patches of sand at its edges, and something turning slowly under it.";
+            CesspitDive d = CesspitDive.Get;
+            if (d != null && d.deepest > 0)
+                s += "\nDeepest reached: " + CesspitLayers.Label(d.deepest) + (d.deepestBy.NullOrEmpty() ? "" : ", by " + d.deepestBy) + ".";
             return b.NullOrEmpty() ? s : b + "\n" + s;
         }
 

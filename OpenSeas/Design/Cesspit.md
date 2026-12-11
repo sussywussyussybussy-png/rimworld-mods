@@ -254,7 +254,7 @@ What it means for the build:
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
 - Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
 - Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
-- A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.
+- ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.
 - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
 - Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
@@ -4535,6 +4535,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1130 (11 Dec), following the drifter
 - "Nobody has followed one to where it comes from." A party that goes down the hole with a drifter still alive on the layer has followed it: on the layer below, drifters rise out of the next hole, one more than were left alive (at most three), with a message
 - So letting the dearest fish go is a trail toward more of it. CesspitFish.Count and Followed, from CesspitDiving.Deeper; ErrorOnce 81224387
+
+### Round 1131 (11 Dec), the depth record
+- Down the hole to a layer nobody of the colony has reached before, the party sets the record: each of them gets OS_PitThought_DeepestYet ("deeper than anyone", +4 for three days), a message names them (from layer 2 down), and the cesspit on the world map says how deep the colony has been and by whom (CesspitDive.deepestBy, saved)
+- CesspitDiving.Record, from Deeper; CesspitSite.GetInspectString; ErrorOnce 81224388
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

@@ -107,3 +107,9 @@
 - Going down the hole with drifters left alive brings one more than were left (at most three) up out of the next hole
   below. Compiled clean.
 - Files: Source/CesspitFish.cs (Count, Followed), Source/CesspitDive.cs (Deeper), Design/Cesspit.md (round 1130; idea struck).
+
+## 2026-12-11, round 17: the depth record (phase 2)
+- A new deepest layer: +4 thought for the party, a message naming them, and the record shown on the cesspit's world
+  object. Compiled clean; Cesspit.xml parses.
+- Files: Source/CesspitDive.cs (deepestBy, Record), Source/Cesspit.cs (inspect string), Source/staged/files/Defs/
+  Cesspit.xml (OS_PitThought_DeepestYet), Design/Cesspit.md (round 1131; idea struck).

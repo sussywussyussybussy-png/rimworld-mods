@@ -350,6 +350,20 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the depth record (CesspitDive.cs, round 1131) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DeepestYet</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>deeper than anyone</label>
+        <description>Nobody of the colony had been that far down the cesspit before. Now I have. Whatever is further down, I was the first to look at this.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the choristers' hum (PitChorus.cs, round 1127) -->
   <ThoughtDef>
     <defName>OS_PitThought_ChoristerHum</defName>

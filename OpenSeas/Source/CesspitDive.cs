@@ -516,6 +516,7 @@ namespace OpenSeas
         public int depth;
         public bool toldFirst;
         public int deepest;                         // the deepest layer the colony has reached
+        public string deepestBy;                    // who set that record (round 1131)
         public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
         public bool rare, rareCome;                 // this layer has its place's rare visitor (PitBiomes.Rares); and it has come
         public bool calfKilled;
@@ -533,6 +534,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref depth, "osPitDepth", 0);
             Scribe_Values.Look(ref toldFirst, "osPitToldFirst", false);
             Scribe_Values.Look(ref deepest, "osPitDeepest", 0);
+            Scribe_Values.Look(ref deepestBy, "osPitDeepestBy");
             Scribe_Values.Look(ref biome, "osPitBiome");
             Scribe_Values.Look(ref rare, "osPitRare", false);
             Scribe_Values.Look(ref rareCome, "osPitRareCome", false);
@@ -886,13 +888,38 @@ namespace OpenSeas
                     try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
                     PocketMapUtility.DestroyPocketMap(from);
-                    if (down > d.deepest) d.deepest = down;
+                    if (down > d.deepest)
+                    {
+                        d.deepest = down;
+                        try { Record(d, down, party); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the depth record: " + e, 81224388); }
+                    }
                     try { CesspitFish.Followed(m, drifters); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
             }, "Going down the hole", false, null);
+        }
+
+        // THE DEPTH RECORD (round 1131): down the hole to a layer nobody of the colony has reached before, the party sets
+        // the record: each of them is proud of it (OS_PitThought_DeepestYet, +4 for three days), a message names them,
+        // and the cesspit on the world map says who holds it (CesspitDive.deepestBy).
+        static void Record(CesspitDive d, int down, List<Pawn> party)
+        {
+            var names = new List<string>();
+            for (int i = 0; i < party.Count; i++)
+            {
+                Pawn p = party[i];
+                if (p == null || p.Dead || !p.Spawned || p.RaceProps == null || !p.RaceProps.Humanlike) continue;
+                names.Add(p.LabelShort);
+                PitThoughts.Give(p, "OS_PitThought_DeepestYet");
+            }
+            if (names.Count == 0) return;
+            string who = names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+            d.deepestBy = who;
+            if (down < 2) return;
+            Messages.Message("Nobody of the colony has been this deep before: " + CesspitLayers.Label(down) + ". The record is " + who + "'s now.", MessageTypeDefOf.PositiveEvent, false);
         }
 
         // THE THERMOCLINE (round 1124): passing from one layer into another twelve degrees or more colder or hotter, the
