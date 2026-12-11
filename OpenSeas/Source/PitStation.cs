@@ -32,6 +32,10 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - THE TAIL LAMP (round 1433, CompPitTailLamp). A tail-lamp glowworm butchered leaves its lamp (OS_PitTailLamp,
+//    PitKeepsakes), a little red railway tail lamp that glows dimly wherever it is set down. While anything hostile is
+//    a threat on its map it flares bright red, over and over ("*RED*"), and the first time in each raid a message says
+//    the lamp has gone red: the last carriage's lamp, saying something is coming down the line.
 //  - LOST LUGGAGE (round 727). At night, a diver who keeps beside a tail-lamp glowworm (within Reach) LampLooks looks
 //    follows its little red lamp down the line to the lost luggage, once a dive (trunkFound): a steamer trunk
 //    (OS_PitLostTrunk) set down by the snail. Opened at home (CompUseEffect_PitTrunk): silver, an old coat or hat or
@@ -57,6 +61,7 @@ namespace OpenSeas
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
         public const string SignalDef = "Fish_Pit_SignalRay", LampDef = "Fish_Pit_TailLampSnail", TrunkDef = "OS_PitLostTrunk";
+        public const string TailLampDef = "OS_PitTailLamp";
         public const int LampLooks = 3;
         public const float CatOdds = 0.4f, UnseenOdds = 0.6f;
         public const string LineMapDef = "OS_PitLineMap";
@@ -490,6 +495,39 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has undone the straps of the lost luggage from the drowned railway station and lifted the lid, and the inside is quite dry: " + string.Join("; ", words.ToArray()) + ". Whoever it belonged to never came back for it.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening lost luggage: " + e, 81224116); }
+        }
+    }
+
+    // the tail-lamp glowworm's lamp at home: red when raiders are on the map (round 1433)
+    public class CompProperties_PitTailLamp : CompProperties
+    {
+        public CompProperties_PitTailLamp() { compClass = typeof(CompPitTailLamp); }
+    }
+
+    public class CompPitTailLamp : ThingComp
+    {
+        bool warned;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref warned, "osTailLampWarned", false);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (!parent.Spawned) return;
+            try
+            {
+                Map map = parent.Map;
+                if (!GenHostility.AnyHostileActiveThreatToPlayer(map, false, false)) { warned = false; return; }
+                if (Rand.Chance(0.6f)) MoteMaker.ThrowText(parent.DrawPos, map, "*RED*", new UnityEngine.Color(1f, 0.25f, 0.2f), 2f);
+                if (warned) return;
+                warned = true;
+                Messages.Message("The tail lamp has gone bright red, the way the last carriage's lamp does going away down a line in the dark: something is coming down the line.", new LookTargets(parent), MessageTypeDefOf.ThreatSmall, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tail lamp: " + e, 81237115); }
         }
     }
 }

@@ -31265,4 +31265,38 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE TAIL LAMP (round 1433, PitKeepsakes, PitStation.cs CompPitTailLamp) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitTailLamp</defName>
+    <label>tail lamp</label>
+    <description>The little red lamp off the end of a tail-lamp glowworm, gone hard as glass in a ring of blackened brass, with a hoop on top to hang it by: a railway tail lamp no bigger than a fist. It glows a dim red wherever it is set down, like the last carriage of a train going away.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTailLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(230,50,40,0)</glowColor>
+      </li>
+      <li Class="OpenSeas.CompProperties_PitTailLamp" />
+    </comps>
+  </ThingDef>
+
 </Defs>

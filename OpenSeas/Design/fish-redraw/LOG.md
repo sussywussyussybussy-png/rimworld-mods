@@ -1445,3 +1445,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 319: carried round (phase 2)
 - Design round 1432. A ghost-train ride now teleports the rider (and the olm) 25-45 cells to the far side of the fair; 1 in 4, one of the colony's dead rode beside them (named, +2).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_GhostBeside). Compiled clean; ErrorOnce 81237114 used (next free 81237115).
+
+## 2026-12-11, round 320: the tail lamp (phase 2)
+- Design round 1433. The tail-lamp glowworm, butchered, gives a little red lamp that glows and flares red with a one-time-per-raid message while hostiles threaten its map.
+- Files: Source/PitStation.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitTailLamp), Source/AudioGen/cloud/CesspitArt.py (taillamp), Textures/OpenSeas/Cesspit/PitTailLamp.png. Compiled clean; ErrorOnce 81237115 used (next free 81237116).

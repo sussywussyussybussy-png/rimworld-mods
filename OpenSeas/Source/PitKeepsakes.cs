@@ -19,6 +19,7 @@
 // Round 1191: the lava newt's hide (OS_PitNewtHide, PitNewtHide.cs).
 // Round 1192: the reef prowler's teeth (OS_PitProwlerTooth, PitToothNecklace.cs).
 // Round 1294: the chorister's singing bones (OS_PitSingingBone), which build the stage's bone xylophone.
+// Round 1433: the tail-lamp glowworm's lamp (OS_PitTailLamp, CompPitTailLamp in PitStation.cs).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -101,6 +102,7 @@ namespace OpenSeas
                 case "Fish_Pit_WreckerAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LureDef), 1); break;
                 case "Fish_Pit_LensJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LensDef), 1); break;
                 case "Fish_Pit_CoalEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.CoalDef), 1); break;
+                case "Fish_Pit_TailLampSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.TailLampDef), 1); break;     // round 1433
                 case "Fish_Pit_NightMail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.BagDef), 1); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.SeasonDef), 1); break;
                 case "Fish_Pit_SeaElephant": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.BroomDef), 1); break;
                 case "Fish_Pit_CalliopeWhale": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.PipeDef), 1); Add(made, ThingDefOf.Gold, 3); break;
