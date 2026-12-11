@@ -731,3 +731,7 @@
 - The tether winch only works within 15 cells of the whirlpool's middle. A new PlaceWorker_PitTether enforces this and draws the ring while placing. A winch built further off does nothing and says why.
 - The sub-hauler: Vehicle Framework's per-cell cost (VehiclePathGrid.CalculatedCostAt) is now patched by reflection, so on cesspit layers every walkable cell is open to it. The old OpenTerrain startup change is removed. On the surface it still keeps to water.
 - Files: Source/PitTether.cs, Source/PitHaulLine.cs, Source/PitCatch.cs, Defs/Cesspit.xml; Design/Cesspit.md round 1261. Compiles clean. Not tested in the game. The VF method name is a best guess from memory; if it is wrong, the startup log will say so.
+
+## 2026-12-11, round 149: the ones who stayed down (phase 2)
+- Each colonist left dead on a layer when it went is remembered by name, with their OS_Pit gear (PitBottles.lost, set by PitStrand.Sink). On half of the dives into the drowned hall, a named statue of one of them, OS_PitLostStatue, stands among the stone divers. When a colonist first sees it within six cells, there is a message and everyone on the layer gets OS_PitThought_LostStatue (-3).
+- Files: Source/PitLostStatue.cs (new), PitBottles.cs, PitStrand.cs, PitHunt.cs, Defs/Cesspit.xml; Design/Cesspit.md round 1262 (idea struck). Compiles clean, XML parses. Not tested in the game.

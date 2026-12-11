@@ -349,7 +349,7 @@ What it means for the build:
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
 - ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
 - ~~More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.~~ All already in (Library, GlassGarden, Underside, BellField); checked in round 1235.
-- The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
+- ~~The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.~~ Done in round 1262.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1262 (11 Dec), the ones who stayed down
+Every colonist whose body was left on a layer when it went (PitStrand.Sink) is now remembered by name, along with the cesspit gear they had on (PitBottles.lost). On every other dive into the drowned hall, one more stone diver stands among the others (OS_PitLostStatue, Building_PitLostStatue). It is one of them, named, in stone copies of the helmet and suit they wore. The first time a colonist comes within six cells and can see it, a message tells the colony, and everyone on the layer gets "one of ours in the drowned hall" (-3, three days). It goes with the layer, like everything else.
+Files: Source/PitLostStatue.cs (new), Source/PitBottles.cs (lost), Source/PitStrand.cs (Remember in Sink), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitLostStatue, OS_PitThought_LostStatue).
 
 ### Round 1261 (11 Dec), the winch by the whirlpool, and the sub-hauler on the layers' floors (user requests)
 "Make the tether winch only work if it is close to the whirlpool to begin with": a winch now has to be within 15 cells of the whirlpool's middle (its radius plus six). It can only be placed there, and while placing it a ring is drawn around the whirlpool. A winch already built further off does nothing: it does not count for the line's reach and cannot send things up or wind divers up. Its inspect text says why, and "Lengthen the line" is greyed out on it.

@@ -28782,4 +28782,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- the ones who stayed down (round 1262, PitLostStatue.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitLostStatue</defName>
+    <label>statue of a lost diver</label>
+    <thingClass>OpenSeas.Building_PitLostStatue</thingClass>
+    <description>A stone diver among the others in the drowned hall, facing down. This one has a face you know.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Statue</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LostStatue</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one of ours in the drowned hall</label>
+        <description>Among the stone divers in the hall there was one with a face we knew, from someone who never came up. The hall keeps them. I don't know if that is better or worse.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -178,6 +178,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bellfish chorus: " + e, 81224383); }
             try { PitThorns.Tick(map); }        // the plants that bite back (PitThorns.cs, round 1123)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plants that bite back: " + e, 81224381); }
+            try { PitLostStatue.Tick(map); }        // a statue of one of the colony's own (PitLostStatue.cs, round 1262)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the statue of a lost diver: " + e, 81224485); }
             try { PitTidy.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sextons tidying: " + e, 81223987); }
             try { PitTricks.Tick(map); }
