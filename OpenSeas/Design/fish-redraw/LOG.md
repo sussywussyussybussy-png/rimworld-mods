@@ -625,3 +625,8 @@
 - OS_PitAmbushStew (stove meal from any ambusher's meat): +3 "keen-eyed" taste thought and hediff OS_PitKeenEyed for a day, which PitAmbush treats like a lit lamp (feeling at 14, no stun).
 - Art drawn (divemeals bowl). XML parsed, compiled clean.
 - Files: Source/PitAmbush.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAmbushStew.png, Design/Cesspit.md
+
+## 2026-12-11, round 128: the sea sparkles (phase 2)
+- PitSparkle: firefly squid swarm nights on the drowned garden (message, sparkle motes, +4 "saw the sea sparkle"); earthshine on the hollow moon gives the same thought.
+- Hooked from PitHunt. XML parsed, compiled clean. No art (lights already existed).
+- Files: Source/PitSparkle.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md

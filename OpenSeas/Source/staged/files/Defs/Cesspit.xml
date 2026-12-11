@@ -28272,4 +28272,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- the sea sparkles (round 1242, PitSparkle.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitSeaSparkle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the sea sparkle</label>
+        <description>Down there in the dark, the water all round me lit up blue, a thousand little lights, and I just hung there in the middle of it and looked.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

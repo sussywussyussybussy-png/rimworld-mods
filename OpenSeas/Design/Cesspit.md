@@ -360,7 +360,7 @@ What it means for the build:
 - ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
 - ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
 - ~~A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.~~ Done in round 1241, as a stove meal for divers.
-- Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
+- ~~Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.~~ Done in round 1242 (the squid already carried their lights).
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
@@ -374,7 +374,7 @@ What it means for the build:
 - Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
 - A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
-- Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
+- ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1242 (11 Dec), the sea sparkles
+On the drowned garden at night, when six or more firefly squid are on the layer (they already carry their blue lights, PitLiveLight), a message once a night says the garden is sparkling, "*sparkle*" rises off squid near divers now and then, and a diver with three or more within eight cells "saw the sea sparkle" (OS_PitSeaSparkle, +4, half a day). On the hollow moon, one earthshine within eight cells at night does the same. Every 250 ticks from PitHunt.
+Files: Source/PitSparkle.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1241 (11 Dec), the caught-off-guard stew
 A stove meal of any of the cesspit's hiders (the reflection, plinth baboon, shelf moray, dragonfish, tar croc, mimic and glass octopus, bobbit worm, gargoyle ray) with vegetables (OS_PitCook_AmbushStew, OS_PitAmbushStew). Whoever eats it is "keen-eyed" (+3, a day) and for a day carries OS_PitKeenEyed: like a lit lamp, they get the feeling of a hidden ambusher at 14 cells and are not stunned when one strikes (PitAmbush.KeenEyed).
