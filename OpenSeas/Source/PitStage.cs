@@ -338,6 +338,8 @@ namespace OpenSeas
             if (watcher == null) return;
             if (++mem.understudyWatched < 6) return;
             mem.understudyApplauded = us.thingIDNumber;
+            PitLog applause = PitLog.Get;
+            if (applause != null) applause.understudyApplause++;
             MoteMaker.ThrowText(us.DrawPos, map, "*bows*", 4f);
             MoteMaker.ThrowText(watcher.DrawPos, map, "*applauds*", 4f);
             PitThoughts.Give(watcher, "OS_PitThought_Understudy");
@@ -350,6 +352,41 @@ namespace OpenSeas
                 if (GenPlace.TryPlaceThing(t, us.Position, map, ThingPlaceMode.Near)) left = " Where it bowed it has left the only things it had: three little pots of greasepaint.";
             }
             Messages.Message("All night the understudy has been performing on the empty stage, every part it ever learned, to nobody, and " + watcher.LabelShort + " has sat in the house and watched it to the end. It has taken its bow, and " + watcher.LabelShort + " has applauded, the first applause it has ever had. It will not hunt anybody again tonight." + left, new LookTargets(us), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE UNDERSTUDY FOLLOWS THE APPLAUSE HOME (round 1354): applauded on ApplauseHome different dives, the understudy
+        // comes up the cesspit once, at ten at night, to the beach, and gives the colony every part it knows, the way it
+        // gives them to the empty stage. Every colonist awake there: OS_PitThought_UnderstudyCame (+4), some recreation; a
+        // letter, and it leaves its greasepaint on the sand. Once (PitLog.understudyCame).
+        public const int ApplauseHome = 3;
+
+        public static void UnderstudyUp()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.understudyCame > 0 || log.understudyApplause < ApplauseHome) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null || GenLocalDate.HourOfDay(m) != 22) return;
+            Thing hole = CesspitDiving.HoleOn(m);
+            if (hole == null) return;
+            log.understudyCame = 1;
+            IntVec3 c = CellFinder.StandableCellNear(hole.Position, m, 8f);
+            if (!c.IsValid) c = hole.Position;
+            MoteMaker.ThrowText(c.ToVector3Shifted(), m, Soliloquy[Rand.Range(0, Soliloquy.Length)], 4f);
+            foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Awake()) continue;
+                PitThoughts.Give(p, "OS_PitThought_UnderstudyCame");
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.3f, JoyKindDefOf.Social);
+            }
+            string left = "";
+            ThingDef paint = DefDatabase<ThingDef>.GetNamedSilentFail(PaintDef);
+            if (paint != null)
+            {
+                Thing t = ThingMaker.MakeThing(paint);
+                t.stackCount = Math.Min(paint.stackLimit, 3);
+                if (GenPlace.TryPlaceThing(t, c, m, ThingPlaceMode.Near)) left = "\n\nWhere it had stood there were three little pots of greasepaint on the sand.";
+            }
+            Find.LetterStack.ReceiveLetter("The understudy came up", "Tonight, at ten, something tawny and black came up out of the cesspit and stood on the beach in the light from the colony's windows: the understudy, the margay from the drowned theatre, that the colony has applauded, dive after dive.\n\nIt did not hunt anybody. It gave them every part it knows, one after another, the kings and the drowned brides and both sisters at once, and died at length, twice, and bowed, very low, and went back down the hole before anybody could clap." + left, LetterDefOf.PositiveEvent, new LookTargets(new TargetInfo(c, m)));
         }
 
         // a star of the drowned theatre at the sushi bar (round 654)

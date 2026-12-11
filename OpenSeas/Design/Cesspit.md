@@ -556,7 +556,7 @@ What it means for the build:
 - ~~The diva's song calling the diva herself up the cesspit, to the beach, once a year.~~ Done in round 1317.
 - ~~Two divers who both sang with her singing in harmony at dusk, for more.~~ Done in round 1316.
 - ~~A greasepainted colonist going down to the theatre and the understudy recognising them.~~ Done in round 1353.
-- The understudy, applauded enough times over many dives, following a diver home.
+- ~~The understudy, applauded enough times over many dives, following a diver home.~~ Done in round 1354.
 - A signed napkin as an item diners keep, and come back for more.
 - A star's fans following them from the bar to the beach.
 - ~~A full set of all fourteen programmes framed at home.~~ Done in round 1351.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1354 (11 Dec), the understudy follows the applause home
+
+Applauded in three different dives, the understudy comes up the cesspit once, at ten at night, and stands on the beach by the hole and gives the colony every part it knows. Every colonist awake: "the understudy came up for us" (+4, four days) and some recreation; a letter; and three pots of greasepaint left on the sand. Once.
+
+Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Defs/Cesspit.xml.
 
 ### Round 1353 (11 Dec), the understudy knows its colours
 

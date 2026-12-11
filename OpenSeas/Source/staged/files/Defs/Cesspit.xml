@@ -30337,4 +30337,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_UnderstudyCame</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the understudy came up for us</label>
+        <description>The margay from the drowned theatre came up out of the cesspit in the night and gave us every part it knows, on the beach, by the light from our windows. It bowed and was gone before we could clap.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -1100,3 +1100,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 240: the understudy knows its colours (phase 2)
 - Using greasepaint records PitLog.greasepainted (saved); PitStage.Painted in PitHunt.Watch makes the understudy blind to them for PaintDays (5); PitStage.Recognise once a dive per diver: calms it, a shared scene, OS_PitThought_UnderstudyKnew (+3), Artistic (mem.understudyKnew saved).
 - Files: Source/PitStage.cs, Source/PitHunt.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 241: the understudy follows the applause home (phase 2)
+- PitLog.understudyApplause counts applauded dives; PitStage.UnderstudyUp (hourly from PitBottles, 22h, once: PitLog.understudyCame) gives awake colonists OS_PitThought_UnderstudyCame (+4) and joy, a letter, and 3 greasepaint by the hole.
+- Files: Source/PitStage.cs, Source/PitLog.cs, Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
