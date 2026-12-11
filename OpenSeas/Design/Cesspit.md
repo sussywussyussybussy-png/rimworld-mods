@@ -660,7 +660,7 @@ What it means for the build:
 - Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.
 - ~~The barker shark comes for a diver who has won something, as if they owed it.~~ Done in round 1343.
 - ~~A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.~~ Done in round 1405.
-- Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.
+- ~~Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.~~ Done in round 1406 (the hoopla crab is a penguin now, so berries instead of claws).
 - ~~A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.~~ Done in round 1371.
 - ~~The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.~~ Done in round 704.
 - ~~A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".~~ Done in round 1340.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1406 (11 Dec), toffee apples
+
+The candyfloss machine has a second bill, dip toffee apples (OS_DipToffeeApples, cooking): 2 sugarfish from the drowned kitchen, boiled to toffee, and 10 berries make 3 toffee apples (OS_PitToffeeApple). Colonists eat them for joy (0.2, gluttonous), with "had a toffee apple" (+3, a day) from the taste. The old idea dipped hoopla crab claws, but the hoopla crab was redrawn as a penguin, so berries stand in. New art (CesspitArt.py toffeeapple).
+
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitToffeeApple.png.
 
 ### Round 1405 (11 Dec), the candyfloss machine
 

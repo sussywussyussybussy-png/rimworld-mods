@@ -30748,4 +30748,96 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- TOFFEE APPLES (round 1406): a second bill on the candyfloss machine, berries dipped in sugarfish toffee -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitToffeeApple</defName>
+    <label>toffee apple</label>
+    <description>A fat red berry-apple on a stick under a hard shell of dark toffee, boiled down from sugarfish the way the drowned kitchen's sugar crust was once boiled for the fair. It cracks like glass and sticks to everything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitToffeeApple</texPath>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.2</joy>
+      <joyKind>Gluttonous</joyKind>
+      <tasteThought>OS_PitThought_ToffeeApple</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.15</Nutrition>
+      <Mass>0.1</Mass>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>10</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ToffeeApple</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>had a toffee apple</label>
+        <description>A toffee apple. I cracked the toffee with my teeth and it went everywhere and I have toffee in my hair. Worth it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <RecipeDef>
+    <defName>OS_DipToffeeApples</defName>
+    <label>dip toffee apples</label>
+    <description>Boil sugarfish down to toffee and dip berries in it.</description>
+    <jobString>Dipping toffee apples.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>500</workAmount>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_Sugarfish</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawBerries</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Fish_Pit_Sugarfish</li>
+        <li>RawBerries</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitToffeeApple>3</OS_PitToffeeApple>
+    </products>
+    <recipeUsers>
+      <li>OS_PitCandyflossMachine</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

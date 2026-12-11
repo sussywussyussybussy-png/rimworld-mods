@@ -1318,3 +1318,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - New joy food OS_PitCandyfloss (gluttonous 0.25, taste thought OS_PitThought_Candyfloss +4).
 - Art: CesspitArt.py candyflossmachine, candyfloss; looked at both.
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/PitBar.cs, Source/PitFair.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCandyflossMachine.png, Textures/OpenSeas/Cesspit/PitCandyfloss.png, Design/Cesspit.md.
+
+## 2026-12-11, round 293: toffee apples (phase 2)
+- Second bill on the candyfloss machine, OS_DipToffeeApples: 2 sugarfish + 10 berries -> 3 OS_PitToffeeApple (joy food, taste thought OS_PitThought_ToffeeApple +3).
+- Art: CesspitArt.py toffeeapple; looked at it and darkened it toward red.
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitToffeeApple.png, Design/Cesspit.md.
