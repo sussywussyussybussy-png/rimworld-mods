@@ -549,3 +549,8 @@
 - OS_PitCrystalCase: a beach-only glass case of pit water that takes fish only; fish in it rot at half pace (CompPitCrystalCase), so live fish stay live twice as long.
 - Art drawn (crystalcase). Compiled clean; XML parsed.
 - Files: Source/PitCrystalCase.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCrystalCase.png, Design/Cesspit.md
+
+## 2026-12-11, round 113: pit pilgrims (phase 2)
+- PitPilgrims GameComponent: every 5-8 days, 1-3 friendly visitors walk in to the pit bar only (diver in a pit helmet, collector, deepest-fish seeker), each tipping once at the pit bar (30% / 50% / 100% if deepest >= 8).
+- Hook in Building_SushiBar's bill (SushiBar.cs). Compiled clean. No new art (uses the pit helmet).
+- Files: Source/PitPilgrims.cs, Source/SushiBar.cs, Design/Cesspit.md

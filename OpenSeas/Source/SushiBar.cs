@@ -13704,6 +13704,12 @@ namespace OpenSeas
                 why += silver >= SeaCoin.PearlWorth ? ", and paid in pearls" : ", and paid in shells and sea glass";
             }      // THE DROWNED REVIEWER (Reviewers.cs)
             else Pay(silver);
+            try
+            {
+                string pilgrim; int pilgrimTip = PitPilgrims.Tip(this, diner, silver, out pilgrim);      // PIT PILGRIMS (PitPilgrims.cs)
+                if (pilgrimTip > 0) { Pay(pilgrimTip); why += pilgrim; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a pit pilgrim's tip: " + e, 81224453); }
             try { MoneyPlate(diner, def, silver); }       // RUNNING COSTS (BarMoney.cs): the plate's bill against its cost
             catch (Exception e) { Log.ErrorOnce("[Open Seas] booking a plate: " + e, 81233008); }
             served++;

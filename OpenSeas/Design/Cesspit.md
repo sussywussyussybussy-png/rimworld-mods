@@ -243,7 +243,7 @@ What it means for the build:
 - ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
-- Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
+- ~~Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.~~ Done in round 1227.
 - ~~The whirlpool on the world map turns slowly (a dynamic drawer for the world object).~~ Done in round 1216 (its icon's rotation).
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
 - ~~A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.~~ The pit log is that bestiary (a message for each new creature); round 1217 gave it chapters, a letter for each place completed.
@@ -291,7 +291,7 @@ What it means for the build:
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
 - ~~A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.~~ Done in round 1225 (sunglass weed and bell kelp).
 - ~~Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.~~ Done in round 1221 (on the old bars' inspect panes).
-- Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
+- ~~Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").~~ Done in round 1227 (they walk in onto the cesspit's map).
 - ~~The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.~~ Done in round 1226.
 - ~~A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").~~ Done in round 1221.
 - ~~The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").~~ Done in round 1222.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1227 (11 Dec), pit pilgrims
+Once a pit sushi bar stands on the cesspit's beach, every five to eight days (while its map is loaded and the bar is open, in hours, with a host) one to three people of a friendly faction walk in to it and nowhere else. Each is a diver (in a pit helmet, come to see water that goes down further than any sea; tips 30% of the plate), a collector of strange plates (tips half), or a seeker of the deepest fish there is (tips the whole plate again if the colony has been eight layers down, else 30%). They are ordinary visitors otherwise; the tip is added once, in the bar's bill, with its own line.
+Files: Source/PitPilgrims.cs (new), Source/SushiBar.cs (the tip in the bill).
 
 ### Round 1226 (11 Dec), the crystal-water case
 A small glass case of the pit's clear water for the beach, beside the pit counter (OS_PitCrystalCase: 20 steel and 10 prism sand, Furniture, beach only, two fish a cell). It takes fish only (narrowed when the game starts, as the fish tank is). Unlike a tank it does not hold a fish still: each rare tick it takes back half of what every fish's rot grew since the last look, so a live fish set in it stays live twice as long, and a dead one keeps twice as long. Its inspect line says so.
