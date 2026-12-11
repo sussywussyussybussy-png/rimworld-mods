@@ -752,11 +752,15 @@ namespace OpenSeas
         }
 
         // ---- the orders
-        static void Dive(List<Pawn> pawns)
+        static void Dive(List<Pawn> pawns) { Dive(pawns, 1); }
+
+        // start: the layer the party arrives in; 1 but for riding the walrus (round 1320), which takes them to 3
+        static void Dive(List<Pawn> pawns, int start)
         {
             CesspitDive d = CesspitDive.Get;
             Map surface = Surface();
             if (d == null || surface == null) return;
+            if (start > 1 && d.Layer != null) start = 1;
             Action go = delegate
             {
                 foreach (Pawn p in pawns)
@@ -771,7 +775,7 @@ namespace OpenSeas
                     }
                     catch (Exception e) { Log.Error("[Open Seas] diving the cesspit: " + e); }
                 }
-                if (d.deepest < 1) d.deepest = 1;
+                if (d.deepest < d.depth) d.deepest = d.depth;
                 if (!d.toldFirst)
                 {
                     d.toldFirst = true;
@@ -788,11 +792,11 @@ namespace OpenSeas
                 try
                 {
                     string biome; bool rare;
-                    Map m = Make(1, surface, out biome, out rare);
+                    Map m = Make(start, surface, out biome, out rare);
                     if (m == null) { Messages.Message("The cesspit's first layer could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
-                    d.layer = m; d.depth = 1; d.biome = biome; d.rare = rare; d.rareCome = false;
+                    d.layer = m; d.depth = start; d.biome = biome; d.rare = rare; d.rareCome = false;
                     go();
-                    d.Entered(1, pawns);
+                    d.Entered(start, pawns);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down: " + e); }
             }, "Going down into the cesspit", false, null);
@@ -1126,6 +1130,37 @@ namespace OpenSeas
             foreach (Gizmo g in Mine(__instance)) yield return g;
         }
 
+        // RIDING THE WALRUS DOWN (round 1320): with the unclaimed walrus claimed and living in the beach's crystal water
+        // (PitLog.whale, round 636), a party in the whirlpool can hold on to it and be taken straight down to layer 3,
+        // past the first two, once the colony has been that deep before. Once every three days: it is not young.
+        public const int RideLayer = 3, RideRest = 180000;
+
+        static Command RideButton(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            CesspitDive d = CesspitDive.Get;
+            if (log == null || !log.whale || d == null || p.Faction != Faction.OfPlayer || !p.Spawned || p.Map != Surface() || !InCrystal(p)) return null;
+            if (d.deepest < RideLayer) return null;
+            var ride = new Command_Action
+            {
+                defaultLabel = "Ride the walrus down",
+                defaultDesc = "Hold on to the claimed walrus and let it take the party straight down to " + CesspitLayers.Label(RideLayer) + ", past the first two layers. Every selected colonist in the whirlpool goes. The way back up is one layer at a time, as ever.\n\n" + CesspitBody.Status(p, RideLayer),
+                icon = Icon(true),
+                action = delegate
+                {
+                    if (!FirstPress()) return;
+                    log.walrusRode = Find.TickManager.TicksGame;
+                    List<Pawn> who = Chosen(p, InCrystal);
+                    Messages.Message("The walrus has let the party take hold of its tusks and harness, and gone down the cesspit like a stone, bellowing bubbles, past " + CesspitLayers.Name(1) + " and " + CesspitLayers.Name(2) + " without stopping.", MessageTypeDefOf.PositiveEvent, false);
+                    Dive(who, RideLayer);
+                }
+            };
+            int wait = log.walrusRode < 0 ? 0 : log.walrusRode + RideRest - Find.TickManager.TicksGame;
+            if (d.Layer != null) ride.Disable("The party is already down in " + CesspitLayers.Label(d.depth) + ".");
+            else if (wait > 0) ride.Disable("The walrus is resting; it will take the party down again in " + wait.ToStringTicksToPeriod() + ".");
+            return ride;
+        }
+
         static List<Gizmo> Mine(Pawn __instance)
         {
             var mine = new List<Gizmo>();
@@ -1135,6 +1170,10 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
             if (c != null) mine.Add(c);
             if (extra != null) mine.Add(extra);
+            Command walrus = null;
+            try { walrus = RideButton(__instance); }       // riding the claimed walrus down (round 1320)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ride-the-walrus button: " + e, 81224528); }
+            if (walrus != null) mine.Add(walrus);
             Command fl = null;
             try { fl = PitFlares.Button(__instance); }       // a flare in the pack (PitFlares.cs, round 1189)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the flare button: " + e, 81224430); }

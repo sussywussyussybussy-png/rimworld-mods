@@ -38,6 +38,7 @@ namespace OpenSeas
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
         public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
+        public int walrusRode = -1;                                                // the last time the claimed walrus took a party down (CesspitDive, round 1320)
         public bool harmonyTold;                                                   // two of the diva's partners have sung her song together (PitStage, round 1316)
         public bool steamEel;                                                      // the steam eel has come up the beach spring (PitBath, round 1314)
         public int draye;                                                          // Wil and Wenna Draye: 0 not met, 1 Wenna due, 2 asked, 3 Wil first, 4 Wenna first, 5 together (PitSalt, round 1302)
@@ -213,6 +214,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref draye, "osPitLogDraye", 0);
             Scribe_Values.Look(ref steamEel, "osPitLogSteamEel", false);
             Scribe_Values.Look(ref harmonyTold, "osPitLogHarmonyTold", false);
+            Scribe_Values.Look(ref walrusRode, "osPitLogWalrusRode", -1);
             Scribe_Values.Look(ref tanks, "osPitLogTanks", 0);
             Scribe_Collections.Look(ref lostOwn, "osPitLogLostOwn", LookMode.Value);
             if (lostOwn == null) lostOwn = new List<int>();

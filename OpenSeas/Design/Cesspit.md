@@ -506,16 +506,16 @@ What it means for the build:
 - ~~A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.~~ Done in round 637.
 - ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.~~ Done in round 636.
 - A lost umbrella from the shelves, worn as a hat, keeps the rain off.
-- Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.
+- ~~Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.~~ Done in round 1320.
 - ~~Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.~~ Done in round 637.
 - A lost umbrella worn as a hat keeps the rain off.
-- Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
+- ~~Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.~~ Done in round 1320.
 - ~~A left-behind thing never called for (its owner dead, or gone hostile) goes, in the end, to the lost property office: it turns up on the shelves with the colony's tag on it.~~ Done in round 638.
 - ~~The last exhibit as a coat-check attendant: standing very still by the coats, they are the best attendant there ever was (another quarter star).~~ Done in round 638.
-- Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
+- ~~Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.~~ Done in round 1320.
 - ~~The lost property office's lost-and-found of the colony's own dead: a fallen colonist's weapon, lost with them on a dive, turns up on the shelves with their name on the tag.~~ Done in round 639.
 - ~~A bar sign: "Lost & Found", a little brass plaque a curator's label and a ticket stub together make, raising the bar's beauty.~~ Done in round 1313.
-- Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
+- ~~Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.~~ Done in round 1320.
 - ~~A "Lost & Found" bar plaque made from a curator's label and a ticket stub, raising the bar's beauty.~~ Done in round 1313.
 - ~~The shelves remember the fallen: a fallen colonist's weapon, handed back at the shelves, comes with a letter and a thought for their friends, like the lost thing on a grave.~~ Done in round 639.
 - ~~The bath matron: while she is on the layer, nothing in the bathhouse hunts (she keeps order), and a diver who soaks in her sight is scrubbed so clean it is a mood for days.~~ Done in round 641.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1320 (11 Dec), riding the walrus down
+With the unclaimed walrus claimed and living in the beach's crystal water (round 636), a colonist in the whirlpool has a second button beside "Dive into the cesspit": "Ride the walrus down" (CesspitDive.RideButton). The selected party holds on to it and goes straight down to layer 3, past the first two, made fresh as any first layer is (Dive now takes the layer to start in). It is offered once the colony has been to layer 3 before, not while a party is already down, and once every three days (PitLog.walrusRode, saved; the button says how long it is resting). The way back up is one layer at a time, as ever; the button's tooltip gives the diver's air and pressure at layer 3.
+Files: Source/CesspitDive.cs, Source/PitLog.cs.
 
 ### Round 1319 (11 Dec), the blight unhappens
 Hourglass sand (round 663) now also works on a field: a pinch poured out where it lies takes back the blight on every plant within about five steps, as if it had never come (each plant's Blight thing is removed, so it stops spreading from there; "*the blight unhappens*" and a message). It can be used for either reason, wounds less than an hour old on the one pouring or blight close by, and does both when both are there. Its use label and description say so.

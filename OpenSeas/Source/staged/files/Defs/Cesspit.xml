@@ -15294,7 +15294,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitHourglassSand</defName>
     <label>hourglass sand</label>
-    <description>A pinch of fine pale sand from inside an hourglass peanut worm, from the drowned clockworks, wrapped in a twist of waxed paper. It runs through the fingers far too slowly.\n\nA wounded colonist can pour it out, anywhere, and the last hour unhappens for them: every wound less than an hour old is simply gone. Older wounds and scars stay. Poured over a blighted field, the blight never came.</description>
+    <description>A pinch of fine pale sand from inside an hourglass peanut worm, from the drowned clockworks, wrapped in a twist of waxed paper. It runs through the fingers far too slowly.\n\nA wounded colonist can pour it out, anywhere, and the last hour unhappens for them: every wound less than an hour old is simply gone. Older wounds and scars stay.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHourglassSand</texPath>
