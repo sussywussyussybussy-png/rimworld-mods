@@ -65,6 +65,9 @@
 //    (PitLog.keeperRelieved), the keeper writes one more: relieved of duty, the light is the colony's now. A letter,
 //    "the light is ours" (+5) for every colonist, the keeper's brass telescope (OS_PitKeeperTelescope, minified, with
 //    the diver), and from then on every lighthouse lamp at home sweeps RelievedSweep instead of Sweep.
+//    Round 1443 (Hand): after that, the log goes on, but not in the keeper's hand: each new entry is in the hand of the
+//    colony's keeper (the assistant keeper if there is one, else whoever came down), who doesn't remember writing it,
+//    with a remark of the colony's own (OurRemarks), and its message says whose hand it is.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -89,6 +92,21 @@ namespace OpenSeas
         public const float FogSight = 0.5f, CodReach = 6f, WickReach = 3f;
         public const string WickOctDef = "Fish_Pit_Wickfish", WickDef = "OS_PitWickLight";
         public const string CodDef = "Fish_Pit_FoghornCod", HomeLampDef = "OS_PitLighthouseLamp";
+        // the log after the keeper is relieved, in a colonist's hand (round 1443)
+        static readonly string[] OurRemarks = {
+            "Lamp lit. Ours now. Glass cleaned, both sides, to be sure.", "Came down to check on it. It was fine. It is always fine.",
+            "Wick trimmed the way we were shown.", "Nobody here but the lamp. Kept it company a while.",
+            "Counted the stairs. Didn't write the number down. Some things should be let be.", "Light kept. All well at home, last we looked.",
+        };
+
+        static Pawn Hand(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.assistantKeeper < 0) return p;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) if (c.thingIDNumber == log.assistantKeeper) return c;
+            return p;
+        }
+
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
             "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
@@ -169,9 +187,15 @@ namespace OpenSeas
             int h = GenLocalDate.HourOfDay(map);
             string entry = date + ", " + (h < 10 ? "0" : "") + h + ":00. " + (IsAssistant(p) ? "Asst. keeper " : "") + p.LabelShort + " came down the stair. "
                 + (dazzled > 0 ? dazzled + (dazzled == 1 ? " beast" : " beasts") + " in the beam. " : "")
-                + (Shore() ? "Saw fires on the shore." : Remarks[Rand.Range(0, Remarks.Length)]);
+                + (Shore() ? "Saw fires on the shore." : log.keeperRelieved ? OurRemarks[Rand.Range(0, OurRemarks.Length)] : Remarks[Rand.Range(0, Remarks.Length)]);
             bool first = log.keeperLog.Count == 0;
             log.keeperLog.Add(entry);
+            if (!first && log.keeperRelieved)
+            {
+                Pawn hand = Hand(p);
+                Messages.Message("In the drowned lighthouse, the keeper's log has a new entry, not in the keeper's hand any more: in " + hand.LabelShort + "'s. " + hand.LabelShort + " doesn't remember writing it. \"" + entry + "\"", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
             if (!first) { Messages.Message("In the drowned lighthouse, the keeper's log has a new entry, in the keeper's hand, though nobody saw the keeper: \"" + entry + "\"", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LogDef);
             if (def == null) return;

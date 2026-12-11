@@ -1485,3 +1485,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 329: a hunter's bait (phase 2)
 - Design round 1442. The false light set outdoors at home draws up to two wild non-predator animals an hour to it at night.
 - Files: Source/PitLighthouse.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean; ErrorOnce 81237124 used (next free 81237125).
+
+## 2026-12-11, round 330: in our hand (phase 2)
+- Design round 1443. After the lighthouse keeper is relieved, new log entries are written in a colonist's hand (the assistant keeper if any) with colony remarks, and the message names whose hand.
+- Files: Source/PitLighthouse.cs. Compiled clean.
