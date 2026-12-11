@@ -312,7 +312,7 @@ What it means for the build:
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
 - More landmarks: a sunken shrine (a mood for divers who visit it), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
-- A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.
+- ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
 - A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
 - ~~Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.~~ Done in round 1155.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1183 (11 Dec), the wrecks' logbooks
+- One find in six from the ship graveyard's wrecks (round 1166), while any are left, is a logbook instead of salvage: a letter with two pages from a boat that went down the cesspit, seven boats in all, always in the same order (PitLog.wreckLogs, saved). The Margery lowered down the well on ropes; the Patience finding them all empty, and a hole in the floor as if it were made; the Sister Ann and the bell they did not have; the Goodwife's book with their own boat in its pictures; the Long Hope's line pulled three times like a bell-pull; the Wren, who think they are the fish now; and one with no name: "We looked back."
+- PitGraveyard.cs (Logs, Logbook), PitLog.cs (wreckLogs)
 
 ### Round 1182 (11 Dec), taken into the tar
 - The tar crocodile beside a colonist it has downed drags them into the nearest tar within four cells, once per crocodile a visit, with a message ("somebody has to go in and pull them out")

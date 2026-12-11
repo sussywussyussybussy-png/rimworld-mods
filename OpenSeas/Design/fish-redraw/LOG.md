@@ -367,3 +367,7 @@
 ## 2026-12-11, round 68: taken into the tar (phase 2)
 - Tar crocodile drags an adjacent downed colonist into the nearest OS_PitTar cell (once per croc); a downed colonist in tar gains OS_PitTarSinking (+0.025 a look, lethal at 1), removed when no longer downed in tar
 - Files: Source/PitTarCroc.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224429), Source/staged/files/Defs/Cesspit.xml (hediff), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 69: the wrecks' logbooks (phase 2)
+- PitGraveyard salvage: 1 in 6 finds (while any left) is a logbook letter, 7 boats in order, saved in PitLog.wreckLogs
+- Files: Source/PitGraveyard.cs, Source/PitLog.cs, Design/Cesspit.md (round entry, idea struck)

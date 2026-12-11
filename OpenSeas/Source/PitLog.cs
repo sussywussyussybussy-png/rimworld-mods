@@ -28,6 +28,7 @@ namespace OpenSeas
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
+        public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
         public int exhibit = -1;                                                   // the last exhibit, out of the tank (PitAquarium, round 628)
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
@@ -399,6 +400,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref answered, "osPitLogAnswered", false);
             Scribe_Values.Look(ref duskTold, "osPitLogDuskTold", false);
             Scribe_Values.Look(ref dawnTold, "osPitLogDawnTold", false);
+            Scribe_Values.Look(ref wreckLogs, "osPitLogWreckLogs", 0);
         }
 
         // TAKEN BY (round 585), from FishPawn.Kill: the first colonist to kill each rare visitor is remembered in the
