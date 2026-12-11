@@ -30536,4 +30536,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SawHomeFromBelow</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw home from below</label>
+        <description>The astronomer turned its telescope up and I saw the colony from the bottom of the sea, tiny and far off, with everyone in it going about their day. I didn't know it looked like that.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

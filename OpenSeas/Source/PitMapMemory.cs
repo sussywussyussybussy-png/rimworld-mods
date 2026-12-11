@@ -72,6 +72,7 @@ namespace OpenSeas
         public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
         public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell fanworm
         public List<int> fortuned = new List<int>();
+        public bool sawHome;                                    // round 1386: the astronomer showed a diver the colony from below
         public bool blazed; public int blazeUntil;              // round 1383: the observatory's floor blazed after an eclipse sea lion died
         public bool pedlarCame;                                 // round 1379: the token pedlar has been to the bathhouse this dive
         public bool sweptMenagerie;                             // round 1374: jumbo's broom swept the drowned menagerie's floor this dive
@@ -713,6 +714,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref sweptMenagerie, "osSweptMenagerie", false);
             Scribe_Values.Look(ref pedlarCame, "osPedlarCame", false);
             Scribe_Values.Look(ref blazed, "osBlazed", false);
+            Scribe_Values.Look(ref sawHome, "osSawHome", false);
             Scribe_Values.Look(ref blazeUntil, "osBlazeUntil", 0);
             Scribe_Collections.Look(ref deadNear, "osDeadNear", LookMode.Value, LookMode.Value);
             if (deadNear == null) deadNear = new Dictionary<int, int>();

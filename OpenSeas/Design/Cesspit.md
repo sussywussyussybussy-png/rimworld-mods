@@ -583,7 +583,7 @@ What it means for the build:
 - ~~A music box left playing by the cesspit hole calling the cogfish up to the beach.~~ Done in round 1318.
 - The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
 - A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.
-- The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
+- ~~The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.~~ Done in round 1386.
 - ~~Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.~~ Done in round 1322.
 - ~~A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.~~ Done in round 1384.
 - The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1386 (11 Dec), the colony from below
+
+The biggest telescope in the drowned observatory (the first one there) is the astronomer's own. Once a dive, when a diver charts at it with the astronomer helping, the astronomer swings the great brass tube round to point up, and lets them look: up through all the crystal water, the colony from underneath. A letter says what they saw at home just then (up to four colonists by name and what each was doing, or asleep, and the weather), and the diver is moved by it ("saw home from below", +4 for three days).
+
+Files: Source/PitStars.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1385 (11 Dec), a coin in thanks
 

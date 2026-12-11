@@ -125,6 +125,11 @@ namespace OpenSeas
                 mem.charting.Add(p.thingIDNumber);
                 if (dark) { Shadow(p, map); continue; }
                 if (astro != null) Helped(p, astro, map, mem, night);
+                if (astro != null && !mem.sawHome && scope == Biggest(scopes))
+                {
+                    try { FromBelow(p, astro, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the colony from below: " + e, 81237070); }
+                }
                 Chart(p, scope, map);
             }
         }
@@ -438,6 +443,37 @@ namespace OpenSeas
             if (mem.toldAstronomer) return;
             mem.toldAstronomer = true;
             Find.LetterStack.ReceiveLetter("The astronomer points", "While " + p.LabelShort + " had their eye to a telescope in the drowned observatory, the astronomer came: a vast old grey narwhal, mottled pale like a night sky and glowing faintly all over" + (night ? "" : ", bright enough to light the floor in the middle of the day") + ". It laid its long spiralled tusk over " + p.LabelShort + "'s shoulder, very gently, and pointed down the telescope, at a shape in the lights.\n\nWhile the astronomer is on the layer, its light shows the floor by day as well as by night, and it helps: a constellation takes two looks to chart instead of four.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // THE COLONY FROM BELOW (round 1386). The biggest telescope in the observatory (the first one there) is the
+        // astronomer's own. Once a dive, when a diver charts at it with the astronomer helping, the astronomer swings the
+        // great brass tube round, up instead of down, and lets them look: through all the layers of crystal water, far
+        // above, the colony, from underneath, the way the floor's lights must see it. A letter says what they saw at home
+        // just then (who was there and what they were doing, the weather), and the diver is moved by it (+4, three days).
+        static Thing Biggest(List<Thing> scopes)
+        {
+            Thing first = null;
+            for (int i = 0; i < scopes.Count; i++) if (first == null || scopes[i].thingIDNumber < first.thingIDNumber) first = scopes[i];
+            return first;
+        }
+
+        static void FromBelow(Pawn p, FishPawn astro, Map map, PitMapMemory mem)
+        {
+            Map home = Find.AnyPlayerHomeMap;
+            if (home == null || home == map) return;
+            mem.sawHome = true;
+            var seen = new List<string>();
+            foreach (Pawn x in home.mapPawns.FreeColonistsSpawned)
+            {
+                if (seen.Count >= 4) break;
+                string doing = !x.Awake() ? "asleep" : x.Downed ? "lying hurt" : x.CurJobDef != null && !x.CurJobDef.label.NullOrEmpty() ? x.CurJobDef.label : "standing about";
+                seen.Add(x.LabelShort + " " + doing);
+            }
+            string weather = home.weatherManager != null && home.weatherManager.curWeather != null ? home.weatherManager.curWeather.label : "weather";
+            string people = seen.Count == 0 ? "Nobody was about: the colony was empty and still, waiting for them to come home." : "Small and far and upside down, there they were: " + GenText.ToCommaList(seen, true) + ".";
+            MoteMaker.ThrowText(astro.DrawPos, map, "*turns the telescope up*", 4f);
+            PitThoughts.Give(p, "OS_PitThought_SawHomeFromBelow");
+            Find.LetterStack.ReceiveLetter("The colony from below", "The astronomer has taken the biggest telescope in the drowned observatory in its tusk, the great brass one that is its own, and swung it round, slowly, so that it points up instead of down, and let " + p.LabelShort + " look.\n\nUp through all the layers of crystal water, very far above, the colony, from underneath, the way the lights in the floor must see it: the " + weather + " over it, the roofs from below like the hulls of boats. " + people + "\n\nThe astronomer let them look as long as they liked.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         static void Chart(Pawn p, Thing scope, Map map)
