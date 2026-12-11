@@ -32,6 +32,10 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - THE NIGHT MAIL (round 1458, Signal, Mail). With one signal gurnard already turned green (firstRay), a diver who
+//    turns over a second one the same way sets the road for another train (mailSet): at the next hour (mailHour) the
+//    night mail comes through without stopping, once a dive (mailCame): every diver on a platform "saw the night mail
+//    go through" (+3), and a mailbag is thrown off onto the platform as it passes (OS_PitMailbag).
 //  - HOLD THE TRAIN (round 1456, Hold). In the hour the train is in, a diver beside a whistle razorfish (within Reach)
 //    gets it to whistle the guard's whistle backwards, once a dive (trainHeld): the train waits with its doors open
 //    until the end of the next hour. Any diver who comes onto a platform while it waits and has not already seen it
@@ -118,7 +122,13 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] trainspotting: " + e, 81224118); }
             }
             Porters(map, mem);
-            if (!mem.signalGreen) Signal(map, mem, boards);
+            if (!mem.signalGreen || !mem.mailSet) Signal(map, mem, boards);
+            if (mem.mailSet && !mem.mailCame && GenLocalDate.HourOfDay(map) == mem.mailHour)
+            {
+                mem.mailCame = true;
+                try { Mail(map, boards); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the night mail going through: " + e, 81237138); }
+            }
             if (!mem.trunkFound) Luggage(map, mem);
             if (!mem.teaUp && GenLocalDate.HourOfDay(map) == TeaHour)
             {
@@ -135,6 +145,28 @@ namespace OpenSeas
                 try { Hold(map, mem, boards); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] holding the drowned train: " + e, 81237136); }
             }
+        }
+
+        // ---------------------------------------------------------------- the night mail (round 1458)
+        static void Mail(Map map, List<Thing> boards)
+        {
+            var saw = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || Near(boards, p.Position, Platform) == null) continue;
+                saw.Add(p);
+                PitThoughts.Give(p, "OS_PitThought_NightMail");
+            }
+            Thing at = saw.Count > 0 ? Near(boards, saw[0].Position, Platform) : boards[Rand.Range(0, boards.Count)];
+            Thing bag = null;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.BagDef);
+            if (bd != null)
+            {
+                bag = ThingMaker.MakeThing(bd);
+                if (!GenPlace.TryPlaceThing(bag, at.Position, map, ThingPlaceMode.Near)) bag = null;
+            }
+            for (int i = 0; i < boards.Count; i++) MoteMaker.ThrowText(boards[i].DrawPos, map, "*WHOOSH*", 4f);
+            Find.LetterStack.ReceiveLetter("The night mail", "Both signals at clear, and at " + Hour(GenLocalDate.HourOfDay(map)) + " it came through the drowned railway station without stopping: the night mail, a long chain of lit carriages with no engine, glowing blue-white from end to end, sorting-van windows going by full of hands sorting letters, very fast, and gone into the dark at the far end before anybody could say so." + (bag != null ? "\n\nAs it went by, a door slid open and something was thrown out onto the platform, THUMP: a mailbag, wet through, tied at the neck." : "") + (saw.Count > 0 ? "\n\n" + Names(saw) + (saw.Count == 1 ? " was" : " were") + " on the platform and felt the wind of it." : ""), LetterDefOf.PositiveEvent, bag != null ? new LookTargets(bag) : new LookTargets(at));
         }
 
         // ---------------------------------------------------------------- hold the train (round 1456)
@@ -261,7 +293,7 @@ namespace OpenSeas
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
-                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == SignalDef) rays.Add(f);
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == SignalDef && f.thingIDNumber != mem.firstRay) rays.Add(f);
             }
             if (rays.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -275,9 +307,17 @@ namespace OpenSeas
                 mem.signalNear[p.thingIDNumber] = ++n;
                 if (n < SignalLooks) continue;
                 mem.signalNear.Clear();
-                mem.signalGreen = true;
                 MoteMaker.ThrowText(ray.DrawPos, map, "*clunk* GREEN", 4f);
                 int now = GenLocalDate.HourOfDay(map);
+                if (mem.signalGreen)
+                {
+                    mem.mailSet = true;
+                    mem.mailHour = (now + 1) % 24;
+                    Messages.Message(p.LabelShort + " has turned over a second signal gurnard on the tracks of the drowned railway station, green side up, so that two signals stand at clear. Somewhere far off down the line a bell rang twice in a signal box nobody has worked in for a hundred years: something else is coming through, at " + Hour(mem.mailHour) + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                mem.signalGreen = true;
+                mem.firstRay = ray.thingIDNumber;
                 string after;
                 if (mem.trainCame) after = " But the train has been and gone today.";
                 else if (mem.trainHour <= now + 1) after = " The train is due within the hour anyway.";

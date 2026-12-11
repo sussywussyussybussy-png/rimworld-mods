@@ -130,6 +130,8 @@ namespace OpenSeas
         public bool teaUp;
         public Dictionary<int, int> signalNear = new Dictionary<int, int>(); // round 726: diver -> looks beside a signal gurnard
         public bool signalGreen;
+        public int firstRay = -1, mailHour = -1;
+        public bool mailSet, mailCame;
         public Dictionary<int, int> lampFollow = new Dictionary<int, int>(); // round 727: diver -> looks following a tail-lamp glowworm
         public bool trunkFound;
         public Dictionary<int, int> stairDown = new Dictionary<int, int>();  // the drowned lighthouse (round 730): diver -> looks going down a stair
@@ -827,6 +829,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref signalNear, "osSignalNear", LookMode.Value, LookMode.Value);
             if (signalNear == null) signalNear = new Dictionary<int, int>();
             Scribe_Values.Look(ref signalGreen, "osSignalGreen", false);
+            Scribe_Values.Look(ref firstRay, "osFirstRay", -1);
+            Scribe_Values.Look(ref mailHour, "osMailHour", -1);
+            Scribe_Values.Look(ref mailSet, "osMailSet", false);
+            Scribe_Values.Look(ref mailCame, "osMailCame", false);
             Scribe_Collections.Look(ref lampFollow, "osLampFollow", LookMode.Value, LookMode.Value);
             if (lampFollow == null) lampFollow = new Dictionary<int, int>();
             Scribe_Values.Look(ref trunkFound, "osTrunkFound", false);

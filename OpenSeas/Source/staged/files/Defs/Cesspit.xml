@@ -31622,4 +31622,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE NIGHT MAIL going through (round 1458, PitStation.cs Mail) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_NightMail</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the night mail go through</label>
+        <description>The night mail came through the drowned station without stopping, all lit up, hands sorting letters in every window, and the wind of it nearly had my hat off. They threw a mailbag out as they went.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

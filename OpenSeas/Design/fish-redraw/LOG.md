@@ -1545,3 +1545,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 344: return to sender (phase 2)
 - A lost station trunk brought to the post office's pigeonholes by day is handed in for 40-90 silver and "returned lost luggage" (+3). Trunk description trimmed. Design round 1457.
 - Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 345: the night mail (phase 2)
+- A second signal gurnard turned green brings the night mail through the station an hour later: letter, +3 for divers on platforms, a mailbag thrown off. Design round 1458.
+- Files: Source/PitStation.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
