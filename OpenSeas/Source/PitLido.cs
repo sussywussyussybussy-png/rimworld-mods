@@ -22,6 +22,8 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - STALE AIR (round 1446). After closing (Stale) the pools' air goes flat: PitLandmarks.IsAir stops counting the pool
+//    floor as air until OpenHour, so a diver left in a pool after the bell is drowning again. Not once the gala is won.
 //  - FIRST IN THE POOL (round 1445). While the lido is open, the first colonist in a dive to stand in a pool (FirstIn,
 //    mem.firstIn) gets "first in the pool" (+3), a *SPLASH* and a message: the water's never better than first thing.
 //  - CLOSING TIME (round 743). The lido is open from OpenHour to CloseHour. At CloseHour, once a dive (lidoClosed),
@@ -340,6 +342,15 @@ namespace OpenSeas
             return 0f;
         }
 
+        // after closing the pools' air goes stale and breathes like water until opening time, unless the colony won the
+        // gala and the lifeguard keeps the pools for them (round 1446)
+        public static bool Stale(Map map)
+        {
+            if (map == null || Open(map)) return false;
+            PitLog log = PitLog.Get;
+            return log == null || !log.galaWon;
+        }
+
         public static bool Open(Map map)
         {
             int h = GenLocalDate.HourOfDay(map);
@@ -383,7 +394,7 @@ namespace OpenSeas
                     shark = pawn as FishPawn;
                 }
             }
-            Messages.Message("Six o'clock at the drowned lido: a bell on a pole by the turnstiles rang, DING DING DING, closing time, everybody out, and the lifeguard is off duty." + (shark != null ? " Down at the deep end of one of the pools of air, the drain cover lifted, and a drain snakehead slid out, gulping air." : ""), shark != null ? new LookTargets(shark) : new LookTargets(board), MessageTypeDefOf.ThreatSmall, false);
+            Messages.Message("Six o'clock at the drowned lido: a bell on a pole by the turnstiles rang, DING DING DING, closing time, everybody out, and the lifeguard is off duty." + (Stale(map) ? " The air in the pools went flat and stale with the bell; there's no breathing it now till eight." : "") + (shark != null ? " Down at the deep end of one of the pools of air, the drain cover lifted, and a drain snakehead slid out, gulping air." : ""), shark != null ? new LookTargets(shark) : new LookTargets(board), MessageTypeDefOf.ThreatSmall, false);
         }
 
         // ---------------------------------------------------------------- the wave machine (round 747)

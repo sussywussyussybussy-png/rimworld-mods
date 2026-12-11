@@ -64,7 +64,9 @@ namespace OpenSeas
         {
             if (p == null || !p.Spawned) return false;
             TerrainDef t = p.Position.GetTerrain(p.Map);
-            return t != null && (t.defName == AirFloor || t.defName == PitLido.PoolFloor);       // and the drowned lido's pool of air (round 740)
+            if (t == null) return false;
+            if (t.defName == AirFloor) return true;
+            return t.defName == PitLido.PoolFloor && !PitLido.Stale(p.Map);       // the drowned lido's pool of air (round 740), stale after closing (round 1446)
         }
 
         public override void MapComponentTick()

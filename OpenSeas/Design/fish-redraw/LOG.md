@@ -1497,3 +1497,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 332: first in the pool (phase 2)
 - Lido: the first colonist into a pool while the lido is open gets "first in the pool" (+3), a splash and a message, once a dive. Design round 1445.
 - Files: Source/PitLido.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 333: stale air after closing (phase 2)
+- Lido pools stop counting as air from the closing bell till 8h (unless the gala is won); the bell's message warns. Design round 1446.
+- Files: Source/PitLido.cs, Source/PitLandmarks.cs, Design/Cesspit.md. Compiled clean.
