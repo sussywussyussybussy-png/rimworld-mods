@@ -302,6 +302,18 @@ namespace OpenSeas
         }
 
         public const string TicketDef = "OS_PitFairTicket";
+
+        // THE BARKER COMES FOR ITS DUE (round 1343): a barker cormorant sees a diver carrying anything won at the fair
+        // (tickets, a goldfish in a bag) from OwedSight times as far, as if they owed it: from PitHunt.Watch.
+        public const float OwedSight = 1.75f;
+
+        public static float Owed(Pawn d, FishPawn f)
+        {
+            if (f == null || f.Fish == null || f.Fish.defName != BarkerDef || d == null || d.inventory == null) return 1f;
+            foreach (Thing t in d.inventory.innerContainer)
+                if (t.def.defName == TicketDef || t.def.defName == GoldfishDef) return OwedSight;
+            return 1f;
+        }
         public const int PrizeCost = 10;
 
         public static void Ticket(Pawn p, string go)

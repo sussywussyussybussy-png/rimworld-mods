@@ -1056,3 +1056,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 229: closed for winter (phase 2)
 - In the cesspit's winter (without the calliope iguana), the drowned fairground is closed: only the ghost train runs at night; a message once a dive (PitFair.Tick).
 - Files: Source/PitFair.cs, Source/PitMapMemory.cs; Design/Cesspit.md round 1342. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 230: the barker comes for its due (phase 2)
+- Barker cormorants spot divers carrying fair tickets or a bagged goldfish from 1.75x as far (PitFair.Owed in PitHunt.Watch).
+- Files: Source/PitFair.cs, Source/PitHunt.cs; Design/Cesspit.md round 1343. Compiles clean. Not tested in the game.

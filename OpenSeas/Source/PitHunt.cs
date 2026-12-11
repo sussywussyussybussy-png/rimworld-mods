@@ -447,6 +447,7 @@ namespace OpenSeas
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in the chimney swifts' cloud (round 1092)
                     seen *= PitDiverLamp.Seen(d, night);                                                  // a lit lamp in the dark is seen from further (round 1193)
                     seen *= PitWishes.Still(d, f, map);                                                   // the penny shark hunts by the jingle of pockets (round 1307)
+                    seen *= PitFair.Owed(d, f);                                                           // the barker cormorant comes for winnings (round 1343)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
