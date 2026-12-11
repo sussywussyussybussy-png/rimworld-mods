@@ -796,3 +796,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 164: a leviathan-sized catch (phase 2)
 - Carcasses of pit creatures of body size >= 4 (Leedsichthys etc.) need 4 able colonists ascending together to come up; otherwise the carrier drops it on the layer (message). The tether line refuses them; riding the line alone drops it.
 - Files: Source/PitBigHaul.cs (new), Source/CesspitDive.cs, Source/PitHaulLine.cs; Design/Cesspit.md round 1277 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 165: cages no longer spit live fish out (user bug)
+- LiveFish.InPen now checks for a cage building on the fish's cell (storage mods change the slot group parent, so every caged fish was released). PenHolds resolves a storage group owner to its first cage.
+- Files: Source/LiveFish.cs; Design/Cesspit.md round 1278. Compiles clean. Not tested in the game.

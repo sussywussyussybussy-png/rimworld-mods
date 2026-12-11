@@ -161,7 +161,7 @@ namespace OpenSeas
 
         public static bool PenHolds(IStoreSettingsParent owner, ThingDef live)
         {
-            Thing b = owner as Thing;
+            Thing b = OwnerThing(owner);
             if (b == null || b.def == null) return false;
             if (b.def.defName == CrateName) return true;
             LiveFishPen pen = b.def.GetModExtension<LiveFishPen>();
@@ -177,11 +177,41 @@ namespace OpenSeas
             return SizeOf(live) <= pen.maxSize;
         }
 
+        // A live fish set down on a cage stays there. Looked up by the building on its cell, not by the cell's slot
+        // group: storage mods (Adaptive Storage, stockpile groups) can give a cage's cells a slot group whose parent
+        // is not the cage, and every fish put in was let go (the user, 11 Dec).
         public static bool InPen(Thing t)
         {
             if (t == null || !t.Spawned) return false;
+            List<Thing> here = t.Position.GetThingList(t.Map);
+            for (int i = 0; i < here.Count; i++)
+            {
+                Thing b = here[i];
+                if (b is Building && b.def != null && (b.def.GetModExtension<LiveFishPen>() != null || b.def.defName == CrateName)) return true;
+            }
             SlotGroup g = t.Position.GetSlotGroup(t.Map);
             return g != null && g.parent != null && PenHolds(g.parent, t.def);
+        }
+
+        // The cage a storage settings' owner stands for: the cage itself, or the first cage of a linked storage group.
+        static Thing OwnerThing(object owner)
+        {
+            Thing b = owner as Thing;
+            if (b != null) return b;
+            if (owner == null) return null;
+            try
+            {
+                FieldInfo f = AccessTools.Field(owner.GetType(), "members");
+                System.Collections.IList m = f == null ? null : f.GetValue(owner) as System.Collections.IList;
+                if (m != null)
+                    for (int i = 0; i < m.Count; i++) { Thing t = m[i] as Thing; if (t != null) return t; }
+                PropertyInfo pp = AccessTools.Property(owner.GetType(), "parent");
+                if (pp != null) return pp.GetValue(owner, null) as Thing;
+                FieldInfo pf = AccessTools.Field(owner.GetType(), "parent");
+                if (pf != null) return pf.GetValue(owner) as Thing;
+            }
+            catch (Exception) { }
+            return null;
         }
 
         // ---- set down, caught, let go

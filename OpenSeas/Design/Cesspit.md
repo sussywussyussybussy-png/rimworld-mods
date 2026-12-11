@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1278 (11 Dec), cages no longer spit fish out
+Bug the user found: live fish put into a cage (the leviathan pen, the small cages, nearly all of them) were let go as animals the moment they were in. The check that keeps a set-down live fish (LiveFish.InPen) asked the cell's slot group for its cage, and with storage mods loaded (Adaptive Storage Framework, stockpile groups) that slot group's parent need not be the cage. It now looks for a cage building (any LiveFishPen, or the fishing crate) on the fish's own cell, falling back to the old check. Storage settings owned by a linked storage group now find their first cage too (OwnerThing). Not tested in the game.
+Files: Source/LiveFish.cs (InPen, PenHolds, OwnerThing).
+
 ### Round 1277 (11 Dec), a leviathan-sized catch
 The carcass of a creature of body size 4 or more (Leedsichthys, the biggest fish there has ever been, and the other giants of the deep) takes four divers on ropes to bring up the cesspit. A diver carrying one who goes up with fewer than four able colonists in the same ascent (themselves included) has to let go of it, and it is left on the layer, with a message; with four or more they haul it up between them, with a message. The tether line will not take one (it would part), and going up the line alone leaves it. ErrorOnce 81224495. Not tested in the game.
 Files: Source/PitBigHaul.cs (new), Source/CesspitDive.cs (SurfaceUp, both branches), Source/PitHaulLine.cs (Send, Ride).
