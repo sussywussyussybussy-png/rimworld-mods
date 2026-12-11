@@ -26900,4 +26900,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- the geyser landmark (round 1204, PitLandmarks.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Geyser</defName>
+    <label>geyser</label>
+    <description>A squat cone of crust built up in rings round a hole in the floor. It breathes out a thread of bubbles, and every so often it clears its throat.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Geyser</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+  </ThingDef>
+
 </Defs>

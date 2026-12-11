@@ -584,6 +584,7 @@ namespace OpenSeas
         }
 
         public void Arrived(Pawn p) { if (p != null) ready[p] = Find.TickManager.TicksGame + SurfaceWait; }
+        public void Ready(Pawn p) { if (p != null) ready.Remove(p); }        // no more waiting (a geyser's plume, round 1204)
 
         // How long a diver has been on the layer they are on, in ticks (a long time if not known).
         public int OnLayer(Pawn p)

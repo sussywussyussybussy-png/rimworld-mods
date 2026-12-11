@@ -311,7 +311,7 @@ What it means for the build:
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - ~~The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.~~ Done in round 1191 (a hide carried in the pack).
-- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, ~~a cage of a creature that can be freed and tamed~~ (the drowned menagerie's cages, round 710).
+- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), ~~a geyser that throws divers up a layer~~ (done in round 1204: it readies them to go straight up), ~~a cage of a creature that can be freed and tamed~~ (the drowned menagerie's cages, round 710).
 - ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
 - ~~A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.~~ Done in round 1186.
 - ~~A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.~~ Done in round 1193 (a lamp carried in the pack, with a lit/dark button).
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1204 (11 Dec), the geyser
+
+A seventh landmark (PitLandmarks.cs, weight 1.5, any layer): a geyser, a squat cone of crust built up in rings round a vent (OS_PitFeature_Geyser, art CesspitArt.py `geyser`, three looks, bubbles going up out of the mouth) on a ring of vent crust. Once found ("a geyser. Every so often it blows, and anyone standing by it is thrown up off the floor.") it blows every 2000 ticks: a look before it puffs, then a burst of bubbles and a splash, heard (the shoal splash). A colonist within two and a half cells rides the plume and is ready to go straight back up, without waiting for their breath (CesspitDive.Ready); a message says so if they were still waiting. A place to stand when the party needs to leave in a hurry.
+Files: Source/PitLandmarks.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Features/Geyser/GeyserA-C.png.
 
 ### Round 1203 (11 Dec), the shallows' own sounds
 The cesspit's own sea (the surface map) on screen has its quiet sounds too, as often as a layer (PitDeepSounds, now
