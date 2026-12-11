@@ -15503,6 +15503,9 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitGreatChart" />
+    </comps>
   </ThingDef>
 
   <!-- round 681: a drowned blanket from a cradle (PitNursery) -->

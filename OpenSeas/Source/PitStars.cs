@@ -168,9 +168,33 @@ namespace OpenSeas
         public const string CometDef = "Fish_Pit_CometEel";
         public const float CometSight = 14f, CometChance = 0.25f, CometTrue = 0.67f;
 
+        // THE COMET FORETOLD (round 1387). The great star chart, all twelve constellations on one sheet, is read the way the
+        // floor is read, and the colony can work out from it which night the next comet flying fish will cross the drowned
+        // observatory (PitLog.cometDay, a few days off, rolled again once it has passed). Its inspect pane says which.
+        // On that night the first diver who sees one go by always makes their wish, and it always comes true.
+        public static int CometDay()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return -1;
+            if (log.cometDay < GenDate.DaysPassed) log.cometDay = GenDate.DaysPassed + Rand.RangeInclusive(2, 7);
+            return log.cometDay;
+        }
+
+        static bool Foretold()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.cometDay != GenDate.DaysPassed) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GreatChartDef);
+            if (def == null) return false;
+            foreach (Map m in Find.Maps)
+                if (m.IsPlayerHome && m.listerThings.ThingsOfDef(def).Count > 0) return true;
+            return false;
+        }
+
         static void Comet(Map map, PitMapMemory mem)
         {
-            if (mem.cometWished || !PitBiomes.NightNow() || !Rand.Chance(CometChance)) return;
+            bool foretold = Foretold();
+            if (mem.cometWished || !PitBiomes.NightNow() || (!foretold && !Rand.Chance(CometChance))) return;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
@@ -179,13 +203,13 @@ namespace OpenSeas
                 {
                     if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(f.Position, CometSight) || !GenSight.LineOfSight(p.Position, f.Position, map)) continue;
                     mem.cometWished = true;
-                    Wish(p, f);
+                    Wish(p, f, foretold);
                     return;
                 }
             }
         }
 
-        static void Wish(Pawn p, FishPawn comet)
+        static void Wish(Pawn p, FishPawn comet, bool foretold)
         {
             Map home = CesspitDiving.Surface();
             if (home == null) home = Find.AnyPlayerHomeMap;
@@ -194,7 +218,8 @@ namespace OpenSeas
             MoteMaker.ThrowText(comet.DrawPos, comet.Map, "*whoosh*", 3f);
             MoteMaker.ThrowText(p.DrawPos, p.Map, "*makes a wish*", 3f);
             string head = "A comet flying fish went by over the floor of the drowned observatory, white and fast, skimming, its long blue-banded fins spread and its wake streaming out behind it like a tail, and " + p.LabelShort + " shut their eyes and made a wish on it: " + PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\n\n";
-            if (home == null || !Rand.Chance(CometTrue))
+            if (foretold) head += "It was the night the great star chart at home said it would be. A wish on a foretold comet does not go astray.\n\n";
+            if (home == null || (!foretold && !Rand.Chance(CometTrue)))
             {
                 Find.LetterStack.ReceiveLetter("A wish on a comet", head + "It was only a flying fish. But it was a very fine one, and " + p.LabelShort + " is glad to have seen it.", LetterDefOf.NeutralEvent, new LookTargets(p));
                 return;
@@ -572,6 +597,20 @@ namespace OpenSeas
             return "The constellation " + constellation + ", charted in the floor of the drowned observatory. Read by " + readers.Count + (readers.Count == 1 ? " colonist." : " colonists.");
         }
     }
+
+    // the great star chart foretells the comet (round 1387)
+    public class CompPitGreatChart : ThingComp
+    {
+        public override string CompInspectStringExtra()
+        {
+            int day = PitStars.CometDay();
+            if (day < 0) return null;
+            int to = day - GenDate.DaysPassed;
+            return "Read by the lights, the next comet flying fish crosses the drowned observatory " + (to <= 0 ? "tonight." : to == 1 ? "tomorrow night." : "in " + to + " nights.");
+        }
+    }
+
+    public class CompProperties_PitGreatChart : CompProperties { public CompProperties_PitGreatChart() { compClass = typeof(CompPitGreatChart); } }
 
     // a moon abalone's shell, waxing and waning with the drowned moon (round 677)
     public class CompPitMoonShell : ThingComp

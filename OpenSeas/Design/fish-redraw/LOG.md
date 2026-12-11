@@ -1234,3 +1234,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 273: the colony from below (phase 2)
 - PitStars.FromBelow: charting at the biggest telescope (lowest thingID) with the astronomer helping, once a dive (mem.sawHome saved): a letter of the home map's colonists' jobs and weather, OS_PitThought_SawHomeFromBelow (+4, 3 days). ErrorOnce 81237070.
 - Files: Source/PitStars.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 274: the comet foretold (phase 2)
+- PitLog.cometDay (saved; rolled 2-7 days ahead once passed by PitStars.CometDay); CompPitGreatChart on OS_PitGreatStarChart shows it. PitStars.Foretold (a great chart on a player home map, on that day) skips the comet's 1-in-4 and CometTrue roll; Wish takes foretold.
+- Files: Source/PitStars.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
