@@ -32,3 +32,12 @@ One entry per round: date, what changed, files.
   the deeper and the more quick climbs in a row. Compiled clean; Cesspit.xml parses.
 - Files: Source/PitBends.cs (new), Source/CesspitDive.cs (OnLayer; Ascent on both ways up),
   Source/staged/files/Defs/Cesspit.xml (OS_PitBends), Design/Cesspit.md (round 1118; idea struck).
+
+## 2026-12-11, round 5: the decompression chamber (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- A bed on the cesspit's beach that clears the bends fast; the bends made tendable so divers lie down. Art drawn and
+  looked at in all three views. Compiled clean; Cesspit.xml parses. Untested in game: the def inherits vanilla's
+  BedWithQualityBase.
+- Files: Source/PitBends.cs (Building_PitChamber), Source/staged/files/Defs/Cesspit.xml (chamber; bends tendable),
+  Source/AudioGen/cloud/CesspitArt.py (decompressionchamber), Textures/OpenSeas/Cesspit/PitDecompressionChamber_*.png,
+  Design/Cesspit.md (round 1119).

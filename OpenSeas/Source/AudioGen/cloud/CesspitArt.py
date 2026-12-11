@@ -5604,6 +5604,60 @@ def plants():
     for kind in PLANTS: _harvest(kind)
 
 
+def decompressionchamber():
+    # round 1119: the decompression chamber on the beach, seen from above: a riveted teal iron cylinder with rounded
+    # ends, iron hoops, a round window over the head, a brass wheel on the hatch at the foot and a pressure gauge on its
+    # side; light from the upper left. North has the head at the top; south is it flipped; east is it turned head right.
+    W, H = 166, 294
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    teal = (64, 150, 148, 255); light = (120, 200, 192, 255); dark = (36, 96, 98, 255)
+    iron = (70, 76, 82, 255); ironl = (120, 128, 134, 255)
+    x0, x1, y0, y1 = 26, 140, 14, 280
+    d.rounded_rectangle([x0, y0, x1, y1], radius=56, fill=teal, outline=OUTLINE, width=4)                  # the body
+    d.rounded_rectangle([x0 + 8, y0 + 18, x0 + 30, y1 - 18], radius=11, fill=light)                         # lit side
+    d.rounded_rectangle([x1 - 26, y0 + 22, x1 - 8, y1 - 22], radius=9, fill=dark)                           # shaded side
+    for y in (78, 150, 222):                                                                                 # iron hoops
+        d.rectangle([x0 + 2, y - 6, x1 - 2, y + 6], fill=iron, outline=OUTLINE, width=2)
+        d.line([(x0 + 6, y - 3), (x1 - 30, y - 3)], fill=ironl, width=2)
+        for x in range(x0 + 12, x1 - 6, 16): d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(40, 44, 48, 255))
+    for y in range(40, 262, 18):                                                                             # rivets down each side
+        for x in (x0 + 7, x1 - 7):
+            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(30, 70, 72, 255))
+    cx, cy = (x0 + x1) // 2, 46                                                                              # the window at the head
+    d.ellipse([cx - 26, cy - 24, cx + 26, cy + 28], fill=iron, outline=OUTLINE, width=3)
+    d.ellipse([cx - 18, cy - 16, cx + 18, cy + 20], fill=(150, 210, 230, 255), outline=OUTLINE, width=2)
+    d.chord([cx - 18, cy - 16, cx + 18, cy + 20], 200, 300, fill=(230, 250, 255, 255))
+    for a in range(0, 360, 45):
+        import math
+        rx, ry = cx + 22 * math.cos(math.radians(a)), cy + 2 + 22 * math.sin(math.radians(a))
+        d.ellipse([rx - 2, ry - 2, rx + 2, ry + 2], fill=(40, 44, 48, 255))
+    wx, wy = cx, 252                                                                                         # the hatch wheel at the foot
+    brass = (204, 164, 74, 255); brassl = (246, 220, 140, 255)
+    d.ellipse([wx - 22, wy - 18, wx + 22, wy + 18], fill=iron, outline=OUTLINE, width=3)
+    d.ellipse([wx - 17, wy - 14, wx + 17, wy + 14], outline=brass, width=5)
+    for a in (0, 60, 120):
+        import math
+        dx, dy = 17 * math.cos(math.radians(a)), 14 * math.sin(math.radians(a))
+        d.line([(wx - dx, wy - dy), (wx + dx, wy + dy)], fill=brass, width=4)
+    d.ellipse([wx - 5, wy - 5, wx + 5, wy + 5], fill=brassl, outline=OUTLINE)
+    d.arc([wx - 17, wy - 14, wx + 17, wy + 14], 190, 260, fill=brassl, width=2)
+    gx, gy = x1 - 18, 116                                                                                    # the pressure gauge
+    d.line([(gx, gy), (x1 - 2, gy + 26)], fill=iron, width=4)
+    d.ellipse([gx - 13, gy - 13, gx + 13, gy + 13], fill=brass, outline=OUTLINE, width=2)
+    d.ellipse([gx - 9, gy - 9, gx + 9, gy + 9], fill=(244, 240, 226, 255))
+    d.line([(gx, gy), (gx + 6, gy - 5)], fill=(180, 30, 30, 255), width=2)
+    d.arc([gx - 9, gy - 9, gx + 9, gy + 9], 120, 60, fill=(60, 60, 60, 255), width=1)
+    def shadowed(body):                                                                                      # a soft shadow down and right
+        out = Image.new('RGBA', body.size, (0, 0, 0, 0))
+        sh = Image.new('RGBA', body.size, (0, 0, 0, 0)); sh.putalpha(body.split()[3].point(lambda a: 60 if a > 0 else 0))
+        out.alpha_composite(sh, (6, 8)); out.alpha_composite(body)
+        return out
+    shadowed(im).save(OUT + 'PitDecompressionChamber_north.png')
+    shadowed(im.transpose(Image.FLIP_TOP_BOTTOM)).save(OUT + 'PitDecompressionChamber_south.png')
+    east = im.rotate(-90, expand=True)
+    shadowed(east.resize((east.width, east.height))).save(OUT + 'PitDecompressionChamber_east.png')
+
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
