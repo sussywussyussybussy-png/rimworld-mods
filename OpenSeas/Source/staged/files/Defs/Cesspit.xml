@@ -16325,7 +16325,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitWickLight</defName>
     <label>wick-light</label>
-    <description>The end of a wick firehawk's stick, the length of a thumb, a short curl of charred wood with a flame of warm light at its tip, that does not go out in water and does not burn down. The wick firehawks go round the drowned lighthouse at night lighting the lamps with them.\n\nA diver carrying one can always find the spiral stairs in the lighthouse's fog.</description>
+    <description>The end of a wick firehawk's stick, the length of a thumb, a short curl of charred wood with a flame of warm light at its tip, that does not go out in water and does not burn down. The wick firehawks go round the drowned lighthouse at night lighting the lamps with them.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitWickLight</texPath>
@@ -16333,6 +16333,14 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>0.5</drawSize>
     </graphicData>
     <stackLimit>5</stackLimit>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(250,200,120,0)</glowColor>
+      </li>
+      <li Class="OpenSeas.CompProperties_PitWickLight" />
+    </comps>
     <tradeability>Sellable</tradeability>
     <statBases>
       <MarketValue>25</MarketValue>
@@ -31312,6 +31320,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>a present from everywhere</label>
         <description>Eight snow globes from eight places nobody has heard of, and then a ninth with us in it. Somewhere at the bottom of the sea, we are a place too.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- A CANDLELIT DINNER (round 1438, PitLighthouse.cs CompPitWickLight) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Candlelit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>candlelit dinner</label>
+        <description>Dinner by the light of five wick-lights from the drowned lighthouse, little warm flames that don't flicker, don't burn down, and make everybody's face look kind.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>

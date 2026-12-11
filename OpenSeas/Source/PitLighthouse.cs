@@ -40,6 +40,9 @@
 //  - WICK-LIGHTS (round 737). The wick firehawks go round at night lighting the lamps: in fog, a stair with a wick
 //    firehawk by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
 //    firehawk leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
+//    Round 1438 (CompPitWickLight): at home a wick-light glows warm wherever it is set down; and five or more of them
+//    (counted by stack) within CandleReach of somebody eating at a table, of an evening (CandleFrom to CandleTo), make
+//    it a candlelit dinner ("candlelit dinner", +3).
 //  - COUNTING THE STEPS (round 738). By day, a diver who keeps beside a stair wallcreeper (within Reach + 1) EelLooks looks
 //    goes down with it, counting, once a dive (stepsCounted): there are BaseSteps + PitLog.stairSteps steps, one more
 //    than the last time anyone counted, every time. "counted the lighthouse steps" (+2), and the keeper's log notes it.
@@ -491,6 +494,58 @@ namespace OpenSeas
                 if (n > 0) Messages.Message("The lighthouse lamp's beam has gone round in the dark and caught " + n + (n == 1 ? " enemy" : " enemies") + " in it, dazzled.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lighthouse lamp at home: " + e, 81224124); }
+        }
+    }
+
+    // wick-lights at home: a warm little light, and five of them make a candlelit dinner (round 1438)
+    public class CompProperties_PitWickLight : CompProperties
+    {
+        public CompProperties_PitWickLight() { compClass = typeof(CompPitWickLight); }
+    }
+
+    public class CompPitWickLight : ThingComp
+    {
+        public const int CandleFrom = 17, CandleTo = 23, Candles = 5;
+        public const float CandleReach = 2.5f;
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (!parent.Spawned) return;
+            try
+            {
+                Map map = parent.Map;
+                int h = GenLocalDate.HourOfDay(map);
+                if (h < CandleFrom || h > CandleTo) return;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.CurJobDef != JobDefOf.Ingest || !p.Position.InHorDistOf(parent.Position, CandleReach) || !AtTable(p)) continue;
+                    if (Lights(map, p.Position) < Candles) continue;
+                    PitThoughts.Give(p, "OS_PitThought_Candlelit");
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a candlelit dinner: " + e, 81237120); }
+        }
+
+        static bool AtTable(Pawn p)
+        {
+            foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(p))
+            {
+                if (!c.InBounds(p.Map)) continue;
+                Building b = c.GetEdifice(p.Map);
+                if (b != null && b.def.surfaceType == SurfaceType.Eat) return true;
+            }
+            return false;
+        }
+
+        static int Lights(Map map, IntVec3 at)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.WickDef);
+            if (def == null) return 0;
+            int n = 0;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(at, CandleReach)) n += all[i].stackCount;
+            return n;
         }
     }
 }

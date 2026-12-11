@@ -1465,3 +1465,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 324: fires on the shore (phase 2)
 - Design round 1437. Keeper's log entries written during a raid at home say "Saw fires on the shore."; the logbook near the sushi bar is read aloud in reviews (+0.1, quotes the last entry).
 - Files: Source/PitLighthouse.cs, Source/SushiBar.cs. Compiled clean; ErrorOnce 81237119 used (next free 81237120).
+
+## 2026-12-11, round 325: a candlelit dinner (phase 2)
+- Design round 1438. Wick-lights glow (warm glower). Five or more within 2.5 cells of a colonist eating at a table in the evening give "candlelit dinner" (+3).
+- Files: Source/PitLighthouse.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean; ErrorOnce 81237120 used (next free 81237121).
