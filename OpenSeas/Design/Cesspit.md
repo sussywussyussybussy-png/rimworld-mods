@@ -239,7 +239,7 @@ What it means for the build:
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
 - A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
-- A lost diver's gear, found on a deeper layer, from someone who never came up.
+- ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1206 (11 Dec), someone who never came up
+
+An eighth landmark (PitLandmarks.cs, weight 1.5, layer 2 and down): what is left of a diver who never came up, on a patch of dark silt. Their pit helmet, worn through (a fifth to under half its hit points), half the time their diver's lamp, often a flare or two, a few coins. When a colonist finds it, a letter with the note they scratched on a slate, one of six ("I only came down for one more look."). No new art: the things are the mod's own.
+Files: Source/PitLandmarks.cs.
 
 ### Round 1205 (11 Dec), drawn to the lamp
 

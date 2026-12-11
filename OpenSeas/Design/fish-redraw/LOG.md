@@ -461,3 +461,7 @@
 ## 2026-12-11, round 91: drawn to the lamp (phase 2)
 - At night a lit diver's lamp draws small wild non-hunting creatures in from 12 cells until six hang round the diver; a message the first time on a layer
 - Files: Source/PitDiverLamp.cs, Design/Cesspit.md
+
+## 2026-12-11, round 92: someone who never came up (phase 2)
+- New landmark (layer 2+): a lost diver's worn helmet, maybe a lamp and flares, a few coins on dark silt; a letter with one of six last notes when found
+- Files: Source/PitLandmarks.cs, Design/Cesspit.md
