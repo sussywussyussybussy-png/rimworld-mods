@@ -1300,3 +1300,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitSalt.Ascending, hooked in CesspitDive.SurfaceUp: surfacing with a hostile or manhunter within 15 cells sets PitLog.lookedBackFace; otherwise OS_PitThought_DidntLookBack.
 - PitSalt.Face: the next salt cathedral dive spawns a silent new pillar with that diver's face, plus a letter (mem.faceStood). ErrorOnce 81237081-82; next free 81237083.
 - Files: Source/PitSalt.cs, Source/CesspitDive.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 290: like a dog (phase 2)
+- Feeding the man-eater at seven on three menagerie dives running (an early feed resets; PitLog.sevenIds/sevenRuns) makes that diver its friend for good (PitLog.manEaterFriend), with a letter.
+- PitMenagerie.Heel (every layer tick): with the friend on the layer, man-eaters drop their manhunt and jog to the friend's side; a caged man-eater let out comes out calm.
+- ErrorOnce 81237083-84; next free 81237085.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs, Design/Cesspit.md.

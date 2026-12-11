@@ -703,7 +703,7 @@ What it means for the build:
 - The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.
 - The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
 - A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.
-- Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.
+- ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
 - A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.
 - Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.
 - Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1403 (11 Dec), like a dog
+
+A diver's first feed of the man-eater each menagerie dive now counts toward a run (PitLog.sevenIds/sevenRuns): fed at seven, the run goes up; fed early, it starts again. At three running, that diver is the man-eater's friend for good (PitLog.manEaterFriend) and gets a letter. From then, whenever they are on the menagerie layer, PitMenagerie.Heel calms every man-eater dhole there and jogs it to their side, re-aimed each look, with a "*at X's heel*" mote now and then. A man-eater let out of a cage comes out calm while they are there.
+
+Files: Source/PitMenagerie.cs, Source/PitLog.cs.
 
 ### Round 1402 (11 Dec), the look-back pillar
 

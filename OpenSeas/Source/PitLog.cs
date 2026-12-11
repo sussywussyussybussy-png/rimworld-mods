@@ -42,6 +42,7 @@ namespace OpenSeas
         public bool harmonyTold;                                                   // two of the diva's partners have sung her song together (PitStage, round 1316)
         public bool steamEel;                                                      // the steam eel has come up the beach spring (PitBath, round 1314)
         public int lookBackId = -1; public string lookedBackFace;                     // round 1402: who the last salt voice asked not to look back; whose face the new pillar has
+        public List<int> sevenIds = new List<int>(), sevenRuns = new List<int>(); public int manEaterFriend = -1;  // round 1403: dives running each diver fed the man-eater at seven; whom it follows
         public int draye;                                                          // Wil and Wenna Draye: 0 not met, 1 Wenna due, 2 asked, 3 Wil first, 4 Wenna first, 5 together (PitSalt, round 1302)
         public int exhibit = -1;                                                   // the last exhibit, out of the tank (PitAquarium, round 628)
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
@@ -231,6 +232,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
             Scribe_Values.Look(ref draye, "osPitLogDraye", 0);
+            Scribe_Collections.Look(ref sevenIds, "osPitLogSevenIds", LookMode.Value);
+            Scribe_Collections.Look(ref sevenRuns, "osPitLogSevenRuns", LookMode.Value);
+            if (sevenIds == null || sevenRuns == null || sevenIds.Count != sevenRuns.Count) { sevenIds = new List<int>(); sevenRuns = new List<int>(); }
+            Scribe_Values.Look(ref manEaterFriend, "osPitLogManEaterFriend", -1);
             Scribe_Values.Look(ref lookBackId, "osPitLogLookBackId", -1);
             Scribe_Values.Look(ref lookedBackFace, "osPitLogLookedBackFace");
             Scribe_Values.Look(ref steamEel, "osPitLogSteamEel", false);

@@ -44,11 +44,16 @@
 //    together, ParadeSize of them, harmless, past the empty wagons (spawned at the last cage), with a drum somewhere;
 //    everyone in the colony gets "the last parade" (+5, three days), a letter, and the menagerie's drum is left behind
 //    (OS_PitParadeDrum): once a day a colonist beats it, and everyone awake within Earshot cheers up (DrumJoy).
+//  - LIKE A DOG (round 1403, Running, Heel). A diver who feeds the man-eater at seven on RunNeeded menagerie dives in a
+//    row (an early feed breaks the run; PitLog.sevenRuns) is its friend for good (PitLog.manEaterFriend): from then,
+//    whenever that diver is on the layer, every man-eater there stops hunting and trots at their heel (a Goto beside
+//    them, re-aimed each look), and a man-eater let out of a cage comes out calm. A letter, once.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -88,6 +93,8 @@ namespace OpenSeas
             }
             try { Jumbo(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81237001); }
+            try { Heel(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the man-eater at heel: " + e, 81237084); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -422,7 +429,54 @@ namespace OpenSeas
                 if (mem.fedShark.Contains(p.thingIDNumber)) continue;
                 mem.fedShark.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_FedManEater", onTime ? 1 : 0);
+                try { Running(p, onTime); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] fed at seven, dives running: " + e, 81237083); }
                 Messages.Message("The man-eater came at " + p.LabelShort + " out of the dark of the drowned menagerie, and " + p.LabelShort + " held out the " + what + " from their pack, and it took that instead, and went off with it, slow and full" + (onTime ? ". It was seven o'clock exactly: feeding time, the way it was always fed, and it seemed to know." : ". It's fed at seven, by the board; it was hungry early."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public const int RunNeeded = 3;
+        public const float HeelReach = 3.5f;
+
+        static void Running(Pawn p, bool onTime)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.manEaterFriend >= 0) return;
+            int i = log.sevenIds.IndexOf(p.thingIDNumber);
+            if (i < 0) { log.sevenIds.Add(p.thingIDNumber); log.sevenRuns.Add(0); i = log.sevenIds.Count - 1; }
+            log.sevenRuns[i] = onTime ? log.sevenRuns[i] + 1 : 0;
+            if (log.sevenRuns[i] < RunNeeded) return;
+            log.manEaterFriend = p.thingIDNumber;
+            Find.LetterStack.ReceiveLetter("Like a dog",
+                "Three dives running, " + p.LabelShort + " has been in the drowned menagerie at seven o'clock with meat in their pack, and the man-eater has come for it, and been fed, on time, the way somebody used to feed it every night.\n\nTonight, when it had eaten, it did not go off into the dark. It stood and looked at " + p.LabelShort + " for a long while. Then it came and sat down beside them, heavily, the way a dog does.\n\nIt will not hunt " + p.LabelShort + " again. Wherever they are in the menagerie, it will be at their heel.",
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        static Pawn Friend(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.manEaterFriend < 0) return null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.thingIDNumber == log.manEaterFriend && !p.Dead) return p;
+            return null;
+        }
+
+        static void Heel(Map map)
+        {
+            Pawn friend = Friend(map);
+            if (friend == null) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != SharkDef) continue;
+                if (f.InMentalState) f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                if (f.stances != null && f.stances.stunner != null && f.stances.stunner.Stunned) continue;
+                if (f.Position.InHorDistOf(friend.Position, HeelReach) || f.jobs == null) continue;
+                IntVec3 to = CellFinder.RandomClosewalkCellNear(friend.Position, map, 2);
+                if (!to.IsValid || !f.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) continue;
+                Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                job.locomotionUrgency = LocomotionUrgency.Jog;
+                f.jobs.StartJob(job, JobCondition.InterruptForced);
+                if (Rand.Chance(0.1f)) MoteMaker.ThrowText(f.DrawPos, map, "*at " + friend.LabelShort + "'s heel*", 3f);
             }
         }
 
@@ -519,7 +573,7 @@ namespace OpenSeas
             if (roll < ManEater && jumbo == null)
             {
                 FishPawn shark = Spawn(SharkDef, map, cage.Position);
-                if (shark != null && shark.mindState != null) shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true);
+                if (shark != null && shark.mindState != null && Friend(map) == null) shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true);
                 Find.LetterStack.ReceiveLetter("The man-eater", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says " + board + ", and the door swung open, and the straw at the back of the cage stood up. It was not empty. It was the man-eater, fed at seven, and it is late.", LetterDefOf.ThreatSmall, new LookTargets(shark != null ? (Thing)shark : p));
                 return;
             }
