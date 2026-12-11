@@ -237,6 +237,7 @@ What it means for the build:
 
 ## Ideas (add to this every round)
 - **The user (11 Dec): build every open idea below, one a round, except night-only dishes (not worth it).**
+- **The user (11 Dec): the goal is to make the cesspit as lively as possible, and every layer beautiful in its own way. Keep hunting bugs that stop it from coming alive.**
 - ~~A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).~~ Done in round 1214.
 - ~~A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.~~ Done in round 1207 (the tether winch, lengthened for ever at a doubling cost).
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
