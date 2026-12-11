@@ -4551,6 +4551,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1370 (11 Dec), fix: two duplicate thoughts
+
+A def audit. Every OS_Pit and Fish_Pit name the code asks for exists (or is made in code), and every texture, worn and icon path in the defs has its file. But two ThoughtDefs were defined twice, which the game reports as an error and then keeps only one: the steam organ's dance (round 1341) reused the drowned ballroom's "danced together", and the mourning whale's song reused the bowhead's "heard the bowhead sing". Renamed the later ones to OS_PitThought_OrganDance and OS_PitThought_MourningWhaleSong, so all four thoughts work as written.
+
+Files: Defs/Cesspit.xml, Source/PitFair.cs, Source/PitWhaleSong.cs.
+
 ### Round 1369 (11 Dec), fix: franked mailbags kept apart
 
 A stacking audit of every stackable cesspit item with saved state. Mailbags (stack 5) had no stacking rule, so a franked bag merged with plain ones lost or spread its mark (and now its collector's value). Franked and unfranked bags no longer stack, and a bag split off a stack keeps its mark. Everything else checked was fine (stamps fixed in round 1363; the rest are stack 1 or stateless).
@@ -4712,7 +4718,7 @@ In the cesspit's winter, unless the calliope iguana is on the layer to play, the
 Files: Source/PitFair.cs, Source/PitMapMemory.cs.
 
 ### Round 1341 (11 Dec), a dance to the steam organ
-Once an evening, while the steam organ at home plays (six to nine), two colonists awake and free within its earshot now and then take each other's hands and dance a turn: a social memory each way, "danced with me to the steam organ" (+8 opinion, +3 mood, ten days), and a message (Building_PitSteamOrgan.Dance).
+Once an evening, while the steam organ at home plays (six to nine), two colonists awake and free within its earshot now and then take each other's hands and dance a turn: a social memory each way, "danced with me to the steam organ" (OS_PitThought_OrganDance, +8 opinion, +3 mood, ten days), and a message (Building_PitSteamOrgan.Dance).
 Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1340 (11 Dec), a whole tune

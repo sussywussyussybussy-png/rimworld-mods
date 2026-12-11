@@ -13,7 +13,7 @@ namespace OpenSeas
 {
     public static class PitWhaleSong
     {
-        public const string Whale = "Fish_Pit_MourningWhale", Sound = "OS_Pit_WhaleSong", Thought = "OS_PitThought_WhaleSong";
+        public const string Whale = "Fish_Pit_MourningWhale", Sound = "OS_Pit_WhaleSong", Thought = "OS_PitThought_MourningWhaleSong";
         public const float Chance = 1f / 16f, Reach = 25f;
 
         public static void Tick(Map map)

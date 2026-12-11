@@ -25882,7 +25882,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </SoundDef>
 
   <ThoughtDef>
-    <defName>OS_PitThought_WhaleSong</defName>
+    <defName>OS_PitThought_MourningWhaleSong</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -30158,7 +30158,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
 
   <!-- A DANCE (round 1341, Building_PitSteamOrgan.Dance) -->
   <ThoughtDef>
-    <defName>OS_PitThought_DancedTogether</defName>
+    <defName>OS_PitThought_OrganDance</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
     <durationDays>10</durationDays>
     <stackLimit>5</stackLimit>

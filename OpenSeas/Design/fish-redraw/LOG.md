@@ -1164,3 +1164,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 256: fix, franked mailbags kept apart (phase 2)
 - Audit of stackable items with OpenSeas comps. CompPitMailbag gets AllowStackWith (franked must match) and PostSplitOff (copies franked). Others fine.
 - Files: Source/PitPost.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 257: fix, two duplicate thoughts (phase 2)
+- Audit: code def names all exist; all texture/worn/icon paths have files; duplicate defNames found: OS_PitThought_DancedTogether (ballroom + steam organ) and OS_PitThought_WhaleSong (bowhead + mourning whale). Renamed the later to OS_PitThought_OrganDance (PitFair) and OS_PitThought_MourningWhaleSong (PitWhaleSong).
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/PitFair.cs, Source/PitWhaleSong.cs, Design/Cesspit.md.

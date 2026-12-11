@@ -563,7 +563,7 @@ namespace OpenSeas
         {
             int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
             if (day == danceDay || heard.Count < 2 || !Rand.Chance(DanceChance)) return;
-            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_DancedTogether");
+            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_OrganDance");
             if (td == null) return;
             danceDay = day;
             heard.Shuffle();
