@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1158 (11 Dec), the sunsucker's sun
+- The sunsucker of the crystal shallows lies still on the sand by day, drinking the sun through its back (it no longer wanders off), and from 19 to 22 o'clock it gives the sun back: a gold light moving with it over the darkening shallows. The night risers from layer 1 that make light carry it on the surface too
+- PitLiveLight now runs on the cesspit's own sea as well as the layers, its lights kept per map; the sunsucker's gold is in PitGlow (its imagined dishes glow gold too); ErrorOnce 81224410
+
 ### Round 1157 (11 Dec), rainbows in the shallows
 - On the cesspit's own sea, in the high sun (11 to 15 o'clock, no rain, a bright sky), a prism perch near a colonist turns now and then and throws a rainbow: a little spray of every colour round it. The colonist who sees it gets "rainbows in the shallows" (+2, half a day; once a day each)
 - PitPrism.cs, from PitHunt's 250-tick list on the surface; thought OS_PitThought_ShallowsRainbow; ErrorOnce 81224409

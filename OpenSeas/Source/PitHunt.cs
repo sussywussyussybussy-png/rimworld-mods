@@ -87,7 +87,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] rainbows in the shallows: " + e, 81224409); }
             try { PitBoil.Tick(map); }        // the shoal boils, on the surface (PitBoil.cs, round 1156)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shoal boiling: " + e, 81224408); }
-            try { PitLiveLight.Tick(map); }        // lights that swim (PitLiveLight.cs, round 1155)
+            try { PitLiveLight.Tick(map); }        // lights that swim (PitLiveLight.cs, round 1155; the surface's sunsuckers, 1158)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the creatures' lights: " + e, 81224407); }
             try { PitOtter.Tick(map); }        // the otter's pearl (PitOtter.cs, round 1151)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the otter's pearl: " + e, 81224405); }

@@ -44,6 +44,7 @@ namespace OpenSeas
             { "Fish_Pit_MirrorStar", new ColorInt(230, 240, 255, 0) },      // a mirror urchin (redesign 57)
             { "Fish_Pit_FrostKrill", new ColorInt(160, 220, 255, 0) },
             { "Fish_Pit_LanternJelly", new ColorInt(255, 200, 120, 0) },      // round 1155: its lantern
+            { "Fish_Pit_Sunsucker", new ColorInt(255, 196, 90, 0) },         // round 1158: the sun it drank
             { "Fish_Pit_LamplighterOctopus", new ColorInt(255, 214, 140, 0) },     // round 1155: the lamps it carries
             { "Fish_Pit_AuroraStar", new ColorInt(120, 255, 190, 0) },
             { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder bombardier beetle (redesign 54)

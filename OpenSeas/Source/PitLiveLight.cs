@@ -4,10 +4,15 @@
 // glower (OS_PitCreatureLight) that is moved to where the creature is every 250 ticks (from PitHunt), so the dark of
 // the layer is pricked with moving lights. At most MaxLights at once, the nearest to the divers first; by day, and when
 // a creature dies or goes, its light goes out. Kept per map, not saved: lights left lying from before (a loaded game) are put out
-// first. ErrorOnce 81224407. Not tested in the game. C# 5.
+// first. ErrorOnce 81224407.
+// THE SUNSUCKER'S SUN (round 1158). On the cesspit's own sea too: the sunsucker lies still on the sand by day drinking
+// the sun through its back (kept waiting where it is), and from 19 to 22 o'clock it gives the sun back, a gold light
+// moving with it over the dark shallows; the night risers that make light carry it there too. ErrorOnce 81224410.
+// Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -15,29 +20,39 @@ namespace OpenSeas
     {
         public const string LightDef = "OS_PitCreatureLight";
         public const int MaxLights = 24;
-        static readonly Dictionary<int, Thing> lights = new Dictionary<int, Thing>();     // creature id -> its light
-        static Map last;
+        static readonly Dictionary<int, Dictionary<int, Thing>> byMap = new Dictionary<int, Dictionary<int, Thing>>();     // map id -> creature id -> its light
 
         public static void Tick(Map map)
         {
-            if (map == null || CesspitLayers.DepthOf(map) < 1) return;
+            bool surface = Cesspit.IsSurface(map);
+            if (map == null || (!surface && CesspitLayers.DepthOf(map) < 1)) return;
             ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(LightDef);
             if (ld == null) return;
-            if (map != last)
+            Dictionary<int, Thing> lights;
+            if (!byMap.TryGetValue(map.uniqueID, out lights))
             {
-                // a new layer, or a game loaded: any light left lying from before is nobody's now
-                lights.Clear(); last = map;
+                // a map first seen this session (a new layer, or a game loaded): any light left lying from before is nobody's now
+                lights = new Dictionary<int, Thing>();
+                byMap[map.uniqueID] = lights;
                 List<Thing> old = new List<Thing>(map.listerThings.ThingsOfDef(ld));
                 for (int i = 0; i < old.Count; i++) Out(old[i]);
             }
-            if (!PitBiomes.NightNow()) { Clear(); return; }
+            int hour = GenLocalDate.HourOfDay(map);
+            bool night = PitBiomes.NightNow();
+            if (surface)
+            {
+                try { Bask(map, night || hour == 19); }
+                catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the sunsuckers basking: " + e, 81224410); }
+            }
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             var glowing = new List<Pawn>();
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
-                if (f != null && !f.Dead && f.Spawned && f.Fish != null && PitGlow.LightOf(f.Fish.defName) != null) glowing.Add(f);
+                if (f == null || f.Dead || !f.Spawned || f.Fish == null || PitGlow.LightOf(f.Fish.defName) == null) continue;
+                bool sun = f.Fish.defName == Sunsucker;
+                if (sun ? (hour >= 19 && hour <= 22) : night) glowing.Add(f);
             }
             if (glowing.Count > MaxLights && ours.Count > 0)
                 glowing.Sort(delegate(Pawn a, Pawn b) { return Near(a, ours).CompareTo(Near(b, ours)); });
@@ -67,6 +82,25 @@ namespace OpenSeas
             if (gone != null) for (int i = 0; i < gone.Count; i++) { Out(lights[gone[i]]); lights.Remove(gone[i]); }
         }
 
+        public const string Sunsucker = "Fish_Pit_Sunsucker";
+
+        // by day the sunsuckers lie still on the sand, in the sun
+        static void Bask(Map map, bool dark)
+        {
+            if (dark) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.InMentalState || f.Fish == null || f.Fish.defName != Sunsucker || f.jobs == null) continue;
+                if (f.CurJobDef == JobDefOf.Wait || f.CurJobDef == JobDefOf.Flee || f.Faction != null) continue;
+                if (f.CurJobDef != JobDefOf.Wait_Wander && f.CurJobDef != JobDefOf.GotoWander && f.CurJob != null) continue;
+                Job lie = JobMaker.MakeJob(JobDefOf.Wait);
+                lie.expiryInterval = 1200;
+                f.jobs.StartJob(lie, JobCondition.InterruptForced);
+            }
+        }
+
         static float Near(Pawn f, IReadOnlyList<Pawn> ours)
         {
             float best = float.MaxValue;
@@ -76,12 +110,6 @@ namespace OpenSeas
                 if (d < best) best = d;
             }
             return best;
-        }
-
-        static void Clear()
-        {
-            foreach (KeyValuePair<int, Thing> kv in lights) Out(kv.Value);
-            lights.Clear();
         }
 
         static void Out(Thing l)

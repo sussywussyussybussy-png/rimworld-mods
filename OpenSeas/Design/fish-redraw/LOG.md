@@ -256,3 +256,9 @@
   Compiled clean; Cesspit.xml parses.
 - Files: Source/PitPrism.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
   (OS_PitThought_ShallowsRainbow), Design/Cesspit.md (round 1157).
+
+## 2026-12-11, round 44: the sunsucker's sun (phase 2)
+- Sunsuckers lie still by day on the surface and glow gold 19-22 h; PitLiveLight now also runs on the surface (lights
+  kept per map, so the surface and a layer no longer reset each other). Compiled clean.
+- Files: Source/PitLiveLight.cs (surface, Bask, per-map lights), Source/PitGlow.cs (sunsucker colour),
+  Source/PitHunt.cs (comment), Design/Cesspit.md (round 1158).
