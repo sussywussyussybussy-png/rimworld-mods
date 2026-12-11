@@ -1218,3 +1218,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitClock.Strike: the third strike with the grandfather alive sets PitLog.grandfatherComing; PitClock.GrandfatherUp (hourly from PitBottles) spawns him in shoreline crystal shallows once no dive is active (grandfatherHome, letter), then ticks hourly. PitStage.Stays exempts him from SlipAway. ErrorOnce 81237067.
 - Also checked the other surface spawns for SlipAway: the station cat is the player's (exempt); the theatre's guests are per-dive. Nothing else to fix.
 - Files: Source/PitClock.cs, Source/PitLog.cs, Source/PitStage.cs, Source/PitBottles.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 270: the floor blazes (phase 2)
+- PitStars.Blaze: a fresh Fish_Pit_EclipseShark corpse (Age <= 600) within EclipseRange of a telescope sets mem.blazed/blazeUntil (+2500 ticks, saved); while blazing, charting is lit and takes 1 look; PitLight.Target_Post sets glow 1 and a pale-gold sky through PitStars.Blazing (static, restored from mem after a load). ErrorOnce 81237068.
+- Files: Source/PitStars.cs, Source/PitLight.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

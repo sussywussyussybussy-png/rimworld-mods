@@ -591,7 +591,7 @@ What it means for the build:
 - ~~The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.~~ Done in round 674.
 - ~~A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.~~ Done in round 676.
 - ~~A comet eel crossing the observatory once a season: a "comet" letter, and a diver who sees it pass makes a wish (a random good thing at home).~~ Done in round 676.
-- Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.
+- ~~Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.~~ Done in round 1383.
 - A "constellation platter" on the bar's menu: thirteen pieces laid out in the Shark's Shadow, served only on a clear night.
 - ~~The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.~~ Done in round 676.
 - A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1383 (11 Dec), the floor blazes
+
+Kill an eclipse sea lion in the middle of its eclipse (its body within ten cells of a telescope) and every light in the drowned observatory's floor comes on at once, brighter than ever (*blaze* at every telescope, a message). For an hour the whole layer is truly lit as if by day (the layer's sky goes to full, pale-gold light), and a constellation can be charted at a glance: one look, at any hour. Once a dive.
+
+Files: Source/PitStars.cs, Source/PitLight.cs, Source/PitMapMemory.cs.
 
 ### Round 1382 (11 Dec), the grandfather comes up
 

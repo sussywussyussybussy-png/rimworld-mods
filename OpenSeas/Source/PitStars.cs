@@ -67,10 +67,13 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
             if (scopes.Count == 0) return;
+            try { Blaze(map, mem, scopes); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the floor blazing: " + e, 81237068); }
+            bool blazing = Find.TickManager.TicksGame < mem.blazeUntil;
             bool night = PitBiomes.NightNow();
             FishPawn astro = Astronomer(map);
-            bool lit = night || astro != null;
-            int looks = astro != null ? AstroLooks : Looks;
+            bool lit = night || astro != null || blazing;
+            int looks = blazing ? 1 : astro != null ? AstroLooks : Looks;
             if (night && Full(map) && looks > 1) looks--;           // round 677: the moon abalones glow full
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -287,6 +290,41 @@ namespace OpenSeas
                 if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == EclipseDef && f.Position.InHorDistOf(scope.Position, EclipseRange)) return true;
             }
             return false;
+        }
+
+        // THE FLOOR BLAZES (round 1383). Kill an eclipse sea lion mid-eclipse, within EclipseRange of a telescope, and
+        // every light it was covering comes on at once, and every other light in the floor with it, brighter than they
+        // have ever been: for an hour the whole layer is lit as if by day (PitLight takes Blazing), and a constellation
+        // can be charted at a glance, one look, at any hour. Once a dive (blazed, blazeUntil).
+        public const int BlazeTicks = 2500;
+        static Map blazeMap;
+        static int blazeEnds;
+
+        public static bool Blazing(Map map) { return map != null && map == blazeMap && Find.TickManager.TicksGame < blazeEnds; }
+
+        static void Blaze(Map map, PitMapMemory mem, List<Thing> scopes)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now < mem.blazeUntil) { blazeMap = map; blazeEnds = mem.blazeUntil; return; }      // after a load
+            if (mem.blazed) return;
+            List<Thing> dead = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = 0; i < dead.Count; i++)
+            {
+                Corpse c = dead[i] as Corpse;
+                FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
+                if (f == null || f.Fish == null || f.Fish.defName != EclipseDef || c.Age > 600) continue;
+                Thing scope = null;
+                for (int j = 0; j < scopes.Count; j++) if (scopes[j].Position.InHorDistOf(c.Position, EclipseRange)) { scope = scopes[j]; break; }
+                if (scope == null) continue;
+                mem.blazed = true;
+                mem.blazeUntil = now + BlazeTicks;
+                blazeMap = map;
+                blazeEnds = mem.blazeUntil;
+                for (int j = 0; j < scopes.Count; j++) MoteMaker.ThrowText(scopes[j].DrawPos, map, "*blaze*", 3f);
+                MoteMaker.ThrowText(c.DrawPos, map, "*every light comes on*", 5f);
+                Messages.Message("The eclipse sea lion is dead in the middle of its eclipse, and every light in the drowned observatory's floor that it was covering has come on at once, and all the others with them, brighter than they have ever been. For an hour the whole layer is lit as if by day, and every constellation in the floor can be read at a glance.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         public static bool Known(string name) { PitLog log = PitLog.Get; return log != null && log.charted.Contains(name); }
