@@ -629,11 +629,11 @@ What it means for the build:
 - ~~The postmaster, dead: his satchel, which carries anything put in it home from the cesspit without the diver having to.~~ Done in round 693 (the post box).
 - ~~The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.~~ Done in round 694.
 - ~~The dead-letter shark, dead: in its stomach, letters never delivered, one of them, sometimes, addressed to a colonist by name.~~ Done in round 694.
-- The scales on the post office counter: a diver who weighs something on them learns what it is worth.
-- The scales on the post office counter: a diver who sets something on them learns what it would fetch, and the stampfish stick a price on it.
+- ~~The scales on the post office counter: a diver who weighs something on them learns what it is worth.~~ Done in round 1375.
+- ~~The scales on the post office counter: a diver who sets something on them learns what it would fetch, and the stampfish stick a price on it.~~ Done in round 1375.
 - ~~A full mailbag: once a colony has sorted twenty letters, the post office's counter grille opens, and there is a back room.~~ Done in round 697.
 - ~~A full mailbag: once twenty letters have been sorted out of the pigeonholes, the counter's brass grille opens on a back room of parcels.~~ Done in round 697.
-- The scales on the counter: whatever a diver sets on them, the stampfish stick a price on.
+- ~~The scales on the counter: whatever a diver sets on them, the stampfish stick a price on.~~ Done in round 1375.
 - ~~A fortune that comes true: "the next fish is a big one" boosts the next catch's size, "mind the stairs" gives a stumble on the next layer change.~~ Done in round 1331 (sleep like a stone, mind the stairs).
 - ~~The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.~~ Done in round 1332.
 - ~~A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.~~ Done in round 696 (express seals).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1375 (11 Dec), the price tag
+
+The parcel scales now price what they weigh: as the needle swings, a row of stampfish sticks itself along the parcel as a price tag, and the diver learns what it would fetch (in the mote and the message) before it goes home. Anything over a thousand silver the clerk sends registered.
+
+Files: Source/PitPost.cs.
 
 ### Round 1374 (11 Dec), the broom goes home
 

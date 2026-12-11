@@ -1184,3 +1184,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 261: the broom goes home (phase 2)
 - CompUseEffect_PitJumboBroom: on the Menagerie layer, PitMenagerie.SweptHome places 3-6 Fish_Pit_PeanutCrab and an OS_PitFairTicket, with its own message; once a dive (mem.sweptMenagerie saved).
 - Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 262: the price tag (phase 2)
+- PitPost.Scales: the parcel's market value (MarketValue x stack) shows in the mote and the message, with a line by price band; struck the three duplicate scales-price ideas.
+- Files: Source/PitPost.cs, Design/Cesspit.md.

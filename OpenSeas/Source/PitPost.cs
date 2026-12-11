@@ -1006,8 +1006,11 @@ namespace OpenSeas
                 Thing hole = CesspitDiving.HoleOn(home);
                 IntVec3 at = hole != null ? hole.Position : home.Center;
                 if (!GenPlace.TryPlaceThing(best, at, home, ThingPlaceMode.Near)) { GenPlace.TryPlaceThing(best, p.Position, map, ThingPlaceMode.Near); continue; }
-                MoteMaker.ThrowText(sc.DrawPos, map, "*" + most.ToString("0.#") + " kg*", 4f);
-                Messages.Message(p.LabelShort + " has set " + best.LabelCap + " on the brass scales of the sea's post office. The needle swung round to " + most.ToString("0.#") + " kg, a stamp mudskipper flopped up onto it and stuck itself on for the postage, and the counter took it in. It is waiting for them at home, by the hole on the beach.", new LookTargets(best), MessageTypeDefOf.PositiveEvent, false);
+                // round 1375: the stampfish price it too, a row of them stuck along it as a price tag, so the diver
+                // learns what it would fetch before it goes.
+                float worth = best.MarketValue * best.stackCount;
+                MoteMaker.ThrowText(sc.DrawPos, map, "*" + most.ToString("0.#") + " kg, " + worth.ToString("0") + " silver*", 4f);
+                Messages.Message(p.LabelShort + " has set " + best.LabelCap + " on the brass scales of the sea's post office. The needle swung round to " + most.ToString("0.#") + " kg, a stamp mudskipper flopped up onto it and stuck itself on for the postage, and a row of stampfish stuck themselves along it as a price tag: " + worth.ToString("0") + " silver, " + (worth >= 1000f ? "and the clerk sent it registered." : worth >= 200f ? "a fair price, they all agreed." : "which the stampfish seemed to think was generous.") + " The counter took it in. It is waiting for them at home, by the hole on the beach.", new LookTargets(best), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
