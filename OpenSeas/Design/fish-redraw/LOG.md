@@ -332,3 +332,8 @@
 ## 2026-12-11, round 60: the weed sprites go up (phase 2)
 - On the Garden biome at dusk (ChangingNow and NightNow) every wild weed sprite goes (Goto, jog) to the open cell beside the hole nearest it and vanishes there with an air puff; green flickers on the way; message once a visit
 - Files: Source/PitSpriteRise.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224424), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 61: sea fire in the shallows (phase 2, surface)
+- On the cesspit surface, two nights in three, colonists moving through crystal water throw a blue glow at their feet; first time a night each gets OS_PitThought_SeaFire (+2); message once a night
+- Also struck the stale "throwing a wish" idea in Design/Cesspit.md (already done in round 619)
+- Files: Source/PitSeaFire.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224425), Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md

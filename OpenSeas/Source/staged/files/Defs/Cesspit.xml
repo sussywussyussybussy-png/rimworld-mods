@@ -25902,4 +25902,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </modExtensions>
   </ThingDef>
 
+  <!-- sea fire in the shallows (round 1175, PitSeaFire.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaFire</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the sea lit up under my feet</label>
+        <description>I walked out into the crystal water in the dark and every step lit it up blue, little sparks swirling round my ankles. I walked up and down for a while just to watch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

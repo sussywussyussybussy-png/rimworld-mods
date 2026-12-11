@@ -449,7 +449,7 @@ What it means for the build:
 - Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
-- Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.
+- ~~Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.~~ Done in round 619 (PitWishes).
 - The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
 - Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1175 (11 Dec), sea fire in the shallows
+- The surface's own small life: two nights in three the crystal water is full of the tiny things that light up when stirred. A colonist moving through it at night leaves blue light round their feet, and the first time each night has "the sea lit up under my feet" (+2 for a day); the first of a night gets a message
+- PitSeaFire.cs, from PitHunt's 250-tick list (the surface too); thought OS_PitThought_SeaFire; ErrorOnce 81224425
 
 ### Round 1174 (11 Dec), the weed sprites go up
 - At dusk on the drowned garden (the two hours after 20:00, when the day's life gives way to the night's) the weed sprites do not slip away out of sight like the rest: the whole flock swims to the hole together, flickering green, and goes up it with a puff of bubbles. A message the first evening a colonist is there to see it
