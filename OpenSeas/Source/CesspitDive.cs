@@ -1167,6 +1167,10 @@ namespace OpenSeas
             try { wash = PitStingWash.Button(__instance); }  // vinegar for a jelly sting (PitStingWash.cs, round 1264)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wash-the-sting button: " + e, 81224487); }
             if (wash != null) mine.Add(wash);
+            Command sponge = null;
+            try { sponge = PitShrimpSponge.Button(__instance); }  // the basket shrimp's sponge, a gift (PitShrimpSponge.cs, round 1266)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the give-the-sponge button: " + e, 81224488); }
+            if (sponge != null) mine.Add(sponge);
             return mine;
         }
     }

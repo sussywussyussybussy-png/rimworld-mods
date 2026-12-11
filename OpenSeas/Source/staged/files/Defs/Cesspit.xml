@@ -28932,4 +28932,76 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!-- the wedding sponge (round 1266, PitShrimpSponge.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitShrimpSponge</defName>
+    <label>shrimp sponge</label>
+    <description>A tall glass sponge like a vase of spun white lace, and inside it, too big now to ever get out, the two basket shrimp who grew up in it together. People give these at weddings.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShrimpSponge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>10</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitShrimpSponge" />
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_PitGiveSponge</defName>
+    <driverClass>OpenSeas.JobDriver_PitGiveSponge</driverClass>
+    <reportString>giving TargetB a shrimp sponge.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSpongeGiven</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given a shrimp sponge</label>
+        <description>Two little shrimp who went in young and grew too big to ever leave, and stayed together all their lives. That is what I was given. I know what it means.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSpongeFrom</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave me the shrimp sponge</label>
+        <baseOpinionOffset>25</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSpongeGave</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave the shrimp sponge</label>
+        <description>I gave it to them, and I saw their face. Worth every dive.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

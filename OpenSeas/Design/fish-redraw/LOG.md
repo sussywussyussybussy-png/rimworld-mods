@@ -749,3 +749,7 @@
 ## 2026-12-11, round 152: the show tank holds live fish (user request, phase 2)
 - OS_ShowTank gets LiveFishPen (anyFish), and BarSetup fills its storage filter with LiveFish.AllLive in place of the fish items. BarProgress.AsFish maps a live fish to its fish for the tank's bar features and for TankCount. The description is shortened to flavour.
 - Files: Defs/Cooking.xml, Source/BarProgress.cs, Source/TankCount.cs; Design/Cesspit.md round 1265. Compiles clean, XML parses. Not tested in the game. The plain fish tank (OS_FishTank) still takes fish items.
+
+## 2026-12-11, round 153: the wedding sponge (phase 2)
+- A butchered basket shrimp drops OS_PitShrimpSponge half the time. A colonist with a partner has "Give the shrimp sponge": partner +12 mood and +25 opinion, giver +4. CompPitShrimpSponge remembers who gave it to whom.
+- Files: Source/PitShrimpSponge.cs (new), PitKeepsakes.cs, CesspitDive.cs, Defs/Cesspit.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitShrimpSponge.png; Design/Cesspit.md round 1266 (idea struck). Compiles clean, XML parses. Not tested in the game.

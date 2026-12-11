@@ -370,7 +370,7 @@ What it means for the build:
 - ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
-- Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
+- ~~Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.~~ Done in round 1266.
 - ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
 - ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1266 (11 Dec), the wedding sponge
+A butchered basket shrimp leaves, half the time, the glass sponge the pair lived in (PitKeepsakes: OS_PitShrimpSponge, a white lattice vase with the two shrimp dried inside; art `shrimpsponge`; beauty 10). Such sponges are given at weddings. A colonist with a lover, fiancé or spouse on the same map has "Give the shrimp sponge" while an ungiven one lies unforbidden there. They fetch it and give it (JobDriver_PitGiveSponge, OS_PitGiveSponge). The partner gets OS_PitSpongeGiven (+12, ten days) and OS_PitSpongeFrom (+25 opinion of the giver, thirty days); the giver gets OS_PitSpongeGave (+4). The sponge is set down by the partner and is labelled as theirs ever after (CompPitShrimpSponge). One gift a sponge.
+Files: Source/PitShrimpSponge.cs (new), Source/PitKeepsakes.cs, Source/CesspitDive.cs (the button), Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitShrimpSponge.png.
 
 ### Round 1265 (11 Dec), the show tank holds live fish (user request)
 The user asked how fish could be stored in the show tank at all, since a caught fish is either a live fish or sashimi, and asked for it to take the live ones. The show tank now has the cage marker (LiveFishPen, any fish, the cesspit's too), so live fish stay alive in it instead of swimming off. At startup (BarSetup) its storage list is filled with every live fish, where before it held the fish items. Its bar features count a live fish as its own kind of fish (BarProgress.AsFish): the tank's count, the diners pointing at fish, the legendary fish that orders, the eel choir, and the visitors who come to see a rare kind. Its description is now one short flavour line. The plain fish tank is unchanged.
