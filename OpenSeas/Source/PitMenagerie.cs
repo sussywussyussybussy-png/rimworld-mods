@@ -54,6 +54,10 @@
 //    re-aimed each look), unless he has gone home to his cage.
 //    Round 1424: a peanut thrown to him on a dive counts as much as a pat (one a dive either way), and when his
 //    favourite rests (lies down, or is down) he lies down beside them, and stays: "old jumbo lay down by me" (+3), once a dive.
+//  - BACK IN TOWN (round 1428, Back). A year (BackAfter) after the last parade the menagerie comes back: the finale can
+//    happen again (PitLog.paradeDone cleared, PitLog.seasonsBack counts the returns), a letter on the next menagerie dive
+//    (PitLog.backTold), and a new board in the draw, BACK BY POPULAR DEMAND. A later parade has no second drum: the
+//    colony has the one, and it beats by itself as they go round.
 //  - PARADE DAY (round 1427, CompUseEffect_PitDrum.ParadeDay). The parade drum beaten at home with a steam organ and a
 //    carousel horse both within Earshot of it makes a parade day, once in ParadeEvery: a colony party (the game's own
 //    party, if one can start), "parade day" (+4) for every colonist on the map, and a message.
@@ -116,6 +120,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> cages = map.listerThings.ThingsOfDef(def);
             if (cages.Count == 0) return;
+            try { Back(map, cages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the menagerie back in town: " + e, 81237110); }
             bool night = PitBiomes.NightNow();
             jumbo = null;
             if (!night)
@@ -185,6 +191,8 @@ namespace OpenSeas
                 if (log != null && !log.paradeDone && mem.opened.Count >= Math.Min(cages.Count, AllCages))
                 {
                     log.paradeDone = true;
+                    log.paradeAt = Find.TickManager.TicksGame;
+                    log.backTold = false;
                     try { Parade(p, map, cage); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the last parade: " + e, 81224111); }
                 }
@@ -555,7 +563,23 @@ namespace OpenSeas
             "a herring.",
         };
 
-        public const string MermaidReally = "THE MERMAID (GENUINE, REALLY)", ManEaterReally = "THE MAN-EATER (NO, REALLY)";
+        public const string MermaidReally = "THE MERMAID (GENUINE, REALLY)", ManEaterReally = "THE MAN-EATER (NO, REALLY)", BackBoard = "BACK BY POPULAR DEMAND";
+        public const int BackAfter = 3600000;      // a year
+
+        // a year after the last parade, the menagerie is back in town (round 1428)
+        static void Back(Map map, List<Thing> cages)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !log.paradeDone) return;
+            int now = Find.TickManager.TicksGame;
+            if (log.paradeAt <= 0) { log.paradeAt = now; return; }       // a parade from before this was counted: the year starts now
+            if (now - log.paradeAt < BackAfter) return;
+            log.paradeDone = false;
+            log.seasonsBack++;
+            if (log.backTold) return;
+            log.backTold = true;
+            Find.LetterStack.ReceiveLetter("Back in town", "The drowned menagerie is back. Nobody saw it come, but the cages are locked again, every one, with fresh straw in them and new padlocks, and the boards have been touched up, and there's a new one, in bright red and gold, not yet dry: BACK BY POPULAR DEMAND.\n\nWhatever they let out last year has gone back in. Or something has.", LetterDefOf.PositiveEvent, new LookTargets(cages[0]));
+        }
 
         // the boards in the draw: the old eight, and a truer one for each true board the colony has found (round 1426)
         static string Pick()
@@ -564,12 +588,14 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             if (log != null && (log.mermaidFound || log.mermaidBack)) all.Add(MermaidReally);
             if (log != null && log.manEaterMet) all.Add(ManEaterReally);
+            if (log != null && log.seasonsBack > 0) all.Add(BackBoard);
             return all[Rand.Range(0, all.Count)];
         }
 
         public static string Truth(string words)
         {
             if (words == MermaidReally) return "she was. Nobody here ever believed it either. Painted after.";
+            if (words == BackBoard) return "true, in the end. Painted the night it came back.";
             if (words == ManEaterReally) return "still true. Still fed at seven. Painted after, by somebody who'd met it.";
             int i = Array.IndexOf(Boards, words);
             return i >= 0 && i < Truths.Length ? Truths[i] : null;
@@ -893,6 +919,12 @@ namespace OpenSeas
             for (int i = 0; i < ParadeSize; i++) Spawn(kinds[i % kinds.Length], map, last.Position);
             foreach (Map m in Find.Maps)
                 foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_LastParade");
+            PitLog log = PitLog.Get;
+            if (log != null && log.seasonsBack > 0)
+            {
+                Find.LetterStack.ReceiveLetter("The last parade, again", "Every cage in the drowned menagerie is open again. " + p.LabelShort + " got the last padlock off, and the drum began, boom, boom, though the drum is at home and nobody down here is beating it.\n\nAnd round the ring came everything that had been let out, in a line, in step, once round, past the new paint on the boards. Then off into the dark, every way at once, until next year.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(DrumDef);
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), last.Position, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("The last parade", "Every cage in the drowned menagerie is open. " + p.LabelShort + " got the last padlock off, and stood back, and somewhere a drum began, boom, boom, slow, the way it would have when the menagerie came into a town.\n\nAnd round the ring of empty wagons, past the painted boards that told lies, came everything that had been let out: the keeper wrasse and the peanut crabs and the sawdust flounders and the escapologist, in a line, in step with the drum, once round, slowly, the way they would have gone up a high street with the children running alongside. Then they went off into the dark, every way at once, and the drum stopped.\n\nIt had been left by the last wagon. Somebody should take it home.", LetterDefOf.PositiveEvent, new LookTargets(p));
