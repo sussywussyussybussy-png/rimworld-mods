@@ -27121,4 +27121,20 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+  <!-- the pit diver (round 1213, PitDiverTitle.cs) -->
+  <HediffDef>
+    <defName>OS_PitDiverTitle</defName>
+    <label>pit diver</label>
+    <description>This one has been down the cesspit to the fifth layer and further, and come back. Their ears, lungs and bones have learned the weight of the water.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.8, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>0.25</pressure>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
 </Defs>

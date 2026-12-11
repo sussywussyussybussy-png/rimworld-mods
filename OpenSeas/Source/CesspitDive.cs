@@ -918,6 +918,8 @@ namespace OpenSeas
                     }
                     try { PitSuitWear.Dove(party, down); }      // suits worn past their depth (round 1210)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] suit wear: " + e, 81224442); }
+                    try { PitDiverTitle.Earn(party, down); }     // the pit diver's name (round 1213)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit diver title: " + e, 81224443); }
                     try { CesspitFish.Followed(m, drifters); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);

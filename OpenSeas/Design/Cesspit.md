@@ -274,7 +274,7 @@ What it means for the build:
 - ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
 - ~~Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.~~ Done in round 1211.
-- A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
+- ~~A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).~~ Done in round 1213.
 - ~~Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).~~ Done in round 1133.
 - Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1213 (11 Dec), the pit diver
+
+A colonist who comes down the hole to layer 5 or deeper earns the name (PitDiverTitle.cs): a lasting mark in their health tab (hediff OS_PitDiverTitle, "pit diver", pale blue), and their body has learned the depth, standing a quarter more pressure for good (the hediff carries PitGear pressure 0.25, which CesspitBody.Rating already counts). A letter names those who earned it on that dive, once each.
+Files: Source/PitDiverTitle.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1212 (11 Dec), the heated stone
 

@@ -492,3 +492,7 @@
 ## 2026-12-11, round 98: the heated stone (phase 2)
 - New item OS_PitHeatedStone (campfire: stone blocks + wood): carried, +6 degrees warmth on the layers for about two hours, then it goes cold and is gone
 - Files: Source/PitHeatedStone.cs (new), Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitHeatedStone.png, Design/Cesspit.md
+
+## 2026-12-11, round 99: the pit diver title (phase 2)
+- Colonists who reach layer 5+ get hediff OS_PitDiverTitle ("pit diver", PitGear pressure +0.25 for good) and a letter, once each
+- Files: Source/PitDiverTitle.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
