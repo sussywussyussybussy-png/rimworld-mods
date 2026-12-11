@@ -820,3 +820,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 170: what falls up (phase 2)
 - Upside-down sea: items set down (not generated with the layer; not corpses, live fish or chunks) fall up after 600 ticks; kept in PitLog.fellUp (saved, max 30) and come down around a diver on the next deeper layer.
 - Files: Source/PitFallUp.cs (new), Source/PitLog.cs, Source/PitHunt.cs; Design/Cesspit.md round 1283 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 171: live pens come to life (user request)
+- Live fish stackLimit 1. LiveFishPen.maxMass weight limits on every cage and tank (Accept_Post via LivePens.Room); load shown on inspect. Tank beauty from the fish inside (StatPart_TankFish). CompPenLife: predators eat small cage-mates, 3+ kinds of big predators fight and throw out a corpse. Fish farm: >3 kinds = no breeding; same-species breeding across rarities/looks (LivePens.Cross).
+- Files: Source/LivePens.cs (new), Source/LiveFish.cs, Source/staged/files/Defs/LiveFish.xml, Cooking.xml, Cesspit.xml; Design/Cesspit.md round 1284. Compiles clean. Not tested in the game.

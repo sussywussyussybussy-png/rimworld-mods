@@ -1300,6 +1300,7 @@
     <!-- it holds live fish, any kind (LiveFish.cs; round 1267) -->
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>60</maxMass>
         <anyFish>true</anyFish>
       </li>
     </modExtensions>
@@ -2945,6 +2946,7 @@
     <!-- it holds live fish, any kind, the cesspit's too (LiveFish.cs; round 1265) -->
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>120</maxMass>
         <anyFish>true</anyFish>
       </li>
     </modExtensions>

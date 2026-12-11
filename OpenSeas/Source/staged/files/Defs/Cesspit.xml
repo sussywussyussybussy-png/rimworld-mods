@@ -27845,6 +27845,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <!-- it holds live fish (LiveFish.cs; round 1267) -->
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>30</maxMass>
         <anyFish>true</anyFish>
       </li>
     </modExtensions>
@@ -27911,6 +27912,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <!-- it holds live lumenfish (LiveFish.cs, LiveFishPen.only; round 1267) -->
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>30</maxMass>
         <only>Fish_Pit_Lumenfish</only>
       </li>
     </modExtensions>

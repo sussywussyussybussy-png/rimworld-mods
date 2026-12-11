@@ -12,8 +12,10 @@
 //    butchered like any other, and the bigger it was the more sashimi it gives (FishPawn.ButcherProducts).
 //  - CAGES (Defs\LiveFish.xml; LiveFishPen says what each holds). A jar for the small fry, a cage, a shark pen, a
 //    leviathan pen for anything at all, and a sealed pit cage for the cesspit's own fish, which no other cage holds.
-//  - THE FISH FARM (CompFishFarm): every three days each kind of fish kept there two or more of the same rarity and
-//    counterpart has young of that same rarity and counterpart, as many as a quarter of them (at least one).
+//  - THE FISH FARM (CompFishFarm): every three days each kind of fish kept there two or more of has young, as many as
+//    a quarter of them (at least one), each of two parents of that kind: its rarity between theirs, its look one of
+//    theirs (LivePens.Cross). Too many kinds in one farm and none breed. Weight limits, tank beauty and the fish's
+//    life in their cages: LivePens.cs.
 //  - A colonist carrying live fish has a button, "Move live fish": choose which carried fish, then click the cage (JobDriver_StockCage).
 // Not tested in the game. C# 5.
 using System;
@@ -34,6 +36,7 @@ namespace OpenSeas
         public bool pit;                // the cesspit's own fish, and only those
         public bool anyFish;            // every fish, the cesspit's too (the farm)
         public string only;             // just this one fish (the lumenfish tank, round 1267)
+        public float maxMass;           // the most kilograms of fish it holds (0: no limit; the user, 11 Dec)
     }
 
     public static class LiveFish
@@ -119,7 +122,7 @@ namespace OpenSeas
             d.modExtensions = null;
             d.comps = new List<CompProperties> { new CompProperties_FishGrade(), new CompProperties_LiveFish() };
             float s = Mathf.Max(0.05f, info.size);
-            d.stackLimit = s < 0.3f ? 20 : s < 1f ? 8 : s < 2.5f ? 3 : 1;
+            d.stackLimit = 1;          // one fish a stack, in every cage (the user, 11 Dec)
             float per = 1f;         // what a piece of its flesh is worth
             if (f.statBases != null)
                 for (int i = 0; i < f.statBases.Count; i++)
@@ -150,7 +153,7 @@ namespace OpenSeas
         static void Accept_Post(StorageSettings __instance, Thing __0, ref bool __result)
         {
             if (!__result || __0 == null || !IsLive(__0.def)) return;
-            __result = PenHolds(__instance.owner, __0.def);
+            __result = PenHolds(__instance.owner, __0.def) && LivePens.Room(OwnerThing(__instance.owner) as Building_Storage, __0);
         }
 
         static void AcceptDef_Post(StorageSettings __instance, ThingDef __0, ref bool __result)
@@ -305,6 +308,17 @@ namespace OpenSeas
             l.stackCount = 1;
             CompFishGrade lc = l.TryGetComp<CompFishGrade>();
             if (lc != null && from != null) lc.caughtBy = from.caughtBy;
+            return l;
+        }
+
+        // One live fish of this rarity and look (a fish farm's young, LivePens.Cross).
+        public static Thing Alive(int grade, int look, ThingDef live)
+        {
+            Thing l;
+            CompFishGrade.nextGrade = grade; CompFishGrade.nextLook = look;
+            try { l = ThingMaker.MakeThing(live); }
+            finally { CompFishGrade.nextGrade = -1; CompFishGrade.nextLook = -1; }
+            l.stackCount = 1;
             return l;
         }
 
@@ -528,35 +542,13 @@ namespace OpenSeas
         {
             if (next < 0) return null;
             string s = "Next brood in " + Mathf.Max(0, next - Find.TickManager.TicksGame).ToStringTicksToPeriod() + ".";
-            int pairs = 0;
-            try { pairs = Groups(); } catch (Exception) { }
-            return s + "\n" + (pairs > 0 ? pairs + (pairs == 1 ? " kind of fish is" : " kinds of fish are") + " ready to breed." : "Needs two or more of the same fish, of the same rarity, to breed.");
-        }
-
-        // How many kinds of fish (by fish, rarity and look) the farm holds two or more of.
-        int Groups()
-        {
             Building_Storage farm = parent as Building_Storage;
-            if (farm == null || !farm.Spawned) return 0;
-            var counts = new Dictionary<string, int>();
-            List<IntVec3> cells = farm.AllSlotCellsList();
-            for (int i = 0; i < cells.Count; i++)
-            {
-                List<Thing> here = cells[i].GetThingList(farm.Map);
-                for (int k = 0; k < here.Count; k++)
-                {
-                    Thing t = here[k];
-                    if (!LiveFish.IsLive(t.def)) continue;
-                    CompFishGrade g = t.TryGetComp<CompFishGrade>();
-                    string key = t.def.defName + "/" + (g == null ? 0 : g.grade) + "/" + (g == null ? 0 : g.look);
-                    int was;
-                    counts.TryGetValue(key, out was);
-                    counts[key] = was + t.stackCount;
-                }
-            }
-            int n = 0;
-            foreach (KeyValuePair<string, int> kv in counts) if (kv.Value >= 2) n++;
-            return n;
+            if (farm == null || !farm.Spawned) return s;
+            Dictionary<ThingDef, List<Thing>> kinds = LivePens.BySpecies(farm);
+            if (kinds.Count > LivePens.MostKinds) return s + "\nToo many kinds of fish (" + kinds.Count + ") to settle: none of them will breed. Keep " + LivePens.MostKinds + " kinds or fewer.";
+            int pairs = 0;
+            foreach (KeyValuePair<ThingDef, List<Thing>> kv in kinds) if (kv.Value.Count >= 2) pairs++;
+            return s + "\n" + (pairs > 0 ? pairs + (pairs == 1 ? " kind of fish is" : " kinds of fish are") + " ready to breed." : "Needs two or more of the same fish to breed; their rarities and looks may differ.");
         }
 
         // The water stirs where fish are kept: a bubble or two over a cell with live fish in it.
@@ -577,51 +569,49 @@ namespace OpenSeas
             }
         }
 
+        // MIXED BROODS (the user, 11 Dec): fish of one kind breed whatever their rarities and looks. Each young has two
+        // parents picked from that kind; its rarity falls between theirs (LivePens.Cross), its look is one of theirs.
+        // A farm with more than LivePens.MostKinds kinds in it is too unsettled for any of them to breed.
         void Breed()
         {
             Building_Storage farm = parent as Building_Storage;
             if (farm == null || !farm.Spawned) return;
             Map map = farm.Map;
             List<IntVec3> cells = farm.AllSlotCellsList();
-            var keys = new List<string>();
-            var firsts = new List<Thing>();
-            var totals = new List<int>();
-            for (int i = 0; i < cells.Count; i++)
+            Dictionary<ThingDef, List<Thing>> kinds = LivePens.BySpecies(farm);
+            if (kinds.Count > LivePens.MostKinds)
             {
-                List<Thing> here = cells[i].GetThingList(map);
-                for (int k = 0; k < here.Count; k++)
-                {
-                    Thing t = here[k];
-                    if (!LiveFish.IsLive(t.def)) continue;
-                    CompFishGrade g = t.TryGetComp<CompFishGrade>();
-                    string key = t.def.defName + "/" + (g == null ? 0 : g.grade) + "/" + (g == null ? 0 : g.look);
-                    int at = keys.IndexOf(key);
-                    if (at < 0) { keys.Add(key); firsts.Add(t); totals.Add(t.stackCount); }
-                    else totals[at] += t.stackCount;
-                }
+                Messages.Message("The fish in the " + farm.LabelNoCount + " have not bred: " + kinds.Count + " kinds in one farm is too many for any of them to settle.", farm, MessageTypeDefOf.NeutralEvent, false);
+                return;
             }
             int bred = 0;
-            for (int i = 0; i < keys.Count; i++)
+            bool full = false;
+            foreach (KeyValuePair<ThingDef, List<Thing>> kv in kinds)
             {
-                if (totals[i] < 2) continue;
-                int young = Mathf.Max(1, totals[i] / 4);
-                CompFishGrade g = firsts[i].TryGetComp<CompFishGrade>();
+                List<Thing> fish = kv.Value;
+                if (fish.Count < 2 || full) continue;
+                int young = Mathf.Max(1, fish.Count / 4);
                 for (int y = 0; y < young; y++)
                 {
-                    Thing baby = LiveFish.Alive(g, firsts[i].def);
-                    if (g != null) { CompFishGrade bg = baby.TryGetComp<CompFishGrade>(); if (bg != null) bg.caughtBy = null; }
+                    Thing a = fish.RandomElement(), b = a;
+                    for (int tries = 0; tries < 10 && b == a; tries++) b = fish.RandomElement();
+                    if (b == a) break;
+                    CompFishGrade ga = a.TryGetComp<CompFishGrade>(), gb = b.TryGetComp<CompFishGrade>();
+                    int gradeA = ga == null ? FishGrade.Common : ga.grade, gradeB = gb == null ? FishGrade.Common : gb.grade;
+                    int lookA = ga == null ? FishGrade.Plain : ga.look, lookB = gb == null ? FishGrade.Plain : gb.look;
+                    Thing baby = LiveFish.Alive(LivePens.Cross(gradeA, gradeB), Rand.Bool ? lookA : lookB, kv.Key);
                     bool placed = false;
                     for (int c = 0; c < cells.Count && !placed; c++)
                         if (StoreUtility.IsGoodStoreCell(cells[c], map, baby, null, Faction.OfPlayer))
                             placed = GenPlace.TryPlaceThing(baby, cells[c], map, ThingPlaceMode.Direct);
-                    if (!placed) { if (!baby.Destroyed && !baby.Spawned) baby.Destroy(DestroyMode.Vanish); break; }
+                    if (!placed) { if (!baby.Destroyed && !baby.Spawned) baby.Destroy(DestroyMode.Vanish); full = true; break; }
                     bred++;
                 }
             }
             if (bred > 0)
             {
                 MoteMaker.ThrowText(farm.DrawPos, map, "Bred x" + bred, new Color(0.75f, 1f, 0.8f), 3f);
-                Messages.Message("The fish in the " + farm.LabelNoCount + " have bred: " + bred + " young.", farm, MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The fish in the " + farm.LabelNoCount + " have bred: " + bred + " young." + (full ? " The farm is full now." : ""), farm, MessageTypeDefOf.PositiveEvent, false);
             }
         }
     }

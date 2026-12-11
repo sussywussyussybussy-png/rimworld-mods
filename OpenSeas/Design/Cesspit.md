@@ -4550,6 +4550,16 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1284 (11 Dec), live pens come to life
+At the user's request (pens first, then back to the cesspit):
+- One fish a stack: live fish no longer stack, in any cage or anywhere else.
+- Weight: every cage holds so many kilograms of fish (LiveFishPen.maxMass), and a fish that would take it over is not let in. Fish jar 15 kg, fish cage 60, shark pen 180, leviathan pen 3000, sealed pit cage 600, fish farm 400, fish tank 60, show tank 120, crystal case and lumen tank 30. Each cage's inspect pane shows its load. Cells hold more items now (jar 6, cage 4, shark pen 3, leviathan pen 2, pit cage 3, farm 4 a cell), so weight is what limits them.
+- Tank beauty: the fish tank, show tank, crystal case and lumen tank are as beautiful as the fish in them, each fish adding a third of what it would be worth mounted (bigger, rarer, a counterpart, a pit fish all count; StatPart_TankFish).
+- Life in the pen (CompPenLife, every 2000 to 3000 ticks): a predator eats any fish in its cage of up to 0.4 of its own body size (small fish in a shark pen do not last); three or more kinds of big predator (body size 1 or more) in one cage fight, and now and then one kills another, its body thrown out beside the cage. A fish farm with more than three kinds of fish in it breeds nothing.
+- Mixed broods: in a fish farm, any two fish of one kind breed, whatever their rarity and look. The young's rarity falls between its parents' (the same if they match, either if a step apart, strictly between if further: legendary and common give uncommon to epic), its look is one of theirs.
+ErrorOnce 81224501. Not tested in the game.
+Files: Source/LivePens.cs (new), Source/LiveFish.cs (stack 1, maxMass, Accept_Post, Alive(grade, look), CompFishFarm), Defs/LiveFish.xml, Defs/Cooking.xml, Defs/Cesspit.xml (maxMass, maxItemsInCell).
+
 ### Round 1283 (11 Dec), what falls up
 In the upside-down sea, whatever a diver sets down falls up: an item lying on the floor that was not there when the layer was made lifts off ten seconds after it is set down ("*falls up*") and is gone into the dark overhead, with a message the first time each dive. Corpses, live fish and stone chunks stay. It is not lost: what fell up (PitLog.fellUp, kept whole, thirty at most) comes down again on the next layer deeper than the one it fell from, around one of the divers, the first time they are there, with a message naming it. ErrorOnce 81224500. Not tested in the game.
 Files: Source/PitFallUp.cs (new), Source/PitLog.cs (fellUp, fellFrom, saved), Source/PitHunt.cs (the tick).

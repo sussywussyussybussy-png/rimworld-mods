@@ -98,10 +98,11 @@
       <Beauty>3</Beauty>
     </statBases>
     <building>
-      <maxItemsInCell>3</maxItemsInCell>
+      <maxItemsInCell>6</maxItemsInCell>
     </building>
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>15</maxMass>
         <maxSize>0.35</maxSize>
       </li>
     </modExtensions>
@@ -125,10 +126,11 @@
       <Beauty>2</Beauty>
     </statBases>
     <building>
-      <maxItemsInCell>2</maxItemsInCell>
+      <maxItemsInCell>4</maxItemsInCell>
     </building>
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>60</maxMass>
         <maxSize>1.0</maxSize>
       </li>
     </modExtensions>
@@ -152,10 +154,11 @@
       <MaxHitPoints>200</MaxHitPoints>
     </statBases>
     <building>
-      <maxItemsInCell>1</maxItemsInCell>
+      <maxItemsInCell>3</maxItemsInCell>
     </building>
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>180</maxMass>
         <maxSize>2.5</maxSize>
       </li>
     </modExtensions>
@@ -179,10 +182,11 @@
       <MaxHitPoints>400</MaxHitPoints>
     </statBases>
     <building>
-      <maxItemsInCell>1</maxItemsInCell>
+      <maxItemsInCell>2</maxItemsInCell>
     </building>
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>3000</maxMass>
         <maxSize>99</maxSize>
       </li>
     </modExtensions>
@@ -207,10 +211,11 @@
       <Beauty>-2</Beauty>
     </statBases>
     <building>
-      <maxItemsInCell>2</maxItemsInCell>
+      <maxItemsInCell>3</maxItemsInCell>
     </building>
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>600</maxMass>
         <pit>true</pit>
       </li>
     </modExtensions>
@@ -238,13 +243,14 @@
       <Beauty>4</Beauty>
     </statBases>
     <building>
-      <maxItemsInCell>2</maxItemsInCell>
+      <maxItemsInCell>4</maxItemsInCell>
     </building>
     <comps>
       <li Class="OpenSeas.CompProperties_FishFarm" />
     </comps>
     <modExtensions>
       <li Class="OpenSeas.LiveFishPen">
+        <maxMass>400</maxMass>
         <anyFish>true</anyFish>
       </li>
     </modExtensions>
