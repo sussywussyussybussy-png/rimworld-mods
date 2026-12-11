@@ -700,3 +700,8 @@
 ## 2026-12-11, round 143: the snowball's cold dishes (phase 2)
 - PitDishes.MakeOne in PitImagine.cs: the imagined dishes of Fish_Pit_SnowballSunfish drop CompProperties_Rottable (they never spoil) and get a served-cold line. The pumice puffer poisoning was found already done (round 594), so that half of the idea is struck.
 - Files: Source/PitImagine.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 144: the whirlpool's pull, a user request (phase 2)
+- CesspitWhirl keeps a sustainer of OS_Pit_WhirlPull at the whirlpool's centre, maintained each tick while the surface map is current (ErrorOnce 81224481). The SoundDef is sustained with distRange 3 to 55, so it gets louder nearer the centre.
+- New Source/AudioGen/cloud/PitWhirlAudio.py makes Sounds/OpenSeas/Cesspit/WhirlPull.wav, an 8-second seamless loop.
+- Compiles clean and the XML parses. Not tested in the game.

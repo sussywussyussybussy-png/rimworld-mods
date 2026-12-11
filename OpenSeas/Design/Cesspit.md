@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1258 (11 Dec), the whirlpool's pull (user request)
+The whirlpool now sounds: a deep pulling drain (OS_Pit_WhirlPull, an eight-second seamless loop from Source/AudioGen/cloud/PitWhirlAudio.py: churning water swinging slowly round from side to side, a hollow sucking throat under it that breathes, and gulps of water pulled under) held from the whirlpool's centre while the cesspit's surface is on screen. The game fades it with distance, so it is loudest right over the middle and dies away as the camera moves off (full within 3 cells, gone by 55).
+Files: Source/CesspitWhirl.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWhirlAudio.py, Sounds/OpenSeas/Cesspit/WhirlPull.wav.
+
 ### Round 1257 (11 Dec), the snowball's cold dishes
 Bank's three imagined dishes of the ice grotto's snowball (a snowball manul since redesign 88) are served cold and never spoil: they are made without the rot comp (PitDishes.MakeOne, ColdOne), and their description says they are served as cold as the ice grotto and keep that way. The pumice puffer half of the idea was already in (round 594: a dish of it below excellent may poison).
 Files: Source/PitImagine.cs.

@@ -28753,4 +28753,25 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- the whirlpool's pull (on request, 11 Dec; CesspitWhirl.cs; Source/AudioGen/cloud/PitWhirlAudio.py): a loop from its
+       centre, loud over the middle and fading with distance -->
+  <SoundDef>
+    <defName>OS_Pit_WhirlPull</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhirlPull</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>34</max></volumeRange>
+        <pitchRange><min>1</min><max>1</max></pitchRange>
+        <distRange><min>3</min><max>55</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>
