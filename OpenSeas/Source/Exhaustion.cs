@@ -175,6 +175,14 @@ namespace OpenSeas
             try { return (float)waterBreathing.Invoke(null, new object[] { p }); } catch { return 0f; }
         }
 
+        // Deep water by Waves' own test (it is what swimmers drown in); without Waves, water named deep.
+        public static bool IsDeep(TerrainDef t)
+        {
+            if (t == null) return false;
+            if (isDeep != null) { try { return isDeep(t); } catch { } }
+            return t.IsWater && t.defName != null && t.defName.IndexOf("Deep", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         public static bool InDeepWater(Pawn p)
         {
             if (p == null || !p.Spawned || p.Map == null || p.Flying) return false;
