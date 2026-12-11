@@ -499,7 +499,7 @@ What it means for the build:
 - ~~The unclaimed whale: a diver who stays by it for a while claims it with a ticket, and it follows the party to the hole and is gone; the colony's fishers find it at sea afterwards.~~ Done in round 636.
 - ~~A tagged diver (woke up tagged) taken for an exhibit by the curator ray on the aquarium: labelled at once.~~ Done in round 634.
 - ~~The unclaimed whale claimed with a ticket: it follows the party to the hole and is gone, and the colony's fishers find it at sea afterwards, friendly.~~ Done in round 636.
-- Lost things on graves draw the colony's dead-relatives: once a year, on the day of the dive, the grave has fresh flowers nobody put there.
+- ~~Lost things on graves draw the colony's dead-relatives: once a year, on the day of the dive, the grave has fresh flowers nobody put there.~~ Done in round 1327.
 - ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.~~ Done in round 636.
 - ~~A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).~~ Done in round 1326.
 - ~~The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).~~ Done in round 635.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1327 (11 Dec), fresh flowers on the grave
+The day a dead colonist's lost thing is first found lying on their grave is remembered (CompLostThing graveDay, saved). Every year after, on that day, in the morning, there are fresh flowers on the grave nobody put there: a posy of white sea-pinks, still wet, with sand on the stems (OS_PitGraveFlowers, beauty 12, wilts; art PitGraveFlowers.png), and a message (PitLost.Flowers, from the hourly Graves).
+Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (graveflowers), Textures/OpenSeas/Cesspit/PitGraveFlowers.png.
 
 ### Round 1326 (11 Dec), a lost umbrella worn as a hat
 One find in eight off the lost property office's shelves (and from the unclaimed walrus, which shares the pool) is an old black umbrella with its handle sawn short and a strap fixed on (OS_PitLostUmbrella, headgear, Overhead layer; icon PitLostUmbrella.png, worn art PitUmbrellaHat_*.png with the brown paper tag still on a rib). Whoever wears it never gets "soaking wet" from the rain (PitLost.Wet_Pre, a prefix on MemoryThoughtHandler.TryGainMemoryFast / TryGainMemory that refuses SoakingWet).

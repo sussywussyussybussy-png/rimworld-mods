@@ -350,6 +350,8 @@ namespace OpenSeas
                         continue;
                     }
                     Pawn dead = grave.Corpse.InnerPawn;
+                    try { Flowers(t, cl, grave, dead, map); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] fresh flowers on the grave: " + e, 81224532); }
                     foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                     {
                         if (!p.Awake() || p.Dead || !p.Position.InHorDistOf(grave.Position, 6f) || !GenSight.LineOfSight(p.Position, grave.Position, map)) continue;
@@ -364,6 +366,24 @@ namespace OpenSeas
                     }
                 }
             }
+        }
+
+        // FRESH FLOWERS ON THE GRAVE (round 1327): the day a dead colonist's lost thing is first lying on their grave is
+        // remembered (CompLostThing.graveDay/graveYear). Every year after, on that day, in the morning, there are fresh
+        // flowers on the grave that nobody put there: a posy of white sea-pinks, still wet, with sand on the stems
+        // (OS_PitGraveFlowers), and a message. Nobody in the colony has been down to the beach.
+        public const string FlowersDef = "OS_PitGraveFlowers";
+        static void Flowers(Thing t, CompLostThing cl, Building_Grave grave, Pawn dead, Map map)
+        {
+            int day = GenLocalDate.DayOfYear(map), year = GenLocalDate.Year(map);
+            if (cl.graveDay < 0) { cl.graveDay = day; cl.graveYear = year; cl.flowersYear = year; return; }
+            if (day != cl.graveDay || year <= cl.flowersYear || GenLocalDate.HourOfDay(map) < 6) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FlowersDef);
+            if (def == null) return;
+            cl.flowersYear = year;
+            Thing posy = ThingMaker.MakeThing(def);
+            if (!GenPlace.TryPlaceThing(posy, grave.Position, map, ThingPlaceMode.Near)) return;
+            Messages.Message("There are fresh flowers on " + dead.LabelShort + "'s grave this morning, by their " + (cl.what ?? "lost thing") + ": white sea-pinks, still wet, with sand on the stems. It is a year to the day since it was laid there. Nobody in the colony put them there.", new LookTargets(posy), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // KEPT BY A FRIEND (round 1312): a dead colonist's lost thing, set down in the bedroom of somebody who was fond of
@@ -741,12 +761,16 @@ namespace OpenSeas
         public string who, what, when;
         public int dead = -1;                                       // a dead colonist's, claimed with a ticket (round 633)
         public List<int> comforted = new List<int>();               // who has been comforted by it on the grave
+        public int graveDay = -1, graveYear = -1, flowersYear = -1;  // the day it was first on the grave, and the last year of flowers (round 1327)
 
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref dead, "osLostDead", -1);
             Scribe_Collections.Look(ref comforted, "osLostComforted", LookMode.Value);
             if (comforted == null) comforted = new List<int>();
+            Scribe_Values.Look(ref graveDay, "osLostGraveDay", -1);
+            Scribe_Values.Look(ref graveYear, "osLostGraveYear", -1);
+            Scribe_Values.Look(ref flowersYear, "osLostFlowersYear", -1);
             Scribe_Values.Look(ref who, "osLostWho");
             Scribe_Values.Look(ref what, "osLostWhat");
             Scribe_Values.Look(ref when, "osLostWhen");

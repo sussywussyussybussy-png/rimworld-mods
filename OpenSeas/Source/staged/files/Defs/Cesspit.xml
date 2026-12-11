@@ -29839,4 +29839,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </apparel>
   </ThingDef>
 
+
+  <!-- FRESH FLOWERS ON THE GRAVE (round 1327, PitLost.Flowers) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGraveFlowers</defName>
+    <label>sea-pinks</label>
+    <description>A small posy of white sea-pinks tied with a twist of kelp, still wet, with sand on the stems, as if somebody had just come up from the shore with them. Nobody did.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGraveFlowers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Beauty>12</Beauty>
+      <DeteriorationRate>4</DeteriorationRate>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>
