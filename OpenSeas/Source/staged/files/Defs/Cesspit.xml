@@ -25653,4 +25653,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- rainbows in the shallows (round 1157, PitPrism.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ShallowsRainbow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rainbows in the shallows</label>
+        <description>A little fish turned in the clear water and threw a rainbow across the sand. Then another did. I stood and watched them for longer than I meant to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1157 (11 Dec), rainbows in the shallows
+- On the cesspit's own sea, in the high sun (11 to 15 o'clock, no rain, a bright sky), a prism perch near a colonist turns now and then and throws a rainbow: a little spray of every colour round it. The colonist who sees it gets "rainbows in the shallows" (+2, half a day; once a day each)
+- PitPrism.cs, from PitHunt's 250-tick list on the surface; thought OS_PitThought_ShallowsRainbow; ErrorOnce 81224409
+
 ### Round 1156 (11 Dec), the shoal boils
 - On the cesspit's own sea, at dawn and at dusk, one day in two, a shoal of glass minnows comes up in the shallow crystal water near the beach and boils there for an hour: the water froths silver over a patch of it, six to ten glass minnows are in it, and a message says fishing there will be good
 - While it boils, fishing on the cesspit lands a full catch of its fish instead of half (PitShoreFishing): a reason to have a fisher on the beach at first light

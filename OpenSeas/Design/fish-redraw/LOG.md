@@ -250,3 +250,9 @@
   full catch meanwhile. Compiled clean.
 - Files: Source/PitBoil.cs (new), Source/PitHunt.cs (hook), Source/PitShoreFishing.cs (full catch while boiling),
   Design/Cesspit.md (round 1156).
+
+## 2026-12-11, round 43: rainbows in the shallows (phase 2)
+- At midday in fair weather, prism perch on the surface flash rainbows near colonists (+2 mood, once a day).
+  Compiled clean; Cesspit.xml parses.
+- Files: Source/PitPrism.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
+  (OS_PitThought_ShallowsRainbow), Design/Cesspit.md (round 1157).
