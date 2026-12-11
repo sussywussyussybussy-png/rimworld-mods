@@ -342,3 +342,7 @@
 - Checked every OpenSeas texPath / worn / icon path in the shipped defs: none missing (16 apparent misses are in Source/staged/files/Textures, placed on install)
 - Checked the open idea lines in Design/Cesspit.md against the source and struck six that were done or no longer fit (catch log, bestiary page, air pockets, deep lantern light, inkwing ink, bubble carp breath), each with a note
 - Files: Design/Cesspit.md
+
+## 2026-12-11, round 63: silt clouds (phase 2)
+- On any layer, a pawn on OS_PitSilt / OS_PitDarkSilt in melee, fleeing, or hurt in the last 250 ticks adds BlindSmoke (60) at its cell; max 12 a look; "*silt*" mote
+- Files: Source/PitSiltCloud.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224426), Design/Cesspit.md (round entry, idea struck)

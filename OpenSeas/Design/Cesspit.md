@@ -252,7 +252,7 @@ What it means for the build:
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
 - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
-- Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
+- ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
 - Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1177 (11 Dec), silt clouds
+- The soft floors (pit silt, dark silt) are fine as flour: anyone on them who is fighting hand to hand, has just been hurt, or is fleeing kicks up a cloud that hangs and blocks sight for a few seconds (a little of the game's own blinding smoke), "*silt*" over the first of a look; at most a dozen clouds a look
+- Fights on the garden's silt and the deeper dark silt go murky, for both sides; the rock and sand floors stay clear
+- PitSiltCloud.cs, from PitHunt's 250-tick list; ErrorOnce 81224426
 
 ### Round 1176 (11 Dec), the backlog checked against the code
 - Before building more from the old idea lists, each open line was checked against the source; six were already done or no longer fit and are struck with a note saying where: the catch log and the bestiary page (the pit log), air pockets (PitLandmarks), the deep lantern's light (its glower), the inkwing's ink (its Ink way), and the bubble carp's breath (dropped: it lives where nobody needs air)
