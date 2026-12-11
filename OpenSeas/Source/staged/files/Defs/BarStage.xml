@@ -60,4 +60,250 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- STAGE INSTRUMENTS (BarStage.cs, StageInstrument): built on or beside a music stage, played by whoever is on it.
+       factor lifts (or lowers) the player's part of the performance; all have a quality. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StageTaiko</defName>
+    <label>taiko drum</label>
+    <description>A barrel drum as wide as a man's arms, its skin pegged on with brass tacks, sitting in a low cradle with two sticks laid across it. It is not so much heard as felt in the floor.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StageTaiko</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <costList>
+      <WoodLog>60</WoodLog>
+      <Leather_Plain>20</Leather_Plain>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <WorkToBuild>7000</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>20</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Joy</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.StageInstrument">
+        <factor>1.0</factor>
+        <doing>beating the taiko</doing>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StageKoto</defName>
+    <label>koto</label>
+    <description>A long zither of paulownia wood with thirteen silk strings, each lifted on its own little ivory-coloured bridge. Played well it sounds like water running over stones.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StageKoto</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <costList>
+      <WoodLog>70</WoodLog>
+      <Cloth>15</Cloth>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <WorkToBuild>8000</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>14</Beauty>
+      <Mass>8</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Joy</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.StageInstrument">
+        <factor>1.12</factor>
+        <doing>plucking the koto</doing>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StageShakuhachi</defName>
+    <label>shakuhachi</label>
+    <description>An end-blown flute cut from the root of a bamboo, standing in a little wooden stand. It breathes more than it sings.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StageShakuhachi</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <costList>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>1</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Joy</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.StageInstrument">
+        <factor>0.95</factor>
+        <doing>blowing the shakuhachi</doing>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StageBiwa</defName>
+    <label>biwa</label>
+    <description>A pear-shaped lute with a bent-back neck and four strings, struck with a broad plectrum. It was made for telling old stories of battles at sea.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StageBiwa</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Leather_Plain>5</Leather_Plain>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <WorkToBuild>6500</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Joy</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.StageInstrument">
+        <factor>1.05</factor>
+        <doing>striking the biwa</doing>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StageConch</defName>
+    <label>conch horn</label>
+    <description>A great spiral conch with its tip cut off and a brass mouthpiece fitted, set on posts of driftwood. One long note on it carries across a bay.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StageConch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <costList>
+      <WoodLog>25</WoodLog>
+      <OS_TideShell>6</OS_TideShell>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>9</Beauty>
+      <Mass>3</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Joy</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.StageInstrument">
+        <factor>1.0</factor>
+        <doing>sounding the conch</doing>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

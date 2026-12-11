@@ -844,3 +844,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 176: the music stage (user request, phase 2)
 - New Music stage zone: guests path round it; right-click start/stop playing; artistic colonists play there for recreation; the bar takes several musicians who play on its stage until unassigned (like the waiter); instruments, a performance standing, recreation and mood for listeners, up to +1.25 stars on reviews.
 - Files: Source/BarStage.cs (new), Source/SushiBar.cs, Source/staged/files/Defs/BarStage.xml, Source/staged/files/Patches/BarStage.xml, Source/AudioGen/cloud/StageArt.py, Textures/OpenSeas/Cooking/MusicStage.png; Design/Cesspit.md round 1289 (and the stage's to-do in Ideas). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 177: stage instruments (user request, phase 2)
+- Five buildable stage instruments with quality and art (taiko, koto, shakuhachi, biwa, conch horn), each lifting the performance by its factor; the player's report names the instrument.
+- Files: Source/staged/files/Defs/BarStage.xml, Source/BarStage.cs, Source/AudioGen/cloud/StageArt.py, Textures/OpenSeas/Cooking/Stage*.png; Design/Cesspit.md round 1290. Compiles clean. Not tested in the game.

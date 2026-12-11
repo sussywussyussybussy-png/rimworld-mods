@@ -535,7 +535,8 @@ namespace OpenSeas
     public class StageInstrument : DefModExtension
     {
         public float factor = 1f;
-        public string verb = "plays";
+        public string doing;        // for the pawn's report: "beating the taiko"
+        public string sound;        // its own voice on the stage (a SoundDef), when it has one
     }
 
     // ---------------------------------------------------------------- playing on a stage
@@ -587,6 +588,8 @@ namespace OpenSeas
         public override string GetReport()
         {
             Thing inst = job.targetB.Thing;
+            StageInstrument ext = inst == null ? null : inst.def.GetModExtension<StageInstrument>();
+            if (ext != null && !ext.doing.NullOrEmpty()) return ext.doing + " on the stage.";
             return "playing " + (inst != null ? "the " + inst.LabelNoCount : "a battered shamisen") + " on the stage.";
         }
     }
