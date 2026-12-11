@@ -136,3 +136,11 @@
 - Files: Source/PitBells.cs (new), Source/PitHunt.cs (hook), Source/AudioGen/cloud/PitBellAudio.py (new),
   Sounds/OpenSeas/Cesspit/BellClap1-3.wav, BellToll1-2.wav, Source/staged/files/Defs/Cesspit.xml (2 SoundDefs),
   Design/Cesspit.md (round 1135; two ideas struck).
+
+## 2026-12-11, round 22: the mourning whale sings (phase 2)
+- The mourning whale sings over the whale fall now and then; divers within 25 cells get "heard the mourning whale"
+  (+3). Two new song clips. Also fixed PitBells.cs's header comment (a clapper rings at most once an hour, not a
+  minute). Compiled clean; Cesspit.xml parses.
+- Files: Source/PitWhaleSong.cs (new), Source/PitHunt.cs (hook), Source/PitBells.cs (comment),
+  Source/AudioGen/cloud/PitWhaleAudio.py (new), Sounds/OpenSeas/Cesspit/WhaleSong1-2.wav,
+  Source/staged/files/Defs/Cesspit.xml (OS_Pit_WhaleSong, OS_PitThought_WhaleSong), Design/Cesspit.md (round 1136).

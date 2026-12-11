@@ -25577,4 +25577,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- the mourning whale sings (round 1136, PitWhaleSong.cs; Source/AudioGen/cloud/PitWhaleAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_WhaleSong</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhaleSong1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhaleSong2</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>48</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.04</max></pitchRange>
+        <distRange><min>30</min><max>160</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WhaleSong</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the mourning whale</label>
+        <description>It sang over the bones, long and low, and the water shook with it. It was the saddest thing I have ever heard, and I could not stop listening.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

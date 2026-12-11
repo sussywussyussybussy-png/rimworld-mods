@@ -1,6 +1,6 @@
 // THE FIELD OF BELLS RINGS (round 1135). Every 250 ticks on a layer that is the field of bells, from PitHunt:
 // by day, a diver who comes within three cells of a clapper bird sets it going in or out of its nest in a bell, and the
-// bell rings (a small, dull brass note, "ting"; each bird at most once a minute). At night, now and then (one in twelve
+// bell rings (a small, dull brass note, "ting"; each bird at most once an hour). At night, now and then (one in twelve
 // each 250 ticks, for each), a bell ringer knocks a great bell with its head somewhere on the field, and the low toll
 // is heard over the whole layer ("BONG" over it). Sounds from Source/AudioGen/cloud/PitBellAudio.py.
 // ErrorOnce 81224391. Not tested in the game. C# 5.

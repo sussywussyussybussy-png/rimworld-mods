@@ -298,7 +298,7 @@ What it means for the build:
 - Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
 - The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.
-- The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.
+- ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
 - A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
 - A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1136 (11 Dec), the mourning whale sings
+- Now and then (about every hour and a half while the colony is on the layer) the mourning whale sings over the whale fall: a long low moan that rises and falls, "ooooooo" over it
+- Every awake diver within 25 cells hears it: "heard the mourning whale" (+3, a day), the saddest thing they have heard, and they could not stop listening
+- PitWhaleSong.cs, from PitHunt's 250-tick list; sound OS_Pit_WhaleSong (Sounds/OpenSeas/Cesspit/WhaleSong1-2, made by Source/AudioGen/cloud/PitWhaleAudio.py); ErrorOnce 81224392
 
 ### Round 1135 (11 Dec), the field of bells rings
 - By day, a diver who comes within three cells of a clapper bird sets it going in or out of its nest in a bell, and the bell rings: a small dull brass note through the water, "ting" over it (each bird at most once an hour)
