@@ -282,7 +282,11 @@ namespace OpenSeas
                 FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
                 if (info == null || info.kind == null) return;
                 IntVec3 at;
-                if (!Spot(out at)) return;
+                // FROM THE DARK (round 1141): after dark, on a layer already stocked, a hunter comes in from the edge of
+                // the layer and makes its way in, rather than being there all at once
+                bool fromDark = have > 0 && CesspitLayers.DepthOf(map) >= 1 && PitBiomes.NightNow()
+                    && info.kind.race != null && info.kind.race.race != null && info.kind.race.race.predator;
+                if (!(fromDark && Edge(out at)) && !Spot(out at)) return;
                 IntRange g = info.kind.wildGroupSize;
                 int n = Mathf.Clamp(g.max > 0 ? g.RandomInRange : 1, 1, stock - have);
                 for (int i = 0; i < n; i++)
@@ -410,6 +414,26 @@ namespace OpenSeas
         public bool SpotFor(out IntVec3 at) { return Spot(out at); }
 
         // a crystal-water cell out of every colonist's sight
+        // a swimmable cell near the edge of the layer (within eight cells of it: the layers are often walled), out of
+        // sight of the divers (round 1141)
+        bool Edge(out IntVec3 at)
+        {
+            List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            for (int tries = 0; tries < 80; tries++)
+            {
+                IntVec3 c = CellFinder.RandomCell(map);
+                int fromEdge = Mathf.Min(Mathf.Min(c.x, map.Size.x - 1 - c.x), Mathf.Min(c.z, map.Size.z - 1 - c.z));
+                if (fromEdge > 8 || !CesspitFish.Swims(c, map) || c.Fogged(map)) continue;
+                bool seen = false;
+                for (int i = 0; i < ours.Count && !seen; i++) if (ours[i].Position.InHorDistOf(c, 14f)) seen = true;
+                if (seen) continue;
+                at = c;
+                return true;
+            }
+            at = IntVec3.Invalid;
+            return false;
+        }
+
         bool Spot(out IntVec3 at)
         {
             List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);

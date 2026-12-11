@@ -355,7 +355,7 @@ What it means for the build:
 - ~~Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.~~ Done in round 1140.
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
-- Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.
+- ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
 - A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.
 - A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1141 (11 Dec), hunters come in from the dark
+- After dark, on a layer already stocked, a hunter (the sixgill shark on the twilight shelf, and every other night hunter) no longer appears where it will be: it comes in from near the edge of the layer, out of the divers' sight, and makes its way in. A fresh layer is still stocked all at once
+- CesspitLife.Restock and Edge (CesspitFish.cs): a swimmable cell within eight cells of the map's edge, falling back to the usual spot if there is none
 
 ### Round 1140 (11 Dec), the light-eaters darken the garden
 - At night each light-eater on the glass garden drinks the light out of a glass flower it is beside ("sip" over it now and then), and that flower goes dark until dawn, when every one drunk dark lights again: the garden goes dark in trails behind them as the night goes on

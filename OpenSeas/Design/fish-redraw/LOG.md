@@ -167,3 +167,7 @@
   parses.
 - Files: Source/PitLightEater.cs (new; CompGlower_GlassFlower), Source/PitHunt.cs (hook),
   Source/staged/files/Defs/Cesspit.xml (glass flower's glower compClass), Design/Cesspit.md (round 1140; idea struck).
+
+## 2026-12-11, round 27: hunters come in from the dark (phase 2)
+- At night, hunters restocked on a layer arrive near its edge, out of sight, instead of in place. Compiled clean.
+- Files: Source/CesspitFish.cs (Restock, Edge), Design/Cesspit.md (round 1141; idea struck).
