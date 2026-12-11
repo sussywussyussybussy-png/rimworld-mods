@@ -1392,3 +1392,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - CompPitOmelette (PitOrchard.cs): 2 days spawned uneaten -> one hatches, a Fish_Pit_Hatchling spawned in water within 25 (or none), message.
 - Art: CesspitArt.py orchardomelette (looked at it). ErrorOnce 81237099; next free 81237100.
 - Files: Source/PitOrchard.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Dishes/OrchardOmelette.png, Design/Cesspit.md.
+
+## 2026-12-11, round 307: following the pale cook (phase 2)
+- PitKitchen.Follow (night, nobody within Meet): a diver within 14 of the pale cook for 4 looks running -> cook gone, lavish plate + sealed jar + recipe card, OS_PitThought_FollowedPaleCook +4, letter (once a dive, mem.cookFollowed).
+- ErrorOnce 81237100-101; next free 81237102.
+- Files: Source/PitKitchen.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

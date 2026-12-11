@@ -423,7 +423,7 @@ What it means for the build:
 - ~~The pale cook: on the night shift, a figure glimpsed at the far stoves that is gone when anyone walks over.~~ Done in round 608.
 - ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
 - ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
-- Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.
+- ~~Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.~~ Done in round 1420.
 - ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
 - ~~A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.~~ Done in round 1418.
 - ~~A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.~~ Done in round 1300.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1420 (11 Dec), following the pale cook
+
+At night in the drowned kitchen, a diver who does not walk up to the pale cook but hangs back between 7 and 14 cells from it, four looks running (PitKitchen.Follow, mem.cookWatcher/cookWatched), sees it put down its spoon and walk away, and follows it, once a dive (mem.cookFollowed). It goes through a door in the kitchen wall that was not there and is gone. The door stands open on its larder: a lavish plate, a sealed jar and a recipe card (PitImagine.FromCard), a letter, and "followed the pale cook" (+4, three days). Walking up to it still meets it as before.
+
+Files: Source/PitKitchen.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1419 (11 Dec), the orchard omelette
 

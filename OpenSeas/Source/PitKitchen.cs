@@ -15,6 +15,11 @@
 //    Round 609: once its card is gone, a dresser searched again gives up a sealed jar from the back of a shelf
 //    (OS_PitPickleJar), one a dresser. The seal will not give at the pressure down here: opened on the surface, it is a
 //    pit creature pickled in a season that is not this one (CompUseEffect_PitPickleJar, below).
+//  - FOLLOWING THE PALE COOK (round 1420, Follow). A diver who does not walk up to the pale cook but keeps at a
+//    distance from it (between Meet and FollowFar cells) FollowLooks looks running, once a dive (cookFollowed), sees it
+//    put down its spoon and walk away, and they go after it: it goes through a door in the kitchen wall that was not
+//    there, and is gone, and the door stands open on the cook's own larder: a lavish plate, a sealed jar and a recipe
+//    card (as the dressers give). "followed the pale cook" (+4). A letter.
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -143,7 +148,39 @@ namespace OpenSeas
             why += c != null ? ", served with the pale cook's ladle, as it was meant to be" : ", served with the pale cook's ladle";
             return c != null ? 0.5f : 0.25f;
         }
-        public const float Meet = 7f, Lesson2 = 2000f;
+        public const float Meet = 7f, Lesson2 = 2000f, FollowFar = 14f;
+        public const int FollowLooks = 4;
+
+        // following the pale cook (round 1420): true when it has walked off
+        static bool Follow(Map map, Thing cook, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            if (mem.cookFollowed) return false;
+            Pawn watcher = null;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Downed || !p.Position.InHorDistOf(cook.Position, FollowFar)) continue;
+                if (p.thingIDNumber == mem.cookWatcher || watcher == null) watcher = p;
+            }
+            if (watcher == null) { mem.cookWatcher = -1; mem.cookWatched = 0; return false; }
+            mem.cookWatched = watcher.thingIDNumber == mem.cookWatcher ? mem.cookWatched + 1 : 1;
+            mem.cookWatcher = watcher.thingIDNumber;
+            if (mem.cookWatched < FollowLooks) { if (mem.cookWatched == 1) MoteMaker.ThrowText(cook.DrawPos, map, "*stir, stir*", 3f); return false; }
+            mem.cookFollowed = true;
+            IntVec3 at = cook.Position;
+            cook.Destroy(DestroyMode.Vanish);
+            Thing plate = Plate(map, at, true);
+            ThingDef jar = DefDatabase<ThingDef>.GetNamedSilentFail(Jar);
+            if (jar != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(jar), at, map, ThingPlaceMode.Near);
+            ThingDef learned = null;
+            try { if (PitImagine.Get != null) learned = PitImagine.Get.FromCard(watcher); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pale cook's card: " + e, 81237100); }
+            PitThoughts.Give(watcher, "OS_PitThought_FollowedPaleCook");
+            Find.LetterStack.ReceiveLetter("Following the pale cook",
+                watcher.LabelShort + " did not walk up to the pale cook. They hung back, and watched it stir, a long while; and then it put down its spoon, and wiped its hands on its apron, and walked away from the stove, slow, without looking round, and " + watcher.LabelShort + " went after it.\n\nIt went through a door in the kitchen wall, a narrow brown door that was not there before, and when " + watcher.LabelShort + " came to it the cook was gone, and the door stood open on a little larder: a plate set out, still warm, a sealed jar on the shelf, and a recipe card propped against it" + (learned != null ? "." : ", the ink gone with the water.") + "\n\nWhen they looked back from the stove, the door was not there either.",
+                LetterDefOf.PositiveEvent, plate != null ? new LookTargets(plate) : new LookTargets(watcher));
+            return true;
+        }
         public const int Worthy = 12;
 
         static void NightShift(Map map, List<Thing> stoves, IReadOnlyList<Pawn> ours, PitMapMemory mem)
@@ -158,6 +195,13 @@ namespace OpenSeas
                 Pawn met = null;
                 for (int j = 0; j < ours.Count; j++)
                     if (!ours[j].Downed && ours[j].Position.InHorDistOf(c.Position, Meet)) { met = ours[j]; break; }
+                if (met == null && night)
+                {
+                    bool gone = false;
+                    try { gone = Follow(map, c, ours, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] following the pale cook: " + e, 81237101); }
+                    if (gone) continue;
+                }
                 if (met != null) Met(map, c, met);
                 else if (!night) Gone(map, c);
             }

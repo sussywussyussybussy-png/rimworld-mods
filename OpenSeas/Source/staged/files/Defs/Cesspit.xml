@@ -31036,4 +31036,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- FOLLOWING THE PALE COOK (round 1420, PitKitchen.Follow) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FollowedPaleCook</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>followed the pale cook</label>
+        <description>I hung back and watched the pale cook, and it walked off, and I followed it through a door that wasn't there into its larder. It had laid a plate out for me. I think it wanted to be followed.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
