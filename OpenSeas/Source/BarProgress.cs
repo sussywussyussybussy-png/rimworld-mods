@@ -1132,6 +1132,8 @@ namespace OpenSeas
         // time a rare kind of fish is seen swimming in one a party of visitors comes to look (ShowCrowd; each kind
         // once for the whole colony, BarWorld.shownFish).
         public const string ShowTankName = "OS_ShowTank";
+        // a live fish in a tank counts as its own kind of fish (round 1265: the tanks hold live fish)
+        public static ThingDef AsFish(ThingDef d) { return LiveFish.IsLive(d) ? LiveFish.FishOf(d) : d; }
         public static bool ShowTankNear(Building_SushiBar bar) { return Near(bar, ShowTankName); }
 
         static List<ThingDef> tankDefs;
@@ -1167,7 +1169,7 @@ namespace OpenSeas
                     for (int k = 0; k < things.Count; k++)
                     {
                         Thing t = things[k];
-                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0) continue;
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(AsFish(t.def)) < 0) continue;
                         CompFishGrade g = t.TryGetComp<CompFishGrade>();
                         if (g != null && Counterparts.Has(g.look, Counterparts.Glows)) here += t.stackCount;
                     }
@@ -1194,7 +1196,7 @@ namespace OpenSeas
                     for (int k = 0; k < here.Count; k++)
                     {
                         Thing t = here[k];
-                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0) continue;
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(AsFish(t.def)) < 0) continue;
                         CompFishGrade g = t.TryGetComp<CompFishGrade>();
                         if (g != null && g.grade >= FishGrade.Legendary) return t;
                     }
@@ -1221,10 +1223,10 @@ namespace OpenSeas
                     for (int k = 0; k < here.Count; k++)
                     {
                         Thing t = here[k];
-                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < FishTiers.Rare) continue;
-                        if (w.shownFish.Contains(t.def.defName)) continue;
-                        w.shownFish.Add(t.def.defName);
-                        return t.def;
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(AsFish(t.def)) < FishTiers.Rare) continue;
+                        if (w.shownFish.Contains(AsFish(t.def).defName)) continue;
+                        w.shownFish.Add(AsFish(t.def).defName);
+                        return AsFish(t.def);
                     }
                 }
             }
@@ -1490,7 +1492,7 @@ namespace OpenSeas
                     for (int k = 0; k < here.Count; k++)
                     {
                         Thing t = here[k];
-                        if (t != null && t.def.category == ThingCategory.Item && FishTiers.Of(t.def) >= 0 && !kinds.Contains(t.def)) kinds.Add(t.def);
+                        if (t != null && t.def.category == ThingCategory.Item && FishTiers.Of(AsFish(t.def)) >= 0 && !kinds.Contains(AsFish(t.def))) kinds.Add(AsFish(t.def));
                     }
                 }
             }
@@ -1544,10 +1546,10 @@ namespace OpenSeas
                     Narrow(tank.building.defaultStorageSettings, fish);
                 }
                 ThingDef show = DefDatabase<ThingDef>.GetNamedSilentFail(BarProgress.ShowTankName);
-                if (show != null && show.building != null)
+                if (show != null && show.building != null)      // the show tank holds live fish (the user, 11 Dec; round 1265)
                 {
-                    Narrow(show.building.fixedStorageSettings, fish);
-                    Narrow(show.building.defaultStorageSettings, fish);
+                    Fill(show.building.fixedStorageSettings, LiveFish.AllLive);
+                    Fill(show.building.defaultStorageSettings, LiveFish.AllLive);
                 }
             }
             catch (Exception e) { Log.Error("[Open Seas] setting up the fish tank: " + e); }

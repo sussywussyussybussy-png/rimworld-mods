@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1265 (11 Dec), the show tank holds live fish (user request)
+The user asked how fish could be stored in the show tank at all, since a caught fish is either a live fish or sashimi, and asked for it to take the live ones. The show tank now has the cage marker (LiveFishPen, any fish, the cesspit's too), so live fish stay alive in it instead of swimming off. At startup (BarSetup) its storage list is filled with every live fish, where before it held the fish items. Its bar features count a live fish as its own kind of fish (BarProgress.AsFish): the tank's count, the diners pointing at fish, the legendary fish that orders, the eel choir, and the visitors who come to see a rare kind. Its description is now one short flavour line. The plain fish tank is unchanged.
+Files: Defs/Cooking.xml (OS_ShowTank), Source/BarProgress.cs (BarSetup, AsFish), Source/TankCount.cs.
+
 ### Round 1264 (11 Dec), the sting wash
 Vinegar for jelly stings. A sting wash (OS_PitStingWash, a corked bottle of berry vinegar with a charcoal jellyfish on the label; art `stingwash`) is made at a stove, two bottles from six berries (OS_MakePitStingWash). A colonist with a jelly sting has "Wash the sting" while a bottle is on their map. The best free doctor who can reach both fetches one, carries it to them and pours it over the sting (JobDriver_PitStingWash, OS_PitWashSting, 4 seconds). The sting is halved with a hiss, and the doctor learns a little medicine. A stung doctor washes their own.
 Files: Source/PitStingWash.cs (new), Source/CesspitDive.cs (the button), Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStingWash.png.

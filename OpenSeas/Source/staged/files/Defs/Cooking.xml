@@ -2879,7 +2879,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_ShowTank</defName>
     <label>show tank</label>
-    <description>A long glass tank with a lamp over the water, built to be looked at. It is a fish tank in every way: fish stored in it are alive and do not age, it holds fish only, it counts as a tank for a sushi bar within six cells, and a dish made of nothing but live fish comes out one step better.\n\nBesides that, diners at a bar in reach of a show tank point at the fish they want twice as often, and the first time a rare kind of fish is put in one, a party of visitors comes to look at it (each kind once).</description>
+    <description>A long glass tank with a lamp over the water, built to be looked at. Whatever swims in it, every diner at the bar turns on their stool to watch.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/ShowTank</texPath>
@@ -2936,6 +2936,12 @@
         <compClass>OpenSeas.CompTankCount</compClass>
       </li>
     </comps>
+    <!-- it holds live fish, any kind, the cesspit's too (LiveFish.cs; round 1265) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <anyFish>true</anyFish>
+      </li>
+    </modExtensions>
     <inspectorTabs>
       <li>ITab_Storage</li>
     </inspectorTabs>

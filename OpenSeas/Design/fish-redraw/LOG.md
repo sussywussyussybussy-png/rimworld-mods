@@ -745,3 +745,7 @@
 ## 2026-12-11, round 151: the sting wash (phase 2)
 - New item OS_PitStingWash, made at a stove from 6 berries into 2 bottles. A stung colonist has a "Wash the sting" button: the best free doctor fetches a bottle and pours it over the sting (JobDriver_PitStingWash), halving it.
 - Files: Source/PitStingWash.cs (new), CesspitDive.cs, Defs/Cesspit.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitStingWash.png; Design/Cesspit.md round 1264 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 152: the show tank holds live fish (user request, phase 2)
+- OS_ShowTank gets LiveFishPen (anyFish), and BarSetup fills its storage filter with LiveFish.AllLive in place of the fish items. BarProgress.AsFish maps a live fish to its fish for the tank's bar features and for TankCount. The description is shortened to flavour.
+- Files: Defs/Cooking.xml, Source/BarProgress.cs, Source/TankCount.cs; Design/Cesspit.md round 1265. Compiles clean, XML parses. Not tested in the game. The plain fish tank (OS_FishTank) still takes fish items.
