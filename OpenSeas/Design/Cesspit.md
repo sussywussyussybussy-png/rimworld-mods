@@ -713,7 +713,7 @@ What it means for the build:
 - The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
 - ~~A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).~~ Done in round 1426.
 - ~~The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.~~ Done in round 1425.
-- A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.
+- ~~A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.~~ Done in round 1427.
 - The menagerie comes back after a year with new boards and new things in the cages.
 - Round 720 ideas for the drowned railway station (721-729): a ticket office where a diver buys a ticket with silver, which keeps the guard shark off them, and the ticket comes home as a keepsake; the porter crab carries a diver's dropped thing to the lost luggage office; the tea room's shutters go up for a cup of drowned tea (a sushi bar hook, the station buffet's stale bun); the stopped clock can be wound to a quarter past, and then the train is early; a diver who steps on to the train when the doors open goes for a ride and comes back three hours later with something from a place nobody has heard of; the signal ray turned to green makes the train stop longer; the night mail, killed, gives a mailbag of drowned post that ties back to the post office; the guard shark's whistle, a keepsake that a colonist blows to call everyone to dinner; trainspotting, a notebook filling with engine numbers, and the last number finishes the stratum.
 - Round 721 ideas: a season ticket, a gold-edged card that the guard shark never punches, won from the night mail; the porter crab will carry a diver's heaviest catch to the edge of the layer for a tip; a fare dodger, a diver who runs at the guard shark with an old fair ticket instead, which works once and earns a thought; a lost-luggage office where things the colony lost on earlier dives turn up in a trunk; the station cat, a drowned tabby that rides the train.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1427 (11 Dec), parade day
+The parade drum beaten at home with a steam organ and a carousel horse both within its earshot (15 cells) makes a parade day, at most once a quadrum (PitLog.paradeDayAt): the game's own party starts with the drummer as organiser if one can, every colonist on the map gets "parade day" (+4, two days), and a message. Otherwise the drum does what it always did.
+Files: Source/PitMenagerie.cs (CompUseEffect_PitDrum.ParadeDay, Near), Source/PitLog.cs (paradeDayAt), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_ParadeDay).
 
 ### Round 1426 (11 Dec), new boards, painted after
 Each true board the colony finds makes a new one: after the mermaid has been found (PitLog.mermaidFound, or her scale already given back), menagerie cages may say THE MERMAID (GENUINE, REALLY); after the man-eater has come out of a cage (PitLog.manEaterMet), THE MAN-EATER (NO, REALLY). They join the draw beside the old eight (PitMenagerie.Pick), come home as painted boards like the rest, and the ledger's reader sees their truth too ("she was. Nobody here ever believed it either."). The sushi bar's sideshow still needs the old eight and no longer counts the new ones towards them.

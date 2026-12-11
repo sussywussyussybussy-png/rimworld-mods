@@ -195,6 +195,7 @@ namespace OpenSeas
         public List<int> jumboPatIds = new List<int>(), jumboPatDives = new List<int>(); public int jumboFriend = -1;   // round 1410: dives each diver has patted old jumbo; whom he follows
         public bool loftDone;                                                       // round 1416: every bird in the race book is home; the racing clock came home
         public bool broomBarTold;                                                   // round 1411: the broom has swept the sushi bar on its own (a message the first time)
+        public int paradeDayAt;                                                     // round 1427: tick of the last parade day at home (drum, steam organ and carousel horse)
         public bool mermaidFound, manEaterMet;                                      // round 1426: the menagerie's true boards found (new boards painted after them)
         public bool mermaidBack;                                                    // round 1423: the mermaid's scale has been given back to her; she left her comb
         public bool trayFound, trayTold;                                            // round 1422: the peanut-seller's tray has turned up in an empty cage; it has been seen keeping peanut crabs fresh
@@ -315,6 +316,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref trayTold, "osPitLogTrayTold", false);
             Scribe_Values.Look(ref mermaidBack, "osPitLogMermaidBack", false);
             Scribe_Values.Look(ref mermaidFound, "osPitLogMermaidFound", false);
+            Scribe_Values.Look(ref paradeDayAt, "osPitLogParadeDayAt", 0);
             Scribe_Values.Look(ref manEaterMet, "osPitLogManEaterMet", false);
             Scribe_Values.Look(ref broomBarTold, "osPitLogBroomBarTold", false);
             Scribe_Values.Look(ref loftDone, "osPitLogLoftDone", false);

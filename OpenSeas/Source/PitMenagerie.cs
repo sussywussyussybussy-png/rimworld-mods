@@ -54,6 +54,9 @@
 //    re-aimed each look), unless he has gone home to his cage.
 //    Round 1424: a peanut thrown to him on a dive counts as much as a pat (one a dive either way), and when his
 //    favourite rests (lies down, or is down) he lies down beside them, and stays: "old jumbo lay down by me" (+3), once a dive.
+//  - PARADE DAY (round 1427, CompUseEffect_PitDrum.ParadeDay). The parade drum beaten at home with a steam organ and a
+//    carousel horse both within Earshot of it makes a parade day, once in ParadeEvery: a colony party (the game's own
+//    party, if one can start), "parade day" (+4) for every colonist on the map, and a message.
 //  - NEW BOARDS (round 1426, Board words, Truer). Each time the colony finds a board telling the truth, somebody down
 //    there paints a new one: after the mermaid (PitLog.mermaidFound) cages may say THE MERMAID (GENUINE, REALLY), and
 //    after the man-eater (PitLog.manEaterMet) THE MAN-EATER (NO, REALLY). They are in the draw beside the old eight;
@@ -1145,9 +1148,42 @@ namespace OpenSeas
                     n++;
                 }
                 MoteMaker.ThrowText(usedBy.DrawPos, map, "*boom, boom, boom*", 3.5f);
+                try { if (ParadeDay(usedBy, map)) return; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] parade day: " + e, 81237108); }
                 Messages.Message(usedBy.LabelShort + " has beaten the drowned menagerie's parade drum, slow, boom, boom, the way it went round the ring, and " + (n <= 1 ? "marched about a bit to it." : n + " people stopped what they were doing and marched about a bit, laughing.") , new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the parade drum: " + e, 81224112); }
+        }
+
+        public const int ParadeEvery = 900000;      // a quadrum
+
+        // the drum, the steam organ and the carousel horse together: a parade day (round 1427)
+        static bool ParadeDay(Pawn usedBy, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || (log.paradeDayAt > 0 && Find.TickManager.TicksGame - log.paradeDayAt < ParadeEvery)) return false;
+            IntVec3 at = usedBy.PositionHeld;
+            if (!Near(map, PitFair.OrganDef, at) || !Near(map, PitFair.HomeHorseDef, at)) return false;
+            log.paradeDayAt = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_ParadeDay");
+            bool party = false;
+            try
+            {
+                GatheringWorker w = GatheringDefOf.Party.Worker;
+                if (w != null && w.CanExecute(map, usedBy)) party = w.TryExecute(map, usedBy);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] parade day, the party: " + e, 81237109); }
+            Messages.Message(usedBy.LabelShort + " has beaten the parade drum, boom, boom, and the steam organ took it up with a wheeze, and the carousel horse began to turn, and that was it: everybody stopped work. It's parade day." + (party ? "" : " Nobody quite knows where to have it, but they're having it."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        static bool Near(Map map, string defName, IntVec3 at)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (def == null) return false;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(at, Earshot)) return true;
+            return false;
         }
     }
 }

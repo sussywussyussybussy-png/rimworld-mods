@@ -1421,3 +1421,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 313: new boards, painted after (phase 2)
 - Design round 1426. After the mermaid or the man-eater has been found, menagerie cages can carry new boards, THE MERMAID (GENUINE, REALLY) and THE MAN-EATER (NO, REALLY), with ledger truths. The sideshow count only uses the original eight boards.
 - Files: Source/PitMenagerie.cs, Source/PitLog.cs. Compiled clean.
+
+## 2026-12-11, round 314: parade day (phase 2)
+- Design round 1427. The parade drum beaten at home with a steam organ and a carousel horse within 15 cells starts a colony party (game's Party gathering), +4 "parade day" for everyone, at most once a quadrum.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_ParadeDay). Compiled clean; ErrorOnce 81237108-109 used (next free 81237110).
