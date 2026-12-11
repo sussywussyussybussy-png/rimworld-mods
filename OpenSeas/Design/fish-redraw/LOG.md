@@ -1258,3 +1258,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 279: the ideas list caught up (phase 2, bookkeeping)
 - Checked the open ideas against the code headers (PitPost, PitFair, PitMenagerie): 12 had been built in rounds 699-718 but were never struck. Struck each with its round. No code change.
 - Files: Design/Cesspit.md.
+
+## 2026-12-11, round 280: old jumbo goes home (phase 2)
+- PitMenagerie.JumboHome, on opening the lowest-ID cage with jumbo alive within 8: teleports him in, stuns 60000 (resting), places an OS_PitMenagerieBoard "OLD JUMBO" (minified) and 30-70 silver, OS_PitThought_JumboHome (+4), letter; replaces the cage's normal opening. mem.jumboHome saved. ErrorOnce 81237075.
+- Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

@@ -119,7 +119,11 @@ namespace OpenSeas
                 }
                 mem.unlocking.Remove(p.thingIDNumber);
                 mem.opened.Add(cage.thingIDNumber);
-                if (cage.thingIDNumber == mem.keeperCage) Keys(p, map, cage);
+                bool home = false;
+                try { home = JumboHome(p, map, cage, cages, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo going home: " + e, 81237075); }
+                if (home) { }
+                else if (cage.thingIDNumber == mem.keeperCage) Keys(p, map, cage);
                 else Open(p, map, cage);
                 PitLog log = PitLog.Get;
                 if (log != null && !log.paradeDone && mem.opened.Count >= Math.Min(cages.Count, AllCages))
@@ -196,6 +200,41 @@ namespace OpenSeas
         public const float Cowed = 8f, PatReach = 2f, SweepRadius = 9f;
         public const int CowedTicks = 400, PatLooks = 3;
         static FishPawn jumbo;
+
+        // OLD JUMBO GOES HOME (round 1393). The biggest cage (the first one there) was his. Open it while he is lying
+        // near it (within JumboHomeReach) and he gets up, with a great deal of huffing, and goes in, and lies down on the
+        // straw, content, and does not come out again this dive (stunned, resting). At the door he leaves the board that
+        // hung over it, OLD JUMBO, and the coins the crowds threw him over the years, for whoever opened it, who is very
+        // pleased ("let old jumbo home", +4). Instead of whatever else the cage would have had. Once a dive.
+        public const float JumboHomeReach = 8f;
+        public const string JumboHomeThought = "OS_PitThought_JumboHome";
+
+        static bool JumboHome(Pawn p, Map map, Thing cage, List<Thing> cages, PitMapMemory mem)
+        {
+            if (mem.jumboHome || jumbo == null || jumbo.Dead || jumbo.Downed || !jumbo.Spawned || jumbo.Map != map) return false;
+            Thing biggest = null;
+            for (int i = 0; i < cages.Count; i++) if (biggest == null || cages[i].thingIDNumber < biggest.thingIDNumber) biggest = cages[i];
+            if (cage != biggest || !cage.Position.InHorDistOf(jumbo.Position, JumboHomeReach)) return false;
+            IntVec3 bed = CellFinder.StandableCellNear(cage.Position, map, 2f);
+            if (!bed.IsValid) return false;
+            mem.jumboHome = true;
+            jumbo.Position = bed;
+            jumbo.Notify_Teleported(true, true);
+            if (jumbo.stances != null && jumbo.stances.stunner != null) jumbo.stances.stunner.StunFor(60000, null, false, false, false);
+            MoteMaker.ThrowText(jumbo.DrawPos, map, "*settles in*", 4f);
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
+            if (bd != null)
+            {
+                Building_PitMenagerieBoard b = ThingMaker.MakeThing(bd) as Building_PitMenagerieBoard;
+                if (b != null) { b.words = "OLD JUMBO"; GenPlace.TryPlaceThing(bd.Minifiable ? MinifyUtility.MakeMinified(b) : (Thing)b, p.Position, map, ThingPlaceMode.Near); }
+            }
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = Rand.RangeInclusive(30, 70);
+            GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
+            PitThoughts.Give(p, JumboHomeThought);
+            Find.LetterStack.ReceiveLetter("Old jumbo goes home", p.LabelShort + " has got the padlock off the biggest cage in the drowned menagerie, the one old jumbo has been lying in front of all this time, and swung the door open.\n\nHe got up, with a great deal of huffing, and looked at " + p.LabelShort + ", and went in, past them, slowly, and turned round three times on the old straw, and lay down, and sighed, and shut his eyes. It was his. He will not come out again this dive.\n\nAt the door he left what he had: the painted board that hung over it, OLD JUMBO, and the coins the crowds threw him, years of them.", LetterDefOf.PositiveEvent, new LookTargets(jumbo));
+            return true;
+        }
 
         static void Jumbo(Map map, PitMapMemory mem)
         {

@@ -685,13 +685,13 @@ What it means for the build:
 - ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
 - ~~The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).~~ Done in round 715.
 - ~~The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.~~ Opening done in round 714; the joke of shutting divers in is not.
-- Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.
+- ~~Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.~~ Done in round 1393.
 - ~~A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.~~ Already done in round 711.
 - ~~Peanut crabs at the sushi bar as bar snacks, salted.~~ Already done in round 717.
 - ~~Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.~~ Done in round 1372 (the review, not extra diners).
 - ~~THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.~~ Done in round 718.
 - Boards as currency with the drowned company (the theatre): they buy them for scenery.
-- Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.
+- ~~Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.~~ Done in round 1393.
 - Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
 - Patting him on three separate dives makes him follow that diver about the layer.
 - The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1393 (11 Dec), old jumbo goes home
+
+The biggest cage in the drowned menagerie (the first one there) was old jumbo's. Open it while he is lying near it (within eight cells) and he gets up, huffing, goes in, turns round three times on the old straw and lies down, content (*settles in*; he rests there for the rest of the dive). At the door he leaves the painted board that hung over it, OLD JUMBO, and the coins the crowds threw him (30 to 70 silver), for whoever opened it ("let old jumbo home", +4 for three days), instead of whatever the cage would otherwise have held. A letter. Once a dive.
+
+Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1392 (11 Dec), the ideas list caught up
 
