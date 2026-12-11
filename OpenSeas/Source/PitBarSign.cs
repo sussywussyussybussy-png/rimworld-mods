@@ -1,0 +1,65 @@
+// THE PIT BAR'S SIGN (round 1221). The pit sushi bar is named after the deepest layer the colony has reached: its
+// inspect pane reads "Over the door: The Twilight Shelf Counter" (the layer's own name, from CesspitLayers.BaseName;
+// past the mirror floor, "The Unbottom Counter, layer N"), and each new depth record repaints it (a message, when there
+// is a pit bar). And while the pit bar is still locked, every ordinary sushi bar's inspect pane shows how far along it
+// is (PitBar.Progress). A postfix on Building_SushiBar.GetInspectString. Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitBarSign
+    {
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            MethodInfo m = AccessTools.DeclaredMethod(typeof(Building_SushiBar), "GetInspectString");
+            if (m == null) { notes.Add("the pit bar's sign: the bar's inspect pane was not found"); return; }
+            h.Patch(m, null, new HarmonyMethod(typeof(PitBarSign), "Inspect_Post"));
+        }
+
+        public static string Name()
+        {
+            CesspitDive d = CesspitDive.Get;
+            int deepest = d == null ? 0 : d.deepest;
+            if (deepest < 1) return null;
+            string n = CesspitLayers.BaseName(deepest);
+            if (n.StartsWith("the ")) n = n.Substring(4);
+            return "The " + GenText.ToTitleCaseSmart(n) + " Counter" + (deepest > CesspitLayers.Deepest ? ", layer " + deepest : "");
+        }
+
+        static void Inspect_Post(Building_SushiBar __instance, ref string __result)
+        {
+            try
+            {
+                string add = null;
+                if (__instance.def.defName == PitBar.BarDef)
+                {
+                    string n = Name();
+                    add = n == null ? "Over the door: nothing yet. It will be named for the deepest the colony has dived." : "Over the door: " + n + ".";
+                }
+                else if (!PitBar.Unlocked) add = PitBar.Progress();
+                if (add != null) __result = string.IsNullOrEmpty(__result) ? add : __result + "\n" + add;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's sign: " + e, 81224448); }
+        }
+
+        // a new depth record: the sign is repainted, if there is a pit bar
+        public static void Repainted()
+        {
+            ThingDef bar = DefDatabase<ThingDef>.GetNamedSilentFail(PitBar.BarDef);
+            if (bar == null) return;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                List<Thing> l = maps[i].listerThings.ThingsOfDef(bar);
+                if (l.Count == 0) continue;
+                Messages.Message("The pit sushi bar's sign has been repainted: " + Name() + ".", new LookTargets(l[0]), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+    }
+}

@@ -2355,6 +2355,10 @@ CHECKPOINT_DISHES = [
     ('GeneralOmakase', 'slate', (40, 44, 56), [('courses', None), ('glow', (250, 220, 120))], 11),
     ('GeneralCuredFillet', 'slate', (70, 78, 86), [('fillet', (246, 170, 140)), ('fronds', (220, 236, 250))], 12),
     ('GeneralWholePit', 'platter', (40, 44, 56), [('feast', None), ('glow', (150, 250, 200))], 13),
+    ('GeneralSkewers', 'board', (176, 130, 84), [('fritters', (200, 120, 70)), ('glow', (255, 150, 70))], 14),       # round 1231
+    ('GeneralInkDumplings', 'bowl', (232, 228, 214), [('broth', (200, 214, 206)), ('pearls', (36, 34, 50)), ('fronds', (240, 196, 70))], 15),
+    ('GeneralConsomme', 'cup', (232, 228, 214), [('broth', (236, 200, 110)), ('petals', (252, 250, 242))], 16),
+    ('GeneralMirrorBento', 'slate', (40, 44, 56), [('courses', None), ('pearls', (210, 216, 228)), ('glow', (150, 250, 200))], 17),
 ]
 
 def checkpoint_dishes():
@@ -6166,6 +6170,303 @@ def heatedstone():
         d.line(pts, fill=(240, 236, 226, 255), width=4)
     im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitHeatedStone.png')
 
+def _divebowl(name, soup, soupd, bits, bitglow, steam=True):
+    # round 1220: a deep wooden bowl of soup for a dive meal
+    import math
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    wood, woodd, woodl = (150, 100, 58), (108, 70, 38), (190, 140, 88)
+    d.pieslice([36, 66, 220, 230], 0, 180, fill=wood + (255,), outline=OUTLINE, width=5)
+    d.rectangle([92, 212, 164, 228], fill=woodd + (255,), outline=OUTLINE, width=4)
+    d.ellipse([36, 116, 220, 180], fill=woodd + (255,), outline=OUTLINE, width=5)
+    d.ellipse([48, 122, 208, 172], fill=soup + (255,))
+    d.ellipse([60, 128, 140, 150], fill=soupd + (255,))
+    rnd = random.Random(sum(map(ord, name)))
+    for k in range(9):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.8)
+        x = 128 + math.cos(a) * 66 * r; y = 147 + math.sin(a) * 18 * r
+        s = rnd.randint(4, 7)
+        d.ellipse([x - s, y - s * 0.7, x + s, y + s * 0.7], fill=(bitglow if k % 3 == 0 else bits) + (255,), outline=OUTLINE, width=2)
+    d.arc([50, 80, 206, 216], 135, 165, fill=woodl + (255,), width=5)
+    for k in range(3 if steam else 0):
+        x0 = 100 + k * 28
+        pts = [(x0 + 7 * math.sin(t / 6.0), 108 - t) for t in range(0, 50, 2)]
+        d.line(pts, fill=(240, 240, 236, 255), width=4)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + name + '.png')
+
+def divemeals():
+    _divebowl('PitAntifreezeStew', (214, 232, 240), (236, 248, 252), (240, 240, 232), (120, 200, 240), False)
+    _divebowl('PitVentBroth', (52, 40, 34), (78, 62, 52), (120, 90, 60), (255, 150, 50))
+
+def stuffedcoelacanth():
+    # round 1223: the coelacanth, stuffed and varnished, on a dark wooden board with a brass plate, for the pit bar's wall
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([14, 62, 242, 206], radius=22, fill=(92, 58, 34, 255), outline=OUTLINE, width=6)
+    d.rounded_rectangle([28, 76, 228, 192], radius=14, outline=(122, 82, 50, 255), width=4)
+    d.line([(34, 72), (222, 72)], fill=(130, 90, 56, 255), width=3)
+    fish = Image.open(OUT.replace('Cesspit/', '') + 'FishAnimal/Fish_Pit_Coelacanth_east.png').convert('RGBA')
+    bb = fish.getbbox()
+    if bb: fish = fish.crop(bb)
+    w = 200; h = int(fish.height * w / fish.width)
+    if h > 110: h = 110; w = int(fish.width * h / fish.height)
+    fish = fish.resize((w, h), Image.LANCZOS)
+    im.alpha_composite(fish, (128 - w // 2, 128 - h // 2 - 6))
+    d.rounded_rectangle([96, 182, 160, 200], radius=4, fill=(214, 172, 70, 255), outline=OUTLINE, width=3)
+    d.line([(106, 191), (150, 191)], fill=(150, 112, 40, 255), width=2)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitStuffedCoelacanth.png')
+
+PRISM = [(250, 110, 120), (255, 180, 80), (250, 230, 110), (120, 220, 140), (110, 190, 250), (170, 130, 240)]
+
+def prismsand():
+    # round 1224: a little heap of sand glittering every colour
+    import math
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.pieslice([24, 110, 232, 250], 180, 360, fill=(226, 220, 232, 255), outline=OUTLINE, width=5)
+    d.line([(28, 180), (228, 180)], fill=OUTLINE, width=5)
+    rnd = random.Random(1224)
+    for k in range(70):
+        a = rnd.uniform(math.pi, 2 * math.pi); r = math.sqrt(rnd.uniform(0, 0.85))
+        x = 128 + math.cos(a) * 98 * r; y = 180 + math.sin(a) * 66 * r
+        if y > 174: continue
+        c = rnd.choice(PRISM); s = rnd.randint(3, 5)
+        d.polygon([(x, y - s), (x + s, y), (x, y + s), (x - s, y)], fill=c + (255,))
+    for x, y in ((92, 142), (146, 126), (178, 156)):
+        d.line([(x - 9, y), (x + 9, y)], fill=(255, 255, 255, 255), width=3)
+        d.line([(x, y - 9), (x, y + 9)], fill=(255, 255, 255, 255), width=3)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitPrismSand.png')
+
+def prismwindow():
+    # round 1224: a steel-framed pane of leaded prism glass, every colour
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([22, 22, 234, 234], fill=(90, 96, 104, 255), outline=OUTLINE, width=6)
+    rnd = random.Random(4221)
+    cells = [(x, y) for x in range(4) for y in range(4)]
+    for i, (x, y) in enumerate(cells):
+        x0, y0 = 40 + x * 44, 40 + y * 44
+        c = PRISM[(x + y * 2 + rnd.randint(0, 1)) % len(PRISM)]
+        d.rectangle([x0, y0, x0 + 44, y0 + 44], fill=c + (255,), outline=(52, 56, 62, 255), width=4)
+        d.line([(x0 + 8, y0 + 10), (x0 + 18, y0 + 6)], fill=(255, 255, 255, 255), width=3)
+    d.rectangle([40, 40, 216, 216], outline=OUTLINE, width=4)
+    d.line([(128, 40), (128, 216)], fill=(70, 74, 80, 255), width=6)
+    d.line([(40, 128), (216, 128)], fill=(70, 74, 80, 255), width=6)
+    d.line([(28, 30), (228, 30)], fill=(140, 148, 156, 255), width=3)
+    im.save(OUT + 'PitPrismWindow.png')
+
+def _sunglassblade(d, x0, y0, ang, ln, w, col, coll):
+    import math
+    ca, sa = math.cos(ang), math.sin(ang)
+    tip = (x0 + ca * ln, y0 - sa * ln)
+    nx, ny = sa * w, ca * w
+    pts = [(x0 - nx, y0 - ny), (x0 + ca * ln * 0.6 - nx * 0.8, y0 - sa * ln * 0.6 - ny * 0.8), tip,
+           (x0 + ca * ln * 0.6 + nx * 0.8, y0 - sa * ln * 0.6 + ny * 0.8), (x0 + nx, y0 + ny)]
+    d.polygon(pts, fill=col + (255,), outline=OUTLINE)
+    d.line([(x0, y0), (x0 + ca * ln * 0.7, y0 - sa * ln * 0.7)], fill=coll + (255,), width=3)
+
+def sunglass():
+    # round 1225: sunglass weed (three looks, its harvest) and the beach planter
+    import os, math
+    folder = OUT + 'Plants/SunglassWeed/'
+    os.makedirs(folder, exist_ok=True)
+    tones = [((214, 150, 40), (252, 214, 120)), ((196, 120, 34), (244, 190, 100)), ((230, 176, 60), (255, 232, 150))]
+    for v in range(3):
+        rnd = random.Random(1225 + v * 31)
+        im = Image.new('RGBA', (256, 256), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for k in range(rnd.randint(9, 12)):
+            x0 = rnd.randint(86, 170); ang = math.radians(rnd.uniform(50, 130))
+            col, coll = tones[rnd.randint(0, 2)]
+            _sunglassblade(d, x0, 236, ang, rnd.randint(80, 150), rnd.randint(9, 13), col, coll)
+        for k in range(3):
+            x, y = rnd.randint(90, 170), rnd.randint(110, 190)
+            d.line([(x - 6, y), (x + 6, y)], fill=(255, 255, 240, 255), width=2); d.line([(x, y - 6), (x, y + 6)], fill=(255, 255, 240, 255), width=2)
+        im.save(folder + 'SunglassWeed' + chr(ord('A') + v) + '.png')
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([18, 100, 110, 120], fill=(0, 0, 0, 50))
+    rnd = random.Random(5)
+    for k in range(7):
+        col, coll = tones[k % 3]
+        _sunglassblade(d, 30 + k * 3, 96 - k * 2, math.radians(rnd.uniform(15, 35)), 78, 7, col, coll)
+    d.line([(52, 70), (60, 102)], fill=OUTLINE, width=7); d.line([(52, 70), (60, 102)], fill=(120, 150, 90, 255), width=3)
+    os.makedirs(OUT + 'Harvest/', exist_ok=True)
+    im.save(OUT + 'Harvest/SunglassWeed.png')
+    # the planter: a long wooden trough of wet crystal sand, seen from above and in front
+    W, H = 256, 128
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([8, 22, 248, 118], radius=10, fill=(140, 96, 56, 255), outline=OUTLINE, width=5)
+    d.rectangle([22, 34, 234, 92], fill=(196, 226, 230, 255), outline=OUTLINE, width=4)
+    rnd = random.Random(77)
+    for k in range(40):
+        x, y = rnd.randint(28, 228), rnd.randint(40, 86)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(150, 200, 210, 255))
+    for x in (60, 128, 196):
+        d.line([(x, 96), (x, 116)], fill=(108, 70, 38, 255), width=4)
+    d.line([(14, 28), (242, 28)], fill=(186, 138, 88, 255), width=3)
+    im.save(OUT + 'PitBeachPlanter.png')
+
+def crystalcase():
+    # round 1226: a small case of thick glass full of the pit's clear water, on a steel stand
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([44, 200, 212, 236], fill=(92, 98, 106, 255), outline=OUTLINE, width=5)
+    d.rectangle([56, 236, 74, 248], fill=(70, 74, 80, 255), outline=OUTLINE, width=3)
+    d.rectangle([182, 236, 200, 248], fill=(70, 74, 80, 255), outline=OUTLINE, width=3)
+    d.rectangle([40, 40, 216, 204], fill=(176, 226, 236, 150), outline=OUTLINE, width=6)
+    d.rectangle([48, 72, 208, 198], fill=(150, 214, 230, 190))
+    d.line([(48, 72), (208, 72)], fill=(236, 252, 255, 255), width=4)
+    rnd = random.Random(1226)
+    for k in range(9):
+        x = rnd.randint(60, 196); y = rnd.randint(86, 188); r = rnd.randint(3, 7)
+        d.ellipse([x - r, y - r, x + r, y + r], outline=(240, 252, 255, 230), width=2)
+    for k in range(4):
+        x = 70 + k * 36
+        d.line([(x, 194), (x + 6, 178), (x - 2, 162)], fill=(80, 170, 150, 255), width=4)
+    d.line([(60, 50), (60, 120)], fill=(255, 255, 255, 220), width=6)
+    d.line([(76, 50), (76, 80)], fill=(255, 255, 255, 180), width=4)
+    d.rectangle([36, 34, 220, 46], fill=(120, 128, 136, 255), outline=OUTLINE, width=4)
+    im.save(OUT + 'PitCrystalCase.png')
+
+def lumentank():
+    # round 1228: a round tank of pit water on an iron foot, pale cyan with the lumenfish's lights
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(96, 206), (160, 206), (176, 246), (80, 246)], fill=(70, 74, 82, 255), outline=OUTLINE)
+    d.line([(84, 244), (172, 244)], fill=OUTLINE, width=4)
+    d.ellipse([34, 30, 222, 214], fill=(40, 70, 110, 235), outline=OUTLINE, width=6)
+    d.ellipse([46, 60, 210, 206], fill=(60, 120, 160, 235))
+    d.ellipse([60, 82, 196, 200], fill=(90, 170, 200, 235))
+    rnd = random.Random(1228)
+    for k in range(16):
+        x = rnd.randint(64, 192); y = rnd.randint(78, 190); r = rnd.choice([2, 3, 3, 4])
+        d.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill=(150, 230, 255, 120))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(220, 250, 255, 255))
+    d.arc([46, 60, 210, 206], 200, 340, fill=(220, 248, 255, 255), width=4)
+    d.arc([58, 44, 150, 140], 190, 250, fill=(255, 255, 255, 230), width=6)
+    d.ellipse([92, 22, 164, 44], fill=(110, 116, 124, 255), outline=OUTLINE, width=4)
+    im.save(OUT + 'PitLumenTank.png')
+
+def logshelf():
+    # round 1233: a driftwood shelf with a fat sealskin book on it, open, and a ribbon
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for x in (52, 196):
+        d.rectangle([x - 8, 120, x + 8, 244], fill=(150, 124, 96, 255), outline=OUTLINE, width=4)
+    d.rectangle([30, 150, 226, 172], fill=(176, 148, 112, 255), outline=OUTLINE, width=5)
+    d.line([(36, 156), (220, 156)], fill=(206, 182, 146, 255), width=3)
+    d.rectangle([30, 214, 226, 230], fill=(150, 124, 96, 255), outline=OUTLINE, width=4)
+    d.polygon([(46, 150), (60, 70), (128, 84), (128, 150)], fill=(86, 92, 104, 255), outline=OUTLINE)
+    d.polygon([(128, 150), (128, 84), (196, 70), (210, 150)], fill=(86, 92, 104, 255), outline=OUTLINE)
+    d.polygon([(56, 144), (68, 80), (126, 92), (126, 144)], fill=(240, 232, 210, 255), outline=OUTLINE)
+    d.polygon([(130, 144), (130, 92), (188, 80), (200, 144)], fill=(236, 226, 202, 255), outline=OUTLINE)
+    for k in range(5):
+        y = 104 + k * 8
+        d.line([(76, y), (118, y + 2)], fill=(150, 150, 160, 255), width=2)
+    d.ellipse([146, 96, 182, 116], fill=(90, 150, 180, 255), outline=OUTLINE, width=2)
+    d.polygon([(180, 106), (192, 98), (192, 114)], fill=(90, 150, 180, 255), outline=OUTLINE)
+    d.ellipse([170, 102, 174, 106], fill=OUTLINE)
+    for k in range(3):
+        y = 124 + k * 7
+        d.line([(142, y), (190, y)], fill=(150, 150, 160, 255), width=2)
+    d.line([(128, 90), (128, 150)], fill=OUTLINE, width=3)
+    d.polygon([(124, 150), (132, 150), (134, 196), (128, 188), (122, 196)], fill=(190, 50, 60, 255), outline=OUTLINE)
+    d.line([(62, 72), (90, 78)], fill=(130, 138, 150, 255), width=3)
+    im.save(OUT + 'PitLogShelf.png')
+
+def banknotebook():
+    # round 1234: a driftwood stand with Bank's swollen notebook, a pencil, grease spots and a fish scale
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([118, 130, 138, 236], fill=(150, 124, 96, 255), outline=OUTLINE, width=4)
+    d.polygon([(80, 244), (176, 244), (160, 226), (96, 226)], fill=(130, 106, 80, 255), outline=OUTLINE)
+    d.polygon([(52, 140), (204, 140), (190, 112), (66, 112)], fill=(176, 148, 112, 255), outline=OUTLINE)
+    d.polygon([(64, 128), (192, 128), (180, 40), (76, 40)], fill=(120, 74, 52, 255), outline=OUTLINE)
+    d.polygon([(74, 120), (182, 120), (172, 48), (84, 48)], fill=(232, 222, 196, 255), outline=OUTLINE)
+    d.line([(128, 48), (128, 120)], fill=OUTLINE, width=3)
+    for k in range(6):
+        y = 60 + k * 9
+        d.line([(90, y), (122, y - 1)], fill=(110, 110, 120, 255), width=2)
+        if k < 4: d.line([(134, y), (166, y + 1)], fill=(110, 110, 120, 255), width=2)
+    d.ellipse([140, 96, 162, 112], fill=(214, 196, 150, 255))
+    d.ellipse([96, 102, 108, 112], fill=(212, 194, 150, 255))
+    d.ellipse([150, 64, 160, 72], fill=(190, 220, 230, 255), outline=(120, 150, 170, 255))
+    d.line([(176, 132), (214, 100)], fill=(230, 190, 60, 255), width=7)
+    d.line([(176, 132), (214, 100)], fill=OUTLINE, width=1)
+    d.polygon([(172, 136), (178, 128), (182, 132)], fill=(60, 60, 60, 255))
+    im.save(OUT + 'PitBankNotebook.png')
+
+def gearbench():
+    # round 1237: a long workbench with a helmet on it, seal rings, files and a box of pit glass
+    W, H = 352, 192
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for x in (40, 312):
+        d.rectangle([x - 10, 110, x + 10, 186], fill=(100, 104, 112, 255), outline=OUTLINE, width=4)
+    d.rectangle([18, 96, 334, 122], fill=(150, 120, 88, 255), outline=OUTLINE, width=5)
+    d.line([(24, 102), (328, 102)], fill=(190, 160, 120, 255), width=3)
+    d.rectangle([28, 160, 324, 172], fill=(110, 114, 122, 255), outline=OUTLINE, width=3)
+    d.ellipse([60, 30, 140, 100], fill=(170, 140, 70, 255), outline=OUTLINE, width=5)
+    d.ellipse([80, 46, 120, 82], fill=(150, 220, 236, 255), outline=OUTLINE, width=4)
+    d.arc([86, 50, 108, 70], 200, 290, fill=(255, 255, 255, 255), width=3)
+    for i, x in enumerate((160, 190)):
+        d.ellipse([x, 70, x + 26, 96], outline=(40, 40, 44, 255), width=6)
+    d.line([(222, 90), (262, 70)], fill=(140, 146, 156, 255), width=6)
+    d.line([(222, 90), (262, 70)], fill=OUTLINE, width=1)
+    d.rectangle([270, 58, 326, 98], fill=(120, 90, 60, 255), outline=OUTLINE, width=4)
+    for (x, y) in ((280, 62), (296, 58), (310, 64), (288, 74)):
+        d.polygon([(x, y + 14), (x + 6, y), (x + 12, y + 14)], fill=(214, 236, 246, 255), outline=(120, 150, 170, 255))
+    im.save(OUT + 'PitGearBench.png')
+
+def pitink():
+    # round 1239: a pot of pit ink, and the menu board written in it
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([60, 200, 196, 236], fill=(0, 0, 0, 60))
+    d.rounded_rectangle([72, 96, 184, 224], radius=30, fill=(30, 32, 44, 255), outline=OUTLINE, width=6)
+    d.rectangle([100, 70, 156, 100], fill=(170, 130, 90, 255), outline=OUTLINE, width=5)
+    d.ellipse([90, 140, 166, 196], fill=(60, 200, 170, 120))
+    d.ellipse([108, 152, 148, 184], fill=(120, 240, 210, 200))
+    d.arc([82, 104, 130, 170], 190, 260, fill=(120, 130, 150, 255), width=6)
+    im.save(OUT + 'PitInk.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for (x0, x1) in ((70, 54), (186, 202)):
+        d.line([(x0, 60), (x1, 244)], fill=OUTLINE, width=14)
+        d.line([(x0, 60), (x1, 244)], fill=(150, 124, 96, 255), width=8)
+    d.rectangle([44, 36, 212, 184], fill=(40, 46, 52, 255), outline=(150, 124, 96, 255), width=10)
+    d.rectangle([40, 32, 216, 188], outline=OUTLINE, width=4)
+    rnd = random.Random(1239)
+    for k in range(5):
+        y = 62 + k * 24
+        x = 64
+        while x < 190:
+            w = rnd.randint(10, 26)
+            if x + w > 192: break
+            d.line([(x, y), (x + w, y)], fill=(120, 240, 210, 255), width=4)
+            x += w + rnd.randint(6, 10)
+    d.line([(64, 52), (120, 52)], fill=(200, 255, 236, 255), width=5)
+    im.save(OUT + 'PitMenuBoard.png')
+
+def ventpaste():
+    # round 1240: a small heap of pale vent paste with a few white hairs in it
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([46, 170, 210, 220], fill=(0, 0, 0, 60))
+    blobs = [(52, 140, 120, 206), (100, 124, 176, 204), (148, 146, 208, 208), (80, 112, 140, 170), (124, 118, 170, 160)]
+    for bx in blobs:
+        d.ellipse([bx[0] - 4, bx[1] - 4, bx[2] + 4, bx[3] + 4], fill=OUTLINE)
+    for i, bx in enumerate(blobs):
+        d.ellipse(bx, fill=(226, 214, 180, 255) if i < 3 else (238, 228, 200, 255))
+    for bx in blobs[3:]:
+        d.arc([bx[0] + 6, bx[1] + 6, bx[2] - 10, bx[3] - 10], 200, 260, fill=(255, 252, 240, 255), width=4)
+    rnd = random.Random(1240)
+    for k in range(7):
+        x = rnd.randint(70, 186); y = rnd.randint(110, 190)
+        d.line([(x, y), (x + rnd.randint(-14, 14), y - rnd.randint(8, 18))], fill=(250, 250, 246, 255), width=2)
+    for k in range(5):
+        x = rnd.randint(80, 176); y = rnd.randint(120, 190)
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(210, 150, 110, 255))
+    im.save(OUT + 'PitVentPaste.png')
+
 def shellheap():
     # round 1185: only the new midden heap, so the other features are not redrawn
     import os
@@ -6175,5 +6476,5 @@ def shellheap():
         _feature('ShellHeap', random.Random(sum(map(ord, 'ShellHeap')) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'ShellHeap' + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

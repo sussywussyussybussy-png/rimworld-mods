@@ -4291,7 +4291,7 @@
   <ThingDef ParentName="PlantBase">
     <defName>OS_PitPlant_BellKelp</defName>
     <label>bell kelp</label>
-    <description>Tall olive kelp hung with golden floats shaped like little bells, swaying over the drowned garden's weedbeds.\n\nIt grows only in the cesspit's layer 1, and cannot be sown.</description>
+    <description>Tall olive kelp hung with golden floats shaped like little bells, swaying over the drowned garden's weedbeds.\n\nIt grows wild only in the cesspit's layer 1, and up top only in a beach planter.</description>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
       <Nutrition>0.15</Nutrition>
@@ -4310,6 +4310,10 @@
       <maxMeshCount>1</maxMeshCount>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>OS_PitHarvest_BellKelp</harvestedThingDef>
+      <sowTags>
+        <li>OS_PitBeach</li>
+      </sowTags>
+      <sowWork>300</sowWork>
       <harvestYield>6</harvestYield>
       <growDays>6</growDays>
       <growMinGlow>0</growMinGlow>
@@ -14540,6 +14544,249 @@
     </products>
     <skillRequirements>
       <Cooking>14</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <!-- more general pit dishes (round 1231) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_Skewers</defName>
+    <label>vent-coal skewers</label>
+    <description>Pieces of cesspit creature threaded on stiff glass-kelp stems and seared over coals carried up from the brine vents. They come to the table still ticking with heat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralSkewers</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>180</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_9</defName>
+    <label>cook vent-coal skewers</label>
+    <description>Cook vent-coal skewers at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 27 dishes.</description>
+    <jobString>Cooking vent-coal skewers.</jobString>
+    <workAmount>1600</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_Skewers>1</OS_PitGeneral_Skewers>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_InkDumplings</defName>
+    <label>ink moss dumplings</label>
+    <description>Black dumplings, the dough stained with ink moss, each holding a spoonful of cesspit creature and a breath of the dark it lived in. They taste of the sea at night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralInkDumplings</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>200</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>1700</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_10</defName>
+    <label>cook ink moss dumplings</label>
+    <description>Cook ink moss dumplings at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 30 dishes.</description>
+    <jobString>Cooking ink moss dumplings.</jobString>
+    <workAmount>1700</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_BellKelp</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_BellKelp</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_InkDumplings>1</OS_PitGeneral_InkDumplings>
+    </products>
+    <skillRequirements>
+      <Cooking>13</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_Consomme</defName>
+    <label>bone-choir consommé</label>
+    <description>A clear gold broth, simmered so long over cesspit bones that it hums faintly in the cup, with a choir lily petal floating on top. People lower their voices when it comes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralConsomme</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>1900</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_11</defName>
+    <label>cook bone-choir consommé</label>
+    <description>Cook bone-choir consommé at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 33 dishes.</description>
+    <jobString>Cooking bone-choir consommé.</jobString>
+    <workAmount>1900</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_Consomme>1</OS_PitGeneral_Consomme>
+    </products>
+    <skillRequirements>
+      <Cooking>14</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_MirrorBento</defName>
+    <label>mirror-floor bento</label>
+    <description>A lacquered box in two halves that are each other's reflection: the same creature cut two ways, pearlweed on one side, deep lantern on the other, and roe down the seam. Nobody agrees which half is the real one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralMirrorBento</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <Nutrition>1.4</Nutrition>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_12</defName>
+    <label>cook mirror-floor bento</label>
+    <description>Cook mirror-floor bento at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 36 dishes.</description>
+    <jobString>Cooking mirror-floor bento.</jobString>
+    <workAmount>2400</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>1.0</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.3</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>EggsUnfertilized</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+      <categories>
+        <li>EggsUnfertilized</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_MirrorBento>1</OS_PitGeneral_MirrorBento>
+    </products>
+    <skillRequirements>
+      <Cooking>15</Cooking>
     </skillRequirements>
     <recipeUsers>
       <li>OS_PitSushiCounter</li>
@@ -27155,5 +27402,775 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </HediffDef>
+
+  <!-- dive meals (round 1220): antifreeze stew for the cold layers, vent broth for the hot -->
+  <HediffDef>
+    <defName>OS_PitAntifreeze</defName>
+    <label>antifreeze stew</label>
+    <description>A bowl of frost hake and lumenfish stew is in this one, and the cold-water fish's blood that never freezes with it. The deep cold does not bite until it wears off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <warm>10</warm>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitVentBroth</defName>
+    <label>vent broth</label>
+    <description>A bowl of ember goby broth is in this one, black and peppery. Whatever lets the gobies sit on a hot vent has got into them too. The scalding water does not bite until it wears off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.6, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <cool>10</cool>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitAntifreezeStew</defName>
+    <label>antifreeze stew</label>
+    <description>A pale, clear stew of frost hake and lumenfish that stays cold in the bowl however long it simmers. Divers going down into the frozen layers eat it the night before and swear by it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAntifreezeStew</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_PitAntifreeze</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_AntifreezeStew</defName>
+    <label>cook antifreeze stew</label>
+    <description>Simmer frost hake or lumenfish with vegetables into a stew for the cold layers.</description>
+    <jobString>Cooking antifreeze stew.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_FrostHake</li><li>Fish_Pit_Lumenfish</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_FrostHake</li><li>Fish_Pit_Lumenfish</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitAntifreezeStew>1</OS_PitAntifreezeStew>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitVentBroth</defName>
+    <label>vent broth</label>
+    <description>A black, peppery broth of ember gobies with little orange flecks floating in it that never quite stop glowing. Divers going down to the hot vents drink it first and say it keeps the scald off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitVentBroth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_PitVentBroth</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_VentBroth</defName>
+    <label>cook vent broth</label>
+    <description>Boil ember gobies with vegetables into a broth for the hot layers.</description>
+    <jobString>Cooking vent broth.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_EmberGoby</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_EmberGoby</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitVentBroth>1</OS_PitVentBroth>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- the stuffed coelacanth (round 1223) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStuffedCoelacanth</defName>
+    <label>stuffed coelacanth</label>
+    <description>A coelacanth from over the brine lake, stuffed, varnished and mounted on a dark board with a brass plate, its stalked fins spread as if it were still walking the bottom. It is older than the dinosaurs, as a kind, and every diner who sees it says so to whoever they came with.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStuffedCoelacanth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>12</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>40</Beauty>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <Fish_Pit_Coelacanth>1</Fish_Pit_Coelacanth>
+      <WoodLog>30</WoodLog>
+      <Gold>5</Gold>
+    </costList>
+    <constructSkillPrerequisite>6</constructSkillPrerequisite>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
+  <!-- prism sand and the prism window (round 1224, PitKeepsakes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPrismSand</defName>
+    <label>prism sand</label>
+    <description>Fine sand that glitters every colour at once, the prism caves' crystal bitten off and ground down in a parrotfish's gut. Melted, it makes a glass that splits whatever light goes through it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPrismSand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ResourcesRaw</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitPrismWindow</defName>
+    <label>prism window</label>
+    <description>A pane of glass melted from prism sand, leaded into a steel frame. Light through it comes out in pieces, every colour, and lies about the floor like spilled sweets.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPrismWindow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>15</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitPrismSand>25</OS_PitPrismSand>
+      <Steel>10</Steel>
+    </costList>
+    <designationCategory>Structure</designationCategory>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(200,170,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- the beach planter and sunglass weed (round 1225) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBeachPlanter</defName>
+    <label>beach planter</label>
+    <description>A long wooden trough of wet crystal sand from the shallows, kept damp with buckets of the clear water. The cesspit's plants will grow in it up top, if nowhere else on the surface of the world.</description>
+    <thingClass>Building_PlantGrower</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBeachPlanter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <fertility>1.0</fertility>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>800</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <size>(2,1)</size>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <building>
+      <defaultPlantToGrow>OS_PitPlant_SunglassWeed</defaultPlantToGrow>
+      <sowTag>OS_PitBeach</sowTag>
+    </building>
+    <designationCategory>Production</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SunglassWeed</defName>
+    <label>sunglass weed</label>
+    <description>Low tufts of flat amber blades as thin and clear as slivers of tinted glass, that catch the sun off the crystal water and hold it. It grows nowhere but on the cesspit's own beach.</description>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SunglassWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>10</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SunglassWeed</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <growDays>5</growDays>
+      <sowTags>
+        <li>OS_PitBeach</li>
+      </sowTags>
+      <sowWork>250</sowWork>
+      <topWindExposure>0.2</topWindExposure>
+      <visualSizeRange>0.7~1.1</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SunglassWeed</defName>
+    <label>sunglass weed</label>
+    <description>A bundle of sunglass weed's amber blades, crisp and salty-sweet, that crack like toffee when bitten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SunglassWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+
+  <!-- the crystal-water case (round 1226, PitCrystalCase.cs); its storage is narrowed to fish when the game starts -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCrystalCase</defName>
+    <label>crystal-water case</label>
+    <description>A small case of thick glass filled with the pit's own water, which is clearer than any water has a right to be. Fish laid in it seem to forget they have been caught, and take their time about spoiling.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCrystalCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <Steel>20</Steel>
+      <OS_PitPrismSand>10</OS_PitPrismSand>
+    </costList>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>2</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitCrystalCase" />
+    </comps>
+  </ThingDef>
+
+
+  <!-- the lumenfish tank (round 1228, PitLumenTank.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLumenTank</defName>
+    <label>lumenfish tank</label>
+    <description>A round tank of the pit's clear water on an iron foot. Put lumenfish in it and they go on flashing to one another as they did on the twilight shelf, and the whole beach is pale blue with it.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLumenTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <Steel>35</Steel>
+      <OS_PitPrismSand>15</OS_PitPrismSand>
+    </costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>1</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_Lumenfish</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_Lumenfish</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <compClass>OpenSeas.CompGlower_LumenTank</compClass>
+        <glowRadius>7</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+  <!-- Bank's word on it (round 1229, PitBankWord.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitBankWord</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>Bank had a word about it</label>
+        <description>I ate one of Bank's dishes and Bank, who hardly ever says anything, said something about it. I think it was praise. I think it was praise of me, a little, for eating it right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- tasting the layers (round 1232, PitLayerTaste.cs); the label is replaced by the layers' names -->
+  <ThoughtDef>
+    <defName>OS_PitLayerTaste</defName>
+    <thoughtClass>OpenSeas.Thought_PitLayers</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tasted a layer of the pit</label>
+        <description>A dish of the cesspit, and I could taste where it came from: one place, far down, all in one mouthful.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>tasted two layers of the pit</label>
+        <description>A dish of the cesspit, and I could taste two places in it, one above the other, like going down.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>tasted the layers of the pit</label>
+        <description>A dish of the cesspit, and every bite was a different depth. I went all the way down at the table and came back up full.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- the pit log on a shelf (round 1233, PitLogShelf.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLogShelf</defName>
+    <label>pit log shelf</label>
+    <description>A little driftwood shelf with a fair copy of the pit log on it, bound in sealskin, fat with pages, every creature of the cesspit that anyone has seen drawn and named in it. People pick it up meaning to look at one page and put it down an hour later.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLogShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Leather_Plain>10</Leather_Plain>
+    </costList>
+    <statBases>
+      <WorkToBuild>1200</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitLogShelf" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitLogRead</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>leafed through the pit log</label>
+        <description>A book of the cesspit's creatures, mostly empty pages still. The few that are in it are very strange.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>read in the pit log</label>
+        <description>A book of the cesspit's creatures, a good few of them drawn and named. I kept turning back to look at one again.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>lost in the pit log</label>
+        <description>A fat book of the cesspit's creatures, layer under layer of them. I meant to look at one page.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>read the whole pit in a book</label>
+        <description>Nearly every creature of the cesspit, drawn and named, from the shallows to below the unbottom. I have been all the way down without getting wet.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- Bank's notebook (round 1234, PitBankNotebook.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBankNotebook</defName>
+    <label>Bank's notebook</label>
+    <description>A small stand of driftwood with Bank's notebook on it, swollen with damp and spotted with grease and fish scales. Bank writes in it standing up, quickly, and never reads it back.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBankNotebook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.35</fillPercent>
+    <pathCost>40</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitBankNotebook" />
+    </comps>
+  </ThingDef>
+
+
+  <!-- the pit gear bench (round 1237, PitRefit.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGearBench</defName>
+    <label>pit gear bench</label>
+    <description>A heavy bench on the beach, cluttered with seal rings, gaskets, files and a box of pale glass shards sorted by size. Old divers say a suit is only as good as its seals, and that the pit's own glass is the only glass that does not mind going down.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGearBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <Steel>60</Steel>
+      <WoodLog>30</WoodLog>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>2500</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <size>(2,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Misc</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitGearBench" />
+    </comps>
+  </ThingDef>
+
+
+  <!-- glowing ink and the pit menu board (round 1239, PitInk.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitInk</defName>
+    <label>pit ink</label>
+    <description>A little stoppered pot of the ink squid's ink, black in the light and a faint blue-green in the dark, as if whatever it wrote were still thinking about it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitInk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMenuBoard</defName>
+    <label>pit menu board</label>
+    <description>A slate board on a driftwood easel with the day's dishes written up in pit ink. By day it is just a menu. At night the writing glows, and people read it from across the beach.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMenuBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>15</WoodLog>
+      <OS_PitInk>8</OS_PitInk>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>10</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,230,200,0)</glowColor>
+      </li>
+      <li Class="OpenSeas.CompProperties_PitMenuBoard" />
+    </comps>
+  </ThingDef>
+
+
+  <!-- yeti crab farming (round 1240, PitYetiFarm.cs) -->
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>OS_PitVentPaste</defName>
+    <label>vent paste</label>
+    <description>A pale, faintly warm paste combed out of the hair of a yeti crab's arms, where it grows the way moss grows on a stone. It tastes of salt and of something cooked very slowly in the dark, and a little goes a long way.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitVentPaste</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>50</stackLimit>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <thingCategories>
+      <li>PlantFoodRaw</li>
+    </thingCategories>
+    <ingestible>
+      <preferability>RawBad</preferability>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>6</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
 
 </Defs>

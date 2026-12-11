@@ -1,0 +1,85 @@
+// SENT UP THE LINE (round 1235). Where the tether winch's line reaches (PitTether), a diver on a layer has "Send up the
+// line": the stack in their hands, or else the most valuable stack in their pack, is tied on and wound up to the
+// winch on the beach, where it is set down beside it. The line takes an hour to go up and come down again (2500 ticks,
+// for the whole party; not saved), so it is one stack a trip. A reason to lengthen the line. ErrorOnce 81224458.
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitHaulLine
+    {
+        public const int Trip = 2500;
+        static int back = -99999;
+
+        static Thing Load(Pawn p)
+        {
+            Thing c = p.carryTracker == null ? null : p.carryTracker.CarriedThing;
+            if (c != null) return c;
+            if (p.inventory == null) return null;
+            Thing best = null;
+            foreach (Thing t in p.inventory.innerContainer)
+                if (t != null && (best == null || t.MarketValue * t.stackCount > best.MarketValue * best.stackCount)) best = t;
+            return best;
+        }
+
+        static Building_PitTether Winch()
+        {
+            Map surface = CesspitDiving.Surface();
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitTether.Def);
+            if (surface == null || def == null) return null;
+            Building_PitTether best = null;
+            List<Thing> all = surface.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_PitTether w = all[i] as Building_PitTether;
+                if (w != null && w.Spawned && (best == null || w.reach > best.reach)) best = w;
+            }
+            return best;
+        }
+
+        public static Command Button(Pawn p)
+        {
+            if (p == null || !p.Spawned || !p.IsColonistPlayerControlled || CesspitLayers.DepthOf(p.Map) < 1 || !PitTether.Holds(p.Map)) return null;
+            Thing load = Load(p);
+            var c = new Command_Action
+            {
+                defaultLabel = "Send up the line",
+                defaultDesc = "Tie " + (load == null ? "something" : load.LabelCap) + " to the tether line and have it wound up to the winch on the beach. The line takes an hour to go up and come down again.",
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/PitTether", false) ?? BaseContent.BadTex,
+                action = delegate
+                {
+                    try { Send(p); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] sending a stack up the line: " + e, 81224458); }
+                }
+            };
+            int now = Find.TickManager.TicksGame;
+            if (p.Downed) c.Disable(p.LabelShort + " cannot reach the line.");
+            else if (load == null) c.Disable(p.LabelShort + " has nothing in hand or pack to send up.");
+            else if (now < back) c.Disable("The line is still on its way: back in " + (back - now).ToStringTicksToPeriod() + ".");
+            return c;
+        }
+
+        static void Send(Pawn p)
+        {
+            Thing t = Load(p);
+            Building_PitTether w = Winch();
+            if (t == null || w == null) return;
+            if (p.carryTracker != null && p.carryTracker.CarriedThing == t) p.carryTracker.innerContainer.Remove(t);
+            else p.inventory.innerContainer.Remove(t);
+            if (!GenPlace.TryPlaceThing(t, w.Position, w.Map, ThingPlaceMode.Near))
+            {
+                p.inventory.innerContainer.TryAdd(t);       // nowhere to put it up there: it stays with the diver
+                Messages.Message("There is no room by the winch for " + t.LabelShort + ".", p, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            back = Find.TickManager.TicksGame + Trip;
+            MoteMaker.ThrowText(p.DrawPos, p.Map, "*up the line*", 2.5f);
+            Messages.Message(p.LabelShort + " has sent " + t.LabelShort + " up the line. It is lying by the winch on the beach.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+}

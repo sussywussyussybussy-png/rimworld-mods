@@ -55,6 +55,8 @@ namespace OpenSeas
         }
         public static float Pressure(int depth) { return depth >= 0 && depth < pressures.Length ? pressures[depth] : 8f + (depth - 7); }
         public static string Label(int depth) { return "layer " + depth + ", " + Name(depth); }
+        // the layer's own name, whatever its biome this season (the pit bar's sign, round 1221)
+        public static string BaseName(int depth) { return depth >= 0 && depth < names.Length ? names[depth] : "the unbottom"; }
 
         static readonly string[] about =
         {
@@ -944,6 +946,8 @@ namespace OpenSeas
             if (names.Count == 0) return;
             string who = names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
             d.deepestBy = who;
+            try { PitBarSign.Repainted(); }       // named for the deepest (round 1221)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] repainting the pit bar's sign: " + e, 81224448); }
             if (down < 2) return;
             Messages.Message("Nobody of the colony has been this deep before: " + CesspitLayers.Label(down) + ". The record is " + who + "'s now.", MessageTypeDefOf.PositiveEvent, false);
         }
@@ -1135,6 +1139,10 @@ namespace OpenSeas
             try { buddy = PitBuddy.Button(__instance); }     // buddy breathing (PitBuddy.cs, round 1209)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the share-air button: " + e, 81224441); }
             if (buddy != null) mine.Add(buddy);
+            Command haul = null;
+            try { haul = PitHaulLine.Button(__instance); }   // sent up the tether line (PitHaulLine.cs, round 1235)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the send-up-the-line button: " + e, 81224458); }
+            if (haul != null) mine.Add(haul);
             return mine;
         }
     }

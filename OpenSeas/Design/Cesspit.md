@@ -242,21 +242,21 @@ What it means for the build:
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
-- Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
-- Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
+- ~~Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.~~ Done in round 1234.
+- ~~Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.~~ Done in round 1227.
 - ~~The whirlpool on the world map turns slowly (a dynamic drawer for the world object).~~ Done in round 1216 (its icon's rotation).
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
 - ~~A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.~~ The pit log is that bestiary (a message for each new creature); round 1217 gave it chapters, a letter for each place completed.
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
 - ~~The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.~~ Done in round 1154.
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
-- Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
+- ~~Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.~~ Already in (PitLight; past the unbottom round 1215); checked in round 1238.
 - ~~A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.~~ Done in round 1214 as the on-screen gauge (the dive buttons already list each diver's status).
-- A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
+- ~~A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.~~ Done in round 1235, on the tether winch's line.
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
 - ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
-- Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
+- ~~Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.~~ Reflection round 1163 (PitMirror), the choristers' hum round 1127 (PitChorus), the vents' current round 1236.
 - ~~A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).~~ Done in round 1208 (carried in the pack, hung from a button).
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - ~~The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).~~ Done in round 1215 (the light, not the floor, deepens; the gauge counts).
@@ -267,16 +267,16 @@ What it means for the build:
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
 - ~~A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.~~ Done in round 1212.
-- Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
-- Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
+- ~~Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.~~ Done in round 1220 (antifreeze stew).
+- ~~Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.~~ Done in round 1220.
 - ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
-- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest. (Round 1172 gave pit glass its first use instead: the glass-faced pit helmet, +0.5 over the pit helmet.)
+- ~~A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.~~ Done in round 1237. (Round 1172 gave pit glass its first use: the glass-faced pit helmet.)
 - ~~Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.~~ Done in round 1210.
-- Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
+- ~~Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.~~ The diver's lamp, round 1193 (PitDiverLamp).
 - ~~Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.~~ Done in round 1211.
 - ~~A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).~~ Done in round 1213.
 - ~~Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).~~ Done in round 1133.
-- Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
+- ~~Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).~~ Done in round 1228.
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
 - ~~Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).~~ Covered by the pit log and its chapters (round 1217); letters cannot hold a drawing.
@@ -289,12 +289,12 @@ What it means for the build:
 - ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
 - ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
-- A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
-- Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.
-- Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
-- The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
-- A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
-- The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
+- ~~A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.~~ Done in round 1225 (sunglass weed and bell kelp).
+- ~~Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.~~ Done in round 1221 (on the old bars' inspect panes).
+- ~~Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").~~ Done in round 1227 (they walk in onto the cesspit's map).
+- ~~The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.~~ Done in round 1226.
+- ~~A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").~~ Done in round 1221.
+- ~~The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").~~ Done in round 1222.
 - ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
 - ~~Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.~~ Covered: PitFilters gives every biome its tint and two moving motifs.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
@@ -328,10 +328,10 @@ What it means for the build:
 - ~~A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.~~ Done as the pit log (round 1217: the letter for each place completed).
 - ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
 - ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
-- Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
-- Bank could comment on the dish when one is eaten, with a short thought from him.
-- More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
-- Eating a general pit dish could give a small thought that names the layers it came from.
+- ~~Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.~~ Already in (PitImagine.Checkpoints); checked in round 1234.
+- ~~Bank could comment on the dish when one is eaten, with a short thought from him.~~ Done in round 1229.
+- ~~More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).~~ Four more in round 1231 (27 to 36); more can follow the same way.
+- ~~Eating a general pit dish could give a small thought that names the layers it came from.~~ Done in round 1232.
 - ~~The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.~~ Stale: Fish_Pit_Tuskwhale is a frost muskrat since redesign 90.
 - ~~A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.~~ Done in round 1192.
 - ~~A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.~~ Done in round 1187 (a butchering keepsake).
@@ -340,25 +340,25 @@ What it means for the build:
 - ~~The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.~~ Done in round 1187 (10 steel when butchered).
 - ~~The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).~~ Covered: its bite scalds (PitWays).
 - ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
-- The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
+- ~~The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.~~ Done in round 1223.
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
 - ~~The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.~~ Done in round 1152.
-- Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
+- ~~Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.~~ Done in round 1224.
 - ~~Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.~~ Done in round 1205 for every small non-hunter on any layer (the lamp gives the light).
 - ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
-- The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
-- More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
+- ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
+- ~~More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.~~ All already in (Library, GlassGarden, Underside, BellField); checked in round 1235.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - ~~Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.~~ Done in round 1140.
-- Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
-- Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
+- ~~Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.~~ Done in round 1239.
+- ~~Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.~~ Done in round 1240.
 - ~~Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.~~ Done in round 1141 (for every night hunter).
-- A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.
-- A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.
+- ~~A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.~~ The Pit Log half was round 561; the lamp half round 1238.
+- ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
 - Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
@@ -4548,6 +4548,96 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1240 (11 Dec), yeti crab farming
+A yeti crab kept by the colony that is warm (within three cells of anything with a heat pusher, a heater, campfire or stove, or anywhere over 30 degrees) grows a crop in the hair of its arms: after a day of warm looks it combs them clean ("*combs its arms*") and leaves 2 to 4 vent paste at its feet (OS_PitVentPaste: raw food a cook uses as vegetables, so it goes in the vent broth and antifreeze stew too; rots in six days). Progress saved per crab; a cold crab keeps what it has grown. A message the first time this session.
+Files: Source/PitYetiFarm.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (ventpaste), Textures/OpenSeas/Cesspit/PitVentPaste.png.
+
+### Round 1239 (11 Dec), glowing ink and the pit menu board
+Butchering an ink squid gives 3 to 6 pit ink (its ink sac), a quillfish 1 or 2 (its nib) (OS_PitInk, PitKeepsakes.FromBody): black by day, faint blue-green in the dark. With it, a pit menu board (OS_PitMenuBoard: 15 wood and 8 pit ink, Furniture, beauty 10, a blue-green glow of radius 3): a slate on an easel whose inspect line lists, in the ink, Bank's dishes the pit counter can cook now (five and "N more").
+Files: Source/PitInk.cs (new), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pitink), Textures/OpenSeas/Cesspit/PitInk.png, PitMenuBoard.png.
+
+### Round 1238 (11 Dec), the lamp and the ambushers
+A diver carrying a lit diver's lamp gets the feeling of a hidden ambusher at 14 cells instead of 10, and when one strikes is not stunned ("X's lamp caught it moving, and X is ready"), as if they knew it from the Pit Log. A lamp put out does nothing. (Light fading with depth and the diving lamp were checked: already in.)
+Files: Source/PitAmbush.cs, Source/PitDiverLamp.cs (Lit made public).
+
+### Round 1237 (11 Dec), the pit gear bench
+A heavy bench for the cesspit's beach (OS_PitGearBench: 60 steel, 30 wood, 2 components, Misc, beach only). Its button, "Refit a diver's gear", lists colonists within three cells wearing a piece of pit gear that stands pressure and has not been refitted; picking one takes ten pit glass from the beach map and gives that piece new seals and pit-glass ports: +0.5 pressure (CesspitBody.Rating asks PitRefit.Bonus), once a piece, for good. Refitted pieces are saved by thing id (PitRefit, a game component).
+Files: Source/PitRefit.cs (new), Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (gearbench), Textures/OpenSeas/Cesspit/PitGearBench.png.
+
+### Round 1236 (11 Dec), the vents' current
+Now and then on the brine vents (one look in 120 while none runs, about twice a day) the vents breathe hard and draw a warm current across the floor toward the hole for half an hour: a message, then every 500 ticks each diver on their feet is tugged a cell toward the hole ("*tug*"), never onto it, unless they wear weighted boots, which hold them. Per layer map, not saved; from PitVents.Tick. (The bone choir's hum was already in, PitChorus, round 1127.)
+Files: Source/PitVentCurrent.cs (new), Source/PitVents.cs.
+
+### Round 1235 (11 Dec), sent up the line
+Where the tether winch's line reaches, a diver on a layer has "Send up the line": the stack in their hands, or else the most valuable stack in their pack, is wound up to the winch and set down beside it on the beach. The line takes an hour to go up and come back (2500 ticks, the whole party; not saved), so one stack a trip. No room by the winch and it stays with the diver. Another reason to lengthen the line. (The four strata in the ideas list were checked: all already in.)
+Files: Source/PitHaulLine.cs (new), Source/CesspitDive.cs (the button, with the others).
+
+### Round 1234 (11 Dec), Bank's notebook
+Bank's notebook on a little driftwood stand for the cesspit's beach (OS_PitBankNotebook: 20 wood, Furniture, beach only). Its button, "Read Bank's notebook", opens it: every creature Bank has imagined with the dishes it gave, first to best ("(done)" at three), how many dishes from how many creatures, the general pit dishes opened, and how many imaginings to the next. Read from PitImagine; nothing new saved. (Item 13's checkpoints were checked and are already in, PitImagine.Checkpoints.)
+Files: Source/PitBankNotebook.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (banknotebook), Textures/OpenSeas/Cesspit/PitBankNotebook.png.
+
+### Round 1233 (11 Dec), the pit log on a shelf
+A fair copy of the pit log in sealskin on a little driftwood shelf for the cesspit's beach (OS_PitLogShelf: 30 wood and 10 leather, Furniture, beach only). Anyone within five cells of it, colonist or diner, leafs through it (OS_PitLogRead, a day), the more pleased the fuller the log: under a quarter of the creatures +1, under half +2, under three quarters +3, more +5. Looked over every 2500 ticks; its inspect line says how many are written in.
+Files: Source/PitLogShelf.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (logshelf), Textures/OpenSeas/Cesspit/PitLogShelf.png.
+
+### Round 1232 (11 Dec), tasting the layers
+Whoever eats a general pit dish gets a thought naming the layers its creatures came from ("Tasted the twilight shelf and the brine vents"), from the dish's ingredients where the game kept them, else the one creature it was mostly made of. One layer +2, two +3, three or more +5, for a day; a new one replaces the last (OS_PitLayerTaste, thought class Thought_PitLayers, which carries the words and is saved). From PitFeast.Ate.
+Files: Source/PitLayerTaste.cs (new), Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1231 (11 Dec), four more general pit dishes
+Past the whole pit (24 dishes imagined), every three more imaginings now open another general pit dish, which any creature of the cesspit can go into (the code already looked for OS_PitGeneral_Make_N by count, so only defs were needed): vent-coal skewers at 27 (glass kelp or smoke fern, Cooking 12, 180 silver), ink moss dumplings at 30 (ink moss or bell kelp, 13, 200), bone-choir consommé at 33 (choir lily or snow anemone, 14, 220) and the mirror-floor bento at 36 (pearlweed or deep lantern, and roe, 15, 300). Bank's letter names the next until the bento, which is the last for now.
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (CHECKPOINT_DISHES), Textures/OpenSeas/Cesspit/Dishes/GeneralSkewers, GeneralInkDumplings, GeneralConsomme, GeneralMirrorBento.png.
+
+### Round 1230 (11 Dec), every creature on the line (the user's word)
+Fishing the crystal water now lands any of the cesspit's creatures, from any layer, not only the shallows' fish. A layer is drawn first, each one down 0.55 times as likely as the one above: the shallows about 45% of the time, layer 1 25%, layer 2 14%, layer 3 8%, layer 4 4%, then 2%, 1%, under 1% for layers 7 and 8, and the strata below the unbottom together about 0.2%. Then a creature of that layer, a rare visitor a sixth as likely as the others. The shallows' fish come half as many as the catch (a full catch while the shoal boils); anything from below comes up alone.
+Files: Source/PitShoreFishing.cs.
+
+### Round 1229 (11 Dec), Bank's word on it
+When a colonist eats one of Bank's imagined dishes and Bank is awake on the same map within twenty cells, Bank says something short about it over Bank's head, by the dish's tier and the creature's name ("Cut right, the lumenfish. Leave it alone."; "The ghost crab. My last word on it."), and the eater gets "Bank had a word about it" (+3, a day). Bank eating Bank's own dish only frowns ("Not yet."). At most once an hour. From PitFeast.Ate.
+Files: Source/PitBankWord.cs (new), Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitBankWord).
+
+### Round 1228 (11 Dec), the lumenfish tank
+A round tank of pit water on an iron foot for the cesspit's beach (OS_PitLumenTank: 35 steel and 15 prism sand, Furniture, beach only). It takes lumenfish only, keeps them alive as a fish tank does (rot held at FishTiers.LiveRot below nothing), and while any are in it glows pale cyan, radius 7 (CompGlower_LumenTank: ShouldBeLitNow asks for a lumenfish; it relights itself when that changes). Empty, it is dark. A reason to bring lumenfish up from the twilight shelf.
+Files: Source/PitLumenTank.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (lumentank), Textures/OpenSeas/Cesspit/PitLumenTank.png.
+
+### Round 1227 (11 Dec), pit pilgrims
+Once a pit sushi bar stands on the cesspit's beach, every five to eight days (while its map is loaded and the bar is open, in hours, with a host) one to three people of a friendly faction walk in to it and nowhere else. Each is a diver (in a pit helmet, come to see water that goes down further than any sea; tips 30% of the plate), a collector of strange plates (tips half), or a seeker of the deepest fish there is (tips the whole plate again if the colony has been eight layers down, else 30%). They are ordinary visitors otherwise; the tip is added once, in the bar's bill, with its own line.
+Files: Source/PitPilgrims.cs (new), Source/SushiBar.cs (the tip in the bill).
+
+### Round 1226 (11 Dec), the crystal-water case
+A small glass case of the pit's clear water for the beach, beside the pit counter (OS_PitCrystalCase: 20 steel and 10 prism sand, Furniture, beach only, two fish a cell). It takes fish only (narrowed when the game starts, as the fish tank is). Unlike a tank it does not hold a fish still: each rare tick it takes back half of what every fish's rot grew since the last look, so a live fish set in it stays live twice as long, and a dead one keeps twice as long. Its inspect line says so.
+Files: Source/PitCrystalCase.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (crystalcase), Textures/OpenSeas/Cesspit/PitCrystalCase.png.
+
+### Round 1225 (11 Dec), the beach planter and sunglass weed
+
+A beach planter (OS_PitBeachPlanter, Production, 2x1, 30 wood, beach only; a Building_PlantGrower with sow tag OS_PitBeach, fertility 1): a long trough of wet crystal sand. It grows two of the cesspit's plants up top: sunglass weed (OS_PitPlant_SunglassWeed, new, the beach's own: low tufts of flat amber blades like slivers of tinted glass; 5 days, 8 of OS_PitHarvest_SunglassWeed, raw plant food, its default) and bell kelp (the drowned garden's, now sowable there, so the pit plant dishes that want it can be supplied from above). Art CesspitArt.py `sunglass` (three looks, its harvest, the planter).
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBeachPlanter.png, Plants/SunglassWeed/*, Harvest/SunglassWeed.png.
+
+### Round 1224 (11 Dec), prism sand and the prism window
+
+Butchering a parrotfish (the prism caves) gives 10 to 20 prism sand (OS_PitPrismSand, PitKeepsakes.FromBody), the caves' crystal bitten off and ground fine in its gut. From 25 of it and 10 steel, a prism window (OS_PitPrismWindow, Structure): a steel-framed pane of leaded glass in every colour, impassable like a wall, beauty 15, with a soft lilac glow (radius 2.5), for the pit bar or anywhere. Art CesspitArt.py `prismsand`, `prismwindow`.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPrismSand.png, PitPrismWindow.png.
+
+### Round 1223 (11 Dec), the stuffed coelacanth
+
+A stuffed coelacanth (OS_PitStuffedCoelacanth, Furniture, built anywhere from one coelacanth, 30 wood and 5 gold, construction 6; minifiable; art CesspitArt.py `stuffedcoelacanth`, the coelacanth's own picture varnished onto a dark board with a brass plate): beauty 40, for the pit bar's wall or anywhere a diner will see it. A reason to bring one back whole from over the brine lake.
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStuffedCoelacanth.png.
+
+### Round 1222 (11 Dec), the first plate at the edge of the sea
+
+The first plate ever served at a pit sushi bar (PitBar.Served, from BarProgress.Served; saved as osPitBarFirstPlate) sends a letter ("they came to the edge of the sea to eat"), naming the bar by its sign, and the word of it gives that bar a burst of fame: reputation +8, as far as 100. Once a game.
+Files: Source/PitBar.cs, Source/BarProgress.cs.
+
+### Round 1221 (11 Dec), the pit bar's sign
+
+The pit sushi bar is named for the deepest layer the colony has reached (PitBarSign.cs): its inspect pane reads "Over the door: The Twilight Shelf Counter" (the layer's own name, CesspitLayers.BaseName, whatever its biome; past the mirror floor "The Unbottom Counter, layer 12"), and each new depth record repaints it, with a message when there is a pit bar. And while the pit bar is still locked, every ordinary sushi bar's inspect pane shows how far along it is (PitBar.Progress). A postfix on Building_SushiBar.GetInspectString.
+Files: Source/PitBarSign.cs (new), Source/CesspitDive.cs, Source/Cesspit.cs.
+
+### Round 1220 (11 Dec), dive meals
+
+Two meals cooked at a stove for the dive ahead (Cesspit.xml; art CesspitArt.py `divemeals`): antifreeze stew (frost hake or lumenfish, half a meal's worth, and a little vegetable), a pale stew that stays cold in the bowl, gives OS_PitAntifreeze, +10 degrees of warmth in the water (PitGear warm, read by CesspitBody) for 20000 ticks; vent broth (ember gobies and vegetable), black and peppery with glowing flecks, gives OS_PitVentBroth, +10 degrees of cooling (PitGear cool) as long. Fine meals; they keep four days. Reasons to catch those three fish.
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAntifreezeStew.png, PitVentBroth.png.
 
 ### Round 1219 (11 Dec), the krakenling grows
 

@@ -32,7 +32,7 @@ namespace OpenSeas
             return false;
         }
 
-        static bool Lit(Pawn p) { return Has(p) && !dark.Contains(p.thingIDNumber); }
+        public static bool Lit(Pawn p) { return Has(p) && !dark.Contains(p.thingIDNumber); }
 
         // PitHunt: at night a lit lamp is seen from further off
         public static float Seen(Pawn d, bool night)

@@ -520,3 +520,103 @@
 ## 2026-12-11, round 105: the krakenling grows (phase 2)
 - A colony-kept krakenling: warning letter after a year; after two it becomes a wild manhunting kraken of its grade (threat letter); saved
 - Files: Source/PitKrakenling.cs (new), Design/Cesspit.md
+
+## 2026-12-11, round 106: dive meals (phase 2)
+- Antifreeze stew (frost hake/lumenfish) and vent broth (ember goby), cooked at a stove: +10 warmth / +10 cooling on the layers for 20000 ticks (hediffs with PitGear); bowl art
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitAntifreezeStew.png, PitVentBroth.png, Design/Cesspit.md
+
+## 2026-12-11, round 107: the pit bar's sign (phase 2)
+- Pit sushi bar's inspect pane names it for the deepest layer reached ("The Twilight Shelf Counter"), repainted with a message on each depth record; ordinary bars show PitBar.Progress while the pit bar is locked
+- Files: Source/PitBarSign.cs (new), Source/CesspitDive.cs, Source/Cesspit.cs, Design/Cesspit.md
+
+## 2026-12-11, round 108: the pit bar's first plate (phase 2)
+- First plate ever served at a pit sushi bar: a letter and reputation +8 for that bar, once (saved)
+- Files: Source/PitBar.cs, Source/BarProgress.cs, Design/Cesspit.md
+
+## 2026-12-11, round 109: the stuffed coelacanth (phase 2)
+- New furniture OS_PitStuffedCoelacanth (1 coelacanth, 30 wood, 5 gold; beauty 40, minifiable) with art made from the coelacanth's own picture
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStuffedCoelacanth.png, Design/Cesspit.md
+
+## 2026-12-11, round 110: prism sand and the prism window (phase 2)
+- Parrotfish butchering gives 10-20 OS_PitPrismSand; new structure OS_PitPrismWindow (25 sand, 10 steel; impassable, beauty 15, soft glow); art for both
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPrismSand.png, PitPrismWindow.png, Design/Cesspit.md
+
+## 2026-12-11, round 111: the beach planter and sunglass weed (phase 2)
+- New beach-only OS_PitBeachPlanter (plant grower, sow tag OS_PitBeach); new plant sunglass weed and its harvest; bell kelp now sowable there; art for all
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBeachPlanter.png, Plants/SunglassWeed/*, Harvest/SunglassWeed.png, Design/Cesspit.md
+
+## 2026-12-11, round 112: the crystal-water case (phase 2)
+- OS_PitCrystalCase: a beach-only glass case of pit water that takes fish only; fish in it rot at half pace (CompPitCrystalCase), so live fish stay live twice as long.
+- Art drawn (crystalcase). Compiled clean; XML parsed.
+- Files: Source/PitCrystalCase.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCrystalCase.png, Design/Cesspit.md
+
+## 2026-12-11, round 113: pit pilgrims (phase 2)
+- PitPilgrims GameComponent: every 5-8 days, 1-3 friendly visitors walk in to the pit bar only (diver in a pit helmet, collector, deepest-fish seeker), each tipping once at the pit bar (30% / 50% / 100% if deepest >= 8).
+- Hook in Building_SushiBar's bill (SushiBar.cs). Compiled clean. No new art (uses the pit helmet).
+- Files: Source/PitPilgrims.cs, Source/SushiBar.cs, Design/Cesspit.md
+
+## 2026-12-11, round 114: the lumenfish tank (phase 2)
+- OS_PitLumenTank: beach-only storage for lumenfish only; keeps them live and glows cyan (radius 7) while any are in it (CompGlower_LumenTank).
+- Art drawn (lumentank). Compiled clean; XML parsed.
+- Files: Source/PitLumenTank.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLumenTank.png, Design/Cesspit.md
+
+## 2026-12-11, round 115: Bank's word on it (phase 2)
+- PitBankWord: Bank comments (a text line over Bank) when a colonist within 20 cells eats an imagined dish, by tier and creature; eater gets OS_PitBankWord (+3, 1 day). Once an hour at most.
+- Hooked in PitFeast.Ate. Compiled clean; XML parsed. No art needed.
+- Files: Source/PitBankWord.cs, Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 116: every cesspit creature can be fished from the crystal water (phase 2, user request)
+- PitShoreFishing: a catch on the cesspit's surface becomes any cesspit creature; layer drawn with weight 0.55^depth (shallows ~45%, strata ~0.2%), rare visitors 1/6 weight in their layer; deep catches come singly.
+- Compiled clean.
+- Files: Source/PitShoreFishing.cs, Design/Cesspit.md
+
+## 2026-12-11, round 117: four more general pit dishes (phase 2)
+- OS_PitGeneral_Make_9..12 and their dishes: vent-coal skewers (27 imagined), ink moss dumplings (30), bone-choir consommé (33), mirror-floor bento (36). Flavour-only descriptions.
+- Art added to CHECKPOINT_DISHES and drawn. XML parsed, compiled clean.
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Dishes/General{Skewers,InkDumplings,Consomme,MirrorBento}.png, Design/Cesspit.md
+
+## 2026-12-11, round 118: tasting the layers (phase 2)
+- Eating a general pit dish gives OS_PitLayerTaste, labelled with the layers its creatures came from (+2/+3/+5 by count). Thought_PitLayers keeps the words.
+- Hooked in PitFeast.Ate. XML parsed, compiled clean. No art.
+- Files: Source/PitLayerTaste.cs, Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 119: the pit log on a shelf (phase 2)
+- OS_PitLogShelf: beach-only shelf with the pit log; pawns within 5 cells get OS_PitLogRead (+1/+2/+3/+5 by share of creatures seen).
+- Art drawn (logshelf). XML parsed, compiled clean.
+- Files: Source/PitLogShelf.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLogShelf.png, Design/Cesspit.md
+
+## 2026-12-11, round 120: Bank's notebook (phase 2)
+- OS_PitBankNotebook: beach-only stand; gizmo "Read Bank's notebook" lists every imagined creature and its dishes, the general dishes opened, and the next.
+- Checked Item 13 checkpoints: already in PitImagine.Checkpoints; struck in the ideas list.
+- Art drawn (banknotebook). XML parsed, compiled clean.
+- Files: Source/PitBankNotebook.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBankNotebook.png, Design/Cesspit.md
+
+## 2026-12-11, round 121: sent up the line (phase 2)
+- PitHaulLine: "Send up the line" on divers in tether reach sends the carried (or most valuable pack) stack to the winch on the beach; one trip per 2500 ticks.
+- Checked the "more strata" idea: all four already exist; struck. Compiled clean. Uses the winch's art for the icon.
+- Files: Source/PitHaulLine.cs, Source/CesspitDive.cs, Design/Cesspit.md
+
+## 2026-12-11, round 122: the vents' current (phase 2)
+- PitVentCurrent: on the brine vents a current sometimes runs for 1500 ticks, tugging unbooted divers a cell toward the hole every 500 ticks. Weighted boots resist.
+- Layer-events idea struck (hum and reflection already existed). Compiled clean.
+- Files: Source/PitVentCurrent.cs, Source/PitVents.cs, Design/Cesspit.md
+
+## 2026-12-11, round 123: the pit gear bench (phase 2)
+- OS_PitGearBench: beach-only; gizmo refits one worn pit-gear piece of a nearby colonist for 10 pit glass, +0.5 pressure once per piece (PitRefit game component, CesspitBody.Rating).
+- Art drawn (gearbench). XML parsed, compiled clean.
+- Files: Source/PitRefit.cs, Source/CesspitBody.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGearBench.png, Design/Cesspit.md
+
+## 2026-12-11, round 124: the lamp and the ambushers (phase 2)
+- PitAmbush: a lit diver's lamp widens the ambush feeling to 14 cells and spares the diver the ambush stun.
+- Struck four ideas (light fading and diving lamp already in; the two lamp-ambush ideas now done). Compiled clean.
+- Files: Source/PitAmbush.cs, Source/PitDiverLamp.cs, Design/Cesspit.md
+
+## 2026-12-11, round 125: glowing ink and the pit menu board (phase 2)
+- OS_PitInk from butchered ink squid (3-6) and quillfish (1-2); OS_PitMenuBoard (wood + ink, glows blue-green, beauty 10, lists Bank's dishes).
+- Art drawn (pitink). XML parsed, compiled clean.
+- Files: Source/PitInk.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitInk.png, PitMenuBoard.png, Design/Cesspit.md
+
+## 2026-12-11, round 126: yeti crab farming (phase 2)
+- PitYetiFarm: colony-owned yeti crabs kept warm (heat pusher within 3 cells or >30 C) give 2-4 OS_PitVentPaste (PlantFoodRaw) per warm day; progress saved.
+- Art drawn (ventpaste, redrawn once as a lumpy heap). XML parsed, compiled clean.
+- Files: Source/PitYetiFarm.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitVentPaste.png, Design/Cesspit.md

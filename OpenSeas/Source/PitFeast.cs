@@ -145,6 +145,10 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a glowing dish eaten: " + e, 81224008); }
             try { PitSalt.Cracked(p, eaten); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt-baked dish: " + e, 81224006); }
+            try { PitBankWord.Ate(p, eaten); }       // BANK'S WORD ON IT (round 1229)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank's word on a dish: " + e, 81224455); }
+            try { PitLayerTaste.Ate(p, eaten); }       // TASTING THE LAYERS (round 1232)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tasting the layers: " + e, 81224456); }
             ThingDef c = CreatureOf(eaten.def);
             if (c != null && c.defName == "Fish_Pit_PumiceFish")
             {

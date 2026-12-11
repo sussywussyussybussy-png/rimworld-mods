@@ -27,6 +27,7 @@ namespace OpenSeas
         public const float ReputationToOpen = 60f;
 
         public bool unlocked;
+        public bool firstPlate;          // the pit bar's first plate has been served (round 1222)
         public PitBar(Game g) { }
         public static PitBar Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitBar>(); } }
         public static bool Unlocked { get { PitBar p = Get; return p != null && p.unlocked; } }
@@ -34,6 +35,7 @@ namespace OpenSeas
         public override void ExposeData()
         {
             Scribe_Values.Look(ref unlocked, "osPitBarUnlocked", false);
+            Scribe_Values.Look(ref firstPlate, "osPitBarFirstPlate", false);
         }
 
         public override void GameComponentTick()
@@ -41,6 +43,22 @@ namespace OpenSeas
             if (unlocked || Find.TickManager.TicksGame % 2500 != 1201) return;
             try { if (Ready()) Unlock(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit sushi bar's unlocking: " + e, 81223951); }
+        }
+
+        // THE FIRST PLATE (round 1222): the first plate ever served at a pit sushi bar sends a letter, and word of it gives
+        // that bar a burst of fame (reputation +8, as far as 100). From BarProgress.Served.
+        public const float FirstPlateFame = 8f;
+        public static void Served(Building_SushiBar bar)
+        {
+            PitBar p = Get;
+            if (p == null || p.firstPlate || bar == null || bar.def.defName != BarDef) return;
+            p.firstPlate = true;
+            bar.reputation = Mathf.Min(100f, bar.reputation + FirstPlateFame);
+            string sign = PitBarSign.Name();
+            Find.LetterStack.ReceiveLetter("The first plate at the edge of the sea",
+                "The first plate has gone out at the pit sushi bar" + (sign == null ? "" : ", " + sign + ",") + " on the cesspit's beach, with the crystal water at the diner's back and the whirlpool turning slowly behind them.\n\n"
+                + "They came to the edge of the sea to eat, and they will say so to everyone they meet. Word of it has done the bar's name a great deal of good.",
+                LetterDefOf.PositiveEvent, new LookTargets(bar));
         }
 
         // How far along the ordinary bar is: a line for the catch board or a tooltip.
