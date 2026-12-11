@@ -496,3 +496,7 @@
 ## 2026-12-11, round 99: the pit diver title (phase 2)
 - Colonists who reach layer 5+ get hediff OS_PitDiverTitle ("pit diver", PitGear pressure +0.25 for good) and a letter, once each
 - Files: Source/PitDiverTitle.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 100: the depth gauge (phase 2)
+- On-screen panel at the top middle while a layer is viewed: layer and place, pressure, water temperature, day/night, tether reach, and each colonist's air and surfacing state; click to fold
+- Files: Source/PitGauge.cs (new), Design/Cesspit.md

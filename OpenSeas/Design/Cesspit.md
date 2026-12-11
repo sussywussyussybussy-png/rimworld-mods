@@ -237,7 +237,7 @@ What it means for the build:
 
 ## Ideas (add to this every round)
 - **The user (11 Dec): build every open idea below, one a round, except night-only dishes (not worth it).**
-- A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
+- ~~A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).~~ Done in round 1214.
 - ~~A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.~~ Done in round 1207 (the tether winch, lengthened for ever at a doubling cost).
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
@@ -251,7 +251,7 @@ What it means for the build:
 - ~~The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.~~ Done in round 1154.
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
-- A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
+- ~~A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.~~ Done in round 1214 as the on-screen gauge (the dive buttons already list each diver's status).
 - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
 - ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1214 (11 Dec), the depth gauge
+
+While a cesspit layer is on screen, a small dark-blue panel at the top middle of the screen reads it (PitGauge.cs, a MapComponent drawn in MapComponentOnGUI, not in the world view or screenshots): the layer and its place; pressure, the water's temperature, day or night and how far the tether line reaches; and for each colonist on the layer (up to eight) their air left (white, yellow under half, red under a quarter) and whether they can go up yet ("breath 40s", "can go up", or "clipped on" within the tether's reach). Click it to fold it to its first line and back.
+Files: Source/PitGauge.cs (new).
 
 ### Round 1213 (11 Dec), the pit diver
 
