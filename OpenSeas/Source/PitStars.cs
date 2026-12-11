@@ -193,6 +193,33 @@ namespace OpenSeas
         // constellations (+0.1, a little more for each beyond three, up to +0.25). Both together, a "planetarium" line.
         public static float Dining(Building_SushiBar bar, ref string why)
         {
+            float s = Sky(bar, ref why);
+            try { s += MoonViewing(bar, ref why); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] moon-viewing sushi: " + e, 81224529); }
+            return s;
+        }
+
+        // MOON-VIEWING SUSHI (round 1323): a moon shell set out within the bar's reach, on the three nights it is full,
+        // and the diners linger over their plates to look at it: +0.25. Waxing or waning, it is only a shell.
+        public static float MoonViewing(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned || !Full(bar.Map)) return 0f;
+            int h = GenLocalDate.HourOfDay(bar.Map);
+            if (h >= 6 && h < 18) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MoonShellDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", moon-viewing: a full moon shell set out on the counter, and nobody in any hurry to finish";
+                return 0.25f;
+            }
+            return 0f;
+        }
+
+        static float Sky(Building_SushiBar bar, ref string why)
+        {
             if (bar == null || !bar.Spawned) return 0f;
             float stars = 0f;
             bool lamp = false;

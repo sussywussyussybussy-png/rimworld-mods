@@ -597,7 +597,7 @@ What it means for the build:
 - A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.
 - ~~Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.~~ Done in round 677.
 - A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
-- A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.
+- ~~A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.~~ Done in round 1323.
 - Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.
 - Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.
 - The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1323 (11 Dec), moon-viewing sushi
+A moon shell (round 677) set out within a sushi bar's reach, at night on the three nights the drowned moon is full (PitStars.Full), and the diners linger over their plates to look at it: +0.25 to the review, "moon-viewing: a full moon shell set out on the counter, and nobody in any hurry to finish" (PitStars.MoonViewing, added to the bar's drowned-stars hook, Dining). Waxing or waning, it is only a shell.
+Files: Source/PitStars.cs.
 
 ### Round 1322 (11 Dec), a planetarium in the bedroom
 Star charts (round 671) of all twelve drowned constellations, or the great star chart (round 679), in the room where a colonist has their bed: they sleep under the drowned sky, +4 for as long as it is so (new situational thought OS_PitThought_Planetarium, ThoughtWorker_PitPlanetarium in PitStars.cs, counting distinct constellations among the charts in the bed's room). A bedroom gallery to go with the bar's planetarium.

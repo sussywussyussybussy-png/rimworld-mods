@@ -976,3 +976,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 209: a planetarium in the bedroom (phase 2)
 - Star charts of all twelve constellations (or the great chart) in a colonist's bedroom: +4 situational "sleeps under the drowned sky" (ThoughtWorker_PitPlanetarium).
 - Files: Source/PitStars.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1322. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 210: moon-viewing sushi (phase 2)
+- A moon shell within a sushi bar's reach at night on full-moon days: +0.25 review stars (PitStars.MoonViewing, inside Dining).
+- Files: Source/PitStars.cs; Design/Cesspit.md round 1323. Compiles clean. Not tested in the game.
