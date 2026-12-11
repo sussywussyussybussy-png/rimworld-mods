@@ -93,7 +93,7 @@ namespace OpenSeas
         public static string[] For(Map map)
         {
             if (map == null) return null;
-            if (Cesspit.IsSurface(map)) return Shallows;
+            if (Cesspit.IsSurface(map)) return PitBiomes.NightNow() ? Night() : Shallows;
             int depth = CesspitLayers.DepthOf(map);
             if (depth >= 1)
             {
@@ -104,6 +104,37 @@ namespace OpenSeas
             if (depth >= 1 && depth <= Layers.Length) return Layers[depth - 1];
             if (depth > Layers.Length) return Unbottom;
             return null;
+        }
+
+        // THE SHALLOWS AT NIGHT (round 1116): after dark a few of layer 1's night life rise into the crystal water, as it is
+        // this season below (never its hunters, never a rare visitor), and sink again at dawn (CesspitLife.SlipAway).
+        public static string[] Risers()
+        {
+            PitBiome b = PitBiomes.For(1, PitBiomes.SeasonNow());
+            var l = new List<string>();
+            if (b == null) return l.ToArray();
+            for (int i = 0; i < b.night.Length; i++)
+            {
+                string n = b.night[i];
+                if (PitBiomes.IsRare(n) || Array.IndexOf(PitCreatures.Hunters, n) >= 0) continue;
+                l.Add(n);
+            }
+            return l.ToArray();
+        }
+
+        static string[] Night()
+        {
+            string[] r = Risers();
+            if (r.Length == 0) return Shallows;
+            string[] all = new string[Shallows.Length + r.Length];
+            Shallows.CopyTo(all, 0);
+            r.CopyTo(all, Shallows.Length);
+            return all;
+        }
+
+        public static bool IsRiser(string defName)
+        {
+            return defName != null && Array.IndexOf(Shallows, defName) < 0 && Array.IndexOf(Risers(), defName) >= 0;
         }
 
         // A fish for this map, weighted rarer the dearer it is; null if the cesspit has none here.
@@ -127,6 +158,14 @@ namespace OpenSeas
         public const int Stock = 18;
 
         public CesspitLife(Map map) : base(map) { }
+
+        bool rose;          // the surface: the night's risers have been seen to come up (round 1116)
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref rose, "osRose", false);
+        }
 
         public override void MapComponentTick()
         {
@@ -154,7 +193,7 @@ namespace OpenSeas
         // DAY AND NIGHT: what does not belong to this hour slips away when nobody is near (a few at a time).
         void SlipAway(string[] now)
         {
-            if (CesspitLayers.DepthOf(map) < 1) return;
+            if (CesspitLayers.DepthOf(map) < 1 && !Cesspit.IsSurface(map)) return;     // the surface too: its risers sink at dawn
             List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
             List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
             string rare = PitBiomes.RareNow(map);
@@ -183,6 +222,7 @@ namespace OpenSeas
         {
             string[] now = CesspitFish.For(map);
             if (now == null) return;
+            if (rose && !PitBiomes.NightNow()) rose = false;
             SlipAway(now);
             Visitor();
             int have = Count();
@@ -212,8 +252,19 @@ namespace OpenSeas
                     FishGrade.Give(p, grade, FishGrade.RollLook(grade));
                     GenSpawn.Spawn(p, c, map, Rot4.Random);
                     have++;
+                    if (!rose && Cesspit.IsSurface(map) && CesspitFish.IsRiser(fish.defName)) Rise(p);
                 }
             }
+        }
+
+        // the first riser of the night: a message, if anyone is on the beach to see it
+        void Rise(Pawn p)
+        {
+            rose = true;
+            if (map.mapPawns.FreeColonistsSpawnedCount == 0) return;
+            PitBiome b = PitBiomes.For(1, PitBiomes.SeasonNow());
+            Messages.Message("Night on the cesspit: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(p.def.label) + " has risen into the crystal water from "
+                + (b == null ? "the layer below" : b.name) + ", and others will follow it up until dawn.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // THE GHOST WHALE (round 579): its carcass fades away if nobody has butchered it within a quarter of a day, on any map.

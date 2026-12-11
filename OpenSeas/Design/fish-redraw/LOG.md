@@ -10,3 +10,11 @@ One entry per round: date, what changed, files.
 - Phase 2, the cesspit's surface: the strand. At dawn the crystal water leaves layer 1's plant (sometimes a dead day
   fish, now and then a deeper layer's plant) on the beach, naming the biome below. Compiled clean.
 - Files: Source/PitStrand.cs (new), Source/PitBottles.cs (hook; Shore public), Design/Cesspit.md (round 1115).
+
+## 2026-12-11, round 2: the shallows at night (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- Checked every OpenSeas texPath/iconPath in the shipped defs: none missing.
+- The cesspit's surface at night: a few of layer 1's night life (this season's biome, no hunters, no rare visitors)
+  rise into the crystal water after dark and sink at dawn; a message for the first each night. Compiled clean.
+- Files: Source/CesspitFish.cs (For on the surface by night, Risers, IsRiser; CesspitLife.Rise, osRose, SlipAway on
+  the surface), Design/Cesspit.md (round 1116).

@@ -4468,6 +4468,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - Mostly 2 to 5 of layer 1's own plant (the harvest of the plant its biome grows now); a quarter of the time one of layer 1's day fish washed up dead (never the rare visitor); a tenth of the time 1 or 2 of a deeper layer's plant (layers 2 to 4 as they are this season), "come up a long way"
 - A message names the find and the biome it came from; new PitStrand.cs, from PitBottles' hourly tick (PitBottles.Shore now shared); ErrorOnce 81224378
 
+### Round 1116 (11 Dec), the shallows at night
+- The crystal shallows had only their five day fish, all night too. Now after dark a few of layer 1's night life rise into the crystal water, as layer 1 is this season (the drowned garden's sleepy grouper, moon cuttle and firefly squid; the reef's night moray; the kelp's kelp dragon, wolf eel and horn shark; the grotto's frost krill and snow crab), never a hunter and never a rare visitor
+- They come up with the shallows' own fish (CesspitFish.For on the surface at night, Risers) and sink again at dawn out of sight (SlipAway now also runs on the surface; the shallows' fish are never taken)
+- The first to come up each night, with a colonist on the map, gets a message naming the place below it rose from; CesspitLife saves osRose
+
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.
 
