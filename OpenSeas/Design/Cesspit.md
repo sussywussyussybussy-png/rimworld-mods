@@ -285,8 +285,8 @@ What it means for the build:
 - Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.
 - A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).
 - Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
-- Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).
-- Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.
+- ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
+- ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
 - A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
 - Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.
@@ -4499,6 +4499,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1122 (11 Dec), bell kelp floats
 - A diver carrying ten or more bell kelp (hand and pack together) is held up by the golden floats and uses a tenth less air (CesspitBody.Buoyed, in the air drain and in AirLeft, so the buttons' air left shows it)
 - Their status line says "buoyed by bell kelp"; a reason to harvest the garden and the sunken city before going deeper
+
+### Round 1123 (11 Dec), the plants that bite back
+- Smoke fern (the vents, the lava gardens, the sulphur springs): a diver standing in a grown patch is scalded a little now and then (a 2-point burn, not more than once in half an hour each, "smoke fern!"), unless their gear cools them; a reason to path around it
+- Snow anemone (the reef, the ice grotto, the twilight shelf): a diver harvesting one with bare hands, no gloves and no pit suit, is stung once per plant: OS_PitNumbHand, manipulation -0.15 for an hour or so ("stung!")
+- PitThorns.cs, from PitHunt's 250-tick list on the layers; CesspitBody.Gear is shared now; ErrorOnce 81224381
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

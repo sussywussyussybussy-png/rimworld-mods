@@ -85,7 +85,7 @@ namespace OpenSeas
         }
 
         // What the pawn wears, and what is on them (a charm, a meal), that carries PitGear.
-        static IEnumerable<PitGear> Gear(Pawn p)
+        public static IEnumerable<PitGear> Gear(Pawn p)
         {
             if (p.apparel != null)
             {

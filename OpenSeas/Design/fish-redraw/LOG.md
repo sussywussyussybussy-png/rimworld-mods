@@ -57,3 +57,10 @@ One entry per round: date, what changed, files.
 - Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
 - Ten or more bell kelp carried: a tenth less air used on the layers; shown on the status line. Compiled clean.
 - Files: Source/CesspitBody.cs (Buoyed, CountOf; air drain, AirLeft, Status), Design/Cesspit.md (round 1122; idea struck).
+
+## 2026-12-11, round 9: the plants that bite back (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- Smoke fern scalds divers standing in it (unless their gear cools); snow anemone numbs a bare hand that harvests it
+  (new hediff OS_PitNumbHand). Compiled clean; Cesspit.xml parses. (Checked first: deep lantern already glows.)
+- Files: Source/PitThorns.cs (new), Source/PitHunt.cs (hook), Source/CesspitBody.cs (Gear public),
+  Source/staged/files/Defs/Cesspit.xml (OS_PitNumbHand), Design/Cesspit.md (round 1123; two ideas struck).

@@ -319,6 +319,30 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the snow anemone's sting (PitThorns.cs, round 1123) -->
+  <HediffDef>
+    <defName>OS_PitNumbHand</defName>
+    <label>numb hand</label>
+    <description>Gathered snow anemone with a bare hand, and it stung: the fingers are white, cold and clumsy, and will not do what they are told. The feeling comes back in an hour or so.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.85, 1)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~3500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.05</painOffset>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ the bends (PitBends.cs, round 1118) -->
   <HediffDef>
     <defName>OS_PitBends</defName>
