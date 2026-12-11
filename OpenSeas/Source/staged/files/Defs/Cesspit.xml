@@ -29198,4 +29198,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </placeWorkers>
   </ThingDef>
 
+  <!-- the choirmaster's baton (round 1286, PitKeepsakes.cs; BarProgress.BatonNear) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitChoirBaton</defName>
+    <label>choirmaster's baton</label>
+    <description>The choirmaster angler's lure: a slender white bone, smooth from waving, on a stalk of dried skin. Hung over a bar it sways a little whenever music plays, keeping time, and the room goes quiet to watch it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitChoirBaton</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>6</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

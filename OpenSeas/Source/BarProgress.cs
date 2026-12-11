@@ -1104,6 +1104,11 @@ namespace OpenSeas
 
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
 
+        // THE CHOIRMASTER'S BATON (round 1286): the choirmaster angler's bone baton (PitKeepsakes), kept within reach of
+        // the bar, and the musician plays as if the bone choir were listening: diners wait BatonPct% longer again.
+        public const int BatonPct = 12;
+        public static bool BatonNear(Building_SushiBar bar) { return Near(bar, "OS_PitChoirBaton"); }
+
         // THE TOOTH ON THE NET (FishingNet.cs): a whale relic hung within reach of the bar on the host's side of it,
         // behind the counter, where the diners face it; or null
         public static Thing WhaleRelicBehind(Building_SushiBar bar)

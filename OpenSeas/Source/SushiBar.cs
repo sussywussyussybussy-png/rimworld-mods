@@ -7809,7 +7809,9 @@ namespace OpenSeas
             {
                 int rank = BarProgress.ShamisenRank(this);
                 if (rank >= 0 && !Tuned) rank--;      // TUNED BY HAND: a grade worse out of tune
-                return rank < 0 ? 15 : musicPcts[Mathf.Clamp(rank, 0, musicPcts.Length - 1)];
+                int pct = rank < 0 ? 15 : musicPcts[Mathf.Clamp(rank, 0, musicPcts.Length - 1)];
+                if (BarProgress.BatonNear(this)) pct += BarProgress.BatonPct;      // THE CHOIRMASTER'S BATON (round 1286)
+                return pct;
             }
         }
 
@@ -14141,7 +14143,7 @@ namespace OpenSeas
             if (CornerOn) sb.AppendLine("The first seat is the regulars' corner.");
             if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first " + (3 + doorNotes) + " diners will be seated at once" + (doorNotes > 0 ? " (" + doorNotes + (doorNotes == 1 ? " note" : " notes") + " left under the door)." : "."));
             if (musician != null && BarProgress.ShamisenRank(this) >= 0 && !Tuned) sb.AppendLine("The bar's shamisen has not been tuned today: it plays a grade worse until the musician tunes it.");
-            if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
+            if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer" + (BarProgress.BatonNear(this) ? ", the choirmaster's baton over the bar" : "") + ")" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }

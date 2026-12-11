@@ -403,7 +403,7 @@ What it means for the build:
 - ~~Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).~~ Done in round 1283.
 - ~~Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.~~ Done in round 1285.
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
-- The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.
+- ~~The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.~~ Done in round 1286.
 - A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
 - When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).
 - ~~The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.~~ Done in round 1165.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1286 (11 Dec), the choirmaster's baton
+A butchered choirmaster angler leaves its lure (PitKeepsakes): the choirmaster's baton (OS_PitChoirBaton), a slender white bone on a dried stalk. Kept within reach of a sushi bar (as the bar's other things are), it sways in time when the musician plays, and diners wait 12% longer again while the music is on (BarProgress.BatonNear, in MusicPct); the bar's inspect pane names it beside the musician. Its own art. Not tested in the game.
+Files: Source/PitKeepsakes.cs, Source/BarProgress.cs, Source/SushiBar.cs (MusicPct, inspect), Defs/Cesspit.xml (OS_PitChoirBaton), CesspitArt.py choirbaton, Textures/OpenSeas/Cesspit/PitChoirBaton.png.
 
 ### Round 1285 (11 Dec), under the keels
 In the upside-down sea a diver can get in under a boat's keel: within a step of one (OS_PitFeature_Keel) they are out of sight of every hunter there, the keel sharks above all (PitHunt: PitKeelShelter.Under). A message the first time a diver shelters on a dive. And the first time anyone gets under each keel, something is found lodged or living up in the hull: a drowned purse of silver caught in the barnacles, an old sailor's knife driven in to the handle (both straight into the diver's pack, since anything set down here falls up), or a stowaway upside-down catfish that drops out and swims off. ErrorOnce 81224502. Not tested in the game.

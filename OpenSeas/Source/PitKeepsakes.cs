@@ -42,6 +42,7 @@ namespace OpenSeas
                 case "Fish_Pit_LavaNewt": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNewtHide.HideDef), 1); break;
                 // round 1192: the reef prowler's teeth, for a necklace (PitToothNecklace)
                 case "Fish_Pit_ReefProwler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitToothNecklace.ToothDef), Rand.RangeInclusive(2, 4)); break;
+                case "Fish_Pit_ChoirmasterAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitChoirBaton"), 1); break;      // round 1286: its bone baton
                 case "Fish_Pit_InkSquid": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitInk"), Rand.RangeInclusive(3, 6)); break;      // round 1239: its ink sac
                 case "Fish_Pit_Quillfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitInk"), Rand.RangeInclusive(1, 2)); break;     // and the black in its nib
                 case "Fish_Pit_BasketShrimp": if (Rand.Chance(0.5f)) Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitShrimpSponge.Def), 1); break;     // round 1266: the sponge the pair lived in

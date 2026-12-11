@@ -828,3 +828,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 172: under the keels (phase 2)
 - Upside-down sea: a diver adjacent to a keel is unseen by hunters; first time under each keel finds silver, a knife (into the pack) or a stowaway catfish. Message on first shelter per dive.
 - Files: Source/PitKeelShelter.cs (new), Source/PitHunt.cs; Design/Cesspit.md round 1285 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 173: the choirmaster's baton (phase 2)
+- Butchering a choirmaster angler gives OS_PitChoirBaton; within a bar's decor reach it adds 12% to the musician's wait bonus, named on the inspect pane.
+- Files: Source/PitKeepsakes.cs, Source/BarProgress.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitChoirBaton.png; Design/Cesspit.md round 1286 (idea struck). Compiles clean. Not tested in the game.
