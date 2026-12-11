@@ -47,6 +47,11 @@
 //    DodoReach of it, once a dive (dodoHomed), finds it has brought stragglers in under its wings: DodoBrings birds from
 //    the race book that the colony has not clocked in (PitLog.birdsHome), and the diver clocks them all in at once
 //    ("clocked one in", joy). A letter. ErrorOnce 81237096.
+//  - THE LAST BIRD (round 1119, Finale), the end of the loft. Once ever (PitLog.loftDone), when every bird in the race
+//    book is home, the last one clocked in: everyone in the colony gets "every bird home" (+5, three days), a letter,
+//    and the racing clock is left on the landing board for whoever clocked the last one in (OS_PitRacingClock): at
+//    home, every evening at ClockHour, it strikes once, and everyone awake within ClockEar of it is glad of it
+//    ("the racing clock struck", +2; CompPitRacingClock). ErrorOnce 81237097-98.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -54,6 +59,39 @@ using Verse;
 
 namespace OpenSeas
 {
+    // the racing clock from the drowned pigeon loft: it strikes for home time every evening (round 1416)
+    public class CompPitRacingClock : ThingComp
+    {
+        public const int ClockHour = 18;
+        public const float ClockEar = 9f;
+        int lastDay = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref lastDay, "osRacingClockDay", -1);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                Thing t = parent;
+                if (!t.Spawned || !t.Map.IsPlayerHome || GenLocalDate.HourOfDay(t.Map) != ClockHour) return;
+                int day = GenLocalDate.DayOfYear(t.Map) + 60 * GenLocalDate.Year(t.Map);
+                if (day == lastDay) return;
+                lastDay = day;
+                MoteMaker.ThrowText(t.DrawPos, t.Map, "*clunk*", 3f);
+                foreach (Pawn p in t.Map.mapPawns.FreeColonistsSpawned)
+                    if (p.Awake() && !p.Downed && p.Position.InHorDistOf(t.Position, ClockEar)) PitThoughts.Give(p, "OS_PitThought_RacingClock");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the racing clock: " + e, 81237098); }
+        }
+    }
+
+    public class CompProperties_PitRacingClock : CompProperties { public CompProperties_PitRacingClock() { compClass = typeof(CompPitRacingClock); } }
+
     public static class PitLoft
     {
         public const string Key = "Loft", LoftDef = "OS_PitFeature_Dovecote", Floor = "OS_PitLoftBoards", WhaleDef = "Fish_Pit_HomingWhale";
@@ -270,6 +308,11 @@ namespace OpenSeas
             var names = new List<string>();
             for (int i = 0; i < fresh.Count && names.Count < DodoBrings; i++) { log.birdsHome.Add(Whose(fresh[i])); names.Add(Whose(fresh[i])); }
             MoteMaker.ThrowText(dodo.DrawPos, map, "*a low, deep coo*", 5f);
+            if (names.Count > 0)
+            {
+                try { Finale(who, dodo.Position, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the last bird: " + e, 81237097); }
+            }
             if (names.Count == 0)
             {
                 Messages.Message("The homing dodo lifted its stubby wings for " + who.LabelShort + " in the drowned pigeon loft, and there was nothing under them: every bird in the race book is home already. It looked pleased about that.", new LookTargets(dodo), MessageTypeDefOf.PositiveEvent, false);
@@ -399,7 +442,29 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ClockJoy;
             PitThoughts.Give(p, "OS_PitThought_ClockedIn");
             MoteMaker.ThrowText(loft.DrawPos, map, "*the clock strikes*", 5f);
+            if (isNew)
+            {
+                try { Finale(p, loft.Position, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the last bird: " + e, 81237097); }
+            }
             Messages.Message(p.LabelShort + " found a name in the race book on its nail in the drowned pigeon loft, sent off and never clocked in: " + Whose(i) + ", " + ForWhat(i) + ". And there on the landing board, as if it had only just dropped out of the sky, was the bird, come home at last. " + p.LabelShort + " took the rubber ring off its leg and put it in the racing clock and turned the key, and the clock struck the time, late as it was, and the bird went in through the trap to its own nest box. Home at last." + (first ? " And as the first bird came home, every bird in the loft cooed at once, soft and low, as if the whole loft had come home together." : "") + (isNew ? " (" + log.birdsHome.Count + " of " + Birds.Length + " birds.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the last bird (round 1119)
+        public const string ClockDef = "OS_PitRacingClock";
+
+        static void Finale(Pawn p, IntVec3 at, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.loftDone) return;
+            for (int i = 0; i < Birds.Length; i++) if (!log.birdsHome.Contains(Whose(i))) return;
+            log.loftDone = true;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) PitThoughts.Give(c, "OS_PitThought_EveryBirdHome");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ClockDef);
+            if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), at, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("Every bird home",
+                "The last bird in the race book is home. Sixteen of them, sent off to a race from somewhere far away and never clocked in, and the clock kept waiting, all these years, with the trap open and the light left on; and now every one of them is in its nest box, and the drowned pigeon loft is quiet, the soft settling quiet of a loft at night when all the birds are in.\n\n" + p.LabelShort + " clocked the last one in. When they turned the key, the racing clock struck, and kept on striking, and then stopped, as if it had nothing more to wait for; and it was sitting on the landing board, not on its shelf, where somebody would see it." + (def != null ? " It could go home." : ""),
+                LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

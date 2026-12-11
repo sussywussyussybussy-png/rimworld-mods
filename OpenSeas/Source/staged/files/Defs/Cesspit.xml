@@ -30928,4 +30928,60 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE LAST BIRD (round 1119 of the pigeon loft, built in round 1416; PitLoft.Finale, CompPitRacingClock) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitRacingClock</defName>
+    <label>racing clock</label>
+    <description>The drowned pigeon loft's racing clock in its polished wooden case, a brass-bound dial on top and a slot in front for the birds' rubber rings. It waited years for sixteen birds, and every one came home. Now it keeps home time, and strikes once every evening, as if to say everybody is in.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRacingClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>350</MarketValue>
+      <Mass>3</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitRacingClock" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_EveryBirdHome</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>every bird home</label>
+        <description>Sixteen racing pigeons that never came home, and every one of them is in its nest box now, down in the drowned loft. The clock stopped waiting. I didn't know a thing like that could matter so much.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RacingClock</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the racing clock struck</label>
+        <description>The old racing clock struck its one note this evening, the way it does, as if to say everybody's in. It's a nice thing to hear at the end of the day.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

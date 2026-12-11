@@ -1372,3 +1372,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitLoft.Homing (by day): the first diver within 3 of the homing dodo (once a dive, mem.dodoHomed) clocks in up to 2 fresh race-book birds at once, with a letter.
 - ErrorOnce 81237096; next free 81237097.
 - Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 303: the pigeon loft finale, every bird home (phase 2)
+- PitLoft.Finale (from ClockIn and Homing): all 16 birds home -> OS_PitThought_EveryBirdHome for the colony, letter, OS_PitRacingClock placed (PitLog.loftDone).
+- CompPitRacingClock: at 18h once a day at home, OS_PitThought_RacingClock (+2) within 9.
+- Art: CesspitArt.py racingclock (looked at it). ErrorOnce 81237097-98; next free 81237099.
+- Files: Source/PitLoft.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRacingClock.png, Design/Cesspit.md.
