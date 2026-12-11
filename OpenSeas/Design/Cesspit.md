@@ -331,7 +331,7 @@ What it means for the build:
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
 - ~~Bank could comment on the dish when one is eaten, with a short thought from him.~~ Done in round 1229.
 - ~~More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).~~ Four more in round 1231 (27 to 36); more can follow the same way.
-- Eating a general pit dish could give a small thought that names the layers it came from.
+- ~~Eating a general pit dish could give a small thought that names the layers it came from.~~ Done in round 1232.
 - ~~The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.~~ Stale: Fish_Pit_Tuskwhale is a frost muskrat since redesign 90.
 - ~~A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.~~ Done in round 1192.
 - ~~A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.~~ Done in round 1187 (a butchering keepsake).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1232 (11 Dec), tasting the layers
+Whoever eats a general pit dish gets a thought naming the layers its creatures came from ("Tasted the twilight shelf and the brine vents"), from the dish's ingredients where the game kept them, else the one creature it was mostly made of. One layer +2, two +3, three or more +5, for a day; a new one replaces the last (OS_PitLayerTaste, thought class Thought_PitLayers, which carries the words and is saved). From PitFeast.Ate.
+Files: Source/PitLayerTaste.cs (new), Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1231 (11 Dec), four more general pit dishes
 Past the whole pit (24 dishes imagined), every three more imaginings now open another general pit dish, which any creature of the cesspit can go into (the code already looked for OS_PitGeneral_Make_N by count, so only defs were needed): vent-coal skewers at 27 (glass kelp or smoke fern, Cooking 12, 180 silver), ink moss dumplings at 30 (ink moss or bell kelp, 13, 200), bone-choir consommé at 33 (choir lily or snow anemone, 14, 220) and the mirror-floor bento at 36 (pearlweed or deep lantern, and roe, 15, 300). Bank's letter names the next until the bento, which is the last for now.

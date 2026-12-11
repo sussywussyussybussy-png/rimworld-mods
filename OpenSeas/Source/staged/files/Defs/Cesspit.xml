@@ -27912,4 +27912,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- tasting the layers (round 1232, PitLayerTaste.cs); the label is replaced by the layers' names -->
+  <ThoughtDef>
+    <defName>OS_PitLayerTaste</defName>
+    <thoughtClass>OpenSeas.Thought_PitLayers</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tasted a layer of the pit</label>
+        <description>A dish of the cesspit, and I could taste where it came from: one place, far down, all in one mouthful.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>tasted two layers of the pit</label>
+        <description>A dish of the cesspit, and I could taste two places in it, one above the other, like going down.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>tasted the layers of the pit</label>
+        <description>A dish of the cesspit, and every bite was a different depth. I went all the way down at the table and came back up full.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

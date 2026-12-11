@@ -574,3 +574,8 @@
 - OS_PitGeneral_Make_9..12 and their dishes: vent-coal skewers (27 imagined), ink moss dumplings (30), bone-choir consommé (33), mirror-floor bento (36). Flavour-only descriptions.
 - Art added to CHECKPOINT_DISHES and drawn. XML parsed, compiled clean.
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/Dishes/General{Skewers,InkDumplings,Consomme,MirrorBento}.png, Design/Cesspit.md
+
+## 2026-12-11, round 118: tasting the layers (phase 2)
+- Eating a general pit dish gives OS_PitLayerTaste, labelled with the layers its creatures came from (+2/+3/+5 by count). Thought_PitLayers keeps the words.
+- Hooked in PitFeast.Ate. XML parsed, compiled clean. No art.
+- Files: Source/PitLayerTaste.cs, Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
