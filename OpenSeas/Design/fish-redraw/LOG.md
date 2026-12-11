@@ -476,3 +476,7 @@
 ## 2026-12-11, round 94: the rope ladder (phase 2)
 - New item OS_PitRopeLadder (crafting spot/tailor: cloth, wood, steel); "Hang the rope ladder" on a diver carrying one clears the breath wait for the whole party on the layer, used up
 - Files: Source/PitLadder.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRopeLadder.png, Design/Cesspit.md
+
+## 2026-12-11, round 95: buddy breathing (phase 2)
+- "Share air with ..." on a diver beside a colonist shorter of air (by 0.15+): their breath used is averaged; icon art
+- Files: Source/PitBuddy.cs (new), Source/CesspitDive.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBuddy.png, Design/Cesspit.md

@@ -261,7 +261,7 @@ What it means for the build:
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
 - ~~Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.~~ Done in round 537 (PitLandmarks' air pocket).
-- A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
+- ~~A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.~~ Done in round 1209.
 - ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118; the chamber in round 1119.
 - ~~Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).~~ Dropped (round 1176 check): the bubble carp lives in the crystal shallows, where nobody needs air; its bubble got a use in round 1154 instead.
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1209 (11 Dec), buddy breathing
+
+On a layer, a diver standing next to a colonist who is shorter of air than they are (by at least a sixth of a tank) gets a button, "Share air with ..." (PitBuddy.cs; icon CesspitArt.py `buddy`, two helmets on one hose). The two breathe from one mouthpiece until they are even: each is left with the same share of their air (their OS_PitBreath severities averaged). It saves the one in trouble at the cost of the pair.
+Files: Source/PitBuddy.cs (new), Source/CesspitDive.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBuddy.png.
 
 ### Round 1208 (11 Dec), the rope ladder
 

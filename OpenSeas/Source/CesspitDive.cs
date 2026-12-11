@@ -1127,6 +1127,10 @@ namespace OpenSeas
             try { ladder = PitLadder.Button(__instance); }   // a rope ladder in the pack (PitLadder.cs, round 1208)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ladder button: " + e, 81224440); }
             if (ladder != null) mine.Add(ladder);
+            Command buddy = null;
+            try { buddy = PitBuddy.Button(__instance); }     // buddy breathing (PitBuddy.cs, round 1209)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the share-air button: " + e, 81224441); }
+            if (buddy != null) mine.Add(buddy);
             return mine;
         }
     }
