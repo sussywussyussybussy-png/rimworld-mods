@@ -2,7 +2,12 @@
 // on a layer that is the leviathan's road, from PitHunt, while a colonist is there: one chance in sixty by day and one
 // in twenty-five by night (it goes about at night), the ground shakes. The screen shakes if it is looked at, a message
 // says so, dust goes up round every diver, divers stagger a moment, and up to a dozen loose things lying on the floor
-// slide a cell along. Nothing is hurt. ErrorOnce 81224400. Not tested in the game. C# 5.
+// slide a cell along. Nothing is hurt. ErrorOnce 81224400.
+// THE PILOTFISH'S OMEN (round 1146). Pilotfish swim ahead of the leviathan. By day, the first time a diver comes within
+// ten cells of a pilotfish on the road, a message: they are an omen, and the leviathan will pass tonight. And it does:
+// that night, if no leviathan is on the layer, one comes in from near the edge (once), with a message, and the road
+// shakes at once. Remembered per layer map, not saved. ErrorOnce 81224401.
+// Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -22,6 +27,10 @@ namespace OpenSeas
             "Far below, something drags itself along the trench. The floor shakes, and settles."
         };
 
+        public const string Pilot = "Fish_Pit_Pilotfish", Leviathan = "Fish_Pit_Leviathan";
+        public const float OmenSight = 10f;
+        static readonly HashSet<int> omened = new HashSet<int>(), came = new HashSet<int>();     // layer maps
+
         public static void Tick(Map map)
         {
             int depth = CesspitLayers.DepthOf(map);
@@ -29,7 +38,67 @@ namespace OpenSeas
             PitBiome b = PitBiomes.Of(depth);
             if (b == null || b.key != Place) return;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
-            if (ours.Count == 0 || !Rand.Chance(PitBiomes.NightNow() ? NightChance : DayChance)) return;
+            if (ours.Count == 0) return;
+            bool night = PitBiomes.NightNow();
+            try { if (!night) Omen(map, ours); else if (Comes(map)) { Shake(map, ours); return; } }
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the pilotfish's omen: " + e, 81224401); }
+            if (!Rand.Chance(night ? NightChance : DayChance)) return;
+            Shake(map, ours);
+        }
+
+        static void Omen(Map map, IReadOnlyList<Pawn> ours)
+        {
+            if (omened.Contains(map.uniqueID)) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Fish == null || f.Fish.defName != Pilot) continue;
+                for (int j = 0; j < ours.Count; j++)
+                {
+                    if (!ours[j].Position.InHorDistOf(f.Position, OmenSight)) continue;
+                    omened.Add(map.uniqueID);
+                    Messages.Message(ours[j].LabelShort + " has seen pilotfish on the road, a striped school swimming ahead of nothing. They go before the leviathan: it will pass along the road tonight.",
+                        new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+                    return;
+                }
+            }
+        }
+
+        // the night after the omen: the leviathan comes, once, if it is not here already
+        static bool Comes(Map map)
+        {
+            if (!omened.Contains(map.uniqueID) || came.Contains(map.uniqueID)) return false;
+            came.Add(map.uniqueID);
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == Leviathan) return false;
+            }
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(Leviathan);
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (info == null || info.kind == null) return false;
+            IntVec3 at = IntVec3.Invalid;
+            for (int tries = 0; tries < 120 && !at.IsValid; tries++)
+            {
+                IntVec3 c = CellFinder.RandomCell(map);
+                int fromEdge = Mathf.Min(Mathf.Min(c.x, map.Size.x - 1 - c.x), Mathf.Min(c.z, map.Size.z - 1 - c.z));
+                if (fromEdge <= 8 && CesspitFish.Swims(c, map) && !c.Fogged(map)) at = c;
+            }
+            if (!at.IsValid) return false;
+            Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
+            if (p == null) return false;
+            int grade = FishGrade.RollGrade();
+            FishGrade.Give(p, grade, FishGrade.RollLook(grade));
+            GenSpawn.Spawn(p, at, map, Rot4.Random);
+            Messages.Message("Night on the road, and the pilotfish were right: the leviathan has come, along the trench from the dark.",
+                new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+            return true;
+        }
+
+        static void Shake(Map map, IReadOnlyList<Pawn> ours)
+        {
             if (Find.CurrentMap == map) Find.CameraDriver.shaker.DoShake(1.2f);
             for (int i = 0; i < ours.Count; i++)
             {

@@ -191,3 +191,8 @@
 ## 2026-12-11, round 31: the leviathan's road shakes (phase 2)
 - Tremors on the leviathan's road: screen shake, message, divers stagger, loose items slide a cell. Compiled clean.
 - Files: Source/PitRoad.cs (new), Source/PitHunt.cs (hook), Design/Cesspit.md (round 1145; idea struck).
+
+## 2026-12-11, round 32: the pilotfish's omen (phase 2)
+- Pilotfish seen by day on the leviathan's road foretell the leviathan; that night it comes in from the edge if not
+  already there, and the road shakes. Compiled clean.
+- Files: Source/PitRoad.cs (Omen, Comes, Shake split out), Design/Cesspit.md (round 1146; idea struck).

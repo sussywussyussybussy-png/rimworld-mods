@@ -345,7 +345,7 @@ What it means for the build:
 - Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
 - Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
 - The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.
-- Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.
+- ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1146 (11 Dec), the pilotfish's omen
+- By day on the leviathan's road, the first time a diver comes within ten cells of a pilotfish, a message: a striped school swimming ahead of nothing; they go before the leviathan, and it will pass along the road tonight
+- And it does: that night, if no leviathan is on the layer, one comes in from near the edge (once), with a message, and the road shakes at once
+- PitRoad.cs (Omen, Comes); remembered per layer map, not saved; ErrorOnce 81224401
 
 ### Round 1145 (11 Dec), the leviathan's road shakes
 - Now and then on the leviathan's road (more often at night, when it goes about) the ground shakes as something enormous passes far below: the screen shakes, a message (one of three) says so, dust goes up round every diver and they stagger a moment, and up to a dozen loose things on the floor slide a cell along. Nothing is hurt
