@@ -714,3 +714,10 @@
 
 ## 2026-12-11, fix (user report): the creatures' lights lagged and jumped
 - PitLiveLight.cs: lights were moved to their creature only every 250 ticks. A new map component, PitLightFollow, now runs PitLiveLight.Follow every 5 ticks and moves each light as soon as its creature is in a new cell. Which creatures get a light is still decided every 250 ticks. ErrorOnce 81224482. Compiles clean.
+
+## 2026-12-11, round 145: the diving gear as worn, a user request (phase 2)
+- The user asked that no suit or armour, other than Mother Carey's mantle, wear a recoloured vanilla texture. All seven pit apparel defs had one (helmets used AdvancedHelmet, suits used Parka and PowerArmor, liners used ShirtBasic).
+- New Source/AudioGen/cloud/PitWornArt.py draws PitSuitGarden, PitSuitDeep, PitSuitAbyss, PitLinerHeated and PitLinerCooled for Male, Female, Thin, Hulk and Fat in south, north and east, using body outlines from the CareyMantle worn textures. It also draws PitHelmet and PitGlassHelmet in south, north and east. That is 81 PNGs in Textures/OpenSeas/Cesspit/Worn/, all 256 px.
+- Cesspit.xml: the seven wornGraphicPaths now point to OpenSeas/Cesspit/Worn/<Name>, and both helmets got renderSkipFlags Hair and Beard (checked against the 1.7 reference assembly).
+- The XML parses and the mod compiles clean. The fit on each body type has not been seen in the game.
+- The drowned hall's statue round (lost colonists) had only been explored, with nothing written, when this request came in. It is still an open idea.

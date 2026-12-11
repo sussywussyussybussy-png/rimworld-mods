@@ -3286,10 +3286,14 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitHelmet</wornGraphicPath>
       <bodyPartGroups>
         <li>FullHead</li>
       </bodyPartGroups>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
       <layers>
         <li>Overhead</li>
       </layers>
@@ -3347,7 +3351,7 @@
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Parka/Parka</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitSuitGarden</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3416,7 +3420,7 @@
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitSuitDeep</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3486,7 +3490,7 @@
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitSuitAbyss</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3551,7 +3555,7 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitLinerHeated</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3613,7 +3617,7 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitLinerCooled</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -26124,10 +26128,14 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitGlassHelmet</wornGraphicPath>
       <bodyPartGroups>
         <li>FullHead</li>
       </bodyPartGroups>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
       <layers>
         <li>Overhead</li>
       </layers>

@@ -4549,6 +4549,16 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1259 (11 Dec), the diving gear as worn (user request)
+The pit gear had no worn pictures of its own: the suits wore a recoloured vanilla parka or power armour, the liners a basic shirt, the helmets the advanced helmet. Now each has its own, drawn by Source/AudioGen/cloud/PitWornArt.py (Textures/OpenSeas/Cesspit/Worn/), fitted to each adult body type using Mother Carey's mantle as worn for the outlines (its back view for the whole silhouette, its side view with the collar notch filled):
+- pit suit: rubbered canvas with steel knee bands and cuffs, a laced front, a belt and buckle, heavy boots; on the back, harness straps and the air line's coupling; side on, a sleeve seam and a dark glove.
+- deep pit suit: ribbed rubber, great bolted shoulder pads, a lamp in the chest, a weight belt; on the back, an air pack of two bottles with hoses up to the helmet.
+- abyssal pit suit: plate armour over the rubber, domed ridged pauldrons, belly lames, leg plates, the chest lamp with white air lines running down to the legs; on the back, a vented scrubber and a spine ridge.
+- heated liner: a thin suit with a heating coil back and forth across the chest, zigzags down the legs, and its battery. Cooled liner: cooling tubes top to toe, a hooded collar and a little pump.
+- pit helmet: a round dome with a bolted porthole in front, side ports, a hose union at the back, on a bolted collar. Glass-faced pit helmet: a brass dome with one great glass face, on a leather collar. Both now hide hair and beard.
+The suits, liners and the pit helmet are painted in greys so the defs' tints colour them as they colour the icons; the glass-faced helmet is in full colour. Not seen in the game yet: the fit on each body type is the thing to check.
+Files: Source/AudioGen/cloud/PitWornArt.py (new), Textures/OpenSeas/Cesspit/Worn/ (81 pictures), Source/staged/files/Defs/Cesspit.xml.
+
 ### Round 1258 (11 Dec), the whirlpool's pull (user request)
 The whirlpool now sounds: a deep pulling drain (OS_Pit_WhirlPull, an eight-second seamless loop from Source/AudioGen/cloud/PitWhirlAudio.py: churning water swinging slowly round from side to side, a hollow sucking throat under it that breathes, and gulps of water pulled under) held from the whirlpool's centre while the cesspit's surface is on screen. The game fades it with distance, so it is loudest right over the middle and dies away as the camera moves off (full within 3 cells, gone by 55).
 Files: Source/CesspitWhirl.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWhirlAudio.py, Sounds/OpenSeas/Cesspit/WhirlPull.wav.
