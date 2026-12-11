@@ -129,3 +129,10 @@
   layer below's plant. Compiled clean.
 - Files: Source/PitBreath.cs (new), Source/PitHunt.cs (hook), Source/PitStrand.cs (Harvest public), Design/Cesspit.md
   (round 1134; idea struck).
+
+## 2026-12-11, round 21: the field of bells rings (phase 2)
+- Clapper birds ring their bell when a diver comes near by day; bell ringers toll a great bell at night, heard over the
+  layer. Two new sounds (3 claps, 2 tolls). Compiled clean; Cesspit.xml parses.
+- Files: Source/PitBells.cs (new), Source/PitHunt.cs (hook), Source/AudioGen/cloud/PitBellAudio.py (new),
+  Sounds/OpenSeas/Cesspit/BellClap1-3.wav, BellToll1-2.wav, Source/staged/files/Defs/Cesspit.xml (2 SoundDefs),
+  Design/Cesspit.md (round 1135; two ideas struck).

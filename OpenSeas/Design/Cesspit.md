@@ -351,7 +351,7 @@ What it means for the build:
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
 - Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
-- Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.
+- ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
@@ -374,7 +374,7 @@ What it means for the build:
 - A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
-- Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
+- ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1135 (11 Dec), the field of bells rings
+- By day, a diver who comes within three cells of a clapper bird sets it going in or out of its nest in a bell, and the bell rings: a small dull brass note through the water, "ting" over it (each bird at most once an hour)
+- At night, now and then, a bell ringer knocks a great sunken bell with its head somewhere on the field, and its low long toll is heard over the whole layer, "BONG" over it
+- PitBells.cs, from PitHunt's 250-tick list, only on a layer that is the field of bells; sounds OS_Pit_BellClap and OS_Pit_BellToll (Sounds/OpenSeas/Cesspit/, made by Source/AudioGen/cloud/PitBellAudio.py); ErrorOnce 81224391
 
 ### Round 1134 (11 Dec), the hole breathes
 - Every two to four hours on a layer the hole breathes out: splashes and "the hole breathes out" over it, and everything swimming within six cells of it (but the great ones, body size over 3) is pushed three cells back
