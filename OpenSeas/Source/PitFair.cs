@@ -489,6 +489,7 @@ namespace OpenSeas
         }
 
         public const string JellyDef = "Fish_Pit_CandyflossJelly";
+        public const string FlossMachineDef = "OS_PitCandyflossMachine";   // round 1405: a workbench at home (defs only; gated behind the pit bar in PitBar)
         public const float JellyStars = 0.15f, GoldfishStars = 0.05f;
 
         static bool Near(Building_SushiBar bar, string defName)

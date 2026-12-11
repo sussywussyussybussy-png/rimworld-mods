@@ -1312,3 +1312,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - OS_PitKeeperKeys description: dropped the mechanics sentence (standing rule).
 - ErrorOnce 81237085; next free 81237086.
 - Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 292: the candyfloss machine (phase 2)
+- New workbench OS_PitCandyflossMachine (gated behind the pit bar in PitBar.Visible_Post via PitFair.FlossMachineDef) with recipe OS_SpinCandyfloss: 4 candyfloss coral -> 2 candyfloss.
+- New joy food OS_PitCandyfloss (gluttonous 0.25, taste thought OS_PitThought_Candyfloss +4).
+- Art: CesspitArt.py candyflossmachine, candyfloss; looked at both.
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/PitBar.cs, Source/PitFair.cs, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCandyflossMachine.png, Textures/OpenSeas/Cesspit/PitCandyfloss.png, Design/Cesspit.md.

@@ -30617,4 +30617,135 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE CANDYFLOSS MACHINE (round 1405): a workbench at home that spins candyfloss coral into candyfloss (gated behind the pit bar, PitBar) -->
+  <ThingDef ParentName="BenchBase">
+    <defName>OS_PitCandyflossMachine</defName>
+    <label>candyfloss machine</label>
+    <description>A fairground candyfloss cart, red and white with a gold rim, a steel drum on top that spins and hums and smells of hot sugar. It was made to remember the drowned fair, and it does.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCandyflossMachine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costList>
+      <Steel>40</Steel>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>25</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitCandyfloss</defName>
+    <label>candyfloss</label>
+    <description>A pink cloud of spun candyfloss coral on a stick, bigger than the face that eats it. It is gone the moment it touches the tongue: sweet, then a little salt, the way the sea is at the bottom of a fair.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCandyfloss</texPath>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.25</joy>
+      <joyKind>Gluttonous</joyKind>
+      <tasteThought>OS_PitThought_Candyfloss</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Nutrition>0.05</Nutrition>
+      <Mass>0.02</Mass>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>6</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Candyfloss</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>had candyfloss</label>
+        <description>Candyfloss, pink, on a stick, and all over my face. It tasted like the fair at the bottom of the sea, and for a minute I was there.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <RecipeDef>
+    <defName>OS_SpinCandyfloss</defName>
+    <label>spin candyfloss</label>
+    <description>Spin candyfloss coral into candyfloss.</description>
+    <jobString>Spinning candyfloss.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>400</workAmount>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_CandyflossJelly</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Fish_Pit_CandyflossJelly</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitCandyfloss>2</OS_PitCandyfloss>
+    </products>
+    <recipeUsers>
+      <li>OS_PitCandyflossMachine</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
