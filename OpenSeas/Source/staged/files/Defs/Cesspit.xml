@@ -26583,4 +26583,82 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- the bait line (round 1194, PitBait.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBaitLine</defName>
+    <label>bait line</label>
+    <description>A steel hook through a lump of raw meat, a lead weight, and a coil of line. Thrown well out into the dark, it gives the things that hunt divers something easier to hunt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBaitLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitMakeBaitLines</defName>
+    <label>make bait lines</label>
+    <description>Make two bait lines for the cesspit.</description>
+    <jobString>Making bait lines.</jobString>
+    <workAmount>500</workAmount>
+    <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <ingredients>
+      <li>
+        <filter><categories><li>MeatRaw</li></categories></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>MeatRaw</li>
+      </categories>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitBaitLine>2</OS_PitBaitLine>
+    </products>
+    <recipeUsers>
+      <li>TableButcher</li>
+      <li>ButcherSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef>
+    <defName>OS_PitBait</defName>
+    <label>bait line, thrown</label>
+    <description>A bait line lying where it was thrown, the meat working on its hook in the current.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Ethereal</category>
+    <altitudeLayer>Item</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <tickerType>Never</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBaitLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

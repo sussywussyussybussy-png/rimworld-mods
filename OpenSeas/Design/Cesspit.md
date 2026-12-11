@@ -303,7 +303,7 @@ What it means for the build:
 - ~~A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.~~ Shells done in round 1188.
 - ~~A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.~~ Done in round 1193 (a lamp carried in the pack, with a lit/dark button).
 - ~~Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.~~ Done (PitLife rounds 4 and 72; divers too in round 1153).
-- A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
+- ~~A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.~~ The lure done in round 1194 (bait line).
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
@@ -4547,6 +4547,17 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1194 (11 Dec), the bait line
+A bait line (OS_PitBaitLine, two made at a butcher's table or spot from 10 raw meat and 2 steel; art PitBaitLine
+from CesspitArt.baitline: a coil, a lead weight, a hook through red meat) carried in a colonist's pack gives a
+button on a layer, "Throw a bait line": it is thrown about ten cells, as far from the hole as can be found, and lies
+there (OS_PitBait) for up to two hours. Every hunter within 18 cells of it, even one already hunting, leaves off and
+goes to it, and while it lies there no hunter within 18 turns on anyone (PitHunt). Once a hunter has been at it half
+an hour, the bait is gone ("*tug*", a message) and the hunters are free again. Kept per map, not saved.
+Files: Source/PitBait.cs (new), Source/PitHunt.cs (hook ErrorOnce 81224438, hunt check), Source/CesspitDive.cs
+(button, ErrorOnce 81224437), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitBaitLine.png.
 
 ### Round 1193 (11 Dec), the diver's lamp
 A diver's lamp (OS_PitDiverLamp, made at a machining table from 20 steel and a component; art PitDiverLamp from

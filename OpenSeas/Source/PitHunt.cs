@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitMarch.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
+            try { PitBait.Tick(map); }          // bait lines (PitBait.cs, round 1194)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a bait line: " + e, 81224438); }
             try { PitDiverLamp.Tick(map); }    // the divers' lamps (PitDiverLamp.cs, round 1193)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver's lamp: " + e, 81224435); }
             try { PitNewtHide.Tick(map); }     // a lava newt's hide keeps a diver warm (PitNewtHide.cs, round 1191)
@@ -390,7 +392,8 @@ namespace OpenSeas
                 if (sight > 0f && PitRink.Dazzled(map)) sight *= PitRink.HokeySight;              // the spinning spots after the hokey-cokey (round 865)
                 if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)
                 if (sight <= 0f) continue;
-                if (PitFlares.Keeps(f, map)) continue;     // a burning flare keeps the smaller hunters off (round 1189)
+                if (PitFlares.Keeps(f, map)) continue;
+                if (PitBait.Drawn(f, map)) continue;       // gone after a bait line (round 1194)     // a burning flare keeps the smaller hunters off (round 1189)
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];

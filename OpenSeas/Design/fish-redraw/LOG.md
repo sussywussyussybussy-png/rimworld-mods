@@ -413,3 +413,7 @@
 ## 2026-12-11, round 79: the diver's lamp (phase 2)
 - New item OS_PitDiverLamp (machining recipe): carried, a light follows the diver at night on a layer; hunters see a lit diver 1.4x as far; lit/dark toggle button
 - Files: Source/PitDiverLamp.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (diverlamp), Textures/OpenSeas/Cesspit/PitDiverLamp.png, Design/Cesspit.md
+
+## 2026-12-11, round 80: the bait line (phase 2)
+- New item OS_PitBaitLine (butcher recipe) and "Throw a bait line" button: hunters within 18 go to the bait and leave divers alone until it is eaten
+- Files: Source/PitBait.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (baitline), Textures/OpenSeas/Cesspit/PitBaitLine.png, Design/Cesspit.md
