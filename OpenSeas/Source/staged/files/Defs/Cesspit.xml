@@ -26876,4 +26876,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- the crystal shallows' own sounds, on the surface map on screen (round 1203, PitDeepSounds.cs; Source/AudioGen/cloud/PitShallowsAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_Shallows</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowLap1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowLap2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowLap3</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowPlink1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowPlink2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry3</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>20</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

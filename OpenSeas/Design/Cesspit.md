@@ -4548,6 +4548,15 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1203 (11 Dec), the shallows' own sounds
+The cesspit's own sea (the surface map) on screen has its quiet sounds too, as often as a layer (PitDeepSounds, now
+on the surface): small waves running up the sand and drawing back (ShallowLap1-3); glass minnows jumping in the
+crystal water, bright little drops each with a faint glassy ring, as if the water were glass (ShallowPlink1/2); and
+now and then a storm gull crying far off (the gulls' own Cry1 and Cry3). OS_Pit_Shallows, never the same twice running.
+Made by Source/AudioGen/cloud/PitShallowsAudio.py.
+Files: Source/PitDeepSounds.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitShallowsAudio.py (new),
+Sounds/OpenSeas/Cesspit/ShallowLap1-3.wav, ShallowPlink1-2.wav.
+
 ### Round 1202 (11 Dec), the deep's own sounds
 A layer on screen is never quite silent now: about one look in twelve (a little under once a game hour), quietly,
 on the camera, one of seven sounds of the deep (OS_Pit_Deep, never the same twice running): rock settling far off

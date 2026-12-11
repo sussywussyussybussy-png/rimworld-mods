@@ -449,3 +449,7 @@
 ## 2026-12-11, round 88: the deep's own sounds (phase 2)
 - New ambient sound OS_Pit_Deep (7 generated clips: creaks, far groans, bubble drifts, shrimp crackle) played quietly on camera now and then while a layer is viewed
 - Files: Source/PitDeepSounds.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDeepAudio.py (new), Sounds/OpenSeas/Cesspit/Deep*.wav, Design/Cesspit.md
+
+## 2026-12-11, round 89: the shallows' own sounds (phase 2)
+- New ambient sound OS_Pit_Shallows on the cesspit's surface map (5 generated clips: lapping waves, glassy minnow plinks; plus 2 existing gull cries)
+- Files: Source/PitDeepSounds.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitShallowsAudio.py (new), Sounds/OpenSeas/Cesspit/ShallowLap1-3.wav, ShallowPlink1-2.wav, Design/Cesspit.md
