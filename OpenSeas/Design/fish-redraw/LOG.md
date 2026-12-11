@@ -1329,3 +1329,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitBath.Bobbing: on the next bathhouse dive the first diver at a pool sees the bottles bob up there (mem.bottleBobbed).
 - ErrorOnce 81237086-87; next free 81237088.
 - Files: Source/PitBath.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 295: the hourglass in a raid (phase 2)
+- Building_PitHourglass.Turn now also calls Raiders(): hostiles with a Lord lose wounds under an hour old and are stunned 2500 ticks ("where was I going?"), with a letter.
+- Struck both hourglass-raid ideas.
+- ErrorOnce 81237088; next free 81237089.
+- Files: Source/PitClock.cs, Design/Cesspit.md.

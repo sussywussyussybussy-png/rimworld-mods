@@ -28,6 +28,9 @@
 //    hourglass at home (OS_PitHourglass, Misc, once the cesspit is known), brass-framed, taller than a colonist. Its
 //    command turns it over: the last hour unhappens for every colonist on the map (wounds under an hour old gone), and
 //    then the sand must run through, fifteen days, before it can be turned again (Building_PitHourglass.turned).
+//    DURING A RAID (round 1408, Raiders): the hour unhappens for the raiders too. Every hostile on the map that came
+//    with a raid (has a Lord) loses its own wounds under an hour old, and has forgotten where it was going: it stands
+//    about for Forget ticks (stunned), looking round, before it remembers.
 //  - UNDER THE PENDULUM (round 665, Pendulum). By day, a diver who stands within two and a half steps of a pendulum sea lily
 //    as it swings, three looks running, is mesmerised: they sleep on their feet for what feels like a second, and
 //    wake fully rested ("slept under the pendulum", +3), and a message says they lost an hour somewhere. Once a dive
@@ -450,7 +453,7 @@ namespace OpenSeas
             var turn = new Command_Action
             {
                 defaultLabel = "Turn the hourglass",
-                defaultDesc = "Turn the great hourglass over: the last hour unhappens for every colonist here, and every wound less than an hour old is gone. Then the sand must run through for fifteen days.",
+                defaultDesc = "Turn the great hourglass over: the last hour unhappens for every colonist here, and every wound less than an hour old is gone. In a raid, the raiders forget where they were going for an hour (and their fresh wounds go too). Then the sand must run through for fifteen days.",
                 icon = icon,
                 action = Turn
             };
@@ -474,9 +477,39 @@ namespace OpenSeas
                     if (n > 0) { wounds += n; people++; }
                 }
                 MoteMaker.ThrowText(DrawPos, Map, "*the hour unhappens*", 4f);
+                int raiders = 0;
+                try { raiders = Raiders(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the great hourglass in a raid: " + e, 81237088); }
+                if (raiders > 0)
+                    Find.LetterStack.ReceiveLetter("The hour unhappens for them too",
+                        "The great hourglass has been turned over in the middle of a raid, and the last hour has unhappened for everybody, raiders and all. Their own fresh wounds are gone with ours. But " + raiders + (raiders == 1 ? " of them has" : " of them have") + " forgotten where they were going, and why, and stand about looking round at the colony as if they have never seen it before. It will come back to them in an hour or so.",
+                        LetterDefOf.PositiveEvent, new LookTargets(this));
                 Messages.Message("The great hourglass has been turned over, and the last hour has unhappened: " + (wounds == 0 ? "nobody had been hurt in it, but the clocks all say an hour earlier for a moment" : wounds + (wounds == 1 ? " wound" : " wounds") + " on " + people + (people == 1 ? " colonist" : " colonists") + " simply not there any more") + ". The sand will take fifteen days to run through.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the great hourglass: " + e, 81224057); }
+        }
+
+        public const int Forget = 2500;
+
+        int Raiders()
+        {
+            int n = 0;
+            var all = new List<Pawn>(Map.mapPawns.AllPawnsSpawned);
+            foreach (Pawn p in all)
+            {
+                if (p.Dead || p.Faction == null || !p.HostileTo(Faction.OfPlayer) || Verse.AI.Group.LordUtility.GetLord(p) == null) continue;
+                if (p.health != null && p.health.hediffSet != null)
+                {
+                    var hurt = new List<Hediff_Injury>();
+                    p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
+                    for (int i = 0; i < hurt.Count; i++) if (hurt[i].ageTicks < PitClock.Hour) p.health.RemoveHediff(hurt[i]);
+                }
+                if (p.Downed || p.stances == null || p.stances.stunner == null) continue;
+                p.stances.stunner.StunFor(Forget, null, false, false, false);
+                if (n < 6) MoteMaker.ThrowText(p.DrawPos, Map, "*where was I going?*", 3f);
+                n++;
+            }
+            return n;
         }
     }
 

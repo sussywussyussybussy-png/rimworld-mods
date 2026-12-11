@@ -575,8 +575,8 @@ What it means for the build:
 - ~~A stopped watch taken back down to the clockworks and set going again by the grandfather.~~ Done in round 662.
 - ~~The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.~~ Done in round 1382.
 - ~~Hourglass sand poured on a crop to give it back the hour of growth a blight took.~~ Done in round 1319.
-- A whole hourglass built from enough sand, that turns back a raid's first hour.
-- Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
+- ~~A whole hourglass built from enough sand, that turns back a raid's first hour.~~ Done: the great hourglass (round 664), and in a raid from round 1408.
+- ~~Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).~~ Done in round 1408.
 - ~~A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.~~ Done in round 1389.
 - ~~A tick crab timer by a cook's stove making them work in time, a little faster.~~ Done in round 1321.
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1408 (11 Dec), the hour unhappens for the raiders too
+
+Turning the great hourglass at home while raiders are on the map now unhappens the hour for them too (Building_PitHourglass.Raiders). Every hostile that came with a raid (has a Lord) loses its own wounds under an hour old, the fair price, and forgets where it was going: it is stunned for an hour (Forget, 2500 ticks) with a "*where was I going?*" mote, standing about looking round. A letter says how many. The command's description says so.
+
+Files: Source/PitClock.cs.
 
 ### Round 1407 (11 Dec), a bottle down the spring
 
