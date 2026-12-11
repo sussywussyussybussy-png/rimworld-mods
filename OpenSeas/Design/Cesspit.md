@@ -329,7 +329,7 @@ What it means for the build:
 - ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
 - ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
-- Bank could comment on the dish when one is eaten, with a short thought from him.
+- ~~Bank could comment on the dish when one is eaten, with a short thought from him.~~ Done in round 1229.
 - More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
 - Eating a general pit dish could give a small thought that names the layers it came from.
 - ~~The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.~~ Stale: Fish_Pit_Tuskwhale is a frost muskrat since redesign 90.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1229 (11 Dec), Bank's word on it
+When a colonist eats one of Bank's imagined dishes and Bank is awake on the same map within twenty cells, Bank says something short about it over Bank's head, by the dish's tier and the creature's name ("Cut right, the lumenfish. Leave it alone."; "The ghost crab. My last word on it."), and the eater gets "Bank had a word about it" (+3, a day). Bank eating Bank's own dish only frowns ("Not yet."). At most once an hour. From PitFeast.Ate.
+Files: Source/PitBankWord.cs (new), Source/PitFeast.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitBankWord).
 
 ### Round 1228 (11 Dec), the lumenfish tank
 A round tank of pit water on an iron foot for the cesspit's beach (OS_PitLumenTank: 35 steel and 15 prism sand, Furniture, beach only). It takes lumenfish only, keeps them alive as a fish tank does (rot held at FishTiers.LiveRot below nothing), and while any are in it glows pale cyan, radius 7 (CompGlower_LumenTank: ShouldBeLitNow asks for a lumenfish; it relights itself when that changes). Empty, it is dark. A reason to bring lumenfish up from the twilight shelf.

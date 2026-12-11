@@ -27654,4 +27654,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- Bank's word on it (round 1229, PitBankWord.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitBankWord</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>Bank had a word about it</label>
+        <description>I ate one of Bank's dishes and Bank, who hardly ever says anything, said something about it. I think it was praise. I think it was praise of me, a little, for eating it right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
