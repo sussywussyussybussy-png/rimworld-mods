@@ -645,7 +645,7 @@ What it means for the build:
 - The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.
 - The misprinted Shark's Shadow sells for ten times the others to the right trader.
 - A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.
-- Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.
+- ~~Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.~~ Done in round 1363.
 - A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
 - A philatelist visitor who comes to see the framed album and offers a fortune for it.
 - The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1363 (11 Dec), cancelled stamps
+
+The franking paddlefish franks anything with postage on it, including the stamps in a diver's pocket. By day, a paddlefish near a diver (within its franking reach) carrying clean stamps now and then brings its paddle down on one ("*thump*"): cancelled, labelled so, worth half, still good for the album. A message the first time. A nuisance: keep stamps away from them. Also fixed: a stamp split off a stack kept no design; it now keeps its design and its mark.
+
+Files: Source/PitPost.cs, Source/PitMapMemory.cs.
 
 ### Round 1362 (11 Dec), a golden ticket
 

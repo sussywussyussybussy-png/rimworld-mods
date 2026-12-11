@@ -1136,3 +1136,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 249: a golden ticket (phase 2)
 - PitFair.Ticket: 1 in GoldenOdds (50) is PitFair.Golden instead of a paper ticket: a minified OS_PitCarouselHorse, a letter with a lucky number, OS_PitThought_GoldenTicket (+6).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 250: cancelled stamps (phase 2)
+- PitPost.Cancel by day: a Fish_Pit_FrankingCrab within FrankReach of a diver, CancelOdds 0.25 a look, cancels one clean OS_PitStamp in their inventory (CompPitStamp.cancelled saved: market value x0.5, label "(cancelled)", stacks only with its kind); mem.toldCancelled saved. Bug fix: CompPitStamp.PostSplitOff copies design/cancelled to the split piece.
+- Files: Source/PitPost.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

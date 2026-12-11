@@ -616,6 +616,8 @@ namespace OpenSeas
             {
                 try { Frank(map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish: " + e, 81224539); }
+                try { Cancel(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish cancelling stamps: " + e, 81224561); }
             }
             try { DeadLetters(map, mem, master, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dead-letter office: " + e, 81224541); }
@@ -784,6 +786,51 @@ namespace OpenSeas
                     Messages.Message("A franking paddlefish has nosed up to the drowned mailbag" + (holder != null ? " " + holder.LabelShort + " is carrying" : "") + " and brought its paddle down on it, thump: a round dark mark across the buckle. Franked. The postage is paid, after all this time.", holder != null ? new LookTargets(holder) : new LookTargets(bags[i].PositionHeld, map), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
+            }
+        }
+
+        // CANCELLED STAMPS (round 1363): the franking paddlefish franks anything with postage on it, including the stamps in
+        // a diver's pocket. By day, now and then (CancelOdds a look), one near a diver (within FrankReach) carrying clean
+        // stamps brings its paddle down on one: a round dark mark across it, cancelled (CompPitStamp.cancelled). A cancelled
+        // stamp is worth half (it still goes in the album). A nuisance: keep stamps away from the paddlefish.
+        public const float CancelOdds = 0.25f;
+
+        static void Cancel(Map map, PitMapMemory mem)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StampDef);
+            if (def == null) return;
+            var crabs = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == "Fish_Pit_FrankingCrab") crabs.Add(f);
+            }
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.inventory == null) continue;
+                FishPawn by = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, FrankReach)) { by = crabs[i]; break; }
+                if (by == null || !Rand.Chance(CancelOdds)) continue;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                Thing clean = null;
+                for (int i = 0; i < inv.Count; i++)
+                {
+                    CompPitStamp c = inv[i].def == def ? inv[i].TryGetComp<CompPitStamp>() : null;
+                    if (c != null && !c.cancelled) { clean = inv[i]; break; }
+                }
+                if (clean == null) continue;
+                Thing one = clean.SplitOff(1);
+                CompPitStamp oc = one.TryGetComp<CompPitStamp>();
+                if (oc != null) oc.cancelled = true;
+                if (!inv.TryAdd(one)) GenPlace.TryPlaceThing(one, p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(by.DrawPos, map, "*thump*", 3f);
+                if (!mem.toldCancelled)
+                {
+                    mem.toldCancelled = true;
+                    Messages.Message("A franking paddlefish has nosed into " + p.LabelShort + "'s pocket and brought its paddle down, thump, on one of the stamps in it: cancelled, a round dark mark right across the picture. A used stamp is worth half. The paddlefish frank anything with postage on it; keep the stamps away from them.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                }
+                return;
             }
         }
 
@@ -1013,11 +1060,26 @@ namespace OpenSeas
     public class CompPitStamp : ThingComp
     {
         public int design = -1;
+        public bool cancelled;       // franked by a paddlefish: worth half (round 1363)
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref design, "osStampDesign", -1);
+            Scribe_Values.Look(ref cancelled, "osStampCancelled", false);
+        }
+
+        public override float GetStatFactor(StatDef stat)
+        {
+            return cancelled && stat == StatDefOf.MarketValue ? 0.5f : 1f;
+        }
+
+        // a stamp split off a stack keeps its design (and its mark): without this a split stamp had none (round 1363)
+        public override void PostSplitOff(Thing piece)
+        {
+            base.PostSplitOff(piece);
+            CompPitStamp c = piece.TryGetComp<CompPitStamp>();
+            if (c != null && c != this) { c.design = design; c.cancelled = cancelled; }
         }
 
         public string Name { get { return design >= 0 && design < PitPost.Stamps.Length ? PitPost.Stamps[design] : null; } }
@@ -1025,14 +1087,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompPitStamp o = other.TryGetComp<CompPitStamp>();
-            return o != null && o.design == design && base.AllowStackWith(other);
+            return o != null && o.design == design && o.cancelled == cancelled && base.AllowStackWith(other);
         }
 
         public override string TransformLabel(string label)
         {
             if (Name == null) return label;
             int comma = Name.IndexOf(',');
-            return label + ": " + (comma > 0 ? Name.Substring(0, comma) : Name);
+            return label + ": " + (comma > 0 ? Name.Substring(0, comma) : Name) + (cancelled ? " (cancelled)" : "");
         }
 
         public override string CompInspectStringExtra()
