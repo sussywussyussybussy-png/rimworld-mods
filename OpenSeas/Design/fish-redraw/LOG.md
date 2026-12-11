@@ -1341,3 +1341,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - Building_PitMenagerieBoard.GetInspectString shows the ledger's line once read.
 - Art: CesspitArt.py keeperledger (looked at it). ErrorOnce 81237089; next free 81237090.
 - Files: Source/PitMenagerie.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitKeeperLedger.png, Design/Cesspit.md.
+
+## 2026-12-11, round 297: old jumbo's favourite (phase 2)
+- Patting old jumbo on 3 separate dives (PitLog.jumboPatIds/jumboPatDives) makes that diver his favourite (PitLog.jumboFriend), with a letter.
+- PitMenagerie.Plod: while he and the favourite are on the layer (and he is not stunned), he walks after them.
+- ErrorOnce 81237090-91; next free 81237092.
+- Files: Source/PitMenagerie.cs, Source/PitLog.cs, Design/Cesspit.md.

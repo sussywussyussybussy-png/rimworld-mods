@@ -693,7 +693,7 @@ What it means for the build:
 - ~~Boards as currency with the drowned company (the theatre): they buy them for scenery.~~ Done in round 1398.
 - ~~Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.~~ Done in round 1393.
 - Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
-- Patting him on three separate dives makes him follow that diver about the layer.
+- ~~Patting him on three separate dives makes him follow that diver about the layer.~~ Done in round 1410.
 - The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).
 - ~~The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.~~ Done in round 1374.
 - ~~A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.~~ Done in round 1373.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1410 (11 Dec), old jumbo's favourite
+
+Each dive a diver pats old jumbo now counts (PitLog.jumboPatIds/jumboPatDives). On the third dive they are his favourite for good (PitLog.jumboFriend), with a letter. From then, whenever the rare visitor comes back and they are on the menagerie layer, PitMenagerie.Plod has him heave himself up and walk after them, re-aimed each look, with a "*plod, plod*" mote now and then. He does not follow while stunned (gone home to his cage).
+
+Files: Source/PitMenagerie.cs, Source/PitLog.cs.
 
 ### Round 1409 (11 Dec), the keeper's ledger
 

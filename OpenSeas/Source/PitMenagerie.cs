@@ -44,6 +44,10 @@
 //    together, ParadeSize of them, harmless, past the empty wagons (spawned at the last cage), with a drum somewhere;
 //    everyone in the colony gets "the last parade" (+5, three days), a letter, and the menagerie's drum is left behind
 //    (OS_PitParadeDrum): once a day a colonist beats it, and everyone awake within Earshot cheers up (DrumJoy).
+//  - OLD JUMBO'S FAVOURITE (round 1410, Favourite, Plod). A diver who pats old jumbo on PatDives separate dives
+//    (PitLog.jumboPatDives) is his favourite for good (PitLog.jumboFriend), with a letter: from then, whenever he comes
+//    back and they are on the layer, he heaves himself up and plods after them wherever they go (a Goto beside them,
+//    re-aimed each look), unless he has gone home to his cage.
 //  - THE KEEPER'S LEDGER (round 1409, Ledger, Truth). The keys' cage has the keeper's ledger on the same nail
 //    (OS_PitKeeperLedger). Read at home (CompUseEffect_PitKeeperLedger) it is the menagerie's real stock list, cage by
 //    cage, in a neat brown hand: "read the keeper's ledger" (+2), and from then (PitLog.ledgerRead) every painted
@@ -294,7 +298,44 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Jumbo");
                 MoteMaker.ThrowText(jumbo.DrawPos, map, "*leans*", 3f);
                 Messages.Message(p.LabelShort + " has patted old jumbo on his great grey neck, in the drowned menagerie, and he has leaned on " + p.LabelShort + ", very gently, the whole warm weight of him, and shut his eyes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                try { Favourite(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo's favourite: " + e, 81237090); }
             }
+            try { Plod(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo plodding after his favourite: " + e, 81237091); }
+        }
+
+        public const int PatDives = 3;
+        public const float PlodReach = 3f;
+
+        static void Favourite(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.jumboFriend >= 0) return;
+            int i = log.jumboPatIds.IndexOf(p.thingIDNumber);
+            if (i < 0) { log.jumboPatIds.Add(p.thingIDNumber); log.jumboPatDives.Add(0); i = log.jumboPatIds.Count - 1; }
+            log.jumboPatDives[i]++;
+            if (log.jumboPatDives[i] < PatDives) return;
+            log.jumboFriend = p.thingIDNumber;
+            Find.LetterStack.ReceiveLetter("Old jumbo's favourite",
+                "Old jumbo has come back to the drowned menagerie three times now that " + p.LabelShort + " has been there, and three times " + p.LabelShort + " has patted him.\n\nThis time, when they went to go, he heaved himself up off the straw with a groan like a wagon, and came after them. Slowly, but he came.\n\nWhenever he is down there again, and so are they, he will plod after " + p.LabelShort + " wherever they go, the way he must once have followed his keeper round the ring.",
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        static void Plod(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (jumbo == null || log == null || log.jumboFriend < 0 || jumbo.jobs == null) return;
+            if (jumbo.stances != null && jumbo.stances.stunner != null && jumbo.stances.stunner.Stunned) return;   // gone home to his cage, or asleep
+            Pawn friend = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.thingIDNumber == log.jumboFriend && !p.Dead) { friend = p; break; }
+            if (friend == null || jumbo.Position.InHorDistOf(friend.Position, PlodReach)) return;
+            IntVec3 to = CellFinder.RandomClosewalkCellNear(friend.Position, map, 2);
+            if (!to.IsValid || !jumbo.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            jumbo.jobs.StartJob(job, JobCondition.InterruptForced);
+            if (Rand.Chance(0.1f)) MoteMaker.ThrowText(jumbo.DrawPos, map, "*plod, plod*", 2.5f);
         }
 
         public const string EscDef = "Fish_Pit_Escapologist", EelDef = "Fish_Pit_BarsEel";

@@ -192,6 +192,7 @@ namespace OpenSeas
         public bool galaWon;                                                        // ... and the diving gala won
         public bool keeperRelieved;                                                 // the drowned lighthouse's keeper has handed over the light (round 739)
         public bool stationCat;                                                     // the drowned train's cat has got off and come home (PitStation, round 728)
+        public List<int> jumboPatIds = new List<int>(), jumboPatDives = new List<int>(); public int jumboFriend = -1;   // round 1410: dives each diver has patted old jumbo; whom he follows
         public bool ledgerRead;                                                     // round 1409: the keeper's ledger has been read: the boards at home say whether they lied
         public bool paradeDone;                                                     // the drowned menagerie's last parade has gone round (PitMenagerie, round 719)                                                       // ... and the big wheel has stopped for them                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int understudyApplause, understudyCame;                              // round 1354: dives the understudy was applauded in; 1 once it came up to the beach
@@ -303,6 +304,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref fairRounds, "osPitLogFairRounds", 0);
             Scribe_Values.Look(ref paradeDone, "osPitLogParadeDone", false);
             Scribe_Values.Look(ref ledgerRead, "osPitLogLedgerRead", false);
+            Scribe_Collections.Look(ref jumboPatIds, "osPitLogJumboPatIds", LookMode.Value);
+            Scribe_Collections.Look(ref jumboPatDives, "osPitLogJumboPatDives", LookMode.Value);
+            if (jumboPatIds == null || jumboPatDives == null || jumboPatIds.Count != jumboPatDives.Count) { jumboPatIds = new List<int>(); jumboPatDives = new List<int>(); }
+            Scribe_Values.Look(ref jumboFriend, "osPitLogJumboFriend", -1);
             Scribe_Values.Look(ref stationCat, "osPitLogStationCat", false);
             Scribe_Values.Look(ref stairSteps, "osPitLogStairSteps", 0);
             Scribe_Values.Look(ref keeperRelieved, "osPitLogKeeperRelieved", false);
