@@ -690,7 +690,7 @@ What it means for the build:
 - ~~Peanut crabs at the sushi bar as bar snacks, salted.~~ Already done in round 717.
 - ~~Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.~~ Done in round 1372 (the review, not extra diners).
 - ~~THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.~~ Done in round 718.
-- Boards as currency with the drowned company (the theatre): they buy them for scenery.
+- ~~Boards as currency with the drowned company (the theatre): they buy them for scenery.~~ Done in round 1398.
 - ~~Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.~~ Done in round 1393.
 - Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
 - Patting him on three separate dives makes him follow that diver about the layer.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1398 (11 Dec), scenery
+
+The drowned company is always short of scenery. A diver in the drowned theatre's house carrying one of the drowned menagerie's painted boards (packed up, in their inventory) is spotted by the prompt mockingbird, who wants it for the third act of something: the company buys it for 90 silver out of the seats' pockets, or 180 for THE SEA SERPENT or THE MERMAID (GENUINE), which they have always wanted (*for the third act!*, a message). Once a dive.
+
+Files: Source/PitStage.cs, Source/PitMapMemory.cs.
 
 ### Round 1397 (11 Dec), postage in tickets
 

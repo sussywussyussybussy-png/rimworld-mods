@@ -91,6 +91,8 @@ namespace OpenSeas
             bool night = PitBiomes.NightNow();
             try { if (!night) Interval(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval: " + e, 81224049); }
+            try { Scenery(map, mem, stages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] scenery for the company: " + e, 81237079); }
             try { if (!night) Tray(map, mem, stages); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] dishes from a tray at the interval: " + e, 81224555); }
             try { if (!night) Bell(map, mem, stages); }
@@ -777,6 +779,43 @@ namespace OpenSeas
         // it is worth, in old wet coins from the seats' pockets. "sold dishes at the interval" (+2). Once a dive.
         public const int TrayMax = 3;
         public const float TrayMarkup = 2f;
+
+        // SCENERY (round 1398). The drowned company is always short of scenery. A diver in the house carrying one of the
+        // drowned menagerie's painted boards (minified, in their pack) is found by the prompt mockingbird, who wants it
+        // very badly for the third act of something, and the company pays for it out of the seats' pockets
+        // (SceneryPrice silver, more for THE SEA SERPENT or THE MERMAID (GENUINE), which they have always wanted). Once a dive.
+        public const int SceneryPrice = 90;
+
+        static void Scenery(Map map, PitMapMemory mem, List<Thing> stages)
+        {
+            if (mem.sceneryBought) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null) continue;
+                bool inHouse = false;
+                for (int i = 0; i < stages.Count && !inHouse; i++) inHouse = stages[i].Position.InHorDistOf(p.Position, House);
+                if (!inHouse) continue;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                for (int i = 0; i < inv.Count; i++)
+                {
+                    MinifiedThing mt = inv[i] as MinifiedThing;
+                    Building_PitMenagerieBoard b = mt == null ? null : mt.InnerThing as Building_PitMenagerieBoard;
+                    if (b == null) continue;
+                    string words = b.words ?? "a painted board";
+                    int price = SceneryPrice * (words == "THE SEA SERPENT" || words == "THE MERMAID (GENUINE)" ? 2 : 1);
+                    mem.sceneryBought = true;
+                    Thing sold = mt.stackCount > 1 ? mt.SplitOff(1) : mt;
+                    if (sold == mt) inv.Remove(mt);
+                    sold.Destroy(DestroyMode.Vanish);
+                    Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    silver.stackCount = price;
+                    if (!inv.TryAdd(silver)) GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
+                    MoteMaker.ThrowText(p.DrawPos, map, "*for the third act!*", 3.5f);
+                    Messages.Message("The prompt mockingbird has spotted the menagerie board in " + p.LabelShort + "'s pack (" + words + ") and come hopping out of the prompt box, beside itself: the drowned company needs it, for the third act of something. They have bought it off " + p.LabelShort + " for " + price + " old wet coins out of the seats' pockets and carried it off into the wings.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+            }
+        }
 
         static void Tray(Map map, PitMapMemory mem, List<Thing> stages)
         {

@@ -1278,3 +1278,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 284: postage in tickets (phase 2)
 - PitBottles throw: with no clean stamp, an OS_PitFairTicket in the writer's inventory is used (PitBottles.ticketed, saved): reply in 10000-20000 ticks, a punched-ticket line in the reply letter. ErrorOnce 81237078.
 - Files: Source/PitBottles.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 285: scenery (phase 2)
+- PitStage.Scenery: a diver within House of the stage with a minified Building_PitMenagerieBoard in inventory sells it for 90 silver (x2 for THE SEA SERPENT / THE MERMAID (GENUINE)), once a dive (mem.sceneryBought saved). ErrorOnce 81237079.
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
