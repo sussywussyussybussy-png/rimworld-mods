@@ -635,3 +635,8 @@
 - Man o' war butchering drops OS_PitFloat; stove recipe renders 10 lanternfish into 5 OS_PitLanternOil; OS_PitFloatLamp (float + steel) burns the oil for a blue-purple glow (refuelable).
 - Art drawn (floatlamp; float redrawn twice). XML parsed, compiled clean.
 - Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFloat.png, PitLanternOil.png, PitFloatLamp.png, Design/Cesspit.md
+
+## 2026-12-11, round 130: the pearled pearlfish (phase 2)
+- PitClams: 1 in 50 opened clams (that do not snap) gives OS_PitPearledPearlfish (650 silver, beauty 20) with a letter.
+- Art drawn (pearledfish). XML parsed, compiled clean.
+- Files: Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPearledPearlfish.png, Design/Cesspit.md

@@ -2,7 +2,8 @@
 // them hold pearls the size of a fist." Each giant clam (OS_PitFeature_Clam, CompPitClam) has an "Open the clam" gizmo
 // while it has not been opened: the nearest colonist on the layer who can reach it goes and works it open with a knife
 // (OS_PitOpenClam, about five seconds). Three in ten hold a sea pearl (sometimes two); one in twelve snaps shut on the
-// diver's hand first; the rest hold only the clam. Each clam is opened once. ErrorOnce 81224419. Not tested in the
+// diver's hand first; the rest hold only the clam. Each clam is opened once. One in fifty of those that do not snap
+// holds a pearled pearlfish instead (round 1244, OS_PitPearledPearlfish, a letter). ErrorOnce 81224419. Not tested in the
 // game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,8 @@ namespace OpenSeas
     public class CompPitClam : ThingComp
     {
         public const string JobName = "OS_PitOpenClam", Pearl = "OS_SeaPearl";
+        public const string Pearled = "OS_PitPearledPearlfish";
+        public const float PearledChance = 1f / 50f;
         public bool opened;
 
         public override void PostExposeData() { Scribe_Values.Look(ref opened, "opened", false); }
@@ -74,6 +77,20 @@ namespace OpenSeas
                 Messages.Message("The giant clam snapped shut on " + by.LabelShort + "'s hand before it would give. When it opened again there was nothing in it.",
                     new LookTargets(by), MessageTypeDefOf.NegativeEvent, false);
                 return;
+            }
+            if (Rand.Chance(PearledChance))
+            {
+                // THE PEARLED PEARLFISH (round 1244): a pearlfish that died in the clam, and the clam coated it over
+                ThingDef pf = DefDatabase<ThingDef>.GetNamedSilentFail(Pearled);
+                if (pf != null)
+                {
+                    Thing t = ThingMaker.MakeThing(pf);
+                    GenPlace.TryPlaceThing(t, by.Position, map, ThingPlaceMode.Near);
+                    MoteMaker.ThrowText(parent.DrawPos, map, "...!", new Color(0.97f, 0.95f, 0.9f), 3.5f);
+                    Find.LetterStack.ReceiveLetter("A pearled pearlfish", by.LabelShort + " has worked a giant clam open and found, curled in the meat where a pearl should be, a whole pearlfish: one that went in and never came out, and that the clam coated over, layer on layer, until it was pearl from end to end.",
+                        LetterDefOf.PositiveEvent, new LookTargets(t));
+                    return;
+                }
             }
             if (r < 0.38f)
             {

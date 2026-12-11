@@ -372,7 +372,7 @@ What it means for the build:
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
 - Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
-- A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
+- ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1244 (11 Dec), the pearled pearlfish
+One giant clam in fifty that does not snap shut holds, instead of a pearl, a pearled pearlfish: a pearlfish that crept in to sleep and was coated over, nose to tail (OS_PitPearledPearlfish: 650 silver, beauty 20, a letter). From CompPitClam.Open.
+Files: Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (pearledfish), Textures/OpenSeas/Cesspit/PitPearledPearlfish.png.
 
 ### Round 1243 (11 Dec), the float lamp and lanternfish oil
 Butchering a man o' war gives its float, dried stiff (OS_PitFloat). Ten lanternfish render at a stove into five lanternfish oil (OS_PitRenderLanternOil, OS_PitLanternOil), which burns with a cold blue flame. The float lamp (OS_PitFloatLamp: a float and 15 steel, Furniture, beauty 8) hangs the float over an oil cup: refuelled with lanternfish oil (10 held, 1.5 a day), it glows blue-purple, radius 9; dry, it is dark. All defs, no code beyond the float's drop.

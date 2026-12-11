@@ -28407,4 +28407,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- the pearled pearlfish (round 1244, PitClams.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPearledPearlfish</defName>
+    <label>pearled pearlfish</label>
+    <description>A pearlfish that crept into a giant clam to sleep and never came out, coated over by the clam layer on layer until it is pearl from nose to tail, every fin and the little eye still there under the shine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPearledPearlfish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>650</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>20</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>
