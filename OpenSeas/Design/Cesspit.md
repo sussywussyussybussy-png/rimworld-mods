@@ -240,7 +240,7 @@ What it means for the build:
 - A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - A lost diver's gear, found on a deeper layer, from someone who never came up.
-- A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.
+- ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
 - The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
@@ -259,10 +259,10 @@ What it means for the build:
 - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
-- Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
+- ~~Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.~~ Done in round 537 (PitLandmarks' air pocket).
 - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
 - ~~The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).~~ Done in round 1118; the chamber in round 1119.
-- Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
+- ~~Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).~~ Dropped (round 1176 check): the bubble carp lives in the crystal shallows, where nobody needs air; its bubble got a use in round 1154 instead.
 - ~~Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.~~ Done in round 1117.
 - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters. (Round 1173: the vents' breath scalds divers on the crust instead, since the game keeps one temperature per room.)
 - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
@@ -279,12 +279,12 @@ What it means for the build:
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
 - Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
-- Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.
+- ~~Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.~~ Done in spirit by redesign 56 (the inkwing's Ink way: a cloud in the attacker's face, and it is gone).
 - ~~Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).~~ Done in round 1128 (an extra twinfish, not a dish).
 - ~~The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.~~ Done in round 1127.
 - ~~Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.~~ Done in round 1126.
 - ~~A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).~~ Done in round 1130.
-- Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
+- ~~Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.~~ Done: OS_PitPlant_DeepLantern has had a teal CompGlower (radius 4).
 - ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
 - ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
@@ -294,7 +294,7 @@ What it means for the build:
 - The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
 - A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
-- A bestiary page listing each biome seen, its season and the creatures met by day and by night.
+- ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
 - Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
 - ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1176 (11 Dec), the backlog checked against the code
+- Before building more from the old idea lists, each open line was checked against the source; six were already done or no longer fit and are struck with a note saying where: the catch log and the bestiary page (the pit log), air pockets (PitLandmarks), the deep lantern's light (its glower), the inkwing's ink (its Ink way), and the bubble carp's breath (dropped: it lives where nobody needs air)
+- No code changed; the art check of every OpenSeas texture path in the defs found nothing missing (the "missing" ones live in Source/staged/files/Textures and are placed by install.ps1)
 
 ### Round 1175 (11 Dec), sea fire in the shallows
 - The surface's own small life: two nights in three the crystal water is full of the tiny things that light up when stirred. A colonist moving through it at night leaves blue light round their feet, and the first time each night has "the sea lit up under my feet" (+2 for a day); the first of a night gets a message

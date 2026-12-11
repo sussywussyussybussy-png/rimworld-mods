@@ -337,3 +337,8 @@
 - On the cesspit surface, two nights in three, colonists moving through crystal water throw a blue glow at their feet; first time a night each gets OS_PitThought_SeaFire (+2); message once a night
 - Also struck the stale "throwing a wish" idea in Design/Cesspit.md (already done in round 619)
 - Files: Source/PitSeaFire.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224425), Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md
+
+## 2026-12-11, round 62: the backlog checked against the code (phase 2, polish)
+- Checked every OpenSeas texPath / worn / icon path in the shipped defs: none missing (16 apparent misses are in Source/staged/files/Textures, placed on install)
+- Checked the open idea lines in Design/Cesspit.md against the source and struck six that were done or no longer fit (catch log, bestiary page, air pockets, deep lantern light, inkwing ink, bubble carp breath), each with a note
+- Files: Design/Cesspit.md
