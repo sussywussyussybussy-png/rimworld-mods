@@ -1270,3 +1270,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 282: the view from the top (phase 2)
 - PitFair.BigWheel clears the layer's fog; PitFair.WheelView (from Tick, after PitLog.fairDone) finds the RareNow creature, flood-unfogs at it and messages its location, once a dive (mem.wheelShown saved). ErrorOnce 81237077.
 - Files: Source/PitFair.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 283: the whole fair again (phase 2)
+- PitFair.Ticket: after PitLog.fairDone, goes go into PitLog.fairAgain (saved); all Goes -> clear, fairRounds++ (saved), PitFair.Again places another minified OS_PitCarouselHorse with a letter (the 4th total mentions a carousel of its own).
+- Files: Source/PitFair.cs, Source/PitLog.cs, Design/Cesspit.md.

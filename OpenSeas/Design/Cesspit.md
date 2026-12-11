@@ -681,7 +681,7 @@ What it means for the build:
 - Tickets as a currency with the drowned company's actors (theatre stratum) or the post office: postage paid in fair tickets.
 - ~~A ticket with a lucky number: one in fifty is golden and wins the top prize at once.~~ Done in round 1362.
 - ~~The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.~~ Done in round 1395.
-- A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
+- ~~A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.~~ Done in round 1396.
 - ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
 - ~~The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).~~ Done in round 715.
 - ~~The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.~~ Opening done in round 714; the joke in round 1394.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1396 (11 Dec), the whole fair again
+
+After the big wheel, the colony's goes at the drowned fairground start counting again: every time its divers have had a go at all five things once more, another carousel horse comes down off its pole for whoever finished (a different colour each time: dapple grey, black and scarlet, white and sky blue...), with a letter. With the big wheel's, the fourth makes a whole carousel's worth, and the letter says the colony could have a carousel of its own round a steam organ.
+
+Files: Source/PitFair.cs, Source/PitLog.cs.
 
 ### Round 1395 (11 Dec), the view from the top
 

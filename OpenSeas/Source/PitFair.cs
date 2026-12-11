@@ -393,11 +393,37 @@ namespace OpenSeas
             try
             {
                 PitLog log = PitLog.Get;
+                if (log != null && log.fairDone)
+                {
+                    if (log.fairAgain.Contains(go)) return;
+                    log.fairAgain.Add(go);
+                    if (log.fairAgain.Count >= Goes.Length) { log.fairAgain.Clear(); log.fairRounds++; Again(p, log.fairRounds); }
+                    return;
+                }
                 if (log == null || log.fairGone.Contains(go)) return;
                 log.fairGone.Add(go);
                 if (log.fairGone.Count >= Goes.Length && !log.fairDone) { log.fairDone = true; BigWheel(p); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the big wheel: " + e, 81224098); }
+        }
+
+        // THE WHOLE FAIR AGAIN (round 1396). After the big wheel, every time the colony has had a go at everything once more
+        // (PitLog.fairAgain, then fairRounds), another carousel horse comes down off its pole for whoever finished it, a
+        // different colour each time; with the big wheel's, the fourth is a whole carousel's worth, and the letter says so.
+        public const int CarouselOfOwn = 4;
+        static readonly string[] HorseColours = { "dapple grey and silver", "black and scarlet", "white and sky blue", "chestnut and gold", "palomino and green" };
+
+        static void Again(Pawn p, int rounds)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HomeHorseDef);
+            if (def == null || p.MapHeld == null) return;
+            Thing horse = ThingMaker.MakeThing(def);
+            Thing put = def.Minifiable ? MinifyUtility.MakeMinified(horse) : horse;
+            if (!GenPlace.TryPlaceThing(put, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near)) return;
+            int horses = rounds + 1;
+            string colour = HorseColours[(rounds - 1) % HorseColours.Length];
+            MoteMaker.ThrowText(p.DrawPos, p.MapHeld, "*another horse!*", 4f);
+            Find.LetterStack.ReceiveLetter("The whole fair, again", "The colony's divers have had a go at everything in the drowned fairground all over again, and as " + p.LabelShort + " finished, another carousel horse came down off its pole, " + colour + " this time, and stood waiting for them." + (horses == CarouselOfOwn ? "\n\nThat is four, with the one the big wheel gave: a whole carousel's worth of horses. The colony could have a carousel of its own, if somebody put them in a ring round a steam organ." : horses > CarouselOfOwn ? "\n\nThe colony's carousel has " + horses + " horses now." : ""), LetterDefOf.PositiveEvent, new LookTargets(put));
         }
 
         // A GOLDEN TICKET (round 1362): one ticket in GoldenOdds comes out of the machine gold, with a lucky number on it,

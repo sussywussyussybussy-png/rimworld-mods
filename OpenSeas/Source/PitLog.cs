@@ -70,6 +70,7 @@ namespace OpenSeas
         public int sortedLetters;
         public List<string> fairGone = new List<string>();                          // the drowned fairground's goes the colony has had (PitFair, round 709)
         public bool fairDone;
+        public List<string> fairAgain = new List<string>(); public int fairRounds;     // round 1396: the whole fair done again, and again
         public List<string> stationsSeen = new List<string>();                      // the drowned line's stations spotted, ever (PitStation, round 729)
         public bool lineDone;
         public List<string> keeperLog = new List<string>();                         // the drowned lighthouse keeper's log, an entry a dive (PitLighthouse, round 731)
@@ -282,6 +283,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref fairGone, "osPitLogFairGone", LookMode.Value);
             if (fairGone == null) fairGone = new List<string>();
             Scribe_Values.Look(ref fairDone, "osPitLogFairDone", false);
+            Scribe_Collections.Look(ref fairAgain, "osPitLogFairAgain", LookMode.Value);
+            if (fairAgain == null) fairAgain = new List<string>();
+            Scribe_Values.Look(ref fairRounds, "osPitLogFairRounds", 0);
             Scribe_Values.Look(ref paradeDone, "osPitLogParadeDone", false);
             Scribe_Values.Look(ref stationCat, "osPitLogStationCat", false);
             Scribe_Values.Look(ref stairSteps, "osPitLogStairSteps", 0);
