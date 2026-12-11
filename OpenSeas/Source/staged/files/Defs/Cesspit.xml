@@ -29625,4 +29625,69 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- THE GHOST LIGHT (round 1315, PitKeepsakes; CompPitNightGlower in PitStage.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGhostBulb</defName>
+    <label>ghost-light bulb</label>
+    <description>A bare old bulb that the ghost-light fennec carried about the drowned theatre at night, by its brass base, very carefully. There is nothing for it to be plugged into, and it is still faintly alight.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGhostBulb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGhostLight</defName>
+    <label>ghost light</label>
+    <description>A ghost-light bulb in a wire cage on a tall black pole, the way a theatre leaves one burning on the empty stage all night: so nobody falls into the pit, and so the ghosts can see to perform. It comes on by itself at dusk and goes out at dawn.</description>
+    <thingClass>Building</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGhostLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitGhostBulb>1</OS_PitGhostBulb>
+      <Steel>15</Steel>
+    </costList>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitNightGlower">
+        <glowRadius>8</glowRadius>
+        <glowColor>(250,244,222,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

@@ -944,3 +944,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 201: the steam eel in the spring (phase 2)
 - Once a night (chance per rare tick, 21h-4h), a steam eel surfaces in the beach hot spring: smoke, splash, "*hsssss*"; colonists awake within 10 cells in sight +3; first-time message. 15 stale theatre / clockworks / observatory ideas struck.
 - Files: Source/PitBath.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1314. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 202: the ghost light (phase 2)
+- Butchered ghost-light fennec gives a ghost-light bulb; bulb + 15 steel builds a ghost light that glows (radius 8, no power) only at night (CompPitNightGlower). Art for both.
+- Files: Source/PitStage.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGhostBulb.png, PitGhostLight.png; Design/Cesspit.md round 1315. Compiles clean. Not tested in the game.

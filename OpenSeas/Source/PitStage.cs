@@ -598,4 +598,40 @@ namespace OpenSeas
     }
 
     public class CompProperties_PitProgramme : CompProperties { public CompProperties_PitProgramme() { compClass = typeof(CompPitProgramme); } }
+
+    // THE GHOST LIGHT (round 1315): the ghost-light fennec, butchered, gives up the bare bulb it carried about the
+    // drowned theatre at night (OS_PitGhostBulb). On a pole at home (OS_PitGhostLight) it is a theatre's ghost light:
+    // it needs no power, and like the one on the drowned stage it burns only at night, from dusk to dawn.
+    public class CompProperties_PitNightGlower : CompProperties_Glower
+    {
+        public CompProperties_PitNightGlower() { compClass = typeof(CompPitNightGlower); }
+    }
+
+    public class CompPitNightGlower : CompGlower
+    {
+        bool wasNight;
+
+        static bool Night(Map map)
+        {
+            if (map == null) return false;
+            int h = GenLocalDate.HourOfDay(map);
+            return h >= 19 || h < 5;
+        }
+
+        protected override bool ShouldBeLitNow
+        {
+            get { return parent.Spawned && Night(parent.Map); }
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            if (!parent.Spawned) return;
+            bool n = Night(parent.Map);
+            if (n == wasNight) return;
+            wasNight = n;
+            try { UpdateLit(parent.Map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghost light: " + e, 81224526); }
+        }
+    }
 }

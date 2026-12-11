@@ -566,7 +566,7 @@ What it means for the build:
 - After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
 - A colonist joining the drowned company and going down for good.
 - ~~A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.~~ Done in round 658.
-- Ghost-light jelly shells as a lamp that only glows at night.
+- ~~Ghost-light jelly shells as a lamp that only glows at night.~~ Done in round 1315.
 - ~~A dead colonist's ghost staying with the drowned company, and coming up for the gala.~~ Done in round 659.
 - The understudy recognising a ghost and stepping aside for them.
 - ~~Winding the clock backwards: the layer goes back an hour (wounds reopen? fish un-caught?).~~ Done in round 667.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1315 (11 Dec), the ghost light
+The ghost-light fennec of the drowned theatre, butchered, gives up the bare bulb it carried about the stage at night (new item OS_PitGhostBulb, PitKeepsakes). With 15 steel it makes a ghost light (new building OS_PitGhostLight, Furniture, minifiable, Beauty 6): the bulb in a wire cage on a tall black pole, as a theatre leaves one burning on the empty stage. It needs no power and it burns only at night, from seven in the evening to five in the morning, a pale warm white, radius 8 (new CompPitNightGlower, a CompGlower lit only at night, PitStage.cs). Art for both.
+Files: Source/PitStage.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (ghostbulb, ghostlight), Textures/OpenSeas/Cesspit/PitGhostBulb.png, PitGhostLight.png.
 
 ### Round 1314 (11 Dec), the steam eel in the spring
 The beach hot spring (round 647) gets a night visitor: late (nine at night to four in the morning), about one night in most, a steam eel comes all the way up the pipe from the drowned bathhouse and puts its head out of the spring in a cloud of its own breath (smoke, a splash, "*hsssss*"), looks round, and goes back down (Building_PitHotSpring.SteamEel, a chance each rare tick, once a night, saved). Every colonist awake within ten steps who can see it is glad of the visit (+3 for a day, "the steam eel came up"); the first time, a message (PitLog.steamEel). Also struck 15 stale ideas of the drowned theatre, the clockworks and the observatory, built in rounds 651 to 677.
