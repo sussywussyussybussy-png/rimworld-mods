@@ -646,7 +646,7 @@ What it means for the build:
 - ~~The misprinted Shark's Shadow sells for ten times the others to the right trader.~~ Done in round 1364 (to any trader).
 - ~~A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.~~ Done in round 1368 (the bottle notes).
 - ~~Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.~~ Done in round 1363.
-- A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
+- ~~A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.~~ Done in round 1401.
 - ~~A philatelist visitor who comes to see the framed album and offers a fortune for it.~~ Done in round 1367.
 - ~~The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.~~ Done in round 1366.
 - ~~Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.~~ Done in round 701.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1401 (11 Dec), the album of misprints
+
+A stampfish dressed at night now and then (one stamp in five) gives a misprint of one of the ten ordinary designs: printed upside down or in the wrong colours, labelled "(misprint)", worth four times the plain one. Misprints go into a second album of their own (stuck in the same way, counted on their inspect pane); all ten, and the colony has the album of misprints, framed like the first (a letter, and the album-full mood for everyone there). A misprint is never licked onto a bottle note for postage.
+
+Files: Source/PitPost.cs, Source/PitLog.cs, Source/PitBottles.cs.
 
 ### Round 1400 (11 Dec), fans forget other games
 

@@ -334,7 +334,7 @@ namespace OpenSeas
                     foreach (Thing t in usedBy.inventory.innerContainer)
                     {
                         CompPitStamp c = t.def == sd ? t.TryGetComp<CompPitStamp>() : null;
-                        if (c == null || c.cancelled) continue;
+                        if (c == null || c.cancelled || c.misprint) continue;      // never a misprint (round 1401)
                         t.SplitOff(1).Destroy(DestroyMode.Vanish);
                         pb.stamped = true;
                         pb.replyAt = Find.TickManager.TicksGame + Rand.Range(10000, 20000);

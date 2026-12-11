@@ -728,6 +728,26 @@ namespace OpenSeas
         public const string FrameDef = "OS_PitStampFrame";
         public const float FrameStars = 0.15f;
 
+        public const int MisprintDesigns = 10;
+        public const float MisprintOdds = 0.2f;
+
+        // THE SECOND ALBUM (round 1401): all ten ordinary designs as misprints, and the colony has a second album, framed
+        // like the first (OS_PitStampFrame), the rarer of the two; everyone is delighted (the album-full thought again).
+        public static void MisprintsFull(Pawn by)
+        {
+            Map map = by.MapHeld;
+            if (map == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_AlbumFull");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FrameDef);
+            if (def != null)
+            {
+                Thing frame = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(frame) : frame;
+                GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("The album of misprints", by.LabelShort + " has stuck the last misprint into the colony's second album: all ten of the drowned post office's designs, every one wrong, upside down, back to front, the queen in green, the sea in red. A collector would give anything for one of them. The colony has all ten.\n\nLike the first, it has come out of its covers and gone behind glass.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
         public static void Full(Pawn by)
         {
             Map map = by.MapHeld;
@@ -750,6 +770,9 @@ namespace OpenSeas
             Thing t = ThingMaker.MakeThing(def);
             CompPitStamp c = t.TryGetComp<CompPitStamp>();
             if (c != null) c.design = Rand.Chance(0.05f) ? Stamps.Length - 1 : Rand.Range(0, Stamps.Length - 1);   // the Last Letter is rare
+            // MISPRINTS (round 1401): a stampfish dressed at night now and then gives a misprint, printed upside down or in
+            // the wrong colour, of one of the ten ordinary designs: for the second album.
+            if (c != null && c.design < MisprintDesigns && PitBiomes.NightNow() && Rand.Chance(MisprintOdds)) c.misprint = true;
             made.Add(t);
         }
 
@@ -1185,12 +1208,14 @@ namespace OpenSeas
     {
         public int design = -1;
         public bool cancelled;       // franked by a paddlefish: worth half (round 1363)
+        public bool misprint;        // printed wrong: for the second album, worth four times (round 1401)
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref design, "osStampDesign", -1);
             Scribe_Values.Look(ref cancelled, "osStampCancelled", false);
+            Scribe_Values.Look(ref misprint, "osStampMisprint", false);
         }
 
         // WHAT A STAMP FETCHES (round 1364): each design is worth what a collector would pay for it, by its face value,
@@ -1201,6 +1226,7 @@ namespace OpenSeas
         {
             if (stat != StatDefOf.MarketValue) return 1f;
             float f = design >= 0 && design < Worth.Length ? Worth[design] : 1f;
+            if (misprint) f *= 4f;
             return cancelled ? f * 0.5f : f;
         }
 
@@ -1209,7 +1235,7 @@ namespace OpenSeas
         {
             base.PostSplitOff(piece);
             CompPitStamp c = piece.TryGetComp<CompPitStamp>();
-            if (c != null && c != this) { c.design = design; c.cancelled = cancelled; }
+            if (c != null && c != this) { c.design = design; c.cancelled = cancelled; c.misprint = misprint; }
         }
 
         public string Name { get { return design >= 0 && design < PitPost.Stamps.Length ? PitPost.Stamps[design] : null; } }
@@ -1217,20 +1243,25 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompPitStamp o = other.TryGetComp<CompPitStamp>();
-            return o != null && o.design == design && o.cancelled == cancelled && base.AllowStackWith(other);
+            return o != null && o.design == design && o.cancelled == cancelled && o.misprint == misprint && base.AllowStackWith(other);
         }
 
         public override string TransformLabel(string label)
         {
             if (Name == null) return label;
             int comma = Name.IndexOf(',');
-            return label + ": " + (comma > 0 ? Name.Substring(0, comma) : Name) + (cancelled ? " (cancelled)" : "");
+            return label + ": " + (comma > 0 ? Name.Substring(0, comma) : Name) + (misprint ? " (misprint)" : "") + (cancelled ? " (cancelled)" : "");
         }
 
         public override string CompInspectStringExtra()
         {
             if (Name == null) return null;
             PitLog log = PitLog.Get;
+            if (misprint)
+            {
+                bool hasM = log != null && log.misprints.Contains(design);
+                return "Design: " + Name + ", misprinted: upside down, or in the wrong colours. Collectors would give a great deal for it.\n" + (hasM ? "The album of misprints already has this one." : "The album of misprints hasn't got this one.") + (log != null ? " Misprints: " + log.misprints.Count + " of " + PitPost.MisprintDesigns + "." : "");
+            }
             bool has = log != null && log.stamps.Contains(design);
             return "Design: " + Name + "." + (design == 10 ? " A misprint: collectors would give a great deal for it." : design == 11 ? " Never issued: collectors would give a good deal for it." : "") + "\n" + (has ? "The colony's album already has this one." : "The colony's album hasn't got this one.") + (log != null ? " The album: " + log.stamps.Count + " of " + PitPost.Stamps.Length + "." : "");
         }
@@ -1243,6 +1274,7 @@ namespace OpenSeas
             CompPitStamp c = parent.TryGetComp<CompPitStamp>();
             PitLog log = PitLog.Get;
             if (c == null || c.Name == null || log == null) return "This stamp has been licked once too often.";
+            if (c.misprint) return log.misprints.Contains(c.design) ? "The album of misprints already has that one." : (AcceptanceReport)true;
             if (log.stamps.Contains(c.design)) return "The album already has " + c.Name + ".";
             return true;
         }
@@ -1254,7 +1286,17 @@ namespace OpenSeas
             {
                 CompPitStamp c = parent.TryGetComp<CompPitStamp>();
                 PitLog log = PitLog.Get;
-                if (c == null || log == null || log.stamps.Contains(c.design)) return;
+                if (c == null || log == null) return;
+                if (c.misprint)
+                {
+                    if (log.misprints.Contains(c.design)) return;
+                    log.misprints.Add(c.design);
+                    PitThoughts.Give(usedBy, "OS_PitThought_Stamp");
+                    Messages.Message(usedBy.LabelShort + " has stuck a misprinted drowned stamp, " + c.Name + ", printed all wrong, into the colony's second album, the album of misprints. That's " + log.misprints.Count + " of the " + PitPost.MisprintDesigns + ".", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                    if (log.misprints.Count >= PitPost.MisprintDesigns && !log.misprintsFull) { log.misprintsFull = true; PitPost.MisprintsFull(usedBy); }
+                    return;
+                }
+                if (log.stamps.Contains(c.design)) return;
                 log.stamps.Add(c.design);
                 PitThoughts.Give(usedBy, "OS_PitThought_Stamp");
                 Messages.Message(usedBy.LabelShort + " has licked the back of a drowned stamp, " + c.Name + ", and stuck it in the colony's album, in its own little square. That's " + log.stamps.Count + " of the " + PitPost.Stamps.Length + ".", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);

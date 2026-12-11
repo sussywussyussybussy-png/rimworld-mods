@@ -1290,3 +1290,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 287: fans forget other games (phase 2, bug fix)
 - PitStage.fans (static) could carry pawns from a previous game into a newly loaded one. Added fansGame + FansFor() (clears when Current.Game changes), called from Napkin and Fans. Audited other static Map/Pawn fields in Pit*/Cesspit*: they reset per map.
 - Files: Source/PitStage.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 288: the album of misprints (phase 2)
+- CompPitStamp.misprint (saved, split, stack, label, Worth x4, inspect); PitPost.Peel at night 20% for designs 0-9. CompUseEffect_PitStamp: misprints go to PitLog.misprints (saved); 10 -> PitPost.MisprintsFull (minified OS_PitStampFrame, letter, OS_PitThought_AlbumFull; PitLog.misprintsFull). PitBottles postage skips misprints.
+- Files: Source/PitPost.cs, Source/PitLog.cs, Source/PitBottles.cs, Design/Cesspit.md.
