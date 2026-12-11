@@ -268,7 +268,7 @@ What it means for the build:
 - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
 - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
-- A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.
+- ~~A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.~~ Done in round 1124.
 - A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.
 - Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
 - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
@@ -4504,6 +4504,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - Smoke fern (the vents, the lava gardens, the sulphur springs): a diver standing in a grown patch is scalded a little now and then (a 2-point burn, not more than once in half an hour each, "smoke fern!"), unless their gear cools them; a reason to path around it
 - Snow anemone (the reef, the ice grotto, the twilight shelf): a diver harvesting one with bare hands, no gloves and no pit suit, is stung once per plant: OS_PitNumbHand, manipulation -0.15 for an hour or so ("stung!")
 - PitThorns.cs, from PitHunt's 250-tick list on the layers; CesspitBody.Gear is shared now; ErrorOnce 81224381
+
+### Round 1124 (11 Dec), the thermocline
+- Going down the hole or up a layer into water twelve degrees or more colder or hotter than the layer left, the party passes a thermocline: a message names both places and both temperatures ("the water turns cold all at once, 27°C to 10°C, sharp as a line drawn across it"), and "cold!" or "warm!" rises off each diver
+- CesspitDiving.Thermocline, from both ways between layers, by the biomes' own temperatures; ErrorOnce 81224382
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

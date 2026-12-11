@@ -64,3 +64,8 @@ One entry per round: date, what changed, files.
   (new hediff OS_PitNumbHand). Compiled clean; Cesspit.xml parses. (Checked first: deep lantern already glows.)
 - Files: Source/PitThorns.cs (new), Source/PitHunt.cs (hook), Source/CesspitBody.cs (Gear public),
   Source/staged/files/Defs/Cesspit.xml (OS_PitNumbHand), Design/Cesspit.md (round 1123; two ideas struck).
+
+## 2026-12-11, round 10: the thermocline (phase 2)
+- Phase 1 still blocked (no TODO.md / items/ / FishFillData.cs on any branch).
+- Between layers twelve degrees or more apart, a thermocline message and "cold!"/"warm!" over each diver. Compiled clean.
+- Files: Source/CesspitDive.cs (Thermocline, called from going down and coming up), Design/Cesspit.md (round 1124; idea struck).

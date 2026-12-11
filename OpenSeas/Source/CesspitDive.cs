@@ -709,6 +709,7 @@ namespace OpenSeas
                         Move(p, m, at);
                         d.Arrived(p);
                     }
+                    Thermocline(d.biome, biome, party);
                     d.layer = m; d.depth = up; d.biome = biome; d.rare = rare; d.rareCome = false;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
@@ -773,6 +774,7 @@ namespace OpenSeas
                         Move(p, m, at);
                         d.Arrived(p);
                     }
+                    Thermocline(d.biome, biome, party);
                     d.layer = m; d.depth = down; d.biome = biome; d.rare = rare; d.rareCome = false;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
@@ -783,6 +785,28 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
             }, "Going down the hole", false, null);
+        }
+
+        // THE THERMOCLINE (round 1124): passing from one layer into another twelve degrees or more colder or hotter, the
+        // party feels the line where the water changes, all at once; a message names it and a word rises off each diver.
+        public const float Thermo = 12f;
+        static void Thermocline(string fromKey, string toKey, List<Pawn> party)
+        {
+            try
+            {
+                PitBiome a = PitBiomes.Named(fromKey), b = PitBiomes.Named(toKey);
+                if (a == null || b == null || party == null) return;
+                float ta = a.Temperature, tb = b.Temperature, dt = tb - ta;
+                if (Mathf.Abs(dt) < Thermo) return;
+                bool colder = dt < 0f;
+                for (int i = 0; i < party.Count; i++)
+                    if (party[i] != null && party[i].Spawned && party[i].RaceProps.Humanlike)
+                        MoteMaker.ThrowText(party[i].DrawPos, party[i].Map, colder ? "cold!" : "warm!", colder ? new Color(0.6f, 0.8f, 1f) : new Color(1f, 0.7f, 0.4f), 3f);
+                Messages.Message("A thermocline: between " + a.name + " and " + b.name + " the water turns " + (colder ? "cold" : "warm") + " all at once, "
+                    + ta.ToString("0") + "°C to " + tb.ToString("0") + "°C, sharp as a line drawn across it. The divers feel it through everything they have on.",
+                    MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thermocline: " + e, 81224382); }
         }
 
         public static Command HoleButton(Map m)
