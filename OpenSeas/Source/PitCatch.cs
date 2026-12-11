@@ -295,7 +295,6 @@ namespace OpenSeas
                 var hold = new StatPart_SubHold();
                 hold.parentStat = mass;
                 mass.parts.Add(hold);
-                PitSub.OpenTerrain();
             }
             catch (Exception e) { Log.Error("[Open Seas] towing a lassoed fish: " + e); }
         }
@@ -567,7 +566,7 @@ namespace OpenSeas
                 {
                     defaultLabel = "Let the catch out (" + n + ")",
                     defaultDesc = "Put the live fish in the hold into cages on this map that have room for them.",
-                    icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/Submarine", false) ?? BaseContent.BadTex,
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/SubmarineIcon", false) ?? BaseContent.BadTex,
                     action = delegate { Unload(sub); },
                 };
         }
@@ -604,6 +603,7 @@ namespace OpenSeas
         {
             MethodInfo vg = VehicleGizmos;
             if (vg != null) h.Patch(vg, null, new HarmonyMethod(typeof(PitSub), "VehGizmos_Post"));
+            PatchFloors(h, notes);
         }
 
         static void Unload(Pawn sub)
@@ -639,35 +639,69 @@ namespace OpenSeas
             else Messages.Message("No cage here has room for what is in the " + sub.LabelShort + "'s hold.", sub, MessageTypeDefOf.RejectInput, false);
         }
 
-        // Its way over the layers' floors as well as water: every terrain a pawn can stand on (Vehicle Framework's
-        // own costs, by reflection; if that cannot be done it keeps to water).
-        public static void OpenTerrain()
+        // ITS WAY OVER THE LAYERS' FLOORS (the user, 11 Dec: "make it so the sub-hauler can move in cesspit layers because
+        // it only moves on water tiles"). On the surface it is a boat and keeps to water. On a cesspit layer, Vehicle
+        // Framework's cost of every cell a person could walk on (Vehicles.VehiclePathGrid.CalculatedCostAt, by
+        // reflection) is opened up for it: the layers are all under water anyway. Cells blocked by rock or a building
+        // stay blocked. If the method is not found, a note goes to the log and it keeps to water there too.
+        static readonly Dictionary<Type, FieldInfo> gridMap = new Dictionary<Type, FieldInfo>();
+        static int impassable = 10000;
+
+        static void PatchFloors(Harmony h, List<string> notes)
         {
-            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(DefName);
-            if (d == null) return;
+            Type pg = AccessTools.TypeByName("Vehicles.VehiclePathGrid");
+            if (pg == null) return;
+            FieldInfo imp = AccessTools.Field(pg, "ImpassableCost");
+            try { if (imp != null && imp.IsStatic) impassable = Convert.ToInt32(imp.GetValue(null)); } catch (Exception) { }
+            int n = 0;
+            foreach (MethodInfo m in AccessTools.GetDeclaredMethods(pg))
+            {
+                if (m.Name != "CalculatedCostAt" || m.ReturnType != typeof(int) || m.IsStatic) continue;
+                h.Patch(m, null, new HarmonyMethod(typeof(PitSub), "Cost_Post"));
+                n++;
+            }
+            if (n == 0) notes.Add("the sub-hauler: Vehicle Framework's cell cost was not found, so on the layers it keeps to water");
+        }
+
+        static Map GridMap(object grid)
+        {
+            Type t = grid.GetType();
+            FieldInfo f;
+            if (!gridMap.TryGetValue(t, out f))
+            {
+                f = null;
+                foreach (FieldInfo x in AccessTools.GetDeclaredFields(t))
+                    if (!x.IsStatic && (x.FieldType == typeof(Map) || typeof(MapComponent).IsAssignableFrom(x.FieldType))) { f = x; break; }
+                gridMap[t] = f;
+            }
+            if (f == null) return null;
+            object v = f.GetValue(grid);
+            MapComponent mc = v as MapComponent;
+            return mc != null ? mc.map : v as Map;
+        }
+
+        static void Cost_Post(object __instance, object[] __args, ref int __result)
+        {
+            if (__result < impassable) return;
             try
             {
-                FieldInfo pf = AccessTools.Field(d.GetType(), "properties");
-                object props = pf == null ? null : pf.GetValue(d);
-                FieldInfo cf = props == null ? null : AccessTools.Field(props.GetType(), "customTerrainCosts");
-                if (cf == null) return;
-                var dict = cf.GetValue(props) as System.Collections.IDictionary;
-                if (dict == null)
+                Map map = GridMap(__instance);
+                if (map == null || Cesspit.IsSurface(map) || !Cesspit.IsPit(map)) return;
+                IntVec3 c = IntVec3.Invalid;
+                for (int i = 0; __args != null && i < __args.Length && !c.IsValid; i++)
                 {
-                    dict = Activator.CreateInstance(cf.FieldType) as System.Collections.IDictionary;
-                    cf.SetValue(props, dict);
+                    if (__args[i] is IntVec3) c = (IntVec3)__args[i];
+                    else if (__args[i] is int && i == 0) c = map.cellIndices.IndexToCell((int)__args[i]);
                 }
-                Type vt = cf.FieldType.IsGenericType ? cf.FieldType.GetGenericArguments()[1] : typeof(int);
-                int n = 0;
-                foreach (TerrainDef t in DefDatabase<TerrainDef>.AllDefsListForReading)
-                {
-                    if (t == null || t.passability == Traversability.Impassable || dict.Contains(t)) continue;
-                    dict[t] = Convert.ChangeType(t.IsWater ? 1 : 3, vt);
-                    n++;
-                }
-                Log.Message("[Open Seas] the sub-hauler: it can go over " + n + " kinds of ground and water.");
+                if (!c.IsValid || !c.InBounds(map)) return;
+                TerrainDef t = c.GetTerrain(map);
+                if (t == null || t.passability == Traversability.Impassable) return;
+                List<Thing> things = map.thingGrid.ThingsListAtFast(c);
+                for (int i = 0; i < things.Count; i++)
+                    if (things[i].def.passability == Traversability.Impassable && !(things[i] is Pawn)) return;
+                __result = t.IsWater ? 0 : 1;
             }
-            catch (Exception e) { Log.Warning("[Open Seas] the sub-hauler's way over the layers' floors: " + e.Message); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler on a layer's floor: " + e, 81224484); }
         }
     }
 
@@ -805,7 +839,7 @@ namespace OpenSeas
             {
                 defaultLabel = "Call submarine strike",
                 defaultDesc = "Mark a 3x3 area of water. Ten seconds later the sub-hauler comes down, takes every downed fish in it alive into its hold, and goes back up to the surface.",
-                icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/Submarine", false) ?? BaseContent.BadTex,
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/SubmarineIcon", false) ?? BaseContent.BadTex,
             };
             if (PitSub.ReadyIn(sub) > 0) { c.Disable("The sub-hauler is ready again in " + PitSub.ReadyIn(sub).ToStringTicksToPeriod() + "."); return c; }
             c.action = delegate

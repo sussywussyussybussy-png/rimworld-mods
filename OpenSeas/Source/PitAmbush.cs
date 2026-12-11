@@ -21,6 +21,12 @@
 //    unseen, until a diver comes within three cells: then it opens its eyes and glides off (by night it is seen, and
 //    hunts as it always did). The glass octopus is all but invisible: unseen while calm, it shows itself only when a
 //    diver comes right up to it (2.5 cells), and slips back into the sponges.
+//  - Round 1256, more things that are not what they seem: the sponge hermit (the sponge cathedral's rare visitor) sits
+//    among the sponges as one, unseen, until a diver comes right up to it, then gets up on its legs and walks off; and
+//    by day the fossil bed may have a dunkleosteus asleep among the slabs (half its dives; it hunts under the ice at
+//    night, and sleeps where it likes), unseen and still, a slab that breathes. A diver who comes within three cells
+//    wakes it: it is on them at once (an ambush, stunned as by the others, unless the Pit Log knows it, a lamp or the
+//    stew, or a teacher halves it), and hunts for a while.
 //
 // Only in the cesspit. Not tested in the game. C# 5.
 using System;
@@ -35,14 +41,18 @@ namespace OpenSeas
     public static class PitAmbush
     {
         public static readonly string[] Ambushers = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_ShelfMoray", "Fish_Pit_Dragonfish", "Fish_Pit_TarCroc", "Fish_Pit_MimicOctopus", "Fish_Pit_BobbitWorm",
-            "Fish_Pit_GargoyleRay", "Fish_Pit_GlassOctopus" };      // round 1147
+            "Fish_Pit_GargoyleRay", "Fish_Pit_GlassOctopus",      // round 1147
+            "Fish_Pit_SpongeHermit" };                              // round 1256
         public const string Gargoyle = "Fish_Pit_GargoyleRay", GlassOctopus = "Fish_Pit_GlassOctopus";
         // not hunters: these only show themselves when a diver comes right up to them, and swim off
-        static readonly string[] Startle = { "Fish_Pit_MimicOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_GlassOctopus" };
+        static readonly string[] Startle = { "Fish_Pit_MimicOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_GlassOctopus", "Fish_Pit_SpongeHermit" };
+        public const string Dunkle = "Fish_Pit_Dunkleosteus", SpongeHermit = "Fish_Pit_SpongeHermit", Fossil = "Fossil";
+        public const float WakeRange = 3f;
+        static readonly HashSet<int> sleeperTried = new HashSet<int>();
         public const float StartleRange = 2.5f;
         public const int ShownTicks = 2500;      // once seen, it stays seen for about an hour
         static readonly Dictionary<int, int> shown = new Dictionary<int, int>();
-        static readonly string[] Still = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_BobbitWorm", "Fish_Pit_GargoyleRay" };
+        static readonly string[] Still = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_BobbitWorm", "Fish_Pit_GargoyleRay", "Fish_Pit_Dunkleosteus" };
         public const int StunTicks = 90;
 
         static HediffDef def;
@@ -57,7 +67,63 @@ namespace OpenSeas
 
         public static bool Is(FishPawn f)
         {
-            return f != null && f.Fish != null && Array.IndexOf(Ambushers, f.Fish.defName) >= 0;
+            if (f == null || f.Fish == null) return false;
+            if (Array.IndexOf(Ambushers, f.Fish.defName) >= 0) return true;
+            return f.Fish.defName == Dunkle && OnFossilBed(f.MapHeld);      // asleep in the fossil bed (round 1256)
+        }
+
+        static bool OnFossilBed(Map map)
+        {
+            if (map == null) return false;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth < 1) return false;
+            PitBiome b = PitBiomes.Of(depth);
+            return b != null && b.key == Fossil;
+        }
+
+        // by day, half the fossil bed's dives have a dunkleosteus asleep among the slabs
+        static void Sleeper(Map map)
+        {
+            if (sleeperTried.Contains(map.uniqueID) || PitBiomes.NightNow() || !OnFossilBed(map)) return;
+            sleeperTried.Add(map.uniqueID);
+            if (CesspitFish.Count(map, Dunkle) > 0 || !Rand.Chance(0.5f)) return;
+            IntVec3 at;
+            if (!CellFinder.TryFindRandomCell(map, delegate(IntVec3 c) { return c.Standable(map) && CesspitFish.Swims(c, map) && !c.InHorDistOf(map.Center, 15f); }, out at)) return;
+            Pawn p = PitTricks.Make(Dunkle);
+            if (p == null) return;
+            GenSpawn.Spawn(p, at, map, Rot4.Random);
+            if (Def != null) p.health.AddHediff(Def);
+        }
+
+        // a diver has come too close to the sleeping dunkleosteus
+        static bool Woken(FishPawn f, Map map)
+        {
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn d = ours[i];
+                if (d.Dead || d.Downed || !d.Position.InHorDistOf(f.Position, WakeRange)) continue;
+                Reveal(f);
+                shown[f.thingIDNumber] = Find.TickManager.TicksGame;
+                PitLog log = PitLog.Get;
+                bool known = log != null && log.Seen(Dunkle);
+                bool lamp = PitDiverLamp.Lit(d) || KeenEyed(d);
+                if (f.jobs != null) f.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                if (f.mindState != null) f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true);
+                if (!known && !lamp && d.stances != null && d.stances.stunner != null)
+                {
+                    Pawn teacher = PitHardened.Teacher(d);
+                    d.stances.stunner.StunFor(teacher != null ? StunTicks / 2 : StunTicks, f);
+                    PitThoughts.Give(d, "OS_PitThought_Ambushed");
+                    PitHardened.Mark(d, "ambushed");
+                    MoteMaker.ThrowText(d.DrawPos, map, "Ambush!", new Color(1f, 0.55f, 0.45f), 3f);
+                }
+                Messages.Message("The slab beside " + d.LabelShort + " opens a mouth of bone blades: it was a dunkleosteus, asleep in the fossil bed, and it is awake now."
+                    + (known ? " " + d.LabelShort + " knew what to look for, and is ready." : lamp ? " " + d.LabelShort + "'s lamp caught it stirring, and " + d.LabelShort + " is ready." : ""),
+                    new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+                return true;
+            }
+            return false;
         }
 
         public static bool Hidden(Pawn p)
@@ -71,6 +137,7 @@ namespace OpenSeas
             if (Def == null) return;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             int now = Find.TickManager.TicksGame;
+            Sleeper(map);
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
@@ -79,7 +146,7 @@ namespace OpenSeas
                 bool calm = !f.Dead && !f.Downed && f.Faction == null && !f.InMentalState
                     && (f.mindState == null || now - f.mindState.lastHarmTick > 2500)
                     && !(shown.TryGetValue(f.thingIDNumber, out at) && now - at < ShownTicks)
-                    && !(f.Fish.defName == Gargoyle && PitBiomes.NightNow());        // a carving by day only
+                    && !((f.Fish.defName == Gargoyle || f.Fish.defName == Dunkle) && PitBiomes.NightNow());        // a carving (or asleep) by day only
                 if (!calm) { Reveal(f); continue; }
                 if (!Hidden(f)) f.health.AddHediff(Def);
                 if (Array.IndexOf(Still, f.Fish.defName) >= 0 && f.CurJobDef != JobDefOf.Wait)
@@ -89,6 +156,7 @@ namespace OpenSeas
                     f.jobs.StartJob(sit, JobCondition.InterruptForced);
                 }
                 if (Array.IndexOf(Startle, f.Fish.defName) >= 0) { Startled(f, map); continue; }
+                if (f.Fish.defName == Dunkle && Woken(f, map)) continue;
                 Feel(f, map);
             }
         }
@@ -110,6 +178,7 @@ namespace OpenSeas
                 shown[f.thingIDNumber] = Find.TickManager.TicksGame;
                 string text;
                 if (f.Fish.defName == Gargoyle) text = "A carving on the roof beside " + d.LabelShort + " opens its eyes, spreads wings of skin and glides off over the street: it was a gargoyle ray.";
+                else if (f.Fish.defName == SpongeHermit) text = "One of the sponges beside " + d.LabelShort + " gets up on legs and walks off: it was the sponge hermit, wearing a whole glass sponge for a shell.";
                 else if (f.Fish.defName == GlassOctopus) text = "The water beside " + d.LabelShort + " moves, and there are eyes in it, and a gut: a glass octopus, all but invisible, slipping back into the sponges.";
                 else text = "A stone beside " + d.LabelShort + " changes colour, grows arms and swims off: it was a mimic octopus.";
                 if (f.jobs != null && f.Fish.defName == Gargoyle) f.jobs.EndCurrentJob(JobCondition.InterruptForced);
@@ -136,6 +205,7 @@ namespace OpenSeas
                     case "Fish_Pit_PlinthOctopus": text = who + " has the feeling that one of the statues nearby is not a statue."; break;
                     case "Fish_Pit_ShelfMoray": text = "Something shifts behind the books near " + who + "."; break;
                     case "Fish_Pit_TarCroc": text = who + " does not like the look of one of the logs in the tar."; break;
+                    case "Fish_Pit_Dunkleosteus": text = "One of the slabs near " + who + " is breathing."; break;
                     case "Fish_Pit_BobbitWorm": text = "Some of the weed near " + who + " is not moving with the water."; break;
                     default: text = who + " has the feeling of being watched from the dark."; break;
                 }

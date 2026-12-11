@@ -692,3 +692,83 @@
 ## 2026-12-11, round 141: the leatherback escort (phase 2)
 - New Source/PitEscort.cs. A colonist button "Swim with the leatherback" gives a FollowClose job. While a colonist is within 5 cells, the turtle gets OS_PitEscorted (Moving x0.5). After 2500 ticks beside it, the diver gets OS_PitSwamWithLeatherback (+5) once a dive. ErrorOnce ids 81224479 and 81224480.
 - Files: Source/PitEscort.cs, Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 142: more things that are not what they seem (phase 2)
+- PitAmbush: the sponge hermit joins Ambushers and Startle with its own text. On fossil bed maps, Is() is also true for the dunkleosteus. By day, Sleeper() spawns a hidden, still one on half the fossil bed dives, and Woken() makes it ambush a diver within 3 cells (stun rules as in Strike, then Manhunter), with a Feel line.
+- Files: Source/PitAmbush.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 143: the snowball's cold dishes (phase 2)
+- PitDishes.MakeOne in PitImagine.cs: the imagined dishes of Fish_Pit_SnowballSunfish drop CompProperties_Rottable (they never spoil) and get a served-cold line. The pumice puffer poisoning was found already done (round 594), so that half of the idea is struck.
+- Files: Source/PitImagine.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 144: the whirlpool's pull, a user request (phase 2)
+- CesspitWhirl keeps a sustainer of OS_Pit_WhirlPull at the whirlpool's centre, maintained each tick while the surface map is current (ErrorOnce 81224481). The SoundDef is sustained with distRange 3 to 55, so it gets louder nearer the centre.
+- New Source/AudioGen/cloud/PitWhirlAudio.py makes Sounds/OpenSeas/Cesspit/WhirlPull.wav, an 8-second seamless loop.
+- Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, fix (user report): the submarine strike button looked stretched
+- Submarine.png is 560x320 and the gizmo squashed it square. New Source/staged/files/Textures/OpenSeas/LiveFish/SubmarineIcon.png pads it to a square. The "Call submarine strike" button and the other sub-hauler button in PitCatch.cs now use it, and the submarine's drawn material still uses Submarine.png. Compiles clean.
+
+## 2026-12-11, fix (user report): the depth gauge sat over the colonist bar
+- PitGauge.cs: the panel now draws at the bottom middle, just above the main tab bar, not at the top middle. Compiles clean.
+
+## 2026-12-11, fix (user report): the creatures' lights lagged and jumped
+- PitLiveLight.cs: lights were moved to their creature only every 250 ticks. A new map component, PitLightFollow, now runs PitLiveLight.Follow every 5 ticks and moves each light as soon as its creature is in a new cell. Which creatures get a light is still decided every 250 ticks. ErrorOnce 81224482. Compiles clean.
+
+## 2026-12-11, round 145: the diving gear as worn, a user request (phase 2)
+- The user asked that no suit or armour, other than Mother Carey's mantle, wear a recoloured vanilla texture. All seven pit apparel defs had one (helmets used AdvancedHelmet, suits used Parka and PowerArmor, liners used ShirtBasic).
+- New Source/AudioGen/cloud/PitWornArt.py draws PitSuitGarden, PitSuitDeep, PitSuitAbyss, PitLinerHeated and PitLinerCooled for Male, Female, Thin, Hulk and Fat in south, north and east, using body outlines from the CareyMantle worn textures. It also draws PitHelmet and PitGlassHelmet in south, north and east. That is 81 PNGs in Textures/OpenSeas/Cesspit/Worn/, all 256 px.
+- Cesspit.xml: the seven wornGraphicPaths now point to OpenSeas/Cesspit/Worn/<Name>, and both helmets got renderSkipFlags Hair and Beard (checked against the 1.7 reference assembly).
+- The XML parses and the mod compiles clean. The fit on each body type has not been seen in the game.
+- The drowned hall's statue round (lost colonists) had only been explored, with nothing written, when this request came in. It is still an open idea.
+
+## 2026-12-11, round 147: up the tether line alone (user request, phase 2)
+- New "Go up the line" button on a diver on any layer the tether reaches. The winch takes that one diver straight to the beach by the winch, with no bends. The line is then busy for an hour, the same as for a sent-up stack. If the diver was the last one on the layer, the layer goes.
+- Files: Source/PitHaulLine.cs, Source/CesspitDive.cs (the button; Move is now internal); Design/Cesspit.md round 1260.
+- Compiles clean. Not tested in the game. The drowned hall statue idea is still open for the next round.
+
+## 2026-12-11, round 148: the winch by the whirlpool; the sub-hauler on the layers' floors (user requests, phase 2)
+- The tether winch only works within 15 cells of the whirlpool's middle. A new PlaceWorker_PitTether enforces this and draws the ring while placing. A winch built further off does nothing and says why.
+- The sub-hauler: Vehicle Framework's per-cell cost (VehiclePathGrid.CalculatedCostAt) is now patched by reflection, so on cesspit layers every walkable cell is open to it. The old OpenTerrain startup change is removed. On the surface it still keeps to water.
+- Files: Source/PitTether.cs, Source/PitHaulLine.cs, Source/PitCatch.cs, Defs/Cesspit.xml; Design/Cesspit.md round 1261. Compiles clean. Not tested in the game. The VF method name is a best guess from memory; if it is wrong, the startup log will say so.
+
+## 2026-12-11, round 149: the ones who stayed down (phase 2)
+- Each colonist left dead on a layer when it went is remembered by name, with their OS_Pit gear (PitBottles.lost, set by PitStrand.Sink). On half of the dives into the drowned hall, a named statue of one of them, OS_PitLostStatue, stands among the stone divers. When a colonist first sees it within six cells, there is a message and everyone on the layer gets OS_PitThought_LostStatue (-3).
+- Files: Source/PitLostStatue.cs (new), PitBottles.cs, PitStrand.cs, PitHunt.cs, Defs/Cesspit.xml; Design/Cesspit.md round 1262 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 150: the stuffed fish display; legendary fish on trophy boards only (user request, phase 2)
+- New OS_PitFishMount (Building_FishMount): mounts any fresh fish corpse that is not legendary. The corpse is kept inside and drawn on the board from its own animal picture. Beauty and value scale with the fish (FishMounts.Score: body size, rarity, look, cesspit), via StatPart_FishMount. Uncommon or better gives OS_FishMountAdmired.
+- The trophy board takes legendary fish only, now including fresh legendary corpses. It is scored the same way, has an admired thought at +6, and draws the fish's own picture.
+- The stuffed coelacanth is no longer buildable; existing ones are kept.
+- Files: Source/PitFishMount.cs, TrophyBoard.cs, SushiBar.cs, FishFill.cs, Defs/Cesspit.xml, Defs/Cooking.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitFishMount.png; Design/Cesspit.md round 1263. Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 151: the sting wash (phase 2)
+- New item OS_PitStingWash, made at a stove from 6 berries into 2 bottles. A stung colonist has a "Wash the sting" button: the best free doctor fetches a bottle and pours it over the sting (JobDriver_PitStingWash), halving it.
+- Files: Source/PitStingWash.cs (new), CesspitDive.cs, Defs/Cesspit.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitStingWash.png; Design/Cesspit.md round 1264 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 152: the show tank holds live fish (user request, phase 2)
+- OS_ShowTank gets LiveFishPen (anyFish), and BarSetup fills its storage filter with LiveFish.AllLive in place of the fish items. BarProgress.AsFish maps a live fish to its fish for the tank's bar features and for TankCount. The description is shortened to flavour.
+- Files: Defs/Cooking.xml, Source/BarProgress.cs, Source/TankCount.cs; Design/Cesspit.md round 1265. Compiles clean, XML parses. Not tested in the game. The plain fish tank (OS_FishTank) still takes fish items.
+
+## 2026-12-11, round 153: the wedding sponge (phase 2)
+- A butchered basket shrimp drops OS_PitShrimpSponge half the time. A colonist with a partner has "Give the shrimp sponge": partner +12 mood and +25 opinion, giver +4. CompPitShrimpSponge remembers who gave it to whom.
+- Files: Source/PitShrimpSponge.cs (new), PitKeepsakes.cs, CesspitDive.cs, Defs/Cesspit.xml, CesspitArt.py, Textures/OpenSeas/Cesspit/PitShrimpSponge.png; Design/Cesspit.md round 1266 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 154: every fish tank holds live fish (user request, phase 2)
+- OS_FishTank, OS_PitCrystalCase and OS_PitLumenTank now take live fish (LiveFishPen; the lumen tank through the new LiveFishPen.only). Their setup filters use LiveFish.AllLive. The lumen tank's glow recognises a live lumenfish. The fish tank's and case's descriptions are now flavour only. The ice box and pickling crock are unchanged (flesh).
+- Files: Source/LiveFish.cs, BarProgress.cs, PitCrystalCase.cs, PitLumenTank.cs, Defs/Cooking.xml, Defs/Cesspit.xml; Design/Cesspit.md round 1267. Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 155: a whitecoat on the ledge (phase 2)
+- New tameable animal OS_PitHarpSealPup (race and kind, wildness 0.85). It spawns on a third of daytime ice grotto dives (PitSealPup.Tick). When the last colonist surfaces from layer 1 or rides the tether up from it, the colony's animals on the layer come up too (PitSealPup.Bring). Art: Bestiary.py harp_pup.
+- Files: Source/PitSealPup.cs (new), CesspitDive.cs, PitHaulLine.cs, PitHunt.cs, Defs/Cesspit.xml, Bestiary.py, Textures/OpenSeas/FishAnimal/OS_PitHarpSealPup_*.png; Design/Cesspit.md round 1268 (idea struck). Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 156: nets bring their fish up alive (user request, phase 2)
+- Building_FishingNet.TakeAll makes one live fish per fish (LiveFish.Alive, each graded on its own; the whale-mended bump applies). Contents() says "live". Fish without a live twin are unchanged.
+- Files: Source/FishingNet.cs; Design/Cesspit.md round 1269. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 157: Bank's streak gift (phase 2)
+- PitBounty tracks who brought in each bounty of a streak and what it was. At five in a row, Gift() names the latest unnamed creature of the streak after whoever brought in the most, in PitLog.bankNamed (saved), and sends a letter. The pit log shows "<name>'s <creature> (named by Bank)".
+- Files: Source/PitBounty.cs, Source/PitLog.cs; Design/Cesspit.md round 1270 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 158: tank stacks hidden, only the swimming fish show (phase 2)
+User request: items kept in the fish tank and show tank are no longer drawn on it (nor their count label); only the swimming fish show. Live fish now swim too (the tier lookup used the live def). Compiled clean. Files: Source/TankHide.cs (new), Source/SushiBar.cs, Design/Cesspit.md.

@@ -30,6 +30,7 @@ namespace OpenSeas
         public int wishKind = -1;
         public List<Thing> fallen = new List<Thing>();      // colonists' bodies left on a layer, rising to the beach (PitStrand, round 1117)
         public List<int> fallenAt = new List<int>();
+        public List<string> lost = new List<string>();      // "name|gear" of each one left on a layer (PitLostStatue, round 1262)
         public const string Empty = "OS_PitBottleEmpty", Reply = "OS_PitBottleReply";
 
         public static readonly string[] Notes =
@@ -74,6 +75,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref fallenAt, "osPitFallenAt", LookMode.Value);
             if (fallen == null) fallen = new List<Thing>();
             if (fallenAt == null) fallenAt = new List<int>();
+            Scribe_Collections.Look(ref lost, "osPitLostNames", LookMode.Value);
+            if (lost == null) lost = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && fallenAt.Count != fallen.Count) { fallen.Clear(); fallenAt.Clear(); }
         }
 

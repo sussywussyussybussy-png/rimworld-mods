@@ -349,7 +349,7 @@ What it means for the build:
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
 - ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
 - ~~More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.~~ All already in (Library, GlassGarden, Underside, BellField); checked in round 1235.
-- The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
+- ~~The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.~~ Done in round 1262.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
@@ -366,12 +366,12 @@ What it means for the build:
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
 - ~~Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.~~ Done in round 1252, as a button (pawn orders go on gizmos).
-- A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
+- ~~A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.~~ Done in round 1268.
 - ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
-- Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
-- Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
+- ~~Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.~~ Done in round 1266.
+- ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
 - ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
@@ -390,14 +390,14 @@ What it means for the build:
 - ~~Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.~~ Done in round 1174.
 - ~~The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.~~ Done in round 1254.
 - ~~Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).~~ Done in round 1255.
-- Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
-- A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
+- ~~Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).~~ Done in round 1256.
+- ~~A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.~~ Done: the puffer in round 594 (dishes below excellent may poison), the snowball in round 1257.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
 - Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
 - A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
-- Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).
+- ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
 - Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).
 - Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
@@ -4548,6 +4548,86 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1271 (11 Dec), tank stacks hidden
+At the user's request, the stacks kept in a fish tank or a show tank are no longer drawn lying on the glass, nor is their count: what a tank holds is shown only by the fish swimming in it. TankHide.cs prefixes Thing/ThingWithComps Print, DynamicDrawPhaseAt and DrawGUIOverlay and skips any item standing on a tank. The swim drawing (BarMap.DrawTankFish) now also takes live fish (it looked their tier up on the live def, so they did not swim). ErrorOnce 81224491. Not tested in the game.
+Files: Source/TankHide.cs (new), Source/SushiBar.cs.
+
+### Round 1270 (11 Dec), Bank's streak gift
+Bank now remembers who brought in each ordinary bounty of a streak, and what it was (PitBounty.streakBy and streakFish; cleared when the streak ends). At five in a row, Bank gives something back: a name. The latest creature of the streak that has no name yet is named after the colonist who brought most of the five in (PitLog.bankNamed). A letter says so, and from then on the pit log lists it as "Stacy's tuna (named by Bank, ...)". In the pit log only.
+Files: Source/PitBounty.cs (streakBy, streakFish, Gift), Source/PitLog.cs (bankNamed, Name).
+
+### Round 1269 (11 Dec), nets bring their fish up alive (user request)
+"Net fishing yields sashimi, it makes no sense, have it yield live fish." Hauling in a ship's fishing net (Building_FishingNet.TakeAll) now gives one live fish for every fish in it, each with a rarity rolled for itself. The whale-mended net still lifts each one a grade. A fish with no live twin still comes up as before. The net's contents read "12 live tuna". Rod fishing from the ship ("Fish here") already landed live fish.
+Files: Source/FishingNet.cs.
+
+### Round 1268 (11 Dec), a whitecoat on the ledge
+On about one dive in three into the ice grotto by day, a harp seal pup lies out on the ice near the harp seals, alone, with a message. It is a real animal (OS_PitHarpSealPup), unlike the cesspit's swimming creatures, so it is tamed the game's own way: wildness 0.85, so a small chance a try. Trainability is intermediate, and it is a very petable carnivore that nuzzles and likes the cold. Art: Bestiary.py `harp_pup`, a fat white ball of fluff with great black eyes, in three views. Tamed, it goes down and up the hole with the party, which already took the colony's animals along. When the last colonist leaves layer 1 for the beach, or goes up the tether line from it, the colony's animals still on the layer now come up with them (PitSealPup.Bring) instead of being lost with it. It stays a pup.
+Files: Source/PitSealPup.cs (new), Source/CesspitDive.cs (SurfaceUp), Source/PitHaulLine.cs (Ride), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitHarpSealPup race and kind), Source/AudioGen/cloud/Bestiary.py, Textures/OpenSeas/FishAnimal/OS_PitHarpSealPup_east/south/north.png.
+
+### Round 1267 (11 Dec), every fish tank holds live fish (user request)
+"Switch everything that takes just fish items" to live fish, after the show tank (round 1265). These now take live fish only and carry the cage marker (LiveFishPen), so the fish stay alive in them:
+- the fish tank, any fish (BarSetup fills its storage list with every live fish);
+- the crystal-water case, any fish (PitCrystalCaseSetup);
+- the lumenfish tank, live lumenfish only (the new LiveFishPen.only; its XML filter is left empty for LiveFishSetup to fill). Its glow and its hold on rot count a live lumenfish.
+Live fish do not rot, so the tanks' freshness and the case's slower spoiling no longer do anything. The fish tank's and the case's descriptions are now flavour only. The ice box and the pickling crock keep the fish items (sashimi), since they are for flesh.
+Files: Source/LiveFish.cs (only), Source/BarProgress.cs (BarSetup), Source/PitCrystalCase.cs, Source/PitLumenTank.cs, Defs/Cooking.xml (OS_FishTank), Defs/Cesspit.xml (OS_PitCrystalCase, OS_PitLumenTank).
+
+### Round 1266 (11 Dec), the wedding sponge
+A butchered basket shrimp leaves, half the time, the glass sponge the pair lived in (PitKeepsakes: OS_PitShrimpSponge, a white lattice vase with the two shrimp dried inside; art `shrimpsponge`; beauty 10). Such sponges are given at weddings. A colonist with a lover, fiancé or spouse on the same map has "Give the shrimp sponge" while an ungiven one lies unforbidden there. They fetch it and give it (JobDriver_PitGiveSponge, OS_PitGiveSponge). The partner gets OS_PitSpongeGiven (+12, ten days) and OS_PitSpongeFrom (+25 opinion of the giver, thirty days); the giver gets OS_PitSpongeGave (+4). The sponge is set down by the partner and is labelled as theirs ever after (CompPitShrimpSponge). One gift a sponge.
+Files: Source/PitShrimpSponge.cs (new), Source/PitKeepsakes.cs, Source/CesspitDive.cs (the button), Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitShrimpSponge.png.
+
+### Round 1265 (11 Dec), the show tank holds live fish (user request)
+The user asked how fish could be stored in the show tank at all, since a caught fish is either a live fish or sashimi, and asked for it to take the live ones. The show tank now has the cage marker (LiveFishPen, any fish, the cesspit's too), so live fish stay alive in it instead of swimming off. At startup (BarSetup) its storage list is filled with every live fish, where before it held the fish items. Its bar features count a live fish as its own kind of fish (BarProgress.AsFish): the tank's count, the diners pointing at fish, the legendary fish that orders, the eel choir, and the visitors who come to see a rare kind. Its description is now one short flavour line. The plain fish tank is unchanged.
+Files: Defs/Cooking.xml (OS_ShowTank), Source/BarProgress.cs (BarSetup, AsFish), Source/TankCount.cs.
+
+### Round 1264 (11 Dec), the sting wash
+Vinegar for jelly stings. A sting wash (OS_PitStingWash, a corked bottle of berry vinegar with a charcoal jellyfish on the label; art `stingwash`) is made at a stove, two bottles from six berries (OS_MakePitStingWash). A colonist with a jelly sting has "Wash the sting" while a bottle is on their map. The best free doctor who can reach both fetches one, carries it to them and pours it over the sting (JobDriver_PitStingWash, OS_PitWashSting, 4 seconds). The sting is halved with a hiss, and the doctor learns a little medicine. A stung doctor washes their own.
+Files: Source/PitStingWash.cs (new), Source/CesspitDive.cs (the button), Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStingWash.png.
+
+### Round 1263 (11 Dec), the stuffed fish display (user request)
+The user asked for the stuffed coelacanth to be replaced with a stuffed fish display that takes ANY fish corpse and actually shows it, with its effects and their strength depending on the fish and its rarity. Then: "legendary fish can ONLY be put on trophy boards and all other fish can only be put on stuffed boards".
+- OS_PitFishMount, Building_FishMount: 30 wood and 2 gold, Furniture, minifiable, art `fishmount` (a bare board with brass pins). Its button lists the fresh, unforbidden fish corpses within twelve cells, never a legendary one, and mounts the chosen one where it lies. The corpse itself goes into the board, where it no longer rots, and its own animal picture is drawn on the board side on, wider for a bigger fish (PitFishMountDraw). "Take the fish down" gives the corpse back.
+- FishMounts.Score is 6 + 14 x the square root of the body size, multiplied by rarity (common 1, uncommon 1.6, rare 2.6, epic 4, legendary 7), by 1.35 for any odd look (1.8 for giant or colossal), and by 1.25 for a cesspit fish. StatPart_FishMount adds the score to beauty and 15 silver a point to market value.
+- Colonists who come near an uncommon or better fish and can see it get OS_FishMountAdmired: +1, +2 or +4 on these boards, +6 for a legendary trophy.
+- The trophy board takes legendary fish only, as before, and now also a fresh legendary corpse. It is scored by the same rule, gets the +6 admiration, and draws its fish's own picture in place of the tinted stand-in (BarMap.DrawTrophies).
+- The stuffed coelacanth is out of the build menu; any already standing are kept.
+Files: Source/PitFishMount.cs (new), Source/TrophyBoard.cs, Source/SushiBar.cs (DrawTrophies), Source/FishFill.cs (Share), Defs/Cesspit.xml, Defs/Cooking.xml (the trophy board ticks), Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFishMount.png.
+
+### Round 1262 (11 Dec), the ones who stayed down
+Every colonist whose body was left on a layer when it went (PitStrand.Sink) is now remembered by name, along with the cesspit gear they had on (PitBottles.lost). On every other dive into the drowned hall, one more stone diver stands among the others (OS_PitLostStatue, Building_PitLostStatue). It is one of them, named, in stone copies of the helmet and suit they wore. The first time a colonist comes within six cells and can see it, a message tells the colony, and everyone on the layer gets "one of ours in the drowned hall" (-3, three days). It goes with the layer, like everything else.
+Files: Source/PitLostStatue.cs (new), Source/PitBottles.cs (lost), Source/PitStrand.cs (Remember in Sink), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitLostStatue, OS_PitThought_LostStatue).
+
+### Round 1261 (11 Dec), the winch by the whirlpool, and the sub-hauler on the layers' floors (user requests)
+"Make the tether winch only work if it is close to the whirlpool to begin with": a winch now has to be within 15 cells of the whirlpool's middle (its radius plus six). It can only be placed there, and while placing it a ring is drawn around the whirlpool. A winch already built further off does nothing: it does not count for the line's reach and cannot send things up or wind divers up. Its inspect text says why, and "Lengthen the line" is greyed out on it.
+"Make it so the sub-hauler can move in cesspit layers because it only moves on water tiles": the old startup change to Vehicle Framework's terrain costs evidently did not take, so it is gone. Instead, Vehicle Framework's cost for each cell (Vehicles.VehiclePathGrid.CalculatedCostAt, found by reflection) is patched. On a cesspit layer, any cell a person could walk on is open to vehicles; rock and impassable buildings stay blocked. On the surface it is still a boat. If the method is not found, a note goes to the startup log.
+Files: Source/PitTether.cs (Near, ByWhirl, PlaceWorker_PitTether), Source/PitHaulLine.cs, Defs/Cesspit.xml (the winch's placeWorker), Source/PitCatch.cs (PatchFloors, Cost_Post; OpenTerrain removed).
+
+### Round 1260 (11 Dec), up the tether line alone (user request)
+"Allow for pawns to have the option to send themselves up the tether line." On any layer the tether winch's line reaches, a diver has a new button, "Go up the line": the winch winds them all the way up to the beach, alone, and sets them down by the winch, while the rest of the party stays down. The winch is slow and steady, so there are no bends from it. It takes the line, as a sent-up stack does: an hour before it is back down for anyone or anything else. If they were the last of the party on the layer, the layer goes as usual.
+Files: Source/PitHaulLine.cs (RideButton, Ride), Source/CesspitDive.cs (the button in Mine(); Move made internal).
+
+### Round 1259 (11 Dec), the diving gear as worn (user request)
+The pit gear had no worn pictures of its own: the suits wore a recoloured vanilla parka or power armour, the liners a basic shirt, the helmets the advanced helmet. Now each has its own, drawn by Source/AudioGen/cloud/PitWornArt.py (Textures/OpenSeas/Cesspit/Worn/), fitted to each adult body type using Mother Carey's mantle as worn for the outlines (its back view for the whole silhouette, its side view with the collar notch filled):
+- pit suit: rubbered canvas with steel knee bands and cuffs, a laced front, a belt and buckle, heavy boots; on the back, harness straps and the air line's coupling; side on, a sleeve seam and a dark glove.
+- deep pit suit: ribbed rubber, great bolted shoulder pads, a lamp in the chest, a weight belt; on the back, an air pack of two bottles with hoses up to the helmet.
+- abyssal pit suit: plate armour over the rubber, domed ridged pauldrons, belly lames, leg plates, the chest lamp with white air lines running down to the legs; on the back, a vented scrubber and a spine ridge.
+- heated liner: a thin suit with a heating coil back and forth across the chest, zigzags down the legs, and its battery. Cooled liner: cooling tubes top to toe, a hooded collar and a little pump.
+- pit helmet: a round dome with a bolted porthole in front, side ports, a hose union at the back, on a bolted collar. Glass-faced pit helmet: a brass dome with one great glass face, on a leather collar. Both now hide hair and beard.
+The suits, liners and the pit helmet are painted in greys so the defs' tints colour them as they colour the icons; the glass-faced helmet is in full colour. Not seen in the game yet: the fit on each body type is the thing to check.
+Files: Source/AudioGen/cloud/PitWornArt.py (new), Textures/OpenSeas/Cesspit/Worn/ (81 pictures), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1258 (11 Dec), the whirlpool's pull (user request)
+The whirlpool now sounds: a deep pulling drain (OS_Pit_WhirlPull, an eight-second seamless loop from Source/AudioGen/cloud/PitWhirlAudio.py: churning water swinging slowly round from side to side, a hollow sucking throat under it that breathes, and gulps of water pulled under) held from the whirlpool's centre while the cesspit's surface is on screen. The game fades it with distance, so it is loudest right over the middle and dies away as the camera moves off (full within 3 cells, gone by 55).
+Files: Source/CesspitWhirl.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitWhirlAudio.py, Sounds/OpenSeas/Cesspit/WhirlPull.wav.
+
+### Round 1257 (11 Dec), the snowball's cold dishes
+Bank's three imagined dishes of the ice grotto's snowball (a snowball manul since redesign 88) are served cold and never spoil: they are made without the rot comp (PitDishes.MakeOne, ColdOne), and their description says they are served as cold as the ice grotto and keep that way. The pumice puffer half of the idea was already in (round 594: a dish of it below excellent may poison).
+Files: Source/PitImagine.cs.
+
+### Round 1256 (11 Dec), more things that are not what they seem
+The sponge hermit (the sponge cathedral's rare visitor) now sits among the sponges as one, unseen, until a diver comes right up to it: then it gets up on its legs and walks off ("it was the sponge hermit, wearing a whole glass sponge for a shell"). And by day, half the fossil bed's dives have a dunkleosteus asleep among the slabs (it hunts under the ice at night and sleeps where it likes): unseen and still, with a feeling at ten cells ("one of the slabs near you is breathing"). A diver who comes within three cells wakes it: it is on them at once, an ambush with the usual stun (none if the Pit Log knows it, or with a lit lamp or the keen-eyed stew; halved with a teacher), and it hunts for a while. By night there is no sleeper.
+Files: Source/PitAmbush.cs.
 
 ### Round 1255 (11 Dec), the leatherback escort
 A colonist within 10 cells of a leatherback has "Swim with the leatherback": they follow it close and keep following. While any colonist is within 5 cells, the old turtle lets itself be escorted and swims at half speed (OS_PitEscorted), so a diver can keep up and stay in its shadow (no stings, round 589). A diver who has spent a good while beside it (2500 ticks in all) swam with the leatherback (+5, once a dive), with a message.

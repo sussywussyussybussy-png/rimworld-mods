@@ -2,11 +2,15 @@
 // crystal water (the crystal cell nearest the map's middle); a diver has to be in it to dive, and comes back up out
 // of it. Drawn here: three layers of a painted spiral turning at their own speeds over the water, and now and then a
 // splash on its arms. C# 5.
+// Its sound (on request, 11 Dec): a deep pulling drain (OS_Pit_WhirlPull, a seamless loop from
+// Source/AudioGen/cloud/PitWhirlAudio.py) sustained at the whirlpool's centre while the surface is on screen; the game
+// fades it with distance, so it is loudest right over the middle and dies away with the camera. ErrorOnce 81224481.
 using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 using System.Collections.Generic;
 
 namespace OpenSeas
@@ -14,7 +18,27 @@ namespace OpenSeas
     public class CesspitWhirl : MapComponent
     {
         public const float Radius = 9f;
+        public const string PullSound = "OS_Pit_WhirlPull";
         IntVec3 center = IntVec3.Invalid;
+        Sustainer pull;
+
+        // the pull, heard from the centre while this surface is on screen
+        void Pull()
+        {
+            if (Find.CurrentMap != map || !Cesspit.IsSurface(map))
+            {
+                if (pull != null && !pull.Ended) pull.End();
+                pull = null;
+                return;
+            }
+            if (pull == null || pull.Ended)
+            {
+                SoundDef d = DefDatabase<SoundDef>.GetNamedSilentFail(PullSound);
+                if (d == null) return;
+                pull = d.TrySpawnSustainer(SoundInfo.InMap(new TargetInfo(Center(map), map), MaintenanceType.PerTick));
+            }
+            if (pull != null && !pull.Ended) pull.Maintain();
+        }
 
         public CesspitWhirl(Map map) : base(map) { }
 
@@ -142,6 +166,8 @@ namespace OpenSeas
 
         public override void MapComponentTick()
         {
+            try { Pull(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whirlpool's pull: " + e, 81224481); }
             if (!Cesspit.IsSurface(map)) return;
             // fish near the whirlpool are caught in it: now and then an idle one is carried on round, against the clock
             if (Find.TickManager.TicksGame % 300 == 17)

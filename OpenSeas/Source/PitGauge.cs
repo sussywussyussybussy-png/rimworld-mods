@@ -1,4 +1,4 @@
-// THE DEPTH GAUGE (round 1214). While a cesspit layer is on screen, a small panel at the top of the screen reads it:
+// THE DEPTH GAUGE (round 1214). While a cesspit layer is on screen, a small panel at the bottom middle of the screen reads it:
 // the layer and its place, pressure, the water's temperature, day or night, how far the tether line reaches; and for
 // each colonist on the layer (up to eight), their air left and whether they can go up yet (their breath, or clipped on
 // to the tether). Click the panel to fold it to its first line and back (kept for the session). Drawn by a MapComponent
@@ -56,7 +56,7 @@ namespace OpenSeas
                 if (ours.Count > MaxRows) { lines.Add("and " + (ours.Count - MaxRows) + " more"); colours.Add(new Color(0.8f, 0.85f, 0.88f)); }
             }
             float h = lines.Count * Line + 10f;
-            Rect r = new Rect((UI.screenWidth - Width) / 2f, 6f, Width, h);
+            Rect r = new Rect((UI.screenWidth - Width) / 2f, UI.screenHeight - 35f - 8f - h, Width, h);     // bottom middle, just above the main tabs (user report, 11 Dec: at the top it sat over the colonist bar)
             Widgets.DrawBoxSolid(r, new Color(0.04f, 0.1f, 0.16f, 0.78f));
             Widgets.DrawBox(r);
             Text.Font = GameFont.Small;

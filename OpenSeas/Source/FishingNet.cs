@@ -62,6 +62,18 @@ namespace OpenSeas
             {
                 ThingDef d = defs[i];
                 int left = counts[i];
+                ThingDef live = LiveFish.LiveOf(d);         // a net brings its fish up alive (the user, 11 Dec), each with a rarity of its own
+                while (live != null && left > 0)
+                {
+                    Thing l = LiveFish.Alive(null, live);
+                    if (WhaleMended)
+                    {
+                        CompFishGrade g = l.TryGetComp<CompFishGrade>();
+                        if (g != null && g.grade < FishGrade.Prize) { g.grade = FishGrade.Clamp(g.grade + 1); g.look = FishGrade.FitLook(g.grade, g.look); }
+                    }
+                    left--;
+                    list.Add(l);
+                }
                 while (d != null && left > 0)
                 {
                     Thing t = ThingMaker.MakeThing(d);
@@ -98,7 +110,7 @@ namespace OpenSeas
         {
             if (Count == 0) return "empty";
             var parts = new List<string>();
-            for (int i = 0; i < defs.Count; i++) if (defs[i] != null && counts[i] > 0) parts.Add(counts[i] + " " + defs[i].label);
+            for (int i = 0; i < defs.Count; i++) if (defs[i] != null && counts[i] > 0) parts.Add(counts[i] + " " + (LiveFish.HasLive(defs[i]) ? "live " : "") + defs[i].label);
             return string.Join(", ", parts.ToArray());
         }
 

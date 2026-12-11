@@ -6743,6 +6743,59 @@ def bonemound():
         d.ellipse([x - 1, y - h - 3, x + 5, y - h + 3], fill=(240, 100, 90, 255))
     im.save(OUT + 'PitBoneMound.png')
 
+def fishmount():
+    # round 1263 (the user): the stuffed fish display's bare board; the fish mounted on it is drawn over it in the game
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([14, 62, 242, 206], radius=22, fill=(92, 58, 34, 255), outline=OUTLINE, width=6)
+    d.rounded_rectangle([28, 76, 228, 192], radius=14, outline=(122, 82, 50, 255), width=4)
+    d.line([(34, 72), (222, 72)], fill=(130, 90, 56, 255), width=3)
+    for x in (60, 196):                                     # the two brass pins the fish hangs from
+        d.ellipse([x - 7, 120, x + 7, 134], fill=(214, 172, 70, 255), outline=OUTLINE, width=2)
+    d.rounded_rectangle([96, 182, 160, 200], radius=4, fill=(214, 172, 70, 255), outline=OUTLINE, width=3)
+    d.line([(106, 191), (150, 191)], fill=(150, 112, 40, 255), width=2)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitFishMount.png')
+
+def stingwash():
+    # round 1264: a corked bottle of berry vinegar, a jellyfish drawn on its paper label
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([78, 96, 178, 232], radius=26, fill=(176, 92, 98, 255), outline=OUTLINE, width=6)      # the vinegar, berry red
+    d.rectangle([106, 50, 150, 102], fill=(176, 92, 98, 255), outline=OUTLINE, width=6)                         # the neck
+    d.rounded_rectangle([102, 24, 154, 58], radius=6, fill=(196, 150, 96, 255), outline=OUTLINE, width=5)       # the cork
+    d.line([(112, 36), (144, 36)], fill=(160, 116, 70, 255), width=3)
+    d.rounded_rectangle([90, 124, 120, 210], radius=12, fill=(214, 140, 140, 255))                              # light from the upper left
+    d.rounded_rectangle([96, 138, 166, 206], radius=6, fill=(236, 226, 196, 255), outline=OUTLINE, width=4)     # the label
+    d.chord([110, 148, 152, 184], 180, 360, fill=(70, 70, 80, 255))                                             # the jellyfish, in charcoal
+    for x in (116, 125, 134, 143):
+        d.line([(x, 166), (x - 3, 176), (x + 2, 186), (x - 2, 196)], fill=(70, 70, 80, 255), width=3)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitStingWash.png')
+
+def shrimpsponge():
+    # round 1266: Venus' flower basket, a tall white lattice vase of glass sponge, a pair of pink shrimp inside
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    body = [(104, 236), (96, 180), (92, 120), (96, 64), (110, 28), (146, 28), (160, 64), (164, 120), (160, 180), (152, 236)]
+    d.polygon(body, fill=(232, 230, 220, 255), outline=OUTLINE)
+    d.line(body + [body[0]], fill=OUTLINE, width=6, joint='curve')
+    m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).polygon(body, fill=255)
+    lat = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ld = ImageDraw.Draw(lat)
+    for k in range(-12, 14):                                                       # the lattice, two ways
+        ld.line([(60 + k * 14, 240), (200 + k * 14, 20)], fill=(176, 172, 160, 255), width=3)
+        ld.line([(196 - k * 14, 240), (56 - k * 14, 20)], fill=(176, 172, 160, 255), width=3)
+    for y in range(52, 236, 26):
+        ld.line([(80, y), (176, y)], fill=(196, 192, 180, 255), width=2)
+    for (cx, cy, f) in ((118, 120, 1), (138, 150, -1)):                            # the pair, curled, seen through the glass
+        ld.arc([cx - 14, cy - 12, cx + 14, cy + 12], 200 if f > 0 else -20, 520 if f > 0 else 300, fill=(232, 132, 128, 255), width=7)
+        ld.ellipse([cx + 8 * f - 3, cy - 10, cx + 8 * f + 3, cy - 4], fill=OUTLINE)
+    lat.putalpha(Image.composite(lat.getchannel('A'), Image.new('L', (S, S), 0), m))
+    im.alpha_composite(lat)
+    d = ImageDraw.Draw(im)
+    d.line(body + [body[0]], fill=OUTLINE, width=6, joint='curve')
+    d.line([(102, 70), (100, 170)], fill=(255, 255, 250, 255), width=4)          # light from the upper left
+    d.ellipse([110, 22, 146, 34], outline=OUTLINE, width=4, fill=(206, 202, 190, 255))       # the sieve plate on top
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitShrimpSponge.png')
+
 def shellheap():
     # round 1185: only the new midden heap, so the other features are not redrawn
     import os
@@ -6752,5 +6805,5 @@ def shellheap():
         _feature('ShellHeap', random.Random(sum(map(ord, 'ShellHeap')) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'ShellHeap' + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'floatlamp', 'pearledfish', 'trophyshelf', 'bountyboard', 'kettleeggs', 'bookwormskin', 'stonecarpstatue', 'bonemound', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'floatlamp', 'pearledfish', 'trophyshelf', 'bountyboard', 'kettleeggs', 'bookwormskin', 'stonecarpstatue', 'bonemound', 'fishmount', 'stingwash', 'shrimpsponge', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

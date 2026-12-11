@@ -1239,7 +1239,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_FishTank</defName>
     <label>fish tank</label>
-    <description>A long glass tank of sea water with a pump that runs off nothing much. Fish stored in it are alive and do not age at all, so they are as fresh as the moment they were caught whenever the cook wants them. It holds fish only, and not a leviathan's flesh. A fish taken from the tank is still live for about an hour (longer on ice), and a dish made of nothing but live fish comes out one step better than the cook and the fish would otherwise make it.\n\nDiners at a sushi bar with a tank within six cells pay more for every plate: they like to see what they are about to eat.</description>
+    <description>A long glass tank of sea water with a pump that hums under the bar. Whatever is caught today swims in it until the cook reaches in.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/FishTank</texPath>
@@ -1297,6 +1297,12 @@
     <researchPrerequisites>
       <li>OS_FineDining</li>
     </researchPrerequisites>
+    <!-- it holds live fish, any kind (LiveFish.cs; round 1267) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <anyFish>true</anyFish>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- A critic's plaque (OpenSeas.Critic): not buildable, left by a critic who liked the bar. -->
@@ -2879,7 +2885,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_ShowTank</defName>
     <label>show tank</label>
-    <description>A long glass tank with a lamp over the water, built to be looked at. It is a fish tank in every way: fish stored in it are alive and do not age, it holds fish only, it counts as a tank for a sushi bar within six cells, and a dish made of nothing but live fish comes out one step better.\n\nBesides that, diners at a bar in reach of a show tank point at the fish they want twice as often, and the first time a rare kind of fish is put in one, a party of visitors comes to look at it (each kind once).</description>
+    <description>A long glass tank with a lamp over the water, built to be looked at. Whatever swims in it, every diner at the bar turns on their stool to watch.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/ShowTank</texPath>
@@ -2936,6 +2942,12 @@
         <compClass>OpenSeas.CompTankCount</compClass>
       </li>
     </comps>
+    <!-- it holds live fish, any kind, the cesspit's too (LiveFish.cs; round 1265) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <anyFish>true</anyFish>
+      </li>
+    </modExtensions>
     <inspectorTabs>
       <li>ITab_Storage</li>
     </inspectorTabs>
@@ -6136,6 +6148,7 @@
     <label>trophy board</label>
     <description>An oval board of dark wood on a short post, with a brass label at the foot. A legendary fish can be mounted on it instead of being cooked: the board then shows the fish in its own colours and says who landed it. Within six cells of a sushi bar a mounted trophy lifts the bar's name a little with every plate of four stars or better.</description>
     <thingClass>OpenSeas.Building_TrophyBoard</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/TrophyBoard</texPath>
       <graphicClass>Graphic_Single</graphicClass>

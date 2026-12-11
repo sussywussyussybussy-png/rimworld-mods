@@ -33,6 +33,7 @@ namespace OpenSeas
         public float maxSize = 99f;     // the biggest body size it takes
         public bool pit;                // the cesspit's own fish, and only those
         public bool anyFish;            // every fish, the cesspit's too (the farm)
+        public string only;             // just this one fish (the lumenfish tank, round 1267)
     }
 
     public static class LiveFish
@@ -171,6 +172,7 @@ namespace OpenSeas
         {
             ThingDef fish = FishOf(live);
             if (pen == null || fish == null) return false;
+            if (!pen.only.NullOrEmpty()) return fish.defName == pen.only;
             if (!pen.anyFish && pen.pit != CesspitFish.IsPitFish(fish)) return false;
             return SizeOf(live) <= pen.maxSize;
         }

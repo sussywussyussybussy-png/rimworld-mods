@@ -29,6 +29,7 @@ namespace OpenSeas
         public int deepest;
         public List<string> chapters = new List<string>();                         // places whose every creature is in the log (round 1217)
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
+        public Dictionary<string, string> bankNamed = new Dictionary<string, string>();   // creature defName -> the colonist Bank named it after (PitBounty, round 1270)
         public List<string> pitBorn = new List<string>();                            // divers with ten marks, by name (PitHardened, round 1251)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
@@ -189,6 +190,8 @@ namespace OpenSeas
             if (seen == null) seen = new Dictionary<string, int>();
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
+            Scribe_Collections.Look(ref bankNamed, "osPitLogBankNamed", LookMode.Value, LookMode.Value);
+            if (bankNamed == null) bankNamed = new Dictionary<string, string>();
             Scribe_Collections.Look(ref pitBorn, "osPitLogPitBorn", LookMode.Value);
             if (pitBorn == null) pitBorn = new List<string>();
             Scribe_Collections.Look(ref chapters, "osPitLogChapters", LookMode.Value);
@@ -654,6 +657,8 @@ namespace OpenSeas
             string who;
             if (log.taken.TryGetValue(defName, out who)) notes.Add("first taken by " + who);
             string label = d == null ? defName : d.label;
+            string named;
+            if (log.bankNamed.TryGetValue(defName, out named)) { label = named + "'s " + label; notes.Add("named by Bank"); }
             return notes.Count == 0 ? label : label + " (" + string.Join(", ", notes.ToArray()) + ")";
         }
 

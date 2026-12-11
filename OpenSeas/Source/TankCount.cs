@@ -29,7 +29,7 @@ namespace OpenSeas
                     Thing t = here[k];
                     if (t == null || t.def.category != ThingCategory.Item) continue;
                     taken++;
-                    if (FishTiers.Of(t.def) >= 0) fish += t.stackCount;
+                    if (FishTiers.Of(BarProgress.AsFish(t.def)) >= 0) fish += t.stackCount;
                 }
             }
         }

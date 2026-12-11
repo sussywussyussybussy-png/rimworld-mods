@@ -691,7 +691,7 @@ namespace OpenSeas
             return CellFinder.TryFindRandomCell(m, delegate(IntVec3 c) { return c.Standable(m); }, out r) ? r : IntVec3.Invalid;
         }
 
-        static void Move(Pawn p, Map to, IntVec3 at)
+        internal static void Move(Pawn p, Map to, IntVec3 at)
         {
             bool selected = Find.Selector.IsSelected(p);
             Map was = p.Map; Vector3 wasAt = p.DrawPos;
@@ -817,7 +817,12 @@ namespace OpenSeas
                     }
                     catch (Exception e) { Log.Error("[Open Seas] surfacing from the cesspit: " + e); }
                 }
-                if (CesspitDive.Empty(from)) d.Abandon();
+                if (CesspitDive.Empty(from))
+                {
+                    try { PitSealPup.Bring(from, surface); }         // the colony's animals come up too (PitSealPup.cs, round 1268)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] animals coming up: " + e, 81224489); }
+                    d.Abandon();
+                }
                 return;
             }
             int up = d.depth - 1;
@@ -1143,6 +1148,10 @@ namespace OpenSeas
             try { haul = PitHaulLine.Button(__instance); }   // sent up the tether line (PitHaulLine.cs, round 1235)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the send-up-the-line button: " + e, 81224458); }
             if (haul != null) mine.Add(haul);
+            Command ride = null;
+            try { ride = PitHaulLine.RideButton(__instance); }   // wound up the tether line themselves (PitHaulLine.cs, user request)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the go-up-the-line button: " + e, 81224483); }
+            if (ride != null) mine.Add(ride);
             Command cut = null;
             try { cut = PitLamprey.CutButton(__instance); }  // cut a teammate's lamprey off (PitLamprey.cs, round 1252)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cut-the-lamprey-off button: " + e, 81224472); }
@@ -1159,6 +1168,14 @@ namespace OpenSeas
             try { escort = PitEscort.Button(__instance); }   // swim with the leatherback (PitEscort.cs, round 1255)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the swim-with-the-leatherback button: " + e, 81224479); }
             if (escort != null) mine.Add(escort);
+            Command wash = null;
+            try { wash = PitStingWash.Button(__instance); }  // vinegar for a jelly sting (PitStingWash.cs, round 1264)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wash-the-sting button: " + e, 81224487); }
+            if (wash != null) mine.Add(wash);
+            Command sponge = null;
+            try { sponge = PitShrimpSponge.Button(__instance); }  // the basket shrimp's sponge, a gift (PitShrimpSponge.cs, round 1266)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the give-the-sponge button: " + e, 81224488); }
+            if (sponge != null) mine.Add(sponge);
             return mine;
         }
     }

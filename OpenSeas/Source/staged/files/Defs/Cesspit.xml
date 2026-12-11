@@ -3286,10 +3286,14 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitHelmet</wornGraphicPath>
       <bodyPartGroups>
         <li>FullHead</li>
       </bodyPartGroups>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
       <layers>
         <li>Overhead</li>
       </layers>
@@ -3347,7 +3351,7 @@
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Parka/Parka</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitSuitGarden</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3416,7 +3420,7 @@
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitSuitDeep</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3486,7 +3490,7 @@
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitSuitAbyss</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3551,7 +3555,7 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitLinerHeated</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -3613,7 +3617,7 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitLinerCooled</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -26124,10 +26128,14 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitGlassHelmet</wornGraphicPath>
       <bodyPartGroups>
         <li>FullHead</li>
       </bodyPartGroups>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
       <layers>
         <li>Overhead</li>
       </layers>
@@ -27202,7 +27210,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </costList>
     <designationCategory>Misc</designationCategory>
     <placeWorkers>
-      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+      <li>OpenSeas.PlaceWorker_PitTether</li>
     </placeWorkers>
   </ThingDef>
 
@@ -27625,7 +27633,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <Gold>5</Gold>
     </costList>
     <constructSkillPrerequisite>6</constructSkillPrerequisite>
-    <designationCategory>Furniture</designationCategory>
+    <!-- no longer built (round 1263): the stuffed fish display takes any fish; those already standing are kept -->
   </ThingDef>
 
   <!-- prism sand and the prism window (round 1224, PitKeepsakes) -->
@@ -27777,7 +27785,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitCrystalCase</defName>
     <label>crystal-water case</label>
-    <description>A small case of thick glass filled with the pit's own water, which is clearer than any water has a right to be. Fish laid in it seem to forget they have been caught, and take their time about spoiling.</description>
+    <description>A small case of thick glass filled with the pit's own water, which is clearer than any water has a right to be. Fish let into it seem to forget they have been caught, and swim about as if they were still down below.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitCrystalCase</texPath>
@@ -27834,6 +27842,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="OpenSeas.CompProperties_PitCrystalCase" />
     </comps>
+    <!-- it holds live fish (LiveFish.cs; round 1267) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <anyFish>true</anyFish>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 
@@ -27874,19 +27888,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
       <maxItemsInCell>1</maxItemsInCell>
       <fixedStorageSettings>
-        <filter>
-          <thingDefs>
-            <li>Fish_Pit_Lumenfish</li>
-          </thingDefs>
-        </filter>
+        <filter />
       </fixedStorageSettings>
       <defaultStorageSettings>
         <priority>Important</priority>
-        <filter>
-          <thingDefs>
-            <li>Fish_Pit_Lumenfish</li>
-          </thingDefs>
-        </filter>
+        <filter />
       </defaultStorageSettings>
     </building>
     <inspectorTabs>
@@ -27902,6 +27908,12 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <glowColor>(120,220,255,0)</glowColor>
       </li>
     </comps>
+    <!-- it holds live lumenfish (LiveFish.cs, LiveFishPen.only; round 1267) -->
+    <modExtensions>
+      <li Class="OpenSeas.LiveFishPen">
+        <only>Fish_Pit_Lumenfish</only>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 
@@ -28752,5 +28764,326 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+
+
+  <!-- the whirlpool's pull (on request, 11 Dec; CesspitWhirl.cs; Source/AudioGen/cloud/PitWhirlAudio.py): a loop from its
+       centre, loud over the middle and fading with distance -->
+  <SoundDef>
+    <defName>OS_Pit_WhirlPull</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/WhirlPull</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>34</max></volumeRange>
+        <pitchRange><min>1</min><max>1</max></pitchRange>
+        <distRange><min>3</min><max>55</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the ones who stayed down (round 1262, PitLostStatue.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitLostStatue</defName>
+    <label>statue of a lost diver</label>
+    <thingClass>OpenSeas.Building_PitLostStatue</thingClass>
+    <description>A stone diver among the others in the drowned hall, facing down. This one has a face you know.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Statue</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LostStatue</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one of ours in the drowned hall</label>
+        <description>Among the stone divers in the hall there was one with a face we knew, from someone who never came up. The hall keeps them. I don't know if that is better or worse.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the stuffed fish display (round 1263, PitFishMount.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFishMount</defName>
+    <label>stuffed fish display</label>
+    <description>A dark wooden board with two brass pins and a brass plate, waiting for a fish worth keeping: stuffed, varnished and hung side on, fins spread as if it were still swimming.</description>
+    <thingClass>OpenSeas.Building_FishMount</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFishMount</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>2000</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>8</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Gold>2</Gold>
+    </costList>
+    <constructSkillPrerequisite>4</constructSkillPrerequisite>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_FishMountAdmired</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>admired a stuffed fish</label>
+        <description>An uncommon one, too. Somebody had a good day on the water.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired a rare stuffed fish</label>
+        <description>You don't see one of those every day. Somebody had to be very lucky, or very patient.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired an epic stuffed fish</label>
+        <description>I stood and looked at it for a long time. I keep thinking about how it must have fought.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired a legendary trophy</label>
+        <description>A fish people will talk about long after whoever landed it is gone. It is ours, and it is on our wall.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the sting wash (round 1264, PitStingWash.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitStingWash</defName>
+    <label>sting wash</label>
+    <description>A corked bottle of sharp berry vinegar with a jellyfish drawn on the label in charcoal. Every diver who has been stung knows the smell of it, and is glad of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStingWash</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Medicine</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakePitStingWash</defName>
+    <label>make sting wash</label>
+    <description>Turn berries into sharp vinegar and bottle it for stung divers.</description>
+    <jobString>Making sting wash.</jobString>
+    <workAmount>800</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawBerries</li></thingDefs></filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>RawBerries</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitStingWash>2</OS_PitStingWash>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <JobDef>
+    <defName>OS_PitWashSting</defName>
+    <driverClass>OpenSeas.JobDriver_PitStingWash</driverClass>
+    <reportString>washing TargetB's jelly sting.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- the wedding sponge (round 1266, PitShrimpSponge.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitShrimpSponge</defName>
+    <label>shrimp sponge</label>
+    <description>A tall glass sponge like a vase of spun white lace, and inside it, too big now to ever get out, the two basket shrimp who grew up in it together. People give these at weddings.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShrimpSponge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>10</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitShrimpSponge" />
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_PitGiveSponge</defName>
+    <driverClass>OpenSeas.JobDriver_PitGiveSponge</driverClass>
+    <reportString>giving TargetB a shrimp sponge.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSpongeGiven</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given a shrimp sponge</label>
+        <description>Two little shrimp who went in young and grew too big to ever leave, and stayed together all their lives. That is what I was given. I know what it means.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSpongeFrom</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave me the shrimp sponge</label>
+        <baseOpinionOffset>25</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitSpongeGave</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave the shrimp sponge</label>
+        <description>I gave it to them, and I saw their face. Worth every dive.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a whitecoat on the ledge (round 1268, PitSealPup.cs): a harp seal pup, a real animal that can be tamed -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>OS_PitHarpSealPup</defName>
+    <label>harp seal pup</label>
+    <description>A harp seal pup in its first white coat: a fat ball of cream fluff with flippers, great wet black eyes and whiskers, that lies about on the ice and cries for its mother in a voice like a child's. This one never seems to grow out of the coat.</description>
+    <statBases>
+      <MoveSpeed>2.4</MoveSpeed>
+      <MarketValue>300</MarketValue>
+      <ComfyTemperatureMin>-50</ComfyTemperatureMin>
+      <ComfyTemperatureMax>25</ComfyTemperatureMax>
+      <LeatherAmount>0</LeatherAmount>
+      <Wildness>0.85</Wildness>
+      <FilthRate>2</FilthRate>
+    </statBases>
+    <tools>
+      <li>
+        <label>teeth</label>
+        <capacities><li>Bite</li></capacities>
+        <power>4</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>0.45</baseBodySize>
+      <baseHealthScale>0.6</baseHealthScale>
+      <baseHungerRate>0.3</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <trainability>Intermediate</trainability>
+      <petness>0.9</petness>
+      <nuzzleMtbHours>12</nuzzleMtbHours>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <lifeExpectancy>30</lifeExpectancy>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_PitHarpSealPup</defName>
+    <label>harp seal pup</label>
+    <race>OS_PitHarpSealPup</race>
+    <combatPower>20</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>OpenSeas/FishAnimal/OS_PitHarpSealPup</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.15</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Hare/Dessicated_Hare</texPath>
+          <drawSize>0.9</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
 
 </Defs>

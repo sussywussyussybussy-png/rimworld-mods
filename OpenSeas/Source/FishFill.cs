@@ -35,6 +35,13 @@ namespace OpenSeas
             return defName != null && table.TryGetValue(defName, out e) && e[0] > 0.05f ? e : null;
         }
 
+        // How much of its picture's width a creature takes up, side on (the stuffed fish display, PitFishMount.cs).
+        public static float Share(string defName)
+        {
+            float[] e = Of(defName);
+            return e == null ? Fill : e[0];
+        }
+
         // The drawSize for a creature whose intended size is `draw` cells.
         public static float DrawSize(string defName, float draw)
         {
