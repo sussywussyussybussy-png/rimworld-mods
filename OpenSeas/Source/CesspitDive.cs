@@ -717,6 +717,12 @@ namespace OpenSeas
         {
             PitBiomes.Reroll();
             PitBiomes.Forced = PitEye.Answers(depth) ? PitEye.Key : null;        // the open eye (round 601)
+            PitLog fl = PitLog.Get;                                                 // the layer seen down a telescope (PitStars, round 1388)
+            if (fl != null)
+            {
+                if (PitBiomes.Forced == null && fl.foreseenDepth == depth && PitBiomes.Named(fl.foreseenKey) != null) PitBiomes.Forced = fl.foreseenKey;
+                fl.foreseenKey = null; fl.foreseenDepth = -1;
+            }
             int season = PitBiomes.SeasonNow();
             // OUT OF SEASON (round 1132): about one layer in twenty is the place it would be in another season
             PitBiome odd = null;

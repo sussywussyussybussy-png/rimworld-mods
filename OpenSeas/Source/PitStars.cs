@@ -94,6 +94,11 @@ namespace OpenSeas
                 }
                 else if (!lit)
                 {
+                    if (!mem.lookedBelow)
+                    {
+                        try { Below(p, map, mem); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the layer below, down a telescope: " + e, 81237071); }
+                    }
                     if (!mem.toldStars)
                     {
                         mem.toldStars = true;
@@ -468,6 +473,32 @@ namespace OpenSeas
             if (mem.toldAstronomer) return;
             mem.toldAstronomer = true;
             Find.LetterStack.ReceiveLetter("The astronomer points", "While " + p.LabelShort + " had their eye to a telescope in the drowned observatory, the astronomer came: a vast old grey narwhal, mottled pale like a night sky and glowing faintly all over" + (night ? "" : ", bright enough to light the floor in the middle of the day") + ". It laid its long spiralled tusk over " + p.LabelShort + "'s shoulder, very gently, and pointed down the telescope, at a shape in the lights.\n\nWhile the astronomer is on the layer, its light shows the floor by day as well as by night, and it helps: a constellation takes two looks to chart instead of four.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // THE LAYER BELOW (round 1388). By day the floor's lights are too faint to chart, but the first diver of a dive to
+        // put their eye to a telescope by day sees past them, through the floor as if it were glass, to the next layer
+        // down, and what is on it: a stratum, picked now and held (PitLog.foreseenKey/foreseenDepth), so that when the
+        // party goes down the hole, that is the place they find (CesspitDive.Make; the open eye still wins).
+        static void Below(Pawn p, Map map, PitMapMemory mem)
+        {
+            mem.lookedBelow = true;
+            PitLog log = PitLog.Get;
+            CesspitDive cd = CesspitDive.Get;
+            if (log == null || cd == null) return;
+            var pick = new List<PitBiome>();
+            foreach (PitBiome b in PitBiomes.Strata()) if (b.key != Key) pick.Add(b);
+            if (pick.Count == 0) return;
+            PitBiome next = pick.RandomElement();
+            log.foreseenKey = next.key;
+            log.foreseenDepth = cd.depth + 1;
+            var seen = new List<string>();
+            for (int i = 0; i < next.day.Length && seen.Count < 3; i++)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(next.day[i]);
+                if (d != null) seen.Add(Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label));
+            }
+            MoteMaker.ThrowText(p.DrawPos, map, "*looks further down*", 3f);
+            Find.LetterStack.ReceiveLetter("Down the telescope", p.LabelShort + " has put their eye to one of the drowned observatory's telescopes by day. The lights in the floor are too faint to make anything of, but past them, through the floor as if it were glass, there is another place, further down: " + next.name + "." + (seen.Count > 0 ? " Small and clear, as if it were just under their hand: " + GenText.ToCommaList(seen, true) + "." : "") + "\n\nThat is what is under this layer. When the party goes down the hole, that is where they will come out.", LetterDefOf.NeutralEvent, new LookTargets(p));
         }
 
         // THE COLONY FROM BELOW (round 1386). The biggest telescope in the observatory (the first one there) is the

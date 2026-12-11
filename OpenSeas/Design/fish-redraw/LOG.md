@@ -1238,3 +1238,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 274: the comet foretold (phase 2)
 - PitLog.cometDay (saved; rolled 2-7 days ahead once passed by PitStars.CometDay); CompPitGreatChart on OS_PitGreatStarChart shows it. PitStars.Foretold (a great chart on a player home map, on that day) skips the comet's 1-in-4 and CometTrue roll; Wish takes foretold.
 - Files: Source/PitStars.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 275: down the telescope (phase 2)
+- PitStars.Below: first diver at a telescope by day (mem.lookedBelow) picks a stratum (not the observatory), holds it in PitLog.foreseenKey/foreseenDepth (saved), letter with its name and day creatures. CesspitDive.Make uses it as PitBiomes.Forced when the depth matches (the open eye wins) and clears it on any Make. ErrorOnce 81237071.
+- Files: Source/PitStars.cs, Source/CesspitDive.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
