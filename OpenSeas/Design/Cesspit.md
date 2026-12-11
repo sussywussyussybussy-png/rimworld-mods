@@ -415,7 +415,7 @@ What it means for the build:
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
 - ~~Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).~~ Done in round 1295.
 - ~~The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.~~ Done in round 1296.
-- After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.
+- ~~After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.~~ Done in round 1297 (things, not songs).
 - A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.
 - The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.
 - Whoever leaves the plates on the stoves at night could be glimpsed now and then: a pale cook in an old diving suit, who vanishes when looked at.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1297 (11 Dec), a quest by bottle
+Every third reply from below ends with a request in a different ink: a hot dinner with gravy, two bottles of beer for the bell-ringers, cloth for curtains, chocolate for the hatchlings, or herbal medicine for a cough. Left on the cesspit's beach within three cells of the crystal water, once it is all there it slides in and goes straight down (a message). A day later a red-sealed reply comes back with thanks in the margin and gold and two sea pearls on top of its usual gift. One request at a time; an open one stays open.
+Files: Source/PitBottleAsk.cs (new), Source/PitBottles.cs (fields, saved; the check; the reply's thanks and ask). ErrorOnce 81224513, 81224514.
 
 ### Round 1296 (11 Dec), Letters from the Well
 The bottle that completes the set (the last of the old divers' notes read for the first time) is the last: whoever reads it binds every note into a book, Letters from the Well, put down beside them packed to be placed, and the letter says so. It stands open on a little stand with a green bottle beside it (art): beauty 10, and a quiet recreation for whoever sits beside it and reads, as the guest book is. Once a game.

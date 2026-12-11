@@ -30,6 +30,8 @@ namespace OpenSeas
         public List<int> read = new List<int>();
         public int replyAt = -1, replies;           // writing back (round 605)
         public bool bound;                          // Letters from the Well, made (round 1296)
+        public string askDef, askFrom, askName, thanksFor;     // a quest by bottle (PitBottleAsk, round 1297)
+        public int askCount;
         public string writer, replyFor;
         public string wishBy;                       // a wish thrown down the well from the beach (PitWishes, round 619)
         public int wishKind = -1;
@@ -77,6 +79,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref wishBy, "osWishBy");
             Scribe_Values.Look(ref wishKind, "osWishKind", -1);
             Scribe_Values.Look(ref bound, "osBottleBound");
+            Scribe_Values.Look(ref askDef, "osBottleAskDef");
+            Scribe_Values.Look(ref askFrom, "osBottleAskFrom");
+            Scribe_Values.Look(ref askName, "osBottleAskName");
+            Scribe_Values.Look(ref askCount, "osBottleAskCount");
+            Scribe_Values.Look(ref thanksFor, "osBottleThanksFor");
             Scribe_Collections.Look(ref fallen, "osPitFallen", LookMode.Deep);
             Scribe_Collections.Look(ref fallenAt, "osPitFallenAt", LookMode.Value);
             if (fallen == null) fallen = new List<Thing>();
@@ -115,6 +122,8 @@ namespace OpenSeas
             if (m == null) return;
             int now = Find.TickManager.TicksGame;
             if (replyAt > 0 && now >= replyAt) Answer(m);
+            try { PitBottleAsk.Check(this, m); }        // A QUEST BY BOTTLE (round 1297)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a request by bottle: " + e, 81224513); }
             if (next < 0) { next = now + Every / 2; return; }
             if (now < next) return;
             next = now + (int)(Every * Rand.Range(0.75f, 1.25f));
@@ -262,6 +271,9 @@ namespace OpenSeas
             if (pb == null || usedBy == null) return;
             string from;
             string text = pb.NextReply(out from);
+            string thanks = null, ask = null;
+            try { thanks = PitBottleAsk.Thanks(pb, usedBy); ask = PitBottleAsk.Ask(pb, from); }      // A QUEST BY BOTTLE (round 1297)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a request in a reply: " + e, 81224514); }
             Thing gift = null; string what = null;
             float r = Rand.Value;
             if (r < 0.35f) { gift = ThingMaker.MakeThing(ThingDefOf.Silver); gift.stackCount = Rand.RangeInclusive(30, 80); what = gift.stackCount + " old silver coins, stamped with a well"; }
@@ -271,7 +283,7 @@ namespace OpenSeas
             ThingDef empty = DefDatabase<ThingDef>.GetNamedSilentFail(PitBottles.Empty);
             if (empty != null && usedBy.Spawned) GenPlace.TryPlaceThing(ThingMaker.MakeThing(empty), usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("A reply from below",
-                usedBy.LabelShort + " has broken the red seal on the bottle. The reply is in a hand nobody knows, on paper that is still wet:\n\n\"" + text + "\"\n\n(signed: " + from + ")" + (what != null ? "\n\nWith it, wrapped in the note: " + what + "." : ""),
+                usedBy.LabelShort + " has broken the red seal on the bottle. The reply is in a hand nobody knows, on paper that is still wet:\n\n\"" + text + "\"\n\n(signed: " + from + ")" + (what != null ? "\n\nWith it, wrapped in the note: " + what + "." : "") + (thanks ?? "") + (ask ?? ""),
                 LetterDefOf.PositiveEvent, usedBy);
         }
     }
