@@ -696,3 +696,7 @@
 ## 2026-12-11, round 142: more things that are not what they seem (phase 2)
 - PitAmbush: the sponge hermit joins Ambushers and Startle with its own text. On fossil bed maps, Is() is also true for the dunkleosteus. By day, Sleeper() spawns a hidden, still one on half the fossil bed dives, and Woken() makes it ambush a diver within 3 cells (stun rules as in Strike, then Manhunter), with a Feel line.
 - Files: Source/PitAmbush.cs. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 143: the snowball's cold dishes (phase 2)
+- PitDishes.MakeOne in PitImagine.cs: the imagined dishes of Fish_Pit_SnowballSunfish drop CompProperties_Rottable (they never spoil) and get a served-cold line. The pumice puffer poisoning was found already done (round 594), so that half of the idea is struck.
+- Files: Source/PitImagine.cs. Compiles clean. Not tested in the game.

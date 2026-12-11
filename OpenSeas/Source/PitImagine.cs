@@ -434,6 +434,8 @@ namespace OpenSeas
             Log.Message("[Open Seas] imagined dishes: " + n + " made, three for every creature of the cesspit; " + general + " general pit dishes take any of them.");
         }
 
+        public const string ColdOne = "Fish_Pit_SnowballSunfish";
+
         static bool MakeOne(ThingDef fish, int tier)
         {
             ThingDef pattern = patterns[tier];
@@ -470,6 +472,11 @@ namespace OpenSeas
             }
             try { PitGlow.Light(d, fish); }       // DISHES THAT GLOW (round 614)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a glowing dish: " + e, 81224007); }
+            if (fish.defName == ColdOne && d.comps != null)     // SERVED COLD (round 1257): the ice grotto's snowball keeps
+            {
+                d.comps.RemoveAll(delegate(CompProperties cp) { return cp is CompProperties_Rottable; });
+                d.description += " It is served cold, as cold as the ice grotto, and it keeps that way.";
+            }
             if (pattern.thingCategories != null) d.thingCategories = new List<ThingCategoryDef>(pattern.thingCategories);
             if (pattern.modExtensions != null) d.modExtensions = new List<DefModExtension>(pattern.modExtensions);
             if (pattern.tradeTags != null) d.tradeTags = new List<string>(pattern.tradeTags);

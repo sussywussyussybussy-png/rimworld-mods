@@ -391,7 +391,7 @@ What it means for the build:
 - ~~The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.~~ Done in round 1254.
 - ~~Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).~~ Done in round 1255.
 - ~~Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).~~ Done in round 1256.
-- A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
+- ~~A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.~~ Done: the puffer in round 594 (dishes below excellent may poison), the snowball in round 1257.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
 - Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1257 (11 Dec), the snowball's cold dishes
+Bank's three imagined dishes of the ice grotto's snowball (a snowball manul since redesign 88) are served cold and never spoil: they are made without the rot comp (PitDishes.MakeOne, ColdOne), and their description says they are served as cold as the ice grotto and keep that way. The pumice puffer half of the idea was already in (round 594: a dish of it below excellent may poison).
+Files: Source/PitImagine.cs.
 
 ### Round 1256 (11 Dec), more things that are not what they seem
 The sponge hermit (the sponge cathedral's rare visitor) now sits among the sponges as one, unseen, until a diver comes right up to it: then it gets up on its legs and walks off ("it was the sponge hermit, wearing a whole glass sponge for a shell"). And by day, half the fossil bed's dives have a dunkleosteus asleep among the slabs (it hunts under the ice at night and sleeps where it likes): unseen and still, with a feeling at ten cells ("one of the slabs near you is breathing"). A diver who comes within three cells wakes it: it is on them at once, an ambush with the usual stun (none if the Pit Log knows it, or with a lit lamp or the keen-eyed stew; halved with a teacher), and it hunts for a while. By night there is no sleeper.
