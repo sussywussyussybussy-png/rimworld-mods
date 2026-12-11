@@ -83,6 +83,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the man-eater: " + e, 81224106); }
                 try { Bars(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a bars eel: " + e, 81224104); }
+                try { ShutIn(map, mem, cages); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the escapologist's joke: " + e, 81237076); }
             }
             try { Jumbo(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81237001); }
@@ -279,6 +281,35 @@ namespace OpenSeas
         }
 
         public const string EscDef = "Fish_Pit_Escapologist", EelDef = "Fish_Pit_BarsEel";
+
+        // THE ESCAPOLOGIST'S JOKE (round 1394). At night, a diver standing in the doorway of a cage that has been opened
+        // (within a step), with an escapologist spiny mouse near (PickReach), may be shut in: one chance in ShutOdds a look,
+        // it whisks round behind them, swings the door to, and clicks the padlock shut. They are stuck (ShutTicks, half an
+        // hour) until it comes back, looks at them through the bars with its head on one side, and lets them out. It is,
+        // everyone agrees afterwards, quite funny (a little joy). Once a dive.
+        public const float ShutOdds = 0.15f;
+        public const int ShutTicks = 1250;
+
+        static void ShutIn(Map map, PitMapMemory mem, List<Thing> cages)
+        {
+            if (mem.shutIn) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.stances == null || p.stances.stunner == null) continue;
+                Thing cage = null;
+                for (int i = 0; i < cages.Count; i++)
+                    if (mem.opened.Contains(cages[i].thingIDNumber) && cages[i].Position.InHorDistOf(p.Position, 1.5f)) { cage = cages[i]; break; }
+                if (cage == null) continue;
+                FishPawn mouse = Near(map, EscDef, cage.Position, PickReach);
+                if (mouse == null || !Rand.Chance(ShutOdds)) continue;
+                mem.shutIn = true;
+                p.stances.stunner.StunFor(ShutTicks, mouse, false, false, false);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.1f, JoyKindDefOf.Social);
+                MoteMaker.ThrowText(cage.DrawPos, map, "*CLICK*", 4f);
+                Messages.Message("An escapologist spiny mouse has whisked round behind " + p.LabelShort + " in the dark of the drowned menagerie, swung the cage door to and clicked the padlock shut on them. It is sitting on the bars outside with its head on one side, looking at them. It will let them out in a while. Probably.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
         public const float PickReach = 3f, GrabReach = 1.5f;
 
         static FishPawn Near(Map map, string defName, IntVec3 at, float within)

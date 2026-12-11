@@ -684,7 +684,7 @@ What it means for the build:
 - A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
 - ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
 - ~~The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).~~ Done in round 715.
-- ~~The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.~~ Opening done in round 714; the joke of shutting divers in is not.
+- ~~The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.~~ Opening done in round 714; the joke in round 1394.
 - ~~Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.~~ Done in round 1393.
 - ~~A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.~~ Already done in round 711.
 - ~~Peanut crabs at the sushi bar as bar snacks, salted.~~ Already done in round 717.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1394 (11 Dec), the escapologist's joke
+
+At night, a diver standing in the doorway of a cage already opened, with an escapologist spiny mouse nearby, may be shut in (one chance in about seven a look): it whisks round behind them, swings the door to and clicks the padlock (*CLICK*, a message). They are stuck for half an hour until it lets them out again; everyone agrees afterwards it was quite funny (a little joy). Once a dive.
+
+Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs.
 
 ### Round 1393 (11 Dec), old jumbo goes home
 
