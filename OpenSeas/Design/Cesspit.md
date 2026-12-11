@@ -236,6 +236,7 @@ What it means for the build:
     Strike as built and add more.
 
 ## Ideas (add to this every round)
+- **The user (11 Dec): build every open idea below, one a round, except night-only dishes (not worth it).**
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
 - A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
@@ -307,7 +308,7 @@ What it means for the build:
 - ~~Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.~~ Done in round 1142.
 - ~~A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.~~ Done in round 1181.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
-- Night-only dishes: some recipes want a creature that only comes out at night.
+- ~~Night-only dishes: some recipes want a creature that only comes out at night.~~ Dropped (the user, 11 Dec: hard and not worth it).
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - ~~The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.~~ Done in round 1191 (a hide carried in the pack).

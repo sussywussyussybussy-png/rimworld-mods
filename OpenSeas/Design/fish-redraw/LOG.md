@@ -465,3 +465,6 @@
 ## 2026-12-11, round 92: someone who never came up (phase 2)
 - New landmark (layer 2+): a lost diver's worn helmet, maybe a lamp and flares, a few coins on dark silt; a letter with one of six last notes when found
 - Files: Source/PitLandmarks.cs, Design/Cesspit.md
+
+## 2026-12-11, note
+- The user asked for every open idea in Design/Cesspit.md built, one a round, except night-only dishes (struck as dropped)
