@@ -238,7 +238,7 @@ What it means for the build:
 ## Ideas (add to this every round)
 - **The user (11 Dec): build every open idea below, one a round, except night-only dishes (not worth it).**
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
-- A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
+- ~~A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.~~ Done in round 1207 (the tether winch, lengthened for ever at a doubling cost).
 - ~~The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.~~ Done in round 1134.
 - ~~A lost diver's gear, found on a deeper layer, from someone who never came up.~~ Done in round 1206 (a landmark with a note).
 - ~~A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.~~ Done as the pit log (PitLog.cs: every creature seen, the deepest layer reached).
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1207 (11 Dec), the tether winch
+
+A tether winch (OS_PitTether, Building_PitTether in PitTether.cs; Misc, beach only; 60 steel, 40 wood, 30 cloth; art CesspitArt.py `tether`) pays a line down the whirlpool. While the party is on a layer the line reaches, every diver is clipped on: they come straight up without waiting for their breath (CesspitDive.WaitLeft), and the deep angler's lure cannot draw them off (PitLure). The line starts two layers long. The user asked for it to lengthen for ever at a cost that grows exponentially: a button on the winch, "Lengthen the line", splices on one more layer for steel and cloth taken from the beach map, each layer twice the one before (50 steel and 25 cloth for the third, 100 and 50 for the fourth, 200 and 100 for the fifth, 3200 and 1600 for the ninth, and on down the unbottom). The longest line on the beach counts; its inspect pane says how far it reaches.
+Files: Source/PitTether.cs (new), Source/CesspitDive.cs, Source/PitLure.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTether.png.
 
 ### Round 1206 (11 Dec), someone who never came up
 

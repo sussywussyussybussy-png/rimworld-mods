@@ -468,3 +468,7 @@
 
 ## 2026-12-11, note
 - The user asked for every open idea in Design/Cesspit.md built, one a round, except night-only dishes (struck as dropped)
+
+## 2026-12-11, round 93: the tether winch (phase 2)
+- New beach building OS_PitTether: divers on layers within its line's reach skip the breath wait and are not drawn by the angler's lure; starts at 2 layers, "Lengthen the line" adds one for steel and cloth on the map, doubling each time, for ever
+- Files: Source/PitTether.cs (new), Source/CesspitDive.cs, Source/PitLure.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTether.png, Design/Cesspit.md

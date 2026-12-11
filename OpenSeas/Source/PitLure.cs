@@ -54,6 +54,7 @@ namespace OpenSeas
         static void Draw(FishPawn f, Pawn p)
         {
             Map map = f.Map;
+            if (PitTether.Holds(map)) return;                     // clipped on to the tether line, they cannot drift (round 1207)
             if (p.Dead || p.Downed || !p.Spawned || p.InMentalState || !p.Position.InHorDistOf(f.Position, Pull) || p.Position.InHorDistOf(f.Position, 1.5f)) return;
             if (!Rand.Chance(PullChance) || !GenSight.LineOfSight(p.Position, f.Position, map)) return;
             IntVec3 d = f.Position - p.Position;

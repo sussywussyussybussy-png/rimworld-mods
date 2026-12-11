@@ -566,6 +566,7 @@ namespace OpenSeas
         {
             int t;
             if (p == null || !ready.TryGetValue(p, out t)) return 0;
+            if (PitTether.Holds(depth)) return 0;                  // clipped on to the tether line (round 1207)
             return Mathf.Max(0, t - Find.TickManager.TicksGame);
         }
 

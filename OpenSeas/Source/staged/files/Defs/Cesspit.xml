@@ -26917,4 +26917,39 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </statBases>
   </ThingDef>
 
+  <!-- the tether winch (round 1207, PitTether.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitTether</defName>
+    <label>tether winch</label>
+    <description>A heavy wooden winch on the cesspit's beach with a drum of tarred line, paid out down the whirlpool. A diver clipped on to it can be brought straight up, which is a great comfort a long way down.</description>
+    <thingClass>OpenSeas.Building_PitTether</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTether</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>2500</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <Steel>60</Steel>
+      <WoodLog>40</WoodLog>
+      <Cloth>30</Cloth>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+  </ThingDef>
+
 </Defs>
