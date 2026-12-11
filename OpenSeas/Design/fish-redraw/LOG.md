@@ -1226,3 +1226,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 271: a studied eye (phase 2)
 - CompUseEffect_PitStarChart adds the reader to PitLog.chartStudied (saved); PitStars.Tick caps their looks at StudiedLooks (2) with a "*knows where to look*" mote.
 - Files: Source/PitStars.cs, Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 272: a coin in thanks (phase 2)
+- PitStars.Comet adds a granted wisher to PitLog.cometThanks (saved); PitWishes.Thanks on the wishing floor removes them, frees one more handful (mem.coins--), OS_PitThought_ThanksCoin (+2). ErrorOnce 81237069.
+- Files: Source/PitWishes.cs, Source/PitStars.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

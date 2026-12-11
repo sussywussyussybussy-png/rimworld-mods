@@ -65,6 +65,8 @@ namespace OpenSeas
             {
                 Pawn p = ours[j];
                 if (p.Downed || p.InMentalState) continue;
+                try { Thanks(p, map, mem, floor); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a coin left in thanks: " + e, 81237069); }
                 if (mem.coins < Handfuls && floor != null && p.Position.GetTerrain(map) == floor && (p.pather == null || !p.pather.Moving) && Rand.Chance(CoinChance))
                 {
                     mem.coins++;
@@ -103,6 +105,21 @@ namespace OpenSeas
                     break;
                 }
             }
+        }
+
+        // ------------------------------------------------------------------ a coin left in thanks (round 1385)
+        // A colonist whose wish on a comet in the drowned observatory came true (PitLog.cometThanks) remembers, the next
+        // time they stand on the wishing floor, and leaves a coin of their own on it, face up, with "thank you"
+        // scratched on it. The floor seems to approve: it gives up one handful more this dive than it would have.
+        static void Thanks(Pawn p, Map map, PitMapMemory mem, TerrainDef floor)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || floor == null || !log.cometThanks.Contains(p.thingIDNumber) || p.Position.GetTerrain(map) != floor) return;
+            log.cometThanks.Remove(p.thingIDNumber);
+            if (mem.coins > 0) mem.coins--;
+            MoteMaker.ThrowText(p.DrawPos, map, "*leaves a coin*", 3.5f);
+            PitThoughts.Give(p, "OS_PitThought_ThanksCoin");
+            Messages.Message(p.LabelShort + " has remembered the comet they wished on in the drowned observatory, and the wish that came true, and has knelt and set a coin of their own down on the wishing floor, face up, with \"thank you\" scratched on it. The coins around it shift a little, as if making room.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ------------------------------------------------------------------ a stranger's wish (round 1308)

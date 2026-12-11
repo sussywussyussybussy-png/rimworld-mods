@@ -195,6 +195,8 @@ namespace OpenSeas
                 return;
             }
             Find.LetterStack.ReceiveLetter("A wish on a comet", head + PitWishes.Come(home, kind), LetterDefOf.PositiveEvent, new LookTargets(p));
+            PitLog log = PitLog.Get;
+            if (log != null && !log.cometThanks.Contains(p.thingIDNumber)) log.cometThanks.Add(p.thingIDNumber);     // owes the wishing floor a coin (round 1385)
         }
 
         // DINING UNDER THE DROWNED STARS (round 675), from the sushi bar's review: a star lamp in the bar's room at night

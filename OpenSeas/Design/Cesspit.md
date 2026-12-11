@@ -594,7 +594,7 @@ What it means for the build:
 - ~~Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.~~ Done in round 1383.
 - A "constellation platter" on the bar's menu: thirteen pieces laid out in the Shark's Shadow, served only on a clear night.
 - ~~The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.~~ Done in round 676.
-- A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.
+- ~~A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.~~ Done in round 1385.
 - ~~Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.~~ Done in round 677.
 - A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
 - ~~A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.~~ Done in round 1323.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1385 (11 Dec), a coin in thanks
+
+A colonist whose wish on a comet in the drowned observatory came true remembers, the next time they stand on the wishing floor, and leaves a coin of their own on it, face up, "thank you" scratched on it (*leaves a coin*, a message, "said thank you to a comet", +2 for two days). The floor seems to approve: it gives up one more handful that dive. Once per granted wish.
+
+Files: Source/PitWishes.cs, Source/PitStars.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1384 (11 Dec), a studied eye
 
