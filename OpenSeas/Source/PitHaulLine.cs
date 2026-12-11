@@ -104,7 +104,11 @@ namespace OpenSeas
             CesspitDiving.Move(p, up, at);
             back = Find.TickManager.TicksGame + Trip;
             Messages.Message(p.LabelShort + " has gone up the line and is on the beach by the winch.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
-            if (CesspitDive.Empty(from)) d.Abandon();
+            if (CesspitDive.Empty(from))
+            {
+                if (CesspitLayers.DepthOf(from) <= 1) PitSealPup.Bring(from, up);         // the colony's animals come up too (round 1268)
+                d.Abandon();
+            }
         }
 
         static void Send(Pawn p)

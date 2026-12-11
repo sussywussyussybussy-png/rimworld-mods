@@ -757,3 +757,7 @@
 ## 2026-12-11, round 154: every fish tank holds live fish (user request, phase 2)
 - OS_FishTank, OS_PitCrystalCase and OS_PitLumenTank now take live fish (LiveFishPen; the lumen tank through the new LiveFishPen.only). Their setup filters use LiveFish.AllLive. The lumen tank's glow recognises a live lumenfish. The fish tank's and case's descriptions are now flavour only. The ice box and pickling crock are unchanged (flesh).
 - Files: Source/LiveFish.cs, BarProgress.cs, PitCrystalCase.cs, PitLumenTank.cs, Defs/Cooking.xml, Defs/Cesspit.xml; Design/Cesspit.md round 1267. Compiles clean, XML parses. Not tested in the game.
+
+## 2026-12-11, round 155: a whitecoat on the ledge (phase 2)
+- New tameable animal OS_PitHarpSealPup (race and kind, wildness 0.85). It spawns on a third of daytime ice grotto dives (PitSealPup.Tick). When the last colonist surfaces from layer 1 or rides the tether up from it, the colony's animals on the layer come up too (PitSealPup.Bring). Art: Bestiary.py harp_pup.
+- Files: Source/PitSealPup.cs (new), CesspitDive.cs, PitHaulLine.cs, PitHunt.cs, Defs/Cesspit.xml, Bestiary.py, Textures/OpenSeas/FishAnimal/OS_PitHarpSealPup_*.png; Design/Cesspit.md round 1268 (idea struck). Compiles clean, XML parses. Not tested in the game.

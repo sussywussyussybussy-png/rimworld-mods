@@ -817,7 +817,12 @@ namespace OpenSeas
                     }
                     catch (Exception e) { Log.Error("[Open Seas] surfacing from the cesspit: " + e); }
                 }
-                if (CesspitDive.Empty(from)) d.Abandon();
+                if (CesspitDive.Empty(from))
+                {
+                    try { PitSealPup.Bring(from, surface); }         // the colony's animals come up too (PitSealPup.cs, round 1268)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] animals coming up: " + e, 81224489); }
+                    d.Abandon();
+                }
                 return;
             }
             int up = d.depth - 1;

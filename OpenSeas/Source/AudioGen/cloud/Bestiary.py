@@ -14079,6 +14079,26 @@ def harp_seal(p, side):
         for s in (-1, 1): p.dot(0.32 + s * 0.025, 0.14, 0.012, C('1a1a1a'))
 make('Fish_Pit_HarpSeal', harp_seal)
 
+def harp_pup(p, side):
+    # round 1268: a harp seal pup, a whitecoat: a fat round ball of creamy white fluff with a small head, huge wet black
+    # eyes, a little black nose and whiskers; a pet a diver can tame on the ice grotto's ledges (PitSealPup.cs)
+    pup, shade, flip = C('f8f6ee'), C('e4e0d4'), C('dcd8cc')
+    def fluff(d, p):
+        for k in range(5):
+            if side: p.line(path(lambda u, k=k: (-0.26 + 0.1 * k + 0.03 * u, 0.06 + 0.06 * math.sin(u * math.pi)), 6), shade, 3, d)
+            else: p.line(path(lambda u, k=k: (-0.1 + 0.05 * k, -0.24 + 0.1 * k + 0.03 * u), 6), shade, 3, d)
+    _pinniped(p, side, pup, L=0.28, H=0.21, head=(0.15, 0.14), flip=flip, body_deco=fluff, eye=0.0)
+    hx = 0.28 * 0.95 + 0.15 * 0.6
+    if side:
+        p.dot(hx + 0.05, -0.05, 0.04, C('141414'), ol=OL); p.dot(hx + 0.04, -0.065, 0.012, C('ffffff'))
+        p.dot(hx + 0.13, 0.0, 0.018, C('1a1a1a'))
+        for dy in (-0.01, 0.02): p.line([(hx + 0.12, dy), (hx + 0.2, dy - 0.02)], C('c8c4b8'), 2)
+    else:
+        for s_ in (-1, 1):
+            p.dot(s_ * 0.06, hx + 0.03, 0.035, C('141414'), ol=OL); p.dot(s_ * 0.06 - 0.01, hx + 0.02, 0.01, C('ffffff'))
+        p.dot(0, hx + 0.11, 0.018, C('1a1a1a'))
+make('OS_PitHarpSealPup', harp_pup, 0.62)
+
 def bloomback_dugong(p, side):
     # a bloomback dugong: a big slow grey-brown sea cow with a down-turned snout and a whale-like fluke, a whole flower
     # bed on its back: pink and white blooms, green weed and moss
