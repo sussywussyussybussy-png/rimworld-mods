@@ -88,3 +88,9 @@
   Compiled clean; Cesspit.xml parses.
 - Files: Source/PitCrown.cs (new), Source/PitHunt.cs (hook), Source/PitLog.cs (crowned), Source/staged/files/Defs/
   Cesspit.xml (OS_PitThought_CrownStare), Design/Cesspit.md (round 1126; idea struck).
+
+## 2026-12-11, round 13: the choristers' hum (phase 2)
+- Near choristers, a thought that turns from eerie (-3) to nothing to soothing (+4) the longer the diver has been on
+  the layer. Compiled clean; Cesspit.xml parses.
+- Files: Source/PitChorus.cs (HumTick, Set), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
+  (OS_PitThought_ChoristerHum), Design/Cesspit.md (round 1127; idea struck).

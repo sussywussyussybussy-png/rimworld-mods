@@ -79,7 +79,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snow crab march: " + e, 81223986); }
             try { PitCrown.Tick(map); }        // the crownfish looks (PitCrown.cs, round 1126)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crownfish's look: " + e, 81224384); }
-            try { PitChorus.Tick(map); }        // the bellfish chorus (PitChorus.cs, round 1125)
+            try { PitChorus.Tick(map); PitChorus.HumTick(map); }        // the bellfish chorus (PitChorus.cs, round 1125)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bellfish chorus: " + e, 81224383); }
             try { PitThorns.Tick(map); }        // the plants that bite back (PitThorns.cs, round 1123)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plants that bite back: " + e, 81224381); }

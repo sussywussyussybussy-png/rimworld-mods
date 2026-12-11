@@ -350,6 +350,30 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the choristers' hum (PitChorus.cs, round 1127) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ChoristerHum</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the hum of the bone choir</label>
+        <description>The tall white fish hum, all of them, one low note that does not stop for breath, and it comes up through the bones underfoot. I do not like it. I do not like that I cannot tell where it starts.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>used to the hum</label>
+        <description>The choristers' hum. I have stopped listening for where it starts.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>soothed by the hum</label>
+        <description>I have been down among the choristers long enough that the hum is inside me now, low and steady, like being held. I could sleep in it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the crownfish's look (PitCrown.cs, round 1126) -->
   <ThoughtDef>
     <defName>OS_PitThought_CrownStare</defName>
