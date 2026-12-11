@@ -640,3 +640,8 @@
 - PitClams: 1 in 50 opened clams (that do not snap) gives OS_PitPearledPearlfish (650 silver, beauty 20) with a letter.
 - Art drawn (pearledfish). XML parsed, compiled clean.
 - Files: Source/PitClams.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPearledPearlfish.png, Design/Cesspit.md
+
+## 2026-12-11, round 131: the trophy shelf (phase 2)
+- OS_PitTrophyShelf: beach-only; inspect lists rare visitors taken and takers; nearby pawns get OS_PitTrophiesAdmired (+1/+2/+3/+5 by count).
+- Struck glass eels (already worth more than weight) and the trophy half of the Bank-letter idea. Art drawn. XML parsed, compiled clean.
+- Files: Source/PitTrophyShelf.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTrophyShelf.png, Design/Cesspit.md

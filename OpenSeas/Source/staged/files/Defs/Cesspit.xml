@@ -28432,4 +28432,71 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- the rare visitors' trophy shelf (round 1245, PitTrophyShelf.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitTrophyShelf</defName>
+    <label>trophy shelf</label>
+    <description>A long dark shelf for the strangest things the cesspit ever gave up: a mounted head here, a shell there, a fin like a sail, each on a little brass plate with a name engraved under it. Visitors stand in front of it a long time, trying to believe it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTrophyShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Gold>5</Gold>
+    </costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(2,1)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitTrophyShelf" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitTrophiesAdmired</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked at the trophy shelf</label>
+        <description>A shelf with one or two things on it from the bottom of the cesspit. One or two is already more than anyone should have.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>admired the trophy shelf</label>
+        <description>A shelf of the cesspit's rarest creatures, mounted, each with the name of who took it. I read every plate.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>marvelled at the trophy shelf</label>
+        <description>Head after shell after fin, the rarest things of every place down there. Somebody went and got all of those.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>stood a long time at the trophy shelf</label>
+        <description>Every rare thing the cesspit has, nearly, all on one shelf, with names under them. It is the most extraordinary wall I have ever seen.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

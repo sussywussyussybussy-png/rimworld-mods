@@ -376,12 +376,12 @@ What it means for the build:
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
-- Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
-- A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
+- ~~Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.~~ Already so (12 silver a glass eel at 0.03 kg); checked in round 1245.
+- ~~A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.~~ Done in round 1245.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
-- Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
+- ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
 - The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
 - Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1245 (11 Dec), the trophy shelf
+A long dark shelf for the cesspit's beach (OS_PitTrophyShelf: 50 wood and 5 gold, Furniture, beauty 12, beach only) with a mount on a brass plate for each rare visitor the colony has taken (PitLog.taken, with who took it first). Its inspect line counts them out of all and names the last few with their takers; anyone within five cells admires it (OS_PitTrophiesAdmired, a day): one or two +1, three to five +2, six to nine +3, ten or more +5. (Glass eels were checked: already worth far more than their weight.)
+Files: Source/PitTrophyShelf.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (trophyshelf), Textures/OpenSeas/Cesspit/PitTrophyShelf.png.
 
 ### Round 1244 (11 Dec), the pearled pearlfish
 One giant clam in fifty that does not snap shut holds, instead of a pearl, a pearled pearlfish: a pearlfish that crept in to sleep and was coated over, nose to tail (OS_PitPearledPearlfish: 650 silver, beauty 20, a letter). From CompPitClam.Open.
