@@ -652,7 +652,7 @@ What it means for the build:
 - ~~Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.~~ Done in round 701.
 - ~~The calliope whale alive makes every carousel horse rideable at night too, and its breath plays a tune that lifts everyone on the layer.~~ Done in round 703 (the calliope iguana).
 - ~~The ghost-train eel makes a diver jump (a small fright), but a diver who rides the ghost train (follows it) gets a thrill thought.~~ Done in round 705.
-- The big wheel: a feature that, ridden to the top, shows the whole layer (reveals the fog).
+- ~~The big wheel: a feature that, ridden to the top, shows the whole layer (reveals the fog).~~ Done in round 1395.
 - ~~Candyfloss jelly at the sushi bar as a dessert plate that dissolves.~~ Done in round 702 (candyfloss coral for afters).
 - ~~The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.~~ Done in round 705.
 - ~~The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.~~ Done in round 706.
@@ -680,7 +680,7 @@ What it means for the build:
 - A prize booth at home: a building where tickets are cashed in, with a top shelf that shows the big prize (a carousel horse, at 100 tickets).
 - Tickets as a currency with the drowned company's actors (theatre stratum) or the post office: postage paid in fair tickets.
 - ~~A ticket with a lucky number: one in fifty is golden and wins the top prize at once.~~ Done in round 1362.
-- The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.
+- ~~The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.~~ Done in round 1395.
 - A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
 - ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
 - ~~The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).~~ Done in round 715.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1395 (11 Dec), the view from the top
+
+The ride to the top of the big wheel (the drowned fairground's finale, round 709) now shows the whole layer: the fog over it lifts at once. And the colony knows the fairground from above ever after: on any later fairground dive with its rare visitor about, a message points straight to it (and unfogs around it), once a dive.
+
+Files: Source/PitFair.cs, Source/PitMapMemory.cs.
 
 ### Round 1394 (11 Dec), the escapologist's joke
 

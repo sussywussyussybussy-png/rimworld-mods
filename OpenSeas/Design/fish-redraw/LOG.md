@@ -1266,3 +1266,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 281: the escapologist's joke (phase 2)
 - PitMenagerie.ShutIn at night: a diver within 1.5 of an opened cage with Fish_Pit_Escapologist within PickReach, 15% a look, once a dive (mem.shutIn saved): stunned 1250 ticks, a little Social joy, message. ErrorOnce 81237076.
 - Files: Source/PitMenagerie.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 282: the view from the top (phase 2)
+- PitFair.BigWheel clears the layer's fog; PitFair.WheelView (from Tick, after PitLog.fairDone) finds the RareNow creature, flood-unfogs at it and messages its location, once a dive (mem.wheelShown saved). ErrorOnce 81237077.
+- Files: Source/PitFair.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

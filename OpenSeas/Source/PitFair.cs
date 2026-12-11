@@ -63,6 +63,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            try { WheelView(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the view from the big wheel: " + e, 81237077); }
             // CLOSED FOR WINTER (round 1342): in the cesspit's winter, unless the calliope iguana is there to play, the
             // fairground is shut: no carousel, no hoopla, no dodgems, no hall of mirrors; the horses stand still and
             // the stalls have their shutters down. Only the ghost train runs, at night. A message once a dive.
@@ -426,8 +428,29 @@ namespace OpenSeas
         public static readonly string[] Goes = { "carousel", "hoopla", "ghost train", "hall of mirrors", "dodgems" };
         public const string HomeHorseDef = "OS_PitCarouselHorse";
 
+        // THE VIEW FROM THE TOP (round 1395). The ride to the top of the big wheel shows the whole fairground: the fog over
+        // the layer lifts at once. And whoever has been up there knows the place from above ever after: on any later dive
+        // to the drowned fairground with its rare visitor about, a message points straight to it, once a dive (wheelShown).
+        static void WheelView(Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (mem.wheelShown || log == null || !log.fairDone) return;
+            string rare = PitBiomes.RareNow(map);
+            if (rare == null) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Fish == null || f.Fish.defName != rare) continue;
+                mem.wheelShown = true;
+                try { FloodFillerFog.FloodUnfog(f.Position, map); } catch { }
+                Messages.Message("Whoever has been up the big wheel knows the drowned fairground from above, every stall and path of it, and where a thing like that would be: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(f.Fish.label) + " is about this dive, over there.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         static void BigWheel(Pawn p)
         {
+            if (p.MapHeld != null) { try { p.MapHeld.fogGrid.ClearAllFog(); } catch { } }      // the whole layer from the top (round 1395)
             foreach (Map m in Find.Maps)
                 foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_WholeFair");
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HomeHorseDef);
