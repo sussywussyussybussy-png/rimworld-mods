@@ -554,3 +554,8 @@
 - PitPilgrims GameComponent: every 5-8 days, 1-3 friendly visitors walk in to the pit bar only (diver in a pit helmet, collector, deepest-fish seeker), each tipping once at the pit bar (30% / 50% / 100% if deepest >= 8).
 - Hook in Building_SushiBar's bill (SushiBar.cs). Compiled clean. No new art (uses the pit helmet).
 - Files: Source/PitPilgrims.cs, Source/SushiBar.cs, Design/Cesspit.md
+
+## 2026-12-11, round 114: the lumenfish tank (phase 2)
+- OS_PitLumenTank: beach-only storage for lumenfish only; keeps them live and glows cyan (radius 7) while any are in it (CompGlower_LumenTank).
+- Art drawn (lumentank). Compiled clean; XML parsed.
+- Files: Source/PitLumenTank.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLumenTank.png, Design/Cesspit.md

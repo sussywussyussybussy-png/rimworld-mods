@@ -27586,4 +27586,72 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- the lumenfish tank (round 1228, PitLumenTank.cs) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLumenTank</defName>
+    <label>lumenfish tank</label>
+    <description>A round tank of the pit's clear water on an iron foot. Put lumenfish in it and they go on flashing to one another as they did on the twilight shelf, and the whole beach is pale blue with it.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLumenTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <costList>
+      <Steel>35</Steel>
+      <OS_PitPrismSand>15</OS_PitPrismSand>
+    </costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>1</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_Lumenfish</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>Fish_Pit_Lumenfish</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <compClass>OpenSeas.CompGlower_LumenTank</compClass>
+        <glowRadius>7</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

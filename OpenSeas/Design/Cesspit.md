@@ -276,7 +276,7 @@ What it means for the build:
 - ~~Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.~~ Done in round 1211.
 - ~~A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).~~ Done in round 1213.
 - ~~Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).~~ Done in round 1133.
-- Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
+- ~~Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).~~ Done in round 1228.
 - ~~Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.~~ Done in round 1129 (the sprite, not a catch).
 - ~~Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).~~ Done in round 1125.
 - ~~Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).~~ Covered by the pit log and its chapters (round 1217); letters cannot hold a drawing.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1228 (11 Dec), the lumenfish tank
+A round tank of pit water on an iron foot for the cesspit's beach (OS_PitLumenTank: 35 steel and 15 prism sand, Furniture, beach only). It takes lumenfish only, keeps them alive as a fish tank does (rot held at FishTiers.LiveRot below nothing), and while any are in it glows pale cyan, radius 7 (CompGlower_LumenTank: ShouldBeLitNow asks for a lumenfish; it relights itself when that changes). Empty, it is dark. A reason to bring lumenfish up from the twilight shelf.
+Files: Source/PitLumenTank.cs (new), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (lumentank), Textures/OpenSeas/Cesspit/PitLumenTank.png.
 
 ### Round 1227 (11 Dec), pit pilgrims
 Once a pit sushi bar stands on the cesspit's beach, every five to eight days (while its map is loaded and the bar is open, in hours, with a host) one to three people of a friendly faction walk in to it and nowhere else. Each is a diver (in a pit helmet, come to see water that goes down further than any sea; tips 30% of the plate), a collector of strange plates (tips half), or a seeker of the deepest fish there is (tips the whole plate again if the colony has been eight layers down, else 30%). They are ordinary visitors otherwise; the tip is added once, in the bar's bill, with its own line.
