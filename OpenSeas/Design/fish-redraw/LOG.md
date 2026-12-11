@@ -1176,3 +1176,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 259: the sideshow at the bar (phase 2)
 - PitMenagerie.Sign: all Boards' words present among boards in the bar's reach gives SideshowStars (0.35) and a sideshow line; otherwise the single-board behaviour. Struck two stale ideas.
 - Files: Source/PitMenagerie.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 260: called Jumbo (phase 2)
+- CompPitJumboBroom tracks sweeper/run/namedBy/namer (saved); Swept(p) names it after NameDays (7) consecutive sweeps by one colonist; TransformLabel "Jumbo (...)"; namer gets OS_PitThought_TalkedToJumbo (+2) each sweep.
+- Files: Source/PitMenagerie.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

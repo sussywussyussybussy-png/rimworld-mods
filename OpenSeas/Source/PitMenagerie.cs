@@ -465,16 +465,45 @@ namespace OpenSeas
     public class CompPitJumboBroom : ThingComp
     {
         public int last = -999999;
+        // CALLED JUMBO (round 1373): one colonist sweeping with it day after day (a sweep within two days of the last),
+        // NameDays in a row, takes to talking to it, and calls it Jumbo. From then it is Jumbo, and its sweeper is glad of
+        // it every time they sweep ("talked to Jumbo", +2).
+        public const int NameDays = 7;
+        public int sweeper = -1, run, namedBy = -1;
+        public string namer;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref last, "osBroomLast", -999999);
+            Scribe_Values.Look(ref sweeper, "osBroomSweeper", -1);
+            Scribe_Values.Look(ref run, "osBroomRun", 0);
+            Scribe_Values.Look(ref namedBy, "osBroomNamedBy", -1);
+            Scribe_Values.Look(ref namer, "osBroomNamer", null);
         }
 
         public bool Ready { get { return Find.TickManager.TicksGame - last >= GenDate.TicksPerDay; } }
 
-        public override string CompInspectStringExtra() { return Ready ? "Ready to sweep." : "It has swept today."; }
+        // a sweep by p: returns true the moment it is named
+        public bool Swept(Pawn p)
+        {
+            int now = Find.TickManager.TicksGame;
+            bool running = p.thingIDNumber == sweeper && now - last <= 2 * GenDate.TicksPerDay;
+            sweeper = p.thingIDNumber;
+            run = running ? run + 1 : 1;
+            last = now;
+            if (namedBy >= 0 || run < NameDays) return false;
+            namedBy = p.thingIDNumber;
+            namer = p.LabelShort;
+            return true;
+        }
+
+        public override string TransformLabel(string label) { return namedBy >= 0 ? "Jumbo (" + label + ")" : label; }
+
+        public override string CompInspectStringExtra()
+        {
+            return (Ready ? "Ready to sweep." : "It has swept today.") + (namedBy >= 0 ? " " + namer + " calls it Jumbo, and talks to it while they sweep." : "");
+        }
     }
 
     public class CompProperties_PitJumboBroom : CompProperties { public CompProperties_PitJumboBroom() { compClass = typeof(CompPitJumboBroom); } }
@@ -494,7 +523,9 @@ namespace OpenSeas
             try
             {
                 CompPitJumboBroom b = parent.TryGetComp<CompPitJumboBroom>();
-                if (b != null) b.last = Find.TickManager.TicksGame;
+                bool named = b != null && b.Swept(usedBy);
+                if (b != null && b.namedBy == usedBy.thingIDNumber) PitThoughts.Give(usedBy, "OS_PitThought_TalkedToJumbo");
+                if (named) Messages.Message(usedBy.LabelShort + " has swept with old jumbo's whisker broom every day for a week now, and somewhere in there started talking to it while they sweep, about the weather, and the colony, and what they had for dinner. They call it Jumbo. It is Jumbo now.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
                 Map map = usedBy.MapHeld;
                 if (map == null) return;
                 var filth = new List<Thing>();

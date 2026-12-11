@@ -696,7 +696,7 @@ What it means for the build:
 - Patting him on three separate dives makes him follow that diver about the layer.
 - The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).
 - The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.
-- A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.
+- ~~A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.~~ Done in round 1373.
 - The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.
 - Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.
 - An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1373 (11 Dec), called Jumbo
+
+One colonist sweeping with old jumbo's whisker broom day after day (each sweep within two days of the last), seven in a row, takes to talking to it while they sweep, and calls it Jumbo: a message, and from then on its label is "Jumbo (old jumbo's whisker broom)", its inspect line says who calls it that, and every sweep by its namer is "talked to Jumbo" (+2, a day). Named once.
+
+Files: Source/PitMenagerie.cs, Defs/Cesspit.xml.
 
 ### Round 1372 (11 Dec), the sideshow at the bar
 
