@@ -286,3 +286,8 @@
 - On the Mirror biome a diver on the mirror floor may see their reflection a moment late (once a visit each; "*late*", message, "my reflection was late" -1)
 - The pale sole shows it has no reflection: first diver within 2 cells of one on the mirror floor gets "*no reflection*" and a message, once a visit
 - Files: Source/PitMirror.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224415), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_LateReflection), Design/Cesspit.md
+
+## 2026-12-11, round 50: loose fossils in the fossil bed (phase 2)
+- On the Fossil biome a diver beside an OS_PitFeature_Fossil slab may prise out a loose fossil (OS_PitFossil, ammonite in stone), "*chip*" and a message; one per slab, three per visit
+- New art Textures/OpenSeas/Cesspit/PitFossil.png (pitfossil() in CesspitArt.py), checked by eye
+- Files: Source/PitFossils.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224416), Source/staged/files/Defs/Cesspit.xml (OS_PitFossil), Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFossil.png, Design/Cesspit.md

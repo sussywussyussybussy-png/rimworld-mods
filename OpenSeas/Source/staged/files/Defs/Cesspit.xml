@@ -25709,4 +25709,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- a loose fossil from the fossil bed (round 1164, PitFossils.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFossil</defName>
+    <label>fossil</label>
+    <description>A flake of buff stone from the fossil bed with a ribbed shell coiled in it, turned to stone in a sea older than any there is now. It is heavier than it looks, and cold in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFossil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.6</Mass>
+      <Beauty>4</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

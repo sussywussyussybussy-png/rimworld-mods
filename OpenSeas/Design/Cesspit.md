@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1164 (11 Dec), loose fossils in the fossil bed
+- A diver standing beside a fossil slab on the fossil bed may prise a loose fossil out of it ("*chip*", a message): a flake of buff stone with a ribbed ammonite coiled in it (OS_PitFossil, new art PitFossil.png; 45 silver, beauty 4, keeps forever)
+- Each slab gives one, at most three a visit to the layer: a small reason to dive the fossil bed in autumn
+- PitFossils.cs, from PitHunt's 250-tick list; art pitfossil() in CesspitArt.py; ErrorOnce 81224416
+
 ### Round 1163 (11 Dec), the mirror floor's reflections
 - A diver standing on the mirror floor may see their reflection a moment late: it looks up after they have looked down ("*late*", a message, "my reflection was late" -1 for a day), once a visit each
 - The pale sole, the one thing there with no reflection, shows it: the first time a diver comes within two cells of one on the mirror floor, "*no reflection*" and a message, once a visit
