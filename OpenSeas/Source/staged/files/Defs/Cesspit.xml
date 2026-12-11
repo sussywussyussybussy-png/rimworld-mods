@@ -27015,4 +27015,51 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+  <!-- weighted boots (round 1211, PitBoots.cs) -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitWeightedBoots</defName>
+    <label>weighted boots</label>
+    <description>Heavy diver's boots with lead poured into the soles and brass toecaps. On the beach they clump like a horse's hooves; on the cesspit's floor they keep the feet down where they belong, and their wearer strides along while everyone else bobs.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWeightedBoots</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>4000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>4</Mass>
+      <Flammability>0.4</Flammability>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.5</MoveSpeed>
+    </equippedStatOffsets>
+    <costList>
+      <Leather_Plain>30</Leather_Plain>
+      <Steel>25</Steel>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Feet</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <displayPriority>625</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
 </Defs>

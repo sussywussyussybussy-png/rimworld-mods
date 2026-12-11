@@ -484,3 +484,7 @@
 ## 2026-12-11, round 96: suit wear (phase 2)
 - Down the hole to pressure 2+ past a diver's rating: their suit loses a seventh of its hit points; under 40% it is cracked and they use air twice as fast (status line and messages)
 - Files: Source/PitSuitWear.cs (new), Source/CesspitBody.cs, Source/CesspitDive.cs, Design/Cesspit.md
+
+## 2026-12-11, round 97: weighted boots (phase 2)
+- New apparel OS_PitWeightedBoots (feet; tailor's bench; leather + steel): -0.5 move speed worn, +1.1 on cesspit layers via StatPart_PitBoots on MoveSpeed
+- Files: Source/PitBoots.cs (new), Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitWeightedBoots.png, Design/Cesspit.md
