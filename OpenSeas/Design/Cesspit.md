@@ -540,7 +540,7 @@ What it means for the build:
 - ~~A towel ray brought home to the bar, handing out warm towels before the meal.~~ Done in round 1325.
 - ~~The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.~~ Done in round 1359 (the basket pairs with the launderette's odd socks).
 - ~~A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.~~ Done in round 648.
-- Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
+- ~~Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.~~ Done in round 1407.
 - ~~The steam eel surfacing in the spring at night.~~ Done in round 1314.
 - ~~The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.~~ Done in round 1328.
 - ~~A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.~~ Done in round 1360.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1407 (11 Dec), a bottle down the spring
+
+The hot spring at home has a "Pour a bottle down" gizmo: with a bottle of drink (beer, or anything liquor) set down beside it and not forbidden, one bottle goes down the crack, glug glug, and the pipes knock once (PitLog.springBottles, up to 6 waiting). On the next bathhouse dive, the first diver to reach a pool sees them come bobbing up out of the pipes, still cold, and they lie at the pool's edge (PitBath.Bobbing, once a dive, mem.bottleBobbed).
+
+Files: Source/PitBath.cs, Source/PitLog.cs, Source/PitMapMemory.cs.
 
 ### Round 1406 (11 Dec), toffee apples
 

@@ -156,6 +156,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel flatworm: " + e, 81224035); }
                     continue;
                 }
+                try { Bobbing(p, pool, map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a bottle down the spring: " + e, 81237086); }
                 if (night)
                 {
                     try { Plug(p, pool, map, mem); }
@@ -324,6 +326,37 @@ namespace OpenSeas
             FleckMaker.WaterSplash(pool.DrawPos, map, 2f, 4f);
             Messages.Message(p.LabelShort + " has paid " + PrivateFee + " gold tokens into the little brass slot by the roped-off pool, one by one, clink, and the velvet rope has dropped by itself into the water. The private pool: deeper, hotter, the tiles gold and green, and the water in it the best in the house.", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
             return true;
+        }
+
+        // A BOTTLE DOWN THE SPRING (round 1407). At home, a bottle of drink set down beside the hot spring can be poured
+        // down its crack (Building_PitHotSpring's gizmo; PitLog.springBottles keeps what went down, up to MaxBottles).
+        // On the next bathhouse dive, the first diver to reach a pool sees them come bobbing up out of the pipes, still
+        // cold, and they lie at the pool's edge for whoever wants them (once a dive, mem.bottleBobbed).
+        public const int MaxBottles = 6;
+
+        public static bool IsBottle(Thing t)
+        {
+            return t != null && t.def.ingestible != null && t.def.IsDrug && ((t.def.ingestible.foodType & FoodTypeFlags.Liquor) != 0 || t.def.defName == "Beer");
+        }
+
+        static void Bobbing(Pawn p, Thing pool, Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (mem.bottleBobbed || log == null || log.springBottles.Count == 0) return;
+            mem.bottleBobbed = true;
+            var names = new List<string>();
+            foreach (string n in log.springBottles)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(n);
+                if (def == null) continue;
+                Thing t = ThingMaker.MakeThing(def);
+                GenPlace.TryPlaceThing(t, pool.Position, map, ThingPlaceMode.Near);
+                names.Add(t.LabelNoCount);
+            }
+            log.springBottles.Clear();
+            if (names.Count == 0) return;
+            MoteMaker.ThrowText(pool.DrawPos, map, "*bloop*", 3f);
+            Messages.Message("Something has come bobbing up out of the pipes into the pool beside " + p.LabelShort + ", neck first: " + GenText.ToCommaList(names, true) + ", poured down the hot spring at home and come all this way, and still cold. Somebody up there was thinking of the next diver.", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string SaltsDef = "OS_PitBathSalts";
@@ -688,6 +721,50 @@ namespace OpenSeas
                 if (mem != null && now < mem.hotUntil) return true;
             }
             return false;
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            Thing bottle = Bottle();
+            PitLog log = PitLog.Get;
+            var pour = new Command_Action();
+            pour.defaultLabel = "Pour a bottle down";
+            pour.defaultDesc = "Pour a bottle of drink set down beside the spring down the crack, into the drowned bathhouse's pipes, for the next diver to find.";
+            pour.icon = ContentFinder<UnityEngine.Texture2D>.Get("OpenSeas/Cesspit/PitHotSpring", false) ?? BaseContent.BadTex;
+            pour.action = delegate { Pour(); };
+            if (bottle == null) pour.Disable("No bottle of drink beside the spring.");
+            else if (log == null || log.springBottles.Count >= PitBath.MaxBottles) pour.Disable("The pipes are full of bottles already.");
+            yield return pour;
+        }
+
+        Thing Bottle()
+        {
+            if (!Spawned) return null;
+            foreach (IntVec3 c in this.OccupiedRect().ExpandedBy(1))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (PitBath.IsBottle(here[i]) && !here[i].IsForbidden(Faction.OfPlayer)) return here[i];
+            }
+            return null;
+        }
+
+        void Pour()
+        {
+            try
+            {
+                Thing bottle = Bottle();
+                PitLog log = PitLog.Get;
+                if (bottle == null || log == null) return;
+                log.springBottles.Add(bottle.def.defName);
+                string what = bottle.LabelNoCount;
+                if (bottle.stackCount > 1) bottle.SplitOff(1).Destroy(DestroyMode.Vanish); else bottle.Destroy(DestroyMode.Vanish);
+                MoteMaker.ThrowText(DrawPos, Map, "*glug glug glug*", 3f);
+                Messages.Message("Down the crack in the hot spring goes a " + what + ", glug, glug, and a long way below the pipes knock once, as if to say thank you.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] pouring a bottle down the spring: " + e, 81237087); }
         }
 
         public override string GetInspectString()

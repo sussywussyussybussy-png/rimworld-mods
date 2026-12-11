@@ -1323,3 +1323,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - Second bill on the candyfloss machine, OS_DipToffeeApples: 2 sugarfish + 10 berries -> 3 OS_PitToffeeApple (joy food, taste thought OS_PitThought_ToffeeApple +3).
 - Art: CesspitArt.py toffeeapple; looked at it and darkened it toward red.
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitToffeeApple.png, Design/Cesspit.md.
+
+## 2026-12-11, round 294: a bottle down the spring (phase 2)
+- Building_PitHotSpring gizmo "Pour a bottle down": takes one beer/liquor from beside the spring into PitLog.springBottles (max 6).
+- PitBath.Bobbing: on the next bathhouse dive the first diver at a pool sees the bottles bob up there (mem.bottleBobbed).
+- ErrorOnce 81237086-87; next free 81237088.
+- Files: Source/PitBath.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

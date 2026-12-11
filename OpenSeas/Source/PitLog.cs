@@ -52,7 +52,8 @@ namespace OpenSeas
         public List<int> crowned = new List<int>();                                // looked at by a crownfish (PitCrown, round 1126)
         public List<int> scrubbed = new List<int>();                               // scrubbed by the bath matron (PitBath, round 648)
         public int springHotUntil;                                                 // a token dropped down the beach spring (round 649)
-        public bool springTipped;                                                  // and its next burp is generous
+        public bool springTipped;
+        public List<string> springBottles = new List<string>();                   // round 1407: bottles poured down the hot spring, waiting in the bathhouse pipes (PitBath.Bobbing)                                                  // and its next burp is generous
         public List<int> duet = new List<int>();                                   // sang with the diva (PitStage, round 652)
         public bool duetTold;
         public int duetDay = -1, divaYear = -1;                                    // THE DIVA ON THE BEACH: the day of the first duet, the last year she came up (PitStage, round 1317)
@@ -486,6 +487,8 @@ namespace OpenSeas
             if (stamps == null) stamps = new List<int>();
             Scribe_Values.Look(ref springHotUntil, "osPitLogSpringHot", 0);
             Scribe_Values.Look(ref springTipped, "osPitLogSpringTipped", false);
+            Scribe_Collections.Look(ref springBottles, "osPitLogSpringBottles", LookMode.Value);
+            if (springBottles == null) springBottles = new List<string>();
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);
             Scribe_Values.Look(ref noonTold, "osPitLogNoonTold", false);
             Scribe_Values.Look(ref noonFed, "osPitLogNoonFed", false);
