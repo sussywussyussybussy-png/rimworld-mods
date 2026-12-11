@@ -6796,6 +6796,35 @@ def shrimpsponge():
     d.ellipse([110, 22, 146, 34], outline=OUTLINE, width=4, fill=(206, 202, 190, 255))       # the sieve plate on top
     im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitShrimpSponge.png')
 
+def inkmark():
+    # round 1272: a line of the ink squid's marks on the floor, wet black glyphs with a faint blue-green edge
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    rnd = random.Random(1272)
+    glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+    ink = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(ink)
+    for row in range(3):
+        y = 70 + row * 56 + rnd.randint(-6, 6)
+        x = 34 + rnd.randint(0, 20)
+        while x < 210:
+            w = rnd.randint(14, 28)
+            if x + w > 224: break
+            kind = rnd.randint(0, 3)
+            pts = []
+            if kind == 0: pts = [(x, y + 8), (x + w // 2, y - 10), (x + w, y + 8)]
+            elif kind == 1: pts = [(x, y - 8), (x + w // 3, y + 10), (x + 2 * w // 3, y - 8), (x + w, y + 10)]
+            elif kind == 2: pts = [(x + w // 2, y - 12), (x + w // 2, y + 12), (x + w, y + 4)]
+            else: pts = [(x, y), (x + w, y - 6), (x + w // 2, y + 10)]
+            for (a, b) in zip(pts, pts[1:]):
+                g.line([a, b], fill=(80, 220, 190, 110), width=14)
+                d.line([a, b], fill=(20, 22, 32, 235), width=7)
+            if rnd.random() < 0.35:
+                d.ellipse([x + w - 4, y + 14, x + w + 4, y + 22], fill=(20, 22, 32, 220))     # a drip where it runs
+            x += w + rnd.randint(8, 14)
+    glow = glow.filter(ImageFilter.GaussianBlur(5))
+    im.alpha_composite(glow); im.alpha_composite(ink)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PitInkMark.png')
+
 def shellheap():
     # round 1185: only the new midden heap, so the other features are not redrawn
     import os
@@ -6805,5 +6834,5 @@ def shellheap():
         _feature('ShellHeap', random.Random(sum(map(ord, 'ShellHeap')) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'ShellHeap' + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'floatlamp', 'pearledfish', 'trophyshelf', 'bountyboard', 'kettleeggs', 'bookwormskin', 'stonecarpstatue', 'bonemound', 'fishmount', 'stingwash', 'shrimpsponge', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'sourdoughcrock', 'photograph', 'framedportrait', 'studiocamera', 'roomkey', 'pillowchocolate', 'servicebell', 'rinkskates', 'speedbadge', 'mirrorball', 'icecream', 'sodafountain', 'lollipop', 'barberpole', 'remedy', 'carboy', 'homedummy', 'sheetmusic', 'homebandstand', 'hometelephone', 'homepress', 'homefigure', 'homefirebell', 'homekeys', 'homeskittles', 'homenightlamp', 'homebarometer', 'hometownclock', 'homepumpglobe', 'homeshipinbottle', 'homecorndolly', 'homehandprintjug', 'homehorseshoe', 'hometankard', 'homecheesedome', 'homegatebell', 'homelittleskep', 'homelockhorn', 'decompressionchamber', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'pitfossil', 'pitglass', 'pitglasshelmet', 'shellheap', 'geyser', 'tether', 'ropeladder', 'buddy', 'weightedboots', 'heatedstone', 'divemeals', 'stuffedcoelacanth', 'prismsand', 'prismwindow', 'sunglass', 'crystalcase', 'lumentank', 'logshelf', 'banknotebook', 'gearbench', 'pitink', 'ventpaste', 'floatlamp', 'pearledfish', 'trophyshelf', 'bountyboard', 'kettleeggs', 'bookwormskin', 'stonecarpstatue', 'bonemound', 'fishmount', 'stingwash', 'shrimpsponge', 'inkmark', 'keeperfang', 'megtooth', 'nautilusshell', 'ammoniteshell', 'orthoconeshell', 'pitflare', 'newthide', 'prowlertooth', 'toothnecklace', 'diverlamp', 'baitline', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

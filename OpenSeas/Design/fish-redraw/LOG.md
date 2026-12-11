@@ -772,3 +772,7 @@
 
 ## 2026-12-11, round 158: tank stacks hidden, only the swimming fish show (phase 2)
 User request: items kept in the fish tank and show tank are no longer drawn on it (nor their count label); only the swimming fish show. Live fish now swim too (the tier lookup used the live def). Compiled clean. Files: Source/TankHide.cs (new), Source/SushiBar.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 159: the ink squids' index (phase 2)
+- Ink squids leave lines of marks (OS_PitInkMark filth) on the drowned library floor at night; colonists who see one copy it (PitLog.inkRead, saved). Every 4 copied unlocks one of 10 lines of the squids' writing: message per line, letter at the end, shown in the pit log.
+- Files: Source/PitInkMarks.cs (new), Source/PitLog.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitInkMark.png; Design/Cesspit.md round 1272 (idea struck). Compiles clean. Not tested in the game.

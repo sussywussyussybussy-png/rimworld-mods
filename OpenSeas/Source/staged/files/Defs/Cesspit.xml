@@ -29086,4 +29086,24 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </lifeStages>
   </PawnKindDef>
 
+  <!-- THE INK SQUID'S MARKS (PitInkMarks.cs, round 1272) -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>OS_PitInkMark</defName>
+    <label>ink squid's marks</label>
+    <description>A line of small wet marks on the floor, black in the light and faintly blue-green in the dark, in no hand anyone knows. It is already starting to run.</description>
+    <statBases>
+      <Beauty>-5</Beauty>
+      <Cleanliness>-3</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitInkMark</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <filth>
+      <cleaningWorkToReduceThickness>30</cleaningWorkToReduceThickness>
+      <maxThickness>1</maxThickness>
+    </filth>
+  </ThingDef>
+
 </Defs>

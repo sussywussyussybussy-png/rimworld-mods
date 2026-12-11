@@ -350,7 +350,7 @@ What it means for the build:
 - ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
 - ~~More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.~~ All already in (Library, GlassGarden, Underside, BellField); checked in round 1235.
 - ~~The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.~~ Done in round 1262.
-- The ink squid's marks could be read with the Pit Log if enough of them have been seen.
+- ~~The ink squid's marks could be read with the Pit Log if enough of them have been seen.~~ Done in round 1272.
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
 - ~~Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.~~ Done in round 1135.
 - ~~Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.~~ Done in round 1140.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1272 (11 Dec), the ink squids' index
+At night in the drowned library an ink squid now and then leaves a line of its marks on the floor where it is (OS_PitInkMark, a filth that can be mopped; at most a dozen at once). A colonist within four cells who can see a line copies it down before it runs, and it is gone. Every four lines copied, one more line of what the squids are writing can be read: ten lines in all, the library's own index (letters let go into the sea, filed by how much the hand shook; under D, for divers, a line for everyone who comes down). Each new line comes with a message, the last with a letter, and the pit log shows them under "The ink squids' index". ErrorOnce 81224492. Not tested in the game.
+Files: Source/PitInkMarks.cs (new), Source/PitLog.cs (inkRead, saved; the page), Source/PitHunt.cs (the tick), Defs/Cesspit.xml (OS_PitInkMark), CesspitArt.py inkmark, Textures/OpenSeas/Cesspit/PitInkMark.png.
 
 ### Round 1271 (11 Dec), tank stacks hidden
 At the user's request, the stacks kept in a fish tank or a show tank are no longer drawn lying on the glass, nor is their count: what a tank holds is shown only by the fish swimming in it. TankHide.cs prefixes Thing/ThingWithComps Print, DynamicDrawPhaseAt and DrawGUIOverlay and skips any item standing on a tank. The swim drawing (BarMap.DrawTankFish) now also takes live fish (it looked their tier up on the live def, so they did not swim). ErrorOnce 81224491. Not tested in the game.
