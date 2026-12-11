@@ -117,3 +117,9 @@
 ## 2026-12-11, round 18: out of season (phase 2)
 - One layer in twenty (1 to 8) is made as another season's place, with a message. Compiled clean.
 - Files: Source/CesspitDive.cs (Make, OutOfSeason), Design/Cesspit.md (round 1132; idea struck).
+
+## 2026-12-11, round 19: the lamp-jaw's lure (phase 2)
+- A diver who comes close to a lamp-jaw is bitten and stunned first, once per jaw and diver; its dishes glow yellow.
+  Compiled clean.
+- Files: Source/PitLure.cs (new), Source/PitHunt.cs (hook), Source/PitGlow.cs (LampJaw light), Design/Cesspit.md
+  (round 1133; idea struck).
