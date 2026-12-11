@@ -43,6 +43,10 @@
 //    birds down: every day creature of the loft on the layer, and the homing dodo if it is there, comes in to the loft
 //    (a Goto beside it), and everyone within HourCarry of the loft gets "the fancier's hour" (+3) and HourJoy.
 //    ErrorOnce 81237095.
+//  - The homing dodo (round 1118, Homing). While the rare visitor is on the layer, the first diver to come within
+//    DodoReach of it, once a dive (dodoHomed), finds it has brought stragglers in under its wings: DodoBrings birds from
+//    the race book that the colony has not clocked in (PitLog.birdsHome), and the diver clocks them all in at once
+//    ("clocked one in", joy). A letter. ErrorOnce 81237096.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -69,6 +73,8 @@ namespace OpenSeas
         public const float StoopRange = 12f, StoopOdds = 0.25f, BalkRange = 6f;
         public const int BalkTicks = 500;
         public const int FancierHour = 16;
+        public const float DodoReach = 3f;
+        public const int DodoBrings = 2;
         public const float HourCarry = 10f, HourJoy = 0.1f;
 
         // "whose|what": the bird as the race book has it, and what became of it
@@ -108,6 +114,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Down: " + e, 81224370); } catch { } }
                 try { Ring(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Ring: " + e, 81224371); } catch { } }
+                try { Homing(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Homing: " + e, 81237096); } catch { } }
                 try { Rattle(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.Rattle: " + e, 81237095); } catch { } }
             }
@@ -243,6 +251,35 @@ namespace OpenSeas
                 MoteMaker.ThrowText(k.DrawPos, map, "*eep! eep!*", 4f);
                 Messages.Message("A basket pika darted into " + p.LabelShort + "'s pack in the dark of the drowned pigeon loft, eep, eep, and out again, and in again, shifting everything about, and was gone. When " + p.LabelShort + " looked, the pack was as neat as a pigeon basket packed for the train, everything in its place and room to spare. For a good while they will carry more: packed for the train.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the homing dodo (round 1118)
+        static void Homing(Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (mem.dodoHomed || log == null) return;
+            List<Pawn> dodos = PitLido.Alive(map, WhaleDef);
+            if (dodos.Count == 0) return;
+            Pawn dodo = dodos[0], who = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(dodo.Position, DodoReach)) { who = p; break; }
+            if (who == null) return;
+            mem.dodoHomed = true;
+            var fresh = new List<int>();
+            for (int i = 0; i < Birds.Length; i++) if (!log.birdsHome.Contains(Whose(i))) fresh.Add(i);
+            fresh.Shuffle();
+            var names = new List<string>();
+            for (int i = 0; i < fresh.Count && names.Count < DodoBrings; i++) { log.birdsHome.Add(Whose(fresh[i])); names.Add(Whose(fresh[i])); }
+            MoteMaker.ThrowText(dodo.DrawPos, map, "*a low, deep coo*", 5f);
+            if (names.Count == 0)
+            {
+                Messages.Message("The homing dodo lifted its stubby wings for " + who.LabelShort + " in the drowned pigeon loft, and there was nothing under them: every bird in the race book is home already. It looked pleased about that.", new LookTargets(dodo), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            PitThoughts.Give(who, "OS_PitThought_ClockedIn");
+            if (who.needs != null && who.needs.joy != null) who.needs.joy.CurLevel += ClockJoy;
+            Find.LetterStack.ReceiveLetter("Under the dodo's wings",
+                "The homing dodo has come up to " + who.LabelShort + " in the drowned pigeon loft, slow and enormous, and lifted its little stubby wings, and under them, as warm as a nest box, were stragglers: " + names.ToCommaList(true) + ", come home at last the long way round, with the great-grandmother of all pigeons to show them the way.\n\n" + who.LabelShort + " clocked them in, one after another, and the old clock struck for each. (" + log.birdsHome.Count + " of " + Birds.Length + " birds.)",
+                LetterDefOf.PositiveEvent, new LookTargets(dodo));
         }
 
         // ---------------------------------------------------------------- the fancier's hour (round 1117)

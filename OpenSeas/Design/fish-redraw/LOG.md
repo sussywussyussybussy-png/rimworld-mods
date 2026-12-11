@@ -1367,3 +1367,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitLoft.Rattle: at 16-17h a diver at the loft (once a dive, mem.cornRattled) calls the loft's day creatures and the homing dodo to it (Goto); OS_PitThought_FanciersHour +3 and joy within 10.
 - ErrorOnce 81237095; next free 81237096.
 - Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 302: the pigeon loft, the homing dodo (phase 2)
+- PitLoft.Homing (by day): the first diver within 3 of the homing dodo (once a dive, mem.dodoHomed) clocks in up to 2 fresh race-book birds at once, with a letter.
+- ErrorOnce 81237096; next free 81237097.
+- Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
