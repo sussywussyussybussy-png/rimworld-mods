@@ -1172,3 +1172,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 258: fair night at the bar (phase 2)
 - PitFair.Afters(bar, diner, ref why): horse + candyfloss jelly + goldfish/bowl near the bar: +FairNightStars (0.2), review line, OS_PitThought_FairNight (+3) to the diner. Call site in SushiBar.Finished updated. Audits (scribe keys, unsaved fields, thought stages, social thoughts) all clean.
 - Files: Source/PitFair.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 259: the sideshow at the bar (phase 2)
+- PitMenagerie.Sign: all Boards' words present among boards in the bar's reach gives SideshowStars (0.35) and a sideshow line; otherwise the single-board behaviour. Struck two stale ideas.
+- Files: Source/PitMenagerie.cs, Design/Cesspit.md.

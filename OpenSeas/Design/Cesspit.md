@@ -686,9 +686,9 @@ What it means for the build:
 - The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).
 - The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.
 - Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.
-- A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.
-- Peanut crabs at the sushi bar as bar snacks, salted.
-- Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.
+- ~~A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.~~ Already done in round 711.
+- ~~Peanut crabs at the sushi bar as bar snacks, salted.~~ Already done in round 717.
+- ~~Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.~~ Done in round 1372 (the review, not extra diners).
 - THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.
 - Boards as currency with the drowned company (the theatre): they buy them for scenery.
 - Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1372 (11 Dec), the sideshow at the bar
+
+All eight of the drowned menagerie's painted boards (each a different one, THE SEA SERPENT to THE WORLD'S SMALLEST WHALE) in reach of the sushi bar make it a sideshow: +0.35 stars instead of a single board's +0.1, and its own line in the review ("half the room had come in just to read them all, and stayed to eat"). Struck two stale ideas already built (peanut crabs on the counter, round 717; a board over the bar, round 711).
+
+Files: Source/PitMenagerie.cs.
 
 ### Round 1371 (11 Dec), fair night at the bar
 

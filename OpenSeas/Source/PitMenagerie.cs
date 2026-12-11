@@ -132,7 +132,7 @@ namespace OpenSeas
         }
 
         public const string BoardDef = "OS_PitMenagerieBoard";
-        public const float BoardOdds = 0.35f, SignStars = 0.1f;
+        public const float BoardOdds = 0.35f, SignStars = 0.1f, SideshowStars = 0.35f;
 
         static void Board(Pawn p, Map map, Thing cage, string words)
         {
@@ -152,6 +152,19 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return 0f;
             List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            // THE SIDESHOW (round 1372): every one of the menagerie's boards (all of Boards, each words different) in the
+            // bar's reach and the bar is a sideshow: SideshowStars instead of SignStars, and its own line in the review.
+            var seen = new HashSet<string>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_PitMenagerieBoard b = all[i] as Building_PitMenagerieBoard;
+                if (b != null && b.Spawned && b.words != null && b.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) seen.Add(b.words);
+            }
+            if (seen.Count >= Boards.Length)
+            {
+                why += ", the whole drowned menagerie's sideshow round the walls, THE SEA SERPENT to THE WORLD'S SMALLEST WHALE, every painted board of them, and half the room had come in just to read them all, and stayed to eat";
+                return SideshowStars;
+            }
             for (int i = 0; i < all.Count; i++)
             {
                 Building_PitMenagerieBoard b = all[i] as Building_PitMenagerieBoard;
