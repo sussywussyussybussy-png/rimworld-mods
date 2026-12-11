@@ -29745,4 +29745,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- A PLANETARIUM IN THE BEDROOM (round 1322, ThoughtWorker_PitPlanetarium in PitStars.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Planetarium</defName>
+    <workerClass>OpenSeas.ThoughtWorker_PitPlanetarium</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>sleeps under the drowned sky</label>
+        <description>All twelve of the drowned constellations are up on my bedroom walls. I lie there and find them one after the other, the Kettle, the Little Diver, the Two Anchors, until I am asleep.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

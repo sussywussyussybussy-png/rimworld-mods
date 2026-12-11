@@ -584,7 +584,7 @@ What it means for the build:
 - The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
 - A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.
 - The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
-- Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.
+- ~~Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.~~ Done in round 1322.
 - A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.
 - The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
 - ~~The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.~~ Done in round 674.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1322 (11 Dec), a planetarium in the bedroom
+Star charts (round 671) of all twelve drowned constellations, or the great star chart (round 679), in the room where a colonist has their bed: they sleep under the drowned sky, +4 for as long as it is so (new situational thought OS_PitThought_Planetarium, ThoughtWorker_PitPlanetarium in PitStars.cs, counting distinct constellations among the charts in the bed's room). A bedroom gallery to go with the bar's planetarium.
+Files: Source/PitStars.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1321 (11 Dec), a tick timer by the stove
 A tick crab timer (round 666) set down within about four steps of the stove or counter a cook is working a bill at keeps them in time, click by click: cooking speed x1.1 while they work there (new StatPart_PitTickTimer on CookSpeed, added at startup with the other stat parts; the stat's explanation names it). So the timers are useful in the kitchen as well as at the bar.

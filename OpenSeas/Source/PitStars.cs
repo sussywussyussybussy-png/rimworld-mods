@@ -506,4 +506,32 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading a star chart: " + e, 81224063); }
         }
     }
+
+    // A PLANETARIUM IN THE BEDROOM (round 1322): star charts of all twelve constellations (or the great chart) in the
+    // room where a colonist has their bed, and they sleep under the drowned sky: +4, for as long as it is so.
+    public class ThoughtWorker_PitPlanetarium : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || p.ownership == null) return ThoughtState.Inactive;
+            Building_Bed bed = p.ownership.OwnedBed;
+            if (bed == null || !bed.Spawned) return ThoughtState.Inactive;
+            Room room = bed.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return ThoughtState.Inactive;
+            return Whole(room) ? ThoughtState.ActiveDefault : ThoughtState.Inactive;
+        }
+
+        public static bool Whole(Room room)
+        {
+            var seen = new HashSet<string>();
+            foreach (Thing t in room.ContainedAndAdjacentThings)
+            {
+                if (t.def.defName == PitStars.GreatChartDef) return true;
+                if (t.def.defName != PitStars.ChartDef) continue;
+                CompPitStarChart c = t.TryGetComp<CompPitStarChart>();
+                if (c != null && !c.constellation.NullOrEmpty() && Array.IndexOf(PitStars.Constellations, c.constellation) >= 0) seen.Add(c.constellation);
+            }
+            return seen.Count >= PitStars.Constellations.Length;
+        }
+    }
 }

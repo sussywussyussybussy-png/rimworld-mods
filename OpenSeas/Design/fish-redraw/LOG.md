@@ -972,3 +972,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 208: a tick timer by the stove (phase 2)
 - A tick crab timer within ~4 cells of the workbench a cook is doing a bill at: CookSpeed x1.1 (StatPart_PitTickTimer, added at startup).
 - Files: Source/PitClock.cs, Source/Cooking.cs; Design/Cesspit.md round 1321. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 209: a planetarium in the bedroom (phase 2)
+- Star charts of all twelve constellations (or the great chart) in a colonist's bedroom: +4 situational "sleeps under the drowned sky" (ThoughtWorker_PitPlanetarium).
+- Files: Source/PitStars.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1322. Compiles clean. Not tested in the game.
