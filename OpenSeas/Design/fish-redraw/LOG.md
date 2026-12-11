@@ -590,3 +590,8 @@
 - Checked Item 13 checkpoints: already in PitImagine.Checkpoints; struck in the ideas list.
 - Art drawn (banknotebook). XML parsed, compiled clean.
 - Files: Source/PitBankNotebook.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBankNotebook.png, Design/Cesspit.md
+
+## 2026-12-11, round 121: sent up the line (phase 2)
+- PitHaulLine: "Send up the line" on divers in tether reach sends the carried (or most valuable pack) stack to the winch on the beach; one trip per 2500 ticks.
+- Checked the "more strata" idea: all four already exist; struck. Compiled clean. Uses the winch's art for the icon.
+- Files: Source/PitHaulLine.cs, Source/CesspitDive.cs, Design/Cesspit.md

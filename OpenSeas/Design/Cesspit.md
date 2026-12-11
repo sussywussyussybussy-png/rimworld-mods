@@ -252,7 +252,7 @@ What it means for the build:
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
 - ~~A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.~~ Done in round 1214 as the on-screen gauge (the dive buttons already list each diver's status).
-- A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
+- ~~A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.~~ Done in round 1235, on the tether winch's line.
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
 - ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
@@ -348,7 +348,7 @@ What it means for the build:
 - ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
 - ~~Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.~~ Done in round 1146.
 - ~~The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.~~ Done in round 1233.
-- More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
+- ~~More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.~~ All already in (Library, GlassGarden, Underside, BellField); checked in round 1235.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
 - ~~Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.~~ Done in round 1139.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1235 (11 Dec), sent up the line
+Where the tether winch's line reaches, a diver on a layer has "Send up the line": the stack in their hands, or else the most valuable stack in their pack, is wound up to the winch and set down beside it on the beach. The line takes an hour to go up and come back (2500 ticks, the whole party; not saved), so one stack a trip. No room by the winch and it stays with the diver. Another reason to lengthen the line. (The four strata in the ideas list were checked: all already in.)
+Files: Source/PitHaulLine.cs (new), Source/CesspitDive.cs (the button, with the others).
 
 ### Round 1234 (11 Dec), Bank's notebook
 Bank's notebook on a little driftwood stand for the cesspit's beach (OS_PitBankNotebook: 20 wood, Furniture, beach only). Its button, "Read Bank's notebook", opens it: every creature Bank has imagined with the dishes it gave, first to best ("(done)" at three), how many dishes from how many creatures, the general pit dishes opened, and how many imaginings to the next. Read from PitImagine; nothing new saved. (Item 13's checkpoints were checked and are already in, PitImagine.Checkpoints.)
