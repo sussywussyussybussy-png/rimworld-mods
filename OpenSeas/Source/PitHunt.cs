@@ -33,6 +33,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -462,6 +463,12 @@ namespace OpenSeas
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, true, transitionSilently: true))
                     {
                         turned.Add(f);
+                        try                                                         // heard (round 1200, PitHuntAudio.py)
+                        {
+                            SoundDef heard = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_HunterTurns");
+                            if (heard != null) heard.PlayOneShot(new TargetInfo(f.Position, map));
+                        }
+                        catch { }
                         try { PitWaxworks.EyesTurn(d, f, map); }            // the wax figures' glass eyes turn to look at it (round 946)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the glass eyes: " + e, 81224231); }
                         try { PitFireStation.BellGoes(d, f, map); }         // the alarm terror bird sets the bell going (round 952)

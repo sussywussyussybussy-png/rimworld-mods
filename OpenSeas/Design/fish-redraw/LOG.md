@@ -437,3 +437,7 @@
 ## 2026-12-11, round 85: the dive heard (phase 2)
 - New sounds OS_Pit_DiveDown (arriving on a layer) and OS_Pit_DiveUp (surfacing), played from CesspitDive.Move; 4 generated clips
 - Files: Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitDiveAudio.py (new), Sounds/OpenSeas/Cesspit/DiveDown1-2.wav, DiveUp1-2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 86: a hunter turns, heard (phase 2)
+- New sound OS_Pit_HunterTurns (3 generated clips) played where a creature turns on a diver
+- Files: Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitHuntAudio.py (new), Sounds/OpenSeas/Cesspit/HunterTurns1-3.wav, Design/Cesspit.md

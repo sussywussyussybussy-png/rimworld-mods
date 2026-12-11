@@ -26812,4 +26812,24 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- a hunter turns on a diver (round 1200, PitHunt; Source/AudioGen/cloud/PitHuntAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_HunterTurns</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/HunterTurns1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/HunterTurns2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/HunterTurns3</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>40</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>40</min><max>160</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>
