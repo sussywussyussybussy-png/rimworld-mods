@@ -679,7 +679,7 @@ What it means for the build:
 - At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).
 - A prize booth at home: a building where tickets are cashed in, with a top shelf that shows the big prize (a carousel horse, at 100 tickets).
 - Tickets as a currency with the drowned company's actors (theatre stratum) or the post office: postage paid in fair tickets.
-- A ticket with a lucky number: one in fifty is golden and wins the top prize at once.
+- ~~A ticket with a lucky number: one in fifty is golden and wins the top prize at once.~~ Done in round 1362.
 - The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.
 - A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
 - ~~The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.~~ Done in round 1342.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1362 (11 Dec), a golden ticket
+
+One fair ticket in fifty comes out gold, with a lucky number stamped on it ("*a GOLDEN ticket!*"), and the fairground's bell rings: it wins the top prize at once, a carousel horse off its pole (minified at the diver's feet), a letter, and "a golden ticket" (+6, three days). It can happen again; every one is another horse.
+
+Files: Source/PitFair.cs, Defs/Cesspit.xml.
 
 ### Round 1361 (11 Dec), the organ wakes the early sleepers
 

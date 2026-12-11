@@ -30448,4 +30448,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldenTicket</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a golden ticket</label>
+        <description>My ticket came out gold, with a lucky number on it, and the whole drowned fair rang its bell for me, and a carousel horse came down off its pole. Nobody ever wins the top prize. I did.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

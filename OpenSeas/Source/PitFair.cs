@@ -383,6 +383,7 @@ namespace OpenSeas
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TicketDef);
                 if (def == null || p.MapHeld == null) return;
+                if (Rand.Chance(1f / GoldenOdds) && Golden(p, go)) return;
                 GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.PositionHeld, p.MapHeld, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(p.DrawPos, p.MapHeld, "*a ticket*", 2f);
             }
@@ -395,6 +396,25 @@ namespace OpenSeas
                 if (log.fairGone.Count >= Goes.Length && !log.fairDone) { log.fairDone = true; BigWheel(p); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the big wheel: " + e, 81224098); }
+        }
+
+        // A GOLDEN TICKET (round 1362): one ticket in GoldenOdds comes out of the machine gold, with a lucky number on it,
+        // and the fairground's bell rings for it: it wins the top prize at once, a carousel horse off its pole (OS_PitCarouselHorse,
+        // minified at the diver's feet), and the diver has "a golden ticket" (+6). It can happen again; every one is a horse.
+        public const int GoldenOdds = 50;
+
+        static bool Golden(Pawn p, string go)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HomeHorseDef);
+            if (def == null) return false;
+            Thing horse = ThingMaker.MakeThing(def);
+            Thing put = def.Minifiable ? MinifyUtility.MakeMinified(horse) : horse;
+            if (!GenPlace.TryPlaceThing(put, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near)) return false;
+            int lucky = Rand.RangeInclusive(1, 999);
+            MoteMaker.ThrowText(p.DrawPos, p.MapHeld, "*a GOLDEN ticket!*", 4f);
+            PitThoughts.Give(p, "OS_PitThought_GoldenTicket");
+            Find.LetterStack.ReceiveLetter("A golden ticket", "The ticket that came out for " + p.LabelShort + " at the " + go + " was gold, not paper, with a lucky number stamped on it, " + lucky + ", and somewhere in the drowned fairground a bell began to ring, and would not stop.\n\nThe top prize. A carousel horse came down off its pole by itself, cream and gold, and stood there waiting for " + p.LabelShort + " to take it home.", LetterDefOf.PositiveEvent, new LookTargets(put));
+            return true;
         }
 
         // THE BIG WHEEL (round 709), the fairground's finale. Once ever (PitLog.fairDone), when the colony's divers have had
