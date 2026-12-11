@@ -612,6 +612,11 @@ namespace OpenSeas
                 try { Hands(map, mem, master); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the postmaster: " + e, 81224082); }
             }
+            if (!night)
+            {
+                try { Frank(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish: " + e, 81224539); }
+            }
             try { Handwriting(map, mem, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea's handwriting: " + e, 81224538); }
             int looks = master != null ? 1 : Looks;
@@ -742,6 +747,49 @@ namespace OpenSeas
             made.Add(t);
         }
 
+        // FRANKED (round 1333). By day a franking paddlefish that comes within FrankReach of a drowned mailbag, lying on
+        // the floor or carried by a diver, brings its paddle down on it, thump: franked (CompPitMailbag.franked). The
+        // postage is paid at last, and a franked bag, opened, gives twice the coins, a second parcel, and a drowned stamp.
+        public const float FrankReach = 2f;
+
+        static void Frank(Map map)
+        {
+            ThingDef bag = DefDatabase<ThingDef>.GetNamedSilentFail(BagDef);
+            if (bag == null) return;
+            var bags = new List<Thing>();
+            foreach (Thing t in map.listerThings.ThingsOfDef(bag)) bags.Add(t);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (t.def == bag) bags.Add(t);
+                if (p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def == bag) bags.Add(p.carryTracker.CarriedThing);
+            }
+            if (bags.Count == 0) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != "Fish_Pit_FrankingCrab") continue;
+                for (int i = 0; i < bags.Count; i++)
+                {
+                    CompPitMailbag c = bags[i].TryGetComp<CompPitMailbag>();
+                    if (c == null || c.franked || !bags[i].PositionHeld.InHorDistOf(f.Position, FrankReach)) continue;
+                    c.franked = true;
+                    MoteMaker.ThrowText(f.DrawPos, map, "*THUMP*", 3f);
+                    Pawn holder = bags[i].ParentHolder as Pawn;
+                    if (holder == null && bags[i].ParentHolder is Pawn_InventoryTracker) holder = ((Pawn_InventoryTracker)bags[i].ParentHolder).pawn;
+                    if (holder == null && bags[i].ParentHolder is Pawn_CarryTracker) holder = ((Pawn_CarryTracker)bags[i].ParentHolder).pawn;
+                    Messages.Message("A franking paddlefish has nosed up to the drowned mailbag" + (holder != null ? " " + holder.LabelShort + " is carrying" : "") + " and brought its paddle down on it, thump: a round dark mark across the buckle. Franked. The postage is paid, after all this time.", holder != null ? new LookTargets(holder) : new LookTargets(bags[i].PositionHeld, map), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+            }
+        }
+
+        public static Thing MakeStamp()
+        {
+            var made = new List<Thing>();
+            Peel(made);
+            return made.Count > 0 ? made[0] : null;
+        }
+
         public static Thing MakeLetter()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
@@ -781,23 +829,47 @@ namespace OpenSeas
                     Thing l = PitPost.MakeLetter();
                     if (l != null) GenPlace.TryPlaceThing(l, at, map, ThingPlaceMode.Near);
                 }
+                CompPitMailbag mb = parent.TryGetComp<CompPitMailbag>();
+                bool franked = mb != null && mb.franked;         // round 1333: postage paid
                 Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-                silver.stackCount = Rand.Range(20, 61);
+                silver.stackCount = Rand.Range(20, 61) * (franked ? 2 : 1);
                 GenPlace.TryPlaceThing(silver, at, map, ThingPlaceMode.Near);
                 string parcel = null;
-                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.Parcels[Rand.Range(0, PitPost.Parcels.Length)]);
-                if (pd != null)
+                for (int k = 0; k < (franked ? 2 : 1); k++)
                 {
+                    ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.Parcels[Rand.Range(0, PitPost.Parcels.Length)]);
+                    if (pd == null) continue;
                     Thing t = ThingMaker.MakeThing(pd, pd.MadeFromStuff ? GenStuff.DefaultStuffFor(pd) : null);
                     t.stackCount = Mathf.Max(1, Mathf.Min(pd.stackLimit, Rand.Range(3, 11)));
                     GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near);
-                    parcel = t.LabelNoCount;
+                    parcel = parcel == null ? t.LabelNoCount : parcel + " (and a second parcel, of " + t.LabelNoCount + ")";
                 }
-                Messages.Message(usedBy.LabelShort + " has unbuckled the drowned mailbag. Out slide " + PitPost.BagLetters + " letters, a slither of coins that was the postage, and " + (parcel != null ? "a parcel done up in string, with " + parcel + " inside, sent by somebody to somebody, and never got there." : "a parcel done up in string, empty."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                if (franked)
+                {
+                    Thing stamp = PitPost.MakeStamp();
+                    if (stamp != null) GenPlace.TryPlaceThing(stamp, at, map, ThingPlaceMode.Near);
+                }
+                Messages.Message(usedBy.LabelShort + " has unbuckled the drowned mailbag. Out slide " + PitPost.BagLetters + " letters, a slither of coins that was the postage, and " + (parcel != null ? "a parcel done up in string, with " + parcel + " inside, sent by somebody to somebody, and never got there." : "a parcel done up in string, empty.") + (franked ? " It was franked, so the postage is all there, twice over, and a stamp that never got stuck on." : ""), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening the mailbag: " + e, 81224087); }
         }
     }
+
+    // a drowned mailbag's franking (round 1333)
+    public class CompPitMailbag : ThingComp
+    {
+        public bool franked;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref franked, "osBagFranked", false);
+        }
+
+        public override string CompInspectStringExtra() { return franked ? "Franked: a round dark mark across the buckle." : null; }
+    }
+
+    public class CompProperties_PitMailbag : CompProperties { public CompProperties_PitMailbag() { compClass = typeof(CompPitMailbag); } }
 
     // a drowned stamp, one of PitPost.Stamps (round 698)
     public class CompPitStamp : ThingComp

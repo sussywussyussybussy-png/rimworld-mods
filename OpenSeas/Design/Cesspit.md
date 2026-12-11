@@ -641,7 +641,7 @@ What it means for the build:
 - ~~The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.~~ Done in round 697.
 - Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.
 - Mailbags sold to a trader for more than the contents, because collectors want them sealed.
-- A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.
+- ~~A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.~~ Done in round 1333.
 - The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.
 - The misprinted Shark's Shadow sells for ten times the others to the right trader.
 - A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1333 (11 Dec), franked
+By day in the sea's post office, a franking paddlefish that comes within two cells of a drowned mailbag, lying on the floor or carried by a diver (inventory or in hand), brings its paddle down on it: franked (CompPitMailbag, shown on inspect; a message). A franked bag, opened, gives twice the coins, a second parcel, and a drowned stamp for the album (PitPost.Frank, PitPost.MakeStamp, CompUseEffect_PitMailbag).
+Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1332 (11 Dec), the sea's handwriting
 At night in the sea's post office, an inkwell fanworm now and then leaves a line of its looping writing on the floor behind it (OS_PitSeaHandwriting, a filth that stays till mopped; at most eight at once; art PitSeaHandwriting.png). A diver who comes within two cells of one, day or night, reads it, once a dive each (PitMapMemory.readHand): a line out of somebody's letter, copied by the sea from memory, in a message, and "read the sea's handwriting" (+1) (PitPost.Handwriting).

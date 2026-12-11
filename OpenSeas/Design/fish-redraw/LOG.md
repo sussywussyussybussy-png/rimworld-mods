@@ -1016,3 +1016,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 219: the sea's handwriting (phase 2)
 - Inkwell fanworms leave lines of looping writing on the post office floor at night (OS_PitSeaHandwriting filth, new art); a diver passing reads a line from somebody's letter, +1, once a dive (PitPost.Handwriting).
 - Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSeaHandwriting.png; Design/Cesspit.md round 1332. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 220: franked (phase 2)
+- Franking paddlefish now frank a drowned mailbag that comes near them by day; a franked bag opens with double coins, a second parcel and a drowned stamp (PitPost.Frank, CompPitMailbag).
+- Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1333. Compiles clean. Not tested in the game.

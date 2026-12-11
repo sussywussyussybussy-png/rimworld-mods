@@ -15808,6 +15808,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_UseEffect">
         <compClass>OpenSeas.CompUseEffect_PitMailbag</compClass>
       </li>
+      <li Class="OpenSeas.CompProperties_PitMailbag" />
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
   </ThingDef>
