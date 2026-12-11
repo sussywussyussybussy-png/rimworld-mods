@@ -26952,4 +26952,67 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </placeWorkers>
   </ThingDef>
 
+  <!-- the rope ladder (round 1208, PitLadder.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitRopeLadder</defName>
+    <label>rope ladder</label>
+    <description>A coil of tarred rope with wooden rungs and an iron hook at the top, rolled tight to go in a diver's pack. Somewhere a long way down, somebody will be very glad of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRopeLadder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Mass>2</Mass>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitMakeRopeLadder</defName>
+    <label>make a rope ladder</label>
+    <description>Make a rope ladder for a diver's pack.</description>
+    <jobString>Making a rope ladder.</jobString>
+    <workAmount>1200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Cloth</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Cloth</li>
+        <li>WoodLog</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitRopeLadder>1</OS_PitRopeLadder>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>HandTailoringBench</li>
+      <li>ElectricTailoringBench</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -257,7 +257,7 @@ What it means for the build:
 - ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
 - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
-- A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
+- ~~A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).~~ Done in round 1208 (carried in the pack, hung from a button).
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
 - ~~Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.~~ Done in round 537 (PitLandmarks' air pocket).
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1208 (11 Dec), the rope ladder
+
+A rope ladder (OS_PitRopeLadder, recipe OS_PitMakeRopeLadder at a crafting spot or tailor's bench: 20 cloth, 10 wood, 2 steel; art CesspitArt.py `ropeladder`) goes in a diver's pack. On a layer, a button on the diver, "Hang the rope ladder", lets it down: the whole party on the layer gets their breath at once and can go straight up (CesspitDive.Ready). The ladder stays behind, so it is used up. Below the tether line's reach it is the one way to hurry; the button is greyed where the tether already reaches, or when nobody is waiting.
+Files: Source/PitLadder.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRopeLadder.png.
 
 ### Round 1207 (11 Dec), the tether winch
 

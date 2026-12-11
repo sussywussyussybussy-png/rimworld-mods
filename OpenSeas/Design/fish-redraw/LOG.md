@@ -472,3 +472,7 @@
 ## 2026-12-11, round 93: the tether winch (phase 2)
 - New beach building OS_PitTether: divers on layers within its line's reach skip the breath wait and are not drawn by the angler's lure; starts at 2 layers, "Lengthen the line" adds one for steel and cloth on the map, doubling each time, for ever
 - Files: Source/PitTether.cs (new), Source/CesspitDive.cs, Source/PitLure.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTether.png, Design/Cesspit.md
+
+## 2026-12-11, round 94: the rope ladder (phase 2)
+- New item OS_PitRopeLadder (crafting spot/tailor: cloth, wood, steel); "Hang the rope ladder" on a diver carrying one clears the breath wait for the whole party on the layer, used up
+- Files: Source/PitLadder.cs (new), Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitRopeLadder.png, Design/Cesspit.md
