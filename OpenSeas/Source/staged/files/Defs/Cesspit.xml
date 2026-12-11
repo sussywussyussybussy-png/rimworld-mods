@@ -25773,4 +25773,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- company in the pressing dark (round 1170, PitDarkCompany.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AloneInDark</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>alone in the pressing dark</label>
+        <description>Nobody near me, and the water pushing on my chest, and the rock leaning in. I kept thinking I could hear someone breathing who was not me.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HandInDark</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hand on my shoulder in the dark</label>
+        <description>Down in the pressing dark there was someone right beside me the whole time. I could feel them there even when I could not see them.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

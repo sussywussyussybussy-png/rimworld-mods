@@ -311,3 +311,7 @@
 ## 2026-12-11, round 55: the lamplighter's round (phase 2)
 - On the City biome at night a lamplighter octopus beside a built wall may light a window (OS_PitCityLamp, warm glower, 4 cells apart, max 14); first of a visit messages; all go dark at dawn
 - Files: Source/PitLamplighter.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224421), Source/staged/files/Defs/Cesspit.xml (OS_PitCityLamp), Design/Cesspit.md (round entry, idea struck)
+
+## 2026-12-11, round 56: company in the pressing dark (phase 2)
+- On the Dark biome an awake diver with no colonist within 6 cells is "alone in the pressing dark" (-3); with one within 3, "a hand on my shoulder in the dark" (+1); renewed, 0.1 days
+- Files: Source/PitDarkCompany.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224422), Source/staged/files/Defs/Cesspit.xml (two thoughts), Design/Cesspit.md

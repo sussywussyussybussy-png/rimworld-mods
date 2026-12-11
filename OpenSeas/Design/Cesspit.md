@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1170 (11 Dec), company in the pressing dark
+- Down in the pressing dark nobody wants to be on their own: an awake diver with no other colonist within six cells is "alone in the pressing dark" (-3); one with another within three has "a hand on my shoulder in the dark" (+1). Both renew while they hold and fade a tenth of a day after
+- A reason to dive the pressing dark in pairs
+- PitDarkCompany.cs, from PitHunt's 250-tick list; thoughts OS_PitThought_AloneInDark, OS_PitThought_HandInDark; ErrorOnce 81224422
+
 ### Round 1169 (11 Dec), the lamplighter's round
 - At night in the sunken city the lamplighter octopus leaves its lamps lit behind it: beside a standing wall it may light a window there ("*lit*"), a warm glow that stays (OS_PitCityLamp), no two within four cells, at most fourteen on the layer; the first of a visit gets a message
 - At dawn every window goes dark again
