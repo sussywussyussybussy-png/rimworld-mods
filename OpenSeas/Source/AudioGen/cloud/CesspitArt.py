@@ -5972,22 +5972,25 @@ def diverlamp():
     im.save(OUT + 'PitDiverLamp.png')
 
 def baitline():
-    # round 1194: a bait line, a coil of pale line, a lead weight, and a steel hook through a lump of red meat
+    # round 1194 (redrawn 1195): a bait line, a coil of pale line, a lead weight, and a big steel J-hook through a lump of red meat
     S = 128
     im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.ellipse([16, 96, 112, 118], fill=(0, 0, 0, 60))
-    for r in (26, 21, 16):                                                                                    # the coiled line
-        d.ellipse([40 - r, 70 - r * 0.6, 40 + r, 70 + r * 0.6], outline=OUTLINE, width=4)
-        d.ellipse([40 - r, 70 - r * 0.6, 40 + r, 70 + r * 0.6], outline=(226, 220, 200, 255), width=2)
-    d.line([(64, 72), (84, 60)], fill=OUTLINE, width=4); d.line([(64, 72), (84, 60)], fill=(226, 220, 200, 255), width=2)
-    d.ellipse([78, 52, 92, 66], fill=(120, 124, 132, 255), outline=OUTLINE, width=3)                         # the lead weight
-    d.ellipse([81, 55, 86, 59], fill=(170, 176, 184, 255))
-    d.line([(90, 62), (96, 76)], fill=OUTLINE, width=3)
-    meat = [(84, 80), (100, 72), (114, 80), (116, 96), (102, 106), (86, 100)]
-    d.polygon(meat, fill=(196, 64, 70, 255), outline=OUTLINE, width=3)                                       # the meat
-    d.polygon([(88, 82), (100, 75), (108, 80), (96, 86)], fill=(232, 120, 120, 255))
-    d.line([(92, 92), (106, 94)], fill=(244, 230, 220, 255), width=3)                                        # fat
-    d.arc([92, 80, 116, 110], 300, 200, fill=OUTLINE, width=5); d.arc([92, 80, 116, 110], 300, 200, fill=(200, 206, 214, 255), width=2)   # the hook
+    d.ellipse([10, 100, 118, 122], fill=(0, 0, 0, 60))
+    for r in (22, 17, 12):                                                                                    # the coiled line
+        d.ellipse([30 - r, 84 - r * 0.6, 30 + r, 84 + r * 0.6], outline=OUTLINE, width=4)
+        d.ellipse([30 - r, 84 - r * 0.6, 30 + r, 84 + r * 0.6], outline=(226, 220, 200, 255), width=2)
+    d.line([(50, 80), (66, 30), (74, 22)], fill=OUTLINE, width=4); d.line([(50, 80), (66, 30), (74, 22)], fill=(226, 220, 200, 255), width=2)
+    d.ellipse([68, 12, 84, 28], fill=(120, 124, 132, 255), outline=OUTLINE, width=3)                         # the lead weight
+    d.ellipse([71, 15, 77, 20], fill=(170, 176, 184, 255))
+    hook = [(82, 26), (90, 34), (92, 84)]                                                                     # the shank
+    d.line(hook, fill=OUTLINE, width=7); d.line(hook, fill=(200, 206, 214, 255), width=3)
+    d.arc([68, 70, 94, 104], 0, 180, fill=OUTLINE, width=7); d.arc([68, 70, 94, 104], 0, 180, fill=(200, 206, 214, 255), width=3)   # the bend
+    d.line([(68, 88), (68, 76), (74, 82)], fill=OUTLINE, width=5); d.line([(68, 88), (68, 76)], fill=(200, 206, 214, 255), width=2)   # point and barb
+    meat = [(76, 46), (96, 40), (110, 52), (108, 74), (92, 80), (78, 68)]
+    d.polygon(meat, fill=(196, 64, 70, 255), outline=OUTLINE, width=3)                                       # the meat, threaded on the shank
+    d.polygon([(80, 50), (95, 44), (104, 52), (90, 56)], fill=(232, 120, 120, 255))
+    d.line([(84, 64), (102, 62)], fill=(244, 230, 220, 255), width=3)                                        # fat
+    d.line([(91, 40), (92, 80)], fill=OUTLINE, width=2)                                                       # the shank through it
     im.save(OUT + 'PitBaitLine.png')
 
 def shellheap():

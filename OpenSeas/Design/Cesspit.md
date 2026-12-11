@@ -4548,6 +4548,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1195 (11 Dec), the bait line redrawn
+The bait line's icon (also what lies on the floor once thrown) was cramped: the meat ran off the right edge and the
+hook did not read. Redrawn (CesspitArt.baitline): the coil low on the left, the line up to a lead weight, and a big
+steel J-hook with its barb, a lump of red meat threaded on the shank.
+Files: Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBaitLine.png.
+
 ### Round 1194 (11 Dec), the bait line
 A bait line (OS_PitBaitLine, two made at a butcher's table or spot from 10 raw meat and 2 steel; art PitBaitLine
 from CesspitArt.baitline: a coil, a lead weight, a hook through red meat) carried in a colonist's pack gives a

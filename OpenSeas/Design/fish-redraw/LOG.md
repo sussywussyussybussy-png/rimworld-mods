@@ -417,3 +417,7 @@
 ## 2026-12-11, round 80: the bait line (phase 2)
 - New item OS_PitBaitLine (butcher recipe) and "Throw a bait line" button: hunters within 18 go to the bait and leave divers alone until it is eaten
 - Files: Source/PitBait.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (baitline), Textures/OpenSeas/Cesspit/PitBaitLine.png, Design/Cesspit.md
+
+## 2026-12-11, round 81: the bait line redrawn (phase 2)
+- PitBaitLine.png redrawn: meat no longer clipped, a clear J-hook with barb, coil and lead weight
+- Files: Source/AudioGen/cloud/CesspitArt.py (baitline), Textures/OpenSeas/Cesspit/PitBaitLine.png, Design/Cesspit.md
