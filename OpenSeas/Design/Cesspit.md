@@ -323,7 +323,7 @@ What it means for the build:
 - ~~The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.~~ Done in round 1144.
 - ~~The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.~~ Done in round 1145.
 - ~~The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.~~ Done in round 1148.
-- A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
+- ~~A krakenling raised from small (tamed) grows, over years, into something nobody should keep.~~ Done in round 1219.
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
 - ~~A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.~~ Done as the pit log (round 1217: the letter for each place completed).
 - ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1219 (11 Dec), the krakenling grows
+
+A krakenling kept by the colony (lassoed, tamed) is counted from the day it was first the colony's (PitKrakenling.cs, a GameComponent, saved). After a year a letter: it is the size of a dog now, darker, with gold lights coming in along its arms, and it watches whoever feeds it; somebody should think about letting it go. After two it is what it always was going to be: the krakenling is gone, and a kraken of its grade stands in its place, nobody's, hunting everyone near (permanent manhunter), with a threat letter ("Something nobody should keep"). Release it or sell it before then.
+Files: Source/PitKrakenling.cs (new).
 
 ### Round 1218 (11 Dec), night creatures sulk by day
 
