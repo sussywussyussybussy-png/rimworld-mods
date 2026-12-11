@@ -384,3 +384,8 @@
 - A lair keeper's death drops OS_PitKeeperFang (new trophy item with art) by its corpse; keeper ids saved in PitLandmarks
 - Struck 3 stale ideas in Design/Cesspit.md
 - Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (keeperfang), Textures/OpenSeas/Cesspit/PitKeeperFang.png, Design/Cesspit.md
+
+## 2026-12-11, round 73: iron scales and a megalodon's teeth (phase 2)
+- PitKeepsakes: scaly-foot snail gives 10 steel; megalodon gives 1-2 OS_PitMegalodonTooth (new item with art)
+- Struck 4 ideas in Design/Cesspit.md (2 done, 2 stale)
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (megtooth), Textures/OpenSeas/Cesspit/PitMegalodonTooth.png, Design/Cesspit.md

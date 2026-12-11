@@ -14,6 +14,7 @@
 // Round 642: the soapfish and the loofah star give bath salts (OS_PitBathSalts).
 // Round 627: the turnkey crab gives up its key (OS_PitTankKey), which opens a dry tank on the upturned aquarium.
 // Round 1151: a sea otter butchered has its pearl on it one time in three (and PitOtter.cs: one may give a diver one).
+// Round 1187: the scaly-foot snail's iron scales (steel) and the megalodon's teeth (OS_PitMegalodonTooth).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +31,9 @@ namespace OpenSeas
             if (f == null || f.Fish == null) return;
             switch (f.Fish.defName)
             {
+                // round 1187: the scaly-foot snail's iron scales come away as steel; the megalodon's mouth has a tooth or two loose in it
+                case "Fish_Pit_ScalyFoot": Add(made, ThingDefOf.Steel, 10); break;
+                case "Fish_Pit_Megalodon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitMegalodonTooth"), Rand.RangeInclusive(1, 2)); break;
                 case "Fish_Pit_CrownedCrab": Add(made, ThingDefOf.Gold, 6); break;
                 case "Fish_Pit_ToothFairy": Add(made, ThingDefOf.Silver, 12); break;
                 case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;

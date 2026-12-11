@@ -295,7 +295,7 @@ What it means for the build:
 - A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
 - ~~A bestiary page listing each biome seen, its season and the creatures met by day and by night.~~ Done as the pit log's book (PitLog.cs).
-- Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
+- ~~Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.~~ Covered: PitFilters gives every biome its tint and two moving motifs.
 - ~~A rare out-of-season biome (one visit in 20) that turns up whatever the season.~~ Done in round 1132.
 - ~~The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.~~ Done in round 1169.
 - ~~The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.~~ Done in round 1136.
@@ -331,12 +331,12 @@ What it means for the build:
 - Bank could comment on the dish when one is eaten, with a short thought from him.
 - More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
 - Eating a general pit dish could give a small thought that names the layers it came from.
-- The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.
+- ~~The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.~~ Stale: Fish_Pit_Tuskwhale is a frost muskrat since redesign 90.
 - A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
-- A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
+- ~~A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.~~ Done in round 1187 (a butchering keepsake).
 - ~~The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.~~ Done in round 1147.
 - ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
-- The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
+- ~~The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.~~ Done in round 1187 (10 steel when butchered).
 - ~~The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).~~ Covered: its bite scalds (PitWays).
 - ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
@@ -4547,6 +4547,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1187 (11 Dec), iron scales and a megalodon's teeth
+Two more butchering keepsakes in PitKeepsakes: the scaly-foot snail's iron scales come away as 10 steel, and a
+megalodon has one or two loose teeth in its mouth (new item OS_PitMegalodonTooth, value 150, beauty 6, art
+PitMegalodonTooth from CesspitArt.megtooth: a broad saw-edged grey triangle on a dark root). Struck two stale ideas
+(the tusk whale's tusk, biome weather).
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitMegalodonTooth.png.
 
 ### Round 1186 (11 Dec), the keeper's fang
 A lair's keeper is now remembered by its landmark (PitLandmarks keeps its thingIDNumber, saved as osLmKeepers; older
