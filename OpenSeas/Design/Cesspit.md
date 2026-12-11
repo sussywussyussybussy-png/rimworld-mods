@@ -538,7 +538,7 @@ What it means for the build:
 - ~~A towel ray brought home to the bar, handing out warm towels.~~ Done in round 1325.
 - ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little.~~ Done in round 647.
 - ~~A towel ray brought home to the bar, handing out warm towels before the meal.~~ Done in round 1325.
-- The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.
+- ~~The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.~~ Done in round 1359 (the basket pairs with the launderette's odd socks).
 - ~~A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.~~ Done in round 648.
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
 - ~~The steam eel surfacing in the spring at night.~~ Done in round 1314.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1359 (11 Dec), the bathhouse lost-and-found
+
+By the boiler room door there is a wicker basket, LOST PROPERTY on a tin label, with one sock in it. The first diver to warm at the furnace each dive looks in ("*lost property*"). If the colony is keeping odd socks from the launderette, half the time it's the other one of one of them: a pair at last (with the sock drawer if it's the first, and the all-paired check); otherwise it's one more odd sock to keep. Ties the bathhouse to the launderette.
+
+Files: Source/PitBath.cs, Source/PitLaunderette.cs, Source/PitMapMemory.cs.
 
 ### Round 1358 (11 Dec), the private pool
 

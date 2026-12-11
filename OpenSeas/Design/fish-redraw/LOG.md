@@ -1120,3 +1120,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 245: the private pool (phase 2)
 - PitBath.PrivatePool (lowest-id pool when 2+) is roped off until a diver pays PrivateFee (5) OS_PitBathToken from inventory (PitBath.Private; mem.privateOpen/toldPrivate saved); soaking there soaks twice and gives OS_PitThought_PrivatePool (+6).
 - Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.
+
+## 2026-12-11, round 246: the bathhouse lost-and-found (phase 2)
+- PitLaunderette.LostAndFound, from PitBath.Furnace once a dive (mem.basketLooked saved): one sock, 50% the partner of a waiting odd sock (pair, drawer, all-paired check), else a random odd sock; usual thoughts and a message.
+- Files: Source/PitBath.cs, Source/PitLaunderette.cs, Source/PitMapMemory.cs, Design/Cesspit.md.

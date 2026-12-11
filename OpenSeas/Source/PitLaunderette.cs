@@ -147,6 +147,34 @@ namespace OpenSeas
             }
         }
 
+        // THE BATHHOUSE LOST-AND-FOUND (round 1359): by the drowned bathhouse's boiler room door there is a wicker basket,
+        // LOST PROPERTY, with one sock in it, whatever came off in the pools and went down the drains. The first time a
+        // diver warms at the furnace each dive they look in it. If the colony is keeping odd socks, half the time it is
+        // the other one of one of them (a pair at last); otherwise one of Socks, like a machine's.
+        public static void LostAndFound(Pawn p, Thing at, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            string sock = log.socksOdd.Count > 0 && Rand.Chance(0.5f) ? log.socksOdd[Rand.Range(0, log.socksOdd.Count)] : Socks[Rand.Range(0, Socks.Length)];
+            bool pair = log.socksOdd.Contains(sock);
+            if (pair) { log.socksOdd.Remove(sock); log.socksPaired.Add(sock); }
+            else log.socksOdd.Add(sock);
+            MoteMaker.ThrowText(at.DrawPos, map, pair ? "*a pair!*" : "*lost property*", 3f);
+            string found = p.LabelShort + " has looked in the wicker basket by the bathhouse's boiler room door, LOST PROPERTY on a tin label, and in it, steaming a little from the furnace, was one sock: " + sock + ".";
+            if (pair)
+            {
+                PitThoughts.Give(p, "OS_PitThought_PairAtLast");
+                if (!log.sockDrawer) Drawer(p, map, log);
+                AllPairedCheck(log, p, map, null);
+                Messages.Message(found + " It came off in a pool, somewhere, years ago, and the colony found the other one in the launderette. A pair at last. (" + log.socksPaired.Count + " pairs; " + log.socksOdd.Count + " odd socks still waiting.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else
+            {
+                PitThoughts.Give(p, "OS_PitThought_OddSock");
+                Messages.Message(found + " The colony keeps it, with its other odd socks (" + log.socksOdd.Count + "), in case the other one turns up in the launderette.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
         // ---------------------------------------------------------------- the sock drawer (round 784)
         static void Drawer(Pawn p, Map map, PitLog log)
         {

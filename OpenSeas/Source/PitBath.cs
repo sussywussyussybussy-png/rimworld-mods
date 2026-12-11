@@ -359,6 +359,12 @@ namespace OpenSeas
                 Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
                 if (cold != null) { cold.Severity -= 0.05f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
                 PitThoughts.Give(p, "OS_PitThought_Furnace");
+                if (!mem.basketLooked)
+                {
+                    mem.basketLooked = true;
+                    try { PitLaunderette.LostAndFound(p, fur, map); }      // the lost-and-found basket by the boiler room door (round 1359)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse lost-and-found: " + e, 81224558); }
+                }
             }
             if (mem.baked >= Bakes) return;
             foreach (IntVec3 c in GenRadial.RadialCellsAround(fur.Position, 2f, true))
