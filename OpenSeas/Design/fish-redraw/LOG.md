@@ -1347,3 +1347,8 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 - PitMenagerie.Plod: while he and the favourite are on the layer (and he is not stunned), he walks after them.
 - ErrorOnce 81237090-91; next free 81237092.
 - Files: Source/PitMenagerie.cs, Source/PitLog.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 298: the broom at the bar (phase 2)
+- PitMenagerie.BarBroom (hourly, at 6): a ready jumbo broom within a sushi bar's stock radius removes the filth in the bar's room (or radius outdoors) and counts as swept; first-time message (PitLog.broomBarTold).
+- ErrorOnce 81237092; next free 81237093.
+- Files: Source/PitMenagerie.cs, Source/PitBottles.cs, Source/PitLog.cs, Design/Cesspit.md.

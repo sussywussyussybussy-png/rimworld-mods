@@ -694,7 +694,7 @@ What it means for the build:
 - ~~Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.~~ Done in round 1393.
 - Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
 - ~~Patting him on three separate dives makes him follow that diver about the layer.~~ Done in round 1410.
-- The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).
+- ~~The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).~~ Done in round 1411.
 - ~~The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.~~ Done in round 1374.
 - ~~A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.~~ Done in round 1373.
 - The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1411 (11 Dec), the broom at the bar
+
+Old jumbo's whisker broom, left within a sushi bar's stock radius at home, now sweeps the bar on its own every morning at six if nobody has swept with it that day (PitMenagerie.BarBroom, from the hourly hook in PitBottles). All the filth in the bar's room goes (outdoors, within the stock radius), the broom counts as having swept, and the bar's existing clean-kitchen judgement does the rest. A "*swish, swish*" mote, and a message the first time (PitLog.broomBarTold).
+
+Files: Source/PitMenagerie.cs, Source/PitBottles.cs, Source/PitLog.cs.
 
 ### Round 1410 (11 Dec), old jumbo's favourite
 

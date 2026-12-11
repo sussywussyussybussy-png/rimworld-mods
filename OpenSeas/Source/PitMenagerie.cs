@@ -44,6 +44,10 @@
 //    together, ParadeSize of them, harmless, past the empty wagons (spawned at the last cage), with a drum somewhere;
 //    everyone in the colony gets "the last parade" (+5, three days), a letter, and the menagerie's drum is left behind
 //    (OS_PitParadeDrum): once a day a colonist beats it, and everyone awake within Earshot cheers up (DrumJoy).
+//  - THE BROOM AT THE BAR (round 1411, BarBroom). Jumbo's whisker broom left within a sushi bar's stock radius sweeps
+//    the bar on its own every morning at BroomHour, if it has not swept that day: all the filth in the bar's room
+//    (or, outdoors, within the stock radius) is gone, and the broom counts as having swept (CompPitJumboBroom.last).
+//    The bar's clean-kitchen review does the rest. A message the first time (PitLog.broomBarTold).
 //  - OLD JUMBO'S FAVOURITE (round 1410, Favourite, Plod). A diver who pats old jumbo on PatDives separate dives
 //    (PitLog.jumboPatDives) is his favourite for good (PitLog.jumboFriend), with a letter: from then, whenever he comes
 //    back and they are on the layer, he heaves himself up and plods after them wherever they go (a Goto beside them,
@@ -303,6 +307,48 @@ namespace OpenSeas
             }
             try { Plod(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo plodding after his favourite: " + e, 81237091); }
+        }
+
+        public const int BroomHour = 6;
+
+        public static void BarBroom()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BroomDef);
+            if (def == null) return;
+            foreach (Map m in Find.Maps)
+            {
+                if (!m.IsPlayerHome || GenLocalDate.HourOfDay(m) != BroomHour) continue;
+                List<Thing> brooms = m.listerThings.ThingsOfDef(def);
+                if (brooms.Count == 0) continue;
+                List<Thing> bars = m.listerBuildings.allBuildingsColonist.FindAll(delegate (Building b) { return b is Building_SushiBar; }).ConvertAll(delegate (Building b) { return (Thing)b; });
+                foreach (Thing broom in brooms)
+                {
+                    CompPitJumboBroom c = broom.TryGetComp<CompPitJumboBroom>();
+                    if (c == null || !c.Ready || !broom.Spawned) continue;
+                    Thing bar = null;
+                    for (int i = 0; i < bars.Count; i++) if (bars[i].Position.InHorDistOf(broom.Position, Building_SushiBar.StockRadius)) { bar = bars[i]; break; }
+                    if (bar == null) continue;
+                    Room room = bar.GetRoom();
+                    bool indoors = room != null && !room.PsychologicallyOutdoors;
+                    var filth = new List<Thing>();
+                    List<Thing> all = m.listerThings.ThingsInGroup(ThingRequestGroup.Filth);
+                    for (int i = 0; i < all.Count; i++)
+                    {
+                        Thing f = all[i];
+                        if (indoors ? f.GetRoom() == room : f.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) filth.Add(f);
+                    }
+                    for (int i = 0; i < filth.Count; i++) filth[i].Destroy(DestroyMode.Vanish);
+                    c.last = Find.TickManager.TicksGame;
+                    MoteMaker.ThrowText(broom.DrawPos, m, "*swish, swish*", 3f);
+                    PitLog log = PitLog.Get;
+                    if (log != null && !log.broomBarTold)
+                    {
+                        log.broomBarTold = true;
+                        Messages.Message("Nobody picked it up, but at six this morning old jumbo's whisker broom swept the sushi bar on its own, swish, swish, round under the stools and behind the counter, and stood itself back in its corner. The room is spotless. It will do it every morning, if it is left there.", new LookTargets(broom), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    break;
+                }
+            }
         }
 
         public const int PatDives = 3;
