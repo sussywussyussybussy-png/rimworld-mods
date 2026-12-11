@@ -15,6 +15,9 @@
 //    (Remarks). The first entry ever brings the logbook home (OS_PitKeeperLog, beside the diver): read at home
 //    (CompUseEffect_PitKeeperLog) it shows every entry, the last one always the latest dive, and the reader is "read the
 //    keeper's log" (+2).
+//    Round 1437: the remark knows the colony. While anything hostile is a threat on a home map, the entry's remark is
+//    "Saw fires on the shore." instead (Shore). And the logbook within the sushi bar's stock radius is read aloud
+//    there, its last entry, and the room goes quiet for it (ReadAloud, LogStars, a review hook).
 //  - LENS GLASS (round 732). A lens jelly, butchered, leaves a curved, ringed piece of glass like a piece of a
 //    lighthouse lens (OS_PitLensGlass, PitKeepsakes): beautiful at home, with a pale glow, and on or by the sushi bar
 //    (Rainbows, a review hook) it throws rainbows across the counter: RainbowStars.
@@ -146,7 +149,7 @@ namespace OpenSeas
             int h = GenLocalDate.HourOfDay(map);
             string entry = date + ", " + (h < 10 ? "0" : "") + h + ":00. " + p.LabelShort + " came down the stair. "
                 + (dazzled > 0 ? dazzled + (dazzled == 1 ? " beast" : " beasts") + " in the beam. " : "")
-                + Remarks[Rand.Range(0, Remarks.Length)];
+                + (Shore() ? "Saw fires on the shore." : Remarks[Rand.Range(0, Remarks.Length)]);
             bool first = log.keeperLog.Count == 0;
             log.keeperLog.Add(entry);
             if (!first) { Messages.Message("In the drowned lighthouse, the keeper's log has a new entry, in the keeper's hand, though nobody saw the keeper: \"" + entry + "\"", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
@@ -335,6 +338,36 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- lens glass (round 732)
+        // the colony is being raided, somewhere at home, while the keeper writes (round 1437)
+        static bool Shore()
+        {
+            foreach (Map m in Find.Maps)
+                if (m.IsPlayerHome && GenHostility.AnyHostileActiveThreatToPlayer(m, false, false)) return true;
+            return false;
+        }
+
+        public const float LogStars = 0.1f;
+
+        // from SushiBar's review: the keeper's log read aloud at the bar (round 1437)
+        public static float ReadAloud(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            PitLog log = PitLog.Get;
+            if (log == null || log.keeperLog == null || log.keeperLog.Count == 0) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LogDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                string last = log.keeperLog[log.keeperLog.Count - 1];
+                if (last.Length > 140) last = last.Substring(0, 137) + "...";
+                why += ", and somebody at the counter read aloud from the drowned lighthouse keeper's log, the last entry, \"" + last + "\", and the whole room went quiet for it";
+                return LogStars;
+            }
+            return 0f;
+        }
+
         public static float Rainbows(Building_SushiBar bar, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;

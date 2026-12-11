@@ -1461,3 +1461,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 323: the end of the line (phase 2)
 - Design round 1436. The line map near the sushi bar adds a review line (+0.1); after the ninth globe, the map's nameless last circle shows the colony's name.
 - Files: Source/PitStation.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean; ErrorOnce 81237118 used (next free 81237119).
+
+## 2026-12-11, round 324: fires on the shore (phase 2)
+- Design round 1437. Keeper's log entries written during a raid at home say "Saw fires on the shore."; the logbook near the sushi bar is read aloud in reviews (+0.1, quotes the last entry).
+- Files: Source/PitLighthouse.cs, Source/SushiBar.cs. Compiled clean; ErrorOnce 81237119 used (next free 81237120).

@@ -13179,6 +13179,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the specials board: " + e, 81224137); }
             try { stars += PitLido.Ices(this, ref why); }        // JELLY ICES (PitLido.cs, round 744)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] jelly ices at the bar: " + e, 81224129); }
+            try { stars += PitLighthouse.ReadAloud(this, ref why); }        // THE KEEPER'S LOG READ ALOUD (PitLighthouse.cs, round 1437)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's log read aloud: " + e, 81237119); }
             try { stars += PitLighthouse.Rainbows(this, ref why); }        // LENS GLASS ON THE COUNTER (PitLighthouse.cs, round 732)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] lens glass at the bar: " + e, 81224122); }
             try { stars += PitStation.Kettle(this, ref why); }        // A WHISTLE RAZORFISH FOR A KETTLE (PitStation.cs, round 722)
