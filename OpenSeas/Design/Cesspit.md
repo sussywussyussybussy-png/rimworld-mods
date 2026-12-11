@@ -282,7 +282,7 @@ What it means for the build:
 - Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.
 - Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).
 - The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.
-- Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.
+- ~~Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.~~ Done in round 1126.
 - A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).
 - Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
 - ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
@@ -4513,6 +4513,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - An awake diver with bellfish within ten cells hears them ringing the glass spires: one or two, "a bell in the glass" (+1); three or four, "the glass forest ringing" (+3); five or more, "the bellfish chorus" (+6); a quarter of a day after the last heard, and a louder one replaces a softer
 - Now and then "ting", "ding" or "dong" rises off a bellfish near a diver; a reason to stay among a shoal rather than scatter it (the bellfish is Alarm: hurt one and the rest go, and the ringing with them)
 - PitChorus.cs, from PitHunt's 250-tick list; OS_PitThought_Bellchorus (three stages); ErrorOnce 81224383
+
+### Round 1126 (11 Dec), the crownfish looks
+- "Divers who have seen one say it looked at them." The first time in their life a diver comes within four cells of a crownfish, in its sight, it turns and looks at them ("it looks"), once only (PitLog.crowned)
+- Seven times in ten they come away inspired, as if it had found them worth keeping (any inspiration the game allows them now); otherwise only frightened: OS_PitThought_CrownStare, -4 for two days. A message either way
+- PitCrown.cs, from PitHunt's 250-tick list; ErrorOnce 81224384
 
 ### Redesign 1 (9 Dec), the drowned launderette made over
 The launderette's seven were the same seven as every other floor (crab, jelly, fish, squid, ray, shark, seal). Now: the odd-sock cucumber (a sea cucumber; sheds a piece of itself and keeps away from divers), the suds salp (a ring of salps; scatters when hurt, lets its buds go when it dies), the lint mouse (a sea mouse; follows divers, prickles), the spin dolphin (nurses its hurt), the ironing lobster (a slipper lobster; hot pinch, shuts its plates), the tumble sea snake (the hunter; wraps and numbs) and the dryer bear (the rare one; hugs and does not let go). Every feature works as before, done by the new animals. Ways in the new PitWays.cs; plan in Design/Redesign.md.

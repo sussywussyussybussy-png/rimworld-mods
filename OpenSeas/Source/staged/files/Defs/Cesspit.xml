@@ -350,6 +350,20 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the crownfish's look (PitCrown.cs, round 1126) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CrownStare</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked at by the crownfish</label>
+        <description>A crownfish turned in the dark of the unbottom and looked at me, slowly, the whole of me, the way you look at something you own and are not sure you still want. I keep feeling it.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the bellfish chorus (PitChorus.cs, round 1125) -->
   <ThoughtDef>
     <defName>OS_PitThought_Bellchorus</defName>

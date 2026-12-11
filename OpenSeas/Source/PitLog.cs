@@ -33,6 +33,7 @@ namespace OpenSeas
         public int noonDay = -1;
         public IntVec3 noonCell = IntVec3.Invalid;
         public bool whale;                                                         // the unclaimed walrus, claimed (PitLost, round 636)
+        public List<int> crowned = new List<int>();                                // looked at by a crownfish (PitCrown, round 1126)
         public List<int> scrubbed = new List<int>();                               // scrubbed by the bath matron (PitBath, round 648)
         public int springHotUntil;                                                 // a token dropped down the beach spring (round 649)
         public bool springTipped;                                                  // and its next burp is generous
@@ -193,6 +194,8 @@ namespace OpenSeas
             if (filed == null) filed = new List<Thing>();
             filed.RemoveAll(x => x == null);
             Scribe_Values.Look(ref whale, "osPitLogWhale", false);
+            Scribe_Collections.Look(ref crowned, "osPitLogCrowned", LookMode.Value);
+            if (crowned == null) crowned = new List<int>();
             Scribe_Collections.Look(ref scrubbed, "osPitLogScrubbed", LookMode.Value);
             if (scrubbed == null) scrubbed = new List<int>();
             Scribe_Values.Look(ref matronUp, "osPitLogMatronUp", false);

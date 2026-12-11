@@ -82,3 +82,9 @@
   them. Compiled clean; Cesspit.xml parses.
 - Files: Source/PitChorus.cs (new), Source/PitHunt.cs (hook), Source/staged/files/Defs/Cesspit.xml
   (OS_PitThought_Bellchorus), Design/Cesspit.md (round 1125; idea struck).
+
+## 2026-12-11, round 12: the crownfish looks (phase 2)
+- Once in a diver's life a crownfish looks at them: usually an inspiration, sometimes a -4 fright for two days.
+  Compiled clean; Cesspit.xml parses.
+- Files: Source/PitCrown.cs (new), Source/PitHunt.cs (hook), Source/PitLog.cs (crowned), Source/staged/files/Defs/
+  Cesspit.xml (OS_PitThought_CrownStare), Design/Cesspit.md (round 1126; idea struck).
