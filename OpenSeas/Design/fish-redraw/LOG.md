@@ -375,3 +375,7 @@
 ## 2026-12-11, round 70: the sunken shrine (phase 2)
 - New landmark kind "shrine": statue on ruin tiles, four columns, an offering; standing by it gives OS_PitThought_Shrine (+4), once a visit each
 - Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml (thought), Design/Cesspit.md (round entry, idea partly struck)
+
+## 2026-12-11, round 71: the shell midden (phase 2)
+- New landmark kind "midden": shell heaps (new feature OS_PitFeature_ShellHeap with art), shut clams to open, tide shells, sometimes a pearl
+- Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (shellheap), Textures/OpenSeas/Cesspit/Features/ShellHeap/ShellHeapA-C.png, Design/Cesspit.md

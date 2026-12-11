@@ -311,7 +311,7 @@ What it means for the build:
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
-- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
+- More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
 - ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
 - A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
@@ -4547,6 +4547,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1185 (11 Dec), the shell midden
+A sixth landmark kind in PitLandmarks (weight 2, any layer): 4 to 7 shell heaps (new OS_PitFeature_ShellHeap,
+pass-through, art ShellHeap A to C from CesspitArt.shellheap: cockles, whelks and clam halves on a low mound), 1 to 3
+giant clams still shut among them (opened with the clam gizmo, round 1167), two or three piles of tide shells, and
+3 times in 10 a pearl. Message: "a shell midden. Something has eaten here for a very long time."
+Files: Source/PitLandmarks.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/Features/ShellHeap/.
 
 ### Round 1184 (11 Dec), the sunken shrine
 A fifth landmark kind in PitLandmarks (weight 1.5, any layer): a stone diver (OS_PitFeature_Statue) on a ring of
