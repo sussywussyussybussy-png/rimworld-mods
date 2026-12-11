@@ -241,6 +241,7 @@ namespace OpenSeas
             Pawn netBy; ThingWithComps netOf;
             if (!absorbed && NetMelee.ByNet(dinfo, out netBy, out netOf)) { NetMelee.Struck(this, netBy, netOf); absorbed = true; return; }     // the hand net never hurts a fish (NetMelee.cs)
             if (!absorbed) PitWays.Before(this, ref dinfo);       // the redesign's ways (PitWays.cs): shut up in its shell
+            if (!absorbed && PitBubble.Takes(this, dinfo)) { absorbed = true; return; }     // the bubble carp's bubble, once (PitBubble.cs)
             if (absorbed || Fish == null || Fish.defName != "Fish_Pit_StoneCarp" || !Spawned || pather == null || pather.Moving) return;
             absorbed = true;
             MoteMaker.ThrowText(DrawPos, Map, "stone", 2f);

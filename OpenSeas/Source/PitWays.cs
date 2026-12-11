@@ -58,7 +58,7 @@ namespace OpenSeas
             { "Fish_Pit_PrismPerch", Spines | Dazzle },      // every scale a prism, and every fin a spine
             { "Fish_Pit_Sunsucker", Ink },                   // a flatfish: it lifts off the bottom in a cloud of sand
             { "Fish_Pit_CrystalRibbon", Shy },               // a scarf dropped in the water slides away from a hand
-            { "Fish_Pit_BubbleCarp", Alarm },                // it blows its bubble, which never works, and the others bolt
+            { "Fish_Pit_BubbleCarp", Alarm },                // it blows its bubble, and the others bolt (the bubble takes the first shot: PitBubble, round 1154)
             // the drowned launderette (redesign round 1)
             { "Fish_Pit_OddSockCrab", Shed | Shy },          // a sock-shaped sea cucumber: leaves its sock behind
             { "Fish_Pit_SudsJelly", Alarm | Brood },         // a ring of salps: scatters when hurt, its buds swim free

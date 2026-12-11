@@ -247,7 +247,7 @@ What it means for the build:
 - ~~Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).~~ Done in round 1138.
 - A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
 - ~~Glass minnow shoals that scatter and regroup when a pawn wades through them.~~ Done in round 1120 (ways).
-- The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.
+- ~~The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.~~ Done in round 1154.
 - ~~The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).~~ Done in round 1121.
 - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
 - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
@@ -4547,6 +4547,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1154 (11 Dec), the bubble carp's bubble
+- The bubble carp of the crystal shallows blows its bubble when threatened, and it was said never to work. Once, it does: the first shot fired at each carp from a ranged weapon is lost in the bubble ("pop!", a puff of bubbles) and does it no harm. After that the bubble is gone; blades are never stopped
+- PitBubble.cs, from FishPawn.PreApplyDamage; kept per game session, not saved
 
 ### Round 1153 (11 Dec), a hurt diver draws hunters
 - Blood in the water (PitLife, round 72) drew the hunters only to a bleeding creature. Now a bleeding diver draws them too: an idle hunter within eighteen cells turns and makes for them, and now and then "blood in the water" rises over the diver while one is coming. Bandage the hurt before going on

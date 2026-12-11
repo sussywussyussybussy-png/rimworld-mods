@@ -233,3 +233,8 @@
 ## 2026-12-11, round 39: a hurt diver draws hunters (phase 2)
 - PitLife's blood in the water now counts bleeding divers as well as bleeding creatures. Compiled clean.
 - Files: Source/PitLife.cs (Blood), Design/Cesspit.md (round 1153; idea struck as done).
+
+## 2026-12-11, round 40: the bubble carp's bubble (phase 2)
+- The first ranged shot at each bubble carp is absorbed by its bubble. Compiled clean.
+- Files: Source/PitBubble.cs (new), Source/FishSwim.cs (PreApplyDamage hook), Source/PitWays.cs (comment),
+  Design/Cesspit.md (round 1154; idea struck).
