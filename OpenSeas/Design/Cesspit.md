@@ -289,7 +289,7 @@ What it means for the build:
 - ~~Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).~~ Done in round 1123.
 - ~~Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.~~ Done in round 1123.
 - ~~Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.~~ Done in round 1122.
-- A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
+- ~~A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.~~ Done in round 1225 (sunglass weed and bell kelp).
 - ~~Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.~~ Done in round 1221 (on the old bars' inspect panes).
 - Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
 - The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1225 (11 Dec), the beach planter and sunglass weed
+
+A beach planter (OS_PitBeachPlanter, Production, 2x1, 30 wood, beach only; a Building_PlantGrower with sow tag OS_PitBeach, fertility 1): a long trough of wet crystal sand. It grows two of the cesspit's plants up top: sunglass weed (OS_PitPlant_SunglassWeed, new, the beach's own: low tufts of flat amber blades like slivers of tinted glass; 5 days, 8 of OS_PitHarvest_SunglassWeed, raw plant food, its default) and bell kelp (the drowned garden's, now sowable there, so the pit plant dishes that want it can be supplied from above). Art CesspitArt.py `sunglass` (three looks, its harvest, the planter).
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBeachPlanter.png, Plants/SunglassWeed/*, Harvest/SunglassWeed.png.
 
 ### Round 1224 (11 Dec), prism sand and the prism window
 

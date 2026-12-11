@@ -540,3 +540,7 @@
 ## 2026-12-11, round 110: prism sand and the prism window (phase 2)
 - Parrotfish butchering gives 10-20 OS_PitPrismSand; new structure OS_PitPrismWindow (25 sand, 10 steel; impassable, beauty 15, soft glow); art for both
 - Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPrismSand.png, PitPrismWindow.png, Design/Cesspit.md
+
+## 2026-12-11, round 111: the beach planter and sunglass weed (phase 2)
+- New beach-only OS_PitBeachPlanter (plant grower, sow tag OS_PitBeach); new plant sunglass weed and its harvest; bell kelp now sowable there; art for all
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBeachPlanter.png, Plants/SunglassWeed/*, Harvest/SunglassWeed.png, Design/Cesspit.md

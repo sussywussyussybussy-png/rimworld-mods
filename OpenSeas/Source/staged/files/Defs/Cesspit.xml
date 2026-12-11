@@ -4291,7 +4291,7 @@
   <ThingDef ParentName="PlantBase">
     <defName>OS_PitPlant_BellKelp</defName>
     <label>bell kelp</label>
-    <description>Tall olive kelp hung with golden floats shaped like little bells, swaying over the drowned garden's weedbeds.\n\nIt grows only in the cesspit's layer 1, and cannot be sown.</description>
+    <description>Tall olive kelp hung with golden floats shaped like little bells, swaying over the drowned garden's weedbeds.\n\nIt grows wild only in the cesspit's layer 1, and up top only in a beach planter.</description>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
       <Nutrition>0.15</Nutrition>
@@ -4310,6 +4310,10 @@
       <maxMeshCount>1</maxMeshCount>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>OS_PitHarvest_BellKelp</harvestedThingDef>
+      <sowTags>
+        <li>OS_PitBeach</li>
+      </sowTags>
+      <sowWork>300</sowWork>
       <harvestYield>6</harvestYield>
       <growDays>6</growDays>
       <growMinGlow>0</growMinGlow>
@@ -27431,6 +27435,91 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <glowColor>(200,170,230,0)</glowColor>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- the beach planter and sunglass weed (round 1225) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBeachPlanter</defName>
+    <label>beach planter</label>
+    <description>A long wooden trough of wet crystal sand from the shallows, kept damp with buckets of the clear water. The cesspit's plants will grow in it up top, if nowhere else on the surface of the world.</description>
+    <thingClass>Building_PlantGrower</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBeachPlanter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <fertility>1.0</fertility>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>800</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <size>(2,1)</size>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <building>
+      <defaultPlantToGrow>OS_PitPlant_SunglassWeed</defaultPlantToGrow>
+      <sowTag>OS_PitBeach</sowTag>
+    </building>
+    <designationCategory>Production</designationCategory>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SunglassWeed</defName>
+    <label>sunglass weed</label>
+    <description>Low tufts of flat amber blades as thin and clear as slivers of tinted glass, that catch the sun off the crystal water and hold it. It grows nowhere but on the cesspit's own beach.</description>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SunglassWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>10</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SunglassWeed</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <growDays>5</growDays>
+      <sowTags>
+        <li>OS_PitBeach</li>
+      </sowTags>
+      <sowWork>250</sowWork>
+      <topWindExposure>0.2</topWindExposure>
+      <visualSizeRange>0.7~1.1</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SunglassWeed</defName>
+    <label>sunglass weed</label>
+    <description>A bundle of sunglass weed's amber blades, crisp and salty-sweet, that crack like toffee when bitten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SunglassWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
   </ThingDef>
 
 </Defs>
