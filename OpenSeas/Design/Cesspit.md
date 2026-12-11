@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1275 (11 Dec), move live fish
+At the user's request, the colonist's "Put fish in a cage" button is now "Move live fish": clicked, it lists the live fish stacks in the pack (skipped when there is only one), then waits for the tank, cage or crate to be clicked. Only that stack is taken there (JobDriver_StockCage's second target). A cage with no room, or out of reach, is refused with a message. Not tested in the game.
+Files: Source/LiveFish.cs (StockButton, PickPen, Stock).
+
 ### Round 1274 (11 Dec), baited away
 A diver can draw the scavengers off a big carcass they want to butcher: a raw fish (or a smaller creature's carcass) left five to twenty cells from it is what the scavengers go for instead (the nearest such one). Each scavenger at the bait eats one fish of the stack every time they are called (2000 ticks), so a bigger stack holds them longer; once it is gone they come back to the carcass. A message the first time, and a carcass they were baited off is not picked to bones while the bait lasts. Not tested in the game.
 Files: Source/PitHunt.cs (Bait, Baited, in Scavenge).

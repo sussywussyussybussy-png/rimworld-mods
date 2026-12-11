@@ -784,3 +784,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 161: baiting scavengers away (phase 2)
 - PitHunt.Scavenge: a raw fish or smaller fish carcass 5-20 cells from a big carcass draws the scavengers instead; each scavenger at it eats one per call (2000 ticks); then they return. Message once.
 - Files: Source/PitHunt.cs; Design/Cesspit.md round 1274 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 162: "Move live fish" picks the fish, then the cage (user request)
+- The live fish button is renamed "Move live fish"; it opens a menu of the carried live fish stacks, then a targeter for the tank/cage/crate; only the chosen stack is put there.
+- Files: Source/LiveFish.cs; Design/Cesspit.md round 1275. Compiles clean. Not tested in the game.

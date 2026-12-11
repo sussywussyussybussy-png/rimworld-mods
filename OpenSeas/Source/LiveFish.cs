@@ -14,7 +14,7 @@
 //    leviathan pen for anything at all, and a sealed pit cage for the cesspit's own fish, which no other cage holds.
 //  - THE FISH FARM (CompFishFarm): every three days each kind of fish kept there two or more of the same rarity and
 //    counterpart has young of that same rarity and counterpart, as many as a quarter of them (at least one).
-//  - A colonist carrying live fish has a button to put them in the nearest cage with room (JobDriver_StockCage).
+//  - A colonist carrying live fish has a button, "Move live fish": choose which carried fish, then click the cage (JobDriver_StockCage).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -351,26 +351,59 @@ namespace OpenSeas
             Building_Storage pen = PenFor(p, fish);
             var cmd = new Command_Action
             {
-                defaultLabel = "Put fish in a cage",
-                defaultDesc = "Carry the live fish in " + p.LabelShort + "'s pack to the nearest cage with room for them. A live fish set down anywhere else swims off.",
+                defaultLabel = "Move live fish",
+                defaultDesc = "Choose which of the live fish in " + p.LabelShort + "'s pack to move, then the tank, cage or crate to put them in. A live fish set down anywhere else swims off.",
                 icon = fish[0].def.uiIcon ?? BaseContent.BadTex,
             };
             if (pen == null) { cmd.Disable("No cage here has room for " + (fish.Count == 1 ? "this fish." : "these fish.")); return cmd; }
             cmd.action = delegate
             {
-                Job j = JobMaker.MakeJob(jd, pen);
-                p.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+                if (fish.Count == 1) { PickPen(p, fish[0], jd); return; }
+                var opts = new List<FloatMenuOption>();
+                for (int i = 0; i < fish.Count; i++)
+                {
+                    Thing t = fish[i];
+                    opts.Add(new FloatMenuOption(t.LabelCap, delegate { PickPen(p, t, jd); }, t.def.uiIcon, Color.white));
+                }
+                Find.WindowStack.Add(new FloatMenu(opts));
             };
             return cmd;
         }
 
+        // MOVE LIVE FISH (user request, 11 Dec): after the fish is chosen, the cage is clicked.
+        static void PickPen(Pawn p, Thing fish, JobDef jd)
+        {
+            var tp = new TargetingParameters
+            {
+                canTargetPawns = false,
+                canTargetBuildings = true,
+                canTargetItems = false,
+                mapObjectTargetsMustBeAutoAttackable = false,
+                validator = delegate(TargetInfo ti)
+                {
+                    Building_Storage s = ti.Thing as Building_Storage;
+                    return s != null && s.Spawned && (s.def.GetModExtension<LiveFishPen>() != null || s.def.defName == CrateName);
+                }
+            };
+            Find.Targeter.BeginTargeting(tp, delegate(LocalTargetInfo target)
+            {
+                Building_Storage s = target.Thing as Building_Storage;
+                if (s == null || fish.Destroyed || p.inventory == null || !p.inventory.innerContainer.Contains(fish)) return;
+                if (!HasRoom(s, fish, p)) { Messages.Message("The " + s.LabelNoCount + " has no room for " + fish.LabelNoCount + ".", s, MessageTypeDefOf.RejectInput, false); return; }
+                if (!p.CanReach(s, PathEndMode.Touch, Danger.Deadly)) { Messages.Message(p.LabelShort + " cannot reach the " + s.LabelNoCount + ".", s, MessageTypeDefOf.RejectInput, false); return; }
+                Job j = JobMaker.MakeJob(jd, s, fish);
+                p.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+            }, p);
+        }
+
         // At the cage: every live fish in the pack that it takes and has room for.
-        public static void Stock(Pawn p, Building_Storage pen)
+        public static void Stock(Pawn p, Building_Storage pen, Thing only)
         {
             if (p == null || pen == null || !pen.Spawned || p.inventory == null) return;
             Map map = pen.Map;
             int put = 0;
             List<Thing> fish = Carried(p);
+            if (only != null) { if (!fish.Contains(only)) return; fish = new List<Thing> { only }; }
             List<IntVec3> cells = pen.AllSlotCellsList();
             for (int i = 0; i < fish.Count; i++)
             {
@@ -425,7 +458,7 @@ namespace OpenSeas
             this.FailOnDespawnedOrNull(TargetIndex.A);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             Toil put = ToilMaker.MakeToil("PutFishInCage");
-            put.initAction = delegate { LiveFish.Stock(pawn, job.targetA.Thing as Building_Storage); };
+            put.initAction = delegate { LiveFish.Stock(pawn, job.targetA.Thing as Building_Storage, job.targetB.Thing); };
             put.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return put;
         }
