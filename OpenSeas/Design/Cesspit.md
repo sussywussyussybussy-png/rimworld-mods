@@ -4548,6 +4548,14 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1197 (11 Dec), the gear heard
+Two of the divers' new tools make a sound. Striking a flare (PitFlares.Light): a striker's scrape, the catch, and a
+hissing, spitting burn under water settling to a seethe, crackles through it (OS_Pit_FlareHiss, FlareHiss1/2).
+Throwing a bait line (PitBait.Cast): the line whipping out left to right, then a dull underwater thud and a little
+cloud of bubbles where it lands (OS_Pit_BaitPlop, BaitPlop1/2). Made by Source/AudioGen/cloud/PitGearAudio.py.
+Files: Source/PitFlares.cs, Source/PitBait.cs, Source/staged/files/Defs/Cesspit.xml,
+Source/AudioGen/cloud/PitGearAudio.py (new), Sounds/OpenSeas/Cesspit/FlareHiss1-2.wav, BaitPlop1-2.wav.
+
 ### Round 1196 (11 Dec), the road rumbles
 The cesspit had only three sounds (the bells, the whale's song). Now each time the leviathan's road shakes
 (PitRoad.Shake) it is heard: a deep rumble swelling and dying over five seconds, brown noise under two slow low tones,

@@ -26680,4 +26680,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </subSounds>
   </SoundDef>
 
+  <!-- a flare struck (round 1197, PitFlares.cs; Source/AudioGen/cloud/PitGearAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_FlareHiss</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/FlareHiss1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/FlareHiss2</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>36</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>15</min><max>60</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- a bait line thrown (round 1197, PitBait.cs; Source/AudioGen/cloud/PitGearAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_BaitPlop</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/BaitPlop1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/BaitPlop2</clipPath></li>
+        </grains>
+        <volumeRange><min>28</min><max>34</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>12</min><max>50</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

@@ -11,6 +11,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -65,6 +66,8 @@ namespace OpenSeas
             FleckMaker.ThrowLightningGlow(p.DrawPos, map, 2f);
             FleckMaker.ThrowHeatGlow(p.Position, map, 1.5f);
             MoteMaker.ThrowText(p.DrawPos, map, "*hiss*", 3f);
+            SoundDef hiss = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_FlareHiss");      // heard (round 1197, PitGearAudio.py)
+            if (hiss != null) try { hiss.PlayOneShot(new TargetInfo(p.Position, map)); } catch { }
             int n = 0;
             var all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
             var threat = new List<Thing> { light };

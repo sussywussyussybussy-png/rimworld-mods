@@ -425,3 +425,7 @@
 ## 2026-12-11, round 82: the road rumbles (phase 2)
 - New sound OS_Pit_Rumble (2 generated clips) played when the leviathan's road shakes
 - Files: Source/PitRoad.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitRumbleAudio.py (new), Sounds/OpenSeas/Cesspit/Rumble1.wav, Rumble2.wav, Design/Cesspit.md
+
+## 2026-12-11, round 83: the gear heard (phase 2)
+- New sounds OS_Pit_FlareHiss (flare struck) and OS_Pit_BaitPlop (bait line thrown), 2 generated clips each
+- Files: Source/PitFlares.cs, Source/PitBait.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitGearAudio.py (new), Sounds/OpenSeas/Cesspit/FlareHiss1-2.wav, BaitPlop1-2.wav, Design/Cesspit.md

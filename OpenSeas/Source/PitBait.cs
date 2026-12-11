@@ -12,6 +12,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -72,6 +73,8 @@ namespace OpenSeas
             here.Add(new Bait { t = bait, until = Find.TickManager.TicksGame + Lasts });
             FleckMaker.ThrowDustPuffThick(best.ToVector3Shifted(), map, 1.2f, new Color(0.6f, 0.4f, 0.4f));
             MoteMaker.ThrowText(best.ToVector3Shifted(), map, "*plop*", 3f);
+            SoundDef plop = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_BaitPlop");        // heard (round 1197, PitGearAudio.py)
+            if (plop != null) try { plop.PlayOneShot(new TargetInfo(best, map)); } catch { }
             Pull_(map, here[here.Count - 1]);
         }
 
