@@ -256,7 +256,7 @@ What it means for the build:
 - ~~Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.~~ Done in round 1177.
 - ~~Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).~~ Done another way: PitLost.Left (round 639) files them at the lost property office.
 - ~~A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.~~ Done in round 1131.
-- Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes. (Round 1163: the late reflection, PitMirror.)
+- ~~Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.~~ Reflection round 1163 (PitMirror), the choristers' hum round 1127 (PitChorus), the vents' current round 1236.
 - ~~A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).~~ Done in round 1208 (carried in the pack, hung from a button).
 - ~~Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).~~ Done in round 1171 (the spires and the glass; pit suits still to come).
 - ~~The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).~~ Done in round 1215 (the light, not the floor, deepens; the gauge counts).
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1236 (11 Dec), the vents' current
+Now and then on the brine vents (one look in 120 while none runs, about twice a day) the vents breathe hard and draw a warm current across the floor toward the hole for half an hour: a message, then every 500 ticks each diver on their feet is tugged a cell toward the hole ("*tug*"), never onto it, unless they wear weighted boots, which hold them. Per layer map, not saved; from PitVents.Tick. (The bone choir's hum was already in, PitChorus, round 1127.)
+Files: Source/PitVentCurrent.cs (new), Source/PitVents.cs.
 
 ### Round 1235 (11 Dec), sent up the line
 Where the tether winch's line reaches, a diver on a layer has "Send up the line": the stack in their hands, or else the most valuable stack in their pack, is wound up to the winch and set down beside it on the beach. The line takes an hour to go up and come back (2500 ticks, the whole party; not saved), so one stack a trip. No room by the winch and it stays with the diver. Another reason to lengthen the line. (The four strata in the ideas list were checked: all already in.)

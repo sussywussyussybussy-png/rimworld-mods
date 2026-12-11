@@ -595,3 +595,8 @@
 - PitHaulLine: "Send up the line" on divers in tether reach sends the carried (or most valuable pack) stack to the winch on the beach; one trip per 2500 ticks.
 - Checked the "more strata" idea: all four already exist; struck. Compiled clean. Uses the winch's art for the icon.
 - Files: Source/PitHaulLine.cs, Source/CesspitDive.cs, Design/Cesspit.md
+
+## 2026-12-11, round 122: the vents' current (phase 2)
+- PitVentCurrent: on the brine vents a current sometimes runs for 1500 ticks, tugging unbooted divers a cell toward the hole every 500 ticks. Weighted boots resist.
+- Layer-events idea struck (hum and reflection already existed). Compiled clean.
+- Files: Source/PitVentCurrent.cs, Source/PitVents.cs, Design/Cesspit.md

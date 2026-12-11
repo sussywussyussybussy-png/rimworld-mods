@@ -28,6 +28,8 @@ namespace OpenSeas
             if (b == null || b.key != Place) return;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             if (ours.Count == 0) return;
+            try { PitVentCurrent.Tick(map, ours); }        // the vents' current (round 1236)
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the vents' current: " + e, 81224459); }
             TerrainDef crust = DefDatabase<TerrainDef>.GetNamedSilentFail(Crust);
             if (crust == null) return;
             bool breath = Rand.Chance(BreathChance);
