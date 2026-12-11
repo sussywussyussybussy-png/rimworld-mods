@@ -122,7 +122,12 @@ namespace OpenSeas
                     }
                     continue;
                 }
-                if (mem.bowed.Contains(p.thingIDNumber)) continue;
+                if (mem.bowed.Contains(p.thingIDNumber))
+                {
+                    try { Encore(p, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the encore: " + e, 81224546); }
+                    continue;
+                }
                 int n;
                 mem.onStage.TryGetValue(p.thingIDNumber, out n);
                 n++;
@@ -139,7 +144,7 @@ namespace OpenSeas
                 }
                 mem.onStage.Remove(p.thingIDNumber);
                 mem.bowed.Add(p.thingIDNumber);
-                Bow(p, stage, map);
+                if (Bow(p, stage, map) && !mem.ovation.Contains(p.thingIDNumber)) mem.ovation.Add(p.thingIDNumber);
             }
         }
 
@@ -147,7 +152,7 @@ namespace OpenSeas
         static string Line() { return Lines[Rand.Range(0, Lines.Length)]; }
 
         // the show is over: who was in the house
-        static void Bow(Pawn p, Thing stage, Map map)
+        static bool Bow(Pawn p, Thing stage, Map map)
         {
             var house = new List<FishPawn>();
             bool prompted = false;
@@ -163,7 +168,7 @@ namespace OpenSeas
             {
                 PitThoughts.Give(p, "OS_PitThought_EmptyHouse");
                 Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, to an empty house. Not even a fish.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
-                return;
+                return false;
             }
             string play = Programme(p);
             int counted = house.Count + (play != null ? 3 : 0);
@@ -179,7 +184,7 @@ namespace OpenSeas
             if (counted < 3)
             {
                 Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, to a polite smattering from " + Names(house) + "." + prompt, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
-                return;
+                return false;
             }
             FishPawn diva = Diva(map);
             if (diva != null)
@@ -198,6 +203,43 @@ namespace OpenSeas
             try { thrown = Bouquet(p, house, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bouquets on the stage: " + e, 81224043); }
             Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, and the house is on its fins: " + house.Count + " creatures, " + Names(house) + ", all flapping at once. A standing ovation at the bottom of the sea." + prompt + thrown, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        // A CURTAIN CALL (round 1348): a diver who had a standing ovation and stays on the stage after the bow hears the
+        // house call for more ("*encore!*" from one of the audience each look). After EncoreLooks more looks they give an
+        // encore: OS_PitThought_Encore (+4), a little more joy and Artistic. Once a dive (PitMapMemory.encored).
+        public const int EncoreLooks = 3;
+        static readonly string[] Encores = { "*encore!*", "*more!*", "*bravo!*", "*again!*" };
+
+        static void Encore(Pawn p, Map map, PitMapMemory mem)
+        {
+            int id = p.thingIDNumber;
+            if (!mem.ovation.Contains(id) || mem.encored.Contains(id)) return;
+            var house = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Position.InHorDistOf(p.Position, House)) house.Add(f);
+            }
+            if (house.Count == 0) return;
+            int n;
+            mem.onStage.TryGetValue(id, out n);
+            n++;
+            if (n < EncoreLooks)
+            {
+                mem.onStage[id] = n;
+                FishPawn caller = house[Rand.Range(0, house.Count)];
+                MoteMaker.ThrowText(caller.DrawPos, map, Encores[Rand.Range(0, Encores.Length)], 2.5f);
+                return;
+            }
+            mem.onStage.Remove(id);
+            mem.encored.Add(id);
+            MoteMaker.ThrowText(p.DrawPos, map, "*an encore*", 3f);
+            PitThoughts.Give(p, "OS_PitThought_Encore");
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.15f, JoyKindDefOf.Social);
+            if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, 1000f, true);
+            Messages.Message(p.LabelShort + " has stayed on the drowned stage after their bow, and the house would not let them go: " + Names(house) + ", all calling for more. So " + p.LabelShort + " has given them an encore, the best bit again, and bowed a second time, lower.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string UnderstudyDef = "Fish_Pit_Understudy", PaintDef = "OS_PitGreasepaint";

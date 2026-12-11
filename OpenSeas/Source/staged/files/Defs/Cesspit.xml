@@ -30244,4 +30244,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Encore</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave an encore</label>
+        <description>I bowed and they wouldn't let me go. A whole house of fish, calling for more. So I gave them the best bit again, and bowed again, lower, and they still wanted more.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

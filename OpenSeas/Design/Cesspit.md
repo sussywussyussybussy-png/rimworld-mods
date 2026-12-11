@@ -551,7 +551,7 @@ What it means for the build:
 - A theatre bar at the interval that serves the colony's sushi.
 - The understudy taking over a diver who leaves the stage mid-show.
 - ~~Programmes: printed sheets that tell what is on tonight, and change the creatures that come.~~ Done in round 655.
-- A curtain call: stay on the stage after the bow and the house calls for an encore.
+- ~~A curtain call: stay on the stage after the bow and the house calls for an encore.~~ Done in round 1348.
 - Reviews in a drowned newspaper the next morning on the surface.
 - ~~The diva's song calling the diva herself up the cesspit, to the beach, once a year.~~ Done in round 1317.
 - ~~Two divers who both sang with her singing in harmony at dusk, for more.~~ Done in round 1316.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1348 (11 Dec), a curtain call
+
+A diver who got a standing ovation and stays on the stage after the bow hears the house call for more: each look one of the audience shouts "*encore!*", "*more!*", "*bravo!*" or "*again!*". After three looks they give an encore ("*an encore*"): "gave an encore" (+4, three days), a little more recreation and Artistic, and a message naming the house. Once a dive. Walking off before then ends it ("*exits, pursued*").
+
+Files: Source/PitStage.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1347 (11 Dec), the interval bell
 

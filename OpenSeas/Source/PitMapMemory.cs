@@ -41,6 +41,8 @@ namespace OpenSeas
         public bool toldStage, toldGhostLight;                             // the drowned theatre (round 650)
         public int understudyWatched, understudyApplauded = -1;           // the understudy's big night (round 653)
         public List<int> bowed = new List<int>();
+        public List<int> ovation = new List<int>();                        // round 1348: divers who got a standing ovation this dive
+        public List<int> encored = new List<int>();                        // round 1348: divers who gave an encore this dive
         public List<int> programmed = new List<int>();                    // divers handed a programme by an usherfish (round 655)
         public bool toldProgramme;
         public int bellDay = -1;                                           // round 1347: the interval bell rang today
@@ -631,6 +633,10 @@ namespace OpenSeas
             if (ghosted == null) ghosted = new List<int>();
             Scribe_Values.Look(ref toldGhosts, "osToldGhosts", false);
             if (bowed == null) bowed = new List<int>();
+            Scribe_Collections.Look(ref ovation, "osOvation", LookMode.Value);
+            if (ovation == null) ovation = new List<int>();
+            Scribe_Collections.Look(ref encored, "osEncored", LookMode.Value);
+            if (encored == null) encored = new List<int>();
             Scribe_Collections.Look(ref onStage, "osOnStage", LookMode.Value, LookMode.Value);
             if (onStage == null) onStage = new Dictionary<int, int>();
             Scribe_Values.Look(ref wound, "osWound", 0);
