@@ -13159,7 +13159,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned stars at the bar: " + e, 81224066); }
             try { stars += PitNursery.Nightlit(this, ref why); }        // NIGHTLIGHTS AT THE BAR (PitNursery.cs, round 684)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] nightlights at the bar: " + e, 81224073); }
-            try { stars += PitFair.Afters(this, ref why); }        // CANDYFLOSS FOR AFTERS (PitFair.cs, round 702)
+            try { stars += PitFair.Afters(this, diner, ref why); }        // CANDYFLOSS FOR AFTERS (PitFair.cs, round 702)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] candyfloss at the bar: " + e, 81224091); }
             try { stars += PitGreenhouse.Garnish(this, ref why); }        // A GARNISH FROM THE SEED TRAY (PitGreenhouse.cs, round 806)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a garnish from the seed tray: " + e, 81224168); }

@@ -452,10 +452,21 @@ namespace OpenSeas
             return false;
         }
 
-        public static float Afters(Building_SushiBar bar, ref string why)
+        // FAIR NIGHT AT THE BAR (round 1371): a carousel horse, candyfloss coral and a goldfish (in its bag or its bowl)
+        // all in reach of the bar and the bar holds a fair night: FairNightStars more, and the diner (a colonist or a
+        // guest) has "a fair night at the bar" (+3).
+        public const float FairNightStars = 0.2f;
+
+        public static float Afters(Building_SushiBar bar, Pawn diner, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
             float stars = 0f;
+            if (Near(bar, HomeHorseDef) && Near(bar, JellyDef) && (Near(bar, GoldfishDef) || Near(bar, "OS_PitGoldfishBowl")))
+            {
+                stars += FairNightStars;
+                why += ", and it was a fair night at the bar: a carousel horse by the door, cream and gold, candyfloss going round on sticks and a goldfish going round in its water, and everyone a little giddy";
+                if (diner != null) PitThoughts.Give(diner, "OS_PitThought_FairNight");
+            }
             if (Near(bar, JellyDef))
             {
                 stars += JellyStars;

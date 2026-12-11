@@ -1168,3 +1168,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 257: fix, two duplicate thoughts (phase 2)
 - Audit: code def names all exist; all texture/worn/icon paths have files; duplicate defNames found: OS_PitThought_DancedTogether (ballroom + steam organ) and OS_PitThought_WhaleSong (bowhead + mourning whale). Renamed the later to OS_PitThought_OrganDance (PitFair) and OS_PitThought_MourningWhaleSong (PitWhaleSong).
 - Files: Source/staged/files/Defs/Cesspit.xml, Source/PitFair.cs, Source/PitWhaleSong.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 258: fair night at the bar (phase 2)
+- PitFair.Afters(bar, diner, ref why): horse + candyfloss jelly + goldfish/bowl near the bar: +FairNightStars (0.2), review line, OS_PitThought_FairNight (+3) to the diner. Call site in SushiBar.Finished updated. Audits (scribe keys, unsaved fields, thought stages, social thoughts) all clean.
+- Files: Source/PitFair.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

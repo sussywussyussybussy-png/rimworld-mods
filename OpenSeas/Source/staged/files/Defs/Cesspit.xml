@@ -30476,4 +30476,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FairNight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fair night at the bar</label>
+        <description>The sushi bar was a fairground tonight: a carousel horse by the door, candyfloss on sticks, a goldfish going round and round. I ate too much and laughed too loud.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

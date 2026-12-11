@@ -661,7 +661,7 @@ What it means for the build:
 - ~~The barker shark comes for a diver who has won something, as if they owed it.~~ Done in round 1343.
 - A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.
 - Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.
-- A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.
+- ~~A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.~~ Done in round 1371.
 - The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.
 - ~~A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".~~ Done in round 1340.
 - ~~The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).~~ Done in round 1340.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1371 (11 Dec), fair night at the bar
+
+A carousel horse (placed), candyfloss coral and a goldfish (in its bag or its bowl), all within reach of the sushi bar, and the bar holds a fair night: +0.2 stars, a line in the review ("a carousel horse by the door... everyone a little giddy"), and the diner has "a fair night at the bar" (+3, a day). Also audited this round, all clean: no save key used twice in any ExposeData, every PitMapMemory and PitLog field is saved, no thought given past its last stage, no social thought given without its other pawn.
+
+Files: Source/PitFair.cs, Source/SushiBar.cs (Afters now gets the diner), Defs/Cesspit.xml.
 
 ### Round 1370 (11 Dec), fix: two duplicate thoughts
 
