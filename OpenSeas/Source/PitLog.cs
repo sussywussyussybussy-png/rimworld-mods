@@ -195,6 +195,7 @@ namespace OpenSeas
         public List<int> jumboPatIds = new List<int>(), jumboPatDives = new List<int>(); public int jumboFriend = -1;   // round 1410: dives each diver has patted old jumbo; whom he follows
         public bool loftDone;                                                       // round 1416: every bird in the race book is home; the racing clock came home
         public bool broomBarTold;                                                   // round 1411: the broom has swept the sushi bar on its own (a message the first time)
+        public bool globesSet;                                                      // round 1434: all eight snow globes in one room; the ninth (the colony's own) came
         public string foreWeather; public int foreMap = -1;                         // round 1431: tomorrow's weather, seen through the keeper's telescope with the astronomer's eye, and for which map
         public int ticketsCashed; public bool topShelf;                             // round 1430: fair tickets cashed in, ever; the top-shelf prize (a carousel horse) has been won
         public int paradeAt, seasonsBack; public bool backTold;                     // round 1428: tick of the last parade; how many times the menagerie has come back; the letter told
@@ -327,6 +328,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref topShelf, "osPitLogTopShelf", false);
             Scribe_Values.Look(ref foreWeather, "osPitLogForeWeather", null);
             Scribe_Values.Look(ref foreMap, "osPitLogForeMap", -1);
+            Scribe_Values.Look(ref globesSet, "osPitLogGlobesSet", false);
             Scribe_Values.Look(ref manEaterMet, "osPitLogManEaterMet", false);
             Scribe_Values.Look(ref broomBarTold, "osPitLogBroomBarTold", false);
             Scribe_Values.Look(ref loftDone, "osPitLogLoftDone", false);

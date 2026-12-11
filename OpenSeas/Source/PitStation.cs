@@ -32,6 +32,10 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - THE FULL SET (round 1434, Globes). Hourly (from PitBottles): snow globes from all eight of Places in one room at
+//    home are the full set, once ever (PitLog.globesSet): a ninth globe turns up among them, from a place everybody
+//    has heard of, the colony's own name, with a tiny colony inside it; "a present from everywhere" (+3) for everyone
+//    on that map, and a letter.
 //  - THE TAIL LAMP (round 1433, CompPitTailLamp). A tail-lamp glowworm butchered leaves its lamp (OS_PitTailLamp,
 //    PitKeepsakes), a little red railway tail lamp that glows dimly wherever it is set down. While anything hostile is
 //    a threat on its map it flares bright red, over and over ("*RED*"), and the first time in each raid a message says
@@ -306,6 +310,44 @@ namespace OpenSeas
         }
 
         public static string Place() { return Places[Rand.Range(0, Places.Length)]; }
+
+        // hourly: the full set of snow globes in one room at home (round 1434)
+        public static void Globes()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.globesSet) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GlobeDef);
+            if (def == null) return;
+            foreach (Map map in Find.Maps)
+            {
+                if (!map.IsPlayerHome) continue;
+                var byRoom = new Dictionary<Room, HashSet<string>>();
+                Thing any = null;
+                foreach (Thing g in map.listerThings.ThingsOfDef(def))
+                {
+                    if (!g.Spawned) continue;
+                    CompPitSouvenir c = g.TryGetComp<CompPitSouvenir>();
+                    Room r = g.GetRoom();
+                    if (c == null || c.place.NullOrEmpty() || r == null || r.PsychologicallyOutdoors) continue;
+                    HashSet<string> set;
+                    if (!byRoom.TryGetValue(r, out set)) { set = new HashSet<string>(); byRoom[r] = set; }
+                    set.Add(c.place);
+                    int have = 0;
+                    for (int i = 0; i < Places.Length; i++) if (set.Contains(Places[i])) have++;
+                    if (have >= Places.Length) { any = g; break; }
+                }
+                if (any == null) continue;
+                log.globesSet = true;
+                string home = Faction.OfPlayer != null && !Faction.OfPlayer.Name.NullOrEmpty() ? Faction.OfPlayer.Name : "home";
+                Thing ninth = ThingMaker.MakeThing(def);
+                CompPitSouvenir n = ninth.TryGetComp<CompPitSouvenir>();
+                if (n != null) n.place = home;
+                GenPlace.TryPlaceThing(ninth, any.Position, map, ThingPlaceMode.Near);
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_GlobeSet");
+                Find.LetterStack.ReceiveLetter("A present from everywhere", "All eight snow globes from the drowned line are on the shelf together now, Lowmarsh to Grey Haven Sidings, every place nobody has heard of.\n\nAnd this morning there was a ninth among them, that nobody brought back. Inside it, under the snow, there is a tiny colony, with tiny walls and tiny roofs and a tiny path down to the sea. A PRESENT FROM, says the base, and then: " + home + ".\n\nSomebody down there has heard of us.", LetterDefOf.PositiveEvent, new LookTargets(ninth));
+                return;
+            }
+        }
 
         // ---------------------------------------------------------------- trainspotting (round 729)
         // A place off the line, leaning to one the colony has not spotted yet.

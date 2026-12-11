@@ -1449,3 +1449,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 320: the tail lamp (phase 2)
 - Design round 1433. The tail-lamp glowworm, butchered, gives a little red lamp that glows and flares red with a one-time-per-raid message while hostiles threaten its map.
 - Files: Source/PitStation.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitTailLamp), Source/AudioGen/cloud/CesspitArt.py (taillamp), Textures/OpenSeas/Cesspit/PitTailLamp.png. Compiled clean; ErrorOnce 81237115 used (next free 81237116).
+
+## 2026-12-11, round 321: a present from everywhere (phase 2)
+- Design round 1434. All eight station snow globes in one room at home give, once ever, a ninth globe from the colony itself, +3 for everyone on the map and a letter.
+- Files: Source/PitStation.cs, Source/PitBottles.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitThought_GlobeSet). Compiled clean; ErrorOnce 81237116 used (next free 81237117).

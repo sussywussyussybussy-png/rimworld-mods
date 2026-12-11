@@ -31299,4 +31299,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- THE FULL SET (round 1434, PitStation.Globes) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GlobeSet</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a present from everywhere</label>
+        <description>Eight snow globes from eight places nobody has heard of, and then a ninth with us in it. Somewhere at the bottom of the sea, we are a place too.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
