@@ -374,7 +374,7 @@ What it means for the build:
 - ~~Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.~~ Done in round 1266.
 - ~~Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.~~ Done in round 1264.
 - ~~A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.~~ Done in round 1244.
-- Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
+- ~~Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.~~ Done in round 1277.
 - ~~Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.~~ The sparkle half in round 1242; the reluctance to come up was left out (it would fight the player's orders).
 - ~~Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.~~ Done in round 1135.
 - ~~Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.~~ Already so (12 silver a glass eel at 0.03 kg); checked in round 1245.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1277 (11 Dec), a leviathan-sized catch
+The carcass of a creature of body size 4 or more (Leedsichthys, the biggest fish there has ever been, and the other giants of the deep) takes four divers on ropes to bring up the cesspit. A diver carrying one who goes up with fewer than four able colonists in the same ascent (themselves included) has to let go of it, and it is left on the layer, with a message; with four or more they haul it up between them, with a message. The tether line will not take one (it would part), and going up the line alone leaves it. ErrorOnce 81224495. Not tested in the game.
+Files: Source/PitBigHaul.cs (new), Source/CesspitDive.cs (SurfaceUp, both branches), Source/PitHaulLine.cs (Send, Ride).
 
 ### Round 1276 (11 Dec), the whale fall turns
 The mourning whale's bones are a living place that changes: every three days (game time, not per dive) they turn between the squat lobsters' time and the bone worms' time. In the lobsters' time the squat lobsters come in over the ribs by day (up to six) and the bone worms thin out; in the worms' time the worms grow thick on the ribs and the lobsters go into the cracks (one every 2500 ticks either way; creatures leave only when no diver is within 14 cells). A message when the party first sees each time and when it turns while they are there. Bone worms on bones (the whale's ribs, a whale fall in small, the bone mound) no longer slip away as off the roster (this also keeps round 1273's and the bone mound's worms). ErrorOnce 81224494. Not tested in the game.

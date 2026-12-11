@@ -805,9 +805,14 @@ namespace OpenSeas
             Map from = d.layer;
             if (d.depth <= 1)
             {
+                var going = new List<Pawn>();
+                foreach (Pawn p in pawns) if (p.Map == from && d.WaitLeft(p) <= 0) going.Add(p);
+                int hands = PitBigHaul.Count(going, from);        // a leviathan-sized catch (round 1277)
                 foreach (Pawn p in pawns)
                 {
                     if (p.Map != from || d.WaitLeft(p) > 0) continue;
+                    try { PitBigHaul.Check(p, hands); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan-sized catch: " + e, 81224495); }
                     PitBends.Ascent(p, d.depth, d.OnLayer(p));
                     try
                     {
@@ -836,9 +841,12 @@ namespace OpenSeas
                     string biome; bool rare;
                     Map m = Make(up, surface, out biome, out rare);
                     if (m == null) { Messages.Message("The layer above could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
+                    int hands = PitBigHaul.Count(party, from);        // a leviathan-sized catch (round 1277)
                     foreach (Pawn p in party)
                     {
                         if (!p.Spawned || p.Map != from) continue;
+                        try { PitBigHaul.Check(p, hands); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan-sized catch: " + e, 81224495); }
                         IntVec3 at = Spot(m, Scale(p.Position, from, m), false);
                         if (!at.IsValid) continue;
                         PitBends.Ascent(p, up + 1, d.OnLayer(p));      // up too fast from deep down (round 1118)

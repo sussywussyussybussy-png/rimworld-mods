@@ -792,3 +792,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 163: the whale fall turns (phase 2)
 - Every 3 game days the whale fall alternates between squat lobsters' time and bone worms' time: the favoured one is added near the ribs (up to 6), the other thinned out of sight. Messages on first sight/turn. Bone worms on bones are exempt from SlipAway (fixes round 1273's worms and the bone mound's too).
 - Files: Source/PitWhaleFallTurn.cs (new), Source/PitHunt.cs, Source/CesspitFish.cs; Design/Cesspit.md round 1276 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 164: a leviathan-sized catch (phase 2)
+- Carcasses of pit creatures of body size >= 4 (Leedsichthys etc.) need 4 able colonists ascending together to come up; otherwise the carrier drops it on the layer (message). The tether line refuses them; riding the line alone drops it.
+- Files: Source/PitBigHaul.cs (new), Source/CesspitDive.cs, Source/PitHaulLine.cs; Design/Cesspit.md round 1277 (idea struck). Compiles clean. Not tested in the game.
