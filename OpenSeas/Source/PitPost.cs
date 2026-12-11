@@ -258,6 +258,45 @@ namespace OpenSeas
             }
         }
 
+        // THE SEA'S HANDWRITING (round 1332). At night an inkwell fanworm, dragging its tube across the post office, now
+        // and then leaves a line of its looping writing on the floor behind it (OS_PitSeaHandwriting, a filth; at most
+        // HandMax at once). It stays till mopped, by day too. A diver who comes within two cells of a line, awake, reads
+        // it, once a dive each (readHand): a line out of somebody's letter, "read the sea's handwriting" (+1).
+        public const string HandDef = "OS_PitSeaHandwriting";
+        public const int HandMax = 8;
+        public const float HandChance = 0.08f, HandReach = 2f;
+        static readonly string[] Hand = { "...and the roses came up after all, the yellow ones you put in...", "...tell your brother the boat is sold and he is not to be cross...", "...I still set two cups out, I know, I know...", "...it rained all week, and I thought of you, out there in it...", "...the dog waits by the door at six, the way he did...", "...come home if you can. And if you can't, write...", "...we named the baby after you, I hope you don't mind...", "...the sea was flat as a plate the day you went, I keep thinking of that..." };
+
+        static void Handwriting(Map map, PitMapMemory mem, bool night)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HandDef);
+            if (def == null) return;
+            List<Thing> lines = map.listerThings.ThingsOfDef(def);
+            if (night && lines.Count < HandMax)
+            {
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != InkDef || !Rand.Chance(HandChance)) continue;
+                    IntVec3 c = f.Position;
+                    if (c.InBounds(map) && c.Standable(map) && c.GetFirstThing(map, def) == null) FilthMaker.TryMakeFilth(c, map, def, 1);
+                }
+                lines = map.listerThings.ThingsOfDef(def);
+            }
+            if (lines.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Awake() || mem.readHand.Contains(p.thingIDNumber)) continue;
+                Thing line = null;
+                for (int i = 0; i < lines.Count; i++) if (lines[i].Spawned && lines[i].Position.InHorDistOf(p.Position, HandReach)) { line = lines[i]; break; }
+                if (line == null) continue;
+                mem.readHand.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_SeaHandwriting");
+                MoteMaker.ThrowText(line.DrawPos, map, "*...*", 3f);
+                Messages.Message(p.LabelShort + " has stopped over a line of looping writing on the post office floor, left by an inkwell fanworm, and read it: \"" + Hand.RandomElement() + "\" It is somebody's letter, copied out by the sea from memory.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
         static FishPawn Near(Map map, string defName, IntVec3 at, float within)
         {
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
@@ -573,6 +612,8 @@ namespace OpenSeas
                 try { Hands(map, mem, master); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the postmaster: " + e, 81224082); }
             }
+            try { Handwriting(map, mem, night); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea's handwriting: " + e, 81224538); }
             int looks = master != null ? 1 : Looks;
             if (night)
             {

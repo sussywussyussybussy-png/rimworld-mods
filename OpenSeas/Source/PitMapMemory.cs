@@ -64,6 +64,7 @@ namespace OpenSeas
         public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
         public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell fanworm
         public List<int> fortuned = new List<int>();
+        public List<int> readHand = new List<int>();         // divers who have read the sea's handwriting, this dive (round 1332)
         public Dictionary<int, int> riding = new Dictionary<int, int>();    // the drowned fairground (round 700): diver -> looks on a carousel horse
         public List<int> ridden = new List<int>();                          // carousel horses ridden this dive
         public bool toldFair, toldCalliope;
@@ -666,6 +667,8 @@ namespace OpenSeas
             if (inkFollow == null) inkFollow = new Dictionary<int, int>();
             Scribe_Collections.Look(ref fortuned, "osFortuned", LookMode.Value);
             if (fortuned == null) fortuned = new List<int>();
+            Scribe_Collections.Look(ref readHand, "osReadHand", LookMode.Value);
+            if (readHand == null) readHand = new List<int>();
             Scribe_Collections.Look(ref riding, "osRiding", LookMode.Value, LookMode.Value);
             if (riding == null) riding = new Dictionary<int, int>();
             Scribe_Collections.Look(ref ridden, "osRidden", LookMode.Value);

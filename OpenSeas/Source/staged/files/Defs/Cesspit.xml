@@ -29972,4 +29972,38 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE SEA'S HANDWRITING (round 1332, PitPost.Handwriting) -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>OS_PitSeaHandwriting</defName>
+    <label>the sea's handwriting</label>
+    <description>A line of looping blue-black writing across the floor, left by an inkwell fanworm on its way somewhere: a few words out of somebody's letter, copied by the sea from memory, in a hand that leans as if into the wind.</description>
+    <statBases>
+      <Beauty>-2</Beauty>
+      <Cleanliness>-2</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSeaHandwriting</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <filth>
+      <cleaningWorkToReduceThickness>30</cleaningWorkToReduceThickness>
+      <maxThickness>1</maxThickness>
+    </filth>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaHandwriting</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the sea's handwriting</label>
+        <description>There was writing on the post office floor, a line out of somebody's letter, copied out by a worm. It wasn't to me. I read it anyway, and I'm glad someone did.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

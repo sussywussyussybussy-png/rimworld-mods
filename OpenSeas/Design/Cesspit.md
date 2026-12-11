@@ -635,7 +635,7 @@ What it means for the build:
 - ~~A full mailbag: once twenty letters have been sorted out of the pigeonholes, the counter's brass grille opens on a back room of parcels.~~ Done in round 697.
 - The scales on the counter: whatever a diver sets on them, the stampfish stick a price on.
 - ~~A fortune that comes true: "the next fish is a big one" boosts the next catch's size, "mind the stairs" gives a stumble on the next layer change.~~ Done in round 1331 (sleep like a stone, mind the stairs).
-- The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.
+- ~~The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.~~ Done in round 1332.
 - ~~A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.~~ Done in round 696 (express seals).
 - A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.
 - ~~The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.~~ Done in round 697.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1332 (11 Dec), the sea's handwriting
+At night in the sea's post office, an inkwell fanworm now and then leaves a line of its looping writing on the floor behind it (OS_PitSeaHandwriting, a filth that stays till mopped; at most eight at once; art PitSeaHandwriting.png). A diver who comes within two cells of one, day or night, reads it, once a dive each (PitMapMemory.readHand): a line out of somebody's letter, copied by the sea from memory, in a message, and "read the sea's handwriting" (+1) (PitPost.Handwriting).
+Files: Source/PitPost.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (seahandwriting), Textures/OpenSeas/Cesspit/PitSeaHandwriting.png.
 
 ### Round 1331 (11 Dec), a fortune that comes true
 Two of the inkwell fanworm's fortunes are now kept until they happen (PitLog.fortunes). "You will sleep like a stone": the next time that colonist is asleep in a bed at home (hourly, PitPost.Fortunes, from PitBottles), they wake fully rested, "it came true" (+3), and a message. "Mind the stairs": the next time they go up or down a layer of the cesspit (PitPost.Stairs, from CesspitDive), they miss a step and bark a shin (a small blunt hurt to a leg), and a message.
