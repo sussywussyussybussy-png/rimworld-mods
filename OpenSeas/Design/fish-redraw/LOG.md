@@ -692,3 +692,7 @@
 ## 2026-12-11, round 141: the leatherback escort (phase 2)
 - New Source/PitEscort.cs. A colonist button "Swim with the leatherback" gives a FollowClose job. While a colonist is within 5 cells, the turtle gets OS_PitEscorted (Moving x0.5). After 2500 ticks beside it, the diver gets OS_PitSwamWithLeatherback (+5) once a dive. ErrorOnce ids 81224479 and 81224480.
 - Files: Source/PitEscort.cs, Source/CesspitDive.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml. Compiles clean and the XML parses. Not tested in the game.
+
+## 2026-12-11, round 142: more things that are not what they seem (phase 2)
+- PitAmbush: the sponge hermit joins Ambushers and Startle with its own text. On fossil bed maps, Is() is also true for the dunkleosteus. By day, Sleeper() spawns a hidden, still one on half the fossil bed dives, and Woken() makes it ambush a diver within 3 cells (stun rules as in Strike, then Manhunter), with a Feel line.
+- Files: Source/PitAmbush.cs. Compiles clean. Not tested in the game.
