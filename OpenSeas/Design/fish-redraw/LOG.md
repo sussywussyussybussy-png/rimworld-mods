@@ -1140,3 +1140,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 250: cancelled stamps (phase 2)
 - PitPost.Cancel by day: a Fish_Pit_FrankingCrab within FrankReach of a diver, CancelOdds 0.25 a look, cancels one clean OS_PitStamp in their inventory (CompPitStamp.cancelled saved: market value x0.5, label "(cancelled)", stacks only with its kind); mem.toldCancelled saved. Bug fix: CompPitStamp.PostSplitOff copies design/cancelled to the split piece.
 - Files: Source/PitPost.cs, Source/PitMapMemory.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 251: what a stamp fetches (phase 2)
+- CompPitStamp.GetStatFactor(MarketValue) by design (Worth table: 1 to 2.5 by face value, Shark's Shadow x10, Last Letter x6), halved if cancelled; inspect notes the two rarities.
+- Files: Source/PitPost.cs, Design/Cesspit.md.

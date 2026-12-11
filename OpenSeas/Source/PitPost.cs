@@ -1069,9 +1069,15 @@ namespace OpenSeas
             Scribe_Values.Look(ref cancelled, "osStampCancelled", false);
         }
 
+        // WHAT A STAMP FETCHES (round 1364): each design is worth what a collector would pay for it, by its face value,
+        // the rarer the dearer: the misprinted Shark's Shadow ten times a plain stamp, and the Last Letter, never issued, six.
+        static readonly float[] Worth = { 1f, 1f, 1.2f, 1.3f, 1.4f, 1.5f, 1.7f, 2f, 2.2f, 2.5f, 10f, 6f };
+
         public override float GetStatFactor(StatDef stat)
         {
-            return cancelled && stat == StatDefOf.MarketValue ? 0.5f : 1f;
+            if (stat != StatDefOf.MarketValue) return 1f;
+            float f = design >= 0 && design < Worth.Length ? Worth[design] : 1f;
+            return cancelled ? f * 0.5f : f;
         }
 
         // a stamp split off a stack keeps its design (and its mark): without this a split stamp had none (round 1363)
@@ -1102,7 +1108,7 @@ namespace OpenSeas
             if (Name == null) return null;
             PitLog log = PitLog.Get;
             bool has = log != null && log.stamps.Contains(design);
-            return "Design: " + Name + ".\n" + (has ? "The colony's album already has this one." : "The colony's album hasn't got this one.") + (log != null ? " The album: " + log.stamps.Count + " of " + PitPost.Stamps.Length + "." : "");
+            return "Design: " + Name + "." + (design == 10 ? " A misprint: collectors would give a great deal for it." : design == 11 ? " Never issued: collectors would give a good deal for it." : "") + "\n" + (has ? "The colony's album already has this one." : "The colony's album hasn't got this one.") + (log != null ? " The album: " + log.stamps.Count + " of " + PitPost.Stamps.Length + "." : "");
         }
     }
 
