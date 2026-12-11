@@ -1040,3 +1040,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 225: too cold, too hot (phase 2)
 - A bagged fairground goldfish left out below freezing or above 40 degrees for an hour dies; its winner gets -3 for three days (CompPitGoldfish.Died).
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1338. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 226: a goldfish funeral (phase 2)
+- A bowled goldfish now dies of old age 2-4 years after it was won: a letter, a little colony funeral (+1 for all, -2 for its winner), and the bowl stays empty (Building_PitGoldfishBowl.OldAge).
+- Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1339. Compiles clean. Not tested in the game.

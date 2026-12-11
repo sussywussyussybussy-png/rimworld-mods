@@ -671,7 +671,7 @@ What it means for the build:
 - The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.
 - A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).
 - The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
-- The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.
+- ~~The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.~~ Done in round 1339.
 - ~~A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".~~ Done in round 1337.
 - ~~Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.~~ Done in round 1337.
 - A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1339 (11 Dec), a goldfish funeral
+Years on (between 120 and 240 days after it was won, two to four years, fixed by the bowl), a bowled goldfish dies of old age. The colony holds a little funeral: a letter, every colonist on the map "a goldfish funeral" (+1, two days), and its winner "my goldfish died, of old age" (-2, three days). The bowl stays, empty, and says so on inspect; no more bubbles, greetings or looking at the other bowl (Building_PitGoldfishBowl.OldAge, gone).
+Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1338 (11 Dec), too cold, too hot
 A fairground goldfish still in its bag, lying somewhere at or below freezing or at forty degrees and above for about an hour running (ten rare ticks), dies: a message names it, and whoever won it at hoopla is sad ("the fairground goldfish died", -3 for three days). Carried in a pack it is safe; a bowl is safe (CompPitGoldfish.Died).

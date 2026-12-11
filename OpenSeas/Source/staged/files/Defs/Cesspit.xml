@@ -30078,4 +30078,32 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- OLD AGE (round 1339, Building_PitGoldfishBowl.OldAge) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldfishFuneral</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a goldfish funeral</label>
+        <description>We had a funeral for the goldfish. It was very small and very serious, and somebody nearly laughed, and somebody nearly cried. It had a good long life, for a goldfish won at the bottom of the sea.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldfishOldAge</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my goldfish died, of old age</label>
+        <description>The goldfish I won at hoopla, at the bottom of the sea, all that time ago, has died. Of old age, which I didn't know goldfish could have. I said a few words. I'll miss it going round.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

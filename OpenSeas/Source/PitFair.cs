@@ -460,6 +460,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref winner, "osBowlWinner", null);
             Scribe_Values.Look(ref wonTick, "osBowlWon", -1);
             Scribe_Values.Look(ref greetDay, "osBowlGreetDay", -1);
+            Scribe_Values.Look(ref gone, "osBowlGone", false);
             Scribe_Collections.Look(ref greeted, "osBowlGreeted", LookMode.Value);
             if (greeted == null) greeted = new List<int>();
         }
@@ -472,12 +473,36 @@ namespace OpenSeas
         int greetDay = -1;
         List<int> greeted = new List<int>();
 
+        // OLD AGE (round 1339): years on (between two and four years after it was won, fixed by the bowl), the goldfish
+        // dies. The colony holds a little funeral: every colonist on the map "a goldfish funeral" (+1, bittersweet), its
+        // winner "the goldfish died, of old age" (-2, three days), and a letter. The bowl stays, empty (gone).
+        public bool gone;
+        public const int MinLife = 120, MaxLife = 240;
+
+        void OldAge()
+        {
+            if (gone || wonTick < 0) return;
+            int life = MinLife + (thingIDNumber * 7919 % (MaxLife - MinLife + 1) + (MaxLife - MinLife + 1)) % (MaxLife - MinLife + 1);
+            if ((Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay < life) return;
+            gone = true;
+            string nm = fishName.NullOrEmpty() ? "the goldfish" : fishName;
+            Pawn won = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!winner.NullOrEmpty() && p.LabelShort == winner) { won = p; PitThoughts.Give(p, "OS_PitThought_GoldfishOldAge"); }
+                else PitThoughts.Give(p, "OS_PitThought_GoldfishFuneral");
+            }
+            Find.LetterStack.ReceiveLetter("A goldfish funeral", nm.CapitalizeFirst() + ", the goldfish won at hoopla at the bottom of the sea" + (winner.NullOrEmpty() ? "" : " by " + winner) + ", " + life + " days ago, has died, of nothing but being a goldfish for a very long time. It was found at the top of its bowl in the morning, very still, and very gold.\n\nThe colony held a little funeral for it." + (won != null ? " " + won.LabelShort + " said a few words." : "") + " The bowl is empty now. Nobody has wanted to move it.", LetterDefOf.NeutralEvent, new LookTargets(this));
+        }
+
         public override void TickRare()
         {
             base.TickRare();
             if (!Spawned) return;
             try
             {
+                OldAge();
+                if (gone) return;
                 Building_PitGoldfishBowl other = Other();
                 if (other != null && Rand.Chance(0.06f)) MoteMaker.ThrowText(DrawPos, Map, "*looks at " + (other.fishName.NullOrEmpty() ? "the other one" : other.fishName) + "*", 2.5f);
                 else if (Rand.Chance(0.05f)) MoteMaker.ThrowText(DrawPos, Map, "*blub*", 1.5f);
@@ -502,7 +527,7 @@ namespace OpenSeas
             Room room = this.GetRoom();
             if (room == null || room.PsychologicallyOutdoors) return null;
             foreach (Thing t in Map.listerThings.ThingsOfDef(def))
-                if (t != this && t.Spawned && t.GetRoom() == room) return t as Building_PitGoldfishBowl;
+                if (t != this && t.Spawned && t.GetRoom() == room && !((Building_PitGoldfishBowl)t).gone) return t as Building_PitGoldfishBowl;
             return null;
         }
 
@@ -510,7 +535,8 @@ namespace OpenSeas
         {
             string s = base.GetInspectString();
             string mine = (fishName.NullOrEmpty() ? "A goldfish" : fishName) + ", won at hoopla at the bottom of the sea" + (winner.NullOrEmpty() ? "" : " by " + winner) + (wonTick >= 0 ? ", " + (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay + " days ago" : "") + ". It goes round and round, and blows bubbles.";
-            Building_PitGoldfishBowl other = Spawned ? Other() : null;
+            if (gone) mine = "The bowl of " + (fishName.NullOrEmpty() ? "a goldfish" : fishName) + ", won at hoopla at the bottom of the sea" + (winner.NullOrEmpty() ? "" : " by " + winner) + ". It is empty now. Nobody has wanted to move it.";
+            Building_PitGoldfishBowl other = Spawned && !gone ? Other() : null;
             if (other != null) mine += " It spends a lot of time at the near side of its bowl, looking at " + (other.fishName.NullOrEmpty() ? "the other goldfish" : other.fishName) + ".";
             return s.NullOrEmpty() ? mine : s + "\n" + mine;
         }
