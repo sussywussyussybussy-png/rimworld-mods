@@ -29866,4 +29866,52 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- THE MATRON'S SOAP (round 1328, Building_PitHotSpring.Soap) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMatronSoap</defName>
+    <label>the matron's soap</label>
+    <description>A heavy bar of hard green soap, square and unscented and very serious, stamped with a whiskered face. It was left by the bed in the night, beside a wet footprint, and it is not a hint. It is an instruction.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMatronSoap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Have a proper wash with the matron's soap</useLabel>
+        <useDuration>1200</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitMatronSoap</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MatronSoap</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>washed properly</label>
+        <description>I had a proper wash with the soap the matron left. Behind the ears too. I feel like a new person, and slightly told off.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

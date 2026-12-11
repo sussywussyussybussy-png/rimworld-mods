@@ -129,6 +129,7 @@ namespace OpenSeas
                 }
                 Soak(p);
                 soaked[p.thingIDNumber] = Find.TickManager.TicksGame;
+                Bathed(p);
                 try { Fetch(p, map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel flatworm: " + e, 81224035); }
                 if (matron != null && matron.Position.InHorDistOf(p.Position, 8f) && GenSight.LineOfSight(matron.Position, p.Position, map))
@@ -172,6 +173,16 @@ namespace OpenSeas
                     return 0.15f;
                 }
             return 0f;
+        }
+
+        public const string SoapDef = "OS_PitMatronSoap";
+
+        // a hot bath had, anywhere (round 1328: the matron keeps count)
+        public static void Bathed(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null || !p.IsColonist) return;
+            log.bathedLast[p.thingIDNumber] = Find.TickManager.TicksGame;
         }
 
         public const string TowelDef = "Fish_Pit_TowelRay";
@@ -415,7 +426,21 @@ namespace OpenSeas
             if (usedBy.needs.joy != null) usedBy.needs.joy.GainJoy(0.4f, JoyKindDefOf.Meditative);
             if (usedBy.needs.rest != null) usedBy.needs.rest.CurLevel = Math.Min(1f, usedBy.needs.rest.CurLevel + 0.1f);
             PitThoughts.Give(usedBy, "OS_PitThought_SaltBath");
+            PitBath.Bathed(usedBy);
             MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "a long soak", 3f);
+        }
+    }
+
+    // the matron's bar of soap: a wash with it (round 1328)
+    public class CompUseEffect_PitMatronSoap : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            if (usedBy == null) return;
+            PitThoughts.Give(usedBy, "OS_PitThought_MatronSoap");
+            PitBath.Bathed(usedBy);
+            if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "scrub scrub", 3f);
         }
     }
 
@@ -431,6 +456,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref lastBurp, "osLastBurp", -1);
             Scribe_Values.Look(ref lastMatron, "osLastMatron", -1);
             Scribe_Values.Look(ref lastEel, "osLastSteamEel", -1);
+            Scribe_Values.Look(ref lastSoap, "osLastMatronSoap", -1);
         }
 
         // THE STEAM EEL (round 1314): once a night or so, late, a steam eel from the drowned bathhouse comes up the pipe
@@ -506,15 +532,54 @@ namespace OpenSeas
                     Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
                     if (cold != null) { cold.Severity -= 0.1f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
                     if (!Matron(p)) PitThoughts.Give(p, "OS_PitThought_HotSpring");
+                    PitBath.Bathed(p);
                     if (Rand.Chance(0.2f)) MoteMaker.ThrowText(p.DrawPos, Map, hot ? "ahh, hot" : "ahh", 2f);
                 }
                 Burp();
                 SteamEel();
+                try { Soap(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the matron's soap: " + e, 81224533); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hot spring: " + e, 81224040); }
         }
 
         int lastMatron = -1;
+
+        // THE MATRON'S SOAP (round 1328): once the bath matron has come up the pipe, she keeps an eye on the colony. A
+        // colonist who has not had a hot bath (the beach spring, a bathhouse pool, a salt soak) for fifteen days, asleep
+        // in their own bed between one and four in the morning, wakes to a bar of her soap beside it, and wet whiskery
+        // footprints of no animal anybody keeps. One a night; she gives them another fortnight after.
+        public const int SoapDays = 15;
+        int lastSoap = -1;
+
+        void Soap()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !log.matronUp) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < 1 || h >= 4) return;
+            int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+            if (day == lastSoap) return;
+            ThingDef soap = DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SoapDef);
+            if (soap == null) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                int last;
+                if (!log.bathedLast.TryGetValue(p.thingIDNumber, out last)) { log.bathedLast[p.thingIDNumber] = now; continue; }
+                if (now - last < SoapDays * GenDate.TicksPerDay) continue;
+                Building_Bed bed = p.CurrentBed();
+                if (bed == null || p.Awake() || !bed.OwnersForReading.Contains(p)) continue;
+                lastSoap = day;
+                log.bathedLast[p.thingIDNumber] = now;
+                Thing bar = ThingMaker.MakeThing(soap);
+                if (!GenPlace.TryPlaceThing(bar, bed.Position, Map, ThingPlaceMode.Near)) return;
+                ThingDef wet = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Water");
+                if (wet != null) FilthMaker.TryMakeFilth(bar.Position, Map, wet, 2);
+                Messages.Message("In the night somebody came up the pipe from the drowned bathhouse and left a bar of soap by " + p.LabelShort + "'s bed, with a wet whiskery footprint beside it. It has been a fortnight since " + p.LabelShort + " had a bath, and the bath matron has noticed.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
 
         // the bath matron comes up the drain for someone she has scrubbed before (round 648)
         bool Matron(Pawn p)

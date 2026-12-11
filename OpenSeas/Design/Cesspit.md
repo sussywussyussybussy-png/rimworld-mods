@@ -542,7 +542,7 @@ What it means for the build:
 - ~~A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.~~ Done in round 648.
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
 - ~~The steam eel surfacing in the spring at night.~~ Done in round 1314.
-- The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.
+- ~~The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.~~ Done in round 1328.
 - A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.
 - A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.
 - Traders from the deep who only take bathhouse tokens.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1328 (11 Dec), the matron's soap
+Once the bath matron has come up the beach spring's pipe, she keeps count (PitLog.bathedLast: the last hot bath of each colonist, in the spring, a bathhouse pool or a salt soak). A colonist fifteen days without one, asleep in their own bed between one and four in the morning, wakes to a bar of her soap beside it and a wet footprint (Building_PitHotSpring.Soap, one a night; then she gives them another fortnight). The soap (OS_PitMatronSoap, art PitMatronSoap.png) can be used for a proper wash: "washed properly" (+4 for a day), and it counts as a bath.
+Files: Source/PitBath.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (matronsoap), Textures/OpenSeas/Cesspit/PitMatronSoap.png.
 
 ### Round 1327 (11 Dec), fresh flowers on the grave
 The day a dead colonist's lost thing is first found lying on their grave is remembered (CompLostThing graveDay, saved). Every year after, on that day, in the morning, there are fresh flowers on the grave nobody put there: a posy of white sea-pinks, still wet, with sand on the stems (OS_PitGraveFlowers, beauty 12, wilts; art PitGraveFlowers.png), and a message (PitLost.Flowers, from the hourly Graves).

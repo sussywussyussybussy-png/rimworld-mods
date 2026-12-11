@@ -165,6 +165,7 @@ namespace OpenSeas
         public int wallflowerDances;                                                 // times the wallflower tapir has been asked to dance (round 776)
         public List<string> danceCard = new List<string>();                        // dances danced in the drowned ballroom, ever (round 770)
         public List<string> skySeen = new List<string>();                          // constellations of the sky that never was, seen on the drowned planetarium's dome (round 760)
+        public Dictionary<int, int> bathedLast = new Dictionary<int, int>();          // colonist -> tick last in a hot bath, or of the matron's last bar of soap (round 1328)
         public Dictionary<int, int> skyLooks = new Dictionary<int, int>();            // colonist -> times they have looked up at the planetarium's dome (round 769)
         public bool skyNamed;                                                       // the twenty-fifth constellation has been named (round 769)
         public string skyName;
@@ -260,6 +261,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref storeDeepest, "osPitLogStoreDeepest", 0);
             Scribe_Values.Look(ref storeClosed, "osPitLogStoreClosed", false);
             Scribe_Values.Look(ref neverGlobe, "osPitLogNeverGlobe", false);
+            Scribe_Collections.Look(ref bathedLast, "osPitLogBathedLast", LookMode.Value, LookMode.Value);
+            if (bathedLast == null) bathedLast = new Dictionary<int, int>();
             Scribe_Collections.Look(ref skyLooks, "osPitLogSkyLooks", LookMode.Value, LookMode.Value);
             if (skyLooks == null) skyLooks = new Dictionary<int, int>();
             Scribe_Values.Look(ref skyNamed, "osPitLogSkyNamed", false);

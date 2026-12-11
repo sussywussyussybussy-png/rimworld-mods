@@ -996,3 +996,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 214: fresh flowers on the grave (phase 2)
 - A year to the day after a dead colonist's lost thing was laid on their grave (and every year after), a wet posy of sea-pinks appears there with a message (PitLost.Flowers; OS_PitGraveFlowers, new art).
 - Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGraveFlowers.png; Design/Cesspit.md round 1327. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 215: the matron's soap (phase 2)
+- After the bath matron has come up the beach spring, a colonist 15 days without a hot bath finds a bar of her soap by their bed in the night; washing with it gives +4 (Building_PitHotSpring.Soap, PitBath.Bathed, PitLog.bathedLast; OS_PitMatronSoap with new art).
+- Files: Source/PitBath.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitMatronSoap.png; Design/Cesspit.md round 1328. Compiles clean. Not tested in the game.
