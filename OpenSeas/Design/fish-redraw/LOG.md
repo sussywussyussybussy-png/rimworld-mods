@@ -212,3 +212,8 @@
 - A dust bear killed for the first time on a layer comes back to life an hour later unless butchered. Compiled clean.
 - Files: Source/PitTun.cs (new), Source/FishSwim.cs (Kill hook), Source/PitHunt.cs (hook), Design/Cesspit.md
   (round 1149; idea struck).
+
+## 2026-12-11, round 36: the deep angler's lure (phase 2)
+- At night the deep angler's lure draws divers in sight toward it a cell at a time; close up it strikes like the
+  lamp-jaw. Compiled clean.
+- Files: Source/PitLure.cs (Angler, Draw, Strike message), Design/Cesspit.md (round 1150; idea struck).

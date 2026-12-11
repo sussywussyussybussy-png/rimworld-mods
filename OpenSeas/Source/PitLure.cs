@@ -2,7 +2,12 @@
 // Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, has come to look at the little lamp,
 // and the mouth behind it strikes first: a bite and a moment's stun ("lured!"), before any fight starts. Once for each
 // lamp-jaw and each diver. Every 250 ticks on a cesspit layer, from PitHunt. Its dishes glow yellow (PitGlow).
-// ErrorOnce 81224389. Not tested in the game. C# 5.
+// ErrorOnce 81224389.
+// THE DEEP ANGLER'S LURE (round 1150). In the sponge garden at night the deep angler waits behind a glowing lure, and the
+// lure leads divers on: each 250 ticks, a diver within nine cells who can see it (and is not already beside it) drifts
+// a cell toward it, one chance in three ("drawn to the light"; the first time for each angler and diver, a message).
+// Drawn to within two steps, the angler strikes as the lamp-jaw does: a bite and a moment's stun, once.
+// Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -12,7 +17,9 @@ namespace OpenSeas
 {
     public static class PitLure
     {
-        public const string LampJaw = "Fish_Pit_LampJaw";
+        public const string LampJaw = "Fish_Pit_LampJaw", Angler = "Fish_Pit_DeepAngler";
+        public const float Pull = 9f, PullChance = 1f / 3f;
+        static readonly HashSet<long> drawn = new HashSet<long>();
         public const float Reach = 2.2f;
         public const int StunTicks = 45;
         static readonly HashSet<long> lured = new HashSet<long>();
@@ -26,7 +33,10 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
-                if (f == null || f.Dead || f.Downed || !f.Spawned || f.Fish == null || f.Fish.defName != LampJaw) continue;
+                if (f == null || f.Dead || f.Downed || !f.Spawned || f.Fish == null) continue;
+                bool angler = f.Fish.defName == Angler;
+                if (!angler && f.Fish.defName != LampJaw) continue;
+                if (angler && PitBiomes.NightNow() && !f.InMentalState) for (int j = 0; j < ours.Count; j++) Draw(f, ours[j]);
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn p = ours[j];
@@ -40,13 +50,35 @@ namespace OpenSeas
             }
         }
 
+        // the angler's lure leads a diver a cell nearer
+        static void Draw(FishPawn f, Pawn p)
+        {
+            Map map = f.Map;
+            if (p.Dead || p.Downed || !p.Spawned || p.InMentalState || !p.Position.InHorDistOf(f.Position, Pull) || p.Position.InHorDistOf(f.Position, 1.5f)) return;
+            if (!Rand.Chance(PullChance) || !GenSight.LineOfSight(p.Position, f.Position, map)) return;
+            IntVec3 d = f.Position - p.Position;
+            IntVec3 to = p.Position + new IntVec3(System.Math.Sign(d.x), 0, System.Math.Sign(d.z));
+            if (!to.InBounds(map) || !to.Standable(map) || to.GetFirstPawn(map) != null) return;
+            p.Position = to;
+            p.Notify_Teleported(false, false);
+            MoteMaker.ThrowText(p.DrawPos, map, "drawn to the light", new Color(0.6f, 0.95f, 0.85f), 2f);
+            long key = ((long)f.thingIDNumber << 32) | (uint)p.thingIDNumber;
+            if (!drawn.Contains(key))
+            {
+                if (drawn.Count > 2000) drawn.Clear();
+                drawn.Add(key);
+                Messages.Message(p.LabelShort + " has seen a little light among the sponges, and keeps drifting toward it without quite meaning to.", new LookTargets(p), MessageTypeDefOf.CautionInput, false);
+            }
+        }
+
         static void Strike(FishPawn f, Pawn p)
         {
             MoteMaker.ThrowText(p.DrawPos, p.Map, "lured!", new Color(1f, 0.85f, 0.45f), 3f);
             p.TakeDamage(new DamageInfo(DamageDefOf.Bite, 7f, 0f, -1f, f));
             if (!p.Dead && p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(StunTicks, f, false);
             if (p.IsColonist && !p.Dead)
-                Messages.Message(p.LabelShort + " came to look at the little yellow lamp, and the lamp-jaw was behind it.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message(f.Fish.defName == Angler ? p.LabelShort + " followed the little light all the way to it, and the deep angler's teeth were behind it."
+                    : p.LabelShort + " came to look at the little yellow lamp, and the lamp-jaw was behind it.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
         }
     }
 }

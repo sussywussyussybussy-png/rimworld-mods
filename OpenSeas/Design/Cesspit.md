@@ -338,7 +338,7 @@ What it means for the build:
 - ~~Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.~~ Done in round 553 (packs).
 - The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
 - The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
-- The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.
+- ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
 - A sea otter that is killed or tamed sometimes drops the pearl it was keeping.
 - The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1150 (11 Dec), the deep angler's lure
+- In the sponge garden at night, a diver within nine cells who can see a deep angler's lure drifts a cell toward it now and then ("drawn to the light"), and the first time a message says they keep drifting toward a little light without quite meaning to
+- Drawn to within two steps, the angler strikes first, as the lamp-jaw does: a bite and a moment's stun, once for each angler and diver
+- PitLure.cs (Draw; Strike shared with the lamp-jaw); ErrorOnce 81224389
 
 ### Round 1149 (11 Dec), the dust bear waits it out
 - The first time a dust bear of the hollow moon dies on a layer it has only dried up into a barrel ("dries up" over it). If its body is still lying there an hour later, not butchered, it drinks the water, uncurls and ambles off, with a message. The second time it is dead
