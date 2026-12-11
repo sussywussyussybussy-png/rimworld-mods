@@ -1051,7 +1051,17 @@ namespace OpenSeas
             Scribe_Values.Look(ref franked, "osBagFranked", false);
         }
 
-        public override string CompInspectStringExtra() { return franked ? "Franked: a round dark mark across the buckle." : null; }
+        public override string CompInspectStringExtra() { return (franked ? "Franked: a round dark mark across the buckle.\n" : "") + "Still sealed. A collector would give more for it as it is than whatever is inside."; }
+
+        // SEALED, FOR COLLECTORS (round 1365): a drowned mailbag, unopened, sells for more than its contents (SealedWorth
+        // times its base value), and a franked one, postage paid after all these years, for twice that again.
+        public const float SealedWorth = 3f;
+
+        public override float GetStatFactor(StatDef stat)
+        {
+            if (stat != StatDefOf.MarketValue) return 1f;
+            return franked ? SealedWorth * 2f : SealedWorth;
+        }
     }
 
     public class CompProperties_PitMailbag : CompProperties { public CompProperties_PitMailbag() { compClass = typeof(CompPitMailbag); } }

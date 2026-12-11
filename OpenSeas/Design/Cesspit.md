@@ -640,7 +640,7 @@ What it means for the build:
 - ~~A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.~~ Done in round 1336.
 - ~~The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.~~ Done in round 697.
 - ~~Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.~~ Done in round 1334.
-- Mailbags sold to a trader for more than the contents, because collectors want them sealed.
+- ~~Mailbags sold to a trader for more than the contents, because collectors want them sealed.~~ Done in round 1365.
 - ~~A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.~~ Done in round 1333.
 - The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.
 - ~~The misprinted Shark's Shadow sells for ten times the others to the right trader.~~ Done in round 1364 (to any trader).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1365 (11 Dec), sealed, for collectors
+
+A drowned mailbag, unopened, now sells for more than what's in it: three times its old value (about 180 silver), and a franked one, postage paid after all these years, six times (about 360). Its inspect line says it's still sealed and a collector would give more for it as it is. So: open it for the letters and the parcel, or sell it whole.
+
+Files: Source/PitPost.cs.
 
 ### Round 1364 (11 Dec), what a stamp fetches
 

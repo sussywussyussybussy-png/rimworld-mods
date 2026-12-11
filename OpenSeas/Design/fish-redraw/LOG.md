@@ -1144,3 +1144,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 251: what a stamp fetches (phase 2)
 - CompPitStamp.GetStatFactor(MarketValue) by design (Worth table: 1 to 2.5 by face value, Shark's Shadow x10, Last Letter x6), halved if cancelled; inspect notes the two rarities.
 - Files: Source/PitPost.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 252: sealed, for collectors (phase 2)
+- CompPitMailbag.GetStatFactor(MarketValue): SealedWorth 3x, franked 6x; inspect line says it's sealed and worth more whole.
+- Files: Source/PitPost.cs, Design/Cesspit.md.
