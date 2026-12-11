@@ -1433,3 +1433,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 316: the dodgem plate (phase 2)
 - Design round 1429. A joke dish at the pit sushi counter from dodgem porcupinefish: bonks about when lying around; eating it gives +3 and a little joy.
 - Files: Source/PitFair.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitBumperPlate, OS_PitMake_BumperPlate, OS_PitThought_BumperPlate), Source/AudioGen/cloud/CesspitArt.py (bumperplate), Textures/OpenSeas/Cesspit/Dishes/BumperPlate.png. Compiled clean; ErrorOnce 81237111 used (next free 81237112).
+
+## 2026-12-11, round 317: the top shelf (phase 2)
+- Design round 1430. Fair tickets cashed in are counted; the cash-in that reaches 100 gives the top-shelf prize once ever, a boxed carousel horse, with a letter.
+- Files: Source/PitFair.cs, Source/PitLog.cs. Compiled clean; ErrorOnce 81237112 used (next free 81237113).

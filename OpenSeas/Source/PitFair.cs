@@ -39,6 +39,8 @@
 //    feet): a carousel ride, a hoopla win, the ghost train, the hall of mirrors, a first bump on the dodgems. At home,
 //    PrizeCost tickets are cashed in at once for a prize off the drowned fair's top shelf (CompUseEffect_PitTickets):
 //    a goldfish in a bag, a drowned stamp, chocolate, beer, or candyfloss coral.
+//    Round 1430: every ticket cashed is counted (PitLog.ticketsCashed); the prize that makes a hundred is the top
+//    shelf's, once ever: a second carousel horse, boxed, and a letter.
 //  - THE BIG WHEEL (round 709), the finale. Once ever, when the colony has had a go at all five things (PitLog.fairGone),
 //    the big wheel stops for the last diver: "we did the whole fair" (+5) for everyone, a letter, and a carousel horse
 //    to take home (OS_PitCarouselHorse), which turns beside a playing steam organ and doubles its listeners' joy.
@@ -901,6 +903,27 @@ namespace OpenSeas
     // cashing in the drowned fair's tickets for a prize (round 708)
     public class CompUseEffect_PitTickets : CompUseEffect
     {
+        public const int TopShelfAt = 100;
+
+        // THE TOP SHELF (round 1430). Every ticket cashed in is counted, ever (PitLog.ticketsCashed); the prize
+        // that takes it to TopShelfAt is the big one off the top shelf, once ever (PitLog.topShelf): a carousel horse,
+        // boxed (minified) by the winner's feet.
+        static bool TopShelf(Pawn usedBy, Map map, IntVec3 at)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return false;
+            log.ticketsCashed += PitFair.PrizeCost;
+            if (log.topShelf || log.ticketsCashed < TopShelfAt) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.HomeHorseDef);
+            if (def == null) return false;
+            log.topShelf = true;
+            Thing horse = ThingMaker.MakeThing(def);
+            GenPlace.TryPlaceThing(def.Minifiable ? MinifyUtility.MakeMinified(horse) : horse, at, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(usedBy.DrawPos, map, "*THE TOP SHELF!*", 5f);
+            Find.LetterStack.ReceiveLetter("The top shelf", usedBy.LabelShort + " has counted out ten more tickets from the drowned fairground, and that makes a hundred, ever, and somewhere a bell rang, the big brass one they ring at a fair when somebody wins the thing nobody wins.\n\nIt's the prize off the top shelf: a carousel horse, mid-gallop on its brass pole, cream and gold, that has stood up there over every other prize all these years for people to point at.", LetterDefOf.PositiveEvent, new LookTargets(usedBy));
+            return true;
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn p)
         {
             if (parent.stackCount < PitFair.PrizeCost) return "It takes " + PitFair.PrizeCost + " tickets in one stack for a prize.";
@@ -916,6 +939,8 @@ namespace OpenSeas
                 if (map == null || parent.stackCount < PitFair.PrizeCost) return;
                 IntVec3 at = usedBy.PositionHeld;
                 if (parent.stackCount == PitFair.PrizeCost) parent.Destroy(DestroyMode.Vanish); else parent.SplitOff(PitFair.PrizeCost).Destroy(DestroyMode.Vanish);
+                try { if (TopShelf(usedBy, map, at)) return; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the fair's top shelf: " + e, 81237112); }
                 Thing prize = null; string what;
                 int k = Rand.Range(0, 5);
                 if (k == 0)
