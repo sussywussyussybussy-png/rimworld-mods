@@ -233,6 +233,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned pigeon loft: " + e, 81224368); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
+            try { DawnBattle(); }        // the sperm whale and the kraken at first light (round 1152)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dawn battle: " + e, 81224406); }
             try { Rivals(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's rivals: " + e, 81223969); }
             try { PitLog l = PitLog.Get; if (l != null) l.Look(map); }
@@ -516,6 +518,40 @@ namespace OpenSeas
                     break;
                 }
             }
+        }
+
+        // THE DAWN BATTLE (round 1152). In the kraken's garden, in the two hours after dawn, when the day's sperm whale comes
+        // down and the night's kraken has not yet gone, if both are on the layer (wild, awake) they go for each other from
+        // wherever they are, sight or no sight, once each dawn, with a message: a battle a diver can watch from a distance,
+        // and pick over afterwards. The fight itself is the rivals' (Fight; Rivals carries it on once they are in sight).
+        int dawnFought = -1;
+        void DawnBattle()
+        {
+            if (!PitBiomes.ChangingNow() || PitBiomes.NightNow()) return;
+            int day = GenDate.DaysPassed;
+            if (dawnFought == day) return;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth < 1) return;
+            PitBiome b = PitBiomes.Of(depth);
+            if (b == null || b.key != "Kraken") return;
+            FishPawn whale = null, kraken = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (!Wild(f) || f.Fish == null) continue;
+                if (whale == null && f.Fish.defName == "Fish_Pit_SpermWhale") whale = f;
+                else if (kraken == null && f.Fish.defName == "Fish_Pit_Kraken") kraken = f;
+            }
+            if (whale == null || kraken == null) return;
+            dawnFought = day;
+            Fight(whale, kraken);
+            Fight(kraken, whale);
+            fighting.Add(whale.thingIDNumber); fighting.Add(kraken.thingIDNumber);
+            PitThoughts.Near(map, kraken.Position, PitThoughts.FightRange, "OS_PitThought_GiantsFight");
+            if (map.mapPawns.FreeColonistsSpawnedCount > 0)
+                Messages.Message("First light in the kraken's garden: the sperm whale has come down out of the grey, and the kraken has not yet gone. They have found each other. Stay well back; whatever is left will be worth picking over.",
+                    new LookTargets(whale), MessageTypeDefOf.NeutralEvent, false);
         }
 
         static void Fight(FishPawn a, FishPawn b)

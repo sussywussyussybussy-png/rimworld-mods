@@ -223,3 +223,9 @@
   Compiled clean.
 - Files: Source/PitOtter.cs (new), Source/PitKeepsakes.cs (otter case), Source/PitHunt.cs (hook), Design/Cesspit.md
   (round 1151; idea struck).
+
+## 2026-12-11, round 38: the dawn battle (phase 2)
+- At dawn in the kraken's garden the sperm whale and the kraken fight if both are on the layer; fighters no longer
+  slip away at the changeover. Compiled clean.
+- Files: Source/PitHunt.cs (DawnBattle), Source/CesspitFish.cs (SlipAway skips fighters), Design/Cesspit.md
+  (round 1152; idea struck).

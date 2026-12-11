@@ -341,7 +341,7 @@ What it means for the build:
 - ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
-- The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.
+- ~~The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.~~ Done in round 1152.
 - Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
 - Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
 - ~~The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.~~ Done in round 1149 (an hour, not a day: layers do not last a day).
@@ -4547,6 +4547,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1152 (11 Dec), the dawn battle
+- In the kraken's garden, in the two hours after dawn, when the day's sperm whale has come down and the night's kraken has not yet gone, the two go for each other from wherever they are on the layer, once each dawn, with a message: stay well back, and whatever is left will be worth picking over. Divers near the fight get the giants' fight thought as with any rivals
+- A creature in the middle of a fight no longer slips away at the changeover (CesspitLife.SlipAway), so neither leaves mid-battle
+- PitHunt.DawnBattle (the rivals' Fight); ErrorOnce 81224406
 
 ### Round 1151 (11 Dec), the otter's pearl
 - A sea otter of the pearl beds, butchered, has a sea pearl on it one time in three: the pearls it keeps from the clams it breaks

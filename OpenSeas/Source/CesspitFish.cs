@@ -256,6 +256,7 @@ namespace OpenSeas
                 if (info.fish.defName == rare) continue;        // the rare visitor stays, day and night
                 if (map.designationManager.DesignationOn(p, DesignationDefOf.Hunt) != null) continue;
                 if (p.MentalStateDef == MentalStateDefOf.ManhunterPermanent) continue;      // still hunting a diver: it does not slip away mid-hunt
+                if (p.CurJobDef == JobDefOf.AttackMelee) continue;      // nor mid-fight (the rivals, the dawn battle: round 1152)
                 bool seen = false;
                 for (int j = 0; j < ours.Count && !seen; j++) if (ours[j].Position.InHorDistOf(p.Position, 16f)) seen = true;
                 if (seen || !Rand.Chance(chance)) continue;
