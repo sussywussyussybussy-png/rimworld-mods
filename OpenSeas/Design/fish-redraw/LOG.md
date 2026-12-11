@@ -1501,3 +1501,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 333: stale air after closing (phase 2)
 - Lido pools stop counting as air from the closing bell till 8h (unless the gala is won); the bell's message warns. Design round 1446.
 - Files: Source/PitLido.cs, Source/PitLandmarks.cs, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 334: everybody out (phase 2)
+- The lifeguard's whistle is usable at home: every undrafted colonist in water jogs out to the nearest dry ground. Mechanics paragraph removed from its description. Design round 1447.
+- Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.

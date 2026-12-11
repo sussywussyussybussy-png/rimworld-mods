@@ -22,6 +22,9 @@
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
 //    is fine.
+//  - EVERYBODY OUT (round 1447). The lifeguard's whistle, blown at home (CompUseEffect_PitLidoWhistle, used like an
+//    item): PHWEEEE, and every colonist on the map who is standing in water and not drafted comes straight out of it
+//    to the nearest dry ground, at a jog.
 //  - STALE AIR (round 1446). After closing (Stale) the pools' air goes flat: PitLandmarks.IsAir stops counting the pool
 //    floor as air until OpenHour, so a diver left in a pool after the bell is drowning again. Not once the gala is won.
 //  - FIRST IN THE POOL (round 1445). While the lido is open, the first colonist in a dive to stand in a pool (FirstIn,
@@ -57,6 +60,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -523,6 +527,56 @@ namespace OpenSeas
                 if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, front ? "*sea air*" : "*aaah*", 2f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a deckchair: " + e, 81224127); }
+        }
+    }
+
+    // the lifeguard's whistle blown at home: everybody out of the water (round 1447)
+    public class CompUseEffect_PitLidoWhistle : CompUseEffect
+    {
+        public const int Search = 40;
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*PHWEEEEEE*", 4f);
+                var outs = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || p.Drafted || p.jobs == null || !Wet(p.Position, map)) continue;
+                    IntVec3 dry = Dry(p, map);
+                    if (!dry.IsValid) continue;
+                    Job job = JobMaker.MakeJob(JobDefOf.Goto, dry);
+                    job.locomotionUrgency = LocomotionUrgency.Jog;
+                    p.jobs.StartJob(job, JobCondition.InterruptForced);
+                    outs.Add(p.LabelShort);
+                }
+                Messages.Message(usedBy.LabelShort + " blew the lifeguard's whistle, PHWEEEEEE, long and shrill, the way it used to go over the drowned lido at closing." + (outs.Count > 0 ? " " + string.Join(", ", outs.ToArray()) + (outs.Count == 1 ? " came" : " all came") + " straight out of the water without arguing." : " Nobody was in the water, but everybody looked round."), new LookTargets(usedBy), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lifeguard's whistle at home: " + e, 81237126); }
+        }
+
+        static bool Wet(IntVec3 c, Map map)
+        {
+            if (!c.InBounds(map)) return false;
+            TerrainDef t = c.GetTerrain(map);
+            return t != null && t.IsWater;
+        }
+
+        static IntVec3 Dry(Pawn p, Map map)
+        {
+            int n = GenRadial.NumCellsInRadius(Search);
+            for (int i = 1; i < n; i++)
+            {
+                IntVec3 c = p.Position + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map) || Wet(c, map) || !c.Standable(map)) continue;
+                if (!p.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) continue;
+                return c;
+            }
+            return IntVec3.Invalid;
         }
     }
 }

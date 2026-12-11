@@ -16357,7 +16357,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLifeguardWhistle</defName>
     <label>lifeguard's whistle</label>
-    <description>A chrome whistle on a red cord, found in the lifeguard, the great capybara that sits in the drowned lido's high chair. Capybaras whistle on their own, so nobody knows what it wanted with one. It still works. It is very loud.\n\nA diver carrying it, on any layer of the cesspit, blows it the first time something turns on them in a dive, and that thing stops dead, as if it had been told off, and stays stopped a while. Once a dive.</description>
+    <description>A chrome whistle on a red cord, found in the lifeguard, the great capybara that sits in the drowned lido's high chair. Capybaras whistle on their own, so nobody knows what it wanted with one. It still works. It is very loud, and anybody who hears it gets out of the water at once.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitLifeguardWhistle</texPath>
@@ -16375,6 +16375,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Blow the whistle: everybody out</useLabel>
+        <useDuration>60</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitLidoWhistle</compClass>
+      </li>
+    </comps>
   </ThingDef>
   <!-- round 756: a hatbox lamp shell's shell, a hatbox (PitKeepsakes, PitStore, CompUseEffect_PitHatbox) -->
   <ThingDef ParentName="ResourceBase">
