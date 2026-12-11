@@ -217,3 +217,9 @@
 - At night the deep angler's lure draws divers in sight toward it a cell at a time; close up it strikes like the
   lamp-jaw. Compiled clean.
 - Files: Source/PitLure.cs (Angler, Draw, Strike message), Design/Cesspit.md (round 1150; idea struck).
+
+## 2026-12-11, round 37: the otter's pearl (phase 2)
+- Sea otters butchered give a sea pearl one time in three; once a visit a curious otter may leave a diver a pearl.
+  Compiled clean.
+- Files: Source/PitOtter.cs (new), Source/PitKeepsakes.cs (otter case), Source/PitHunt.cs (hook), Design/Cesspit.md
+  (round 1151; idea struck).

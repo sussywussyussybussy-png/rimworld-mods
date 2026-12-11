@@ -13,6 +13,7 @@
 // Round 606: the stockpot turtle (a stockpot donkey since redesign 88) gives what was simmering in its pot: four fine meals and two lavish ones.
 // Round 642: the soapfish and the loofah star give bath salts (OS_PitBathSalts).
 // Round 627: the turnkey crab gives up its key (OS_PitTankKey), which opens a dry tank on the upturned aquarium.
+// Round 1151: a sea otter butchered has its pearl on it one time in three (and PitOtter.cs: one may give a diver one).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -32,6 +33,8 @@ namespace OpenSeas
                 case "Fish_Pit_CrownedCrab": Add(made, ThingDefOf.Gold, 6); break;
                 case "Fish_Pit_ToothFairy": Add(made, ThingDefOf.Silver, 12); break;
                 case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;
+                // round 1151: the sea otter keeps the pearls of the clams it breaks; one in three still has one on it
+                case "Fish_Pit_SeaOtter": if (Rand.Chance(1f / 3f)) Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 1); break;
                 case "Fish_Pit_BarnacleShark": OldHarpoon(made); break;
                 case "Fish_Pit_WishingStar": Wish(butcher); break;
                 // round 619: the coins in the penny shark's stomach, some with nothing on them yet (a penny gharial since redesign 79)
