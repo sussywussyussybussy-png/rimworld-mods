@@ -30007,4 +30007,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- ADDRESSED (round 1334, CompUseEffect_PitMailbag) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ParcelMyName</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a parcel with my name on it</label>
+        <description>There was a parcel in the drowned mailbag with my name on it. Not me: somebody else, a long time ago, who never got it. But my name. I keep thinking I should write back.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

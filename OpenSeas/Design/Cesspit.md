@@ -639,7 +639,7 @@ What it means for the build:
 - ~~A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.~~ Done in round 696 (express seals).
 - A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.
 - ~~The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.~~ Done in round 697.
-- Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.
+- ~~Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.~~ Done in round 1334.
 - Mailbags sold to a trader for more than the contents, because collectors want them sealed.
 - ~~A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.~~ Done in round 1333.
 - The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1334 (11 Dec), a parcel with my name on it
+When a drowned mailbag is opened, one parcel in three is addressed, in faded ink, to somebody with the same first name as one of the colonists there ("For <name>, to be kept until called for"). It is not the same person, and that colonist goes very quiet: "a parcel with my name on it" (+2 for two days) (CompUseEffect_PitMailbag, PitPost.AddressedOdds).
+Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1333 (11 Dec), franked
 By day in the sea's post office, a franking paddlefish that comes within two cells of a drowned mailbag, lying on the floor or carried by a diver (inventory or in hand), brings its paddle down on it: franked (CompPitMailbag, shown on inspect; a message). A franked bag, opened, gives twice the coins, a second parcel, and a drowned stamp for the album (PitPost.Frank, PitPost.MakeStamp, CompUseEffect_PitMailbag).

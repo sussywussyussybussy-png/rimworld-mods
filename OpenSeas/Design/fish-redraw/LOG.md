@@ -1020,3 +1020,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 220: franked (phase 2)
 - Franking paddlefish now frank a drowned mailbag that comes near them by day; a franked bag opens with double coins, a second parcel and a drowned stamp (PitPost.Frank, CompPitMailbag).
 - Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1333. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 221: a parcel with my name on it (phase 2)
+- One parcel in three from an opened drowned mailbag is addressed to someone with a colonist's first name; that colonist gets "a parcel with my name on it" (+2).
+- Files: Source/PitPost.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1334. Compiles clean. Not tested in the game.

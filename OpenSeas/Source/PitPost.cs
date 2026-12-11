@@ -750,7 +750,7 @@ namespace OpenSeas
         // FRANKED (round 1333). By day a franking paddlefish that comes within FrankReach of a drowned mailbag, lying on
         // the floor or carried by a diver, brings its paddle down on it, thump: franked (CompPitMailbag.franked). The
         // postage is paid at last, and a franked bag, opened, gives twice the coins, a second parcel, and a drowned stamp.
-        public const float FrankReach = 2f;
+        public const float FrankReach = 2f, AddressedOdds = 1f / 3f;
 
         static void Frank(Map map)
         {
@@ -844,12 +844,27 @@ namespace OpenSeas
                     GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near);
                     parcel = parcel == null ? t.LabelNoCount : parcel + " (and a second parcel, of " + t.LabelNoCount + ")";
                 }
+                // ADDRESSED (round 1334): one parcel in three is addressed, in faded ink, to somebody with the same name
+                // as one of the colony's: they get an odd feeling about it ("a parcel with my name on it", +2)
+                string addressed = "";
+                if (parcel != null && Rand.Chance(PitPost.AddressedOdds))
+                {
+                    var named = new List<Pawn>();
+                    foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) if (c.Name != null) named.Add(c);
+                    if (named.Count > 0)
+                    {
+                        Pawn who = named.RandomElement();
+                        string first = who.Name is NameTriple ? ((NameTriple)who.Name).First : who.Name.ToStringShort;
+                        PitThoughts.Give(who, "OS_PitThought_ParcelMyName");
+                        addressed = " The label on the parcel, in faded ink, says: \"For " + first + ", to be kept until called for.\" It is not the same " + first + ". " + who.LabelShort + " has gone very quiet.";
+                    }
+                }
                 if (franked)
                 {
                     Thing stamp = PitPost.MakeStamp();
                     if (stamp != null) GenPlace.TryPlaceThing(stamp, at, map, ThingPlaceMode.Near);
                 }
-                Messages.Message(usedBy.LabelShort + " has unbuckled the drowned mailbag. Out slide " + PitPost.BagLetters + " letters, a slither of coins that was the postage, and " + (parcel != null ? "a parcel done up in string, with " + parcel + " inside, sent by somebody to somebody, and never got there." : "a parcel done up in string, empty.") + (franked ? " It was franked, so the postage is all there, twice over, and a stamp that never got stuck on." : ""), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(usedBy.LabelShort + " has unbuckled the drowned mailbag. Out slide " + PitPost.BagLetters + " letters, a slither of coins that was the postage, and " + (parcel != null ? "a parcel done up in string, with " + parcel + " inside, sent by somebody to somebody, and never got there." : "a parcel done up in string, empty.") + (franked ? " It was franked, so the postage is all there, twice over, and a stamp that never got stuck on." : "") + addressed, new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening the mailbag: " + e, 81224087); }
         }
