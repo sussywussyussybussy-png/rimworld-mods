@@ -29611,4 +29611,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
 
+  <!-- THE STEAM EEL IN THE SPRING (round 1314, Building_PitHotSpring.SteamEel) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SteamEel</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the steam eel came up</label>
+        <description>Late, a long pale head came up out of the hot spring in a cloud of its own breath, looked at me, hissed very politely, and went back down the pipe. I think it was saying goodnight.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

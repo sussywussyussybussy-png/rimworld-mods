@@ -940,3 +940,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 200: the lost and found sign (phase 2)
 - New building OS_PitLostFoundSign (wood + curator's label + ticket stub, Beauty 18, art); counts as the coat check's stub at a sushi bar. 23 stale lost-property / bathhouse ideas struck.
 - Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLostFoundSign.png; Design/Cesspit.md round 1313. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 201: the steam eel in the spring (phase 2)
+- Once a night (chance per rare tick, 21h-4h), a steam eel surfaces in the beach hot spring: smoke, splash, "*hsssss*"; colonists awake within 10 cells in sight +3; first-time message. 15 stale theatre / clockworks / observatory ideas struck.
+- Files: Source/PitBath.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1314. Compiles clean. Not tested in the game.

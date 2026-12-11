@@ -394,6 +394,38 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref lastBurp, "osLastBurp", -1);
             Scribe_Values.Look(ref lastMatron, "osLastMatron", -1);
+            Scribe_Values.Look(ref lastEel, "osLastSteamEel", -1);
+        }
+
+        // THE STEAM EEL (round 1314): once a night or so, late, a steam eel from the drowned bathhouse comes up the pipe
+        // and puts its head out of the spring, all white breath and pale eyes, looks round the beach, hisses, and goes
+        // back down. Anybody in the spring, and anybody awake within ten steps who sees it, is glad of the visit (+3).
+        int lastEel = -1;
+        public const float EelChance = 1f / 40f;
+
+        void SteamEel()
+        {
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h >= 4 && h < 21) return;
+            int night = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map) - (h < 4 ? 1 : 0);
+            if (night == lastEel || !Rand.Chance(EelChance)) return;
+            lastEel = night;
+            for (int k = 0; k < 4; k++) FleckMaker.ThrowSmoke(DrawPos + new UnityEngine.Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.6f, 0.6f)), Map, 1.4f);
+            FleckMaker.WaterSplash(DrawPos, Map, 1.5f, 2f);
+            MoteMaker.ThrowText(DrawPos, Map, "*hsssss*", new UnityEngine.Color(0.85f, 0.9f, 0.95f), 3f);
+            int saw = 0;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || !p.Awake() || !p.Position.InHorDistOf(Position, 10f) || !GenSight.LineOfSight(p.Position, Position, Map)) continue;
+                PitThoughts.Give(p, "OS_PitThought_SteamEel");
+                saw++;
+            }
+            PitLog log = PitLog.Get;
+            if (saw > 0 && log != null && !log.steamEel)
+            {
+                log.steamEel = true;
+                Messages.Message("A long pale head has come up out of the hot spring in a cloud of its own steam: a steam eel, all the way up the pipe from the drowned bathhouse. It looked round the beach with its pale eyes, hissed at the night, and went back down. It will come up again, some nights.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // somebody, somewhere below, has stoked the bathhouse furnace
@@ -441,6 +473,7 @@ namespace OpenSeas
                     if (Rand.Chance(0.2f)) MoteMaker.ThrowText(p.DrawPos, Map, hot ? "ahh, hot" : "ahh", 2f);
                 }
                 Burp();
+                SteamEel();
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hot spring: " + e, 81224040); }
         }

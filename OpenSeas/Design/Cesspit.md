@@ -541,16 +541,16 @@ What it means for the build:
 - The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.
 - ~~A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.~~ Done in round 648.
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
-- The steam eel surfacing in the spring at night.
+- ~~The steam eel surfacing in the spring at night.~~ Done in round 1314.
 - The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.
 - A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.
 - A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.
 - Traders from the deep who only take bathhouse tokens.
-- The diva singing a duet with a diver on the stage.
-- Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).
+- ~~The diva singing a duet with a diver on the stage.~~ Done in round 652.
+- ~~Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).~~ Done in round 651.
 - A theatre bar at the interval that serves the colony's sushi.
 - The understudy taking over a diver who leaves the stage mid-show.
-- Programmes: printed sheets that tell what is on tonight, and change the creatures that come.
+- ~~Programmes: printed sheets that tell what is on tonight, and change the creatures that come.~~ Done in round 655.
 - A curtain call: stay on the stage after the bow and the house calls for an encore.
 - Reviews in a drowned newspaper the next morning on the surface.
 - The diva's song calling the diva herself up the cesspit, to the beach, once a year.
@@ -565,14 +565,14 @@ What it means for the build:
 - Selling the colony's sushi at the interval from a tray.
 - After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
 - A colonist joining the drowned company and going down for good.
-- A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.
+- ~~A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.~~ Done in round 658.
 - Ghost-light jelly shells as a lamp that only glows at night.
-- A dead colonist's ghost staying with the drowned company, and coming up for the gala.
+- ~~A dead colonist's ghost staying with the drowned company, and coming up for the gala.~~ Done in round 659.
 - The understudy recognising a ghost and stepping aside for them.
-- Winding the clock backwards: the layer goes back an hour (wounds reopen? fish un-caught?).
-- A pocket watch from the grandfather that stops time once at home.
-- The pendulum: stand under it at the wrong moment.
-- A stopped watch taken back down to the clockworks and set going again by the grandfather.
+- ~~Winding the clock backwards: the layer goes back an hour (wounds reopen? fish un-caught?).~~ Done in round 667.
+- ~~A pocket watch from the grandfather that stops time once at home.~~ Done in round 661.
+- ~~The pendulum: stand under it at the wrong moment.~~ Done in round 665.
+- ~~A stopped watch taken back down to the clockworks and set going again by the grandfather.~~ Done in round 662.
 - The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.
 - Hourglass sand poured on a crop to give it back the hour of growth a blight took.
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
@@ -587,15 +587,15 @@ What it means for the build:
 - Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.
 - A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.
 - The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
-- The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.
-- The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.
-- A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.
-- A comet eel crossing the observatory once a season: a "comet" letter, and a diver who sees it pass makes a wish (a random good thing at home).
+- ~~The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.~~ Done in round 674.
+- ~~The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.~~ Done in round 674.
+- ~~A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.~~ Done in round 676.
+- ~~A comet eel crossing the observatory once a season: a "comet" letter, and a diver who sees it pass makes a wish (a random good thing at home).~~ Done in round 676.
 - Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.
 - A "constellation platter" on the bar's menu: thirteen pieces laid out in the Shark's Shadow, served only on a clear night.
-- The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.
+- ~~The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.~~ Done in round 676.
 - A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.
-- Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.
+- ~~Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.~~ Done in round 677.
 - A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
 - A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.
 - Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1314 (11 Dec), the steam eel in the spring
+The beach hot spring (round 647) gets a night visitor: late (nine at night to four in the morning), about one night in most, a steam eel comes all the way up the pipe from the drowned bathhouse and puts its head out of the spring in a cloud of its own breath (smoke, a splash, "*hsssss*"), looks round, and goes back down (Building_PitHotSpring.SteamEel, a chance each rare tick, once a night, saved). Every colonist awake within ten steps who can see it is glad of the visit (+3 for a day, "the steam eel came up"); the first time, a message (PitLog.steamEel). Also struck 15 stale ideas of the drowned theatre, the clockworks and the observatory, built in rounds 651 to 677.
+Files: Source/PitBath.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1313 (11 Dec), the lost and found sign
 A curator's label and a claim-ticket stub can be made into a sign for the bar (new building OS_PitLostFoundSign, Furniture: 10 wood, 1 curator's label, 1 ticket stub; Beauty 18; with art, a brass LOST & FOUND label over a pinned stub on a little board on a post). In reach of a sushi bar it keeps the coat check running as a loose stub does (PitLost.Stub now counts it), so the stub is not lost by building it. Also struck 23 stale ideas from the lost property office and the drowned bathhouse, built in rounds 637 to 648.
