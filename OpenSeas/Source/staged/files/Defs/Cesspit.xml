@@ -28287,4 +28287,124 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- the float lamp and lanternfish oil (round 1243; the float from PitKeepsakes.FromBody) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFloat</defName>
+    <label>man o' war float</label>
+    <description>The gas-filled sail of a man o' war, emptied and dried stiff. It is blue and purple like stained glass, and thin enough to see a candle through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFloat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>25</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLanternOil</defName>
+    <label>lanternfish oil</label>
+    <description>A clear oil rendered out of lanternfish. It burns with a cold blue flame that hardly smokes, and smells of nothing but the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLanternOil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>1.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitRenderLanternOil</defName>
+    <label>render lanternfish oil</label>
+    <description>Render ten lanternfish down into lamp oil.</description>
+    <jobString>Rendering lanternfish oil.</jobString>
+    <workAmount>500</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Lanternfish</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Lanternfish</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLanternOil>5</OS_PitLanternOil>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFloatLamp</defName>
+    <label>float lamp</label>
+    <description>A man o' war's dried float hung over a little iron oil cup. Lit with lanternfish oil it glows blue and purple all through, like a jellyfish that has decided to stay.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFloatLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <costList>
+      <OS_PitFloat>1</OS_PitFloat>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.5</fuelConsumptionRate>
+        <fuelCapacity>10</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>OS_PitLanternOil</li>
+          </thingDefs>
+        </fuelFilter>
+        <initialFuelPercent>0</initialFuelPercent>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(120,130,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

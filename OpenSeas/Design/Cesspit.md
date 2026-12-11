@@ -361,13 +361,13 @@ What it means for the build:
 - ~~A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.~~ Done in round 1238 (the feeling at 14, and no stun).
 - ~~A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.~~ Done in round 1241, as a stove meal for divers.
 - ~~Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.~~ Done in round 1242 (the squid already carried their lights).
-- A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
+- ~~A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.~~ Done in round 1243 (the float lamp).
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - ~~Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.~~ Done in round 1137 (as the patch it keeps; no red weed drawn).
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
-- Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
+- ~~Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.~~ Done in round 1243: the float lamp burns it.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1243 (11 Dec), the float lamp and lanternfish oil
+Butchering a man o' war gives its float, dried stiff (OS_PitFloat). Ten lanternfish render at a stove into five lanternfish oil (OS_PitRenderLanternOil, OS_PitLanternOil), which burns with a cold blue flame. The float lamp (OS_PitFloatLamp: a float and 15 steel, Furniture, beauty 8) hangs the float over an oil cup: refuelled with lanternfish oil (10 held, 1.5 a day), it glows blue-purple, radius 9; dry, it is dark. All defs, no code beyond the float's drop.
+Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (floatlamp), Textures/OpenSeas/Cesspit/PitFloat.png, PitLanternOil.png, PitFloatLamp.png.
 
 ### Round 1242 (11 Dec), the sea sparkles
 On the drowned garden at night, when six or more firefly squid are on the layer (they already carry their blue lights, PitLiveLight), a message once a night says the garden is sparkling, "*sparkle*" rises off squid near divers now and then, and a diver with three or more within eight cells "saw the sea sparkle" (OS_PitSeaSparkle, +4, half a day). On the hollow moon, one earthshine within eight cells at night does the same. Every 250 ticks from PitHunt.

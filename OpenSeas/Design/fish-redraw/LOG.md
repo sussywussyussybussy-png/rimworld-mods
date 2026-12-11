@@ -630,3 +630,8 @@
 - PitSparkle: firefly squid swarm nights on the drowned garden (message, sparkle motes, +4 "saw the sea sparkle"); earthshine on the hollow moon gives the same thought.
 - Hooked from PitHunt. XML parsed, compiled clean. No art (lights already existed).
 - Files: Source/PitSparkle.cs, Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 129: the float lamp and lanternfish oil (phase 2)
+- Man o' war butchering drops OS_PitFloat; stove recipe renders 10 lanternfish into 5 OS_PitLanternOil; OS_PitFloatLamp (float + steel) burns the oil for a blue-purple glow (refuelable).
+- Art drawn (floatlamp; float redrawn twice). XML parsed, compiled clean.
+- Files: Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitFloat.png, PitLanternOil.png, PitFloatLamp.png, Design/Cesspit.md
