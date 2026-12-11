@@ -29523,4 +29523,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- A WALL OF LABELS (round 1309, PitAquarium.Plaque) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WallOfLabels</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dined in an exhibit</label>
+        <description>Little brass labels all along the wall, in a hand nobody could have written, and one on the bar itself. I think I was part of the exhibit. I think I was a good one.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

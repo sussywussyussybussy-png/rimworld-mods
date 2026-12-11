@@ -473,15 +473,15 @@ What it means for the build:
 - ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - ~~The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.~~ Done in round 625.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
-- A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).
+- ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).~~ Done in round 1309.
 - ~~A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.~~ Done in round 626 (behind the glass).
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 - ~~Killing the turnkey crab on the aquarium leaves its key: an iron key that opens one of the dry tanks, and inside, a dry room with something in it that has been waiting a long time.~~ Done in round 627.
-- A wall of labels: three curator's labels by one bar and the bar itself is labelled, and the room is an exhibit.
+- ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled, and the room is an exhibit.~~ Done in round 1309.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 - ~~The last exhibit misses the glass: sometimes stands very still in a doorway at noon, waiting to be fed, and colonists who see it are unsettled; a sushi bar diner who sees them, though, tips.~~ Done in round 628.
 - The painted town on the back wall: a later door that opens on to the painted town itself, a small dry layer of its own, painted streets and one painted shop.
-- A wall of labels: three curator's labels by one bar and the bar itself is labelled.
+- ~~A wall of labels: three curator's labels by one bar and the bar itself is labelled.~~ Done in round 1309.
 - ~~Feeding the last exhibit at noon: a colonist who brings them a meal in the doorway breaks the habit for good, and both get a good thought; the exhibit then cooks at noon instead.~~ Done in round 629.
 - The painted town behind a later painted door, as a small dry layer of its own.
 - The curator ray seeing the last exhibit on a dive: it knows them, and they get their old label back.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1309 (11 Dec), a wall of labels
+The curator's labels at the bar (round 625) now add up: with labels for three or more different people in reach of one sushi bar, the bar itself is labelled in the curator's hand, "Sushi bar, land-dwelling, still in use", and the whole room is an exhibit. The review is half a star better instead of a quarter, names the labels along the wall, and the diner is glad to have been part of it (+3 for a day, OS_PitThought_WallOfLabels). One or two labels are as before. PitAquarium.Plaque now takes the diner.
+Files: Source/PitAquarium.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1308 (11 Dec), a stranger's wish
 One handful in five off the wishing floor that has no blank coin in it has a stranger's coin instead (new item OS_PitStrangerCoin, with art: bright silver, a hole punched for a string, a wish scratched across it): from a settlement the colony knows (any faction that is not hidden, not the player and not a permanent enemy), named on the coin with a wish of its own ("that the rain comes to (place) before the harvest", "that my son comes home", "that she says yes"...). Its label and inspect line say whose. Thrown back into the crystal water from the cesspit's beach, wishing their wish for them, it is granted: a letter, and that faction's goodwill +8, though nobody there knows why. If the faction is gone, the letter says so. PitWishes.Stranger, CompStrangerCoin, CompUseEffect_PitStrangerCoin.

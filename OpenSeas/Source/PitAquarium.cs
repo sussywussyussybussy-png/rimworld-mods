@@ -297,20 +297,34 @@ namespace OpenSeas
         }
 
         // a curator's label in reach of a sushi bar: diners read it (round 625)
-        public static float Plaque(Building_SushiBar bar, ref string why)
+        // A WALL OF LABELS (round 1309): three or more curator's labels for different people in reach of one bar, and
+        // the bar itself is labelled in the curator's hand ("Sushi bar, land-dwelling, still in use"): the whole room is
+        // an exhibit. Half a star instead of a quarter, and the diner is glad to have been part of it (+3 for a day).
+        public const int Wall = 3;
+
+        public static float Plaque(Building_SushiBar bar, Pawn diner, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
             if (def == null) return 0f;
             List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            var whose = new List<string>();
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
                 CompCuratorLabel cl = all[i].TryGetComp<CompCuratorLabel>();
-                why += ", under the curator's label for " + (cl != null && !cl.who.NullOrEmpty() ? cl.who : "somebody") + ", which every diner reads";
+                string who = cl != null && !cl.who.NullOrEmpty() ? cl.who : "somebody";
+                if (!whose.Contains(who)) whose.Add(who);
+            }
+            if (whose.Count == 0) return 0f;
+            if (whose.Count < Wall)
+            {
+                why += ", under the curator's label for " + whose[0] + ", which every diner reads";
                 return 0.25f;
             }
-            return 0f;
+            why += ", in a room that is itself an exhibit: the curator's labels for " + whose[0] + ", " + whose[1] + " and " + (whose.Count > 3 ? "others" : whose[2]) + " along the wall, and one on the bar in the same hand, \"Sushi bar, land-dwelling, still in use\"";
+            if (diner != null) PitThoughts.Give(diner, "OS_PitThought_WallOfLabels");
+            return 0.5f;
         }
         static readonly Dictionary<int, int> inspecting = new Dictionary<int, int>();      // diver -> looks the curator has had (not saved)
         public const float Look = 12f, Air = 0.04f;

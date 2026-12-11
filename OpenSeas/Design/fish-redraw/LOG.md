@@ -920,3 +920,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 195: a stranger's wish (phase 2)
 - The wishing floor sometimes gives a stranger's wishing coin from a known settlement (OS_PitStrangerCoin); thrown back into the crystal water it grants their wish: that faction +8 goodwill.
 - Files: Source/PitWishes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStrangerCoin.png; Design/Cesspit.md round 1308. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 196: a wall of labels (phase 2)
+- Three or more curator's labels (different people) in reach of a sushi bar: the room is an exhibit, +0.5 star instead of +0.25, and the diner +3 for a day.
+- Files: Source/PitAquarium.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1309. Compiles clean. Not tested in the game.
