@@ -11,6 +11,10 @@
 //    seconds) hears it: a voice in the salt, one of the old town's divers, who says who they were and how they came to
 //    be standing here (Voices). Each pillar speaks once. What it says is the next piece of what the cesspit remembers
 //    (PitHistory.Learn), and the diver is shaken by it (-2) or not, as they are.
+//  - WIL AND WENNA DRAYE (round 1302). Once Wil's pillar has spoken, the next pillar heard is Wenna's, beside him, and
+//    she argues: it was him. The colony says which of them looked back first (a dialog with three answers). Whoever is
+//    believed laughs through the salt and lets a handful fall at the diver's feet; "together" quiets them both, and
+//    the diver is glad of it (+3). Kept in the Pit Log (draye).
 //  - SALT-BAKED (round 612): a dish at the pit sushi counter: any creature of the cesspit, baked whole in a crust of
 //    cathedral salt, cracked open at the table (+4 for whoever eats it).
 // What it remembers is kept with the layer (PitMapMemory: the pillars already chipped, and heard). Not tested in the game. C# 5.
@@ -108,8 +112,16 @@ namespace OpenSeas
                 listening.Remove(p.thingIDNumber);
                 mem.heard.Add(at.thingIDNumber);
                 PitLog log = PitLog.Get;
+                if (log != null && log.draye == 1)
+                {
+                    log.draye = 2;
+                    Wenna(p, at);
+                    if (p.story == null || p.story.traits == null || !p.story.traits.HasTrait(TraitDefOf.Psychopath)) PitThoughts.Give(p, "OS_PitThought_SaltVoice");
+                    continue;
+                }
                 int k = log == null ? Rand.Range(0, Voices.Length) : log.voices++;
                 string voice = Voices[k % Voices.Length];
+                if (log != null && log.draye == 0 && k % Voices.Length == WilVoice) log.draye = 1;
                 Find.LetterStack.ReceiveLetter("A voice in the salt",
                     p.LabelShort + " has stood by one of the salt cathedral's pillars long enough to hear it. The voice comes through the salt, slow and dry, from about the height of a person's mouth:\n\n\"" + voice + "\"\n\nIt does not say anything else.",
                     LetterDefOf.NeutralEvent, new LookTargets(at));
@@ -117,6 +129,49 @@ namespace OpenSeas
                 try { PitHistory.Learn(p, "heard from a salt pillar"); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt pillars' history: " + e, 81224005); }
             }
+        }
+
+        // ------------------------------------------------------------------ Wil and Wenna Draye (round 1302)
+        public const int WilVoice = 10;
+        const string WennaVoice = "Wenna Draye. Did my brother tell you it was me? It was him. Mother called down from the top of the well, and he turned round to answer her, and I turned round to stop him, and that is two of us standing here. Ask him again. No. You say. You weren't there, but you say. Which of us looked back first?";
+
+        static void Wenna(Pawn p, Thing at)
+        {
+            Map map = p.Map;
+            string who = p.LabelShort;
+            DiaNode root = new DiaNode(who + " has stood by the pillar beside Wil Draye's long enough to hear it. The voice in the salt is a woman's, quick and cross:\n\n\"" + WennaVoice + "\"\n\nBoth pillars are waiting.");
+            DiaOption wil = new DiaOption("\"Wil looked back first.\"");
+            wil.action = delegate { Settle(p, map, 3); };
+            wil.link = new DiaNode("The pillar beside her gives a dry little crack, like somebody laughing through their teeth. \"There,\" says Wenna. \"Somebody finally said it.\" A handful of salt slides off her shoulder and lands at " + who + "'s feet. Wil's pillar says nothing at all.");
+            wil.link.options.Add(DiaOption.DefaultOK);
+            DiaOption wenna = new DiaOption("\"Wenna looked back first.\"");
+            wenna.action = delegate { Settle(p, map, 4); };
+            wenna.link = new DiaNode("Wil's pillar laughs, a long dry rattle through the salt, and a handful of it shakes loose and lands at " + who + "'s feet. \"Told you,\" he says. Wenna's pillar does not speak again.");
+            wenna.link.options.Add(DiaOption.DefaultOK);
+            DiaOption both = new DiaOption("\"You turned round together.\"");
+            both.action = delegate { Settle(p, map, 5); };
+            both.link = new DiaNode("Neither pillar says anything for a long time. Then, very quietly, both of them at once: \"Yes.\"\n\nThey do not argue again. " + who + " stands there a little longer than they need to.");
+            both.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(wil);
+            root.options.Add(wenna);
+            root.options.Add(both);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "Wil and Wenna Draye"));
+        }
+
+        static void Settle(Pawn p, Map map, int verdict)
+        {
+            try
+            {
+                PitLog log = PitLog.Get;
+                if (log != null) log.draye = verdict;
+                if (verdict == 5) { if (p != null && !p.Dead) PitThoughts.Give(p, "OS_PitThought_DrayeTogether"); return; }
+                ThingDef salt = DefDatabase<ThingDef>.GetNamedSilentFail(Salt);
+                if (salt == null || p == null || map == null || !p.Spawned || p.Map != map) return;
+                Thing t = ThingMaker.MakeThing(salt);
+                t.stackCount = 6;
+                GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Wil and Wenna Draye: " + e, 81224517); }
         }
 
         // nothing rots: each rottable thing loses the rot it gained since the last look (a rare tick, 250 ticks)

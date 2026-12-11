@@ -38,6 +38,7 @@ namespace OpenSeas
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
         public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
+        public int draye;                                                          // Wil and Wenna Draye: 0 not met, 1 Wenna due, 2 asked, 3 Wil first, 4 Wenna first, 5 together (PitSalt, round 1302)
         public int exhibit = -1;                                                   // the last exhibit, out of the tank (PitAquarium, round 628)
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
         public int noonDay = -1;
@@ -206,6 +207,7 @@ namespace OpenSeas
             if (chapters == null) chapters = new List<string>();
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
+            Scribe_Values.Look(ref draye, "osPitLogDraye", 0);
             Scribe_Values.Look(ref tanks, "osPitLogTanks", 0);
             Scribe_Collections.Look(ref lostOwn, "osPitLogLostOwn", LookMode.Value);
             if (lostOwn == null) lostOwn = new List<int>();

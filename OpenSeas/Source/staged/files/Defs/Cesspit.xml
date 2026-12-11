@@ -29395,4 +29395,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- WIL AND WENNA DRAYE (round 1302, PitSalt.Wenna) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DrayeTogether</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>settled the Draye argument</label>
+        <description>Two pillars in the salt, a brother and a sister, arguing over which of them turned round first. I told them they turned together. They both said yes. I think they had been waiting a long time for somebody to say it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

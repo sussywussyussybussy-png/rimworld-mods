@@ -892,3 +892,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 188: the brine shark's bite salts shut (phase 2)
 - A brine shark's bite tends the victim's bleeding wounds (roughly) with salt and gives a day of salt thirst (OS_PitSaltBitten, hunger +25%, -4 mood). 21 stale duplicate ideas struck in Design/Cesspit.md.
 - Files: Source/PitWays.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1301. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 189: Wil and Wenna Draye (phase 2)
+- After Wil Draye's salt pillar speaks, the next pillar heard is his sister Wenna's; she argues and the colony answers which looked back first (dialog: Wil, Wenna, or together). The believed one drops 6 cathedral salt; "together" gives the diver +3. Saved in PitLog.draye.
+- Files: Source/PitSalt.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1302. Compiles clean. Not tested in the game.

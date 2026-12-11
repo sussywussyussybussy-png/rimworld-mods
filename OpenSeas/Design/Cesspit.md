@@ -431,12 +431,12 @@ What it means for the build:
 - ~~The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.~~ Done in round 611.
 - ~~The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.~~ Done in round 1301.
 - ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
-- Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.
+- ~~Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.~~ Done in round 1302.
 - A diver who has heard every voice is asked, by the last one, not to look back on the way up: if their dive ends with them fleeing, a new pillar is in the cathedral next time, with their face.
 - ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
 - Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
 - ~~A reviewer who comes only for the cracking: a critic who judges a bar by its theatre, and gives a star for a dish cracked open at the table.~~ Done in round 613 (the impresario).
-- Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.
+- ~~Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.~~ Done in round 1302.
 - ~~The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes for one evening, all wanting the same dish cracked at the table.~~ Done in round 620.
 - ~~A pit creature served still glowing (a veil jelly, a firefly squid) counts as theatre too.~~ Done in round 614.
 - Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1302 (11 Dec), Wil and Wenna Draye
+The two pillars that stand together. Once Wil Draye's pillar has spoken (the eleventh voice), the next salt pillar a diver listens to is his sister Wenna's, beside him, and she argues: it was him, Mother called down the well and he turned to answer, and she turned to stop him. Then she asks the colony to say which of them looked back first (a dialog, three answers). Whoever is believed laughs through the salt and lets a handful of cathedral salt (six) fall at the diver's feet, and the other goes quiet; "you turned round together" quiets them both, they say "yes" at once, and the diver is glad of it (+3 for three days). The verdict is kept in the Pit Log (draye). Older saves meet Wenna the next time Wil's voice comes round.
+Files: Source/PitSalt.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1301 (11 Dec), the brine shark's bite salts shut
 The brine shark's saw is toothed with salt, and its bite cures: every bleeding wound on whoever it bites that is not yet tended is packed shut by the salt (tended, roughly, at 25 to 45 percent), and "Salted shut" floats up. But the salt is in them: a day of salt thirst (new hediff OS_PitSaltBitten: hunger a quarter faster, -4 mood through a hediff thought, OS_PitThought_SaltBitten; a second bite starts the day again). So in the salt cathedral at night the hunter that bites is the one that does not kill by bleeding, and a bitten diver comes up thirsty, not pale. Also struck 21 stale duplicate ideas (salt-baked dishes, the impresario and encore, glowing plates, the lantern supper, the light-eater's dish and eyes, rattles, curtain calls, the curator's label, the pillar voices), all built long ago.
