@@ -21,6 +21,9 @@
 //  - LENS GLASS (round 732). A lens jelly, butchered, leaves a curved, ringed piece of glass like a piece of a
 //    lighthouse lens (OS_PitLensGlass, PitKeepsakes): beautiful at home, with a pale glow, and on or by the sushi bar
 //    (Rainbows, a review hook) it throws rainbows across the counter: RainbowStars.
+//    Round 1440 (Assistant): a diver who has trimmed the wick on AssistantDives dives (PitLog.trimIds/trimDives) is made
+//    assistant keeper for good (PitLog.assistantKeeper), with a letter: they can always find the stairs in fog, and the
+//    keeper's log calls them "Asst. keeper" when they come down.
 //  - THE FALSE LIGHT (round 733). At night the wrecker angler swings its false light. A diver who has been down to the
 //    true lamp this dive (sawLamp) knows it for what it is, and it cannot lure them: it does not turn on them
 //    (TrueLight, from PitHunt). A diver who has not is warned once a dive (lured) when they first see it within
@@ -120,7 +123,7 @@ namespace OpenSeas
                 if (p.Downed || mem.sawLamp.Contains(p.thingIDNumber)) continue;
                 Thing stair = Near(stairs, p.Position, Reach);
                 if (stair == null) { mem.stairDown.Remove(p.thingIDNumber); continue; }
-                if (fog && !CodBy(cods, stair.Position) && !Carries(p, WickDef)) { if (Rand.Chance(0.3f)) MoteMaker.ThrowText(p.DrawPos, map, "*can't see the stair*", 2f); continue; }
+                if (fog && !CodBy(cods, stair.Position) && !Carries(p, WickDef) && !IsAssistant(p)) { if (Rand.Chance(0.3f)) MoteMaker.ThrowText(p.DrawPos, map, "*can't see the stair*", 2f); continue; }
                 int n;
                 mem.stairDown.TryGetValue(p.thingIDNumber, out n);
                 mem.stairDown[p.thingIDNumber] = ++n;
@@ -157,7 +160,7 @@ namespace OpenSeas
             try { date = GenDate.DateFullStringAt(Find.TickManager.TicksAbs, Find.WorldGrid.LongLatOf((home ?? map).Tile)); }
             catch (Exception) { date = "Day " + (GenDate.DaysPassed + 1); }
             int h = GenLocalDate.HourOfDay(map);
-            string entry = date + ", " + (h < 10 ? "0" : "") + h + ":00. " + p.LabelShort + " came down the stair. "
+            string entry = date + ", " + (h < 10 ? "0" : "") + h + ":00. " + (IsAssistant(p) ? "Asst. keeper " : "") + p.LabelShort + " came down the stair. "
                 + (dazzled > 0 ? dazzled + (dazzled == 1 ? " beast" : " beasts") + " in the beam. " : "")
                 + (Shore() ? "Saw fires on the shore." : Remarks[Rand.Range(0, Remarks.Length)]);
             bool first = log.keeperLog.Count == 0;
@@ -352,9 +355,33 @@ namespace OpenSeas
                     log.keeperLog.Add("Same day, " + (h < 10 ? "0" : "") + h + ":00. Wick trimmed, with help. " + p.LabelShort + " has steady hands. Lamp burning bright.");
                 }
                 MoteMaker.ThrowText(keeper.DrawPos, map, "*snip*", 4f);
+                try { Assistant(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the assistant keeper: " + e, 81237123); }
                 Find.LetterStack.ReceiveLetter("The lightkeeper", "The lightkeeper, the enormous old grouper that comes up the drowned lighthouse's stair at dusk, looked at " + p.LabelShort + " for a long time with its small patient eyes, and turned, and went down the nearest stair, slowly, and looked back; and " + p.LabelShort + " followed it, round and round, down, to the lamp.\n\nThe wick was long and smoking. There were scissors on a hook. " + p.LabelShort + " trimmed it, and the flame stood up white and steady, and the lamp burned brighter than it has in a long time, and the old fish watched, and seemed satisfied, and went back up.\n\nFor the rest of this dive the beam goes round the whole layer every hour, and everything that hunts stops dead in it" + (dazzled > 0 ? " (" + dazzled + " just now)." : "."), LetterDefOf.PositiveEvent, new LookTargets(p));
                 return;
             }
+        }
+
+        public const int AssistantDives = 3;
+
+        static bool IsAssistant(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            return log != null && log.assistantKeeper == p.thingIDNumber;
+        }
+
+        // three dives trimming the wick, and the lightkeeper takes them on (round 1440)
+        static void Assistant(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.assistantKeeper >= 0) return;
+            int i = log.trimIds.IndexOf(p.thingIDNumber);
+            if (i < 0) { log.trimIds.Add(p.thingIDNumber); log.trimDives.Add(0); i = log.trimIds.Count - 1; }
+            log.trimDives[i]++;
+            if (log.trimDives[i] < AssistantDives) return;
+            log.assistantKeeper = p.thingIDNumber;
+            if (log.keeperLog.Count > 0) log.keeperLog.Add("Same day. Took on an assistant keeper today: " + p.LabelShort + ". Third time trimming the wick; steady hands every time. Shown where the scissors are kept.");
+            Find.LetterStack.ReceiveLetter("Assistant keeper", "This is the third dive " + p.LabelShort + " has gone down with the lightkeeper to trim the drowned lighthouse's wick, and this time, when it was done, the old grouper did not go back up at once. It looked at " + p.LabelShort + ", and then at the hook where the scissors hang, and then at " + p.LabelShort + " again.\n\nThey are the assistant keeper now. The keeper's log says so, in the keeper's hand. They can find the stairs in the thickest fog, the way a keeper can, and when they come down the log says who came.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // ---------------------------------------------------------------- the false light (round 733)
