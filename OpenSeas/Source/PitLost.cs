@@ -384,13 +384,20 @@ namespace OpenSeas
 
         public const string StubDef = "OS_PitTicketStub";
 
+        // the LOST & FOUND sign (round 1313) is made of a stub and a curator's label, and keeps the coat check running too
+        public const string SignDef = "OS_PitLostFoundSign";
+
         static bool Stub(Building_SushiBar bar)
         {
             if (bar == null || !bar.Spawned) return false;
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StubDef);
-            if (def == null) return false;
-            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
-            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            string[] defs = { StubDef, SignDef };
+            for (int k = 0; k < defs.Length; k++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defs[k]);
+                if (def == null) continue;
+                List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            }
             return false;
         }
 

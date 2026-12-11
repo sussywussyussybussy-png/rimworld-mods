@@ -936,3 +936,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 199: kept by a friend (phase 2)
 - A dead colonist's claimed lost thing in a fond friend's bedroom (opinion 20+): their grief softens once (halved) and +4 for five days (PitLost.Kept, hourly with Graves).
 - Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1312. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 200: the lost and found sign (phase 2)
+- New building OS_PitLostFoundSign (wood + curator's label + ticket stub, Beauty 18, art); counts as the coat check's stub at a sushi bar. 23 stale lost-property / bathhouse ideas struck.
+- Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitLostFoundSign.png; Design/Cesspit.md round 1313. Compiles clean. Not tested in the game.

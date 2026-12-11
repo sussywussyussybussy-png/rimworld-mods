@@ -503,43 +503,43 @@ What it means for the build:
 - ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.~~ Done in round 636.
 - A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).
 - ~~The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).~~ Done in round 635.
-- A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.
+- ~~A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.~~ Done in round 637.
 - ~~The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.~~ Done in round 636.
 - A lost umbrella from the shelves, worn as a hat, keeps the rain off.
 - Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.
-- Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.
+- ~~Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.~~ Done in round 637.
 - A lost umbrella worn as a hat keeps the rain off.
 - Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
-- A left-behind thing never called for (its owner dead, or gone hostile) goes, in the end, to the lost property office: it turns up on the shelves with the colony's tag on it.
-- The last exhibit as a coat-check attendant: standing very still by the coats, they are the best attendant there ever was (another quarter star).
+- ~~A left-behind thing never called for (its owner dead, or gone hostile) goes, in the end, to the lost property office: it turns up on the shelves with the colony's tag on it.~~ Done in round 638.
+- ~~The last exhibit as a coat-check attendant: standing very still by the coats, they are the best attendant there ever was (another quarter star).~~ Done in round 638.
 - Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
-- The lost property office's lost-and-found of the colony's own dead: a fallen colonist's weapon, lost with them on a dive, turns up on the shelves with their name on the tag.
-- A bar sign: "Lost & Found", a little brass plaque a curator's label and a ticket stub together make, raising the bar's beauty.
+- ~~The lost property office's lost-and-found of the colony's own dead: a fallen colonist's weapon, lost with them on a dive, turns up on the shelves with their name on the tag.~~ Done in round 639.
+- ~~A bar sign: "Lost & Found", a little brass plaque a curator's label and a ticket stub together make, raising the bar's beauty.~~ Done in round 1313.
 - Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
-- A "Lost & Found" bar plaque made from a curator's label and a ticket stub, raising the bar's beauty.
-- The shelves remember the fallen: a fallen colonist's weapon, handed back at the shelves, comes with a letter and a thought for their friends, like the lost thing on a grave.
-- The bath matron: while she is on the layer, nothing in the bathhouse hunts (she keeps order), and a diver who soaks in her sight is scrubbed so clean it is a mood for days.
-- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
-- Bath salts: the soapfish's lather, scraped off and dried, a bath additive for the colony's own baths (a joy item, or a hot spring on the beach).
-- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
-- Bath salts: the soapfish's lather, scraped off and dried, a joy item for the colony's own baths.
-- The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed (cold and wet no longer count against them for a while).
-- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
-- The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed.
-- A bathhouse for the colony: a hot spring dug on the cesspit's beach with bath salts in it, a joy building.
-- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
-- A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a joy building that heals a little.
+- ~~A "Lost & Found" bar plaque made from a curator's label and a ticket stub, raising the bar's beauty.~~ Done in round 1313.
+- ~~The shelves remember the fallen: a fallen colonist's weapon, handed back at the shelves, comes with a letter and a thought for their friends, like the lost thing on a grave.~~ Done in round 639.
+- ~~The bath matron: while she is on the layer, nothing in the bathhouse hunts (she keeps order), and a diver who soaks in her sight is scrubbed so clean it is a mood for days.~~ Done in round 641.
+- ~~Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.~~ Done in round 644.
+- ~~Bath salts: the soapfish's lather, scraped off and dried, a bath additive for the colony's own baths (a joy item, or a hot spring on the beach).~~ Done in round 642.
+- ~~Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.~~ Done in round 644.
+- ~~Bath salts: the soapfish's lather, scraped off and dried, a joy item for the colony's own baths.~~ Done in round 642.
+- ~~The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed (cold and wet no longer count against them for a while).~~ Done in round 643.
+- ~~Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.~~ Done in round 644.
+- ~~The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed.~~ Done in round 643.
+- ~~A bathhouse for the colony: a hot spring dug on the cesspit's beach with bath salts in it, a joy building.~~ Done in round 647.
+- ~~Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.~~ Done in round 644.
+- ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a joy building that heals a little.~~ Done in round 647.
 - A towel ray brought home: a tame one in the bar's show tank, and every diner gets a warm hand towel before the meal (a little comfort, a little better review).
-- A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little and gives the bathhouse mood.
-- The pipes knock at night in a pattern: a diver who listens long enough learns it, and it is the way to a hidden boiler room with the bathhouse's furnace still lit (warmth, and a cooking fire at the bottom of the sea).
+- ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little and gives the bathhouse mood.~~ Done in round 647.
+- ~~The pipes knock at night in a pattern: a diver who listens long enough learns it, and it is the way to a hidden boiler room with the bathhouse's furnace still lit (warmth, and a cooking fire at the bottom of the sea).~~ Done in round 645.
 - A towel ray brought home: a tame one at the bar hands every diner a warm towel before the meal.
-- Whoever keeps the furnace going: at three in the morning a stoker comes, a huge old eel with a shovel-shaped head, and if a diver is there it hands them the shovel and leaves them to it (stoking: a little Construction learned, and the pools hotter next day: heal twice as fast).
-- A hot spring for the colony: dug on the cesspit's beach, bath salts in it.
+- ~~Whoever keeps the furnace going: at three in the morning a stoker comes, a huge old eel with a shovel-shaped head, and if a diver is there it hands them the shovel and leaves them to it (stoking: a little Construction learned, and the pools hotter next day: heal twice as fast).~~ Done in round 646.
+- ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it.~~ Done in round 647.
 - A towel ray brought home to the bar, handing out warm towels.
-- A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little.
+- ~~A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little.~~ Done in round 647.
 - A towel ray brought home to the bar, handing out warm towels before the meal.
 - The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.
-- A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.
+- ~~A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.~~ Done in round 648.
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
 - The steam eel surfacing in the spring at night.
 - The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1313 (11 Dec), the lost and found sign
+A curator's label and a claim-ticket stub can be made into a sign for the bar (new building OS_PitLostFoundSign, Furniture: 10 wood, 1 curator's label, 1 ticket stub; Beauty 18; with art, a brass LOST & FOUND label over a pinned stub on a little board on a post). In reach of a sushi bar it keeps the coat check running as a loose stub does (PitLost.Stub now counts it), so the stub is not lost by building it. Also struck 23 stale ideas from the lost property office and the drowned bathhouse, built in rounds 637 to 648.
+Files: Source/PitLost.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (lostfound), Textures/OpenSeas/Cesspit/PitLostFoundSign.png.
 
 ### Round 1312 (11 Dec), kept by a friend
 A dead colonist's lost thing, claimed with a ticket (round 631), need not go on the grave: set down in the bedroom of somebody who was fond of them (the room's bed is theirs, opinion 20 or more), it is kept. The first time they are in the room with it (checked hourly with the graves), their grief eases as it does at the grave (what is left of it halved, PitLost.Soften), they are glad to have it (+4 for five days, OS_PitThought_KeptTheirThing), and a message says it is on the shelf by their bed. Once a colonist, in the same list as those comforted at the grave.

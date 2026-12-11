@@ -29579,4 +29579,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- THE LOST & FOUND SIGN (round 1313, PitLost.Stub: it keeps the coat check running) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLostFoundSign</defName>
+    <label>lost and found sign</label>
+    <description>A curator's brass label and a claim-ticket stub, screwed to a little dark board on a post. The brass says LOST &amp; FOUND, in no language at all, and everybody can read it. Coats left by it are never lost; or if they are, somebody below has filed them.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLostFoundSign</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <costList>
+      <WoodLog>10</WoodLog>
+      <OS_PitCuratorLabel>1</OS_PitCuratorLabel>
+      <OS_PitTicketStub>1</OS_PitTicketStub>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>18</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
 </Defs>
