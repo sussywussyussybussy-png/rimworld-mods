@@ -263,6 +263,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pack avenges: " + e, 81224397); }
             try { PitChoir.Broken(this); }                          // a chorister killed mid-song (PitChoir.cs, round 1287)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bone choir broken: " + e, 81224503); }
+            try { PitEye.Weeps(this); }                             // a lid crab killed on the open eye (PitEye.cs, round 1288)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the open eye weeps: " + e, 81224504); }
             try { PitAmbush.Reveal(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
             try { PitBounty b = PitBounty.Get; if (b != null) b.Killed(this, dinfo); }     // BANK'S BOUNTIES (PitBounty.cs)

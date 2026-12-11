@@ -405,10 +405,10 @@ What it means for the build:
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
 - ~~The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.~~ Done in round 1286.
 - ~~A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.~~ Done in round 1287.
-- When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).
+- ~~When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).~~ Done in round 601 (the open eye).
 - ~~The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.~~ Done in round 1165.
-- The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).
-- Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.
+- ~~The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).~~ Done in round 602 (looked into and changed, without the day away).
+- ~~Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.~~ Done in round 1288.
 - Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
 - The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1288 (11 Dec), the eye weeps
+Kill a lid crab on the open eye and the eye weeps where it lay: five to eight tearfish well up out of the floor round the body, among puddles, with a message. It stops making more once 24 tearfish are on the layer. Two stale ideas (the 14 pieces answered, the pupil) were struck as done in rounds 601 and 602.
+Files: Source/PitEye.cs (Weeps), Source/FishSwim.cs (FishPawn.Kill hook). ErrorOnce 81224504.
 
 ### Round 1287 (11 Dec), the concert broken
 Kill a chorister while the bone choir is singing and the song stops dead. The concert ends there and then, the other choristers sprint away from the body, and every creature on the layer that hunts by sight (all but the choirmaster) turns on the divers together, with one threat message. The hush was the only thing holding them back.

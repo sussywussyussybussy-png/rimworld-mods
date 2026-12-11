@@ -836,3 +836,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 174: the concert broken (phase 2)
 - A chorister killed mid-song ends the bone choir's concert: the choristers scatter and every sight hunter on the layer turns manhunter at once, with a message.
 - Files: Source/PitChoir.cs, Source/FishSwim.cs; Design/Cesspit.md round 1287 (idea struck). Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 175: the eye weeps (phase 2)
+- A lid crab killed on the open eye makes it weep 5 to 8 tearfish round the body (cap 24 on the layer), with a message. Struck two ideas already done in rounds 601/602.
+- Files: Source/PitEye.cs, Source/FishSwim.cs; Design/Cesspit.md round 1288. Compiles clean. Not tested in the game.
