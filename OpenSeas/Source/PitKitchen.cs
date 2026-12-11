@@ -118,6 +118,31 @@ namespace OpenSeas
         //  - anybody else finds nobody there, only the plate, still warm, and the stove's fire low (-3, unnerved).
         // If nobody goes near it by morning it is simply gone, and the plate is there (as in round 606).
         public const string Cook = "OS_PitFeature_PaleCook";
+        // THE PALE COOK'S LADLE (round 1299). Once a game the pale cook leaves its ladle behind: one time in three for a
+        // diver it lets stand beside it, else one morning in a hundred when nobody went near. Hung within a sushi bar's
+        // decor reach, every plate the bar serves is the better for it: half a star for a dish of a cesspit creature,
+        // a quarter for anything else (LadleStars, from the bar's review).
+        public const string Ladle = "OS_PitPaleLadle";
+        static void LeaveLadle(Map map, IntVec3 at, float chance)
+        {
+            PitLog l = PitLog.Get;
+            if (l == null || l.ladleLeft || !Rand.Chance(chance)) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Ladle);
+            if (def == null) return;
+            l.ladleLeft = true;
+            Thing t = ThingMaker.MakeThing(def);
+            if (GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near))
+                Find.LetterStack.ReceiveLetter("The pale cook's ladle", "Beside the plate on the far stove is something the pale cook has never left before: its ladle. Long-handled and pale as a bone, worn thin at the lip by a hundred years of stirring, and still warm.\n\nHung by a sushi bar, every plate served there will be the better for it.", LetterDefOf.PositiveEvent, new LookTargets(t));
+        }
+
+        public static float LadleStars(Building_SushiBar bar, ThingDef dish, ref string why)
+        {
+            if (!BarProgress.PaleLadleNear(bar)) return 0f;
+            ThingDef c = null;
+            try { c = PitFeast.CreatureOf(dish); } catch (Exception) { }
+            why += c != null ? ", served with the pale cook's ladle, as it was meant to be" : ", served with the pale cook's ladle";
+            return c != null ? 0.5f : 0.25f;
+        }
         public const float Meet = 7f, Lesson2 = 2000f;
         public const int Worthy = 12;
 
@@ -180,6 +205,7 @@ namespace OpenSeas
             {
                 sk.Learn(Lesson2, true);
                 PitThoughts.Give(p, "OS_PitThought_PaleCookNodded");
+                LeaveLadle(map, at, 1f / 3f);
                 Find.LetterStack.ReceiveLetter("The pale cook", p.LabelShort + " went up to the far stove, and the pale cook let them stand beside it. It did not turn round. It went on stirring, and " + p.LabelShort + " watched its hands, and understood something about cooking that they will not be able to put into words.\n\nThen it nodded, once, and when " + p.LabelShort + " looked up from the pot it was not there. There is a plate on the stove, and it is for them.",
                     LetterDefOf.PositiveEvent, plate != null ? new LookTargets(plate) : new LookTargets(p));
             }
@@ -195,6 +221,7 @@ namespace OpenSeas
             IntVec3 at = cook.Position;
             cook.Destroy(DestroyMode.Vanish);
             Thing plate = Plate(map, at, Rand.Chance(LavishChance));
+            LeaveLadle(map, at, 0.01f);
             if (plate != null) Messages.Message("Morning in the drowned kitchen. Whoever was at the far stoves has gone, and left a plate: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(plate.def.label) + ", still warm.", new LookTargets(plate), MessageTypeDefOf.PositiveEvent, false);
         }
     }

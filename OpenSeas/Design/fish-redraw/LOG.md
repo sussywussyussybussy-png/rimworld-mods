@@ -880,3 +880,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 185: a pen-friend below (phase 2)
 - Throwing notes builds a hediff, visible from the third as "writes to the deep": faster replies and +6 mood when one comes.
 - Files: Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml; Design/Cesspit.md round 1298. Compiles clean. Not tested in the game.
+
+## 2026-12-11, round 186: the pale cook's ladle (phase 2)
+- Once a game the pale cook leaves its ladle (1 in 3 when it nods to a diver, 1 in 100 mornings otherwise); near a sushi bar it adds 0.5 stars to pit dishes, 0.25 to others. Stale kitchen ideas struck.
+- Files: Source/PitKitchen.cs, Source/PitLog.cs, Source/BarProgress.cs, Source/SushiBar.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitPaleLadle.png; Design/Cesspit.md round 1299. Compiles clean. Not tested in the game.

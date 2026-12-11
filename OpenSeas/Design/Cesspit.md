@@ -417,17 +417,17 @@ What it means for the build:
 - ~~The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.~~ Done in round 1296.
 - ~~After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.~~ Done in round 1297 (things, not songs).
 - ~~A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.~~ Done in round 1298.
-- The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.
-- Whoever leaves the plates on the stoves at night could be glimpsed now and then: a pale cook in an old diving suit, who vanishes when looked at.
+- ~~The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.~~ Done in round 607.
+- ~~Whoever leaves the plates on the stoves at night could be glimpsed now and then: a pale cook in an old diving suit, who vanishes when looked at.~~ Done in round 608.
 - A recipe card for a dish that does not exist yet: Bank reads it and is upset, and the next imagining is free.
-- The pale cook: on the night shift, a figure glimpsed at the far stoves that is gone when anyone walks over.
-- A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.
-- The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.
+- ~~The pale cook: on the night shift, a figure glimpsed at the far stoves that is gone when anyone walks over.~~ Done in round 608.
+- ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
+- ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
 - Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.
-- A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.
+- ~~A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.~~ Done in round 609.
 - A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.
 - A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.
-- The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.
+- ~~The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.~~ Done in round 1299.
 - The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.
 - The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.
 - A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1299 (11 Dec), the pale cook's ladle
+Once a game, the pale cook (round 608) leaves its ladle behind: one time in three for a diver it lets stand beside it, else one morning in a hundred when nobody went near. A letter says so. Kept within a sushi bar's decor reach, every plate served there is the better for it: half a star for a dish of a cesspit creature ("served with the pale cook's ladle, as it was meant to be"), a quarter for anything else. Art: a long bone-pale ladle with a little stock and a wisp of steam. Stale kitchen ideas (rounds 607 to 609) struck as done.
+Files: Source/PitKitchen.cs (LeaveLadle, LadleStars), Source/PitLog.cs (ladleLeft, saved), Source/BarProgress.cs (PaleLadleNear), Source/SushiBar.cs (the review), Source/staged/files/Defs/Cesspit.xml (OS_PitPaleLadle), Source/AudioGen/cloud/CesspitArt.py (paleladle), Textures/OpenSeas/Cesspit/PitPaleLadle.png. ErrorOnce 81224516.
 
 ### Round 1298 (11 Dec), a pen-friend below
 Every note a colonist throws down the well adds to a hidden hediff; from the third it shows as "writes to the deep" (a short flavour description, never cured). A pen-friend's replies come back sooner (one to two days instead of two to four), and when one comes up they are glad of it (+6 for three days, "a letter from my pen-friend below"). The note's message says so the first time.

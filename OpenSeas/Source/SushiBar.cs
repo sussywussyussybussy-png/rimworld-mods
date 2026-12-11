@@ -13131,6 +13131,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, in a review: " + e, 81223990); }
             try { if (!feast) stars += PitFeast.Caviar(this, diner, ref why); }        // CAVIAR ON THE SIDE (PitFeast.cs, round 603)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] caviar on the side: " + e, 81223997); }
+            try { stars += PitKitchen.LadleStars(this, def, ref why); }        // THE PALE COOK'S LADLE (PitKitchen.cs, round 1299)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pale cook's ladle: " + e, 81224516); }
             try { stars += PitGlow.Supper(this, diner, ref why); }        // A LANTERN SUPPER (PitGlow.cs, round 615)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lantern supper: " + e, 81224009); }
             try { stars += Reviewers.CurtainCall(this, diner, def, setDriver, ref why); }        // CURTAIN CALLS (Reviewers.cs, round 622)

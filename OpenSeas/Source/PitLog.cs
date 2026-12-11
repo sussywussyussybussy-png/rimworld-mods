@@ -34,6 +34,7 @@ namespace OpenSeas
         public List<string> yolkScarred = new List<string>();                     // creatures seen grown out of an orchard hatchling (PitOrchard, round 1280)
         public int inkRead;                                                        // lines of the ink squids' marks copied (PitInkMarks, round 1272)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
+        public bool ladleLeft;                                                     // the pale cook has left its ladle (PitKitchen, round 1299)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
         public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
@@ -420,6 +421,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref noonDay, "osPitLogNoonDay", -1);
             Scribe_Values.Look(ref noonCell, "osPitLogNoonCell", IntVec3.Invalid);
             Scribe_Values.Look(ref answered, "osPitLogAnswered", false);
+            Scribe_Values.Look(ref ladleLeft, "osPitLogLadleLeft", false);
             Scribe_Values.Look(ref duskTold, "osPitLogDuskTold", false);
             Scribe_Values.Look(ref dawnTold, "osPitLogDawnTold", false);
             Scribe_Values.Look(ref wreckLogs, "osPitLogWreckLogs", 0);

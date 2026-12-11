@@ -1108,6 +1108,7 @@ namespace OpenSeas
         // the bar, and the musician plays as if the bone choir were listening: diners wait BatonPct% longer again.
         public const int BatonPct = 12;
         public static bool BatonNear(Building_SushiBar bar) { return Near(bar, "OS_PitChoirBaton"); }
+        public static bool PaleLadleNear(Building_SushiBar bar) { return Near(bar, PitKitchen.Ladle); }      // the pale cook's ladle (PitKitchen, round 1299)
 
         // THE TOOTH ON THE NET (FishingNet.cs): a whale relic hung within reach of the bar on the host's side of it,
         // behind the counter, where the diners face it; or null
