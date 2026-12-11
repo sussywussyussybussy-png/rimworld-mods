@@ -52,6 +52,10 @@
 //    (PitLog.jumboPatDives) is his favourite for good (PitLog.jumboFriend), with a letter: from then, whenever he comes
 //    back and they are on the layer, he heaves himself up and plods after them wherever they go (a Goto beside them,
 //    re-aimed each look), unless he has gone home to his cage.
+//  - THE PEANUT TRAY (round 1422, Tray, Trays). An empty cage, opened, may have the peanut-seller's tray in the straw
+//    instead (TrayOdds, once a game: PitLog.trayFound; OS_PitPeanutTray). Hourly (from PitBottles), any colonist,
+//    at home, in a caravan or below, who carries the tray keeps the peanut crabs in their pack fresh: their rot goes
+//    back to nothing. A message the first time it is seen to work (PitLog.trayTold).
 //  - THE FEEDING BUCKET (round 1421, Feed, Bucket). An empty cage, opened, may have the keeper's feeding bucket in
 //    the straw (BucketOdds, once a game: PitLog.bucketFound; OS_PitFeedingBucket). A diver carrying it feeds the
 //    man-eater from BucketReach instead of FeedReach: it smells the bucket, and comes to it, not to them.
@@ -525,6 +529,47 @@ namespace OpenSeas
         public const float BucketOdds = 0.25f;
         public const string BucketDef = "OS_PitFeedingBucket";
 
+        public const float TrayOdds = 0.25f;
+        public const string TrayDef = "OS_PitPeanutTray";
+
+        // the peanut-seller's tray, in the straw of an empty cage, once a game (round 1422)
+        static bool Tray(Pawn p, Map map, Thing cage)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.trayFound || !Rand.Chance(TrayOdds)) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TrayDef);
+            if (def == null) return false;
+            log.trayFound = true;
+            GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
+            Messages.Message(p.LabelShort + " has got the padlock off a cage in the drowned menagerie, and there's no animal in it, only, pushed to the back in the straw, a peanut-seller's tray on a neck strap, red and white along the front, PEANUTS, with three paper twists still in it, full, and not gone off. They never went off, the peanuts on this tray; that was the trick of it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        // hourly: a colonist carrying the tray keeps the peanut crabs in their pack fresh (round 1422)
+        public static void Trays()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TrayDef);
+            if (def == null) return;
+            PitLog log = PitLog.Get;
+            foreach (Pawn p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                if (p.inventory == null || !Carrying(p, TrayDef)) continue;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                bool kept = false;
+                for (int i = 0; i < inv.Count; i++)
+                {
+                    if (inv[i].def.defName != PeanutDef) continue;
+                    CompRottable rot = inv[i].TryGetComp<CompRottable>();
+                    if (rot == null || rot.RotProgress <= 0f) continue;
+                    rot.RotProgress = 0f;
+                    kept = true;
+                }
+                if (!kept || log == null || log.trayTold) continue;
+                log.trayTold = true;
+                Messages.Message(p.LabelShort + "'s peanut crabs, in the pack beside the peanut-seller's tray, are as fresh as the day they were caught, and will be. Nobody knows how the tray does it. Nobody knew then either.", p.Spawned ? new LookTargets(p) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // the keeper's feeding bucket, in the straw of an empty cage, once a game (round 1421)
         static bool Bucket(Pawn p, Map map, Thing cage)
         {
@@ -763,6 +808,8 @@ namespace OpenSeas
             }
             try { if (Bucket(p, map, cage)) return; }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's feeding bucket: " + e, 81237102); }
+            try { if (Tray(p, map, cage)) return; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the peanut-seller's tray: " + e, 81237103); }
             Messages.Message(p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says " + board + ". Inside there's only straw, and a dent in it, as if something lay there a long time, and got out.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
     }

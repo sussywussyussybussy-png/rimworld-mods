@@ -31076,4 +31076,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- THE PEANUT-SELLER'S TRAY (round 1422, PitMenagerie.Tray, Trays) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPeanutTray</defName>
+    <label>peanut-seller's tray</label>
+    <description>A shallow wooden tray on a frayed neck strap, striped red and white along the front with a paper label that says PEANUTS, and three twists of paper still in it from the drowned menagerie's last afternoon. The peanuts in them are as good as the day they were bagged.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPeanutTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>1</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

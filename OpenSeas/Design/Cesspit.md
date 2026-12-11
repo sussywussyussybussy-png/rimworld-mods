@@ -692,7 +692,7 @@ What it means for the build:
 - ~~THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.~~ Done in round 718.
 - ~~Boards as currency with the drowned company (the theatre): they buy them for scenery.~~ Done in round 1398.
 - ~~Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.~~ Done in round 1393.
-- Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
+- ~~Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.~~ Done in rounds 713 and 1411.
 - ~~Patting him on three separate dives makes him follow that diver about the layer.~~ Done in round 1410.
 - ~~The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).~~ Done in round 1411.
 - ~~The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.~~ Done in round 1374.
@@ -705,10 +705,10 @@ What it means for the build:
 - ~~A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.~~ Done in round 1409.
 - ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
 - ~~A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.~~ Done in round 1421.
-- Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.
+- ~~Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.~~ Done in round 717.
 - Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
-- A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.
-- The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.
+- ~~A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.~~ Done in round 1422.
+- ~~The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.~~ Done in round 719.
 - The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.
 - The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
 - A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1422 (11 Dec), the peanut-seller's tray
+An empty menagerie cage that has not given up the feeding bucket may have the peanut-seller's tray in the straw instead (1 in 4, once a game: PitLog.trayFound): a wooden neck tray striped red and white, PEANUTS, three paper twists still in it. Every hour, any colonist carrying it (at home, in a caravan or below) has the peanut crabs in their pack set back to fresh. A message the first time it does (PitLog.trayTold). Also struck three menagerie ideas that were already built (jumbo's broom, peanuts thrown to jumbo, the last parade). New art: PitPeanutTray.
+Files: Source/PitMenagerie.cs (Tray, Trays), Source/PitLog.cs (trayFound, trayTold), Source/PitBottles.cs (hourly hook), Source/staged/files/Defs/Cesspit.xml (OS_PitPeanutTray), Source/AudioGen/cloud/CesspitArt.py (peanuttray), Textures/OpenSeas/Cesspit/PitPeanutTray.png.
 
 ### Round 1421 (11 Dec), the keeper's feeding bucket
 An empty menagerie cage, opened, may have the keeper's feeding bucket in the straw (a 1 in 4 chance, once a game: PitLog.bucketFound): a dented galvanised pail with a red band that says FEED 7. A diver carrying it feeds the man-eater from 6 cells off instead of 3: it smells the bucket from way off and comes to that, not to them. The meat still comes from the diver's pack, and the feeding message says so. New art: PitFeedingBucket.

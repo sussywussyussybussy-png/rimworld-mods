@@ -151,6 +151,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the morning paper's review: " + e, 81224551); }
             try { PitStage.UnderstudyUp(); }        // the understudy follows the applause home (PitStage.cs, round 1354)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy on the beach: " + e, 81224553); }
+            try { PitMenagerie.Trays(); }        // the peanut-seller's tray keeps peanut crabs fresh (PitMenagerie.cs, round 1422)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the peanut-seller's tray, hourly: " + e, 81237104); }
             try { PitMenagerie.BarBroom(); }        // jumbo's broom sweeps the sushi bar every morning (PitMenagerie.cs, round 1411)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the broom at the sushi bar: " + e, 81237092); }
             try { PitClock.Stroke(); }        // up like clockwork at six (PitClock.cs, round 1389)
