@@ -41,6 +41,7 @@ namespace OpenSeas
         public int walrusRode = -1;                                                // the last time the claimed walrus took a party down (CesspitDive, round 1320)
         public bool harmonyTold;                                                   // two of the diva's partners have sung her song together (PitStage, round 1316)
         public bool steamEel;                                                      // the steam eel has come up the beach spring (PitBath, round 1314)
+        public int lookBackId = -1; public string lookedBackFace;                     // round 1402: who the last salt voice asked not to look back; whose face the new pillar has
         public int draye;                                                          // Wil and Wenna Draye: 0 not met, 1 Wenna due, 2 asked, 3 Wil first, 4 Wenna first, 5 together (PitSalt, round 1302)
         public int exhibit = -1;                                                   // the last exhibit, out of the tank (PitAquarium, round 628)
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
@@ -230,6 +231,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
             Scribe_Values.Look(ref draye, "osPitLogDraye", 0);
+            Scribe_Values.Look(ref lookBackId, "osPitLogLookBackId", -1);
+            Scribe_Values.Look(ref lookedBackFace, "osPitLogLookedBackFace");
             Scribe_Values.Look(ref steamEel, "osPitLogSteamEel", false);
             Scribe_Values.Look(ref harmonyTold, "osPitLogHarmonyTold", false);
             Scribe_Values.Look(ref walrusRode, "osPitLogWalrusRode", -1);

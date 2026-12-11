@@ -67,6 +67,8 @@ namespace OpenSeas
             Keep(map);
             ThingDef pillarDef = DefDatabase<ThingDef>.GetNamedSilentFail(Pillar);
             if (pillarDef == null) return;
+            try { Face(map, mem, pillarDef); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the look-back pillar: " + e, 81237081); }
             List<Thing> pillars = map.listerThings.ThingsOfDef(pillarDef);
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             ThingDef saltDef = DefDatabase<ThingDef>.GetNamedSilentFail(Salt);
@@ -139,13 +141,63 @@ namespace OpenSeas
                 int k = log == null ? Rand.Range(0, Voices.Length) : log.voices++;
                 string voice = Voices[k % Voices.Length];
                 if (log != null && log.draye == 0 && k % Voices.Length == WilVoice) log.draye = 1;
+                bool last = log != null && k == Voices.Length - 1;      // the last voice asks something of whoever heard it (round 1402)
+                if (last) log.lookBackId = p.thingIDNumber;
                 Find.LetterStack.ReceiveLetter("A voice in the salt",
-                    p.LabelShort + " has stood by one of the salt cathedral's pillars long enough to hear it. The voice comes through the salt, slow and dry, from about the height of a person's mouth:\n\n\"" + voice + "\"\n\nIt does not say anything else.",
+                    p.LabelShort + " has stood by one of the salt cathedral's pillars long enough to hear it. The voice comes through the salt, slow and dry, from about the height of a person's mouth:\n\n\"" + voice + "\"\n\n" + (last
+                        ? "Then, after a long while, it speaks again, and this time it is speaking to " + p.LabelShort + ":\n\n\"You have heard all of us now. Every one. So you know. On your way up, whatever you hear behind you, don't look back.\""
+                        : "It does not say anything else."),
                     LetterDefOf.NeutralEvent, new LookTargets(at));
                 if (p.story == null || p.story.traits == null || !p.story.traits.HasTrait(TraitDefOf.Psychopath)) PitThoughts.Give(p, "OS_PitThought_SaltVoice");
                 try { PitHistory.Learn(p, "heard from a salt pillar"); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt pillars' history: " + e, 81224005); }
             }
+        }
+
+        // ------------------------------------------------------------------ the look-back pillar (round 1402)
+        // the last voice asks its listener not to look back on the way up; one who surfaces with something
+        // hunting them close behind has looked back, and the next salt cathedral has a new pillar with their face
+        public static void Ascending(Pawn p, Map from)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null || from == null || log.lookBackId != p.thingIDNumber) return;
+            log.lookBackId = -1;
+            IReadOnlyList<Pawn> all = from.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn h = all[i];
+                if (h == p || h.Dead || h.Downed || !h.Position.InHorDistOf(p.Position, 15f)) continue;
+                if ((h.InMentalState && h.MentalStateDef == MentalStateDefOf.Manhunter) || h.HostileTo(p))
+                {
+                    log.lookedBackFace = p.LabelShort;
+                    Messages.Message(p.LabelShort + " comes up the hole at a run, with something close behind. Halfway up, they hear their own name called, and they turn round.", p, MessageTypeDefOf.NeutralEvent, false);
+                    return;
+                }
+            }
+            if (!p.Dead && p.RaceProps.Humanlike) PitThoughts.Give(p, "OS_PitThought_DidntLookBack");
+        }
+
+        static void Face(Map map, PitMapMemory mem, ThingDef pillarDef)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || string.IsNullOrEmpty(log.lookedBackFace) || mem.faceStood) return;
+            List<Thing> pillars = map.listerThings.ThingsOfDef(pillarDef);
+            IntVec3 near = pillars.Count > 0 ? pillars[Rand.Range(0, pillars.Count)].Position : map.Center;
+            IntVec3 at = IntVec3.Invalid;
+            for (int i = 0; i < 60 && !at.IsValid; i++)
+            {
+                IntVec3 c = near + GenRadial.RadialPattern[Rand.Range(9, GenRadial.NumCellsInRadius(5f))];
+                if (c.InBounds(map) && c.Standable(map) && c.GetFirstPawn(map) == null && c.GetFirstItem(map) == null && !c.Fogged(map)) at = c;
+            }
+            if (!at.IsValid) return;
+            mem.faceStood = true;
+            string who = log.lookedBackFace;
+            log.lookedBackFace = null;
+            Thing t = GenSpawn.Spawn(ThingMaker.MakeThing(pillarDef), at, map);
+            mem.heard.Add(t.thingIDNumber);                         // it does not speak; not yet
+            Find.LetterStack.ReceiveLetter("A new pillar",
+                "There is a pillar in the salt cathedral that was not there last time. It is a little shorter than the others, and the salt on it is still white and sharp, not yet worn smooth by the drip.\n\nIt has " + who + "'s face, turned to look over its shoulder.\n\nIt does not speak. Not yet.",
+                LetterDefOf.NeutralEvent, new LookTargets(t));
         }
 
         // ------------------------------------------------------------------ Wil and Wenna Draye (round 1302)

@@ -1294,3 +1294,9 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 288: the album of misprints (phase 2)
 - CompPitStamp.misprint (saved, split, stack, label, Worth x4, inspect); PitPost.Peel at night 20% for designs 0-9. CompUseEffect_PitStamp: misprints go to PitLog.misprints (saved); 10 -> PitPost.MisprintsFull (minified OS_PitStampFrame, letter, OS_PitThought_AlbumFull; PitLog.misprintsFull). PitBottles postage skips misprints.
 - Files: Source/PitPost.cs, Source/PitLog.cs, Source/PitBottles.cs, Design/Cesspit.md.
+
+## 2026-12-11, round 289: the look-back pillar (phase 2)
+- The last salt voice asks its listener not to look back on the way up (PitLog.lookBackId, saved).
+- PitSalt.Ascending, hooked in CesspitDive.SurfaceUp: surfacing with a hostile or manhunter within 15 cells sets PitLog.lookedBackFace; otherwise OS_PitThought_DidntLookBack.
+- PitSalt.Face: the next salt cathedral dive spawns a silent new pillar with that diver's face, plus a letter (mem.faceStood). ErrorOnce 81237081-82; next free 81237083.
+- Files: Source/PitSalt.cs, Source/CesspitDive.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

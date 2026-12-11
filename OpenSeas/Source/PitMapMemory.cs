@@ -80,6 +80,7 @@ namespace OpenSeas
         public bool lookedBelow;                                // round 1388: someone has seen the layer below down a telescope
         public bool sawHome;                                    // round 1386: the astronomer showed a diver the colony from below
         public bool blazed; public int blazeUntil;              // round 1383: the observatory's floor blazed after an eclipse sea lion died
+        public bool faceStood;                                  // round 1402: the look-back pillar has risen in the salt this dive
         public bool pedlarCame;                                 // round 1379: the token pedlar has been to the bathhouse this dive
         public bool sweptMenagerie;                             // round 1374: jumbo's broom swept the drowned menagerie's floor this dive
         public bool toldCancelled;                              // round 1363: a franking paddlefish has cancelled a diver's stamp, told
@@ -719,6 +720,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldCancelled, "osToldCancelled", false);
             Scribe_Values.Look(ref sweptMenagerie, "osSweptMenagerie", false);
             Scribe_Values.Look(ref pedlarCame, "osPedlarCame", false);
+            Scribe_Values.Look(ref faceStood, "osFaceStood", false);
             Scribe_Values.Look(ref blazed, "osBlazed", false);
             Scribe_Values.Look(ref sawHome, "osSawHome", false);
             Scribe_Values.Look(ref lookedBelow, "osLookedBelow", false);

@@ -30587,4 +30587,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE LOOK-BACK PILLAR (round 1402, PitSalt.Ascending) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DidntLookBack</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>didn't look back</label>
+        <description>The last pillar in the salt asked me not to look back on the way up. I heard something behind me the whole climb. I didn't turn round. I'm still not going to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -827,6 +827,8 @@ namespace OpenSeas
                     try { PitBigHaul.Check(p, hands); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan-sized catch: " + e, 81224495); }
                     PitBends.Ascent(p, d.depth, d.OnLayer(p));
+                    try { PitSalt.Ascending(p, from); }                // the look-back pillar (round 1402)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] not looking back: " + e, 81237082); }
                     try
                     {
                         IntVec3 at = CesspitWhirl.SpotIn(surface);         // up out of the whirlpool

@@ -432,7 +432,7 @@ What it means for the build:
 - ~~The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.~~ Done in round 1301.
 - ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
 - ~~Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.~~ Done in round 1302.
-- A diver who has heard every voice is asked, by the last one, not to look back on the way up: if their dive ends with them fleeing, a new pillar is in the cathedral next time, with their face.
+- ~~A diver who has heard every voice is asked, by the last one, not to look back on the way up: if their dive ends with them fleeing, a new pillar is in the cathedral next time, with their face.~~ Done in round 1402.
 - ~~A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.~~ Done in round 612.
 - ~~Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.~~ Done in round 1303.
 - ~~A reviewer who comes only for the cracking: a critic who judges a bar by its theatre, and gives a star for a dish cracked open at the table.~~ Done in round 613 (the impresario).
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1402 (11 Dec), the look-back pillar
+
+When a diver hears the twelfth and last salt voice, it speaks again, to them: they have heard all of them now, and on the way up, whatever they hear behind them, they are not to look back (PitLog.lookBackId). At their next surfacing PitSalt.Ascending checks the layer they leave: if anything manhunting or hostile is within 15 cells, they came up at a run, heard their name and turned round (PitLog.lookedBackFace). Otherwise they get OS_PitThought_DidntLookBack (+3). The next salt cathedral dive raises a new, shorter pillar near the others with that diver's face, looking over its shoulder (PitSalt.Face, mem.faceStood). It is marked heard, so it says nothing. Not yet.
+
+Files: Source/PitSalt.cs, Source/CesspitDive.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1401 (11 Dec), the album of misprints
 
