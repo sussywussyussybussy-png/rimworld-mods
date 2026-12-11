@@ -102,6 +102,7 @@ namespace OpenSeas
             if (poolDef == null) return;
             List<Thing> pools = map.listerThings.ThingsOfDef(poolDef);
             bool night = PitBiomes.NightNow();
+            Thing priv = PrivatePool(pools);
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int j = 0; j < ours.Count; j++)
             {
@@ -127,6 +128,16 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                bool privately = false;
+                if (pool == priv)
+                {
+                    bool open = false;
+                    try { open = Private(p, pool, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the private pool: " + e, 81224557); }
+                    if (!open) continue;       // roped off
+                    privately = true;
+                    Soak(p);                   // the private pool's water is the best in the house
+                }
                 Soak(p);
                 soaked[p.thingIDNumber] = Find.TickManager.TicksGame;
                 Bathed(p);
@@ -138,13 +149,60 @@ namespace OpenSeas
                     PitLog log = PitLog.Get;
                     if (log != null && !log.scrubbed.Contains(p.thingIDNumber)) log.scrubbed.Add(p.thingIDNumber);     // she remembers them (round 648)
                 }
-                else PitThoughts.Give(p, "OS_PitThought_HotBath");
+                else PitThoughts.Give(p, privately ? "OS_PitThought_PrivatePool" : "OS_PitThought_HotBath");
                 if (!mem.toldBath)
                 {
                     mem.toldBath = true;
                     Messages.Message(p.LabelShort + " has found the water in the bathhouse's pool hot, really hot, steaming even at this depth, and is soaking in it. Wounds close faster in it, and it is the best they have felt in a long time.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
+        }
+
+        // THE PRIVATE POOL (round 1358): one pool in the bathhouse (the first, when there are two or more) is roped off
+        // with a red velvet rope, and beside it a little brass slot, the old price on an enamel plate: PrivateFee tokens. A
+        // diver with that many bathhouse tokens in their pockets who comes to it by day pays them in, one by one, clink, and
+        // the rope comes down for the rest of the dive (PitMapMemory.privateOpen). Its water heals twice as fast as the
+        // others and soaking in it is "the private pool" (+6) instead of the plain hot bath. Until it is paid, nobody soaks.
+        public const int PrivateFee = 5;
+
+        static Thing PrivatePool(List<Thing> pools)
+        {
+            if (pools.Count < 2) return null;
+            Thing first = pools[0];
+            for (int i = 1; i < pools.Count; i++) if (pools[i].thingIDNumber < first.thingIDNumber) first = pools[i];
+            return first;
+        }
+
+        static bool Private(Pawn p, Thing pool, Map map, PitMapMemory mem)
+        {
+            if (mem.privateOpen) return true;
+            ThingDef token = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef);
+            int have = 0;
+            if (token != null && p.inventory != null)
+                foreach (Thing t in p.inventory.innerContainer) if (t.def == token) have += t.stackCount;
+            if (token == null || have < PrivateFee)
+            {
+                if (!mem.toldPrivate)
+                {
+                    mem.toldPrivate = true;
+                    Messages.Message("One pool in the drowned bathhouse is roped off, a red velvet rope gone black with the wet, and beside it there is a little brass slot and an enamel plate: PRIVATE POOL, " + PrivateFee + " TOKENS. " + p.LabelShort + " has " + (have == 0 ? "none" : have.ToString()) + ". The bathhouse's gold tokens come up out of the drains.", new LookTargets(pool), MessageTypeDefOf.NeutralEvent, false);
+                }
+                return false;
+            }
+            int owed = PrivateFee;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = inv.Count - 1; i >= 0 && owed > 0; i--)
+            {
+                if (inv[i].def != token) continue;
+                int n = Math.Min(owed, inv[i].stackCount);
+                inv[i].SplitOff(n).Destroy(DestroyMode.Vanish);
+                owed -= n;
+            }
+            mem.privateOpen = true;
+            MoteMaker.ThrowText(pool.DrawPos, map, "*clink clink clink clink clink*", 3.5f);
+            FleckMaker.WaterSplash(pool.DrawPos, map, 2f, 4f);
+            Messages.Message(p.LabelShort + " has paid " + PrivateFee + " gold tokens into the little brass slot by the roped-off pool, one by one, clink, and the velvet rope has dropped by itself into the water. The private pool: deeper, hotter, the tiles gold and green, and the water in it the best in the house.", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         public const string SaltsDef = "OS_PitBathSalts";

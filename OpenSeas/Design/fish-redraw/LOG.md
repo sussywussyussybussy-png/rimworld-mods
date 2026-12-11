@@ -1116,3 +1116,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 244: a signed napkin (phase 2)
 - PitStage.Napkin from Star (a finished meal): once a day per star (PitLog.napkinDay saved) OS_PitSignedNapkin with CompPitSigned goes to the diner's inventory or by the bar; colonist diners get OS_PitThought_SignedNapkin (+2). New art signednapkin().
 - Files: Source/PitStage.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitSignedNapkin.png, Design/Cesspit.md.
+
+## 2026-12-11, round 245: the private pool (phase 2)
+- PitBath.PrivatePool (lowest-id pool when 2+) is roped off until a diver pays PrivateFee (5) OS_PitBathToken from inventory (PitBath.Private; mem.privateOpen/toldPrivate saved); soaking there soaks twice and gives OS_PitThought_PrivatePool (+6).
+- Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md.

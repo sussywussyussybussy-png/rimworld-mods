@@ -544,7 +544,7 @@ What it means for the build:
 - ~~The steam eel surfacing in the spring at night.~~ Done in round 1314.
 - ~~The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.~~ Done in round 1328.
 - A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.
-- A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.
+- ~~A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.~~ Done in round 1358 (five tokens).
 - Traders from the deep who only take bathhouse tokens.
 - ~~The diva singing a duet with a diver on the stage.~~ Done in round 652.
 - ~~Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).~~ Done in round 651.
@@ -4550,6 +4550,12 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1358 (11 Dec), the private pool
+
+When the bathhouse has two pools or more, one is roped off with a red velvet rope, a little brass slot beside it and an enamel plate: PRIVATE POOL, 5 TOKENS (a message the first time). Nobody soaks in it until a diver with five bathhouse tokens in their pockets comes to it by day and pays them in ("*clink clink clink clink clink*"); then the rope drops for the rest of the dive. Its water heals twice as fast as the others, and soaking in it is "the private pool" (+6, half a day) instead of the plain hot bath (the matron's scrubbing still wins).
+
+Files: Source/PitBath.cs, Source/PitMapMemory.cs, Defs/Cesspit.xml.
 
 ### Round 1357 (11 Dec), a signed napkin
 

@@ -30412,4 +30412,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PrivatePool</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the private pool</label>
+        <description>I paid my five tokens in the little brass slot and the rope came down, and the private pool was deeper and hotter than all the others, gold tiles and green, and I had it to myself at the bottom of the sea.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
