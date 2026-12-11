@@ -4549,6 +4549,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1260 (11 Dec), up the tether line alone (user request)
+"Allow for pawns to have the option to send themselves up the tether line." On any layer the tether winch's line reaches, a diver has a new button, "Go up the line": the winch winds them all the way up to the beach, alone, and sets them down by the winch, while the rest of the party stays down. The winch is slow and steady, so there are no bends from it. It takes the line, as a sent-up stack does: an hour before it is back down for anyone or anything else. If they were the last of the party on the layer, the layer goes as usual.
+Files: Source/PitHaulLine.cs (RideButton, Ride), Source/CesspitDive.cs (the button in Mine(); Move made internal).
+
 ### Round 1259 (11 Dec), the diving gear as worn (user request)
 The pit gear had no worn pictures of its own: the suits wore a recoloured vanilla parka or power armour, the liners a basic shirt, the helmets the advanced helmet. Now each has its own, drawn by Source/AudioGen/cloud/PitWornArt.py (Textures/OpenSeas/Cesspit/Worn/), fitted to each adult body type using Mother Carey's mantle as worn for the outlines (its back view for the whole silhouette, its side view with the collar notch filled):
 - pit suit: rubbered canvas with steel knee bands and cuffs, a laced front, a belt and buckle, heavy boots; on the back, harness straps and the air line's coupling; side on, a sleeve seam and a dark glove.

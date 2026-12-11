@@ -721,3 +721,8 @@
 - Cesspit.xml: the seven wornGraphicPaths now point to OpenSeas/Cesspit/Worn/<Name>, and both helmets got renderSkipFlags Hair and Beard (checked against the 1.7 reference assembly).
 - The XML parses and the mod compiles clean. The fit on each body type has not been seen in the game.
 - The drowned hall's statue round (lost colonists) had only been explored, with nothing written, when this request came in. It is still an open idea.
+
+## 2026-12-11, round 147: up the tether line alone (user request, phase 2)
+- New "Go up the line" button on a diver on any layer the tether reaches. The winch takes that one diver straight to the beach by the winch, with no bends. The line is then busy for an hour, the same as for a sent-up stack. If the diver was the last one on the layer, the layer goes.
+- Files: Source/PitHaulLine.cs, Source/CesspitDive.cs (the button; Move is now internal); Design/Cesspit.md round 1260.
+- Compiles clean. Not tested in the game. The drowned hall statue idea is still open for the next round.
