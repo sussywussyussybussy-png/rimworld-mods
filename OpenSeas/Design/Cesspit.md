@@ -340,7 +340,7 @@ What it means for the build:
 - ~~The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.~~ Done in round 1187 (10 steel when butchered).
 - ~~The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).~~ Covered: its bite scalds (PitWays).
 - ~~The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.~~ Done in round 1150 (there is no tether yet, so every diver).
-- The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
+- ~~The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.~~ Done in round 1223.
 - ~~A sea otter that is killed or tamed sometimes drops the pearl it was keeping.~~ Done in round 1151 (butchered, or given).
 - ~~The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.~~ Done in round 1152.
 - Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
@@ -4548,6 +4548,11 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1223 (11 Dec), the stuffed coelacanth
+
+A stuffed coelacanth (OS_PitStuffedCoelacanth, Furniture, built anywhere from one coelacanth, 30 wood and 5 gold, construction 6; minifiable; art CesspitArt.py `stuffedcoelacanth`, the coelacanth's own picture varnished onto a dark board with a brass plate): beauty 40, for the pit bar's wall or anywhere a diner will see it. A reason to bring one back whole from over the brine lake.
+Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStuffedCoelacanth.png.
 
 ### Round 1222 (11 Dec), the first plate at the edge of the sea
 

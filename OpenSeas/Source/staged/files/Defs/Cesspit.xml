@@ -27335,4 +27335,43 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </recipeUsers>
   </RecipeDef>
 
+  <!-- the stuffed coelacanth (round 1223) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStuffedCoelacanth</defName>
+    <label>stuffed coelacanth</label>
+    <description>A coelacanth from over the brine lake, stuffed, varnished and mounted on a dark board with a brass plate, its stalked fins spread as if it were still walking the bottom. It is older than the dinosaurs, as a kind, and every diner who sees it says so to whoever they came with.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStuffedCoelacanth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>12</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>40</Beauty>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <Fish_Pit_Coelacanth>1</Fish_Pit_Coelacanth>
+      <WoodLog>30</WoodLog>
+      <Gold>5</Gold>
+    </costList>
+    <constructSkillPrerequisite>6</constructSkillPrerequisite>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
 </Defs>

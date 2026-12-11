@@ -532,3 +532,7 @@
 ## 2026-12-11, round 108: the pit bar's first plate (phase 2)
 - First plate ever served at a pit sushi bar: a letter and reputation +8 for that bar, once (saved)
 - Files: Source/PitBar.cs, Source/BarProgress.cs, Design/Cesspit.md
+
+## 2026-12-11, round 109: the stuffed coelacanth (phase 2)
+- New furniture OS_PitStuffedCoelacanth (1 coelacanth, 30 wood, 5 gold; beauty 40, minifiable) with art made from the coelacanth's own picture
+- Files: Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitStuffedCoelacanth.png, Design/Cesspit.md
