@@ -401,3 +401,7 @@
 ## 2026-12-11, round 76: carved where it lies (phase 2)
 - PitCarve: "Cut meat from it" button on big pit creature corpses on a layer; 4 cuts of a quarter each, the last is the full butcher and removes the carcass; new JobDef OS_PitCarve, thought OS_PitThought_Carved
 - Files: Source/PitCarve.cs (new), Source/Cesspit.cs (patch call), Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md
+
+## 2026-12-11, round 77: the lava newt's hide (phase 2)
+- Lava newt butchered gives OS_PitNewtHide (new item with art); carried, it blocks Chill bites and eases hypothermia on pit maps
+- Files: Source/PitNewtHide.cs (new), Source/PitHunt.cs, Source/PitWays.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (newthide), Textures/OpenSeas/Cesspit/PitNewtHide.png, Design/Cesspit.md

@@ -857,7 +857,7 @@ namespace OpenSeas
         {
             if ((w & Venom) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.ToxicBuildup, 0.05f);
             if ((w & Numb) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.Anesthetic, 0.06f);
-            if ((w & Chill) != 0) HealthUtility.AdjustSeverity(victim, HediffDefOf.Hypothermia, 0.04f);
+            if ((w & Chill) != 0 && !PitNewtHide.Warms(victim)) HealthUtility.AdjustSeverity(victim, HediffDefOf.Hypothermia, 0.04f);     // a lava newt's hide in the pack (round 1191)
             if ((w & Scald) != 0 && !victim.Dead) victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, 3f, 0f, -1f, by));
             if ((w & Grip) != 0 && !victim.Dead)
             {

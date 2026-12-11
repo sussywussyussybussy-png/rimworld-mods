@@ -26418,4 +26418,27 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+  <!-- the lava newt's hide (round 1191, PitNewtHide.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitNewtHide</defName>
+    <label>lava newt hide</label>
+    <description>A lava newt's skin, folded square: black, soft as a glove, and cracked all over with orange that has not stopped glowing. It is warm to hold, warm as a loaf from the oven, and it does not cool.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitNewtHide</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>80</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

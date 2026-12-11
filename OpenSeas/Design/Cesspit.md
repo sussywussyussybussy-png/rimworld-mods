@@ -310,7 +310,7 @@ What it means for the build:
 - Night-only dishes: some recipes want a creature that only comes out at night.
 - ~~The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.~~ Done in round 1182 (the downed, not the killed).
 - ~~Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.~~ Done in round 1143.
-- The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
+- ~~The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.~~ Done in round 1191 (a hide carried in the pack).
 - More landmarks: ~~a sunken shrine (a mood for divers who visit it)~~ (done in round 1184), ~~a shell midden (shells and pearls)~~ (done in round 1185), a geyser that throws divers up a layer, ~~a cage of a creature that can be freed and tamed~~ (the drowned menagerie's cages, round 710).
 - ~~A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.~~ Done in round 1183.
 - ~~A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.~~ Done in round 1186.
@@ -325,7 +325,7 @@ What it means for the build:
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
 - ~~The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.~~ Done in round 1147.
 - A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
-- The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.
+- ~~The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.~~ Covered: PitRoad (rounds 1145-1146), the road shakes and the pilotfish's omen.
 - ~~The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".~~ Stale: the star whale is a siphonophore since redesign 2.
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
 - Bank could comment on the dish when one is eaten, with a short thought from him.
@@ -4547,6 +4547,15 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1191 (11 Dec), the lava newt's hide
+Butchered, a lava newt gives up its hide (OS_PitNewtHide, PitKeepsakes; art PitNewtHide from CesspitArt.newthide:
+a folded black skin cracked with glowing orange). A colonist with one in their pack is kept warm: a cold bite
+(PitWays' Chill) does not chill them, and on a cesspit layer or the surface any hypothermia they have eases by 0.02
+every 250 ticks, with a little heat glow now and then. Struck the leviathan-event idea (PitRoad has it).
+Files: Source/PitNewtHide.cs (new), Source/PitHunt.cs (hook, ErrorOnce 81224434), Source/PitWays.cs,
+Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py,
+Textures/OpenSeas/Cesspit/PitNewtHide.png.
 
 ### Round 1190 (11 Dec), carved where it lies
 A big creature killed on a layer (a FishPawn of body size 2.5 or more) has a button on its corpse, "Cut meat from
