@@ -645,3 +645,8 @@
 - OS_PitTrophyShelf: beach-only; inspect lists rare visitors taken and takers; nearby pawns get OS_PitTrophiesAdmired (+1/+2/+3/+5 by count).
 - Struck glass eels (already worth more than weight) and the trophy half of the Bank-letter idea. Art drawn. XML parsed, compiled clean.
 - Files: Source/PitTrophyShelf.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitTrophyShelf.png, Design/Cesspit.md
+
+## 2026-12-11, round 132: the bounty board (phase 2)
+- OS_PitBountyBoard: beach-only; shows Bank's current bounty; paid bounties now saved in PitBounty.pinned and listed by "Read the bounty board"; beauty +1 per pinned (max +15) via StatPart_PitBountyBoard.
+- Art drawn. XML parsed, compiled clean.
+- Files: Source/PitBountyBoard.cs, Source/PitBounty.cs, Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitBountyBoard.png, Design/Cesspit.md

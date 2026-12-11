@@ -380,7 +380,7 @@ What it means for the build:
 - ~~A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.~~ Done in round 1245.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
-- A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
+- ~~A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.~~ Done in round 1246.
 - ~~Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.~~ The trophy half in round 1245 (the shelf names the takers).
 - The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
@@ -4548,6 +4548,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1246 (11 Dec), the bounty board
+A cork board on a post for the cesspit's beach (OS_PitBountyBoard: 25 wood, Furniture, beach only). Its inspect line shows Bank's current notice (PitBounty.Line) and how many are pinned up; every bounty paid now stays pinned (PitBounty.pinned, saved: the creature, the silver, who brought it in), and "Read the bounty board" lists them all, newest first. Its beauty rises by one for each pinned up, to +15 (StatPart_PitBountyBoard, added at startup beside the weighted boots' part).
+Files: Source/PitBountyBoard.cs (new), Source/PitBounty.cs, Source/Cooking.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (bountyboard), Textures/OpenSeas/Cesspit/PitBountyBoard.png.
 
 ### Round 1245 (11 Dec), the trophy shelf
 A long dark shelf for the cesspit's beach (OS_PitTrophyShelf: 50 wood and 5 gold, Furniture, beauty 12, beach only) with a mount on a brass plate for each rare visitor the colony has taken (PitLog.taken, with who took it first). Its inspect line counts them out of all and names the last few with their takers; anyone within five cells admires it (OS_PitTrophiesAdmired, a day): one or two +1, three to five +2, six to nine +3, ten or more +5. (Glass eels were checked: already worth far more than their weight.)
