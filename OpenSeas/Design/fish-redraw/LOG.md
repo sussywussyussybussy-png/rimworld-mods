@@ -1537,3 +1537,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 342: the log corrects itself (phase 2)
 - 20% of lighthouse step counts are miscounted by 1-3; the keeper's log corrects the number itself, with a message and a struck-out log entry. Design round 1455.
 - Files: Source/PitLighthouse.cs, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-11, round 343: hold the train (phase 2)
+- At the station, a whistle razorfish beside a diver in the train hour holds the train an extra hour; late divers on a platform see it or ride it. Design round 1456.
+- Files: Source/PitStation.cs, Source/PitMapMemory.cs, Design/Cesspit.md. Compiled clean.

@@ -32,6 +32,10 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - HOLD THE TRAIN (round 1456, Hold). In the hour the train is in, a diver beside a whistle razorfish (within Reach)
+//    gets it to whistle the guard's whistle backwards, once a dive (trainHeld): the train waits with its doors open
+//    until the end of the next hour. Any diver who comes onto a platform while it waits and has not already seen it
+//    (trainSeen) sees it, or with a ticket gets on and rides; then, the hour out, the doors shut and it goes (heldGone).
 //  - THE END OF THE LINE (round 1436, Trips, CompPitLineMap). The map of the drowned line within the sushi bar's stock
 //    radius has diners planning trips (TripStars, a review hook). And once the ninth snow globe has come (PitLog.globesSet),
 //    the circle with no name at the end of the line has one: the colony's (the map's inspect line says so).
@@ -125,6 +129,56 @@ namespace OpenSeas
             {
                 mem.trainCame = true;
                 Train(map, boards);
+            }
+            if (mem.trainCame && !mem.heldGone)
+            {
+                try { Hold(map, mem, boards); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] holding the drowned train: " + e, 81237136); }
+            }
+        }
+
+        // ---------------------------------------------------------------- hold the train (round 1456)
+        static void Hold(Map map, PitMapMemory mem, List<Thing> boards)
+        {
+            int h = GenLocalDate.HourOfDay(map);
+            if (!mem.trainHeld)
+            {
+                if (h != mem.trainHour) { mem.heldGone = true; return; }
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed) continue;
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                    {
+                        FishPawn f = a as FishPawn;
+                        if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != WhistleDef) continue;
+                        if (!f.Position.InHorDistOf(p.Position, Reach)) continue;
+                        mem.trainHeld = true;
+                        MoteMaker.ThrowText(f.DrawPos, map, "*EEWHP*", 4f);
+                        Messages.Message(p.LabelShort + " got a whistle razorfish to whistle while the drowned train stood at the platform, and it whistled the guard's whistle backwards, EEWHP. Up and down the train the doors that had begun to close slid open again, and stayed open. It will wait for the hour.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                        return;
+                    }
+                }
+                return;
+            }
+            if (h != mem.trainHour && h != (mem.trainHour + 1) % 24)
+            {
+                mem.heldGone = true;
+                for (int i = 0; i < boards.Count; i++) MoteMaker.ThrowText(boards[i].DrawPos, map, "*toot toot*", 4f);
+                Messages.Message("The doors of the drowned train slid shut all along it, and a whistle went, the right way round this time, and it pulled out into the dark.", new LookTargets(boards[0]), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.trainSeen.Contains(p.thingIDNumber) || Near(boards, p.Position, Platform) == null) continue;
+                mem.trainSeen.Add(p.thingIDNumber);
+                bool rode = false;
+                if (Board(p))
+                {
+                    try { rode = Ride(p, map, boards); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a ride on the drowned train: " + e, 81224115); }
+                }
+                if (!rode) PitThoughts.Give(p, "OS_PitThought_Train");
+                Messages.Message(rode ? p.LabelShort + " came running down the platform while the drowned train waited with its doors open, showed a ticket, and got on; and it took them out into the dark and set them down at the far end of the station, with a souvenir." : p.LabelShort + " came onto the platform while the drowned train was still waiting there, every window lit, the doors open, and stood and looked at it for a long time.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -481,6 +535,8 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || Near(boards, p.Position, Platform) == null) continue;
+                PitMapMemory seenMem = PitMapMemory.Of(map);
+                if (seenMem != null) seenMem.trainSeen.Add(p.thingIDNumber);
                 if (Board(p))
                 {
                     try { if (Ride(p, map, boards)) { rode.Add(p); continue; } }
