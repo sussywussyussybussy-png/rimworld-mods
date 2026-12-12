@@ -55,4 +55,23 @@
     </stages>
   </ThoughtDef>
 
+  <!-- looking in at a window the lamplighter octopus lit, in the sunken city (round 1578, PitLamplighter.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LitWindow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked in at a lit window</label>
+        <description>Down in the sunken city a window was lit, and I looked in. A little warm room, kept just as somebody left it. Nobody home. I stood there longer than I meant to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>somebody waved from a lit window</label>
+        <description>I looked in at a lit window in the sunken city, and somebody at the table inside looked up and lifted a hand to me. I lifted mine. I do not know who it was, and I was not afraid.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
