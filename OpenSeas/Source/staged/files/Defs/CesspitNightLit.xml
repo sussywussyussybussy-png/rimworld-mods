@@ -703,4 +703,40 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 214: two pieces that stand in many built layers, lit at night. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NightstandLit</defName>
+    <label>nightstand, its lamp lit</label>
+    <description>The bedside lamp lit for the night, its shade glowing, and the brass room key lying in its light where it was dropped. The bed is turned down. Whoever the lamp was left on for has not come up yet. Taken apart: the table, and what is in its drawer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NightstandLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,210,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LedgerDeskLit</defName>
+    <label>clerk's desk, a lamp lit on it</label>
+    <description>The clerk's high desk at night, a brass oil lamp lit on its back rail and the ledger open under it, the last line still half written. Somebody is keeping late hours over the accounts, and the ink in the pen has not dried. Taken apart: the desk, and the petty cash.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LedgerDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

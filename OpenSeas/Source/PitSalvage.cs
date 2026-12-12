@@ -177,6 +177,7 @@ namespace OpenSeas
             { "HotelBed",      new[] { Y("WoodLog", 4, 8), Y("Cloth", 4, 8) } },
             { "Wheelchair",    new[] { Y("WoodLog", 3, 6), Y("Steel", 2, 4) } },
             { "Nightstand",    new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 0, 1) } },
+            { "NightstandLit", new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 0, 1) } },     // round 214: its night twin
             // desks and counters
             { "ReadingDesk",   new[] { Y("WoodLog", 3, 6) } },
             { "ReadingDeskLit",  new[] { Y("WoodLog", 3, 6), Y("Chemfuel", 0, 1) } },
@@ -186,6 +187,7 @@ namespace OpenSeas
             { "WatchDeskLit",  new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 2), Y("Chemfuel", 0, 1) } },
             { "KeepersDesk",   new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },
             { "LedgerDesk",    new[] { Y("WoodLog", 3, 6), Y("Silver", 0, 3) } },
+            { "LedgerDeskLit", new[] { Y("WoodLog", 3, 6), Y("Silver", 0, 3) } },            // round 214: its night twin
             { "MatronDesk",    new[] { Y("WoodLog", 3, 6), Y("MedicineIndustrial", 0, 1) } },
             { "SupervisorDesk",  new[] { Y("WoodLog", 3, 6), Y("ComponentIndustrial", 0, 1) } },
             { "TeachersDesk",  new[] { Y("WoodLog", 3, 6) } },
