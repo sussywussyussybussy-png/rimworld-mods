@@ -100,6 +100,70 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 57: the layers that gave nothing but their own wonders, everything that can be taken apart
+            // the clockworks
+            { "Cog",           new[] { Y("Steel", 1, 3) } },
+            { "GearWheel",     new[] { Y("Steel", 10, 20), Y("Gold", 0, 1) } },
+            { "Escapement",    new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },
+            { "PendulumBob",   new[] { Y("Steel", 12, 24), Y("Gold", 0, 2) } },
+            // the greenhouse
+            { "GardenTools",   new[] { Y("Steel", 1, 3), Y("WoodLog", 1, 2) } },
+            { "Wheelbarrow",   new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },
+            { "WaterButt",     new[] { Y("WoodLog", 2, 5) } },
+            // the sunken city
+            { "BlankSignpost",  new[] { Y("WoodLog", 1, 3) } },
+            { "TownWell",      new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
+            { "HouseHearth",   new[] { Y("Steel", 0, 2) } },
+            { "HouseHearthLit",  new[] { Y("Steel", 0, 2), Y("WoodLog", 0, 2) } },
+            // the drowned hall
+            { "Brazier",       new[] { Y("Steel", 3, 6) } },
+            { "BrazierLit",    new[] { Y("Steel", 3, 6), Y("Chemfuel", 0, 2) } },
+            { "StatueHead",    new[] { Y("BlocksMarble", 2, 5) } },
+            { "FallenColumn",  new[] { Y("BlocksMarble", 4, 10) } },
+            // the canal
+            { "LockSill",      new[] { Y("WoodLog", 4, 8) } },
+            { "PaddleGear",    new[] { Y("Steel", 3, 6) } },
+            { "Narrowboat",    new[] { Y("WoodLog", 10, 20), Y("Steel", 2, 5), Y("Cloth", 0, 3) } },
+            { "NarrowboatLit",  new[] { Y("WoodLog", 10, 20), Y("Steel", 2, 5), Y("Chemfuel", 0, 2) } },
+            // the fire station
+            { "AlarmBell",     new[] { Y("Steel", 3, 6), Y("Gold", 0, 1) } },
+            { "CallBoard",     new[] { Y("WoodLog", 1, 3), Y("ComponentIndustrial", 0, 1) } },
+            { "EscapeLadder",  new[] { Y("WoodLog", 4, 8), Y("Steel", 1, 3) } },
+            { "BunkBed",       new[] { Y("Steel", 3, 6), Y("Cloth", 2, 4) } },
+            // the chemist's
+            { "ApothecaryDrawers",  new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 0, 2) } },
+            { "RetortBench",   new[] { Y("Steel", 1, 3), Y("Chemfuel", 0, 2) } },
+            { "WeighingMachine",  new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },
+            // the mill
+            { "MealArk",       new[] { Y("RawCorn", 4, 10), Y("WoodLog", 2, 4) } },
+            { "SackHoist",     new[] { Y("Steel", 2, 4), Y("Cloth", 1, 2) } },
+            // the library
+            { "LibraryLadder",  new[] { Y("WoodLog", 2, 4) } },
+            // the waxworks
+            { "EyeTray",       new[] { Y("Silver", 1, 6) } },
+            { "HeadShelf",     new[] { Y("WoodLog", 1, 3) } },
+            { "CellTableau",   new[] { Y("Cloth", 1, 4), Y("WoodLog", 1, 3) } },
+            // the allotments
+            { "BasketingTable",  new[] { Y("WoodLog", 2, 4) } },
+            { "CornBin",       new[] { Y("RawCorn", 3, 9) } },
+            { "CabbageRow",    new[] { Y("RawPotatoes", 1, 4) } },
+            // the school
+            { "DinnerTable",   new[] { Y("WoodLog", 3, 6) } },
+            { "Locker",        new[] { Y("Steel", 2, 4), Y("Cloth", 0, 2) } },
+            { "HonoursBoard",  new[] { Y("WoodLog", 2, 4), Y("Gold", 0, 1) } },
+            // the kitchen
+            { "PlateRack",     new[] { Y("WoodLog", 1, 3) } },
+            { "StockPot",      new[] { Y("Steel", 4, 10), Y("@snack", 0, 2) } },
+            { "PrepTable",     new[] { Y("WoodLog", 2, 4) } },
+            // the egg orchard
+            { "EggCrate",      new[] { Y("WoodLog", 1, 3) } },
+            { "OrchardLadder",  new[] { Y("WoodLog", 2, 3) } },
+            // the barber's
+            { "Dustbin",       new[] { Y("Steel", 1, 2) } },
+            { "ShopBlind",     new[] { Y("Cloth", 1, 3) } },
+            // the lost property office
+            { "SortingTable",  new[] { Y("WoodLog", 2, 4), Y("Cloth", 0, 3) } },
+            { "CounterBell",   new[] { Y("Steel", 0, 1), Y("Gold", 0, 1) } },
             // round 56: the cottages' iron bedstead
             { "IronBedstead",   new[] { Y("Steel", 3, 6), Y("Cloth", 2, 5) } },
             // round 50: the planet walk
