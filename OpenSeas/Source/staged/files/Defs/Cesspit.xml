@@ -31763,4 +31763,49 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE SECOND GALA'S GOLD CUP (round 1466, PitLido.cs GoldGala); not built, only won -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGalaGoldCup</defName>
+    <label>gold diving cup</label>
+    <description>A tall gold cup with a lid, and on the lid a little gold diver mid-dive, on a green marble plinth, engraved with the colony's name and CHAMPIONS OF THE COAST. There is a dent on one side the shape of a seal's whisker, from when the rival captain held it last, a very long time ago.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGalaGoldCup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>45</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>1800</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldGala</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>champions of the coast</label>
+        <description>We beat the seals at the drowned lido. Seals! A whole team of them, who'd been diving those boards since before the sea came in. The gold cup is ours.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -1577,3 +1577,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 352: the ticket machine (phase 2)
 - At the lido turnstile, a ticketless diver with 10 silver pays and gets two platform tickets printed: one punched to go through, one kept for the station. Design round 1465.
 - Files: Source/PitLido.cs, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 353: the gold cup (phase 2)
+- Second diving gala at 16 board dives against a team of seals: letter, +6 for every colonist, gold cup (new art PitGalaGoldCup). Design round 1466.
+- Files: Source/PitLido.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGalaGoldCup.png, Design/Cesspit.md. Compiled clean.

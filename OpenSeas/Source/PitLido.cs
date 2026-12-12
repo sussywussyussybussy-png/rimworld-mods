@@ -84,6 +84,10 @@
 //    dives, the next one is the gala: the stands fill with fish, the band plays, every colonist everywhere is "we won
 //    the diving gala" (+6), the diver is handed the gala cup (OS_PitGalaCup, minified: a silver trophy for a room),
 //    and from then on (PitLog.galaWon) the lifeguard keeps the pools for the colony after closing too.
+//  - THE SECOND GALA (round 1466, GoldGala). After the gala is won, at GoldDives dives off the boards, ever, a visiting
+//    team of seals in old striped costumes comes up the drowned coast to dive against the colony, and loses: every
+//    colonist everywhere is "champions of the coast" (+6), the diver is handed a gold cup (OS_PitGalaGoldCup,
+//    minified), and a deckchair sit by it counts as a sit by the gala cup.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -274,6 +278,11 @@ namespace OpenSeas
             if (log == null) return;
             log.galaDives++;
             if (!log.galaWon && log.galaDives >= GalaDives) Gala(p, map, log);
+            else if (log.galaWon && !log.galaGold && log.galaDives >= GoldDives)
+            {
+                try { GoldGala(p, map, log); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the second diving gala: " + e, 81237144); }
+            }
         }
 
         // ---------------------------------------------------------------- the diving gala (round 749)
@@ -322,6 +331,25 @@ namespace OpenSeas
                 if (had) PitThoughts.Give(p, "OS_PitThought_PersonalBest");
             }
             return s;
+        }
+
+        // the second gala (round 1466): at GoldDives, against a visiting team of seals, for the gold cup
+        public const int GoldDives = 16;
+        public const string GoldCupDef = "OS_PitGalaGoldCup";
+        static void GoldGala(Pawn p, Map map, PitLog log)
+        {
+            log.galaGold = true;
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_GoldGala");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GoldCupDef);
+            if (def != null)
+            {
+                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The gold cup", "The colony's " + log.galaDives + "th dive off the boards at the drowned lido, and the terraces were full again, and this time there was another team: seals, a dozen of them, sleek and grey, in old-fashioned striped costumes, who had come from somewhere down the coast that drowned a long time ago, and who had been diving off these boards since before the sea came in.\n\nThey dived well. They dived very well. " + p.LabelShort + " dived better, and the humbugs held up their cards, and the seals barked, which is how seals applaud, and their captain, a big old bull with a scar, came up out of the pool of air and shook " + p.LabelShort + "'s hand with his flipper.\n\nThe capybara handed down a gold cup this time, with a little diver on the lid: " + col.ToUpper() + ", CHAMPIONS OF THE COAST.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         static void Gala(Pawn p, Map map, PitLog log)
@@ -774,10 +802,11 @@ namespace OpenSeas
         // the gala cup on show in the same room (round 1461)
         bool CupBy()
         {
-            ThingDef cup = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CupDef);
+            ThingDef cup = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CupDef), gold = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.GoldCupDef);
             Room room = this.GetRoom();
-            if (cup == null || room == null || room.PsychologicallyOutdoors) return false;
-            foreach (Thing t in room.ContainedThings(cup)) return true;
+            if (room == null || room.PsychologicallyOutdoors) return false;
+            if (cup != null) foreach (Thing t in room.ContainedThings(cup)) return true;
+            if (gold != null) foreach (Thing t in room.ContainedThings(gold)) return true;
             return false;
         }
 

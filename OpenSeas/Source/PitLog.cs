@@ -192,6 +192,7 @@ namespace OpenSeas
         public int galaDives;                                                       // dives off the drowned lido's boards, ever (PitLido, round 749)
         public bool freezerGot;                                                     // the lido cafe's freezer brought home (round 1451)
         public bool lidoPulled;                                                     // a drowning diver pulled out by the lifeguard (round 1448)
+        public bool galaGold;                                                       // the second gala, against the seals (round 1466)
         public bool galaWon;                                                        // ... and the diving gala won
         public bool keeperRelieved;                                                 // the drowned lighthouse's keeper has handed over the light (round 739)
         public bool stationCat;                                                     // the drowned train's cat has got off and come home (PitStation, round 728)
@@ -527,6 +528,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref socksPaired, "osPitLogSocksPaired", LookMode.Value);
             if (socksPaired == null) socksPaired = new List<string>();
             Scribe_Values.Look(ref galaWon, "osPitLogGalaWon", false);
+            Scribe_Values.Look(ref galaGold, "osPitLogGalaGold", false);
             Scribe_Values.Look(ref lidoPulled, "osPitLogLidoPulled", false);
             Scribe_Values.Look(ref freezerGot, "osPitLogFreezerGot", false);
             Scribe_Collections.Look(ref keeperLog, "osPitLogKeeperLog", LookMode.Value);

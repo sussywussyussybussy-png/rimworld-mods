@@ -757,7 +757,7 @@ What it means for the build:
 - Odd socks as a joke item, always one, never a pair, that can be stitched together at a tailoring bench into a pair
 - ~~The diving gala: a diver who dives off every board in one dive is scored by mullets holding up cards, and the colony gets a gala cup~~ Done in round 749.
 - ~~The gala cup on display at home makes deckchairs in the same room give a better mood~~ Done in round 1461.
-- A second gala at sixteen dives with a gold cup and a rival team of seals
+- ~~A second gala at sixteen dives with a gold cup and a rival team of seals~~ Done in round 1466.
 - For the department store: a lift operator anglerfish who calls out each floor, and floors that are not the floors it says
 - For the department store: a bargain basement below the bargain basement, and one below that, each cheaper and stranger
 - The lift: a brass-gated lift that the lift-operator angler runs at night, which takes a diver UP a floor, the only way up in the store
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1466 (12 Dec), the gold cup
+After the diving gala is won, the colony's sixteenth dive off the lido's boards (ever) is the second gala: a visiting team of seals in old striped costumes from a drowned town down the coast dives against the colony, and loses. A letter, every colonist everywhere "champions of the coast" (+6, four days), and the diver is handed a gold cup with a little diver on its lid (OS_PitGalaGoldCup, minified, Beauty 45; new art). A deckchair sit in the same room as either cup counts as a sit by the gala cup.
+Files: Source/PitLido.cs (GoldGala, Dive, Building_PitDeckchair.CupBy), Source/PitLog.cs (galaGold), Source/staged/files/Defs/Cesspit.xml (OS_PitGalaGoldCup, OS_PitThought_GoldGala), Source/AudioGen/cloud/CesspitArt.py (galagoldcup), Textures/OpenSeas/Cesspit/PitGalaGoldCup.png.
 
 ### Round 1465 (12 Dec), the ticket machine
 A diver with no ticket at the lido's turnstile caecilian but 10 silver in their pack feeds it instead of being held by the ankle: it whirrs and prints two platform tickets from its mouth, punches one and lets them through ("let in at the turnstile", +2), and the other goes in their pack, good for the drowned station's train. So the station and the lido feed each other both ways.
