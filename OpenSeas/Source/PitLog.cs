@@ -36,6 +36,7 @@ namespace OpenSeas
         public bool libraryCandle;                                                 // the librarian's candle end has come home (PitLibrary, round 1571)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool ladleLeft;                                                     // the pale cook has left its ladle (PitKitchen, round 1299)
+        public bool soulsTold;                                                     // the children at night in the drowned school, the first time (PitSchoolSouls)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
         public int wreckLogs;                                                      // wrecks' logbooks found (PitGraveyard, round 1183)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
@@ -593,6 +594,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref noonCell, "osPitLogNoonCell", IntVec3.Invalid);
             Scribe_Values.Look(ref answered, "osPitLogAnswered", false);
             Scribe_Values.Look(ref ladleLeft, "osPitLogLadleLeft", false);
+            Scribe_Values.Look(ref soulsTold, "osPitLogSoulsTold", false);
             Scribe_Values.Look(ref duskTold, "osPitLogDuskTold", false);
             Scribe_Values.Look(ref dawnTold, "osPitLogDawnTold", false);
             Scribe_Values.Look(ref wreckLogs, "osPitLogWreckLogs", 0);

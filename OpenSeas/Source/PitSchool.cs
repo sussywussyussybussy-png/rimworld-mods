@@ -290,6 +290,7 @@ namespace OpenSeas
         {
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitSchoolSouls.Tick(map);         // the children at night (PitSchoolSouls.cs)
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
@@ -473,6 +474,7 @@ namespace OpenSeas
             if (!mem.bellHung)
             {
                 mem.bellHung = true;
+                if (map.listerThings.ThingsOfDef(bd).Count > 0) return;      // already hung in the corridor (PitLayouts.SchoolLayout)
                 for (int tries = 0; tries < 400; tries++)
                 {
                     IntVec3 c = CellFinder.RandomCell(map);

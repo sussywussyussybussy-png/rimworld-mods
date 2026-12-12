@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- THE CHILDREN AT NIGHT: the drowned school's student souls (PitSchoolSouls.cs). Not loot: they leave nothing. -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>OS_PitStudentSoul</defName>
+    <label>student soul</label>
+    <description>A child, or the shape of one, pale as chalk dust in the dark water: a school cap, a satchel strap across the chest, socks down round the ankles. Its feet do not quite reach the floor. It gets up out of one of the little desks of the drowned school after dark and goes along the corridors very slowly, looking for someone to take it home. When it finds a grown-up it reaches up for their hand, and its hand is so cold.</description>
+    <statBases>
+      <MoveSpeed>1.7</MoveSpeed>
+      <MarketValue>0</MarketValue>
+      <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <Wildness>1</Wildness>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tradeability>None</tradeability>
+    <tools>
+      <li>
+        <label>cold left hand</label>
+        <labelNoLocation>cold hand</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>2.6</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>cold right hand</label>
+        <labelNoLocation>cold hand</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>2.6</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <race>
+      <body>Monkey</body>
+      <hasGenders>false</hasGenders>
+      <baseBodySize>0.5</baseBodySize>
+      <baseHungerRate>0.01</baseHungerRate>
+      <baseHealthScale>0.9</baseHealthScale>
+      <foodType>OmnivoreRoughAnimal</foodType>
+      <useMeatFrom>Chicken</useMeatFrom>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>1</manhunterOnTameFailChance>
+      <lifeExpectancy>12</lifeExpectancy>
+      <bloodDef IsNull="True" />
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Monkey_Wounded</soundWounded>
+          <soundCall>Pawn_Monkey_Call</soundCall>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>OS_PitStudentSoul</defName>
+    <label>student soul</label>
+    <race>OS_PitStudentSoul</race>
+    <combatPower>30</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Cesspit/Souls/StudentSoul</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <drawSize>1.3</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>OpenSeas/Cesspit/Souls/StudentSoul</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <drawSize>1.3</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ColdHand</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>a cold little hand</label>
+        <description>In the dark in the drowned school one of the children reached up and took my hand, the way children do when they want to go home. It was so small, and so cold. I can still feel it.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ChalkDust</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>it went to chalk dust</label>
+        <description>One of the children in the drowned school came at us out of the dark, and it was struck down, and it went to chalk dust on the floor without a sound. I know what it was. It still looked like a child.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
