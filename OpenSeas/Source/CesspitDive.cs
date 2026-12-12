@@ -1189,6 +1189,10 @@ namespace OpenSeas
             try { walrus = RideButton(__instance); }       // riding the claimed walrus down (round 1320)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ride-the-walrus button: " + e, 81224528); }
             if (walrus != null) mine.Add(walrus);
+            Command gaze = null;
+            try { gaze = PitMirror.Button(__instance); }     // look into the mirror floor (PitMirror.cs, round 1556)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the look-into-the-mirror-floor button: " + e, 81237553); }
+            if (gaze != null) mine.Add(gaze);
             Command fl = null;
             try { fl = PitFlares.Button(__instance); }       // a flare in the pack (PitFlares.cs, round 1189)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the flare button: " + e, 81224430); }
