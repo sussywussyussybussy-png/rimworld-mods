@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- the keeper's telescope at home, looked out through at night (round 1577, Building_PitKeeperTelescope in PitLighthouse.cs) -->
+  <JobDef>
+    <defName>OS_LookThroughKeeperTelescope</defName>
+    <driverClass>JobDriver_SitFacingBuilding</driverClass>
+    <reportString>looking out through the keeper's telescope.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Meditative</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>OS_LookThroughKeeperTelescope</defName>
+    <giverClass>JoyGiver_InteractBuildingSitAdjacent</giverClass>
+    <baseChance>1.5</baseChance>
+    <thingDefs>
+      <li>OS_PitKeeperTelescope</li>
+    </thingDefs>
+    <jobDef>OS_LookThroughKeeperTelescope</jobDef>
+    <joyKind>Meditative</joyKind>
+    <unroofedOnly>true</unroofedOnly>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KeeperTelescope</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a ship coming in</label>
+        <description>Through the keeper's telescope, a long way off, lights coming this way. I knew before anyone. It is a strange, quiet sort of pleasure, knowing first.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>saw a storm a day early</label>
+        <description>Through the keeper's telescope I watched a storm make up its mind, very far away. It will be here tomorrow. I feel oddly responsible for it.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>saw something out there</label>
+        <description>Through the keeper's telescope, far out, something enormous came up into the moonlight and went down again. Nobody else saw it. I am not sure I want to tell anyone.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>saw the drowned light</label>
+        <description>Through the keeper's telescope, out where there is nothing, a light going round. It was the drowned lighthouse, I am sure of it, still turning at the bottom of everything, and somehow I could see it from here.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

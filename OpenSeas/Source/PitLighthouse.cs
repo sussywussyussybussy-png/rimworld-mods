@@ -76,6 +76,14 @@
 //    Round 1443 (Hand): after that, the log goes on, but not in the keeper's hand: each new entry is in the hand of the
 //    colony's keeper (the assistant keeper if there is one, else whoever came down), who doesn't remember writing it,
 //    with a remark of the colony's own (OurRemarks), and its message says whose hand it is.
+//    Round 1577 (Building_PitKeeperTelescope): the keeper's telescope at home is somewhere to sit and look out from, out
+//    of doors (OS_LookThroughKeeperTelescope, recreation), and at night (LookFrom to LookTo), once a night, whoever is
+//    looking through it sees something a day early: lights coming that mean harm, if a raid is queued for the map within
+//    a day (a warning); else, at most once a season (ShipEvery), ShipOdds, a ship's lights steering in (or lanterns on the
+//    far road inland), and a trader caravan is queued for ShipMin to ShipMax ticks on; else StormOdds a storm, which comes
+//    in StormMin to StormMax ticks on (stormAt); else a whale (or something enormous inland), or, BeamOdds, a light going
+//    round far out where there is nothing: the drowned lighthouse's own. "looked out through the keeper's telescope"
+//    (OS_PitThought_KeeperTelescope, a stage for each).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -719,6 +727,129 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost trader by the lighthouse lamp: " + e, 81237190); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lighthouse lamp at home: " + e, 81224124); }
+        }
+    }
+
+    // The keeper's telescope at home (round 1577): looked through at night, it shows what is coming, a day early.
+    public class Building_PitKeeperTelescope : Building
+    {
+        public const string JobName = "OS_LookThroughKeeperTelescope";
+        public const int LookFrom = 20, LookTo = 5;
+        public const int ShipEvery = 900000, ShipMin = 50000, ShipMax = 70000;
+        public const int StormMin = 40000, StormMax = 65000, ThreatWithin = 60000;
+        public const float ShipOdds = 0.35f, StormOdds = 0.3f, BeamOdds = 0.3f;
+        int lastNight = -1;
+        int shipAt = -1;
+        int stormAt = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastNight, "osKeeperScopeNight", -1);
+            Scribe_Values.Look(ref shipAt, "osKeeperScopeShip", -1);
+            Scribe_Values.Look(ref stormAt, "osKeeperScopeStorm", -1);
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            if (stormAt < 0) return s;
+            return (s.NullOrEmpty() ? "" : s + "\n") + "A storm on the way: it was seen through here.";
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            if (!Spawned) return;
+            try
+            {
+                Map map = Map;
+                int now = Find.TickManager.TicksGame;
+                if (stormAt >= 0 && now >= stormAt)
+                {
+                    stormAt = -1;
+                    WeatherDef storm = DefDatabase<WeatherDef>.GetNamedSilentFail("RainyThunderstorm") ?? DefDatabase<WeatherDef>.GetNamedSilentFail("Rain");
+                    if (storm != null)
+                    {
+                        map.weatherManager.TransitionTo(storm);
+                        Messages.Message("The storm that was seen through the keeper's telescope last night has come in, on time, as the keeper's would have.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                }
+                int h = GenLocalDate.HourOfDay(map);
+                if (h < LookFrom && h >= LookTo) return;
+                int night = GenLocalDate.DayOfYear(map) + 60 * GenLocalDate.Year(map) - (h < LookTo ? 1 : 0);
+                if (night == lastNight) return;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.CurJob == null || p.CurJobDef == null || p.CurJobDef.defName != JobName || p.CurJob.targetA.Thing != this) continue;
+                    lastNight = night;
+                    Look(p, map, now);
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's telescope: " + e, 81237660); }
+        }
+
+        void Look(Pawn p, Map map, int now)
+        {
+            bool sea = false;
+            try { sea = Find.WorldGrid[map.Tile].IsCoastal; }
+            catch (Exception) { }
+            // something is coming that means harm
+            foreach (QueuedIncident qi in Find.Storyteller.incidentQueue)
+            {
+                if (qi == null || qi.FiringIncident == null || qi.FiringIncident.def == null || qi.FiringIncident.parms == null) continue;
+                IncidentCategoryDef cat = qi.FiringIncident.def.category;
+                if (cat != IncidentCategoryDefOf.ThreatBig && cat != IncidentCategoryDefOf.ThreatSmall) continue;
+                if (qi.FiringIncident.parms.target != map || qi.FireTick < now || qi.FireTick - now > ThreatWithin) continue;
+                MoteMaker.ThrowText(DrawPos, map, "*lights, coming*", 3.5f);
+                Messages.Message(p.LabelShort + " was looking out through the keeper's telescope tonight and saw lights " + (sea ? "far out on the sea" : "far off along the dark") + ", a lot of them, low and moving together, the way nothing friendly moves. Something is coming here, within a day.", new LookTargets(this), MessageTypeDefOf.ThreatBig, false);
+                return;
+            }
+            if ((shipAt < 0 || now - shipAt >= ShipEvery) && Rand.Chance(ShipOdds) && Ship(map, now))
+            {
+                PitThoughts.Give(p, "OS_PitThought_KeeperTelescope", 0);
+                MoteMaker.ThrowText(DrawPos, map, "*a ship's lights*", 3f);
+                Messages.Message(sea
+                    ? p.LabelShort + " was looking out to sea through the keeper's telescope tonight and saw a ship's lights, very far out, red and green and a white one at the masthead, steering this way. Traders, tomorrow, if the wind holds."
+                    : p.LabelShort + " was looking out through the keeper's telescope tonight and saw a string of lanterns away along the far road, swaying, coming this way. Traders, tomorrow, if they don't stop for the night.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (stormAt < 0 && map.mapTemperature.OutdoorTemp > 2f && Rand.Chance(StormOdds))
+            {
+                stormAt = now + Rand.Range(StormMin, StormMax);
+                PitThoughts.Give(p, "OS_PitThought_KeeperTelescope", 1);
+                MoteMaker.ThrowText(DrawPos, map, "*a storm*", 3f);
+                Messages.Message(p.LabelShort + " was looking out through the keeper's telescope tonight and saw a storm a long way off, " + (sea ? "walking over the sea on legs of rain" : "low over the hills, flickering inside") + ", in no hurry. It will be here tomorrow. Anything that minds the rain should go in.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            if (Rand.Chance(BeamOdds))
+            {
+                PitThoughts.Give(p, "OS_PitThought_KeeperTelescope", 3);
+                MoteMaker.ThrowText(DrawPos, map, "*a light, going round*", 3.5f);
+                Messages.Message(p.LabelShort + " was looking out through the keeper's telescope tonight, and a long way off, " + (sea ? "out on the sea" : "out past everything") + ", where there is nothing at all, saw a light going round, slowly, and round again: a lighthouse that isn't there. It is the drowned one, at the bottom of everything, still turning. The telescope knew where to look.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            PitThoughts.Give(p, "OS_PitThought_KeeperTelescope", 2);
+            MoteMaker.ThrowText(DrawPos, map, sea ? "*a whale*" : "*something enormous*", 3f);
+            Messages.Message(sea
+                ? p.LabelShort + " was looking out to sea through the keeper's telescope tonight and saw a whale come up in the moonlight, a long way out, and blow, and go down again. Nobody else saw it."
+                : p.LabelShort + " was looking out through the keeper's telescope tonight and saw something enormous moving along the far horizon, slow and dark against the stars, and then it was gone. Nobody else saw it.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // a trader caravan, queued for tomorrow
+        bool Ship(Map map, int now)
+        {
+            IncidentDef inc = IncidentDefOf.TraderCaravanArrival;
+            if (inc == null || !map.IsPlayerHome) return false;
+            foreach (QueuedIncident qi in Find.Storyteller.incidentQueue)
+                if (qi != null && qi.FiringIncident != null && qi.FiringIncident.def == inc) return false;
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(inc.category, map);
+            parms.forced = true;
+            if (!inc.Worker.CanFireNow(parms)) return false;
+            Find.Storyteller.incidentQueue.Add(inc, now + Rand.Range(ShipMin, ShipMax), parms, 60000);
+            shipAt = now;
+            return true;
         }
     }
 
