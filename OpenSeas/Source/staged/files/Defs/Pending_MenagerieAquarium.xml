@@ -15,4 +15,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1584: hidden from the turnkey beside the snorer on the upturned aquarium (PitAquarium.Snores) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HidInSnoring</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>hid in the snoring</label>
+        <description>The turnkey came along the glass in the dark, listening for breathing, and I kept still beside a sleeping fish that snored. It listened for a long time. Then it went past.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
