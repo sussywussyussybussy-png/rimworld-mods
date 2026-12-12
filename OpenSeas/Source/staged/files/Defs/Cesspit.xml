@@ -28730,6 +28730,10 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitKettleEggCases" />     <!-- round 1676: the vent stone is still warm (PitKettleEggWarmth.cs) -->
+    </comps>
   </ThingDef>
 
 
