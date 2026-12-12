@@ -298,6 +298,13 @@
 // keeps the drinks for the plate: bar snacks then go out alone, for a bar short of sake. And the drink with the
 // snack now asks who is drinking, as the plate's pour does (BarDrinks.WillDrink): a child, a teetotaller or one
 // whose creed forbids it is not handed sake with their crackers, but tea if there is a pot, or nothing.
+// A SECOND ROUND (round 1529; SecondRound, secondRounds, secondRoundSilver; JobDriver_DineAtBar.snackDrinkPaid,
+// snackDrinkWord, snackWaited, secondAsked, secondRound; in the diner's wait and in Finished). A seated diner who
+// had a drink with their snack, and has then waited half their patience again with still no plate, orders
+// another of the same (sake again, or another pot of tea) at the same price, once. It is paid there and then, a
+// note over them says so, and the plate's review is a quarter star better ("a little merrier for a second cup of
+// sake while they waited"). If that drink has run out in the meantime, or the snacks have gone dry, they go
+// without and say so. The bar's text counts second rounds and their silver beside the drinks sold with snacks.
 //
 // A WORD AT THE DOOR (wordFaction, wordFrom, wordDue, wordsKept; set in Finished at SEEING THEM OUT, WordAtDoor
 // in BarTick). A regular who has been seen to the door speaks of the bar where they go next. One time in six
@@ -3551,6 +3558,14 @@ namespace OpenSeas
         // BAR SNACKS: a waiting diner helps themselves. False if there are none in reach.
         public bool BarSnack(Pawn diner)
         {
+            int paid; string word;
+            return BarSnack(diner, out paid, out word);
+        }
+
+        // A SECOND ROUND (round 1529): the same, saying what was drunk with the snack and what it came to (0: none).
+        public bool BarSnack(Pawn diner, out int drinkPaid, out string drinkWord)
+        {
+            drinkPaid = 0; drinkWord = null;
             if (BanquetOn || !Spawned) return false;
             Thing snacks = InReach(SnackName);
             if (snacks == null) return false;
@@ -3558,7 +3573,6 @@ namespace OpenSeas
             Thing one = snacks.stackCount > 1 ? snacks.SplitOff(1) : snacks;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             Pay(SnackPrice);
-            int drinkPaid = 0; string drinkWord = null;
             try
             {
                 // SNACK AND A DRINK (DRY SNACKS ONLY, round 1528: not when the drinks are kept for the plate, and only
@@ -3580,6 +3594,30 @@ namespace OpenSeas
             }
             catch (Exception e) { drinkPaid = 0; Log.ErrorOnce("[Open Seas] snack and a drink: " + e, 81223729); }
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, drinkPaid > 0 ? "Bar snacks and " + drinkWord + " +" + (SnackPrice + drinkPaid) : "Bar snacks +" + SnackPrice, new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            if (drinkPaid <= 0) drinkWord = null;
+            return true;
+        }
+
+        // A SECOND ROUND (round 1529): another of what they drank with the snack, at the same price. False if there is
+        // none of it left in reach (or the snacks have since gone dry), with a note over the diner either way.
+        public int secondRounds, secondRoundSilver;
+        public bool SecondRound(Pawn diner, string word, int price)
+        {
+            if (!Spawned || BanquetOn || diner == null || !diner.Spawned || price <= 0 || word.NullOrEmpty()) return false;
+            bool tea = word == "tea";
+            Thing drink = snacksDry ? null : tea ? Tea() : Sake();
+            if (drink != null && !BarDrinks.WillDrink(diner, drink.def)) drink = null;
+            if (drink == null)
+            {
+                MoteMaker.ThrowText(diner.DrawPos, Map, tea ? "Would have had another pot of tea" : "Would have had another sake", new Color(0.75f, 0.75f, 0.7f), 3.5f);
+                return false;
+            }
+            UseNote(drink);
+            Thing poured = drink.stackCount > 1 ? drink.SplitOff(1) : drink;
+            if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
+            Pay(price);
+            secondRounds++; secondRoundSilver += price;
+            MoteMaker.ThrowText(diner.DrawPos, Map, (tea ? "Another pot of tea +" : "Another sake +") + price, new Color(0.95f, 0.9f, 0.7f), 3.5f);
             return true;
         }
 
@@ -5426,6 +5464,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
             Scribe_Values.Look(ref snacksDry, "snacksDry");     // DRY SNACKS ONLY (round 1528)
+            Scribe_Values.Look(ref secondRounds, "secondRounds");     // A SECOND ROUND (round 1529)
+            Scribe_Values.Look(ref secondRoundSilver, "secondRoundSilver");
             Scribe_References.Look(ref wordFaction, "wordFaction");
             Scribe_Values.Look(ref wordFrom, "wordFrom");
             Scribe_Values.Look(ref wordDue, "wordDue", -1);
@@ -13267,6 +13307,7 @@ namespace OpenSeas
             if (diner != null && specialFor.Remove(diner.thingIDNumber) && !feast) why += ", the special chalked on the menu stand";
             if (WornNow) { wornDay = -1; why += ", slowly, from a host worn out by yesterday's rushing"; }
             if (dining != null && dining.sawShow && !feast) why += ", having watched it made at the counter";
+            if (dining != null && dining.secondRound && !feast) { stars += 0.25f; why += dining.snackDrinkWord == "tea" ? ", the better for a second pot of tea while they waited" : ", a little merrier for a second cup of sake while they waited"; }      // A SECOND ROUND (round 1529)
             if (covering && host != null) why += ", served by " + host.LabelShort + (JourneymanOn ? "" : ", the apprentice,") + " standing in";
             if (!feast && JourneymanOn && SecondWanted) { stars += 0.25f; why += ", with two hosts behind the bar"; }
             if (diner != null && diner == lastCourier)
@@ -14436,7 +14477,7 @@ if (BarProgress.FishOfDay != null)
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
-            if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver)." + (snacksDry ? " None now: the snacks go out dry." : ""));
+            if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver)." + (secondRounds > 0 ? " Second rounds: " + secondRounds + " (" + secondRoundSilver + " silver)." : "") + (snacksDry ? " None now: the snacks go out dry." : ""));      // A SECOND ROUND (round 1529)
             else if (snacksDry && (BarProgress.SnackBowlNear(this) || InReach(SnackName) != null)) sb.AppendLine("Bar snacks go out dry: the drinks are kept for the plate.");      // DRY SNACKS ONLY (round 1528)
             if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
             if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
@@ -17627,6 +17668,11 @@ if (!DrawStars(bar, screen))
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
         public bool snacked;                // BAR SNACKS: they have had the snack while they waited
+        public int snackDrinkPaid;          // A SECOND ROUND (round 1529): what the drink with it came to (0: none),
+        public string snackDrinkWord;       // what it was ("sake" or "tea"),
+        int snackWaited;                    // how long they had waited when they took it,
+        bool secondAsked;                   // whether they have asked for another,
+        public bool secondRound;            // and had it
         public bool readScroll;             // READING THE SCROLL: they read it while they waited
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
         public bool menu;                   // THE TASTING MENU: they took it, and paid up front
@@ -17694,6 +17740,11 @@ if (!DrawStars(bar, screen))
             Scribe_Values.Look(ref tasted, "tasted");
             Scribe_Values.Look(ref readScroll, "readScroll");
             Scribe_Values.Look(ref snacked, "snacked");
+            Scribe_Values.Look(ref snackDrinkPaid, "snackDrinkPaid");      // A SECOND ROUND (round 1529)
+            Scribe_Values.Look(ref snackDrinkWord, "snackDrinkWord");
+            Scribe_Values.Look(ref snackWaited, "snackWaited");
+            Scribe_Values.Look(ref secondAsked, "secondAsked");
+            Scribe_Values.Look(ref secondRound, "secondRound");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref matcha, "matcha");
@@ -17767,8 +17818,23 @@ if (!DrawStars(bar, screen))
                 }
                 if (!snacked && waited % 60 == 30 && waited > bar.PatienceAt(pawn.Position) * 2 / 3)
                 {
-                    try { if (bar.BarSnack(pawn)) { snacked = true; courseAt.Add(Find.TickManager.TicksGame); waited -= bar.PatienceAt(pawn.Position) / 3; } }
+                    try
+                    {
+                        int paid; string word;
+                        if (bar.BarSnack(pawn, out paid, out word))
+                        {
+                            snacked = true; courseAt.Add(Find.TickManager.TicksGame); waited -= bar.PatienceAt(pawn.Position) / 3;
+                            snackDrinkPaid = paid; snackDrinkWord = word; snackWaited = waited;      // A SECOND ROUND (round 1529)
+                        }
+                    }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] bar snacks: " + e, 81223545); }
+                }
+                if (snacked && !secondAsked && snackDrinkPaid > 0 && waited % 60 == 45 && waited - snackWaited > bar.PatienceAt(pawn.Position) / 2)
+                {
+                    // A SECOND ROUND (round 1529): half their patience again since the snack, and still no plate
+                    secondAsked = true;
+                    try { secondRound = bar.SecondRound(pawn, snackDrinkWord, snackDrinkPaid); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a second round: " + e, 81237420); }
                 }
                 if (!tasted && waited % 60 == 0 && waited > bar.PatienceAt(pawn.Position) / 2)
                 {
