@@ -657,7 +657,7 @@ What it means for the build:
 - ~~The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.~~ Done in round 705.
 - ~~The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.~~ Done in round 706.
 - ~~A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").~~ Done in round 1338.
-- ~~Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.~~ Done in round 1507.
+- Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize. (Round 1507: the test-your-strength bell is built; the coconut shy is still open.)
 - ~~The barker shark comes for a diver who has won something, as if they owed it.~~ Done in round 1343.
 - ~~A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.~~ Done in round 1405.
 - ~~Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.~~ Done in round 1406 (the hoopla crab is a penguin now, so berries instead of claws).
