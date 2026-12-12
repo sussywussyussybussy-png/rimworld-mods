@@ -15,17 +15,6 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
-    <defName>OS_PitFeature_PillarBox</defName>
-    <label>pillar box</label>
-    <description>A red cast-iron pillar box on the drowned street outside the sea's post office, its slot black, its collection times still legible: the last collection was a long time ago, and the box is full to the slot. Some of the letters in it are very recent.</description>
-    <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/PillarBox</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.6,1.6)</drawSize>
-    </graphicData>
-  </ThingDef>
-
-  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_ParcelRack</defName>
     <label>rack of parcels</label>
     <description>Shelves of undelivered parcels in the sea's post office, brown paper and string, stamps from everywhere, addressed to people the sea took. Nobody is coming for them. Taken down and opened, they hold whatever people send to those they love: money, medicine, warm things, odd things.</description>

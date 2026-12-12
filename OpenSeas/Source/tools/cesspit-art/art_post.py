@@ -1,4 +1,4 @@
-# The sea's post office (round 17 of the perfect cesspit): the counter with its brass grille, a pillar box, a rack of
+# The sea's post office (round 17 of the perfect cesspit): the counter with its brass grille, a rack of
 # parcels, and the writing desk, its lamp lit at night when the letters are answered.
 #   python art_post.py "<...>/Textures/OpenSeas/Cesspit/Features"
 from furniture_base import *
@@ -56,5 +56,5 @@ def writing_desk(lit):
     c.l([(108, 40), (108, 18)], BRASSD, 3); c.p([(96, 18), (120, 18), (114, 6), (102, 6)], (60, 100, 70, 255) if not lit else (250, 220, 120, 255), w=2)   # the lamp
     c.save('WritingDeskLit' if lit else 'WritingDesk')
 
-counter(); pillar_box(); parcel_rack(); writing_desk(False); writing_desk(True)
+counter(); parcel_rack()   # (the pillar box is CesspitBarber's own, already drawn); writing_desk(False); writing_desk(True)
 print('ok')
