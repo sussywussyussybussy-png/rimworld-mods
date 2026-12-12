@@ -46,6 +46,11 @@
 //    for the dive: the packet they take from a bench is two packets. But where greenfly water fleas outnumber the
 //    ladybirds on the layer (Blighted), the benches are crawling with greenfly, and a packet taken is eaten through
 //    BlightOdds of the time: no packet, and a message.
+//  - SAVED SEED (round 1510). When the sixteenth packet comes up at home the whole tray is green: a letter, and
+//    "the whole tray came up" (OS_PitThought_WholeTrayUp, +3) for everyone at home. And once everything the colony has
+//    sown has come up, the tray goes on sowing only if the colony has heard the shed's advice on saving seed (SaveAdvice):
+//    then every SproutDays one of the packets already come up comes up again, with its harvest and its thought
+//    (Building_PitSeedTray.Again). Otherwise it sits there, and its inspect string hints why. ErrorOnce 81237330, 81237331.
 //  - THE GARDENER (round 809), the end of the greenhouse. When the colony has heard every piece of Advice, the next
 //    knock opens the shed door all the way (PitLog.gardenerMet, once ever): the gardener comes out, every colonist has
 //    "the gardener came out" (OS_PitThought_GardenerCameOut; +6 there, +3 elsewhere), the knocker is given the
@@ -123,7 +128,11 @@ namespace OpenSeas
             if (log == null) return s;
             string add = "Come up: " + log.seedsSprouted.Count + " of " + log.seedPackets.Count + " packets (" + PitGreenhouse.Seeds.Length + " to find)";
             string next = Next(log);
-            if (next != null) { int wait = Math.Max(0, lastSprout + SproutDays - GenDate.DaysPassed); add += "\nSown: " + next + (wait > 0 ? ", up in " + wait + " day" + (wait == 1 ? "" : "s") : ", up tomorrow morning"); }
+            int wait = Math.Max(0, lastSprout + SproutDays - GenDate.DaysPassed);
+            string when = wait > 0 ? ", up in " + wait + " day" + (wait == 1 ? "" : "s") : ", up tomorrow morning";
+            if (next != null) add += "\nSown: " + next + when;
+            else if (SavesSeed(log)) add += "\nSown: seed of its own, saved" + when;    // round 1510
+            else if (log.seedsSprouted.Count >= PitGreenhouse.Seeds.Length) add += "\nNothing sown: every packet has come up. Nobody here seems to know how to keep seed.";
             else add += "\nNothing sown: the colony needs more seed packets.";
             return s.NullOrEmpty() ? add : s + "\n" + add;
         }
@@ -141,7 +150,13 @@ namespace OpenSeas
                 PitLog log = PitLog.Get;
                 if (log == null) return;
                 string next = Next(log);
-                if (next == null) return;
+                if (next == null)
+                {
+                    if (!SavesSeed(log)) return;
+                    lastSprout = day;
+                    Again(log);
+                    return;
+                }
                 lastSprout = day;
                 log.seedsSprouted.Add(next);
                 int i = PitGreenhouse.IndexOf(next);
@@ -158,8 +173,53 @@ namespace OpenSeas
                     foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_SomethingCameUp");
                 MoteMaker.ThrowText(DrawPos, Map, "*" + next + "*", 4f);
                 Messages.Message("Something came up in the seed tray from the drowned greenhouse: the " + next + " " + what + ". And a little harvest besides.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                if (log.seedsSprouted.Count == PitGreenhouse.Seeds.Length) WholeTray(log);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the seed tray: " + e, 81224166); }
+        }
+
+        // ---------------------------------------------------------------- saved seed (round 1510)
+        // Once everything the colony has sown has come up, the tray goes on only if somebody has heard, through the
+        // gardener's shed door, how to keep seed: then every SproutDays one of the packets come up comes up again.
+        static bool SavesSeed(PitLog log)
+        {
+            return log != null && log.seedsSprouted.Count > 0 && log.shedAdvice.Contains(PitGreenhouse.SaveAdvice);
+        }
+
+        void Again(PitLog log)
+        {
+            try
+            {
+                string what = log.seedsSprouted[Rand.Range(0, log.seedsSprouted.Count)];
+                int i = PitGreenhouse.IndexOf(what);
+                string did = i >= 0 && i < PitGreenhouse.Sprouts.Length ? PitGreenhouse.Sprouts[i] : "came up";
+                ThingDef hd = DefDatabase<ThingDef>.GetNamedSilentFail("RawBerries");
+                if (hd != null)
+                {
+                    Thing h = ThingMaker.MakeThing(hd);
+                    h.stackCount = Harvest;
+                    GenPlace.TryPlaceThing(h, Position, Map, ThingPlaceMode.Near);
+                }
+                Room room = this.GetRoom();
+                if (room != null && !room.PsychologicallyOutdoors)
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_SomethingCameUp");
+                MoteMaker.ThrowText(DrawPos, Map, "*" + what + ", again*", 4f);
+                Messages.Message("Something came up in the seed tray again, from seed the colony saved itself, dried in paper and kept in the dark, as the voice in the shed said: the " + what + " " + did + ", the same as the first time. And a little harvest besides.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] saved seed in the seed tray: " + e, 81237330); }
+        }
+
+        // the sixteenth packet up: the whole tray is green (round 1510)
+        void WholeTray(PitLog log)
+        {
+            try
+            {
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_WholeTrayUp");
+                MoteMaker.ThrowText(DrawPos, Map, "*the whole tray*", 5f);
+                string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+                Find.LetterStack.ReceiveLetter("The whole tray", "The last of the sixteen packets out of the drowned greenhouse came up this morning, and the seed tray is full: every one of them up and green together, the sweet pea on the window frame, the runner bean down to the floor, the sunflower turned to face the door, the mint getting into everything.\n\nSomebody wrote those packets a hundred years ago, and sealed them, and meant to sow them in the spring. " + col + " has done it for them, every one.\n\n" + (SavesSeed(log) ? "There is nothing new left to sow. But the colony knows how to keep seed now, dried in paper, in the dark, and the tray will go on." : "There is nothing left to sow now. Unless somebody knows how to keep seed."), LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whole seed tray: " + e, 81237331); }
         }
     }
 
@@ -177,7 +237,7 @@ namespace OpenSeas
         public const int Sunflowers = 6;
         public const float SunflowerReach = 4f;
         public const string SeedsDef = "OS_PitSunflowerSeeds";
-        public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14;
+        public const int SeedLooks = 2, SeedCount = 10, LookingAdvice = 14, SaveAdvice = 13;
         public const float CrabPacketOdds = 0.5f;
         public const string CanDef = "OS_PitWateringCan";
         public const string LadybirdDef = "Fish_Pit_LadybirdSnail", GreenflyDef = "Fish_Pit_GreenflyJelly";

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Saved seed (round 1510): the sixteenth packet up in the seed tray at home (PitGreenhouse.cs, Building_PitSeedTray.WholeTray). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WholeTrayUp</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the whole tray came up</label>
+        <description>Every packet out of the drowned greenhouse has come up in the seed tray now, all sixteen, green together. Somebody meant to sow those a hundred years ago. It feels like finishing a letter for someone.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
