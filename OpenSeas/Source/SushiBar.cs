@@ -1221,6 +1221,12 @@
 // more diner seated at once the next day, on top of the three who always are. The inspect pane counts the
 // notes on the day, and they are cleared when the day after is over.
 //
+// THE SHUTTERS (round 1567; BarMap.DrawClosed, ShutterMat; Shutters.png, ShuttersLong.png, ShuttersPit.png). A bar
+// that is switched off, or on its day off, is drawn with wooden shutters over its counter, the whole width between
+// its two lanterns, battened and padlocked, with a paper slip pinned on, in place of the small closed board. They
+// turn with the bar, and the long bar and the pit's bar have their own (the pit's are bleached driftwood). Outside
+// its hours on an ordinary day a bar still shows only the closed board, and nothing is drawn while anyone is seated.
+//
 // THE APPRENTICE SWEEPS (in CloseUp, Scrubber and ClosedUp; sweeps). A bar with an apprentice leaves the
 // nightly closing up to them: the apprentice is asked first and the host goes to bed. Each night they do it
 // they learn a little Cooking and Social from the quiet of it, and the bar counts the nights (the inspect
@@ -17008,18 +17014,41 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 closedTried = true;
                 if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/ClosedSign", false) != null) closedMat = MaterialPool.MatFrom("OpenSeas/Cooking/ClosedSign", ShaderDatabase.Transparent);
             }
-            if (closedMat == null) return;
             CellRect view = Find.CameraDriver.CurrentViewRect;
             float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.011f;
             for (int b = 0; b < bars.Count; b++)
             {
                 Building_SushiBar bar = bars[b];
-                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.Position.Fogged(map)) continue;
+                if (bar == null || !bar.Spawned || bar.Position.Fogged(map)) continue;
                 if (bar.open && bar.Hours) continue;
                 if (bar.AnySeated) continue;
                 Vector3 at = bar.DrawPos;
+                if (!bar.open || (bar.DayOffToday && !bar.Hours))        // THE SHUTTERS: switched off, or its day off
+                {
+                    Material sm = ShutterMat(bar.def);
+                    if (sm != null)
+                    {
+                        if (!bar.OccupiedRect().ExpandedBy(1).Overlaps(view)) continue;
+                        Vector2 size = bar.def.graphicData != null ? bar.def.graphicData.drawSize : new Vector2(bar.def.size.x, bar.def.size.z);
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y - 0.002f, at.z), bar.Rotation.AsQuat, new Vector3(size.x, 1f, size.y)), sm, 0);
+                        continue;
+                    }
+                }
+                if (closedMat == null || !view.Contains(bar.Position)) continue;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.05f), Quaternion.identity, new Vector3(0.6f, 1f, 0.6f)), closedMat, 0);
             }
+        }
+
+        // THE SHUTTERS: the bar's own, by its look (the long bar's and the pit's have their own); null if missing
+        static Dictionary<string, Material> shutterMats = new Dictionary<string, Material>();
+        static Material ShutterMat(ThingDef def)
+        {
+            string tex = def.defName == "OS_PitSushiBar" ? "ShuttersPit" : def.graphicData != null && def.graphicData.drawSize.x > 4.5f ? "ShuttersLong" : "Shutters";
+            Material m;
+            if (shutterMats.TryGetValue(tex, out m)) return m;
+            m = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/" + tex, false) != null ? MaterialPool.MatFrom("OpenSeas/Cooking/" + tex, ShaderDatabase.Transparent) : null;
+            shutterMats[tex] = m;
+            return m;
         }
 
         // BACK IN FIVE MINUTES: the chalk slate on the counter while the host is away rushing an order
