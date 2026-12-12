@@ -1,9 +1,13 @@
-# Build the offline layout harness and draw layouts.
-#   python run.py KEY [KEY...] [--seed N] [--size N]      -> sim/out/<KEY>.png, summary printed
+# The offline cesspit layout harness: compiles the real PitLayouts.cs and PitPlaces*.cs against stubs of Verse and
+# RimWorld (Stubs.cs), runs one layout on an empty map of a given size and seed, and draws it.
+#   python run.py KEY [KEY...] [--seed N] [--size N]      -> out/<KEY>.png, a summary line printed per key
+# KEY is the place's key as in PitBiomes.cs (Hotel, Fair, Dairy ...). Needs a C# compiler: on Windows the .NET
+# Framework csc; elsewhere mono's mcs and mono (set SIM_CSC to override), plus System.Drawing (libgdiplus on Linux).
+# See README.md.
 import sys, os, re, subprocess, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = r'D:/SteamLibrary/steamapps/common/RimWorld/Mods/OpenSeas/Source'
-DEFS = [r'D:/SteamLibrary/steamapps/common/RimWorld/Mods/OpenSeas/Defs', SRC + '/staged/files/Defs']
+SRC = os.environ.get('SIM_SRC') or os.path.normpath(os.path.join(HERE, '..', '..'))          # OpenSeas/Source
+DEFS = [os.path.normpath(os.path.join(SRC, '..', 'Defs')), SRC + '/staged/files/Defs']
 # --mine FILE[,FILE]: compile only PitLayouts.cs, PitPlaces.cs, PitPlaces2.cs and these (paths absolute or under Source), so
 # another agent's half-written PitPlaces file can't break this build. Without it: every PitPlaces*.cs in Source.
 _a = sys.argv[1:]
@@ -12,8 +16,10 @@ if '--mine' in _a: MINE = _a[_a.index('--mine') + 1].split(',')
 if MINE is None: LAYOUT_FILES = ['PitLayouts.cs', 'PitPlaces.cs'] + [os.path.basename(f) for f in glob.glob(SRC + '/PitPlaces*.cs') if os.path.basename(f) != 'PitPlaces.cs']
 else: LAYOUT_FILES = ['PitLayouts.cs', 'PitPlaces.cs', 'PitPlaces2.cs'] + [m for m in MINE if os.path.basename(m) not in ('PitPlaces.cs', 'PitPlaces2.cs')]
 def _src(f): return f if os.path.isabs(f) else SRC + '/' + f
-CSC = r'C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-EXTRA = {'Building_PitCinemaScreen': ['public int film = -1;', 'public void Show(int f) { film = f; }'], 'PitCinema': ['public static readonly string[] Films = new string[] { "a", "b", "c", "d", "e", "f" };']}
+_WINCSC = r'C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+CSC = os.environ.get('SIM_CSC') or (_WINCSC if os.path.exists(_WINCSC) else 'mcs')
+RUN = [] if os.name == 'nt' else ['mono']
+EXTRA = {'PitLoot': ['public static bool Items(PitPlan p, string w, int a, int b, Verse.IntVec3 c) { return false; }', 'public static bool Wreck(PitPlan p, Verse.IntVec3 c, Verse.Rot4 r) { return false; }'], 'Building_PitCinemaScreen': ['public int film = -1;', 'public void Show(int f) { film = f; }'], 'PitCinema': ['public static readonly string[] Films = new string[] { "a", "b", "c", "d", "e", "f" };']}
 
 def consts():
     code = ''.join(open(_src(f), encoding='utf-8').read() for f in LAYOUT_FILES)
@@ -43,7 +49,7 @@ def build():
     consts()
     srcs = [os.path.join(HERE, f) for f in ('Stubs.cs', 'Main.cs', 'Consts.cs')] + [os.path.normpath(_src(f)) for f in LAYOUT_FILES]
     r = subprocess.run([CSC, '-nologo', '-nowarn:0162,0168,0219,0414,0649,0169', '-r:System.Drawing.dll', '-r:System.Core.dll', '-out:' + os.path.join(HERE, 'sim.exe')] + srcs, capture_output=True, text=True)
-    errs = [l for l in r.stdout.splitlines() if 'error' in l]
+    errs = [l for l in (r.stdout + r.stderr).splitlines() if 'error' in l]
     if errs: print('\n'.join(errs[:40])); sys.exit(1)
 
 args = sys.argv[1:]; seed = '1'; size = '250'
@@ -55,5 +61,5 @@ if '--size' in args: i = args.index('--size'); size = args[i + 1]; del args[i:i 
 build()
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
 for k in args:
-    r = subprocess.run([os.path.join(HERE, 'sim.exe'), k, seed, size, os.path.join(HERE, 'out', k + '.png')] + DEFS, capture_output=True, text=True, env=env)
+    r = subprocess.run(RUN + [os.path.join(HERE, 'sim.exe'), k, seed, size, os.path.join(HERE, 'out', k + '.png')] + DEFS, capture_output=True, text=True, env=env)
     print(r.stdout.strip()); print('\n'.join(r.stderr.strip().splitlines()[:6]))
