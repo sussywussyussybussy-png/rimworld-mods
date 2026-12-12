@@ -191,6 +191,34 @@ namespace OpenSeas
                 IntVec3 c = (j1 - dir * 0.5f + side * sg * 1f).ToIntVec3();
                 if (Free(p, c) && G_Joined(p, c, 60)) Put(p, crocks, c.x, c.z);
             }
+            // (round 219) the cold seeps out on the shore, which was bare: where gas comes up through the silt it freezes into
+            // a low mound of burning ice with mats of slime on it, and the seep mussels pack round it in clumps on ground
+            // gone dark with them, white mats round its edge. Away from the lake's edge, the jetty and the hole; no brine is laid.
+            ThingDef mound = F("HydrateMound"), mussels = F("MusselClump");
+            var seeps = new List<IntVec3>();
+            int wantSeeps = Rand.RangeInclusive(6, 9);
+            for (int t = 0; t < 400 && mound != null && seeps.Count < wantSeeps; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(14, p.W - 14), 0, Rand.Range(14, p.H - 14));
+                Vector3 v = p.V(c), off = v - p.MidV;
+                if ((v - lake).magnitude < R * 1.25f + 10f || c.InHorDistOf(p.mid, p.keep + 14f)) continue;
+                if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 8f) continue;                       // off the jetty's line
+                bool near = false;
+                foreach (IntVec3 o in seeps) if (o.InHorDistOf(c, 22f)) near = true;
+                if (near || !G_Room(p, mound, c, 2) || !G_Joined(p, c, 60)) continue;
+                float rs = Rand.Range(3f, 4.2f);
+                p.Disc(v, rs + 1.4f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q) && q.GetTerrain(p.map) != brine && Chance(0.85f)) p.Floor(q, p.hi); });   // white mats round the edge
+                p.Disc(v, rs, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q) && q.GetTerrain(p.map) != brine) p.Floor(q, p.lo); });
+                Put(p, mound, c.x, c.z);
+                seeps.Add(c);
+                int clumps = Rand.RangeInclusive(3, 5);
+                for (int u = 0; u < 30 && clumps > 0 && mussels != null; u++)
+                {
+                    IntVec3 m = (v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2.2f, 3.8f)).ToIntVec3();
+                    if (!G_Room(p, mussels, m, 1) || !G_Joined(p, m, 60)) continue;
+                    Put(p, mussels, m.x, m.z); clumps--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden

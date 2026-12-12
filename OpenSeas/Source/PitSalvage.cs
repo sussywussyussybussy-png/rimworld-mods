@@ -354,6 +354,8 @@ namespace OpenSeas
             { "SaltRakings",    new[] { Y("OS_SeaSalt", 15, 25) } },                          // round 182: the brine lake
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
+            { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
+            { "MusselClump",    new[] { Y("OS_SeaPearl", 0, 1) } },
             { "VotiveOffering", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },              // round 183: the sponge cathedral
             { "VotiveOfferingLit", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },   // round 206: its night twin
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },

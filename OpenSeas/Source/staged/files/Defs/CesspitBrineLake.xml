@@ -47,4 +47,29 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 219: the cold seeps out on the shore. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HydrateMound</defName>
+    <label>mound of burning ice</label>
+    <description>A low white mound on the shore of the brine lake where gas seeps up through the silt and freezes as it comes, into ice that is not quite ice: put a flame to a piece and it burns. Mats of orange and white slime lie over it, and here and there a hole where the gas still gets out goes on breathing bubbles up into the dark. Taken apart: the burning ice, which keeps its fire in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HydrateMound</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MusselClump</defName>
+    <label>clump of seep mussels</label>
+    <description>A clump of long blue-black mussels packed on end in the dark silt round a seep, tied to each other with their threads, living off what comes up out of the ground and nothing else. Their shells have a purple sheen. A few are gaping. Open enough of them and one will have a pearl. Taken apart: once in a while, a pearl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MusselClump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+  </ThingDef>
 </Defs>
