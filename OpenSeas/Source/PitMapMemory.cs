@@ -368,6 +368,7 @@ namespace OpenSeas
         public bool halfDay;                                                    // round 1057: the smith's half-day closing has been, this dive
         public Dictionary<int, int> shoeAt = new Dictionary<int, int>();        // round 1056: farrier rattlesnake -> tick it last shod a diver
         public bool shoeShown;                                                  // round 1056: the first shoeing of a dive has had its message
+        public bool nailsShown;                                                 // round 1518: the first shoe pulled by a tongs dobsonfly this dive has had its message
         public List<int> quenchedBy = new List<int>();                          // round 1055: divers quenched by a quench desman, this dive
         public Dictionary<int, int> tongsAt = new Dictionary<int, int>();       // round 1054: farrier rattlesnake -> tick a tongs dobsonfly last took hold of it
         public bool tongsShown;                                                 // round 1054: the first hold of a dive has had its message
@@ -1273,6 +1274,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref shoeAt, "osShoeAt", LookMode.Value, LookMode.Value);
             if (shoeAt == null) shoeAt = new Dictionary<int, int>();
             Scribe_Values.Look(ref shoeShown, "osShoeShown", false);
+            Scribe_Values.Look(ref nailsShown, "osNailsShown", false);
             Scribe_Collections.Look(ref quenchedBy, "osQuenchedBy", LookMode.Value);
             if (quenchedBy == null) quenchedBy = new List<int>();
             Scribe_Collections.Look(ref tongsAt, "osTongsAt", LookMode.Value, LookMode.Value);
