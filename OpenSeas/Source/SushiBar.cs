@@ -258,6 +258,14 @@
 // one who has had three or more courses thinks half a star the better of it ("the courses paced by the
 // clock"). Banquets are not counted. The inspect pane counts both.
 //
+// THE CLOCK STRIKES (round 1580; ClockStrikes from BarTick; clockShut, clockLeft; KnewTheHour, from the driver's
+// patience; OS_Bar_ClockHour, OS_Bar_ClockClosing). A bar clock within six cells chimes the hour softly while the
+// bar is open (one stroke, and one at the opening), and when the bar's hours end, closing or the end of the late
+// shift, it strikes twice. The diners still seated then know the hour: one whose patience runs out before the
+// plate comes gets up and goes quietly ("knew the hour"), with no one-star review, no scrawl in the guest book
+// and no walkout counted. The host still serves them if they can. Not at a banquet or a wedding. The inspect
+// pane counts those who went so.
+//
 // SLOW FOOD (round 1542; in Finished, under COURSE PACING). Not everybody minds being rushed. A diner with a
 // steady temper (the Nerves trait above nothing: steadfast or iron-willed) or a regular, who knows the house,
 // takes courses close on one another in their stride: no half star off, and the review says they did not
@@ -1758,6 +1766,10 @@
 // today or yesterday keeps the vermin down as long as it is alive and on the map: food lying in the bar's
 // stock ring spoils a tenth slower, and the health inspector overlooks one piece of filth. No trimmings,
 // no bowl or no cat, and the mice come back. The inspect pane says which.
+// LEFTOVERS FOR THE CAT (round 1579; CatLeftover, in FeedBowl; catLeftovers). On a day the family meal was held,
+// a staff meal left over in the stock ring that would spoil before the next morning's family meal goes in the
+// cat's bowl in place of the trimming: the cat eats it, it counts as the day's bowl (mousing and kittens alike),
+// and the trimming is saved. A meal somebody has reserved or the colony has forbidden is left alone.
 //
 // REAL COINS IN THE JAR (realJar on the menu; TakeFromTill; in JarShare). The staff tips jar is on paper
 // unless "Pay the tips jar in real silver" is ticked. Then, when the jar is shared out at closing, the
@@ -3705,6 +3717,12 @@ namespace OpenSeas
         // COURSE PACING
         public const int PaceTicks = 1500;
         public int pacedPlates, rushedPlates;
+        // THE CLOCK STRIKES (round 1580): the hour last struck and whether the bar was in its hours then (not saved);
+        // whether the closing has been struck since the bar was last in its hours, and how many went quietly at it.
+        int clockHour = -1;
+        bool clockWasHours;
+        public bool clockShut;
+        public int clockLeft;
         // THE TASTING MENU
         public const int TastingMenuPrice = 60;
         public bool tastingMenu;
@@ -3745,6 +3763,7 @@ namespace OpenSeas
         public int coinSeason = -1;                         // the season (days passed / 15) the coin last brought luck
         public int bowlFeeds, kittens;                      // KITTEN FOR A REGULAR: bowls filled since the last kitten; kittens waiting (two at most)
         public int bowlDay = -1;                            // THE MOUSER: the day (days passed) the cat's bowl was last filled
+        public int catLeftovers;                            // LEFTOVERS FOR THE CAT (round 1579): staff meals that went in the bowl
         public bool MouserOn { get { return Spawned && cat != null && !cat.Dead && cat.Spawned && cat.Map == Map && bowlDay >= 0 && GenDate.DaysPassed - bowlDay <= 1 && BarProgress.CatBowlNear(this); } }
         public bool realJar;                                // REAL COINS IN THE JAR: the tips jar is paid in silver from the takings
         public bool hostPlate;                              // THE HOST'S PLATE: the host eats a plate from the stock before service
@@ -3802,13 +3821,23 @@ namespace OpenSeas
             if (!Spawned || cat == null || cat.Dead || !BarProgress.CatBowlNear(this)) return;
             int today = GenDate.DaysPassed;
             if (bowlDay == today || !open || !Hours || !HostAvailable) return;
-            Thing scraps = InReach(Cooking.ScrapsName);
+            Thing leftover = null;
+            try { leftover = CatLeftover(); }      // LEFTOVERS FOR THE CAT (round 1579)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] leftovers for the cat: " + e, 81237670); }
+            Thing scraps = leftover != null ? leftover : InReach(Cooking.ScrapsName);
             if (scraps == null) return;
             UseNote(scraps);
+            float nutrition = leftover != null ? leftover.GetStatValue(StatDefOf.Nutrition) : 0f;
             Thing one = scraps.stackCount > 1 ? scraps.SplitOff(1) : scraps;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             bowlDay = today;
-            MoteMaker.ThrowText(DrawPos, Map, cat.LabelShort + "'s bowl is filled", new Color(1f, 0.9f, 0.75f), 3.5f);
+            if (leftover != null)
+            {
+                catLeftovers++;
+                if (cat.needs != null && cat.needs.food != null) cat.needs.food.CurLevel += nutrition;
+                MoteMaker.ThrowText(DrawPos, Map, cat.LabelShort + " has the family meal's leftovers", new Color(1f, 0.9f, 0.75f), 3.5f);
+            }
+            else MoteMaker.ThrowText(DrawPos, Map, cat.LabelShort + "'s bowl is filled", new Color(1f, 0.9f, 0.75f), 3.5f);
             if (kittens < 2 && ++bowlFeeds >= 20)
             {
                 bowlFeeds = 0; kittens++;
@@ -3816,6 +3845,22 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] kittens on the map: " + e, 81223825); }
                 Messages.Message(cat.LabelShort + ", the cat of " + Label + ", has a kitten in a box behind the bar. A regular with a gold card who eats well here will ask for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // LEFTOVERS FOR THE CAT (round 1579): on a day the family meal was held, the staff meal in the ring soonest to
+        // spoil, if it will not keep until tomorrow's family meal and nobody has a claim on it; null otherwise.
+        Thing CatLeftover()
+        {
+            if (!familyMeal || familyDay != GenLocalDate.DayOfYear(Map)) return null;
+            List<Thing> left = InReachAll("OS_StaffMeal");
+            OldestFirst(left);
+            for (int i = 0; i < left.Count; i++)
+            {
+                Thing t = left[i];
+                if (t == null || t.Destroyed || t.IsForbidden(Faction.OfPlayer) || Map.reservationManager.IsReservedByAnyoneOf(t, Faction.OfPlayer)) continue;
+                return SpoilsIn(t) < GenDate.TicksPerDay ? t : null;
+            }
+            return null;
         }
 
         // THE MOUSER: every 250 ticks, a tenth of the spoiling of food in the stock ring is undone.
@@ -5602,6 +5647,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref menusSold, "menusSold");
             Scribe_Values.Look(ref pacedPlates, "pacedPlates");
             Scribe_Values.Look(ref rushedPlates, "rushedPlates");
+            Scribe_Values.Look(ref clockShut, "clockShut");      // THE CLOCK STRIKES (round 1580)
+            Scribe_Values.Look(ref clockLeft, "clockLeft");
             Scribe_Values.Look(ref bowlOffers, "bowlOffers");
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
@@ -5652,6 +5699,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref setAskDay, "setAskDay", -1);
             Scribe_Values.Look(ref realJar, "realJar");
             Scribe_Values.Look(ref bowlDay, "bowlDay", -1);
+            Scribe_Values.Look(ref catLeftovers, "catLeftovers");      // LEFTOVERS FOR THE CAT (round 1579)
             Scribe_Values.Look(ref bowlFeeds, "bowlFeeds");
             Scribe_Values.Look(ref coinMade, "coinMade");
             Scribe_Values.Look(ref coinSeason, "coinSeason", -1);
@@ -9252,6 +9300,8 @@ namespace OpenSeas
             Requests(now);
             Murmur();
             LastOrders();
+            try { ClockStrikes(); }        // THE CLOCK STRIKES (round 1580)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the clock strikes: " + e, 81237671); }
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
@@ -11131,6 +11181,39 @@ namespace OpenSeas
             Sound("OS_Bar_Bell");
             if (AnySeated || BarMap.Of(Map).GuestCount() > 0)
                 Messages.Message("Last orders at " + Label + ": it shuts at " + closeHour + "h. Anyone seated now and served in time will tip a quarter more.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---- THE CLOCK STRIKES (round 1580): once a BarTick. The hour while the bar is in its hours, and twice when
+        // they end.
+        void ClockStrikes()
+        {
+            if (!Spawned) return;
+            bool hours = open && Hours;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (hours) clockShut = false;
+            if (clockHour < 0) { clockHour = h; clockWasHours = hours; return; }       // just loaded: nothing to strike
+            if (h == clockHour && hours == clockWasHours) return;
+            bool was = clockWasHours;
+            clockHour = h; clockWasHours = hours;
+            if (!BarProgress.BarClockNear(this)) return;
+            if (hours) { Sound("OS_Bar_ClockHour"); return; }
+            if (!was || !open) return;          // only the end of the bar's hours, not a bar switched off
+            Sound("OS_Bar_ClockClosing");
+            if (BanquetOn || WeddingNow) return;
+            clockShut = true;
+            if (AnySeated) MoteMaker.ThrowText(DrawPos, Map, "The clock strikes closing", new Color(0.9f, 0.85f, 0.7f), 4f);
+        }
+
+        // THE CLOCK STRIKES (round 1580): a seated diner whose patience has run out after the clock struck closing
+        // goes quietly. True if they did (the driver then ends without a walkout).
+        public bool KnewTheHour(Pawn diner)
+        {
+            if (!clockShut || !open || Hours || BanquetOn || WeddingNow || diner == null || !Spawned) return false;
+            try { TidyPointBill(diner); }              // TIDY THE POINTED FISH
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying a pointed-at fish's order at the closing: " + e, 81237672); }
+            clockLeft++;
+            MoteMaker.ThrowText(diner.DrawPos, Map, "Knew the hour", new Color(0.85f, 0.85f, 0.75f), 3.5f);
+            return true;
         }
 
         // ---- the room's murmur
@@ -14681,6 +14764,7 @@ if (BarProgress.FishOfDay != null)
             if (firstIn != null && firstInDay == GenDate.DaysPassed) sb.AppendLine("First through the door today: " + firstIn.LabelShort + (firstInUsed ? " (found everything fresh)." : " (half a star when they finish)."));      // FIRST THROUGH THE DOOR
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
+            if (clockLeft > 0) sb.AppendLine("Diners who heard the clock strike closing and went without complaint: " + clockLeft);      // THE CLOCK STRIKES (round 1580)
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
             if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver)." + (secondRounds > 0 ? " Second rounds: " + secondRounds + " (" + secondRoundSilver + " silver)." : "") + (snacksDry ? " None now: the snacks go out dry." : ""));      // A SECOND ROUND (round 1529)
             else if (snacksDry && (BarProgress.SnackBowlNear(this) || InReach(SnackName) != null)) sb.AppendLine("Bar snacks go out dry: the drinks are kept for the plate.");      // DRY SNACKS ONLY (round 1528)
@@ -14776,7 +14860,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
-            if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." + (catLeftovers > 0 ? " Staff meals that would have spoilt, eaten by the cat: " + catLeftovers + "." : "") : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
             if (StoryOn) sb.AppendLine("The one that got away: " + (storyUntil - GenDate.DaysPassed) + " more days of the story of the " + storyFish + ", and a tenth more in tips while the host tells it.");      // THE ONE THAT GOT AWAY
             if (BackInFive) sb.AppendLine("Back in five minutes: " + host.LabelShort + " is away cooking the rushed order, and the diners count their wait at half.");      // BACK IN FIVE MINUTES
             if (WornNow) sb.AppendLine(wornWho.LabelShort + " is worn out by yesterday's rushing: the first plate will be slow.");
@@ -18024,6 +18108,7 @@ if (!DrawStars(bar, screen))
                 }        // THE KNIFE ON THE TICKET: half speed while a cook is at it; BACK IN FIVE MINUTES: half again
                 if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {
+                    if (bar.KnewTheHour(pawn)) { EndJobWith(JobCondition.Incompletable); return; }      // THE CLOCK STRIKES (round 1580)
                     bar.Walkout(pawn, false);
                     EndJobWith(JobCondition.Incompletable);
                     return;
