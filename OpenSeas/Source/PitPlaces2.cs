@@ -293,6 +293,20 @@ namespace OpenSeas
             Along(p, F("Wardrobe"), linen, 2, 0.8f);
             Put(p, horse, linen.CenterCell.x - 3, linen.CenterCell.z); Put(p, horse, linen.CenterCell.x + 3, linen.CenterCell.z);
             for (int x = s1 + 4; x <= s2 - 4; x += 4) Most(p, F("Bench"), x, south.maxZ - 2, 0.5f);
+            // (round 41 of the perfect cesspit: the rooms round the night nursery were nearly bare)
+            // the day nursery: rocking horses on the rug, the nursery books, a nurse's chair by the window
+            Put(p, F("RockingHorse"), day.CenterCell.x - 14, day.CenterCell.z - 4); Put(p, F("RockingHorse"), day.CenterCell.x + 14, day.CenterCell.z - 4);
+            for (int x = day.minX + 6; x <= day.minX + 14; x += 2) Most(p, F("Bookshelf"), x, day.maxZ - 1, 0.9f);
+            Put(p, chair, day.maxX - 4, day.maxZ - 3);
+            for (int x = day.minX + 10; x <= day.maxX - 10; x += 8) Most(p, chest, x, day.minZ + 3, 0.6f);
+            // the nursery kitchen: the range, the table where the bottles were made up, the pantry
+            Put(p, F("KitchenRange"), kit.minX + 3, kit.maxZ - 1);
+            Put(p, F("KitchenTable"), kit.CenterCell.x, kit.CenterCell.z + 5); Put(p, F("BentwoodChair"), kit.CenterCell.x - 1, kit.CenterCell.z + 5); Put(p, F("BentwoodChair"), kit.CenterCell.x + 1, kit.CenterCell.z + 5);
+            for (int z = kit.minZ + 2; z <= kit.maxZ - 3; z += 2) Most(p, F("PantryShelf"), kit.maxX - 1, z, 0.85f);
+            // the linen room: the washing lines for the napkins; the hall: the umbrella stand and the palms by the door
+            for (int x = linen.minX + 4; x <= linen.maxX - 4; x += 5) Most(p, F("WashingLine"), x, linen.minZ + 4, 0.85f);
+            Put(p, F("UmbrellaStand"), cx + 3, south.minZ + 2); Put(p, F("PottedPalm"), cx - 4, south.minZ + 2); Put(p, F("PottedPalm"), cx + 5, south.minZ + 2);
+            Put(p, F("Gasolier"), cx, south.CenterCell.z);
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
