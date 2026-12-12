@@ -159,6 +159,7 @@ namespace OpenSeas
         public List<int> turnstiled = new List<int>();
         public List<int> chairSat = new List<int>();
         public List<int> poolFeet = new List<int>();
+        public List<int> hutChanged = new List<int>();                        // round 1474: changed in a striped hut
         public bool wavesOn;
         public Dictionary<int, int> sealNear = new Dictionary<int, int>();     // round 752: diver -> looks beside the grotto reindeer
         public List<int> presented = new List<int>();
@@ -870,6 +871,8 @@ namespace OpenSeas
             if (chairSat == null) chairSat = new List<int>();
             Scribe_Collections.Look(ref poolFeet, "osPoolFeet", LookMode.Value);
             if (poolFeet == null) poolFeet = new List<int>();
+            Scribe_Collections.Look(ref hutChanged, "osHutChanged", LookMode.Value);
+            if (hutChanged == null) hutChanged = new List<int>();
             Scribe_Values.Look(ref wavesOn, "osWavesOn", false);
             Scribe_Values.Look(ref storeFloor, "osStoreFloor", 0);
             Scribe_Values.Look(ref roofTea, "osRoofTea", false);
