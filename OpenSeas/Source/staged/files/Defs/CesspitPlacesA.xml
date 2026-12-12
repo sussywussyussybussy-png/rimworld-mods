@@ -120,7 +120,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_HatStand</defName>
     <label>hat stand</label>
-    <description>A bentwood hat stand in the millinery department, hung with a bowler, a boater and a cloche, as if three customers had taken them off to try something on and not come back for them.</description>
+    <description>A bentwood hat stand hung with a bowler, a boater and a cloche, as if three people had taken them off for a moment and not come back for them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/HatStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>

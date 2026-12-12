@@ -35964,7 +35964,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Dray</defName>
     <label>dray</label>
-    <description>A brewer's dray in the yard, loaded with barrels, its shafts down on the flags. There is no horse.</description>
+    <description>A dray in the yard, loaded with barrels for delivery, its shafts down on the flags. There is no horse.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Dray</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -36076,7 +36076,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_SortingTable</defName>
     <label>sorting table</label>
-    <description>A long table in the sorting office, heaped with letters half sorted into the frame of little slots along its back. They were going somewhere.</description>
+    <description>A long table heaped with letters half sorted into the frame of little slots along its back. They were going somewhere.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/SortingTable</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -36144,7 +36144,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Armchair</defName>
     <label>armchair</label>
-    <description>A red velvet wing chair in the hotel, the seat sunk in the shape of whoever sat in it last.</description>
+    <description>A red velvet wing chair, the seat sunk in the shape of whoever sat in it last.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Armchair</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -36311,7 +36311,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Turnstile</defName>
     <label>turnstile</label>
-    <description>An iron turnstile at the lido's gate with its little till box beside it. It still turns, with a click, for anybody who pushes it, and nobody has paid.</description>
+    <description>An iron turnstile at the gate with its little till box beside it. It still turns, with a click, for anybody who pushes it, and nobody has paid.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Turnstile</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -36322,7 +36322,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_CafeTable</defName>
     <label>café table</label>
-    <description>A café table under a striped parasol, two chairs pulled up to it, a cup and saucer still on it, at the café on the lido's terrace.</description>
+    <description>A café table under a striped parasol, two chairs pulled up to it, a cup and saucer still on it, the tea in the cup still warm.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CafeTable</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -36707,7 +36707,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_ReadingDesk</defName>
     <label>reading desk</label>
-    <description>A desk in the round reading room, its leather top gone soft, a green-shaded lamp still lit and a book left open at a page nobody can read. The chair has been pushed back as if the reader had only gone to fetch another.</description>
+    <description>A reading desk, its leather top gone soft, a green-shaded lamp still lit and a book left open at a page nobody can read. The chair has been pushed back as if the reader had only gone to fetch another.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/ReadingDesk</texPath>
       <graphicClass>Graphic_Single</graphicClass>

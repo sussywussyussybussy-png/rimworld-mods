@@ -25,7 +25,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_KitchenRange</defName>
     <label>kitchen range</label>
-    <description>The black-leaded range in the back kitchen of a terraced house, the oven door, the kettle on the hob, the brass knobs polished every Friday, a rag rug in front of it. The oven is warm. Something is in it.</description>
+    <description>A black-leaded kitchen range, the oven door, the kettle on the hob, the brass knobs polished every Friday, a rag rug in front of it. The oven is warm. Something is in it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/KitchenRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -36,7 +36,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_KitchenTable</defName>
     <label>kitchen table</label>
-    <description>A kitchen table in red check oilcloth, a brown teapot in a knitted cosy, a loaf on its board and a jam jar of flowers from the yard. Somebody laid it for tea. Everybody in the street was having their tea.</description>
+    <description>A kitchen table in red check oilcloth, a brown teapot in a knitted cosy, a loaf on its board and a jam jar of flowers from outside. Somebody laid it for tea. Everybody was having their tea.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/KitchenTable</texPath>
       <graphicClass>Graphic_Single</graphicClass>

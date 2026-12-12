@@ -135,7 +135,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Gasolier</defName>
     <label>gasolier</label>
-    <description>A brass gas chandelier hanging over the shop floor, three tulip shades on curved arms, the glass gone grey. There is still gas in the pipe; you can hear it.</description>
+    <description>A brass gas chandelier hanging from the ceiling, three tulip shades on curved arms, the glass gone grey. There is still gas in the pipe; you can hear it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Gasolier</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -148,7 +148,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GasolierLit</defName>
     <label>gasolier, lit</label>
-    <description>The gasolier at night, all three mantles lit and hissing softly, white light over the counters for customers who are not coming.</description>
+    <description>The gasolier at night, all three mantles lit and hissing softly, white light over the room for people who are not coming.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/GasolierLit</texPath>
       <graphicClass>Graphic_Single</graphicClass>

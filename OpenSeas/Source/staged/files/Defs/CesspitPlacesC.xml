@@ -27,7 +27,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_RowingBoat</defName>
     <label>rowing boat</label>
-    <description>One of the park's rowing boats, number painted on the bow, oars shipped, drawn up where the lake used to be. Somebody's hour was up a very long time ago.</description>
+    <description>A rowing boat with a number painted on the bow, oars shipped, drawn up out of a water that is not there any more. Somebody's hour was up a very long time ago.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/RowingBoat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -50,7 +50,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_FlowerUrn</defName>
     <label>flower urn</label>
-    <description>A stone urn on a plinth at the corner of a bed, its geraniums gone to weed and to something else, flowers nobody planted, opening a little when the band plays.</description>
+    <description>A stone urn on a plinth at the corner of a bed, its geraniums gone to weed and to something else, flowers nobody planted, opening a little when anybody whistles.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/FlowerUrn</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -256,7 +256,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Barometer</defName>
     <label>barometer</label>
-    <description>A banjo barometer on the station wall, its needle steady between CHANGE and FAIR, the brass set-hand left where somebody last tapped the glass and set it, as if to see.</description>
+    <description>A banjo barometer on the wall, its needle steady between CHANGE and FAIR, the brass set-hand left where somebody last tapped the glass and set it, as if to see.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Barometer</texPath>
       <graphicClass>Graphic_Single</graphicClass>
