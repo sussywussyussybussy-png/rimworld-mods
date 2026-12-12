@@ -57,6 +57,10 @@
 //    Under the finger is one of the twenty-four (or, once named, the twenty-fifth, one chance in twenty-five): if the
 //    colony has seen it, it is gold and gives its fortune for the day (Fortunes: good +3, fair +1, poor -1); if not,
 //    it is blank, "an unwritten fortune" (+1); the twenty-fifth, the colony's own, +4. OS_PitThought_GlobeFortune.
+//  - DREAMS UNDER THE LENS (round 1593, LensDream). A projector lens at home counts the nights each colonist sleeps in
+//    its room (Building_PitProjectorLens.nights, once a night each, between ten at night and six in the morning); after
+//    LensNights they dream one of the constellations the colony has not seen, and it counts as seen ("dreamed a
+//    constellation", +2), or, with all seen, an old one (+1). The lens's inspect line shows the nights. ErrorOnce 81237740-1.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -631,6 +635,36 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- dreams under the lens (round 1593)
+        // A colonist who has slept LensNights nights in a room with a projector lens dreams, the last of them, one of the
+        // constellations the colony has not seen, and it counts as seen. With all twenty-four seen, they dream one they
+        // know, or the twenty-fifth. The celestial globe and the twenty-fifth wait for the next look up at the dome.
+        public const int LensNights = 5;
+        public const string LensDreamThought = "OS_PitThought_LensDream";
+
+        public static void LensDream(Pawn p, Building lens)
+        {
+            if (p == null || lens == null || !lens.Spawned) return;
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            var unseen = new List<string>();
+            for (int i = 0; i < Constellations.Length; i++)
+                if (!log.skySeen.Contains(Name(Constellations[i]))) unseen.Add(Constellations[i]);
+            if (unseen.Count == 0)
+            {
+                string known = log.skyNamed && !string.IsNullOrEmpty(log.skyName) && Rand.Chance(0.3f) ? log.skyName : Name(Constellations[Rand.Range(0, Constellations.Length)]);
+                PitThoughts.Give(p, LensDreamThought, 1);
+                MoteMaker.ThrowText(lens.DrawPos, lens.Map, "*" + known + "*", 3f);
+                Messages.Message(p.LabelShort + " has slept five nights now under the projector lens, and last night dreamed of " + known + ", going slowly over. Nothing new: the colony has seen every star in that sky. It was like dreaming of an old street, and they woke up pleased with it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            string c = unseen.RandomElement();
+            log.skySeen.Add(Name(c));
+            PitThoughts.Give(p, LensDreamThought, 0);
+            MoteMaker.ThrowText(lens.DrawPos, lens.Map, "*" + Name(c) + "*", 4f);
+            Messages.Message(p.LabelShort + " has slept five nights now under the projector lens, with the sky that never was going round on the ceiling, and last night, asleep, they saw a constellation it had never thrown up there: " + Name(c) + ", " + Meaning(c) + ". They knew its name before they woke. It counts: the colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
@@ -703,8 +737,31 @@ namespace OpenSeas
     }
 
     // A projector lens from the drowned planetarium (round 767): the sky that never was on the ceiling of a room.
+    // Round 1593: every night a colonist sleeps under it is counted for them (nights, once a night each, lastNight), and
+    // after PitPlanetarium.LensNights of them they dream one of the constellations the colony has not seen (LensDream).
     public class Building_PitProjectorLens : Building
     {
+        public Dictionary<int, int> nights = new Dictionary<int, int>();      // colonist -> nights slept under it since the last dream
+        public Dictionary<int, int> lastNight = new Dictionary<int, int>();   // colonist -> the night last counted
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref nights, "osLensNights", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref lastNight, "osLensLastNight", LookMode.Value, LookMode.Value);
+            if (nights == null) nights = new Dictionary<int, int>();
+            if (lastNight == null) lastNight = new Dictionary<int, int>();
+        }
+
+        // The night it is, as a number: an hour after midnight still belongs to the evening before.
+        int NightNow()
+        {
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h >= 6 && h < 22) return -1;
+            int day = GenLocalDate.Year(Map) * 60 + GenLocalDate.DayOfYear(Map);
+            return h < 12 ? day - 1 : day;
+        }
+
         public override void TickRare()
         {
             base.TickRare();
@@ -713,13 +770,48 @@ namespace OpenSeas
                 if (!Spawned) return;
                 Room room = this.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors) return;
+                int night = NightNow();
                 foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
                 {
                     if (p.Awake() || p.GetRoom() != room) continue;
                     PitThoughts.Give(p, "OS_PitThought_CeilingStars");
+                    if (night < 0) continue;
+                    int id = p.thingIDNumber, last;
+                    if (lastNight.TryGetValue(id, out last) && last == night) continue;
+                    lastNight[id] = night;
+                    int n;
+                    nights.TryGetValue(id, out n);
+                    n++;
+                    if (n < PitPlanetarium.LensNights) { nights[id] = n; continue; }
+                    nights[id] = 0;
+                    try { PitPlanetarium.LensDream(p, this); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a dream under the projector lens: " + e, 81237740); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a projector lens: " + e, 81224150); }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            var under = new List<string>();
+            try
+            {
+                if (Spawned)
+                {
+                    Room room = this.GetRoom();
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        int n;
+                        if (!nights.TryGetValue(p.thingIDNumber, out n) && (room == null || p.GetRoom() != room)) continue;
+                        under.Add(p.LabelShort + " " + n + " of " + PitPlanetarium.LensNights);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a projector lens's inspect line: " + e, 81237741); }
+            if (under.Count == 0) return b;
+            string mine = "Nights asleep under it: " + string.Join(", ", under.ToArray());
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 
