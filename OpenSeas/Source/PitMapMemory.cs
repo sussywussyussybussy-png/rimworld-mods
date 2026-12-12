@@ -537,6 +537,7 @@ namespace OpenSeas
         public List<int> whaleWatched = new List<int>();                        // round 815: divers who watched the films on the silver screen gorilla, this dive
         public bool lateShow; public int lateShowUntil;                         // round 814: the late show, this dive, and when it ends
         public bool reelChanged;                                                // round 813: the reel changed in the projection room, this dive
+        public int reelWanted = -1;                                             // round 1497: the film the colony asked for on the next reel, this dive
         public bool interval; public int intervalUntil;                         // round 812: the interval, this dive, and when it ends
         public List<int> shownToSeat = new List<int>();                         // round 811: divers an usherette lanternfly has shown to a seat
         public int film = -1;                                                   // round 810: the film on the drowned cinema's screen this dive
@@ -944,6 +945,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref film, "osFilm", -1);
             Scribe_Values.Look(ref interval, "osInterval", false);
             Scribe_Values.Look(ref reelChanged, "osReelChanged", false);
+            Scribe_Values.Look(ref reelWanted, "osReelWanted", -1);
             Scribe_Values.Look(ref lateShow, "osLateShow", false);
             Scribe_Collections.Look(ref whaleWatched, "osWhaleWatched", LookMode.Value);
             Scribe_Collections.Look(ref popcorn, "osPopcorn", LookMode.Value);

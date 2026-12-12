@@ -19305,6 +19305,9 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitCinemaScreen" />      <!-- round 1497: what is on, and choosing the next reel -->
+    </comps>
   </ThingDef>
   <!-- round 816: popcorn from beside the seats in the drowned cinema (PitCinema) -->
   <ThingDef ParentName="OS_PitFishBase">

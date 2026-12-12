@@ -47,10 +47,15 @@
 //    plays a film nobody made in its room, ProjectorJoy recreation and ReelJoy more for every reel of film on the map
 //    (at most ProjectorJoyMax). From then on nothing hunts in the drowned cinema (PitCinema.TheEnd, in PitHunt).
 //    ErrorOnce 81224172.
+//  - CHOOSING THE REEL (round 1497, CompPitCinemaScreen on the seats). A row of seats says what is on the screen, what
+//    is asked for next and how many films are seen; its button, "Choose the next reel", lists the sixteen (the unseen
+//    marked) and sets PitMapMemory.reelWanted: the next diver to change the reel this dive threads that film, an old
+//    favourite or a new one. Disabled once the reel is changed, or with no reel millipede alive. ErrorOnce 81237270-1.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -347,6 +352,7 @@ namespace OpenSeas
             if (mem.reelChanged) return;
             List<Pawn> snails = PitLido.Alive(map, ReelDef);
             if (snails.Count == 0) return;
+            PitLog log = PitLog.Get;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -355,9 +361,17 @@ namespace OpenSeas
                 if (s == null) continue;
                 mem.reelChanged = true;
                 int old = mem.film;
-                int f = Pick();
-                for (int k = 0; k < 8 && f == old; k++) f = Pick();
-                if (f == old) f = (old + 1) % Films.Length;
+                int f;
+                bool asked = mem.reelWanted >= 0 && mem.reelWanted < Films.Length && mem.reelWanted != old;      // chosen at the seats (round 1497)
+                bool again = asked && log != null && log.filmsSeen.Contains(Title(mem.reelWanted));
+                if (asked) f = mem.reelWanted;
+                else
+                {
+                    f = Pick();
+                    for (int k = 0; k < 8 && f == old; k++) f = Pick();
+                    if (f == old) f = (old + 1) % Films.Length;
+                }
+                mem.reelWanted = -1;
                 mem.film = f;
                 mem.watched.Clear();
                 mem.seatNear.Clear();
@@ -365,7 +379,7 @@ namespace OpenSeas
                 bool kept = GiveReel(p, map);
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Crafting, ReelXp, false);
                 MoteMaker.ThrowText(s.DrawPos, map, "*click, whirr*", 4f);
-                Messages.Message(p.LabelShort + " followed a reel millipede up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The millipede wound itself up beside it, like a reel. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and threaded on a new one from the shelf, and the beam flickered, and a new film began down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again." + (kept ? " " + p.LabelShort + " kept the old reel." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " followed a reel millipede up a wet iron ladder into the drowned cinema's projection room, where the projector was still running, clicking, its beam full of drifting specks. The millipede wound itself up beside it, like a reel. " + p.LabelShort + " took the old reel off" + (old >= 0 ? " (\"" + Title(old) + "\")" : "") + " and " + (asked ? "went along the shelf, tin by tin, reading the labels, until they found the one the colony had asked for" + (again ? ", an old favourite" : "") : "threaded on a new one from the shelf") + ", and the beam flickered, and " + (asked ? "the film began" : "a new film began") + " down there on the screen: \"" + Title(f) + "\". Anyone may sit and watch again." + (kept ? " " + p.LabelShort + " kept the old reel." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -507,6 +521,89 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // CHOOSING THE REEL (round 1497): a row of the drowned cinema's seats says what is on the screen, and its button
+    // asks for a film on the next reel (PitMapMemory.reelWanted): the next diver who follows a reel millipede up to the
+    // projection room this dive (ChangeTheReel) threads that one, not one off the shelf at random.
+    public class CompProperties_PitCinemaScreen : CompProperties
+    {
+        public CompProperties_PitCinemaScreen() { compClass = typeof(CompPitCinemaScreen); }
+    }
+
+    public class CompPitCinemaScreen : ThingComp
+    {
+        static Texture2D icon;
+
+        PitMapMemory Mem()
+        {
+            if (!parent.Spawned) return null;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != parent.Map || cd.biome != PitCinema.Key) return null;
+            return PitMapMemory.Of(parent.Map);
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            try
+            {
+                PitMapMemory mem = Mem();
+                if (mem == null) return null;
+                PitLog log = PitLog.Get;
+                string s = mem.film >= 0 && mem.film < PitCinema.Films.Length ? "On the screen: \"" + PitCinema.Title(mem.film) + "\"" : "On the screen: a flicker, waiting for somebody to sit down";
+                if (mem.reelWanted >= 0 && mem.reelWanted < PitCinema.Films.Length) s += "\nAsked for on the next reel: \"" + PitCinema.Title(mem.reelWanted) + "\"";
+                s += "\nFilms seen: " + (log != null ? log.filmsSeen.Count : 0) + " of " + PitCinema.Films.Length;
+                return s;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned cinema's screen: " + e, 81237270); return null; }
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+            PitMapMemory mem = Mem();
+            if (mem == null) yield break;
+            if (icon == null) icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/PitFilmReel", false) ?? BaseContent.BadTex;
+            Map map = parent.Map;
+            var cmd = new Command_Action
+            {
+                defaultLabel = "Choose the next reel",
+                defaultDesc = "Ask for a film on the next reel. Whoever follows a reel millipede up to the projection room this dive will thread the one asked for, and everyone may sit and watch again. The reel is changed once a dive.",
+                icon = icon,
+                action = delegate
+                {
+                    try { Find.WindowStack.Add(new FloatMenu(Options(map))); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] choosing the next reel: " + e, 81237271); }
+                }
+            };
+            if (mem.reelChanged) cmd.Disable("The reel has been changed once already this dive. The projection room is shut.");
+            else if (PitLido.Alive(map, PitCinema.ReelDef).Count == 0) cmd.Disable("There is no reel millipede on this layer to show anybody up to the projection room.");
+            yield return cmd;
+        }
+
+        static List<FloatMenuOption> Options(Map map)
+        {
+            var opts = new List<FloatMenuOption>();
+            PitLog log = PitLog.Get;
+            for (int i = 0; i < PitCinema.Films.Length; i++)
+            {
+                int f = i;
+                string t = PitCinema.Title(f);
+                PitMapMemory now = PitMapMemory.Of(map);
+                bool seen = log != null && log.filmsSeen.Contains(t);
+                string label = "\"" + t + "\"" + (seen ? "" : " (not seen yet)");
+                if (now != null && now.film == f) { opts.Add(new FloatMenuOption(label + " (on the screen now)", null)); continue; }
+                if (now != null && now.reelWanted == f) label += " (asked for)";
+                opts.Add(new FloatMenuOption(label, delegate
+                {
+                    PitMapMemory m = PitMapMemory.Of(map);
+                    if (m == null) return;
+                    m.reelWanted = f;
+                    Messages.Message("The colony has asked for \"" + PitCinema.Title(f) + "\" on the next reel. Whoever follows a reel millipede up to the projection room will find it on the shelf.", MessageTypeDefOf.SilentInput, false);
+                }));
+            }
+            return opts;
         }
     }
 
