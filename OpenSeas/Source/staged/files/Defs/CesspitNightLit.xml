@@ -414,4 +414,24 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 75: the ship graveyard at night (art_dinghynight.py): riding lights lit in the rows of boats -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkDinghyLit</defName>
+    <label>rowing boat, light at the bow</label>
+    <description>A rowing boat lying in its row with the others, half full of silt, and at night a lantern lit and hung at its bow, the way a boat shows a light at anchor so that nobody runs it down in the dark. Nobody came to light it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkDinghyLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,4.4)</drawSize>
+    </graphicData>
+    <size>(2,4)</size>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,210,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

@@ -100,6 +100,10 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders
+            { "SunkDinghyLit", new[] { Y("WoodLog", 6, 12), Y("Steel", 1, 2), Y("Chemfuel", 0, 2) } },
+            { "HullRibs",      new[] { Y("WoodLog", 10, 20), Y("Steel", 1, 4) } },
+            { "Rudder",        new[] { Y("WoodLog", 6, 12), Y("Steel", 2, 5) } },
             // round 74: the aquarium's tank glass, by day and lit at night
             { "TankGlass",     new[] { Y("Steel", 1, 2), Y("Gold", 0, 1) } },
             { "TankGlassLit",  new[] { Y("Steel", 1, 2), Y("Gold", 0, 1), Y("ComponentIndustrial", 0, 1) } },
