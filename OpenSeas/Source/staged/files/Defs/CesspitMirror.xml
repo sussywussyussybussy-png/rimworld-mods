@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 188 of the perfect cesspit: the mirror cutters and the people who come to look, in pairs across the seam of the mirror floor (PitPlacesH.cs, MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MirrorSlabs</defName>
+    <label>cut mirror slabs</label>
+    <description>Slabs chiselled out of the edge of the mirror floor, stood on end and leaning together, their faces still showing the dark water above as clearly as the floor does. The backs are silver-grey, and that is what the cutters were after. The chisel and mallet are lying by them. On the other side of the seam there is another stack exactly like it. Taken apart: silver, and the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MirrorSlabs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KneelingMat</defName>
+    <label>kneeling mat</label>
+    <description>A folded woollen mat laid down on the mirror, worn thin in two places where someone knelt on it for a long time to look themselves in the eye. A shuttered lantern stands by it, and a comb. Across the seam, the same mat, worn in the same two places. Taken apart: the wool, and the lantern.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KneelingMat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>5</pathCost>
+    <fillPercent>0.05</fillPercent>
+  </ThingDef>
+</Defs>

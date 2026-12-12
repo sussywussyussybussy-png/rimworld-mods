@@ -366,6 +366,26 @@ namespace OpenSeas
             for (int z = p.mid.z - 22; z > p.MidV.z - rz + 6f; z -= 10) { Post(p, new IntVec3(cx - 4, 0, z)); Post(p, new IntVec3(cx + 4, 0, z)); }
             Unshut(p);
             p.Rim(3f);
+            // (round 188) in pairs, one each side of the seam like everything else here: the cutters' stacks of slabs at the
+            // oval's edge, and the mats of those who came to kneel on the mirror and look themselves in the eye
+            ThingDef slabs = F("MirrorSlabs"), mat = F("KneelingMat");
+            int pairs = 2;
+            for (int t = 0; t < 40 && pairs > 0; t++)
+            {
+                float a = Rand.Range(195f, 345f);
+                IntVec3 c = (p.MidV + new Vector3(Mathf.Sin(a * Mathf.Deg2Rad) * rx, 0f, Mathf.Cos(a * Mathf.Deg2Rad) * rz) * Rand.Range(1.03f, 1.08f)).ToIntVec3();
+                IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                if (c.x >= cx - 3 || !G_Room(p, slabs, c, 1) || !G_Room(p, slabs, m, 1) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                Put(p, slabs, c.x, c.z); Put(p, slabs, m.x, m.z); pairs--;
+            }
+            pairs = 2;
+            for (int t = 0; t < 40 && pairs > 0; t++)
+            {
+                IntVec3 c = new Vector3(cx - Rand.Range(14f, rx * 0.7f), 0f, p.MidV.z + Rand.Range(-rz * 0.6f, rz * 0.6f)).ToIntVec3();
+                IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                if (c.InHorDistOf(p.mid, 16f) || !G_Room(p, mat, c, 1) || !G_Room(p, mat, m, 1) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                Put(p, mat, c.x, c.z); Put(p, mat, m.x, m.z); pairs--;
+            }
         }
 
         // ---------------------------------------------------------------- the prism caves
