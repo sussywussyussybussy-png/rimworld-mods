@@ -890,7 +890,7 @@ namespace OpenSeas
                 case "Tailor": Courtyards(p, 5, 8); return true;
                 case "Bandstand": Garden(p, false, 3); return true;
                 case "Exchange": ExchangeLayout(p); return true;
-                case "Printworks": Rows(p, 8, true, true, true, true); return true;
+                case "Printworks": PrintworksLayout(p); return true;
                 case "Waxworks": Maze(p, 11, true, 0.18f); return true;
                 case "FireStation": Complex(p, 16, 18, 7); Furnish(p, key); return true;
                 case "Pawnshop": Maze(p, 4, true, 0.1f); return true;
@@ -2428,6 +2428,40 @@ namespace OpenSeas
                 Put(p, F("MatronDesk"), cxr, (back + front) / 2);
                 if (Chance(0.6f)) Put(p, trolley, cxr + 3, (back + front) / 2);
             }
+            p.Rim(4f);
+        }
+
+        // THE PRINTING WORKS ("super empty"). One works round the hole: the press hall, a long room of iron presses in two
+        // lines (PitPrinter's presses) with ink slabs and rollers between; to the north the composing room, type cases in
+        // rows and the imposing stone with the last edition half set on it; to the south the paper store, bales stacked
+        // in rows, and the guillotine by its door. Spilt ink on the floor (Extras).
+        static void PrintworksLayout(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = Centred(p, Mathf.Min(p.W - 24, 140), Mathf.Min(p.H - 24, 110));
+            Walls(p, b, p.main);
+            int cx = b.CenterCell.x, zN = b.maxZ - 26, zS = b.minZ + 22;
+            for (int x = b.minX; x <= b.maxX; x++) { p.Wall(new IntVec3(x, 0, zN)); p.Wall(new IntVec3(x, 0, zS)); }
+            Gap(p, new IntVec3(b.minX, 0, b.CenterCell.z), false, 3); Gap(p, new IntVec3(b.maxX, 0, b.CenterCell.z), false, 3);
+            for (int g = b.minX + 14; g < b.maxX - 10; g += 30) { Gap(p, new IntVec3(g, 0, zN), true, 3); Gap(p, new IntVec3(g, 0, zS), true, 3); }
+            ThingDef press = F(PitPrinter.PressDef), slab = F("InkSlab"), cases = F("TypeCase"), stone = F("ImposingStone"), bales = F("PaperBales");
+            // the press hall
+            foreach (int z in new[] { zS + 6, zN - 6 })
+                for (int x = b.minX + 5; x < b.maxX - 4; x += 5)
+                {
+                    Put(p, press, x, z);
+                    Put(p, slab, x + 2, z + (z < b.CenterCell.z ? 2 : -2));
+                }
+            // the composing room
+            for (int z = zN + 3; z < b.maxZ - 2; z += 4)
+                for (int x = b.minX + 3; x < b.maxX - 2; x++)
+                    if ((x - b.minX) % 12 < 9 && Mathf.Abs(x - cx) > 6) Put(p, cases, x, z);
+            for (int x = cx - 3; x <= cx + 3; x += 3) Put(p, stone, x, zN + 8);
+            // the paper store
+            for (int z = b.minZ + 3; z < zS - 3; z += 4)
+                for (int x = b.minX + 3; x < b.maxX - 2; x++)
+                    if ((x - b.minX) % 10 < 7 && Chance(0.9f)) Put(p, bales, x, z);
+            for (int g = b.minX + 14; g < b.maxX - 10; g += 30) Put(p, F("Guillotine"), g + 3, zS - 2);
             p.Rim(4f);
         }
 

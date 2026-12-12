@@ -25881,7 +25881,7 @@
       <rock>Slate</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PrintingPress</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -36391,5 +36391,61 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
     <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <!-- the printing works furnished (the user, 11 Dec: "super empty"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TypeCase</defName>
+    <label>type case</label>
+    <description>A cabinet of shallow drawers in the composing room, the top case pulled out and propped up, every one of its little compartments full of tiny lead letters, the e's and t's worn shiny, the q's hardly touched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TypeCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InkSlab</defName>
+    <label>ink slab</label>
+    <description>A stone slab with ink rolled out across it and the brayer laid down in the middle of a stroke. The ink has never dried; it never will, down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InkSlab</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Guillotine</defName>
+    <label>paper guillotine</label>
+    <description>The paper guillotine with its blade up and a stack of sheets squared under it, waiting to be cut to size for an edition that did not go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Guillotine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaperBales</defName>
+    <label>paper bales</label>
+    <description>Bales of newsprint, strapped, soaked through and swollen, waiting for the presses.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaperBales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ImposingStone</defName>
+    <label>imposing stone</label>
+    <description>The imposing stone, where the pages were made up: in the iron chase on it, the last edition, half set, its headline in lead upside down and backwards, waiting for the rest of the news.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ImposingStone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
   </ThingDef>
 </Defs>
