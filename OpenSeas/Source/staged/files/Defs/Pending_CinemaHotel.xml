@@ -50,4 +50,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1566: a turned-down diver who slept on the drowned hotel's layer, on waking (PitHotel.SleepWell) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SleptLikeAGuest</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept like a hotel guest</label>
+        <description>The chambermaid turned me down and I slept on the drowned hotel's carpet as if it were a made bed, with the sign still hung on me. Nothing disturbed me. I can't remember the last time nothing disturbed me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

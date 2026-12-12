@@ -208,6 +208,8 @@ namespace OpenSeas
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty sparrows, this dive
         public List<int> turnedDown = new List<int>();                          // round 852: divers a chambermaid magpie has turned down, this dive
         public Dictionary<int, int> dndHung = new Dictionary<int, int>();     // diver -> do-not-disturb until (tick)
+        public List<int> sleptAsGuest = new List<int>();                        // round 1566: turned-down divers seen asleep on the layer, this dive
+        public List<int> sleptWell = new List<int>();                           // turned-down divers who have woken from it, this dive
         public List<int> sleepwalked = new List<int>();                         // round 853: divers a sleepwalker sifaka has led, this dive
         public Dictionary<int, int> sleepwalkTo = new Dictionary<int, int>(); // diver -> the cell (index) they are sleepwalking to
         public List<int> deskLeft = new List<int>();                            // round 854: divers who have rung and gone away from the desks, this dive
@@ -1066,6 +1068,10 @@ namespace OpenSeas
             if (turnedDown == null) turnedDown = new List<int>();
             Scribe_Collections.Look(ref dndHung, "osDndHung", LookMode.Value, LookMode.Value);
             if (dndHung == null) dndHung = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref sleptAsGuest, "osSleptAsGuest", LookMode.Value);
+            if (sleptAsGuest == null) sleptAsGuest = new List<int>();
+            Scribe_Collections.Look(ref sleptWell, "osSleptWell", LookMode.Value);
+            if (sleptWell == null) sleptWell = new List<int>();
             Scribe_Collections.Look(ref sleepwalked, "osSleepwalked", LookMode.Value);
             if (sleepwalked == null) sleepwalked = new List<int>();
             Scribe_Collections.Look(ref sleepwalkTo, "osSleepwalkTo", LookMode.Value, LookMode.Value);

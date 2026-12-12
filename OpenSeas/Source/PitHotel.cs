@@ -75,6 +75,11 @@
 //    same hand, "checked out". If the colony has lost someone (PitStage.Mourned), their name is there further up, in
 //    their own hand, and beside it now, at last, "checked out" as well: OS_PitThought_ClosedForTheSeason stage 1 (+4);
 //    else stage 0 (+1).
+//  - A GOOD NIGHT'S SLEEP (round 1566). A diver the chambermaid magpie has turned down (round 852) who then sleeps on
+//    the layer, any time that dive, sleeps as if in a made bed: SleepBonus more rest every hotel tick (about half as
+//    much again as sleeping on the floor), and while they sleep the do-not-disturb sign stays up, however long ago it
+//    was hung (PitHotel.NotDisturbed), so the cassowary leaves them be. When they wake, once a dive each (sleptAsGuest,
+//    sleptWell): OS_PitThought_SleptLikeAGuest (+3). ErrorOnce 81237601.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -96,6 +101,7 @@ namespace OpenSeas
         public const string MaidDef = "Fish_Pit_ChambermaidCuttle", SharkDef = "Fish_Pit_DoNotDisturbShark", ChocDef = "OS_PitPillowChocolate";
         public const float MaidReach = 2f;
         public const int MaidTicks = 2500;
+        public const float SleepBonus = 0.005f;
         public const string WalkerDef = "Fish_Pit_SleepwalkerSquid";
         public const float WalkReach = 2f, WakeRest = 0.3f;
         public const int WalkMin = 12, WalkMax = 25;
@@ -168,6 +174,7 @@ namespace OpenSeas
             if (def == null) return;
             Service(map, mem);
             Turndown(map, mem);
+            SleepWell(map, mem);
             Sleepwalk(map, mem);
             Doorman(map, mem);
             Honeymoon(map, mem);
@@ -553,6 +560,35 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- a good night's sleep (round 1566)
+        // A diver the chambermaid has turned down who then sleeps on the layer sleeps as if in a made bed: SleepBonus
+        // more rest every hotel tick, and the sign stays up while they sleep (NotDisturbed). When they wake, once a dive.
+        static void SleepWell(Map map, PitMapMemory mem)
+        {
+            if (mem.turnedDown.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!mem.turnedDown.Contains(p.thingIDNumber) || mem.sleptWell.Contains(p.thingIDNumber)) continue;
+                bool asleep = !p.Downed && !p.Awake();
+                if (asleep)
+                {
+                    if (!mem.sleptAsGuest.Contains(p.thingIDNumber)) mem.sleptAsGuest.Add(p.thingIDNumber);
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + SleepBonus);
+                    if (Rand.Chance(0.05f)) MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 2f);
+                    continue;
+                }
+                if (!mem.sleptAsGuest.Contains(p.thingIDNumber) || p.Downed) continue;
+                mem.sleptWell.Add(p.thingIDNumber);
+                try
+                {
+                    PitThoughts.Give(p, "OS_PitThought_SleptLikeAGuest");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*good morning*", 4f);
+                    Messages.Message(p.LabelShort + " woke on the carpet of the drowned grand hotel as if in a made bed, the corner folded back, the do-not-disturb sign still hanging on them and nothing disturbed. Somebody had been in while they slept and left the curtains just open, though there are no curtains, and no window. They have not slept so well in years.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.SleepWell: " + e, 81237601); }
+            }
+        }
+
         // ---------------------------------------------------------------- sleepwalkers (round 853)
         static void Sleepwalk(Map map, PitMapMemory mem)
         {
@@ -623,8 +659,10 @@ namespace OpenSeas
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            if (mem.turnedDown.Contains(d.thingIDNumber) && !d.Downed && !d.Awake()) return true;   // turned down and asleep: the sign stays up (round 1566)
             int until;
-            return mem != null && mem.dndHung.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+            return mem.dndHung.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // a hunter the doorman sent round the revolving door: it has forgotten what it was doing
