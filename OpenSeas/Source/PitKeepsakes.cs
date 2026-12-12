@@ -86,7 +86,7 @@ namespace OpenSeas
                 // round 693: the postmaster's pouch, which makes a post box
                 // round 704: the calliope iguana's nose-pipe, which still plays one note
                 // round 713: old jumbo's whiskers, bound into a broom
-                case "Fish_Pit_DeckchairCrab": if (Rand.Chance(PitLido.ChairOdds)) { ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.ChairDef); if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc))); } break;
+                case "Fish_Pit_DeckchairCrab": PitLido.Plaice(made); break;     // a deckchair, or a windbreak (round 1473)
                 case "Fish_Pit_Lifeguard": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.WhistleDef), 1); break;
                 case "Fish_Pit_DrainShark": PitLido.LostProperty(body, made); break;
                 case "Fish_Pit_TurnstileEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CoinBoxDef), 1); break;     // round 1463

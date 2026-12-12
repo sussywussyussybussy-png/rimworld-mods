@@ -88,6 +88,11 @@
 //    team of seals in old striped costumes comes up the drowned coast to dive against the colony, and loses: every
 //    colonist everywhere is "champions of the coast" (+6), the diver is handed a gold cup (OS_PitGalaGoldCup,
 //    minified), and a deckchair sit by it counts as a sit by the gala cup.
+//  - THE WINDBREAK (round 1473, Plaice, Building_PitWindbreak). A deckchair plaice butchered that leaves no deckchair
+//    now and then (WindbreakOdds) leaves a rolled windbreak instead: WindbreakPanels panels of striped canvas on poles
+//    (OS_PitWindbreak, minified, rotatable, blocks the wind like a wall does). At home, a colonist sitting outdoors in
+//    any seat within Shelter of a panel is "a sit behind the windbreak" (+2), or, when the wind is up (Windy), "out
+//    of the wind" (+4) instead.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -750,6 +755,25 @@ namespace OpenSeas
             Messages.Message(msg, new LookTargets(boards[0]), riders.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // ---------------------------------------------------------------- the windbreak (round 1473)
+        // From PitKeepsakes: a deckchair plaice leaves a deckchair now and then, and failing that, now and then a windbreak.
+        public const string WindbreakDef = "OS_PitWindbreak";
+        public const float WindbreakOdds = 0.3f;
+        public const int WindbreakPanels = 3;
+        public static void Plaice(List<Thing> made)
+        {
+            if (Rand.Chance(ChairOdds))
+            {
+                ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+                if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc)));
+                return;
+            }
+            if (!Rand.Chance(WindbreakOdds)) return;
+            ThingDef wb = DefDatabase<ThingDef>.GetNamedSilentFail(WindbreakDef);
+            if (wb == null || !wb.Minifiable) return;
+            for (int i = 0; i < WindbreakPanels; i++) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(wb)));
+        }
+
         // ---------------------------------------------------------------- lost property (round 748)
         public static void LostProperty(Pawn shark, List<Thing> made)
         {
@@ -846,6 +870,51 @@ namespace OpenSeas
                 if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, front ? "*sea air*" : "*aaah*", 2f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a deckchair: " + e, 81224127); }
+        }
+    }
+
+    // A panel of the lido's striped windbreak (round 1473): whoever sits outdoors behind it is out of the wind.
+    public class Building_PitWindbreak : Building
+    {
+        public const float Shelter = 2.5f, Windy = 1f;
+        public const string CalmThought = "OS_PitThought_Windbreak", WindyThought = "OS_PitThought_OutOfWind";
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                Room room = this.GetRoom();
+                if (room != null && !room.PsychologicallyOutdoors) return;
+                bool windy = Map.windManager != null && Map.windManager.WindSpeed >= Windy;
+                IReadOnlyList<Pawn> ours = Map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < ours.Count; i++)
+                {
+                    Pawn p = ours[i];
+                    if (!p.Position.InHorDistOf(Position, Shelter) || !p.Awake() || p.pather == null || p.pather.Moving || !Sitting(p)) continue;
+                    Swap(p, windy ? CalmThought : WindyThought);
+                    PitThoughts.Give(p, windy ? WindyThought : CalmThought);
+                    if (Rand.Chance(0.08f)) MoteMaker.ThrowText(DrawPos, Map, windy ? "*flap flap*" : "*snug*", 2f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a windbreak: " + e, 81237180); }
+        }
+
+        // the calm sit and the windy one are one or the other, not both
+        static void Swap(Pawn p, string gone)
+        {
+            if (p.needs == null || p.needs.mood == null) return;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(gone);
+            if (t != null) p.needs.mood.thoughts.memories.RemoveMemoriesOfDef(t);
+        }
+
+        static bool Sitting(Pawn p)
+        {
+            List<Thing> here = p.Position.GetThingList(p.Map);
+            for (int i = 0; i < here.Count; i++)
+                if (here[i].def.building != null && here[i].def.building.isSittable) return true;
+            return false;
         }
     }
 
