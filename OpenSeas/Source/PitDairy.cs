@@ -61,10 +61,16 @@
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.cheesesUnwrapped at the finale. Saved lists keep them by
 //    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - THE MILKING STOOL (round 1599, Stool). The milkmaid assassin bug keeps to the dairy's three-legged stool, and
+//    butchered (PitKeepsakes), StoolOdds, it leaves it: OS_PitMilkingStool, minified, a low seat at home
+//    (Building_PitMilkingStool). A colonist milking an animal within StoolReach of it is on the stool: OS_PitOnTheStool
+//    for a little while (AnimalGatherSpeed +0.5, AnimalGatherYield +0.15: quicker, and a calm beast lets its milk
+//    down), OS_PitThought_MilkingStool (+2) once a milking, and the stool counts its milkings. ErrorOnce 81237770.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -89,6 +95,8 @@ namespace OpenSeas
         public const int MilkCool = 3000;
         public const int MilkingHour = 5;
         public const float MilkingReach = 6f, MilkingFood = 0.25f, MilkingRest = 0.15f;
+        public const string StoolDef = "OS_PitMilkingStool", OnStoolDef = "OS_PitOnTheStool";
+        public const float StoolOdds = 0.5f, StoolReach = 7.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -484,6 +492,69 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+
+        // ---------------------------------------------------------------- the milking stool (round 1599)
+        // butchered, the milkmaid assassin bug now and then leaves the stool it kept to (from PitKeepsakes)
+        public static void Stool(List<Thing> made)
+        {
+            if (!Rand.Chance(StoolOdds)) return;
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(StoolDef);
+            if (td == null) return;
+            Thing t = ThingMaker.MakeThing(td, td.MadeFromStuff ? GenStuff.DefaultStuffFor(td) : null);
+            made.Add(td.Minifiable ? MinifyUtility.MakeMinified(t) : t);
+        }
+    }
+
+    // the dairymaid's three-legged stool, from under a milkmaid assassin bug (round 1599); not built, only found. A
+    // colonist milking an animal within StoolReach of it milks from it: quicker, and the beast stands calm and lets
+    // its milk down (OS_PitOnTheStool), and is "milked from the old stool" once a milking.
+    public class Building_PitMilkingStool : Building
+    {
+        int milkings;
+        readonly List<int> seen = new List<int>();
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref milkings, "osMilkingStoolMilkings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PitDairy.OnStoolDef);
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    Job job = p.CurJob;
+                    if (job == null || job.def != JobDefOf.Milk || p.health == null) continue;
+                    if (!p.Position.InHorDistOf(Position, PitDairy.StoolReach)) continue;
+                    if (hd != null)
+                    {
+                        Hediff old = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                        if (old != null) p.health.RemoveHediff(old);
+                        p.health.AddHediff(hd);
+                    }
+                    if (seen.Contains(job.loadID)) continue;
+                    seen.Add(job.loadID);
+                    if (seen.Count > 20) seen.RemoveAt(0);
+                    milkings++;
+                    PitThoughts.Give(p, "OS_PitThought_MilkingStool");
+                    Pawn beast = job.targetA.Thing as Pawn;
+                    MoteMaker.ThrowText(beast != null && beast.Spawned ? beast.DrawPos : p.DrawPos, Map, "*steady, steady*", 3f);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's milking stool: " + e, 81237770); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Milkings from it: " + milkings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 

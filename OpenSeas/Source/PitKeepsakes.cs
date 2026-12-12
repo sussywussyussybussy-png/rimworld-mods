@@ -20,6 +20,7 @@
 // Round 1192: the reef prowler's teeth (OS_PitProwlerTooth, PitToothNecklace.cs).
 // Round 1294: the chorister's singing bones (OS_PitSingingBone), which build the stage's bone xylophone.
 // Round 1433: the tail-lamp glowworm's lamp (OS_PitTailLamp, CompPitTailLamp in PitStation.cs).
+// Round 1599: the milkmaid assassin bug's milking stool (OS_PitMilkingStool, Building_PitMilkingStool in PitDairy.cs).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -90,6 +91,7 @@ namespace OpenSeas
                 case "Fish_Pit_Lifeguard": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.WhistleDef), 1); break;
                 case "Fish_Pit_DrainShark": PitLido.LostProperty(body, made); break;
                 case "Fish_Pit_TurnstileEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CoinBoxDef), 1); break;     // round 1463
+                case "Fish_Pit_MilkmaidShark": PitDairy.Stool(made); break;     // round 1599: the dairymaid's three-legged stool
                 case "Fish_Pit_FloorwalkerShark": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStore.BadgeDef), 1); break;
                 case "Fish_Pit_GrottoSeal": PitStore.Sack(body, made); break;
                 case "Fish_Pit_ProjectorOctopus": if (Rand.Chance(PitPlanetarium.LensOdds)) { ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(PitPlanetarium.LensDef); if (ld != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(ld))); } break;
