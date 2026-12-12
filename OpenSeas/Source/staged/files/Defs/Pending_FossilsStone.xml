@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- TURNED OVER AT HOME (round 1621, PitFossils.cs CompUseEffect_PitFossil): a fossil turned over in the light -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FossilTurned</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>turned a fossil over</label>
+        <description>A shell that was alive before there was anyone to see it, and it has kept perfectly still ever since. My troubles are very new by comparison.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
