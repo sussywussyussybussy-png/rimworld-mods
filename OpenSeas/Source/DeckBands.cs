@@ -8,7 +8,10 @@
 // spot of the real deck, or the nearest place to stand on it. C# 5.
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -16,6 +19,54 @@ namespace OpenSeas
 {
     public static class DeckBands
     {
+        // Vehicle Map Framework turns a cell of the sea into a cell of a deck about the middle of the whole deck map
+        // (its size / 2), where every other one of its turns (and its drawing) goes about the middle of the deck's own
+        // level. On a stacked deck (27 x 128, the real deck the bottom 27 rows) every click, order and aim on the deck
+        // came out about 50 cells off the deck: "No path", a pawn sent off over the water, shots far off. For a stacked
+        // deck the cell is now worked out the same way as the framework's own drawing: by its position, about the level.
+        static MethodInfo toDeckVec;
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            Type util = AccessTools.TypeByName("VehicleMapFramework.VehicleMapUtility");
+            if (util == null) return;
+            MethodInfo cell = null;
+            foreach (MethodInfo m in util.GetMethods(BindingFlags.Public | BindingFlags.Static))
+            {
+                if (m.Name != "ToVehicleMapCoord") continue;
+                ParameterInfo[] ps = m.GetParameters();
+                if (ps.Length != 2) continue;
+                if (ps[0].ParameterType == typeof(IntVec3) && m.ReturnType == typeof(IntVec3)) cell = m;
+                if (ps[0].ParameterType == typeof(Vector3) && m.ReturnType == typeof(Vector3)) toDeckVec = m;
+            }
+            if (cell == null || toDeckVec == null) { notes.Add("a stacked deck's cells: Vehicle Map Framework changed, left as it is"); return; }
+            h.Patch(cell, null, new HarmonyMethod(typeof(DeckBands), "ToDeckCell_Post"));
+            notes.Add("a stacked deck's cells are found about its own level");
+        }
+
+        static bool inCell;
+        static void ToDeckCell_Post(IntVec3 __0, object __1, ref IntVec3 __result)
+        {
+            if (inCell) return;
+            try
+            {
+                Pawn ship = __1 as Pawn;
+                Map deck = ship == null ? null : Decks.DeckOf(ship);
+                if (deck == null || !Bands.IsBanded(deck)) return;
+                inCell = true;
+                Vector3 v = (Vector3)toDeckVec.Invoke(null, new object[] { __0.ToVector3Shifted(), __1 });
+                IntVec3 c = v.ToIntVec3();
+                if (c != __result && !told.Contains(-deck.uniqueID - 1))
+                {
+                    told.Add(-deck.uniqueID - 1);
+                    Log.Message("[Open Seas] a sea cell over a stacked deck (map " + deck.uniqueID + ", " + deck.Size.x + "x" + deck.Size.z + ") came out at " + __result + " on it; about its own level it is " + c + ". Shown once.");
+                }
+                __result = c;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a stacked deck's cell: " + e.Message, 0x0DEC4B6); }
+            finally { inCell = false; }
+        }
+
         static readonly HashSet<int> told = new HashSet<int>();
         static readonly List<Thing> stray = new List<Thing>();
 

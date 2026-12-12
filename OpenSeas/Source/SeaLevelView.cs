@@ -53,9 +53,10 @@ namespace OpenSeas
             return b;
         }
 
-        // Every frame: the map shown is never a ship's deck by itself (it is shown on the sea it sails); a deck is shown
-        // at its floor; the sea at its surface, or at a level one of ours is on; the camera never on a level nobody of
-        // ours is on, nor off the map.
+        // Every frame: the sea is shown at its surface, or at a level one of ours is on; the camera never on a level
+        // nobody of ours is on, nor off the map. (12 Dec: it also moved the view off a deck map and the camera with it
+        // - but Vehicle Map Framework makes a deck the current map for a moment while it works, and the camera was thrown
+        // into the sea's corner. Decks are left alone now.)
         static int lastFix;
         static void Frame_Post()
         {
@@ -63,23 +64,15 @@ namespace OpenSeas
             {
                 Map map = Find.CurrentMap;
                 if (map == null || Find.TickManager == null) return;
-                if (Decks.IsDeck(map))
-                {
-                    Map root = Decks.Root(map);
-                    Pawn ship = Decks.ShipOf(map);
-                    if (root != null && root != map && Find.Maps.Contains(root))
-                    {
-                        Current.Game.CurrentMap = root;
-                        if (ship != null && ship.Spawned && ship.Map == root) Find.CameraDriver.JumpToCurrentMapLoc(ship.Position);
-                        Tell("the view was on a ship's deck map by itself (map " + map.uniqueID + "); it is shown on the sea it sails, map " + root.uniqueID + ".");
-                        map = root;
-                    }
-                }
+                CrewGraphics.Frame(map);
+                // a deck is never touched here: Vehicle Map Framework makes a deck the current map for a moment while it
+                // works, and the camera is the sea's (Seafaring Fix keeps a deck viewed at its floor)
+                if (Decks.IsDeck(map)) return;
                 if (!Bands.IsBanded(map) || compOf == null || viewF == null) return;
                 object comp = compOf.Invoke(null, new object[] { map });
                 if (comp == null) return;
-                bool deck = Decks.IsDeck(map);
-                if (!deck && !ShipsOn(map)) return;
+                bool deck = false;
+                if (!ShipsOn(map)) return;
                 int surface = Bands.Surface(map), count = Bands.Count(map);
                 if (surface < 0) return;
                 int view = (int)viewF.GetValue(comp);
