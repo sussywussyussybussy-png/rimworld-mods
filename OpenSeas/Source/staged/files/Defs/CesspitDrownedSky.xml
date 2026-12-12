@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 196 of the perfect cesspit: the pots at the rainbow's feet and a balloon that came down (PitPlacesH.cs, DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainbowPot</defName>
+    <label>pot at the rainbow's foot</label>
+    <description>A squat black iron pot on three little legs, standing exactly where the rainbow laid on the floor comes down, and heaped over the brim with old coins, gold and silver, from no mint anyone knows. A few have spilled in the white. Everybody knows what is at the end of a rainbow; nobody expects it to be true. Taken apart: the coins, and the pot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainbowPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BalloonBasket</defName>
+    <label>fallen balloon</label>
+    <description>The wicker basket of a balloon lying on its side in the soft white floor, sandbags still hung round its rim and its ropes running off to a slack heap of striped cloth. It flew here, in the pale blue, until it came down too low into the cloud. A brass compass has rolled out onto the floor, its needle turning slowly and settling on nothing. Taken apart: the cloth, the wicker, and the brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BalloonBasket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+  </ThingDef>
+</Defs>

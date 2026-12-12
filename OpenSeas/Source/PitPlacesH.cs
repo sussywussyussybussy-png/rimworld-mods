@@ -964,6 +964,29 @@ namespace OpenSeas
             for (int k = 0; k < 7; k++) H_Put(p, kite, PlaceSpot(p, 14, 14f));
             Unshut(p);
             p.Rim(3f);
+            // where the rainbow comes down there is a pot at each foot of it, as there always is; and on the cloudbanks the
+            // basket of a balloon that flew too low, its cloth heaped slack beside it
+            ThingDef pot = F("RainbowPot"), basket = F("BalloonBasket");
+            for (int sg = -1; sg <= 1; sg += 2)
+                for (int t = 0; t < 14; t++)
+                {
+                    IntVec3 c = (bow + Vector3Utility.FromAngleFlat(bowTurn + sg * Rand.Range(82f, 88f)) * Rand.Range(30f, 34.5f)).ToIntVec3();
+                    if (!G_Room(p, pot, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pot, c.x, c.z); break;
+                }
+            List<Vector3> banks = new List<Vector3>(clouds);
+            banks.Shuffle();
+            int baskets = Rand.RangeInclusive(1, 2);
+            foreach (Vector3 cl in banks)
+            {
+                if (baskets <= 0) break;
+                for (int t = 0; t < 10; t++)
+                {
+                    IntVec3 c = (cl + new Vector3(Rand.Range(-8f, 8f), 0f, Rand.Range(-3f, 4f))).ToIntVec3();
+                    if (!G_Room(p, basket, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, basket, c.x, c.z); baskets--; break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the beating heart
