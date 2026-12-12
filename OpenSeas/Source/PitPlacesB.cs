@@ -282,7 +282,20 @@ namespace OpenSeas
             Gap(p, new IntVec3(b.minX, 0, cz), false, 5);
             Gap(p, new IntVec3(b.minX, 0, cz + 40), false, 3);
             Put(p, F("TicketBooth"), b.minX + 5, cz - 6); Put(p, F("TicketBooth"), b.minX + 5, cz + 6);
-            for (int z = b.minZ + 4; z <= b.maxZ - 4; z += 8) if (Mathf.Abs(z - cz) > 12 && Mathf.Abs(z - cz - 40) > 4) B_Col(p, F("Bench"), b.minX + 1, z, z + 4, 0.9f);
+            for (int z = b.minZ + 4; z <= b.maxZ - 4; z += 8) if (Mathf.Abs(z - cz) > 12 && Mathf.Abs(z - cz - 40) > 4 && z < b.maxZ - 24) B_Col(p, F("Bench"), b.minX + 1, z, z + 4, 0.9f);
+            // the cloakroom in the north-west corner (round 42 of the perfect cesspit): its counter across the front, the
+            // coats still on their rails behind it, an umbrella stand by the hatch
+            CellRect cloak = Span(b.minX, b.maxZ - 22, b.minX + 22, b.maxZ);
+            if (!B_InEllipse(cloak.maxX, cloak.minZ, cx, cz, a + 4f, bb + 4f) && cloak.minZ > cz + 44)
+            {
+                foreach (IntVec3 c in cloak.ContractedBy(1)) p.Clear(c);
+                HWall(p, cloak.minX, cloak.maxX, cloak.minZ); VWall(p, cloak.maxX, cloak.minZ, cloak.maxZ);
+                Gap(p, new IntVec3(cloak.maxX, 0, cloak.minZ + 4), false, 1);
+                for (int x = cloak.minX + 2; x <= cloak.maxX - 4; x++) Put(p, counter, x, cloak.minZ + 4);
+                for (int z = cloak.minZ + 8; z <= cloak.maxZ - 2; z += 4)
+                    for (int x = cloak.minX + 2; x <= cloak.maxX - 3; x++) Most(p, F("CoatRail"), x, z, 0.8f);
+                Put(p, F("UmbrellaStand"), cloak.maxX + 2, cloak.minZ + 2);
+            }
             // the snack bar, east
             Gap(p, new IntVec3(b.maxX, 0, cz - 40), false, 3);
             B_Col(p, counter, b.maxX - 4, cz - 14, cz + 14, 1f);
