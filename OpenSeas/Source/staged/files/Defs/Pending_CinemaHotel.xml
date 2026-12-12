@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1565: the ticket stub the usherette gives back (PitCinema.GiveStub); pays at the toyshop's penny arcade
+       (PitToyshop.Tickets); remembered at home (CompUseEffect_PitCinemaTicket) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCinemaTicket</defName>
+    <label>cinema ticket stub</label>
+    <description>The torn half of a pink cinema ticket from the drowned picture house, soft as cloth, ADMIT ONE. Nobody remembers buying it. The usherette tore it very neatly.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCinemaTicket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>2</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>10</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Remember the pictures</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitCinemaTicket</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- round 1565: a cinema ticket stub turned over at home (CompUseEffect_PitCinemaTicket) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CinemaTicket</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>remembered the pictures</label>
+        <description>I found my ticket stub from the drowned cinema and the name of the film was on the back, in pencil. I remembered all of it. Nobody made it, and I remember it better than most things that happened.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
