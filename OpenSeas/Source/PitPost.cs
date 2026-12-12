@@ -39,6 +39,12 @@
 //    on its label. By day, a trunk carried to a rack of pigeonholes (or set down beside one) is handed in: the post
 //    office takes it, pays the finder's reward (TrunkReward silver), and the one who brought it is "returned lost
 //    luggage" (+3).
+//  - THE ENVELOPE MUSSEL (round 1575). By day an envelope mussel lies shut on the floor like an unopened envelope. A
+//    diver who stands over one (within MusselReach) MusselLooks looks running, once a dive each and once for each
+//    mussel (musselNear, musselOpened), sees it open: inside on the mother-of-pearl is a letter to the drowned addressed
+//    to them by name, in their own handwriting, which they do not remember writing (Self; CompPitLetter.self). Read at
+//    home by them: "a letter from myself" (OS_PitThought_LetterFromMyself, +4, three days); by anyone else, as any
+//    letter. One time in MusselPearl there is a sea pearl in with it. ErrorOnce 81237650.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -55,6 +61,7 @@ namespace OpenSeas
         public List<int> readers = new List<int>();
         public string custom;               // round 694: a dead letter from a shark's stomach addressed to a colonist
         public int addressee = -1;
+        public bool self;                   // round 1575: out of an envelope mussel, in the addressee's own hand
 
         public override void PostExposeData()
         {
@@ -62,6 +69,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref which, "osLetter", -1);
             Scribe_Values.Look(ref custom, "osLetterCustom", null);
             Scribe_Values.Look(ref addressee, "osLetterTo", -1);
+            Scribe_Values.Look(ref self, "osLetterSelf", false);
             Scribe_Collections.Look(ref readers, "osLetterReaders", LookMode.Value);
             if (readers == null) readers = new List<int>();
         }
@@ -102,7 +110,7 @@ namespace OpenSeas
                 CompPitLetter c = parent.TryGetComp<CompPitLetter>();
                 if (c != null) c.readers.Add(usedBy.thingIDNumber);
                 bool mine = c != null && c.addressee == usedBy.thingIDNumber;
-                PitThoughts.Give(usedBy, mine ? "OS_PitThought_DeadLetterMine" : "OS_PitThought_DrownedLetter");
+                PitThoughts.Give(usedBy, mine ? (c.self ? "OS_PitThought_LetterFromMyself" : "OS_PitThought_DeadLetterMine") : "OS_PitThought_DrownedLetter");
                 try { PitPost.Write(usedBy); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] writing to the dead: " + e, 81224081); }
                 string t = c != null ? c.Text : null;
@@ -298,6 +306,62 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_SeaHandwriting");
                 MoteMaker.ThrowText(line.DrawPos, map, "*...*", 3f);
                 Messages.Message(p.LabelShort + " has stopped over a line of looping writing on the post office floor, left by an inkwell fanworm, and read it: \"" + Hand.RandomElement() + "\" It is somebody's letter, copied out by the sea from memory.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the envelope mussel (round 1575)
+        public const string MusselDef = "Fish_Pit_EnvelopeRay";
+        public const float MusselReach = 1.5f;
+        public const int MusselLooks = 2, MusselPearl = 4;
+        static readonly string[] Self =
+        {
+            "Dear {C}, it is me, you, later on. It turns out all right, mostly. Wear the warm socks. You know the ones. {C}",
+            "{C}, you will want to give up in the spring. Don't. The summer is worth it. Yours, from further on, {C}",
+            "Dear {C}, I can't say much, they read the post down here. But the thing you are worried about never happens. {C}",
+            "{C}, be kinder to yourself. I have had a long time to think about it and that is the only advice I have. {C}",
+            "Dear {C}, I am writing from a long way off and a long time on. You were right to go down. Come back up, too. {C}",
+            "{C}, you will lose the good knife. It is behind the stove. You are welcome. {C}"
+        };
+
+        static void Mussels(Map map, PitMapMemory mem)
+        {
+            ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
+            if (ld == null) return;
+            var mussels = new List<Pawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == MusselDef && !mem.musselOpened.Contains(f.thingIDNumber)) mussels.Add(f);
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mussels.Count == 0) return;
+                if (p.Downed || !p.RaceProps.Humanlike || mem.musselOpened.Contains(p.thingIDNumber)) continue;
+                Pawn m = null;
+                for (int i = 0; i < mussels.Count; i++) if (mussels[i].Position.InHorDistOf(p.Position, MusselReach)) { m = mussels[i]; break; }
+                if (m == null) { mem.musselNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.musselNear.TryGetValue(p.thingIDNumber, out n);
+                mem.musselNear[p.thingIDNumber] = ++n;
+                if (n < MusselLooks) { MoteMaker.ThrowText(m.DrawPos, map, "*shut tight*", 2.5f); continue; }
+                mem.musselNear.Remove(p.thingIDNumber);
+                mem.musselOpened.Add(p.thingIDNumber);
+                mem.musselOpened.Add(m.thingIDNumber);
+                mussels.Remove(m);
+                Thing t = ThingMaker.MakeThing(ld);
+                CompPitLetter c = t.TryGetComp<CompPitLetter>();
+                if (c != null) { c.custom = Self[Rand.Range(0, Self.Length)].Replace("{C}", p.LabelShort); c.addressee = p.thingIDNumber; c.self = true; }
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                bool pearl = false;
+                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+                if (pd != null && Rand.Chance(1f / MusselPearl))
+                {
+                    Thing pt = ThingMaker.MakeThing(pd);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(pt)) GenPlace.TryPlaceThing(pt, p.PositionHeld, map, ThingPlaceMode.Near);
+                    pearl = true;
+                }
+                MoteMaker.ThrowText(m.DrawPos, map, "*for " + p.LabelShort + "*", 4f);
+                Messages.Message("An envelope mussel lying shut on the floor of the sea's post office, cream and flat as an envelope nobody has opened, has opened a crack for " + p.LabelShort + ", who stood over it long enough. On the mother-of-pearl inside was a letter addressed to " + p.LabelShort + ", by name, in their own handwriting. They do not remember writing it." + (pearl ? " There was a pearl in with it, like a seal." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -680,6 +744,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish: " + e, 81224539); }
                 try { Cancel(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a franking paddlefish cancelling stamps: " + e, 81224561); }
+                try { Mussels(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] an envelope mussel: " + e, 81237650); }
             }
             try { DeadLetters(map, mem, master, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dead-letter office: " + e, 81224541); }

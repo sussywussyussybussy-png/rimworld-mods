@@ -80,6 +80,8 @@ namespace OpenSeas
         public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
         public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell fanworm
         public List<int> fortuned = new List<int>();
+        public Dictionary<int, int> musselNear = new Dictionary<int, int>();  // round 1575: diver -> looks standing over an envelope mussel
+        public List<int> musselOpened = new List<int>();                     // divers an envelope mussel has opened for, and the mussels opened, this dive
         public bool sceneryBought;                              // round 1398: the drowned company bought a board for scenery this dive
         public bool wheelShown;                                 // round 1395: the big wheel's view has pointed out the rare visitor this dive
         public bool shutIn;                                     // round 1394: the escapologist has shut a diver in a cage this dive
@@ -824,6 +826,10 @@ namespace OpenSeas
             if (inkFollow == null) inkFollow = new Dictionary<int, int>();
             Scribe_Collections.Look(ref fortuned, "osFortuned", LookMode.Value);
             if (fortuned == null) fortuned = new List<int>();
+            Scribe_Collections.Look(ref musselNear, "osMusselNear", LookMode.Value, LookMode.Value);
+            if (musselNear == null) musselNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref musselOpened, "osMusselOpened", LookMode.Value);
+            if (musselOpened == null) musselOpened = new List<int>();
             Scribe_Collections.Look(ref readHand, "osReadHand", LookMode.Value);
             Scribe_Values.Look(ref scalesPlaced, "osScalesPlaced", false);
             Scribe_Values.Look(ref deadDoorPlaced, "osDeadDoorPlaced", false);

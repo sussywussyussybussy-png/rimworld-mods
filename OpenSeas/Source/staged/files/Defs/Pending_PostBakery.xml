@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1575: a letter out of an envelope mussel in the sea's post office, in the reader's own hand (PitPost.Mussels) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LetterFromMyself</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter from myself</label>
+        <description>A mussel at the bottom of the sea had a letter in it for me, in my own handwriting, from somewhere further on. I don't remember writing it. I think I will, one day. It was kind.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
