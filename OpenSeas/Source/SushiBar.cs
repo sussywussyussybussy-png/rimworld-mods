@@ -500,6 +500,13 @@
 // gets a small lift for a day and a message says who ate. Any slices beyond the staff are thrown out: a cut
 // cake does not keep, and tomorrow's diners get none of yesterday's.
 //
+// CAKE FOR THE DISHWASHER (round 1643; slicesKept, slicesKeptTick; in LeftoverSlices and ClosedUp, SliceOut;
+// OS_DishwasherSlice). When the night's closing up is still to come, the leftover slices are not handed out at
+// once but kept by on the counter for whoever does the wiping down. When the close-up is done, the one who did it
+// eats first (a slightly better lift than the plain leftover slice, "the washing-up slice"), then the host, then
+// the apprentice, while slices last. If the bar is reopened, or ten hours go by, and nobody has closed up, the
+// slices go to the host and the apprentice as before.
+//
 // CAKE STAND (OS_CakeStand; BarProgress.CakeStandNear, CakeShown, cakeShownDay; CakeStandWatch in BarTick; in
 // Finished). A glass stand built within the bar's six cells. The cake is not carried to it: while a pressed
 // cake is in the bar's reach and the stand is near, the cake is "shown". On the morning of a booked wedding,
@@ -817,6 +824,14 @@
 // such dish goes out instead, of the same kind of dish if there is one, and the old plate stays for somebody
 // who minds less. The bar counts the plates held back, in the ledger under the regulars and in its own text.
 // Flights and sets are not looked at, and neither is a dish from before freshness was kept (age below 0).
+//
+// THE OLD PLATE GOES CHEAP (round 1644; markedDown, cheapFor, cheapSold; in Serve and Finished). A plate held back
+// from the critic or a magnate is marked down ("Marked down" over the bar). The next pauper always takes it when
+// it suits their taste, and an ordinary diner one time in two, unless a named dish fading or the house dish has
+// been put to them first; either way they pay a third less, do not mind its age, and say so in the review. One
+// mark is one plate, so a stack held back twice is two plates at the lower price. Marks are kept on the stack
+// and saved (up to twenty); a mark on a stack that has gone is simply forgotten. The ledger and the bar's text
+// count the plates sold so.
 //
 // THE TANK AT FEEDING TIME (feedRush, set in FeedTanks; in BarMap.DrawTankFish; TankBubble.png). For five
 // seconds of game time after a bar feeds its tank, the fish drawn in every tank by that bar leave their rounds
@@ -3692,6 +3707,9 @@ namespace OpenSeas
         public const int FeedScraps = 3, StarveDays = 3;
         List<int> boatFor = new List<int>();                // CATCH OF THE HOUR: diners whose plate is straight off the boat (not saved)
         public int heldBack;                                // YESTERDAY'S FISH: plates kept from the critic or a magnate
+        public List<int> markedDown = new List<int>();      // THE OLD PLATE GOES CHEAP: stacks (thingIDNumber) with a plate marked down, one entry a plate
+        List<int> cheapFor = new List<int>();               // and the diners being served one (not saved)
+        public int cheapSold;                               // plates sold so
         public const float StaleDays = 3f;
         public int feedRush = -1;                           // THE TANK AT FEEDING TIME: the tick the rush ends (not saved)
         public const int RushTicks = 300;
@@ -5131,24 +5149,53 @@ namespace OpenSeas
             return -1;
         }
         // LEFTOVER SLICES
+        public int slicesKept, slicesKeptTick = -1;     // CAKE FOR THE DISHWASHER: slices kept by for whoever closes up, and since when
         void LeftoverSlices()
         {
-            if (cakeSlices <= 0 || !Spawned || Hours || AnySeated) return;
+            if (!Spawned) return;
+            // CAKE FOR THE DISHWASHER: nobody closed up after all, so the kept slices go the old way.
+            if (slicesKept > 0 && (Hours || Find.TickManager.TicksGame - slicesKeptTick > 25000))
+            {
+                int kept = slicesKept;
+                slicesKept = 0;
+                SliceOut(null, kept);
+            }
+            if (cakeSlices <= 0 || Hours || AnySeated) return;
             int left = cakeSlices;
             cakeSlices = 0;
+            if (open && CloseDef != null && host != null)
+            {
+                // CAKE FOR THE DISHWASHER: the close-up is still to come tonight; the slices wait on the counter.
+                slicesKept += left;
+                slicesKeptTick = Find.TickManager.TicksGame;
+                MoteMaker.ThrowText(DrawPos, Map, "Cake kept by for whoever closes up", new Color(1f, 0.9f, 0.8f), 3.5f);
+                return;
+            }
+            SliceOut(null, left);
+        }
+        // Hands out leftover slices: the one who closed up first (if any), then the host, then the apprentice.
+        void SliceOut(Pawn scrubber, int left)
+        {
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LeftoverSlice");
+            ThoughtDef wash = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_DishwasherSlice");
             string who = null;
-            Pawn[] staff = new Pawn[] { host, apprentice };
+            string washer = null;
+            Pawn[] staff = new Pawn[] { scrubber, host, apprentice };
+            var fed = new List<Pawn>();
             for (int i = 0; i < staff.Length && left > 0; i++)
             {
                 Pawn p = staff[i];
-                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Downed) continue;
-                if (i == 1 && p == host) continue;
-                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
-                who = who == null ? p.LabelShort : who + " and " + p.LabelShort;
+                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Downed || fed.Contains(p)) continue;
+                fed.Add(p);
+                ThoughtDef give = (i == 0 && wash != null) ? wash : th;
+                if (give != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(give);
+                if (i == 0) washer = p.LabelShort;
+                else who = who == null ? p.LabelShort : who + " and " + p.LabelShort;
                 left--;
             }
-            if (who != null) Messages.Message("The slices of cake left over at " + Label + " went to " + who + " at closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            if (washer != null)
+                Messages.Message("The slice of cake kept by at " + Label + " went to " + washer + ", who wiped the counter down" + (who != null ? ", and the rest to " + who : "") + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            else if (who != null) Messages.Message("The slices of cake left over at " + Label + " went to " + who + " at closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
         // CAKE STAND
         public int cakeShownDay = -1;
@@ -5607,6 +5654,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref flightsSold, "flightsSold");
             Scribe_Values.Look(ref heldBack, "heldBack");
+            Scribe_Collections.Look(ref markedDown, "markedDown", LookMode.Value);      // THE OLD PLATE GOES CHEAP
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && markedDown == null) markedDown = new List<int>();
+            Scribe_Values.Look(ref cheapSold, "cheapSold");
             Scribe_Collections.Look(ref praiseNames, "praiseNames", LookMode.Value);
             Scribe_Collections.Look(ref praiseFives, "praiseFives", LookMode.Value);
             Scribe_Collections.Look(ref monthNames, "monthNames", LookMode.Value);
@@ -5785,6 +5835,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref fedRun, "fedRun");
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref cakeSlices, "cakeSlices");
+            Scribe_Values.Look(ref slicesKept, "slicesKept");      // CAKE FOR THE DISHWASHER
+            Scribe_Values.Look(ref slicesKeptTick, "slicesKeptTick", -1);
             Scribe_Values.Look(ref cakeDay, "cakeDay", -1);
             Scribe_Values.Look(ref shaveLeft, "shaveLeft");
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
@@ -8073,6 +8125,8 @@ namespace OpenSeas
             }
             try { ClosingDrink(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
+            try { if (slicesKept > 0) { int kept = slicesKept; slicesKept = 0; SliceOut(by, kept); } }      // CAKE FOR THE DISHWASHER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cake for the dishwasher: " + e, 81237990); }
             try { EmptyBox(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] emptying the strongbox: " + e, 81223818); }
             try { CalledOut(); }
@@ -12995,6 +13049,13 @@ namespace OpenSeas
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tooth on the net, at the counter: " + e, 81223942); }
+                try       // THE OLD PLATE GOES CHEAP: offered to a pauper always, to an ordinary diner one time in two
+                {
+                    if (pick == null && !BanquetOn && markedDown != null && markedDown.Count > 0 && (purse == Diners.Pauper || (purse == Diners.Ordinary && Rand.Chance(0.5f))))
+                        for (int i = 0; i < from.Count; i++)
+                            if (markedDown.Contains(from[i].thingIDNumber)) { pick = from[i]; break; }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the old plate goes cheap, offered: " + e, 81237992); }
                 if (pick == null && purse == Diners.Pauper)
                     for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName == PickledName) { pick = stock[i]; break; }
                 if (pick != null) { }
@@ -13034,9 +13095,18 @@ namespace OpenSeas
                     }
                     if (fresher != null)
                     {
+                        Thing stale = pick;
                         pick = fresher;
                         heldBack++;
                         MoteMaker.ThrowText(DrawPos, Map, "The fresher plate for " + diner.LabelShort, new Color(0.8f, 0.95f, 1f), 3.5f);
+                        try       // THE OLD PLATE GOES CHEAP
+                        {
+                            if (markedDown == null) markedDown = new List<int>();
+                            if (markedDown.Count >= 20) markedDown.RemoveAt(0);
+                            markedDown.Add(stale.thingIDNumber);
+                            MoteMaker.ThrowText(stale.DrawPos, Map, "Marked down", new Color(0.95f, 0.85f, 0.6f), 3.5f);
+                        }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the old plate goes cheap, marked: " + e, 81237991); }
                     }
                 }
             }
@@ -13054,6 +13124,15 @@ namespace OpenSeas
             lastGlazed = cd != null && cd.glazed;       // THE GLAZE ASKED FOR (round 1609)
             if (diner != null && HotDay && !BanquetOn && HotPlate(def)) { if (hotFor.Count > 40) hotFor.RemoveRange(0, 20); hotFor.Add(diner.thingIDNumber); }
             if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
+            try       // THE OLD PLATE GOES CHEAP: a marked plate taken by a pauper or an ordinary diner
+            {
+                if (diner != null && markedDown != null && !BanquetOn && !Critic.Is(diner) && Diners.Purse(diner) <= Diners.Ordinary && markedDown.Remove(pick.thingIDNumber))
+                {
+                    if (cheapFor.Count > 40) cheapFor.RemoveRange(0, 20);
+                    cheapFor.Add(diner.thingIDNumber);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the old plate goes cheap, served: " + e, 81237993); }
             value = pick.MarketValue;
             UseNote(pick);
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
@@ -14213,6 +14292,12 @@ namespace OpenSeas
             if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;
             if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f; else if (cutFrom == FishGrade.Rare) price *= 1.1f;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
+            if (diner != null && cheapFor.Remove(diner.thingIDNumber) && !feast)        // THE OLD PLATE GOES CHEAP
+            {
+                price *= 2f / 3f;
+                cheapSold++;
+                why += ", an older plate at a third off, and none the worse for it";
+            }
             bool leftover = false;
             try { if (LimitOn && def == limitDef && !feast && LeftoverToday > 0) { leftover = true; leftoverN--; why += ", one of yesterday's run, at the plain price"; } }      // LEFTOVER LIMITED PLATES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover limited plates: " + e, 81223900); }
@@ -15262,7 +15347,7 @@ if (BarProgress.FishOfDay != null)
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled unless the room is cool.");
-            if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
+            if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + (cheapSold > 0 ? ", " + cheapSold + " sold on at a third off" : "") + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
             if (founder != null) sb.AppendLine("Founder: " + founder.LabelShort + " served the first plate" + (founder.Dead ? " (gone now)." : "."));      // THE FOUNDER'S TOAST
@@ -17187,7 +17272,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
-            if (bar.heldBack > 0) regularLines.Add("Plates of old fish held back from the critic and magnates, a fresher one sent instead: " + bar.heldBack + ".");
+            if (bar.heldBack > 0) regularLines.Add("Plates of old fish held back from the critic and magnates, a fresher one sent instead: " + bar.heldBack + (bar.cheapSold > 0 ? "; marked down and sold on to those who mind less: " + bar.cheapSold : "") + ".");
             Section(l, "The regulars", regularLines);
             List<string> complaintLines = bar.ComplaintLines();
             if (complaintLines.Count > 0) Section(l, "The complaint book", complaintLines);
