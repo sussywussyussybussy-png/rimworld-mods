@@ -4,7 +4,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_HeartOfTheSea</defName>
     <label>heart of the sea</label>
-    <description>The heart of the Devil Whale, hardened into something between flesh and pearl. It is cold, and wet no matter how long it is kept dry, and it pulses slowly in time with tides that are not there. Those who crush it in their hands take the sea into themselves: the waves will never touch them again, and the water will answer when they call.</description>
+    <description>The heart of the Devil Whale, hardened into something between flesh and pearl. It is cold, and wet no matter how long it is kept dry, and it pulses slowly in time with tides that are not there.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/HeartOfTheSea</texPath>

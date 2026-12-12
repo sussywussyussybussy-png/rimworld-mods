@@ -23,7 +23,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>OS_SushiCounter</defName>
     <label>sushi counter</label>
-    <description>A long counter of pale wood with a case of ice at one end, a board, and a knife that is used for nothing else. Fish of any kind is cut and dressed here into nigiri, sashimi platters and tempura, and it is the only place a leviathan's flesh can be made into the dish it deserves. How good a dish is depends on the cook, on how fine the fish is, and on how fresh.</description>
+    <description>A long counter of pale wood with a case of ice at one end, a board, and a knife that is used for nothing else. Cooks who work at it grow quiet and careful, and talk of a leviathan's flesh the way others talk of weather.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/SushiCounter</texPath>
@@ -94,7 +94,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Nigiri</defName>
     <label>nigiri</label>
-    <description>Slices of raw fish pressed onto small blocks of rice, two bites each. The plainest thing a sushi counter makes and the hardest to hide a mistake in.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>Slices of raw fish pressed onto small blocks of rice, two bites each. The plainest thing a sushi counter makes, and the hardest to hide a mistake in.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Nigiri</texPath>
     </graphicData>
@@ -111,7 +111,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_SashimiPlatter</defName>
     <label>sashimi platter</label>
-    <description>Raw fish and nothing else, cut three ways and laid out in rows. It is all fish, so it is only as good as the fish.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>Raw fish and nothing else, cut three ways and laid out in rows. It is all fish, so it is only ever as good as the fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SashimiPlatter</texPath>
     </graphicData>
@@ -128,7 +128,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_GrilledFish</defName>
     <label>grilled seafood</label>
-    <description>A fish, or a cut from some other creature of the sea, scored and grilled over a hard heat until the skin blisters. Any stove will do it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>A fish, or a cut from some other creature of the sea, scored and grilled over a hard heat until the skin blisters. Any stove will do it, and most cooks learned on it.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/GrilledFish</texPath>
     </graphicData>
@@ -145,7 +145,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_FishStew</defName>
     <label>fish stew</label>
-    <description>Fish simmered with whatever vegetables there are until the two cannot be told apart. Filling, forgiving, and better the next day.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>Fish simmered with whatever vegetables there are until the two cannot be told apart. Filling, forgiving, and better the next day.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/FishStew</texPath>
     </graphicData>
@@ -162,7 +162,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Tempura</defName>
     <label>fish tempura</label>
-    <description>Pieces of fish in a batter so light it shatters, fried for less than a minute.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>Pieces of fish in a batter so light it shatters, fried for less than a minute and eaten before the steam has finished rising.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Tempura</texPath>
     </graphicData>
@@ -179,7 +179,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Whale</defName>
     <label>devil's cut</label>
-    <description>The Devil Whale's dark flesh, fanned on black lacquer round a drop of its own rendered fat. It is the richest thing most people will ever eat.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The Devil Whale's dark flesh, fanned on black lacquer round a drop of its own rendered fat. It is the richest thing most people will ever eat.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureWhale</texPath>
     </graphicData>
@@ -199,7 +199,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Feeder</defName>
     <label>feeder's feast</label>
-    <description>The Feeder's sweet purple flesh with a sauce made from everything it ever ate. It fed on the whole sea, and now the whole sea is on a plate.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The Feeder's sweet purple flesh with a sauce made from everything it ever ate. It fed on the whole sea, and now the whole sea is on a plate.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureFeeder</texPath>
     </graphicData>
@@ -219,7 +219,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Driller</defName>
     <label>driller carpaccio</label>
-    <description>The Driller's pale flesh cut thin enough to read through, dressed with green oil and one amber bead. It tastes of stone and cold water.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The Driller's pale flesh cut thin enough to read through, dressed with green oil and one amber bead. It tastes of stone and cold water.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureDriller</texPath>
     </graphicData>
@@ -239,7 +239,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Envoy</defName>
     <label>the king's last word</label>
-    <description>The King of Herrings, almost clear, laid like a crest round a pearl. Nobody speaks while it is eaten.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The King of Herrings, almost clear, laid like a crest round a pearl. Nobody speaks while it is eaten.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureEnvoy</texPath>
     </graphicData>
@@ -259,7 +259,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Crab</defName>
     <label>beachcomber's claw</label>
-    <description>The white meat of the Beachcomber's great claw, piled back into a curl of his own shell. He would have traded you for it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The white meat of the Beachcomber's great claw, piled back into a curl of his own shell. He would have traded anyone for it.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureCrab</texPath>
     </graphicData>
@@ -279,7 +279,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_God</defName>
     <label>communion</label>
-    <description>Flesh from God's shell on a plate edged in gold. It is warm, it does not taste the same twice, and the cook would rather not talk about making it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>Flesh from God's shell on a plate edged in gold. It is warm, it does not taste the same twice, and the cook would rather not talk about making it.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureGod</texPath>
     </graphicData>
@@ -299,7 +299,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Gull</defName>
     <label>mother carey's breast</label>
-    <description>The storm gull's dark breast, seared for a breath and sliced, with a sauce the colour of a squall. The only dish at the counter that ever flew.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The storm gull's dark breast, seared for a breath and sliced, with a sauce the colour of a squall. The only dish at the counter that ever flew.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureGull</texPath>
     </graphicData>
@@ -944,7 +944,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_SushiBar</defName>
     <label>sushi bar</label>
-    <description>A dark bar with a red runner, three places laid, and a lantern at each end. Pick a colonist as its host and keep dishes within reach of it (a shelf will do). While it is open, from mid-morning until late evening, visitors, traders and caravan people come and sit down on the side away from the host. The host is called over and serves them a dish. They pay its worth in silver, tip if they liked it, and leave a review.\n\nReviews make the bar's reputation: the dish's quality counts most, then how long they waited, how good the host is with people, and how fine the room is. A bar that is well known is paid more for every plate, draws parties of visitors who come only to eat, and is sent requests for a particular dish at a particular quality, with a large reward.</description>
+    <description>A dark bar with a red runner, three places laid and a paper lantern at each end. Strangers off the road sit down at it as if they had been expected, and some of them come back with friends.</description>
     <thingClass>OpenSeas.Building_SushiBar</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/SushiBar</texPath>
@@ -1011,7 +1011,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Chirashi</defName>
     <label>chirashi bowl</label>
-    <description>A deep bowl of seasoned rice with cut fish scattered over it, as much fish as rice. The cooks learned it from serving at the bar.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>A deep bowl of seasoned rice with cut fish scattered over it, as much fish as rice. The cooks learned it from serving at the bar, mostly from what diners left uneaten.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Chirashi</texPath>
     </graphicData>
@@ -1028,7 +1028,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Omakase</defName>
     <label>omakase</label>
-    <description>The cook's choice: nine small pieces, each different, each the best of what there was that day, set down in the order they should be eaten. The cooks learned it from long service at the bar.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>The cook's choice: nine small pieces, each different, each the best of what there was that day, set down in the order they should be eaten. Nobody who orders it is ever told what is coming.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Omakase</texPath>
     </graphicData>
@@ -1200,7 +1200,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarLantern</defName>
     <label>paper lantern</label>
-    <description>A red paper lantern on a short post, with a candle that does not need tending. It lights its corner, and a sushi bar with one within six cells is reviewed half a star better.\n\nIt can be filled with the Devil Whale's rendered oil, which burns a whole season with a cold blue-green flame.</description>
+    <description>A red paper lantern on a short post, with a candle that never seems to need tending. Filled with the Devil Whale's rendered oil, it burns a cold blue-green all season.</description>
     <thingClass>OpenSeas.Building_BarLantern</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarLantern</texPath>
@@ -1771,7 +1771,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CatchBoard</defName>
     <label>catch board</label>
-    <description>A slate on a stand, chalked up with what is in the stores: every kind of fish the colony holds, tier by tier, how many are live from a tank, what the fish of the day is, and what the sushi bars are waiting for. Select it to read it in brief, or use its Read button for the whole board. With its Alert ticked, a letter tells you when a new fish is wanted and where it swims.</description>
+    <description>A slate on a stand, chalked up with what is in the stores, fish by fish, and what the fish of the day is. Whoever keeps it has small neat handwriting and strong opinions about herring.</description>
     <thingClass>OpenSeas.Building_CatchBoard</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -1838,7 +1838,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_TeaLeaves</defName>
     <label>tea leaves</label>
-    <description>The young leaves of the tea bush, rolled and dried. A stove or a sushi counter brews them by the pot.</description>
+    <description>The young leaves of the tea bush, rolled and dried until they rustle like paper. They smell of grass and of somebody's grandmother's kitchen.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/TeaLeaves</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -2011,7 +2011,7 @@
       <li Class="OpenSeas.CompProperties_Picked" />
     </comps>
     <label>radish root</label>
-    <description>A long white radish. A counter or stove grates it into garnish for fried dishes.</description>
+    <description>A long white radish, cold and heavy, with a little earth still on it. Grated, it is sharp enough to make the eyes water, and the cook grates it anyway, every morning, without a word.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/RadishRaw</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -2130,7 +2130,7 @@
       <li Class="OpenSeas.CompProperties_Picked" />
     </comps>
     <label>citron</label>
-    <description>A small sour citrus fruit. A counter or stove cuts it into wedges for grilled dishes.</description>
+    <description>A small sour citrus fruit with a knobbled yellow skin. Its smell stays on the fingers for the rest of the day.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/CitronRaw</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -2249,7 +2249,7 @@
       <li Class="OpenSeas.CompProperties_Picked" />
     </comps>
     <label>scallions</label>
-    <description>A bunch of green onions. A counter or stove chops them into garnish for stews.</description>
+    <description>A bunch of green onions tied with a twist of grass, white at the root and green at the tips, with the smell of a kitchen garden after rain still on them.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/ScallionRaw</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -2649,7 +2649,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarSign</defName>
     <label>house signboard</label>
-    <description>A wooden board hung from a post, with a pale panel for a painting. Set within six cells of a sushi bar that has a dish of the house, it shows that dish, and people passing are drawn in: the bar's seats fill 15% faster, and a little faster still for every step of the house dish's streak. It does nothing for a bar with no dish of the house.</description>
+    <description>A wooden board hung from a post, with a pale panel for a painting of the dish the house is proudest of. People passing on the road slow down to look at it, and some of them stop.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarSign</texPath>
@@ -2738,7 +2738,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_TeaCup</defName>
     <label>cup of green tea</label>
-    <description>A cup of green tea, poured from the pot. Colonists drink it for pleasure. It leaves them calm for a few hours and takes the edge off their tiredness. It does not go off, and nobody has ever needed it badly.</description>
+    <description>A cup of green tea, poured from the pot and still too hot to hold. It smells of grass after rain, and whoever drinks it tends to sit down for a while.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/TeaCup</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -2854,7 +2854,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_GuestBook</defName>
     <label>guest book</label>
-    <description>A thick book open on a small stand, with a brush beside it. While the colony has one, the best thing a diner says at the bar each day is written in it when the day is over, and the last hundred entries stay. Every ten entries are a point of beauty, up to ten. Select it to see the latest, or use its Read button for all of them. One book is enough for a map.</description>
+    <description>A thick book open on a small stand, with a brush beside it. At the end of each day the best thing a diner said at the bar is written in it, and some of the entries are quite strange.</description>
     <thingClass>OpenSeas.Building_GuestBook</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -2963,7 +2963,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_IceSaw</defName>
     <label>ice saw</label>
-    <description>A rack with a long two-handed saw and a pair of tongs on it. When it is freezing outdoors, use its Cut ice button to send a colonist to the nearest water within forty cells: they saw fifteen blocks of ice from the edge and leave them there to be hauled.\n\nA block of ice melts in four days in the warm. In an ice box it lasts twice that, and while there is a block in the box everything else in it keeps four times as long as in the open, instead of twice.</description>
+    <description>A rack with a long two-handed saw and a pair of tongs, for cutting blocks of ice out of frozen water. The teeth are worn bright, and the tongs remember a great many cold mornings.</description>
     <thingClass>OpenSeas.Building_IceSaw</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/IceSaw</texPath>
@@ -3027,7 +3027,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_WaitingBench</defName>
     <label>waiting bench</label>
-    <description>A long low bench with a cushion, for those waiting for a seat. With one within six cells of a sushi bar, people who queue wait at the bench, and wait twice as long before they give up. If the bar pours tea and has a pot and a host, each of them is poured a cup while they wait, and leaves a few silver for it.</description>
+    <description>A long low bench with a cushion, for those waiting for a seat at the bar. People who would not otherwise speak to each other end up talking on it.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/WaitingBench</texPath>
@@ -3058,7 +3058,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_SushiBarLong</defName>
     <label>long sushi bar</label>
-    <description>A sushi bar five places long. It is a sushi bar in every way (a host, dishes within reach, reviews, a reputation of its own) with five seats instead of three, so a busy house can seat people instead of queueing them. It can only be laid out on a map where a sushi bar has already reached a reputation of 50. Its reputation starts from nothing: it is a new bar.</description>
+    <description>A sushi bar five places long, built for a house that has grown busy. The wood is new and smells of cedar, and it has no name of its own yet.</description>
     <thingClass>OpenSeas.Building_SushiBar</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/SushiBarLong</texPath>
@@ -3109,7 +3109,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarPlanter</defName>
     <label>kitchen planter</label>
-    <description>A long box of good black earth with a small shaded lamp on a hoop over it. It grows the bar's own crops and no others: wasabi, soy, tea, radish, citron and scallion. The earth is richer than the ground and the lamp is enough light for the two cells, so it can stand indoors beside the kitchen and needs no power. Choose what it grows as you would for a hydroponics basin.</description>
+    <description>A long box of good black earth with a small shaded lamp on a hoop over it, set beside the kitchen. Wasabi, tea and scallion grow in it, and somebody talks to them.</description>
     <thingClass>Building_PlantGrower</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarPlanter</texPath>
@@ -3223,7 +3223,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_SoyCask</defName>
     <label>soy cask</label>
-    <description>A cedar cask bound with bamboo hoops, taller than a child. Store bottled soy sauce in it and leave it: after a season (fifteen days) every bottle in it has become aged soy, which is hauled out. Taking all the bottles out starts the count again.\n\nAged soy is worth three times a bottle and every trader takes it. A sushi counter makes aged condiment sets from it, and a raw dish that goes out with one is reviewed a whole star better instead of half.</description>
+    <description>A cedar cask bound with bamboo hoops, taller than a child, for soy sauce to sit in through a whole season and go dark. Nobody is allowed to tap it before then.</description>
     <thingClass>OpenSeas.Building_SoyCask</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -3431,7 +3431,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_GrilledFrame</defName>
     <label>grilled fish frame</label>
-    <description>A fish frame salted and grilled until the bones crackle, picked at with the fingers. It costs the kitchen nothing and the diner very little: at a sushi bar the poor order it gladly, and nobody else will while there is anything better on the counter.\n\nA dish has a quality, here from the cook's hand alone; a better dish lifts the mood more and sells for more.</description>
+    <description>A fish frame salted and grilled until the bones crackle, picked at with the fingers. It costs the kitchen nothing, and the poor order it gladly.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/GrilledFrame</texPath>
     </graphicData>
@@ -3518,7 +3518,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CatBowl</defName>
     <label>cat's bowl</label>
-    <description>A glazed dish for the floor, for the cat that came to the back door. It holds fish trimmings and nothing else. Stood within twelve cells of a sushi bar that has a cat, and kept filled, it keeps the cat close to the bar without a zone, and the cat eats one trimming from it a day. A cat fed at the bowl every day for a season (fifteen days) brings two kittens to it, which are the colony's to keep or sell. Within six cells of the bar, the host also drops a trimming from the bar's stock in it once a day, and a cat fed so keeps vermin down: food in the bar's stock spoils a tenth slower, and the health inspector overlooks one piece of filth.</description>
+    <description>A glazed dish for the floor, for the cat that came to the back door. It holds fish trimmings and nothing else, and the cat has made it very clear that this is correct.</description>
     <thingClass>OpenSeas.Building_CatBowl</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -3674,7 +3674,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_Noren</defName>
     <label>noren</label>
-    <description>A split curtain of indigo cloth on a wooden rod, with the house's mark in white. It hangs across the way in to a sushi bar and is walked through. A diner who sits at a bar with a noren within six cells has left the street behind them: the first five seconds of their wait are not counted, neither against their patience nor in their review.</description>
+    <description>A split curtain of indigo cloth on a wooden rod, with the house's mark in white, hung across the way in to a sushi bar. Walking through it is like leaving the street behind.</description>
     <thingClass>OpenSeas.Building_Noren</thingClass>
     <drawerType>RealtimeOnly</drawerType>
     <graphicData>
@@ -3760,7 +3760,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BottleShelf</defName>
     <label>bottle shelf</label>
-    <description>A small two-tier shelf to stand behind a sushi bar. A bottle appears on it for every regular who has sake kept at the bar, up to six, and each is worth two points of beauty. With three bottles or more on show, a bar within six cells looks like a place with a following and fills its seats a tenth faster. A second shelf adds nothing.</description>
+    <description>A small two-tier shelf behind a sushi bar, where the regulars' own bottles of sake are kept, each with a name on a paper tag. A full shelf says the house has friends.</description>
     <thingClass>OpenSeas.Building_BottleShelf</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BottleShelf</texPath>
@@ -3820,7 +3820,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarCertificate</defName>
     <label>clean bill certificate</label>
-    <description>A framed certificate from the health inspector, on a small stand. Installed within six cells of the sushi bar that earned it, it shows the bar's clean bills and how many it has had in a row. Its gold seal shines while the bar's last inspection was clean, and is dull after a failed one. Three clean bills in a row halve the next fine.</description>
+    <description>A framed certificate from the health inspector on a small stand, with a gold seal that shines when the kitchen is clean and goes dull when it is not. The host polishes the glass every morning.</description>
     <thingClass>OpenSeas.Building_BarCertificate</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/Certificate</texPath>
@@ -3870,7 +3870,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_TeaSet</defName>
     <label>jade tea set</label>
-    <description>A pot and cups cut from jade, thin enough for the tea to show through. It is not used up. Kept within reach of a sushi bar whose host makes the tea ceremony, the ceremony is worth a star and a half instead of one, and the host learns something of art from each one made with it. The set is carved with a quality: an excellent one or better is worth a further half star, and a legendary set has a name of its own, written on the fame scroll the first time tea is made in it.</description>
+    <description>A pot and cups cut from jade, thin enough for the tea to show through, green within green. Whoever pours from it slows down without meaning to.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/TeaSet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -4313,7 +4313,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_Ambergris</defName>
     <label>ambergris</label>
-    <description>A grey, waxy lump from the gut of the Devil Whale, found floating where it has passed. It smells of the sea and of something sweeter, and is worth a great deal by the shaving. It does not go off. Kept within reach of a sushi bar, a shaving finishes the plate of a wealthy diner, a magnate or the critic, and is worth a star.</description>
+    <description>A grey, waxy lump from the gut of the Devil Whale, found floating where it has passed. It smells of the sea and of something sweeter, and is worth a great deal by the shaving.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Ambergris</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -4339,7 +4339,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_MenuStand</defName>
     <label>menu stand</label>
-    <description>A small lectern with the day's menu written out on it, for people to read before they sit. With one within reach of a sushi bar, a diner who came wanting a kind of dish the bar does not have chooses from what there is and is not let down by it: the review loses nothing. Best set by the waiting bench.</description>
+    <description>A small lectern with the day's menu written out on it in a careful hand, for people to read before they sit. Some of them read it twice and order the same thing as always.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/MenuStand</texPath>
@@ -4374,7 +4374,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_HerbShelf</defName>
     <label>herb shelf</label>
-    <description>A small shelf of potted herbs: shiso, mitsuba, a little sansho. Within reach of a sushi bar, every plate goes out with a sprig from it, which costs nothing and is worth a quarter star. The herbs are watered once a day when the bar is open with its host about; left two days without, they droop and give nothing until watered again.</description>
+    <description>A small shelf of potted herbs: shiso, mitsuba, a little sansho. The host waters them every morning and pinches off a sprig for each plate. Left too long, they droop and sulk.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/HerbShelf</texPath>
@@ -4403,7 +4403,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Pickled</defName>
     <label>pickled fish</label>
-    <description>Fish salted down and pickled in a crock, eaten cold with whatever there is. It keeps thirty days where other dishes keep three. At a sushi bar the poor ask for it before anything else, think the better of the house for having it, and tip for it.\n\nA dish has a quality. Better fish and a better cook make a better dish; a better dish lifts the mood more and sells for more.</description>
+    <description>Fish salted down and pickled in a crock, eaten cold with whatever there is. It keeps for a month and tastes of a hard winter, and the poor ask for it first.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/PickledFish</texPath>
     </graphicData>
@@ -4603,7 +4603,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_PressedCake</defName>
     <label>pressed sushi cake</label>
-    <description>Three tiers of pressed sushi, each of a different cut of fish, built up like a cake and dressed with roe and leaves. Nobody orders it. Kept within reach of a sushi bar, it is cut at a wedding, or when a regular is served on their birthday: four slices, a star each for the four who get one.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish.</description>
+    <description>Three tiers of pressed sushi, each a different cut of fish, built up like a cake and dressed with roe and leaves. Nobody orders it; it is cut at weddings and birthdays, and everyone remembers who got a slice.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/PressedCake</texPath>
     </graphicData>
@@ -4676,7 +4676,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_Perfume</defName>
     <label>ambergris perfume</label>
-    <description>A small bottle of scent fixed with ambergris from the Devil Whale. Somebody who puts it on has had some recreation and is in a better mood for six days. One bottle, one wearing. The Devil Whale knows the smell: one who wears it is noticed half as often taking a pilot fish, is slower to be turned on, and is fought a fifth less long.\n\nUsed by someone in the sea or on a deck afloat while the whale is passing in peace, the bottle is poured on the water instead: the whale gives that place a wide berth for the rest of its pass.</description>
+    <description>A small bottle of scent fixed with ambergris from the Devil Whale. It smells of salt and of something sweet and very old, and the whale, it is said, knows the smell when it passes.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Perfume</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -5002,7 +5002,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_OldIronTrophy</defName>
     <label>old iron</label>
-    <description>A whaling harpoon, bent and pitted, cut out of the back of the Devil Whale after it was killed. Somebody threw it long ago and did not live to throw another. Mounted on its stand it is a fine and grim thing to have in a room.\n\nMounted within six cells of a sushi bar it is a talking point: the whale's own flesh is half a star better eaten under it, and the host tells its story to the first diner of each day.</description>
+    <description>A whaling harpoon, bent and pitted, cut out of the back of the Devil Whale after it was killed. Somebody threw it long ago and did not live to throw another. On its stand it is a fine and grim thing to have in a room.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Leviathan/OldIronTrophy</texPath>
@@ -5075,7 +5075,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_DisplayCase</defName>
     <label>display case</label>
-    <description>A glass case on a wooden stand, for one plate of the bar's best work. Stood within six cells of a sushi bar, it is filled by an order on the case with the finest plate in the bar's stock. Nothing spoils inside it. While a plate is on show the bar's seats fill faster: 3% for an awful plate, up to 21% for a legendary one. The plate can be taken out again and sold or eaten.</description>
+    <description>A glass case on a wooden stand, for one plate of the bar's best work. Nothing spoils behind the glass, and people stop on their way in to look at it the way they would look at a painting.</description>
     <thingClass>OpenSeas.Building_DisplayCase</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/DisplayCase</texPath>
@@ -5193,7 +5193,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_Shamisen</defName>
     <label>shamisen</label>
-    <description>A three-stringed instrument with a long neck and a skin-covered body, kept on a stand. Within six cells of a sushi bar that has a house musician, it is what they play. The better it was made, the longer diners will sit and wait while it is played: 15% longer for an awful one, a quarter for a normal one, half as long again for a legendary one.</description>
+    <description>A three-stringed instrument with a long neck and a skin-covered body, kept on a stand by the bar. Played of an evening, it makes the diners forget how long they have been waiting.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/Shamisen</texPath>
@@ -5414,7 +5414,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Karaage</defName>
     <label>fried fish bites</label>
-    <description>Bite-sized pieces of fish, steeped in soy, dusted and fried twice until the outside crackles. Eaten hot, with the fingers.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>Bite-sized pieces of fish, steeped in soy, dusted and fried twice until the outside crackles. Eaten hot, with the fingers, and never enough of them.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Karaage</texPath>
     </graphicData>
@@ -5553,7 +5553,7 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Hotpot</defName>
     <label>fish hotpot</label>
-    <description>A wide pot of fish stock kept at a simmer, with fish and vegetables put in a few at a time and eaten as they are done. A winter dish, and one to share.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <description>A wide pot of fish stock kept at a simmer, with fish and vegetables put in a few at a time and eaten as they are done. A winter dish, and one to share.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Hotpot</texPath>
     </graphicData>
@@ -5893,7 +5893,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_FestivalStall</defName>
     <label>festival stall</label>
-    <description>A small wooden stall with a striped awning, for the yard outside a sushi bar. Stood within twelve cells of a bar that keeps the festivals, it sells the festival's dish on festival nights to people passing who do not come in to sit: every half hour of the evening one plate of that style is taken from the bar's stock and paid for at once, at the bar's price with the festival's quarter on top. No seat, no review. The rest of the year it is only a stall.</description>
+    <description>A small wooden stall with a striped awning, for the yard outside a sushi bar. On festival nights it smells of hot oil and lanterns; the rest of the year it is only a stall, and the cat sleeps under it.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/FestivalStall</texPath>
@@ -5988,7 +5988,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_ShellHorn</defName>
     <label>shell horn</label>
-    <description>A great spiral shell with its tip cut off for blowing, carved here out of wood where no such shell is to be had. It is not used up. When the Devil Whale sings in the night after passing in peace, a colonist who is awake and out of doors with a shell horn within fifteen cells, or carrying one, answers it. The next Devil Whale to pass that shore is a little slower to anger.</description>
+    <description>A great spiral shell with its tip cut off for blowing, carved here out of wood where no such shell is to be had. Some nights, after the Devil Whale has sung, somebody goes out and answers it.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/ShellHorn</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -6148,7 +6148,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_TrophyBoard</defName>
     <label>trophy board</label>
-    <description>An oval board of dark wood on a short post, with a brass label at the foot. A legendary fish can be mounted on it instead of being cooked: the board then shows the fish in its own colours and says who landed it. Within six cells of a sushi bar a mounted trophy lifts the bar's name a little with every plate of four stars or better.</description>
+    <description>An oval board of dark wood on a short post, with a brass label at the foot for the name of whoever landed the fish mounted on it. Diners like to argue about whether it was really that big.</description>
     <thingClass>OpenSeas.Building_TrophyBoard</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -6385,7 +6385,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PicklingCrock</defName>
     <label>pickling crock</label>
-    <description>A big stoneware crock with a wooden lid and a stone to weigh it down. Store fish in it and leave it: after five days up to twelve of the fish have become pickled fish, set down beside it, with no cook's work at all. Fish does not go off while it is in the brine. Taking all the fish out starts the count again.\n\nPickled fish keeps thirty days, and at a sushi bar the poor ask for it before anything else.</description>
+    <description>A big stoneware crock with a wooden lid and a stone to weigh it down, for fish to sit in brine until it turns. The kitchen smells of it for days, and nobody minds.</description>
     <thingClass>OpenSeas.Building_PicklingCrock</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -6532,7 +6532,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_TeachersKnife</defName>
     <label>teacher's knife</label>
-    <description>A long single-edged knife for cutting fish, its handle dark with years of somebody else's hand. A teacher hands one to a pupil who opens a bar of their own. Kept within reach of a sushi bar, every plate cut there is a quarter star better. It would fetch a good price, and the teacher would hear of it.</description>
+    <description>A long single-edged knife for cutting fish, its handle dark with years of somebody else's hand. A teacher gives one to a pupil who opens a bar of their own, and would hear of it if it were ever sold.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/TeachersKnife</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -6609,7 +6609,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CakeStand</defName>
     <label>cake stand</label>
-    <description>A footed glass stand under a glass dome, for a pressed cake to be seen before it is cut. Built within six cells of a sushi bar it shows off whatever pressed cake the bar has in reach (the cake stays where it is stored). On the morning of a wedding a cake on show brings people in off the road, and until it is cut everyone who eats at the bar thinks a little better of their plate.</description>
+    <description>A footed glass stand under a glass dome, for a pressed cake to be seen before it is cut. On a wedding morning people come in off the road just to look at it.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/CakeStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -6661,7 +6661,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_StandbyStool</defName>
     <label>standby stool</label>
-    <description>A folding stool, kept folded against the wall within six cells of a sushi bar. When a seat held for a booking has been given away and the party turns out to have been only late, the host puts it out for them and the booking is saved, though each of the party thinks half a star less of the evening for it. Without it they leave, and say what they think.</description>
+    <description>A folding stool kept folded against the wall near a sushi bar, for the party that turns up late after all. It has saved more evenings than anyone will admit.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/StandbyStool</texPath>
@@ -6699,7 +6699,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_ReminderCard</defName>
     <label>reminder card</label>
-    <description>A thin wooden card with the bar's name burnt into it and a space for the hour. Kept within reach of a sushi bar that takes bookings, one is sent at noon to each party booked for the evening when the host has not the gift of doing it by word (Social under 8). A party sent a card comes, and on time, or says at noon that it will not.</description>
+    <description>A thin wooden card with the bar's name burnt into it and a space for the hour, sent out at noon to those booked for the evening. Some guests keep them.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/ReminderCard</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -6767,7 +6767,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_RotaBoard</defName>
     <label>rota board</label>
-    <description>A small board on a post with five pegs and two names, showing who serves at the bar on each day of the five-day week. Built within six cells of a sushi bar that has a rota set (on its menu), it lets the regulars see whose day it is: one who favours today's server may come for it, and tips a tenth more when served by the one they favour.</description>
+    <description>A small board on a post with five pegs and two names, showing who serves at the bar on each day of the week. Regulars check it on their way past, and some of them have a favourite.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/RotaBoard</texPath>
@@ -6849,7 +6849,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_SnackBowl</defName>
     <label>snack bowl</label>
-    <description>A wide lacquered bowl on a low stand, for the bar's snacks. Kept within six cells of a sushi bar, it lets the host offer a portion to those waiting in the queue and not only to the seated: one who takes it pays for it and is content to wait a while longer. The bar's own text says how many portions are left.</description>
+    <description>A wide lacquered bowl on a low stand, for the bar's snacks, passed along the queue to those still waiting for a seat. It is never quite as full as it was a moment ago.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/SnackBowl</texPath>
@@ -6932,7 +6932,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_MisoCrock</defName>
     <label>miso crock</label>
-    <description>A squat dark crock with a cedar lid, kept somewhere cool and left alone. Store tubs of miso in it: after ten days up to ten of them have become aged miso, set down beside it. Miso does not go off while it is in the crock. Taking all the miso out starts the count again.\n\nAged miso is worth more than twice the young, keeps twice as long, and at a sushi bar makes the soup course a star and a half.</description>
+    <description>A squat dark crock with a cedar lid, kept somewhere cool and left alone while the miso in it goes dark and deep. Nobody is meant to lift the lid to see how it is doing.</description>
     <thingClass>OpenSeas.Building_MisoCrock</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -6989,7 +6989,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_AgedMiso</defName>
     <label>aged miso</label>
-    <description>Miso that has stood ten days in the crock and gone dark, deep and a little sweet. It is not made at a counter: only the crock makes it. Kept in a sushi bar's stock with fish stock, the soup course is a bowl of aged miso soup, a star and a half, taken before the young miso when both are there. It keeps a hundred and twenty days.</description>
+    <description>Miso that has stood ten days in the crock and gone dark, deep and a little sweet. Only the crock makes it, and only by being left alone.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/AgedMiso</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -7088,7 +7088,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarClock</defName>
     <label>bar clock</label>
-    <description>A small round clock on a post, its face turned to the host. Kept within six cells of a sushi bar, it lets the host pace the courses: a diner given three or more courses is never rushed, and thinks half a star the better of the place for it. Without one, three courses brought within half an hour of each other cost half a star.</description>
+    <description>A small round clock on a post, its face turned to the host. It ticks loudly enough to be heard over a quiet bar, and the host glances at it between courses.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarClock</texPath>
@@ -7126,9 +7126,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_SakeRack</defName>
     <label>sake rack</label>
-    <description>A low cedar rack in which bottles of sake lie on their sides in the dark. Store sake in it: after a year (sixty days) up to six of the bottles have become aged sake, set down beside it. Taking all the sake out starts the count again.
-
-Aged sake is worth more than twice the plain, and the closing drink at a sushi bar takes it first.</description>
+    <description>A low cedar rack in which bottles of sake lie on their sides in the dark for a year or more. The oldest bottles have dust on them that nobody is allowed to wipe off.</description>
     <thingClass>OpenSeas.Building_SakeRack</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -7747,7 +7745,7 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
   <ThingDef ParentName="ResourceBase">
     <defName>OS_SeaSalt</defName>
     <label>sea salt</label>
-    <description>Grey-white crystals boiled out of sea water in a shallow pan and dried by the stove. A pinch of it set by a bar's door at opening keeps bad luck out, or so every sushi host believes: the day's first bad review is a little kinder for it.</description>
+    <description>Grey-white crystals boiled out of sea water in a shallow pan and dried by the stove. Every sushi host sets a pinch by the door at opening to keep bad luck out, and none will say whether it works.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SeaSalt</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -8347,7 +8345,7 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
   <ThingDef ParentName="BuildingBase">
     <defName>OS_WhaleBarnacle</defName>
     <label>giant barnacle</label>
-    <description>A barnacle as big as a head, its plates white and rough, prised off the Devil Whale's flank and brought up in a net the whale once mended. Mounted on a board it looks like a small volcano with a red mouth. Hung behind a sushi bar's counter, one diner in three orders the dish of the house in front of it, to be brave.</description>
+    <description>A barnacle as big as a head, prised off the Devil Whale's flank and brought up in a net the whale once mended. Mounted on a board it looks like a small volcano with a red mouth, and diners eat in front of it to be brave.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/WhaleBarnacle</texPath>
       <graphicClass>Graphic_Single</graphicClass>

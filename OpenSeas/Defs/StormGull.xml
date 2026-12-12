@@ -8,7 +8,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_GullEgg</defName>
     <label>storm gull egg</label>
-    <description>The egg of a storm gull: as long as a man's arm, grey-green and speckled, and warm. There is only ever one in a nest. Kept between 10 and 45 degrees it hatches in about six days, and what comes out will take the colony for its own.\n\nIts mother knows exactly where it is for as long as it is under the open sky.</description>
+    <description>The egg of a storm gull, as long as a man's arm, grey-green and speckled, and warm. There is only ever one in a nest, and its mother always knows where it is while it lies under the open sky.</description>
     <graphicData>
       <texPath>OpenSeas/Gull/Egg</texPath>
       <graphicClass>Graphic_Single</graphicClass>

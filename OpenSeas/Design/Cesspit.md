@@ -4551,6 +4551,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1472 (12 Dec), the descriptions cleaned
+At the user's word, 982 item, building, plant and fish descriptions across Open Seas (all of Cesspit.xml's, plus Cooking, Carcass, the bar defs and the boss loot) were rewritten by hand as one short flavour paragraph each: no second paragraph of mechanics, no field-guide inventories of fins and colours, no "Found nowhere but..." tails, and a small story beat where there was none. Creatures whose defNames mislead are now named as the animal the text describes. Animal races (bosses, Aquatic species) and descriptions written by code at load time are unchanged.
+Files: Source/staged/files/Defs/*.xml, Defs/CareyLoot.xml, Defs/OceanFavor.xml, Defs/StormGull.xml; Source/cloud-build.sh (OUT= for parallel checks).
+
 ### Round 1471 (12 Dec), dreaming in the tip-up seats
 A diver an usher shows to a tip-up seat, who falls asleep there, now dreams one constellation of the sky that never was that the colony has not yet seen. It counts as seen (PitLog.skySeen, with the "sky that never was" thought), its name rises over the sleeper, the nap message tells it with the count, and if it was the last one the twenty-fifth constellation follows as if they had looked up.
 Files: Source/PitPlanetarium.cs (Dream, called from Seats).

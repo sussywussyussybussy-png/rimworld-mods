@@ -61,7 +61,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_NautilusHorn</defName>
     <label>nautilus horn</label>
-    <description>The shell of a nautilus as long as an arm, striped rust and cream, bored through at the tip. The King of Herrings was carrying it, to you or to somebody. It is warm. Held to the ear it does not sound like the sea: it ticks.\n\nSomeone could blow into it. Whatever answers will not be something from the sea.</description>
+    <description>The shell of a nautilus as long as an arm, striped rust and cream, bored through at the tip. The King of Herrings was carrying it to somebody. It is warm, and held to the ear it does not sound like the sea: it ticks.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/NautilusHorn</texPath>
@@ -97,7 +97,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>OS_GodWatch</defName>
     <label>God's watch</label>
-    <description>A gold wristwatch on a strap of brown leather, sized for a wrist as thick as a tree when he wore it and for yours now. It keeps perfect time, because the time is kept by it.\n\nPress the crown and everything stops where it is, except whoever wears it. Press it again and the hour goes on.</description>
+    <description>A gold wristwatch on a strap of brown leather, sized for a wrist as thick as a tree when he wore it, and somehow for a person's now. It keeps perfect time, because the time is kept by it.</description>
     <techLevel>Archotech</techLevel>
     <graphicData>
       <texPath>OpenSeas/Items/GodWatch</texPath>
@@ -146,7 +146,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_GodsWill</defName>
     <label>God's will</label>
-    <description>His last will and testament: three sheets of heavy cream paper in a tidy hand, bound with the red-and-gold silk of his tie and closed with a seal of red wax pressed with a nautilus. It leaves everything to you. It also says, in a clause near the end, that he is to be called whenever you want something.\n\nLaid on the ground, it can be right-clicked at any time: he comes, and he grants what he is asked.</description>
+    <description>His last will and testament: three sheets of heavy cream paper in a tidy hand, bound with the red-and-gold silk of his tie and sealed with a nautilus in red wax. It leaves everything to the colony, and a clause near the end says he is to be called whenever something is wanted.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/GodsWill</texPath>

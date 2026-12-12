@@ -1601,3 +1601,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 358: dreaming in the tip-up seats (phase 2)
 - A diver napping in a planetarium seat dreams an unseen constellation, which counts as seen (and can trigger the twenty-fifth).
 - Files: Source/PitPlanetarium.cs, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 359: item descriptions cleaned (phase 2)
+- 982 ThingDef descriptions rewritten as one short flavour paragraph (mechanics, catalogue detail and "Found nowhere but" tails removed); XML validated.
+- Files: Source/staged/files/Defs/*.xml, Defs/CareyLoot.xml, Defs/OceanFavor.xml, Defs/StormGull.xml, Source/cloud-build.sh, Design/Cesspit.md.
