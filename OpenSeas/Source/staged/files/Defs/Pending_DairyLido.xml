@@ -73,4 +73,23 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1600: lying out on the lido's terrace beside a deckchair plaice (PitLido.Lounge); stage 1 in a striped costume -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LidoLounge</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lay out by a plaice</label>
+        <description>I lay down flat on the terrace of the drowned lido next to a plaice that was lying there already, and neither of us moved for a good while. The light came down through the sea like an afternoon in August.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>lay out in my stripes</label>
+        <description>I lay out on the terrace of the drowned lido in a striped costume from the huts, flat as the plaice beside me, the way people did on the last good day of summer. I could have stayed till closing.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

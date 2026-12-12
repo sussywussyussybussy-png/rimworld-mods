@@ -100,6 +100,11 @@
 //    its own (OS_PitCostumeLayer) so it never takes off the diving gear. "changed in a striped hut" (+2). The humbugs
 //    give a diver in costume a point more on each card (to ten). Going up out of the lido (OutBefore) they change back,
 //    and the costume is folded into their pack to keep.
+//  - LYING OUT (round 1600, Lounge). The deckchair plaice did nothing alive of its own. Now, while the lido is open, a
+//    diver who keeps still beside one (within LoungeReach) LoungeLooks looks, once a dive each (lounged), lies out flat
+//    on the terrace beside it, as flat as it is, for LoungeTicks (LayDownAwake on their own cell, not if drafted):
+//    LoungeRest rest and OS_PitThought_LidoLounge (+2), or, in a striped costume from the huts (InCostume), +4.
+//    ErrorOnce 81237771 (81237772 for the job).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -179,6 +184,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a verruca at the lido: " + e, 81237141); }
             try { FirstIn(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first in the pool: " + e, 81237125); }
+            try { Lounge(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] lying out by a deckchair plaice: " + e, 81237771); }
             try { Chlorine(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine goby: " + e, 81224130); }
             if (!mem.wavesOn && GenLocalDate.HourOfDay(map) == WaveHour)
@@ -749,6 +756,46 @@ namespace OpenSeas
                 p.health.AddHediff(hd, foot);
                 MoteMaker.ThrowText(p.DrawPos, map, "*ow*", 3f);
                 Messages.Message(p.LabelShort + " has picked up a verruca off the tiles of the drowned lido, the way everybody did at the baths. It will not go away on its own. A chlorine goby might see to it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- lying out (round 1600)
+        public const string PlaiceDef = "Fish_Pit_DeckchairCrab";
+        public const float LoungeReach = 2.5f, LoungeRest = 0.2f;
+        public const int LoungeLooks = 2, LoungeTicks = 900;
+
+        static void Lounge(Map map, PitMapMemory mem)
+        {
+            if (!Open(map)) return;
+            List<Pawn> plaice = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || p.Drafted || mem.lounged.Contains(id)) continue;
+                if (plaice == null) { plaice = Alive(map, PlaiceDef); if (plaice.Count == 0) return; }
+                Pawn f = null;
+                for (int i = 0; i < plaice.Count; i++) if (plaice[i].Position.InHorDistOf(p.Position, LoungeReach)) { f = plaice[i]; break; }
+                if (f == null || InPool(p.Position, map)) { mem.loungeNear.Remove(id); continue; }
+                if (p.pather != null && p.pather.MovingNow) continue;
+                int n;
+                mem.loungeNear.TryGetValue(id, out n);
+                mem.loungeNear[id] = ++n;
+                if (n < LoungeLooks) continue;
+                mem.loungeNear.Remove(id);
+                mem.lounged.Add(id);
+                bool costume = InCostume(p);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += LoungeRest;
+                PitThoughts.Give(p, "OS_PitThought_LidoLounge", costume ? 1 : 0);
+                try
+                {
+                    Job job = JobMaker.MakeJob(JobDefOf.LayDownAwake, p.Position);
+                    job.expiryInterval = LoungeTicks;
+                    p.jobs.StartJob(job, JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLido.Lounge: " + e, 81237772); } catch { } }
+                MoteMaker.ThrowText(f.DrawPos, map, "*flat out*", 4f);
+                Messages.Message(p.LabelShort + " lay down on the white terrace of the drowned lido beside a deckchair plaice, which was lying there already, flat out, spotted red and cream like deckchair canvas, and did not shift up. The two of them lay out together for a while in a light that came down through the sea the colour of an August afternoon" + (costume ? ", " + p.LabelShort + " in a striped costume from the huts, which is the proper way to do it." : ", nobody saying anything, which is the proper way to do it."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
