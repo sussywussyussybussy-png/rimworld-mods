@@ -21437,32 +21437,36 @@
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
-  <ThingDef ParentName="OS_PitFishBase">
+  <!-- round 890; taken at home since round 1530 (CompUseEffect_PitRemedy, in PitChemist.cs) -->
+  <ThingDef ParentName="ResourceBase">
     <defName>OS_PitRemedy</defName>
     <label>drowned remedy</label>
     <description>A little ribbed blue bottle with a paper label tied round its neck, from the drowned chemist's shop: a remedy for something nobody has ever had. It tastes of menthol and of something sweet that nobody remembers.</description>
+    <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitRemedy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>10</stackLimit>
-    <thingCategories Inherit="False">
-      <li>Foods</li>
-    </thingCategories>
-    <ingestible>
-      <foodType>Processed</foodType>
-      <preferability>DesperateOnly</preferability>
-      <joy>0.15</joy>
-      <joyKind>Chemical</joyKind>
-      <ingestEffect>EatVegetarian</ingestEffect>
-      <ingestSound>Ingest_Beer</ingestSound>
-    </ingestible>
+    <tradeability>Sellable</tradeability>
     <statBases>
       <MarketValue>10</MarketValue>
-      <Nutrition>0.02</Nutrition>
       <Mass>0.1</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>0</Flammability>
     </statBases>
-    <comps Inherit="False">
-      <li Class="CompProperties_Forbiddable" />
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Take the remedy, as required</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitRemedy</compClass>
+      </li>
     </comps>
   </ThingDef>
   <ThoughtDef>

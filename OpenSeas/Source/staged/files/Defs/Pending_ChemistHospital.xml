@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- AS REQUIRED (round 1530, CompUseEffect_PitRemedy in PitChemist.cs): a drowned remedy taken at home -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TookRemedy</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a remedy, as required</label>
+        <description>I took one of the drowned chemist's remedies, for something I have never had. I still have not had it, so it must be working.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the right remedy after all</label>
+        <description>I took one of the drowned chemist's remedies and it was for exactly what I had, whatever the label said. Somebody down there knew.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
