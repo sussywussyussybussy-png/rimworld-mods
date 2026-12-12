@@ -478,6 +478,8 @@ namespace OpenSeas
         public Dictionary<int, int> requestNear = new Dictionary<int, int>();   // round 910: diver -> looks at the bandstand
         public List<int> requestedBy = new List<int>();                         // divers who have had a tune played, this dive
         public List<int> plaqueRead = new List<int>();                          // round 918: divers who have read a park-bench wombat's plaque, this dive
+        public Dictionary<int, int> deckNear = new Dictionary<int, int>();      // round 1494: diver -> looks among the folding chairs
+        public List<int> deckchairFor = new List<int>();                        // round 1494: divers who have hired a deckchair, this dive
         public bool euphoniumSang;                                              // round 917: the euphonium parasaurolophus has sung, this dive
         public bool fanfarePlayed;                                              // round 916: the cornet geese have played a fanfare, this dive
         public bool gatesLocked;                                                // round 915: the park keeper has locked the gates, this dive
@@ -1460,6 +1462,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref euphoniumSang, "osEuphoniumSang", false);
             Scribe_Collections.Look(ref plaqueRead, "osPlaqueRead", LookMode.Value);
             if (plaqueRead == null) plaqueRead = new List<int>();
+            Scribe_Collections.Look(ref deckNear, "osDeckNear", LookMode.Value, LookMode.Value);
+            if (deckNear == null) deckNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref deckchairFor, "osDeckchairFor", LookMode.Value);
+            if (deckchairFor == null) deckchairFor = new List<int>();
             Scribe_Values.Look(ref gatesUntil, "osGatesUntil", 0);
             Scribe_Collections.Look(ref fittingNear, "osFittingNear", LookMode.Value, LookMode.Value);
             if (fittingNear == null) fittingNear = new Dictionary<int, int>();
