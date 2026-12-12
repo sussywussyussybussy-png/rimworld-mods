@@ -310,4 +310,32 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchmansHut</defName>
+    <label>watchman's hut</label>
+    <description>The night watchman's hut in a warehouse yard, boards and canvas under a tarpaulin, a stool in its mouth and his coat on a nail. In front of it his fire devil, a pierced iron bucket on legs, cold now, the coke in it grey. He will be back at dusk. Taken apart: the boards, the canvas, the devil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchmansHut</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchmansHutLit</defName>
+    <label>watchman's hut, lit</label>
+    <description>The night watchman's hut at night, his fire devil glowing through every hole and the coke on top of it burning, the inside of the hut lit and his stool pulled up to the warmth. Nobody is on the stool. Taken apart: the boards, the canvas, the devil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchmansHutLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

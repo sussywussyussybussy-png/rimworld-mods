@@ -149,6 +149,7 @@ namespace OpenSeas
                         foreach (IntVec3 c in yd) { p.Clear(c); p.Floor(c, p.hi); }
                         for (int d = 0; d <= d1; d++) p.Wall(new IntVec3(x + 28, 0, Z(d)));
                         Most(p, F("OilDrum"), x + 23, Z(d1 / 2), 0.3f);
+                        Most(p, F("WatchmansHut"), x + 26, Z(d1 / 2 - 1), 0.35f);                       // (round 149) the night watchman
                     }
                 }
             }
