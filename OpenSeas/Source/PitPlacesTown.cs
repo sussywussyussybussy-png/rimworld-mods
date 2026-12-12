@@ -51,13 +51,37 @@ namespace OpenSeas
         // the other way round, as terraces go; now and then one shut up, now and then a ginnel through to the lane.
         static void T_Terrace(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
         {
-            int n = 0;
+            int n = 0, chapelLeft = 0;
             for (int x = x0; x + 7 <= x1; x += 7, n++)
             {
+                if (chapelLeft > 0) { chapelLeft--; continue; }
                 CellRect plot = Span(x, z0, x + 7, z1);
                 bool skip = false;
                 foreach (IntVec3 c in plot.EdgeCells) if (T_Kept(keep, c) || p.Middle(c)) { skip = true; break; }
                 if (skip) continue;
+                // (round 114) now and then three plots are a little chapel instead: its door on the street, the pews in two
+                // blocks either side of the aisle, facing the altar at its head
+                if ((n + z0 * 7) % 23 == 15 && x + 21 <= x1 && Rand.Chance(0.4f))         // (each row at its own place along)
+                {
+                    CellRect ch = Span(x, z0, x + 21, z1);
+                    bool clear = true;
+                    foreach (IntVec3 c in ch) if (T_Kept(keep, c) || p.Middle(c)) { clear = false; break; }
+                    if (clear)
+                    {
+                        int d1c = z1 - z0, mx = x + 10;
+                        Func<int, int> ZC = delegate(int d) { return frontSouth ? z0 + d : z0 + d1c - d; };
+                        foreach (IntVec3 c in ch) { p.Clear(c); p.Floor(c, p.main); }
+                        foreach (IntVec3 c in ch.EdgeCells) p.Wall(c);
+                        foreach (IntVec3 c in new[] { new IntVec3(mx, 0, ZC(0)), new IntVec3(mx + 1, 0, ZC(0)) })
+                        { p.Clear(c); p.Floor(c, p.hi); p.doors.Add(c); }
+                        for (int d = 1; d < d1c; d++) { p.Floor(new IntVec3(mx, 0, ZC(d)), p.hi); p.Floor(new IntVec3(mx + 1, 0, ZC(d)), p.hi); }   // the aisle
+                        for (int d = 3; d <= d1c - 5; d += 2)
+                            for (int o = 2; o <= 8; o++) { Most(p, F("ChapelPew"), x + o, ZC(d), 0.92f); Most(p, F("ChapelPew"), x + 21 - o, ZC(d), 0.92f); }
+                        Put(p, F("ChapelAltar"), mx, ZC(d1c - 2));
+                        chapelLeft = 2;
+                        continue;
+                    }
+                }
                 int xa = x, za = z0, d1 = z1 - z0;
                 Func<int, int> Z = delegate(int d) { return frontSouth ? za + d : za + d1 - d; };
                 bool flip = (n & 1) == 1;
