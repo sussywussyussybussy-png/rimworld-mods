@@ -928,6 +928,10 @@
 // Clicking a heading of the regulars' table sorts by that column: names and usuals by the alphabet, most stamps,
 // biggest tab, kept bottles first, or the next birthday counted on from today. The heading sorted by is marked,
 // and clicking it again goes back to the usual order. The choice lasts until the game is closed; nothing is saved.
+// FIND A REGULAR (round 1588; Dialog_BarLedger.cardFind, FindRow, Matches). A small text box over the regulars'
+// table filters the rows as it is typed: a regular is shown if what is typed is in their name or their usual, in
+// any case. The count of those shown out of all is beside it, a cross clears it, and an empty table says nothing
+// matched. Like the sort, it lasts until the game is closed and is not saved.
 //
 // SETTLING UP DAY (Regulars.SettlingDay, SettleNotice, in BarProgress.cs; in Finished at the tip and with the
 // tab). See there: on the last day of a quadrum regulars with a tab come in, clear the whole slate and tip a
@@ -16618,6 +16622,44 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         static readonly float[] cardWidths = new float[] { 0.20f, 0.30f, 0.12f, 0.15f, 0.09f, 0.14f };
 
         static int cardSort = -1;           // SORT THE CARDS: the column sorted by, or -1
+        static string cardFind = "";        // FIND A REGULAR (round 1588): what is typed in the box over the table
+
+        // FIND A REGULAR: true if the row's name or usual has the typed text in it.
+        static bool Matches(string[] row, string find)
+        {
+            if (find.NullOrEmpty()) return true;
+            for (int c = 0; c < 2 && c < row.Length; c++)
+                if (row[c] != null && row[c].IndexOf(find, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
+        }
+
+        // FIND A REGULAR: the box, a cross to clear it, and how many rows are shown of all.
+        void FindRow(Rect row, int shown, int all)
+        {
+            Color was = GUI.color;
+            TextAnchor anchorWas = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = BarStyle.Muted;
+            Widgets.Label(new Rect(row.x + 4f, row.y, 40f, row.height), "Find");
+            GUI.color = was;
+            Rect box = new Rect(row.x + 44f, row.y + 1f, 200f, row.height - 2f);
+            string typed = Widgets.TextField(box, cardFind ?? "");
+            if (typed != null && typed.Length > 40) typed = typed.Substring(0, 40);
+            cardFind = typed ?? "";
+            TooltipHandler.TipRegion(box, "Type part of a regular's name or of their usual to show only those rows.");
+            if (cardFind.Length > 0)
+            {
+                Rect clear = new Rect(box.xMax + 4f, row.y + (row.height - 18f) / 2f, 18f, 18f);
+                if (Widgets.ButtonImage(clear, TexButton.CloseXSmall)) { cardFind = ""; GUI.FocusControl(null); }
+                TooltipHandler.TipRegion(clear, "Clear, and show every regular.");
+                GUI.color = BarStyle.Muted;
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(new Rect(clear.xMax + 8f, row.y, row.width - (clear.xMax + 8f - row.x), row.height), shown + " of " + all + " shown");
+                Text.Font = GameFont.Small;
+                GUI.color = was;
+            }
+            Text.Anchor = anchorWas;
+        }
 
         void CardsTable(Listing_Standard l)
         {
@@ -16630,8 +16672,19 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort.");
             Text.Font = GameFont.Small;
             GUI.color = was;
+            var found = new List<string[]>();         // FIND A REGULAR
+            for (int i = 0; i < rows.Count; i++) if (Matches(rows[i], cardFind)) found.Add(rows[i]);
+            FindRow(l.GetRect(24f), found.Count, rows.Count);
+            l.Gap(2f);
             CardRow(l.GetRect(22f), cardHeads, true, false);
-            for (int i = 0; i < rows.Count; i++) CardRow(l.GetRect(22f), rows[i], false, i % 2 == 1);
+            for (int i = 0; i < found.Count; i++) CardRow(l.GetRect(22f), found[i], false, i % 2 == 1);
+            if (found.Count == 0)
+            {
+                Color quiet = GUI.color;
+                GUI.color = BarStyle.Muted;
+                l.Label("  No regular's name or usual has \"" + cardFind + "\" in it.");
+                GUI.color = quiet;
+            }
         }
 
         void CardRow(Rect row, string[] cells, bool heading, bool shaded)
