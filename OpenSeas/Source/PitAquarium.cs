@@ -45,7 +45,14 @@
 //  - ALREADY TAGGED (round 634). A diver who woke up tagged in the lost property office (the night porter's brown paper
 //    tag round the ankle, PitLost) is, as far as the curator ibis is concerned, already catalogued: it labels them as soon
 //    as it comes near, without the long look.
-// What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
+//  - THE DOCENT'S TOUR (round 1513, Tour). By day, a diver who keeps within three cells of a docent (the solemn slate-blue
+//    fish that leads the shoals from tank to tank; calm, on its feet) for four looks (about a quarter of a minute) is
+//    taken round: a letter gives the labels on the three tanks nearest the docent (the old exhibits: THE LAMPLIGHTER,
+//    feeds on lamp oil and patience, and so on), and the docent and the diver walk to the last of them. Guides finish at
+//    the best bit: it shows them the cracks in the glass, and for the rest of the dive that diver's breath comes back
+//    twice as fast at the dry tanks (Air x2, PitMapMemory.toured). "shown round the tanks" (OS_PitThought_DocentsTour,
+//    +3, two days). Once a dive. ErrorOnce 81237341.
+// What it remembers is kept with the layer (PitMapMemory.fedDay, labelled, toured). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -344,6 +351,11 @@ namespace OpenSeas
             try { Inspect(map, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's inspection: " + e, 81224014); }
             if (!night) Visit(map, ours, mem);
+            if (!night && mem.toured < 0)
+            {
+                try { Tour(map, ours, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the docent's tour: " + e, 81237341); }
+            }
             ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(Tank);
             if (tankDef != null)
             {
@@ -352,7 +364,7 @@ namespace OpenSeas
                     for (int i = 0; i < tanks.Count; i++)
                         if (tanks[i].Position.InHorDistOf(ours[j].Position, 1.9f))
                         {
-                            if (CesspitBody.Gulp(ours[j], Air) && !mem.toldTank)
+                            if (CesspitBody.Gulp(ours[j], ours[j].thingIDNumber == mem.toured ? Air * 2f : Air) && !mem.toldTank)
                             {
                                 mem.toldTank = true;
                                 Messages.Message(ours[j].LabelShort + " has found a crack in one of the dry tanks' glass, and air coming through it, fresh. Standing against a tank, a diver can breathe.", new LookTargets(ours[j]), MessageTypeDefOf.PositiveEvent, false);
@@ -486,6 +498,71 @@ namespace OpenSeas
             if (cannibal != null && p.story != null && p.story.traits != null && p.story.traits.HasTrait(cannibal)) return "best not asked";
             if (p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking).Level >= 10) return "what it cooks, which is very good";
             return "fish, mostly, which is rude";
+        }
+
+        // ---------------------------------------------------------------- the docent's tour (round 1513)
+        public const string Docent = "Fish_Pit_Docent", TourThought = "OS_PitThought_DocentsTour";
+        public const int TourLooks = 4, Stops = 3;
+        static readonly Dictionary<int, int> following = new Dictionary<int, int>();       // diver -> looks beside a docent (not saved)
+
+        static void Tour(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            FishPawn docent = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && f.Spawned && !f.Dead && !f.Downed && f.Faction == null && !f.InMentalState && f.Fish != null && f.Fish.defName == Docent) { docent = f; break; }
+            }
+            if (docent == null) { following.Clear(); return; }
+            ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(Tank);
+            if (tankDef == null) return;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(docent.Position, 3f)) { following.Remove(p.thingIDNumber); continue; }
+                int n;
+                following.TryGetValue(p.thingIDNumber, out n);
+                n++;
+                if (n < TourLooks) { following[p.thingIDNumber] = n; MoteMaker.ThrowText(docent.DrawPos, map, "*this way*", 2.5f); continue; }
+                following.Clear();
+                // the tanks nearest the docent, in order
+                var tanks = new List<Thing>(map.listerThings.ThingsOfDef(tankDef));
+                if (tanks.Count == 0) return;
+                IntVec3 from = docent.Position;
+                tanks.Sort((a, b) => (a.Position - from).LengthHorizontalSquared.CompareTo((b.Position - from).LengthHorizontalSquared));
+                int stops = Math.Min(Stops, tanks.Count);
+                var who = new List<string>(Former);
+                var feeds = new List<string>(FormerFeeds);
+                var labels = new System.Text.StringBuilder();
+                for (int k = 0; k < stops; k++)
+                {
+                    string w = who.RandomElement(); who.Remove(w);
+                    string fd = feeds.RandomElement(); feeds.Remove(fd);
+                    labels.Append("    " + w + ". Feeds on: " + fd + ".\n");
+                }
+                Thing last = tanks[stops - 1];
+                mem.toured = p.thingIDNumber;
+                PitThoughts.Give(p, TourThought);
+                Walk(docent, last.Position, map);
+                if (!p.Drafted) Walk(p, last.Position, map);
+                MoteMaker.ThrowText(docent.DrawPos, map, "*and on your left*", 4f);
+                Find.LetterStack.ReceiveLetter("The docent's tour",
+                    "The docent, the solemn slate-blue fish that leads the shoals from tank to tank, has looked at " + p.LabelShort + " long enough to decide they are a party, and has taken them round. At each tank it stopped and turned to the glass and waited, the way a guide waits for the back of the group, and " + p.LabelShort + " read the labels:\n\n"
+                    + labels.ToString() + "\n"
+                    + "It finished, as guides do, at the best bit: a tank whose glass is cracked in a dozen places, too fine to see unless you are shown. It showed " + p.LabelShort + " every one. For the rest of the dive, " + p.LabelShort + " breathes twice as easily against the dry tanks.",
+                    LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+        }
+
+        static void Walk(Pawn who, IntVec3 near, Map map)
+        {
+            IntVec3 to;
+            if (!CellFinder.TryFindRandomReachableNearbyCell(near, map, 2, TraverseParms.For(who), c => c.Standable(map), null, out to)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            who.jobs.StartJob(job, JobCondition.InterruptForced);
         }
 
         static void Visit(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
