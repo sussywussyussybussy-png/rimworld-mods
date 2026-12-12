@@ -108,6 +108,11 @@ namespace OpenSeas
             new Shift("KelpTrunk", "KelpTrunkOtter", 0.25f, false,
                 "Night in the kelp cathedral: the bars of light have gone, and in the aisles the sea otters are asleep on their backs, each wrapped in a frond so that it won't drift, paws over its eyes.",
                 "Morning in the kelp: the light comes down in bars again, and the otters have unwrapped themselves and gone about their business."),
+            // (round 90) the sponge cathedral at night: the lattice lit along its threads like glass fibre, the shrimp
+            // that live inside seen against it (art_spongenight.py)
+            new Shift("GlassSponge", "GlassSpongeLit", 0.85f, false,
+                "Night in the sponge cathedral: the deep has lit its own small lights, and the glass sponges carry them up their threads the way glass fibre carries light, every lattice drawn in cold blue. In some you can see the shrimp that live inside.",
+                "Morning in the sponge cathedral: the threads have gone dark, and the sponges are pale glass again, humming."),
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

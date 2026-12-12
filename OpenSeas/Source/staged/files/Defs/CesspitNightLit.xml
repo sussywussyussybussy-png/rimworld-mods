@@ -564,4 +564,22 @@
     </plant>
   </ThingDef>
 
+  <!-- Round 90: the sponge cathedral at night (art_spongenight.py): the lattice lit like glass fibre, the shrimp inside -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSpongeLit</defName>
+    <label>glass sponge, lit</label>
+    <description>A sponge as tall as a person, at night: its lattice of glass threads carries light the way glass fibre does, every strand of it drawn in cold blue, the body between gone dark. Inside, against the light, a pair of shrimp, who got in when they were small and grew too big ever to get out, and have lived in it together ever since.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSpongeLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(150,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
