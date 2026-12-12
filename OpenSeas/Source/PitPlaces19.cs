@@ -85,6 +85,32 @@ namespace OpenSeas
                     }
                 }
 
+            // ---- the exits (round 43): the corridors out to the screening rooms ran wall to wall and, on some dives, shut
+            // off everything outside them; fire doors through both their walls between the rooms, and off the cross
+            // corridors either side of the hall
+            {
+                CellRect ib = p.Inset(10);
+                const int RW = 17, RD = 14;
+                int dzz = hall.minZ + hallH / 2, rooms = Mathf.Clamp((ib.Height - 6) / (RD + 6), 1, 3);
+                float step = (ib.Height - 6 - RD) / (float)Mathf.Max(1, rooms - 1);
+                for (int side = 0; side < 2; side++)
+                {
+                    bool west = side == 0;
+                    int rx0 = west ? ib.minX + 1 : ib.maxX - RW, xa = west ? rx0 + RW + 3 : rx0 - 4;
+                    if (west ? xa + 2 >= hall.minX : xa - 2 <= hall.maxX) continue;
+                    List<int> zs = new List<int>();
+                    for (int i = 0; i < rooms; i++) zs.Add((rooms == 1 ? dzz - RD / 2 : ib.minZ + 4 + Mathf.RoundToInt(step * i)) - 2);
+                    zs.Add(dzz); zs.Sort();
+                    for (int i = 0; i + 1 < zs.Count; i++)
+                    {
+                        if (zs[i + 1] - zs[i] < 12) continue;
+                        int z = (zs[i] + zs[i + 1]) / 2;
+                        Gap(p, new IntVec3(xa - 2, 0, z), false, 3); Gap(p, new IntVec3(xa + 2, 0, z), false, 3);
+                    }
+                    int xm = (xa + (west ? hall.minX : hall.maxX)) / 2;
+                    if (Mathf.Abs(xm - xa) > 8) { Gap(p, new IntVec3(xm, 0, dzz - 2), true, 3); Gap(p, new IntVec3(xm, 0, dzz + 2), true, 3); }
+                }
+            }
             ClearDoors(p);
             Unshut(p);
         }
