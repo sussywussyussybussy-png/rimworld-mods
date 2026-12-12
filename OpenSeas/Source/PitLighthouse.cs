@@ -52,6 +52,12 @@
 //    Round 1441 (Trim): a colonist who has trimmed the real wick (PitLog.trimIds, or the assistant keeper) coming within
 //    TrimReach of the lamp, awake, trims it too ("*snip*"), at most once a season (trimmedAt): for TrimLasts after, its
 //    beam reaches TrimSweep times as far and dazzles twice as long. A message each time.
+//    Crossing beams (Cross): a hostile caught by the beam of one lamp while it stands within the reach of another lamp
+//    is where the beams cross, and is dazzled twice as long ("*caught where the beams cross*"), so two lamps at opposite
+//    ends of the colony make a dazzling middle. A lost trader (Ship): on a night of fog at home (any weather with Fog in
+//    its name, the fog jar's included), a lamp within ShoreReach of the sea, as its beam goes round, ShipOdds an hour,
+//    brings in a trader that was lost at sea: a trader caravan comes ashore just below the lamp (TraderCaravanArrival
+//    with its spawnCenter there), at most once a season a map (shipAt, on any lamp).
 //  - WICK-LIGHTS (round 737). The wick firehawks go round at night lighting the lamps: in fog, a stair with a wick
 //    firehawk by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
 //    firehawk leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
@@ -578,17 +584,83 @@ namespace OpenSeas
         public const int HomeDazzle = 300, DuskHour = 20, DawnHour = 6;
         public const int TrimLasts = 900000;      // a season
         public const float TrimReach = 2f, TrimSweep = 1.5f;
+        // a trader lost in the fog at sea comes in by the light (Ship): at most once a season on a map, whichever lamp
+        public const float ShoreReach = 10f, ShipOdds = 0.35f;
         int lastHour = -1;
         int trimmedAt = -1;
+        int shipAt = -1;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastHour, "osHomeLampHour", -1);
             Scribe_Values.Look(ref trimmedAt, "osHomeLampTrimmed", -1);
+            Scribe_Values.Look(ref shipAt, "osHomeLampShip", -1);
         }
 
         bool Trimmed { get { return trimmedAt >= 0 && Find.TickManager.TicksGame - trimmedAt < TrimLasts; } }
+
+        // how far this lamp's beam goes tonight
+        public float Reach
+        {
+            get
+            {
+                PitLog log = PitLog.Get;
+                float reach = log != null && log.keeperRelieved ? RelievedSweep : Sweep;
+                return Trimmed ? reach * TrimSweep : reach;
+            }
+        }
+
+        List<Building_PitLighthouseLamp> Others()
+        {
+            var others = new List<Building_PitLighthouseLamp>();
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_PitLighthouseLamp l = all[i] as Building_PitLighthouseLamp;
+                if (l != null && l != this && l.Spawned) others.Add(l);
+            }
+            return others;
+        }
+
+        // two beams crossing over the one place (Cross)
+        static bool Crossed(List<Building_PitLighthouseLamp> others, IntVec3 at)
+        {
+            for (int i = 0; i < others.Count; i++) if (at.InHorDistOf(others[i].Position, others[i].Reach)) return true;
+            return false;
+        }
+
+        // a foggy night, a lamp by the sea, and a trader that had lost its way comes in to it (Ship)
+        void Ship(List<Building_PitLighthouseLamp> others)
+        {
+            if (!Map.IsPlayerHome) return;
+            WeatherDef w = Map.weatherManager.curWeather;
+            if (w == null || w.defName.IndexOf("Fog", StringComparison.OrdinalIgnoreCase) < 0) return;
+            int now = Find.TickManager.TicksGame;
+            if (shipAt >= 0 && now - shipAt < TrimLasts) return;
+            for (int i = 0; i < others.Count; i++) if (others[i].shipAt >= 0 && now - others[i].shipAt < TrimLasts) return;
+            IntVec3 sea = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, ShoreReach, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                TerrainDef t = c.GetTerrain(Map);
+                if (t != null && t.IsOcean) { sea = c; break; }
+            }
+            if (!sea.IsValid || !Rand.Chance(ShipOdds)) return;
+            Map map = Map;
+            IntVec3 shore;
+            if (!CellFinder.TryFindRandomCellNear(sea, map, 6, delegate (IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && !c.GetTerrain(map).IsWater && map.reachability.CanReachColony(c); }, out shore)) return;
+            IncidentDef inc = IncidentDefOf.TraderCaravanArrival;
+            if (inc == null) return;
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(inc.category, map);
+            parms.spawnCenter = shore;
+            parms.forced = true;
+            if (!inc.Worker.CanFireNow(parms)) return;
+            shipAt = now;
+            if (!inc.Worker.TryExecute(parms)) return;
+            MoteMaker.ThrowText(DrawPos, map, "*the beam goes round*", 3f);
+            Messages.Message("Out in the fog on the sea a ship's bell has been ringing for an hour, lost, and then it stopped: somebody out there saw the lighthouse lamp's beam going round, and steered for it. Traders, a long way off their course, are coming ashore below the lamp, wet and very glad of it.", new LookTargets(shore, map), MessageTypeDefOf.PositiveEvent, false);
+        }
 
         // somebody who has trimmed the real wick trims this one too (round 1441)
         void Trim()
@@ -627,21 +699,24 @@ namespace OpenSeas
                 if (hour == lastHour) return;
                 lastHour = hour;
                 MoteMaker.ThrowText(DrawPos, Map, "*the beam goes round*", 3f);
-                int n = 0;
-                PitLog log = PitLog.Get;
-                float reach = log != null && log.keeperRelieved ? RelievedSweep : Sweep;
-                if (Trimmed) reach *= TrimSweep;
+                int n = 0, crossed = 0;
+                float reach = Reach;
                 int dazzle = Trimmed ? HomeDazzle * 2 : HomeDazzle;
+                List<Building_PitLighthouseLamp> others = Others();
                 var all = new List<Pawn>(Map.mapPawns.AllPawnsSpawned);
                 for (int i = 0; i < all.Count; i++)
                 {
                     Pawn p = all[i];
                     if (p.Dead || p.Downed || !p.HostileTo(Faction.OfPlayer) || !p.Position.InHorDistOf(Position, reach)) continue;
-                    p.stances.stunner.StunFor(dazzle, this, false, false, false);
-                    MoteMaker.ThrowText(p.DrawPos, Map, "*dazzled*", 3f);
+                    bool cross = Crossed(others, p.Position);
+                    p.stances.stunner.StunFor(cross ? dazzle * 2 : dazzle, this, false, false, false);
+                    MoteMaker.ThrowText(p.DrawPos, Map, cross ? "*caught where the beams cross*" : "*dazzled*", 3f);
                     n++;
+                    if (cross) crossed++;
                 }
-                if (n > 0) Messages.Message("The lighthouse lamp's beam has gone round in the dark and caught " + n + (n == 1 ? " enemy" : " enemies") + " in it, dazzled.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                if (n > 0) Messages.Message("The lighthouse lamp's beam has gone round in the dark and caught " + n + (n == 1 ? " enemy" : " enemies") + " in it, dazzled." + (crossed > 0 ? " " + (crossed == 1 ? "One was" : crossed + " were") + " standing where two beams cross, and will be blinking for twice as long." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                try { Ship(others); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost trader by the lighthouse lamp: " + e, 81237190); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lighthouse lamp at home: " + e, 81224124); }
         }

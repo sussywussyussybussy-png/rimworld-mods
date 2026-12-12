@@ -47,6 +47,11 @@
 //    an old save, the colony's cat with one of CatNames) does what station cats did. Of an evening (CoalFrom on), if
 //    there is ever-coal on its map, it goes and sits by it ("*purr*"), the way it sat by the waiting-room stove. And a
 //    wild rat on its map within RatReach of it is caught ("*pounce*"; a message the first time, PitLog.catRatTold).
+//    The cat knows the train (Door, CatBoard): on a dive to the drowned station, in the hour before the train is due
+//    (or the hour itself) the cat at home gets up and goes to sit inside the colony's front door (a door of ours with
+//    outdoors on one side, the nearest to the trade drop spot) and waits there DoorWait, and a message gives the train's
+//    hour, once a dive (catWaited). And once ever (PitLog.catBoard), the first departures board read after the cat came
+//    home shows a line first: PLATFORM 9, (the cat's name), ON TIME; the reader gets "PLATFORM 9" (+2).
 //  - THE FULL SET (round 1434, Globes). Hourly (from PitBottles): snow globes from all eight of Places in one room at
 //    home are the full set, once ever (PitLog.globesSet): a ninth globe turns up among them, from a place everybody
 //    has heard of, the colony's own name, with a tiny colony inside it; "a present from everywhere" (+3) for everyone
@@ -116,6 +121,8 @@ namespace OpenSeas
                 mem.boardReading.Remove(p.thingIDNumber);
                 mem.boardRead.Add(p.thingIDNumber);
                 int now = GenLocalDate.HourOfDay(map);
+                try { CatBoard(p, map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the cat on the departures board: " + e, 81237191); }
                 string place = Pick();
                 Messages.Message(p.LabelShort + " has stood under a departures board in the drowned railway station while its letters turned over, clack-clack, and settled: " + place.ToUpper() + ", " + Hour(mem.trainHour) + ", ON TIME." + (mem.trainCame ? " It has been and gone." : mem.trainHour == now ? " That's now." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 try { Spot(p, map, place); }
@@ -451,6 +458,78 @@ namespace OpenSeas
             return null;
         }
 
+        // PLATFORM 9: the station cat's name comes up on a departures board, once ever (CatBoard)
+        static void CatBoard(Pawn p, Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.catBoard) return;
+            Pawn cat = StationCat();
+            if (cat == null || cat.Dead) return;
+            log.catBoard = true;
+            PitThoughts.Give(p, "OS_PitThought_CatBoard");
+            MoteMaker.ThrowText(p.DrawPos, map, "*clack-clack-clack*", 3f);
+            Messages.Message("The departures board over " + p.LabelShort + "'s head in the drowned railway station turned over, clack-clack, and settled on a line nobody had seen on it before: PLATFORM 9, " + cat.LabelShort.ToUpper() + ", ON TIME. There is no platform 9. Then it turned over again, as if it had said too much. At home, " + cat.LabelShort + " is washing a paw.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const int DoorWait = 5000;      // two hours
+
+        // the station cat knows when the train is due, and goes to wait by the front door an hour before it (Door)
+        static bool Door(Pawn cat, Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer == null || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(cd.layer);
+            if (mem == null || mem.trainHour < 0 || mem.trainCame || mem.catWaited) return false;
+            int h = GenLocalDate.HourOfDay(cd.layer);
+            if (h != (mem.trainHour + 23) % 24 && h != mem.trainHour) return false;
+            if (!cat.Awake()) return false;
+            Building_Door door = FrontDoor(map);
+            if (door == null) return false;
+            IntVec3 to = IntVec3.Invalid;
+            foreach (IntVec3 c in GenAdj.CellsAdjacentCardinal(door))
+            {
+                if (!c.InBounds(map) || !c.Standable(map)) continue;
+                Room r = c.GetRoom(map);
+                if (r != null && !r.PsychologicallyOutdoors) { to = c; break; }
+            }
+            if (!to.IsValid || !cat.CanReach(to, Verse.AI.PathEndMode.OnCell, Danger.Some)) return false;
+            mem.catWaited = true;
+            Verse.AI.Job go = JobMaker.MakeJob(JobDefOf.Goto, to);
+            go.locomotionUrgency = Verse.AI.LocomotionUrgency.Walk;
+            Verse.AI.Job wait = JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture);
+            wait.expiryInterval = DoorWait;
+            cat.jobs.StartJob(go, Verse.AI.JobCondition.InterruptForced);
+            cat.jobs.jobQueue.EnqueueFirst(wait, null);
+            MoteMaker.ThrowText(cat.DrawPos, map, "*mrrp*", 3f);
+            Messages.Message(cat.LabelShort + ", the cat off the drowned train, has got up all at once and gone to sit by the front door, facing it, very upright, the way a cat waits on a platform. Down in the drowned railway station, the train is due at " + Hour(mem.trainHour) + ".", new LookTargets(cat), MessageTypeDefOf.NeutralEvent, false);
+            return true;
+        }
+
+        // the colony's front door: a door of ours between outdoors and in, the nearest one to where visitors come
+        static Building_Door FrontDoor(Map map)
+        {
+            IntVec3 spot = DropCellFinder.TradeDropSpot(map);
+            Building_Door best = null;
+            float bestD = float.MaxValue;
+            foreach (Building b in map.listerBuildings.allBuildingsColonist)
+            {
+                Building_Door d = b as Building_Door;
+                if (d == null || !d.Spawned) continue;
+                bool outside = false, inside = false;
+                foreach (IntVec3 c in GenAdj.CellsAdjacentCardinal(d))
+                {
+                    if (!c.InBounds(map)) continue;
+                    Room r = c.GetRoom(map);
+                    if (r == null) continue;
+                    if (r.PsychologicallyOutdoors) outside = true; else inside = true;
+                }
+                if (!outside || !inside) continue;
+                float dist = spot.IsValid ? d.Position.DistanceToSquared(spot) : 0f;
+                if (dist < bestD) { bestD = dist; best = d; }
+            }
+            return best;
+        }
+
         // hourly: the station cat at home, by the ever-coal and after the rats (round 1435)
         public static void CatHour()
         {
@@ -458,6 +537,8 @@ namespace OpenSeas
             if (cat == null || cat.Dead || cat.Downed || !cat.Spawned || cat.InMentalState || cat.jobs == null) return;
             Map map = cat.Map;
             PitLog log = PitLog.Get;
+            try { if (Door(cat, map)) return; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the station cat at the front door: " + e, 81237192); }
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 if (x.Faction != null || x.Dead || Array.IndexOf(Vermin, x.def.defName) < 0 || !x.Position.InHorDistOf(cat.Position, RatReach)) continue;

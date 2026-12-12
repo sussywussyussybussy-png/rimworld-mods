@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>OS_PitThought_CatBoard</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>PLATFORM 9</label>
+        <description>The departures board in the drowned station turned over and said PLATFORM 9, and then the cat's name, and then ON TIME. There is no platform 9. I asked the cat about it when I got home. It looked at me.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
