@@ -59,6 +59,12 @@
 //    is missing). At the sushi bar it is poured as beer (BarDrinks.Classify in Integration.cs): its worth is twice a
 //    beer's, so diners pay more for it, the review tells the story of where it came up from (BarDrinks.Said), and its
 //    quality lifts the review as any good pour does. ErrorOnce 81237412 (the quality).
+//  - Boiling over (round 1615). By night a hunting, unstunned drayman lammergeier that comes within ScaldReach of a
+//    copper snub-nosed monkey, and is not resting from a haul (haulAt, HaulCool), noses at it, and the monkey goes hot
+//    all at once, the way a copper boils over: the bird is scalded (ScaldBurn burn), stunned ScaldStun ticks and backs
+//    off ScaldBack cells from the monkey, and its haul cooldown starts again (haulAt), so it carries nobody off for a
+//    while. Checked before Haul, so a lammergeier near a monkey is scalded rather than hauling. Gives the monkey a night
+//    behaviour of its own against the hunter. ErrorOnce 81237850.
 //  - Also (round 1517): The cask with no name, the last of the list, is the finale's own and can no longer come up
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.casksTapped at the finale. Saved lists keep them by
@@ -93,6 +99,8 @@ namespace OpenSeas
         public const float HaulReach = 1.5f;
         public const int HaulCool = 3000, HaulDist = 7;
         public const int FeastHour = 19;
+        public const float ScaldReach = 2.5f, ScaldBurn = 4f;
+        public const int ScaldStun = 600, ScaldBack = 4;
         public const float FeastReach = 6f, FeastFood = 0.3f, FeastJoy = 0.3f;
 
         // "whose it was|what it was for"
@@ -147,6 +155,8 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Bung: " + e, 81224322); } catch { } }
                 try { Boil(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81237033); } catch { } }
+                try { Scald(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Scald: " + e, 81237850); } catch { } }
                 Haul(map, mem);
             }
             if (!PitBiomes.NightNow())
@@ -366,6 +376,44 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Haul: " + e, 81224324); } catch { } continue; }
                 MoteMaker.ThrowText(d.DrawPos, map, "*hauled off*", 5f);
                 Messages.Message("The drayman lammergeier took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and swung them up and carried them off across the yard, away from everyone, the way the empties go out to the dray. Get to them. (A diver who has tapped a cask today is a full cask, and too heavy for it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- boiling over (round 1615)
+        static void Scald(Map map, PitMapMemory mem)
+        {
+            List<Pawn> birds = PitLido.Alive(map, DraymanDef);
+            if (birds.Count == 0) return;
+            List<Pawn> monkeys = PitLido.Alive(map, CopperDef);
+            if (monkeys.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < birds.Count; k++)
+            {
+                Pawn s = birds[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.haulAt.TryGetValue(s.thingIDNumber, out at) && now - at < HaulCool) continue;
+                Pawn m = null;
+                for (int i = 0; i < monkeys.Count; i++)
+                    if (!monkeys[i].Downed && monkeys[i].Position.InHorDistOf(s.Position, ScaldReach)) { m = monkeys[i]; break; }
+                if (m == null) continue;
+                mem.haulAt[s.thingIDNumber] = now;
+                UnityEngine.Vector3 v = s.Position != m.Position ? (s.Position - m.Position).ToVector3() : new UnityEngine.Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f));
+                if (v.sqrMagnitude < 0.01f) v = new UnityEngine.Vector3(1f, 0f, 0f);
+                v.Normalize();
+                IntVec3 aim = (s.Position.ToVector3Shifted() + v * ScaldBack).ToIntVec3().ClampInsideMap(map);
+                IntVec3 to;
+                if (CellFinder.TryFindRandomCellNear(aim, map, 1, x => x.Standable(map) && x.GetFirstPawn(map) == null, out to))
+                {
+                    s.Position = to;
+                    s.Notify_Teleported(true, true);
+                }
+                if (s.stances != null && s.stances.stunner != null) s.stances.stunner.StunFor(ScaldStun, null, false, false);
+                s.TakeDamage(new DamageInfo(DamageDefOf.Burn, ScaldBurn));
+                MoteMaker.ThrowText(m.DrawPos, map, "*boiling over*", 4f);
+                if (!s.Dead) MoteMaker.ThrowText(s.DrawPos, map, "*scalded*", 4f);
+                Messages.Message("The drayman lammergeier came down in the yard of the drowned brewery and put its bearded face to a copper snub-nosed monkey, the way a drayman leans over the copper to see if the brew is on, and the monkey went hot all at once, hot as a copper boiling over, and the lammergeier flapped back off it, scalded" + (s.Dead ? ", and did not get up again." : ", and sat a while shaking its beard, and will carry nobody off for a time."), new LookTargets(s.Dead ? (Thing)m : s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
