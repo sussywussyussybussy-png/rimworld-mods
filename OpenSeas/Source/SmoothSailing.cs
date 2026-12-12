@@ -80,5 +80,79 @@ namespace OpenSeas
             Added = names.Count;
             Log.Message("[Open Seas] smooth sailing (Ocean Overhaul's turn) for every ship: " + names.Count + " more hulls" + (names.Count > 0 ? " (" + string.Join(", ", names.ToArray()) + ")" : "") + ".");
         }
+
+        // Under way with no path to read. Its turn steers a hull along Vehicle Framework's path ahead of it; a ship moving
+        // with none there (it happens: the raft under oars logged moving cell to cell with no path) it gave up steering
+        // after a moment, and the hull sailed on at its plain north, east, south or west facing, crabbing along a diagonal
+        // (the user, 11 Dec: "sometimes a ship doesnt rotate appropriately"). Then the course it is actually making - from
+        // a few cells back to the cell it is moving into - is steered instead. While its turn steers by the path itself,
+        // nothing here changes it; stopped, it settles back to its facing as before.
+        static FieldInfo stateF, lostF, patherF, nextF;
+        static PropertyInfo steeringP, movingP;
+        static MethodInfo steerM;
+        const int CourseCells = 3, CourseTicks = 900;
+        class Course { public readonly IntVec3[] cells = new IntVec3[CourseCells]; public readonly int[] at = new int[CourseCells]; public int n; public IntVec3 last; }
+        static readonly Dictionary<int, Course> courses = new Dictionary<int, Course>();
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            if (!OceanOverhaulShips.Active) return;
+            Type compT = GenTypes.GetTypeInAnyAssembly("OceanOverhaulVehicles.CompOV_SmoothTurn");
+            stateF = compT == null ? null : AccessTools.Field(compT, "state");
+            Type st = stateF == null ? null : stateF.FieldType;
+            if (st != null)
+            {
+                lostF = AccessTools.Field(st, "lost");
+                steeringP = AccessTools.Property(st, "Steering");
+                steerM = AccessTools.Method(st, "Steer", new[] { typeof(float) });
+            }
+            MethodInfo tick = compT == null ? null : AccessTools.Method(compT, "CompTick");
+            if (tick == null || lostF == null || steeringP == null || steerM == null)
+            { notes.Add("ships under way with no path: Ocean Overhaul's turn changed, left as it is"); return; }
+            h.Patch(tick, null, new HarmonyMethod(typeof(SmoothSailing), "Tick_Post"));
+            notes.Add("ships under way with no path steer by their course");
+        }
+
+        static void Tick_Post(ThingComp __instance)
+        {
+            try
+            {
+                Pawn v = __instance.parent as Pawn;
+                if (v == null || !v.Spawned) return;
+                int now = Find.TickManager.TicksGame;
+                Course c;
+                if (!courses.TryGetValue(v.thingIDNumber, out c)) { c = new Course(); c.last = v.Position; courses[v.thingIDNumber] = c; }
+                if (v.Position != c.last)
+                {
+                    for (int i = CourseCells - 1; i > 0; i--) { c.cells[i] = c.cells[i - 1]; c.at[i] = c.at[i - 1]; }
+                    c.cells[0] = c.last; c.at[0] = now; if (c.n < CourseCells) c.n++;
+                    c.last = v.Position;
+                }
+                if (patherF == null) { patherF = AccessTools.Field(v.GetType(), "vehiclePather"); if (patherF == null) return; }
+                object pather = patherF.GetValue(v);
+                if (pather == null) return;
+                if (movingP == null) { movingP = AccessTools.Property(pather.GetType(), "Moving"); nextF = AccessTools.Field(pather.GetType(), "nextCell"); if (movingP == null) return; }
+                if (!(bool)movingP.GetValue(pather, null)) return;
+                object state = stateF.GetValue(__instance);
+                if (state == null) return;
+                if ((bool)steeringP.GetValue(state, null) && (int)lostF.GetValue(state) == 0) return;   // steering by its path
+                // from the oldest of the last few cells left (lately) to the cell it is moving into
+                IntVec3 to = v.Position;
+                if (nextF != null)
+                {
+                    IntVec3 nx = (IntVec3)nextF.GetValue(pather);
+                    if (nx.IsValid && nx != to && (nx - to).LengthHorizontalSquared <= 2) to = nx;
+                }
+                IntVec3 from = IntVec3.Invalid;
+                for (int i = 0; i < c.n; i++) if (now - c.at[i] <= CourseTicks) from = c.cells[i];
+                if (!from.IsValid) return;
+                int dx = to.x - from.x, dz = to.z - from.z;
+                if (dx * dx + dz * dz < 2) return;
+                float heading = (float)(Math.Atan2(dx, dz) * 180.0 / Math.PI);
+                if (heading < 0f) heading += 360f;
+                steerM.Invoke(state, new object[] { heading });
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] steering a ship by its course: " + e.Message, 0x5E7C0A51); }
+        }
     }
 }

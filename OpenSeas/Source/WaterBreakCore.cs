@@ -48,7 +48,7 @@ namespace OpenSeas
 
     public class WaterBreakCore
     {
-        public const int Steps = 10;
+        public const int Steps = 24;          // alpha levels (each its own material): fewer showed as hard bands along a fading wake
         public const int TexWake = 0, TexBand = 1, TexSpray = 2, TexFleck = 3, TexCount = 4;
         public const float FullSpeed = 2.4f;        // cells a second at which the water is as white as it gets
 
@@ -62,6 +62,10 @@ namespace OpenSeas
             public WbShape shape = new WbShape();
             public float[] reach;                  // with a mask: how far its cells reach, by angle in the mask's frame
             public bool[] reachOf;
+            // with a mask: its reach ahead / behind / to the side the way it now faces, which front/back/half ease
+            // towards (a raft turning sweeps its corners past: taken at once, the wake and the arms jumped)
+            public float tFront, tBack, tHalf;
+            public bool eased;
             public readonly List<Sample> wake = new List<Sample>();
             public readonly List<Arm> armL = new List<Arm>(), armR = new List<Arm>();
         }
@@ -89,7 +93,7 @@ namespace OpenSeas
             if (!cutters.TryGetValue(key, out c)) { c = new Cutter { key = key }; cutters[key] = c; }
             float fl = (float)Math.Sqrt(fx * fx + fz * fz);
             if (fl > 1e-4f) { c.fx = fx / fl; c.fz = fz / fl; } else if (c.fx == 0f && c.fz == 0f) c.fz = 1f;
-            c.shape.front = shape.front; c.shape.back = shape.back; c.shape.half = shape.half;
+            if (shape.mask == null || !c.eased) { c.shape.front = shape.front; c.shape.back = shape.back; c.shape.half = shape.half; }
             c.shape.frontPow = shape.frontPow; c.shape.backPow = shape.backPow; c.shape.wake = shape.wake;
             c.shape.mask = shape.mask; c.shape.maskW = shape.maskW; c.shape.maskH = shape.maskH; c.shape.maskCx = shape.maskCx; c.shape.maskCz = shape.maskCz;
             c.shape.axX = shape.axX; c.shape.axZ = shape.axZ; c.shape.azX = shape.azX; c.shape.azZ = shape.azZ;
@@ -97,11 +101,12 @@ namespace OpenSeas
             if (c.shape.mask != null)
             {
                 if (c.reachOf != c.shape.mask) { c.reach = ReachTable(c.shape); c.reachOf = c.shape.mask; }
-                // its reach ahead, behind and to the sides, the way it now faces
-                c.shape.front = Reach(c, c.fx, c.fz); c.shape.back = Reach(c, -c.fx, -c.fz);
-                c.shape.half = Math.Max(Reach(c, -c.fz, c.fx), Reach(c, c.fz, -c.fx));
+                // its reach ahead, behind and to the sides, the way it now faces (eased towards in Step)
+                c.tFront = Reach(c, c.fx, c.fz); c.tBack = Reach(c, -c.fx, -c.fz);
+                c.tHalf = Math.Max(Reach(c, -c.fz, c.fx), Reach(c, c.fz, -c.fx));
+                if (!c.eased) { c.shape.front = c.tFront; c.shape.back = c.tBack; c.shape.half = c.tHalf; c.eased = true; }
             }
-            else c.reachOf = null;
+            else { c.reachOf = null; c.eased = false; }
         }
 
         // A ring of white water racing out from (x, z), with spray thrown out of it.
@@ -151,13 +156,47 @@ namespace OpenSeas
         // How far a mask's cells reach from its centre, at ReachBins angles round (measured in the mask's own frame,
         // 0 = its +z, then towards its +x). Worked out once per mask, so the outline costs a lookup, not a march.
         const int ReachBins = 720;
+        // The edge is then smoothed along its own length (SmoothSpan cells at a time), so the water breaks along a
+        // rounded line round the hull and not along every corner and one-cell step of its cells (the user, 11 Dec:
+        // "sharp and jagged"), and pushed out a little so the rounding does not cut into it.
+        const float SmoothSpan = 2.2f, SmoothOut = 0.18f;
         static float[] ReachTable(WbShape s)
         {
-            var t = new float[ReachBins];
+            var px = new float[ReachBins]; var pz = new float[ReachBins];
             for (int i = 0; i < ReachBins; i++)
             {
                 double th = 2.0 * Math.PI * i / ReachBins;
-                t[i] = MaskReach(s, (float)Math.Sin(th), (float)Math.Cos(th));
+                float sx = (float)Math.Sin(th), cz = (float)Math.Cos(th), r = MaskReach(s, sx, cz);
+                px[i] = sx * r; pz[i] = cz * r;
+            }
+            // arc length round the edge
+            var arc = new float[ReachBins + 1];
+            for (int i = 0; i < ReachBins; i++)
+            {
+                int j = (i + 1) % ReachBins;
+                arc[i + 1] = arc[i] + (float)Math.Sqrt((px[j] - px[i]) * (px[j] - px[i]) + (pz[j] - pz[i]) * (pz[j] - pz[i]));
+            }
+            float per = arc[ReachBins], half = Math.Min(SmoothSpan, per * 0.25f) * 0.5f;
+            var t = new float[ReachBins];
+            for (int i = 0; i < ReachBins; i++)
+            {
+                // the average of the edge within half a span either way (by arc length, wrapping round)
+                float sx = 0f, sz = 0f; int n = 0;
+                for (int d = 0; d < ReachBins; d++)
+                {
+                    int j = (i + d) % ReachBins;
+                    float along = arc[i + d < ReachBins ? i + d : ReachBins] - arc[i] + (i + d >= ReachBins ? arc[j] : 0f);
+                    if (along > half) break;
+                    sx += px[j]; sz += pz[j]; n++;
+                }
+                for (int d = 1; d < ReachBins; d++)
+                {
+                    int j = ((i - d) % ReachBins + ReachBins) % ReachBins;
+                    float back = i - d >= 0 ? arc[i] - arc[j] : arc[i] + per - arc[j];
+                    if (back > half) break;
+                    sx += px[j]; sz += pz[j]; n++;
+                }
+                t[i] = (float)Math.Sqrt(sx * sx + sz * sz) / n + SmoothOut;
             }
             return t;
         }
@@ -204,6 +243,11 @@ namespace OpenSeas
                 Cutter c = kv.Value;
                 bool live = clock - c.seen < 0.5f;
                 if (!c.has) { c.has = true; c.lastX = c.x; c.lastZ = c.z; continue; }
+                if (c.eased && dt > 0f)
+                {
+                    float e = Clamp01(dt * 1.8f);
+                    c.shape.front += (c.tFront - c.shape.front) * e; c.shape.back += (c.tBack - c.shape.back) * e; c.shape.half += (c.tHalf - c.shape.half) * e;
+                }
                 if (live && dt > 0f)
                 {
                     float mx = c.x - c.lastX, mz = c.z - c.lastZ, md = (float)Math.Sqrt(mx * mx + mz * mz);
@@ -230,8 +274,17 @@ namespace OpenSeas
                             c.wake.Add(new Sample { x = bx, z = bz, dx = mdx, dz = mdz, half = c.shape.half * 0.85f, str = c.k * Math.Min(1f, 0.25f + sk) * c.shape.wake, born = clock, life = 3.5f + 7f * sk, dist = c.dist });
                             // the shoulders: where the waterline is widest
                             float lx, lz, rx, rz;
-                            Outline(c, (float)(Math.PI * 0.5), out lx, out lz);
-                            Outline(c, (float)(-Math.PI * 0.5), out rx, out rz);
+                            if (c.eased)
+                            {
+                                // a raft's sides, as wide as it is (eased): its outline jumps as its corners swing past
+                                lx = c.x - c.fz * c.shape.half; lz = c.z + c.fx * c.shape.half;
+                                rx = c.x + c.fz * c.shape.half; rz = c.z - c.fx * c.shape.half;
+                            }
+                            else
+                            {
+                                Outline(c, (float)(Math.PI * 0.5), out lx, out lz);
+                                Outline(c, (float)(-Math.PI * 0.5), out rx, out rz);
+                            }
                             float spd = 0.35f + 0.45f * c.speed;
                             // outward, swept back by the Kelvin angle (about 20 degrees)
                             float ox = -mdz, oz = mdx, cb = 0.94f, sb = 0.34f;
@@ -439,25 +492,38 @@ namespace OpenSeas
             if (n < 2) return;
             WbStrip cur = null;
             int curLev = -1;
+            float plx = 0f, plz = 0f, prx = 0f, prz = 0f;
             for (int i = 0; i < n; i++)
             {
                 int lev = Level(alpha[i]);
-                // the direction along the ribbon here
-                int a = i > 0 ? i - 1 : i, b = i < n - 1 ? i + 1 : i;
+                // the direction along the ribbon here (over two points either side: a wide wake turning sharply
+                // is not to be stood across the path by one short step)
+                int a = Math.Max(0, i - 2), b = Math.Min(n - 1, i + 2);
                 float tx = x[b] - x[a], tz = z[b] - z[a], tl = (float)Math.Sqrt(tx * tx + tz * tz);
                 if (tl < 1e-5f) { tx = 1f; tz = 0f; tl = 1f; }
                 float nx = -tz / tl, nz = tx / tl, h = half[i];
                 float v = dist[i] / tile + drift;
+                float lx = x[i] - nx * h, lz = z[i] - nz * h, rx = x[i] + nx * h, rz = z[i] + nz * h;
+                if (i > 0)
+                {
+                    // Neither edge may run back on itself: on the inside of a turn tighter than the wake is wide it
+                    // did, and the folded strip lay over itself as a hard-edged block of white (the user, 11 Dec).
+                    // That edge waits where it was until the turn has gone past it.
+                    float dx = x[i] - x[i - 1], dz = z[i] - z[i - 1];
+                    if ((lx - plx) * dx + (lz - plz) * dz < 0f) { lx = plx; lz = plz; }
+                    if ((rx - prx) * dx + (rz - prz) * dz < 0f) { rx = prx; rz = prz; }
+                }
+                plx = lx; plz = lz; prx = rx; prz = rz;
                 if (lev != curLev)
                 {
                     // close the old run on this point, then start the new one here
-                    if (cur != null && curLev > 0) { cur.Add(x[i] - nx * h, z[i] - nz * h, 0f, v); cur.Add(x[i] + nx * h, z[i] + nz * h, 1f, v); into.Add(cur); }
+                    if (cur != null && curLev > 0) { cur.Add(lx, lz, 0f, v); cur.Add(rx, rz, 1f, v); into.Add(cur); }
                     else if (cur != null) used--;           // a run that was never drawn: give the strip back
                     cur = lev > 0 ? Next(tex, lev, 0, 0f) : Next(tex, 0, 0, 0f);
                     curLev = lev;
                 }
-                cur.Add(x[i] - nx * h, z[i] - nz * h, 0f, v);
-                cur.Add(x[i] + nx * h, z[i] + nz * h, 1f, v);
+                cur.Add(lx, lz, 0f, v);
+                cur.Add(rx, rz, 1f, v);
             }
             if (cur != null && curLev > 0 && cur.n >= 4) into.Add(cur);
             else if (cur != null) used--;
