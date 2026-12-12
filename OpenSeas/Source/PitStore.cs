@@ -65,11 +65,19 @@
 //    Reach) TowerLooks looks climbs the tower the shells have stacked themselves into, once a dive for the whole layer
 //    (mem.towerSeen): the fog on the layer clears, the message says how many floorwalker crocodiles and escalators they
 //    saw from the top (and the grotto reindeer, if it is there), and they are "up the hatbox tower" (+2).
+//  - STUCK IN THE LIFT (round 1591). Once a dive, StuckOdds of the time the lift is called, it sticks between floors
+//    (Stick): the diver and the lift-operator spider are held where they are (a Wait job) for StuckTicks, an hour, and
+//    nothing that hunts turns on a diver shut in the bell (InTheLift, from PitHunt). A diver drafted away climbs out
+//    through the roof hatch, and that is that. Otherwise the lift moves on at the end of the hour (Stuck), the diver
+//    is "stuck in the lift" (+3), and the spider is their friend (mem.liftFriendOf): it keeps by them for the rest of
+//    the dive (Friend, Keep; it gives nobody lifts while it does), and once (liftRescued), when something hunting
+//    comes within RescueReach of them, downed or not, it takes them into its bell and up a floor, out of reach.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -104,6 +112,8 @@ namespace OpenSeas
         static readonly int[] GiftCounts = { 1, 1, 10 };
         public const string HatboxShellDef = "Fish_Pit_HatboxSnail";
         public const int TowerLooks = 3, DayFrom = 6, DayTo = 19;
+        public const float StuckOdds = 0.25f, FriendKeep = 2.5f, RescueReach = 5f;
+        public const int StuckTicks = 2500;
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -142,19 +152,24 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hatbox tower: " + e, 81237172); }
             try { Grotto(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grotto reindeer: " + e, 81224134); }
+            try { Stuck(map, mem, escalators); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift stuck between floors: " + e, 81237730); }
+            try { Friend(map, mem, escalators); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift-operator spider's friend: " + e, 81237731); }
             int now = Find.TickManager.TicksGame;
             var divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
             foreach (Pawn p in divers)
             {
-                if (p.Downed) continue;
+                if (p.Downed || mem.stuckDiver == p.thingIDNumber) continue;
                 int last;
                 if (mem.rode.TryGetValue(p.thingIDNumber, out last) && now - last < RideGap) continue;
-                Pawn lift = LiftNear(map, p.Position);
+                Pawn lift = LiftNear(map, p.Position, mem);
                 if (lift != null)
                 {
                     mem.stepOn.Remove(p.thingIDNumber);
                     mem.rode[p.thingIDNumber] = now;
-                    Up(p, map, mem, lift, escalators);
+                    if (!mem.liftStuck && mem.liftFriendOf < 0 && Rand.Chance(StuckOdds)) Stick(p, map, mem, lift);
+                    else Up(p, map, mem, lift, escalators, null);
                     continue;
                 }
                 Thing on = Near(escalators, p.Position, Reach);
@@ -338,21 +353,25 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- the lift (round 751)
-        static Pawn LiftNear(Map map, IntVec3 at)
+        // a lift-operator spider within LiftReach, not one stuck between floors or keeping by its friend (round 1591)
+        static Pawn LiftNear(Map map, IntVec3 at, PitMapMemory mem)
         {
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
-                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == LiftDef && f.Position.InHorDistOf(at, LiftReach)) return f;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != LiftDef || !f.Position.InHorDistOf(at, LiftReach)) continue;
+                if (f.thingIDNumber == mem.stuckLift || f.thingIDNumber == mem.liftFriend) continue;
+                return f;
             }
             return null;
         }
 
-        static void Up(Pawn p, Map map, PitMapMemory mem, Pawn lift, List<Thing> escalators)
+        // lead: what brought them up, said first instead of the usual ride (round 1591)
+        static bool Up(Pawn p, Map map, PitMapMemory mem, Pawn lift, List<Thing> escalators, string lead)
         {
             Thing to = escalators.RandomElement();
             IntVec3 at;
-            if (!CellFinder.TryFindRandomCellNear(to.Position, map, 2, c => c.Standable(map) && !c.Fogged(map), out at)) return;
+            if (!CellFinder.TryFindRandomCellNear(to.Position, map, 2, c => c.Standable(map) && !c.Fogged(map), out at)) return false;
             MoteMaker.ThrowText(lift.DrawPos, map, "*CLANG* going up", 3f);
             if (p.pather != null) p.pather.StopDead();
             p.Position = at;
@@ -373,7 +392,158 @@ namespace OpenSeas
                 try { Redeem(p, map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's gift counter: " + e, 81237171); }
             }
-            Messages.Message("The lift-operator spider in the drowned department store took " + p.LabelShort + " into its bell of air, silver, as big as a lift car, and drew a brass gate of silk across, CLANG, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            string head = lead != null ? lead + " The gate opened, and the spider said: \"" + called + ".\""
+                : "The lift-operator spider in the drowned department store took " + p.LabelShort + " into its bell of air, silver, as big as a lift car, and drew a brass gate of silk across, CLANG, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"";
+            Messages.Message(head + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        // ---------------------------------------------------------------- stuck in the lift (round 1591)
+        static readonly string[] StuckTalk = { "*drip*", "*the cable creaks*", "*and on two, the haberdashery...*", "*tick, tick*", "*it won't be long*", "*the gloves were lovely*" };
+
+        static void Stick(Pawn p, Map map, PitMapMemory mem, Pawn lift)
+        {
+            mem.liftStuck = true;
+            mem.stuckDiver = p.thingIDNumber;
+            mem.stuckLift = lift.thingIDNumber;
+            mem.stuckUntil = Find.TickManager.TicksGame + StuckTicks;
+            mem.stuckAt = p.Position;
+            Hold(p, StuckTicks);
+            Hold(lift, StuckTicks);
+            MoteMaker.ThrowText(lift.DrawPos, map, "*CLANG* going up... *clunk*", 3f);
+            Messages.Message("The lift-operator spider in the drowned department store took " + p.LabelShort + " into its bell of air and drew the brass gate of silk across, CLANG, \"Going up,\" and halfway up, between floors, the bell stopped with a clunk and hung there in the dark of the shaft. The spider pressed a button with one leg, and then another, and then said, in its voice like bubbles, that it was very sorry, these things happen, and it would not be long. They are stuck in the lift.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        static void Hold(Pawn a, int ticks)
+        {
+            if (a == null || a.jobs == null || ticks <= 0) return;
+            if (a.pather != null) a.pather.StopDead();
+            Job job = JobMaker.MakeJob(JobDefOf.Wait);
+            job.expiryInterval = ticks;
+            a.jobs.StartJob(job, JobCondition.InterruptForced);
+        }
+
+        static Pawn Diver(Map map, int id)
+        {
+            if (id < 0) return null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.thingIDNumber == id) return p;
+            return null;
+        }
+
+        static Pawn Spider(Map map, int id)
+        {
+            if (id < 0) return null;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (a.thingIDNumber == id && a is FishPawn) return a;
+            return null;
+        }
+
+        // set the spider down by its diver
+        static void Beside(Pawn s, Pawn p, Map map)
+        {
+            if (s == null || p == null || !p.Spawned || p.Map != map) return;
+            IntVec3 c;
+            if (!CellFinder.TryFindRandomCellNear(p.Position, map, 1, x => x != p.Position && x.Standable(map), out c)) return;
+            if (s.pather != null) s.pather.StopDead();
+            s.Position = c;
+            s.Notify_Teleported(true, false);
+        }
+
+        static void Stuck(Map map, PitMapMemory mem, List<Thing> escalators)
+        {
+            if (mem.stuckDiver < 0) return;
+            Pawn p = Diver(map, mem.stuckDiver), lift = Spider(map, mem.stuckLift);
+            if (p == null || p.Dead || lift == null || lift.Dead || lift.Downed) { Unstick(mem); return; }
+            if (!mem.stuckAt.IsValid || !p.Position.InHorDistOf(mem.stuckAt, 2f))
+            {
+                Unstick(mem);
+                MoteMaker.ThrowText(p.DrawPos, map, "*out through the hatch*", 3f);
+                Messages.Message(p.LabelShort + " would not wait, and climbed out of the stuck lift through the hatch in the roof of the bell and down the shaft, and left the lift-operator spider hanging there between floors, pressing its buttons, very sorry.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            int now = Find.TickManager.TicksGame, left = mem.stuckUntil - now;
+            if (left > 0)
+            {
+                if (!lift.Position.InHorDistOf(p.Position, LiftReach)) Beside(lift, p, map);
+                if (!p.Drafted && !p.Downed && p.CurJobDef != JobDefOf.Wait) Hold(p, left);
+                if (lift.CurJobDef != JobDefOf.Wait) Hold(lift, left);
+                if (Rand.Chance(0.2f)) MoteMaker.ThrowText(lift.DrawPos, map, StuckTalk[Rand.Range(0, StuckTalk.Length)], 2.5f);
+                return;
+            }
+            Unstick(mem);
+            if (p.CurJobDef == JobDefOf.Wait && p.jobs != null) p.jobs.EndCurrentJob(JobCondition.Succeeded);
+            if (lift.CurJobDef == JobDefOf.Wait && lift.jobs != null) lift.jobs.EndCurrentJob(JobCondition.Succeeded);
+            mem.liftFriendOf = p.thingIDNumber;
+            mem.liftFriend = lift.thingIDNumber;
+            mem.rode[p.thingIDNumber] = now;
+            PitThoughts.Give(p, "OS_PitThought_LiftStuck");
+            Up(p, map, mem, lift, escalators, "An hour later, with a jolt, the stuck lift in the drowned department store moved again. " + p.LabelShort + " and the lift-operator spider had talked the whole time, in the dark between floors, about every floor and what used to be on it, and everyone it had ever taken up, and when the bell set down the spider came out too. It is " + p.LabelShort + "'s friend now, and it keeps by them, and will for the rest of the dive.");
+            Beside(lift, p, map);
+        }
+
+        static void Unstick(PitMapMemory mem)
+        {
+            mem.stuckDiver = -1;
+            mem.stuckLift = -1;
+            mem.stuckAt = IntVec3.Invalid;
+        }
+
+        // From PitHunt: a diver shut in the stuck lift's bell, between floors, is out of reach of everything.
+        public static bool InTheLift(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.stuckDiver == d.thingIDNumber;
+        }
+
+        static void Friend(Map map, PitMapMemory mem, List<Thing> escalators)
+        {
+            if (mem.liftFriendOf < 0) return;
+            Pawn s = Spider(map, mem.liftFriend);
+            if (s == null || s.Dead) { mem.liftFriendOf = -1; mem.liftFriend = -1; return; }
+            Pawn p = Diver(map, mem.liftFriendOf);
+            if (p == null || p.Dead || s.Downed) return;
+            if (!mem.liftRescued)
+            {
+                Pawn hunter = null;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (a == s || a.Dead || a.Faction != null || a.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
+                    if (a.Position.InHorDistOf(p.Position, RescueReach)) { hunter = a; break; }
+                }
+                if (hunter != null)
+                {
+                    int now = Find.TickManager.TicksGame;
+                    string lead = Find.ActiveLanguageWorker.WithIndefiniteArticle(hunter.LabelShort).CapitalizeFirst() + " came for " + p.LabelShort + " in the drowned department store" + (p.Downed ? ", where they lay" : "") + ", and their friend the lift-operator spider, keeping by them, took them into its bell without a word and pulled the gate across, CLANG, and up they went, out of reach.";
+                    if (Up(p, map, mem, s, escalators, lead))
+                    {
+                        mem.liftRescued = true;
+                        mem.rode[p.thingIDNumber] = now;
+                        Beside(s, p, map);
+                        MoteMaker.ThrowText(p.DrawPos, map, "*going up*", 3f);
+                        return;
+                    }
+                }
+            }
+            Keep(p, s, map);
+        }
+
+        // the friend comes back to its diver whenever it falls more than FriendKeep behind
+        static void Keep(Pawn p, Pawn s, Map map)
+        {
+            if (s.jobs == null || p.Downed || s.Position.InHorDistOf(p.Position, FriendKeep))
+            {
+                if (Rand.Chance(0.04f)) MoteMaker.ThrowText(s.DrawPos, map, "*mind the gap*", 2f);
+                return;
+            }
+            IntVec3 to = CellFinder.RandomClosewalkCellNear(p.Position, map, 1);
+            if (!to.IsValid || to == s.Position) return;
+            if (s.CurJob != null && s.CurJob.def == JobDefOf.Goto && s.CurJob.targetA.Cell.InHorDistOf(p.Position, FriendKeep)) return;
+            if (!s.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Jog;
+            s.jobs.StartJob(job, JobCondition.InterruptForced);
         }
 
         // ---------------------------------------------------------------- the loyalty card (round 1473)

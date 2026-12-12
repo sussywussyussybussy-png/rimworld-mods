@@ -185,6 +185,10 @@ namespace OpenSeas
         public List<int> coated = new List<int>();                              // divers told they passed for a coat
         public Dictionary<int, int> towerNear = new Dictionary<int, int>();   // Store round 2: diver -> looks beside a hatbox lamp shell
         public bool towerSeen;                                                  // Store round 2: the hatbox tower climbed, this dive
+        public bool liftStuck, liftRescued;                                     // round 1591: the lift stuck between floors, and the friend's rescue, this dive
+        public int stuckDiver = -1, stuckLift = -1, stuckUntil;                 // the diver and the lift-operator spider stuck in it, till (tick)
+        public IntVec3 stuckAt = IntVec3.Invalid;                               // where the lift stuck
+        public int liftFriendOf = -1, liftFriend = -1;                          // the diver the spider is friends with now, and the spider
         public List<int> deepFinds = new List<int>();                           // round 757: deep floors searched, this dive
         public Dictionary<int, int> skyNear = new Dictionary<int, int>();     // round 760: diver -> looks at a star projector
         public Dictionary<int, int> usherNear = new Dictionary<int, int>();   // round 762: diver -> looks beside an usher pineconefish
@@ -1813,6 +1817,14 @@ namespace OpenSeas
             Scribe_Collections.Look(ref towerNear, "osTowerNear", LookMode.Value, LookMode.Value);
             if (towerNear == null) towerNear = new Dictionary<int, int>();
             Scribe_Values.Look(ref towerSeen, "osTowerSeen", false);
+            Scribe_Values.Look(ref liftStuck, "osLiftStuck", false);
+            Scribe_Values.Look(ref liftRescued, "osLiftRescued", false);
+            Scribe_Values.Look(ref stuckDiver, "osStuckDiver", -1);
+            Scribe_Values.Look(ref stuckLift, "osStuckLift", -1);
+            Scribe_Values.Look(ref stuckUntil, "osStuckUntil", 0);
+            Scribe_Values.Look(ref stuckAt, "osStuckAt", IntVec3.Invalid);
+            Scribe_Values.Look(ref liftFriendOf, "osLiftFriendOf", -1);
+            Scribe_Values.Look(ref liftFriend, "osLiftFriend", -1);
             Scribe_Collections.Look(ref sealNear, "osSealNear", LookMode.Value, LookMode.Value);
             if (sealNear == null) sealNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref presented, "osPresented", LookMode.Value);

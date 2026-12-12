@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Round 1591: stuck in the lift with the lift-operator spider for an hour, and friends after (PitStore.Stuck) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LiftStuck</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stuck in the lift</label>
+        <description>A drowned lift stuck between floors with me in it, and the spider that runs it, for a whole hour in the dark. It told me about every floor and everyone it has ever taken up. I think we are friends now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
