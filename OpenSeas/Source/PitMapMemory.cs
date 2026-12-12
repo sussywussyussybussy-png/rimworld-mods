@@ -687,6 +687,7 @@ namespace OpenSeas
         public bool toldDark;                                               // a diver with the light-eater's eyes went unseen (round 617)
         public List<int> heard = new List<int>();                           // salt pillars that have spoken (round 611)
         public List<int> chipped = new List<int>();                         // salt pillars already chipped (round 610)
+        public List<int> licked = new List<int>();                          // salt pillars a sea hare has licked smooth again (round 1606)
         public List<int> jars = new List<int>();                            // dressers that have given up their sealed jar (round 609)
         public List<int> cards = new List<int>();                           // dressers whose recipe card has been found (round 607)
         public int cookWatcher = -1, cookWatched;                          // round 1420: who is watching the pale cook from a distance, and for how many looks
@@ -755,6 +756,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref cards, "osCards", LookMode.Value);
             Scribe_Collections.Look(ref jars, "osJars", LookMode.Value);
             Scribe_Collections.Look(ref chipped, "osChipped", LookMode.Value);
+            Scribe_Collections.Look(ref licked, "osLicked", LookMode.Value);
             Scribe_Collections.Look(ref heard, "osHeard", LookMode.Value);
             Scribe_Values.Look(ref toldDark, "osToldDark", false);
             Scribe_Values.Look(ref coins, "osCoins", 0);
@@ -1893,6 +1895,7 @@ namespace OpenSeas
                 if (cards == null) cards = new List<int>();
                 if (jars == null) jars = new List<int>();
                 if (chipped == null) chipped = new List<int>();
+                if (licked == null) licked = new List<int>();
                 if (heard == null) heard = new List<int>();
                 if (buckets == null) buckets = new List<int>();
                 if (inspired == null) inspired = new List<int>();

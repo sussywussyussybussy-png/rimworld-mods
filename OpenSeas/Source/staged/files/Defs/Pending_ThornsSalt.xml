@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THUMB ON THE STALK (round 1605, PitThorns.Learn): stung three times by snow anemones, or shown by a diver who knows -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AnemoneTrick</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>learned the snow anemone's trick</label>
+        <description>A thumb on the stalk first, and the anemone closes on nothing. My hand still remembers every time before I knew it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE SEA HARE'S TONGUE (round 1606, PitSalt.Hares): a salt sea hare licking a pillar, seen by a diver -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaHareLicks</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched a sea hare at the pillars</label>
+        <description>A sea slug the size of a cow, licking a pillar of salt very slowly, as if it had all the time there is. Perhaps it has.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
