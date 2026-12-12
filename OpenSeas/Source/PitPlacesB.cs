@@ -210,6 +210,11 @@ namespace OpenSeas
             Put(p, palm, cx - 4, front - 2); Put(p, palm, cx + 4, front - 2);
             for (int x = cx - 30; x <= cx - 10; x += 4) Most(p, chairs, x, b.minZ + 10, 0.85f);
             Along(p, frames, hall, 3, 0.8f);
+            // (round 54) the hall made a place to wait in: settees under the portraits, the hat stand and the umbrella stand
+            // by the street door, the gasoliers overhead
+            Put(p, F("UmbrellaStand"), cx - 5, b.minZ + 2); Put(p, F("HatStand"), cx + 5, b.minZ + 2);
+            for (int z = b.minZ + 14; z <= front - 5; z += 6) { Most(p, F("Settee"), hall.minX + 3, z, 0.8f); Most(p, F("Settee"), hall.maxX - 3, z, 0.8f); }
+            Put(p, F("Gasolier"), cx - 12, hall.CenterCell.z); Put(p, F("Gasolier"), cx + 12, hall.CenterCell.z);
             for (int z = shop.minZ + 5; z <= shop.maxZ - 4; z += 5) B_Row(p, frames, shop.minX + 5, shop.maxX - 5, z, 0.8f);
             Put(p, F("Counter"), shop.minX + 3, shop.minZ + 3);
             // behind: dressing room, two darkrooms, the office
