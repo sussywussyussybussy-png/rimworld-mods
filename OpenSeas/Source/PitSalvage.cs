@@ -311,6 +311,7 @@ namespace OpenSeas
             { "FrozenTentLit",  new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 168: its night twin
             { "SpireStump",     new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },           // round 169: the glass forest
             { "PaneRack",       new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },
+            { "PaneRackLit", new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },   // round 208: its night twin
             { "SpentHarpoon",   new[] { Y("Steel", 3, 6), Y("Cloth", 1, 3) } },                 // round 170: the whale fall
             { "Ambergris",      new[] { Y("MedicineHerbal", 2, 5), Y("Silver", 10, 25) } },
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
@@ -340,6 +341,7 @@ namespace OpenSeas
             { "CrustedBottles", new[] { Y("@alcohol", 2, 4) } },
             { "SaltRakings",    new[] { Y("OS_SeaSalt", 15, 25) } },                          // round 182: the brine lake
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
+            { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "VotiveOffering", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },              // round 183: the sponge cathedral
             { "VotiveOfferingLit", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },   // round 206: its night twin
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },
@@ -466,6 +468,7 @@ namespace OpenSeas
             { "CharredBeam",   new[] { Y("WoodLog", 2, 5) } },
             { "CharredBeamGlow",  new[] { Y("WoodLog", 2, 5) } },
             { "DippedOar",     new[] { Y("WoodLog", 2, 3) } },
+            { "DippedOarLit", new[] { Y("WoodLog", 2, 3) } },   // round 208: its night twin
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },

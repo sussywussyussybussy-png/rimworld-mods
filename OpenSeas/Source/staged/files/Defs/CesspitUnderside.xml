@@ -23,4 +23,23 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
   </ThingDef>
+  <!-- Round 208: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DippedOarLit</defName>
+    <label>oar, lit from above</label>
+    <description>The oar dipping down through the bright floor at night, and the boat on the other side has a lantern in it: the light comes down round the shaft, and the lantern itself lies in the rings, going out and coming back as the oar moves. Somebody up there is rowing in the dark. Taken apart: the oar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DippedOarLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

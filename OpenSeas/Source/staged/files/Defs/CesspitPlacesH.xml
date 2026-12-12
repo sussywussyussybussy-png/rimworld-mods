@@ -50,7 +50,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DippedOar</defName>
     <label>oar</label>
-    <description>An oar dipping down through the bright floor from a boat on the other side of it, its blade wet and dripping upwards, the ripples going out round it in rings. Now and then it moves, as if somebody up there were still rowing.</description>
+    <description>An oar dipping down through the bright floor from a boat on the other side of it, its blade wet and dripping upwards, the ripples going out round it in rings. Now and then it moves, as if somebody up there were still rowing. Taken apart: the oar.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DippedOar</texPath>
       <graphicClass>Graphic_Single</graphicClass>

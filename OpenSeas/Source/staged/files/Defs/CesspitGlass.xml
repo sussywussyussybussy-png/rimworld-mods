@@ -24,4 +24,23 @@
     <fillPercent>0.6</fillPercent>
     <size>(2,1)</size>
   </ThingDef>
+  <!-- Round 208: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaneRackLit</defName>
+    <label>rack of cut glass, a lantern on it</label>
+    <description>The cutters' rack at night, with a lantern hung from the middle of its beam. Every pane leaning on it has taken a copy of the flame, and the spires round the clearing have taken copies of those, so that the whole forest seems to have one small lamp lit deep inside it. Taken apart: the panes, and the rack's wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaneRackLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(2,1)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

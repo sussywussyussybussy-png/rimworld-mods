@@ -27,4 +27,24 @@
     <pathCost>25</pathCost>
     <fillPercent>0.35</fillPercent>
   </ThingDef>
+  <!-- Round 208: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PickleCrocksLit</defName>
+    <label>pickle crocks, a lantern by them</label>
+    <description>The crocks at the end of the jetty at night, a lantern stood on the boards beside them for whoever comes to haul them up. The brine under the jetty is so still that the lantern stands in it a second time, upside down. Taken apart: whatever has been curing in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PickleCrocksLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
