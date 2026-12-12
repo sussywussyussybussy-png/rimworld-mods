@@ -340,6 +340,7 @@ namespace OpenSeas
             { "NameBoard",     new[] { Y("WoodLog", 2, 4) } },
             { "NewsStand",     new[] { Y("WoodLog", 3, 6), Y("Silver", 0, 2) } },
             { "BusShelter",    new[] { Y("Steel", 6, 12) } },
+            { "BusShelterLit", new[] { Y("Steel", 6, 12) } },                                   // round 127: its night twin
             { "Flagstaff",     new[] { Y("WoodLog", 4, 8), Y("Cloth", 1, 2) } },
             { "ChainDown",     new[] { Y("Steel", 4, 10) } },
             { "CarboyGreen",   new[] { Y("Chemfuel", 2, 5) } },

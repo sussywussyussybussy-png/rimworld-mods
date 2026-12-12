@@ -165,4 +165,22 @@
     <fillPercent>0.4</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BusShelterLit</defName>
+    <label>bus shelter, lit</label>
+    <description>The glass bus shelter at night with the strip lamp in its roof lit, the timetable bright in its frame and the bench empty under it. The last bus was the 11.10. The lamp stays on for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BusShelterLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,240,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
