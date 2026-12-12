@@ -14,6 +14,8 @@
 // other, and under each, small and grey, how it was learned, by whom and on what day (PitLog.historyBy, saved; pieces
 // learned before this round have no note). Below them: how many have come from each place so far, and how many are
 // still to learn, with a hint of where.
+// THE PICTURES (round 1658): beside each piece on that page, a little mosaic of it, laid in tiles with a border, as
+// if lifted from the drowned hall's floor (Textures/OpenSeas/Cesspit/History/, PitArt_BiomesHistory.py).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -109,9 +111,19 @@ namespace OpenSeas
             y = Para(w, y, n == 0 ? "Nothing yet." : n + " of " + Lines.Length + " pieces, always in the same order.", Color.gray, GameFont.Small, 8f);
             for (int i = 0; i < n; i++)
             {
-                y = Para(w, y, (i + 1) + ".  " + Lines[i], Color.white, GameFont.Small, 2f);
+                // round 1658: each piece beside its picture, laid in tiles as the drowned hall's floor is
+                Texture2D pic = Picture(i);
+                float x = pic != null ? Pic + 12f : 0f, top = y;
+                if (pic != null)
+                {
+                    Rect box = new Rect(0f, y, Pic, Pic);
+                    GUI.DrawTexture(box, pic, ScaleMode.ScaleToFit);
+                    Widgets.DrawBox(box, 1);
+                }
+                y = Para(x, w - x, y, (i + 1) + ".  " + Lines[i], Color.white, GameFont.Small, 2f);
                 string note = l != null && l.historyBy != null && i < l.historyBy.Count ? l.historyBy[i] : null;
-                y = note.NullOrEmpty() ? y + 8f : Para(w, y, note, new Color(0.62f, 0.66f, 0.68f), GameFont.Tiny, 10f);
+                y = note.NullOrEmpty() ? y : Para(x, w - x, y, note, new Color(0.62f, 0.66f, 0.68f), GameFont.Tiny, 0f);
+                y = Math.Max(y, pic != null ? top + Pic : y) + 10f;
             }
             y += 4f;
             string ways = Ways(l);
@@ -128,12 +140,25 @@ namespace OpenSeas
             Widgets.EndScrollView();
         }
 
-        static float Para(float w, float y, string text, Color col, GameFont font, float after)
+        // the pictures (round 1658): Textures/OpenSeas/Cesspit/History/PitHistory01 to 14, drawn by PitArt_BiomesHistory.py
+        const float Pic = 88f;
+        static Texture2D[] pictures;
+        static Texture2D Picture(int i)
+        {
+            if (pictures == null) pictures = new Texture2D[Lines.Length];
+            if (i < 0 || i >= pictures.Length) return null;
+            if (pictures[i] == null) pictures[i] = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/History/PitHistory" + (i + 1).ToString("00"), false) ?? BaseContent.ClearTex;
+            return pictures[i] == BaseContent.ClearTex ? null : pictures[i];
+        }
+
+        static float Para(float w, float y, string text, Color col, GameFont font, float after) { return Para(0f, w, y, text, col, font, after); }
+
+        static float Para(float x, float w, float y, string text, Color col, GameFont font, float after)
         {
             Text.Font = font;
             float h = Text.CalcHeight(text, w);
             GUI.color = col;
-            Widgets.Label(new Rect(0f, y, w, h), text);
+            Widgets.Label(new Rect(x, y, w, h), text);
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
             return y + h + after;

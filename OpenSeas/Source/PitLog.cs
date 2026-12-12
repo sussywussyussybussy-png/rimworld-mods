@@ -694,6 +694,8 @@ namespace OpenSeas
             seen[f.Fish.defName] = Find.TickManager.TicksGame;
             int n = Counted(), total = AllCreatures().Count;
             PitBiome home = PitBiomes.HomeOf(f.Fish.defName);
+            PitBiome here = f.Map == null ? null : PitBiomes.Of(CesspitLayers.DepthOf(f.Map));     // round 1658: where it was seen, if it lives there too (the frostshell turtle has two homes)
+            if (here != null && (Array.IndexOf(here.day, f.Fish.defName) >= 0 || Array.IndexOf(here.night, f.Fish.defName) >= 0 || PitBiomes.RareOf(here) == f.Fish.defName)) home = here;
             Messages.Message("New in the pit log: " + f.Fish.label + (home == null ? "" : ", " + PitBiomes.WhereWords(home, f.Fish.defName)) + ", seen by " + by.LabelShort + ". "
                 + (AllCreatures().Contains(f.Fish.defName) ? n + " of " + total + "." : "Not counted: nobody comes to the open eye twice."), new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             // a rare visitor (round 579): the one who saw it, and everyone near, is glad of it
@@ -972,6 +974,18 @@ namespace OpenSeas
         }
 
         const float Icon = 56f;
+        static readonly Color ChapterGold = new Color(0.95f, 0.84f, 0.52f);
+
+        // round 1658: when the place is a layer (is it the one now?), and whether its chapter is closed
+        static string When(PitBiome b, PitLog log)
+        {
+            var parts = new List<string>();
+            if (!b.Stratum && b.season >= 0)
+                parts.Add(b.season == PitBiomes.SeasonNow() ? "This is layer " + b.depth + " now, while it is " + PitBiomes.SeasonName(b.season) + " at the cesspit."
+                    : "It is layer " + b.depth + " in " + PitBiomes.SeasonName(b.season) + ".");
+            if (log != null && log.chapters.Contains(b.key)) parts.Add("Its chapter is closed: everything that lives here by day and by night is in the log.");
+            return parts.Count == 0 ? null : string.Join(" ", parts.ToArray());
+        }
 
         void Places(Rect r)
         {
@@ -988,7 +1002,7 @@ namespace OpenSeas
                 bool been = Visited(all[i], log);
                 if (all[i] == place) Widgets.DrawHighlightSelected(row);
                 else if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
-                GUI.color = been ? Color.white : new Color(0.6f, 0.6f, 0.6f);
+                GUI.color = !been ? new Color(0.6f, 0.6f, 0.6f) : log.chapters.Contains(all[i].key) ? ChapterGold : Color.white;      // a closed chapter in gold (round 1658)
                 Text.Anchor = TextAnchor.MiddleLeft;
                 Widgets.Label(new Rect(row.x + 4f, row.y, row.width - 4f, row.height), PlaceLabel(all[i]).Truncate(row.width - 8f));
                 Text.Anchor = TextAnchor.UpperLeft;
@@ -1013,6 +1027,15 @@ namespace OpenSeas
             float ah = Text.CalcHeight(about ?? "", view.width);
             Widgets.Label(new Rect(0f, y, view.width, ah), about ?? "");
             y += ah + 10f;
+            string when = When(place, log);                                                // round 1658
+            if (when != null)
+            {
+                float wh = Text.CalcHeight(when, view.width);
+                GUI.color = log != null && log.chapters.Contains(place.key) ? ChapterGold : new Color(0.8f, 0.8f, 0.72f);
+                Widgets.Label(new Rect(0f, y, view.width, wh), when);
+                GUI.color = Color.white;
+                y += wh + 10f;
+            }
             y = Row(view.width, y, "By day", place.day, log, visited);
             y = Row(view.width, y, "At night", place.night, log, visited);
             string rare = PitBiomes.RareOf(place);
