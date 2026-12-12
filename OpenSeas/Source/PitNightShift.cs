@@ -157,6 +157,9 @@ namespace OpenSeas
                                   "Morning at the drowned mill: the dough in the miller's trough has sunk back, and there is flour on the floor in the shape of a footprint." } },
             { "Apiary",   new[] { "Night at the drowned apiary, and in the beekeeper's cottage the dough has begun to rise in the trough, for bread to go with the honey. Out in the garden the hives are humming, very low.",
                                   "Morning at the drowned apiary: the dough in the cottage trough has sunk back, and one of the jars of honey on the bench has been opened." } },
+            // (round 94) the twilight shelf has the sponge cathedral's glass sponges: its own words, not the cathedral's
+            { "Twilight", new[] { "Night on the twilight shelf: the little blue light that reaches here has gone, and the glass sponges carry the deep's own lights up their threads instead, cold blue lattices standing in the dark.",
+                                  "Morning on the twilight shelf: the blue comes back, what little of it reaches here, and the sponges are pale glass again." } },
             { "Canal",    new[] { "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null } },
         };
 
