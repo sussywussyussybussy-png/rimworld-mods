@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 26 of the perfect cesspit: the drowned town hall's bunting and the mayor's regalia, laid by TownHallLayout
+     (PitPlaces27.cs). Art: tools/cesspit-art/art_townhall.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bunting</defName>
+    <label>bunting</label>
+    <description>Bunting strung between poles on the drowned town hall's balcony and across its square, red, white and blue, for a celebration nobody had. By day it hangs slack in the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bunting</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BuntingLit</defName>
+    <label>bunting, lanterns lit</label>
+    <description>The bunting at night, lanterns lit along it between the flags, the celebration nobody had going on at last without anybody: somewhere, very faintly, a band, and a gavel, and cheering.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BuntingLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,210,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RegaliaCase</defName>
+    <label>mayor's regalia</label>
+    <description>A glass case in the drowned mayor's parlour, on red velvet the chain of office, gold links and a badge with a red stone, and the little gold mace beside it. Nobody ever wore it out of the building. Taken out of its case: gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RegaliaCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

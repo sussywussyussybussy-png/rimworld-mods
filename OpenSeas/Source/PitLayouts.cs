@@ -2115,7 +2115,7 @@ namespace OpenSeas
         // entrance hall in the middle; in front, the porch with the noticeboards on its wall (PitTownHall's); behind, the
         // council chamber, a horseshoe of benches facing the mayor's chair; to the west the mayor's parlour and the
         // register office with its counter and ledgers; to the east the clock tower's room and the balcony.
-        static void TownHallLayout(PitPlan p)
+        static void TownHallRooms(PitPlan p)          // the old one; TownHallLayout is in PitPlaces27.cs
         {
             p.NoiseFloor(0.05f);
             CellRect b = Centred(p, Mathf.Min(p.W - 24, 120), Mathf.Min(p.H - 24, 96));
