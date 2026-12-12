@@ -514,6 +514,7 @@ namespace OpenSeas
         public bool cakeCut;                                                    // round 833: the wedding cake swan has been cut, this dive
         public Dictionary<int, int> ovenNear = new Dictionary<int, int>();    // round 830: diver -> looks at a bread oven
         public List<int> ovenOpened = new List<int>();                          // divers who have opened an oven, this dive
+        public Dictionary<int, int> ovenRising = new Dictionary<int, int>();  // round 1495: an opened oven -> its dough comes out at (tick)
         public List<int> marbled = new List<int>();                             // round 828: divers who stepped among the marble volvoxes, this dive
         public bool fortunePlaced;                                              // round 827: the fortune machine stood by a wall, this dive
         public Dictionary<int, int> fortuneNear = new Dictionary<int, int>(); // diver -> looks at it
@@ -966,6 +967,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ovenNear, "osOvenNear", LookMode.Value, LookMode.Value);
             if (ovenNear == null) ovenNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref ovenOpened, "osOvenOpened", LookMode.Value);
+            Scribe_Collections.Look(ref ovenRising, "osOvenRising", LookMode.Value, LookMode.Value);
+            if (ovenRising == null) ovenRising = new Dictionary<int, int>();
             Scribe_Values.Look(ref cakeCut, "osCakeCut", false);
             Scribe_Collections.Look(ref cameraNear, "osCameraNear", LookMode.Value, LookMode.Value);
             if (cameraNear == null) cameraNear = new Dictionary<int, int>();

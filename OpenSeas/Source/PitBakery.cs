@@ -51,10 +51,18 @@
 //    and a diver is given the baker's sourdough starter, OS_PitSourdoughCrock (Building_PitSourdoughCrock, new art): every
 //    morning at CrockHour a fresh drowned loaf is beside it, unless CrockKeep are there already. From then on nothing
 //    hunts in the drowned bakery (PitBakery.Shut, in PitHunt). PitLog.bakeryShut. ErrorOnce 81224178.
+//  - THE LOAVES THAT NEVER STOP RISING (round 1495). An oven a diver has opened (OpenOven, the crusty sparrows' hidden
+//    oven too) goes on rising with its door open: RiseTicks later (an hour) the dough heaves out over the hearth, and
+//    it goes on doing so every hour for the rest of the dive (ovenRising, oven -> tick). Everything standing within
+//    SpillReach of the oven mouth, divers and creatures, hunters too, is shoved SpillPush cells back (the great ones,
+//    body size over 3, hold their place); a hunter is knocked off its stride and stunned for SpillStun ticks; a diver
+//    has OS_PitThought_PushedByDough (+1). Nothing near, and the dough only sighs back in. Not once the baker has shut
+//    the ovens (round 839). ErrorOnce 81237260.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -84,6 +92,8 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_CrustyCrab";
         public const float CrumbReach = 2f;
         public const string CrockDef = "OS_PitSourdoughCrock";
+        public const int RiseTicks = 2500, SpillPush = 3, SpillStun = 300;
+        public const float SpillReach = 2.9f;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -126,6 +136,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
             if (ovens.Count == 0) return;
+            try { Rising(map, mem, ovens); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned bakery's rising dough: " + e, 81237260); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.ovenOpened.Contains(p.thingIDNumber)) continue;
@@ -164,8 +176,68 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_SomethingBaking");
             MoteMaker.ThrowText(oven.DrawPos, map, "*warm bread*", 4f);
+            PitMapMemory om = PitMapMemory.Of(map);
+            if (om != null && oven.def.defName == OvenDef && !om.ovenRising.ContainsKey(oven.thingIDNumber))
+                om.ovenRising[oven.thingIDNumber] = Find.TickManager.TicksGame + RiseTicks;
             if (log != null) { log.ovensOpened++; if (log.ovensOpened % Dozen == 0) BakersDozen(p, oven, map, log); }
             Messages.Message(p.LabelShort + " opened the iron door of a bread oven in the drowned bakery, and the heat came out, under the water, and the smell, and inside, on the hearth, risen, golden, was " + Loaf(l) + ". They broke a corner off. It tasted of " + Taste(l) + "." + (isNew ? " (" + log.loavesTasted.Count + " of " + Loaves.Length + " loaves tasted.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the loaves that never stop rising (round 1495)
+        static void Rising(Map map, PitMapMemory mem, List<Thing> ovens)
+        {
+            if (mem.ovenRising.Count == 0) return;
+            PitLog log = PitLog.Get;
+            if (log != null && log.bakeryShut) { mem.ovenRising.Clear(); return; }
+            int now = Find.TickManager.TicksGame;
+            var due = new List<int>();
+            foreach (KeyValuePair<int, int> kv in mem.ovenRising) if (now >= kv.Value) due.Add(kv.Key);
+            for (int d = 0; d < due.Count; d++)
+            {
+                Thing oven = null;
+                for (int i = 0; i < ovens.Count; i++) if (ovens[i].thingIDNumber == due[d]) { oven = ovens[i]; break; }
+                if (oven == null || !oven.Spawned) { mem.ovenRising.Remove(due[d]); continue; }
+                mem.ovenRising[due[d]] = now + RiseTicks;
+                Spill(oven, map);
+            }
+        }
+
+        static void Spill(Thing oven, Map map)
+        {
+            IntVec3 c = oven.Position;
+            for (int i = 0; i < 4; i++) FleckMaker.ThrowDustPuffThick((c + GenRadial.RadialPattern[Rand.Range(1, 9)]).ToVector3Shifted(), map, 1.6f, new Color(0.95f, 0.9f, 0.78f));
+            var divers = new List<Pawn>();
+            var hunters = new List<Pawn>();
+            int shoved = 0;
+            List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || !p.Spawned || p.Position == c || !p.Position.InHorDistOf(c, SpillReach)) continue;
+                if (p.BodySize > 3f) continue;                 // the great ones hold their place
+                Vector3 dir = (p.Position - c).ToVector3().normalized;
+                IntVec3 want = p.Position + new IntVec3(Mathf.RoundToInt(dir.x * SpillPush), 0, Mathf.RoundToInt(dir.z * SpillPush));
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomCellNear(want, map, 1, x => x.Standable(map) && !x.InHorDistOf(c, SpillReach), out to)) continue;
+                p.Position = to;
+                p.Notify_Teleported(true, true);
+                shoved++;
+                FishPawn f = p as FishPawn;
+                if (p.IsColonist) { divers.Add(p); PitThoughts.Give(p, "OS_PitThought_PushedByDough"); }
+                else if (f != null && !f.Downed && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent)
+                {
+                    hunters.Add(f);
+                    if (f.stances != null) f.stances.stunner.StunFor(SpillStun, null, false, false);
+                }
+            }
+            if (shoved == 0) { MoteMaker.ThrowText(oven.DrawPos, map, "*the dough sighs back in*", 3f); return; }
+            MoteMaker.ThrowText(oven.DrawPos, map, "*the dough comes out*", 5f);
+            if (divers.Count == 0 && hunters.Count == 0) return;
+            string msg = "The bread oven in the drowned bakery that was left open has gone on rising, as they do, and now the dough came heaving out over the hearth, pale and warm and slow and not to be argued with, and pushed back everything that was standing in front of it";
+            if (divers.Count > 0) msg += ", " + (divers.Count == 1 ? divers[0].LabelShort : divers.Count + " divers");
+            if (hunters.Count > 0) msg += (divers.Count > 0 ? " and " : ", ") + "the " + hunters[0].LabelNoCount + (hunters.Count > 1 ? " and the rest" : "") + ", which was hunting, and is too surprised to go on for a moment";
+            msg += ". Then it sank back into the oven, and went on rising. It will come out again in an hour.";
+            Messages.Message(msg, new LookTargets(divers.Count > 0 ? (Thing)divers[0] : hunters[0]), hunters.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- bread at the bar (round 832)

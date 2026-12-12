@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The drowned bakery: the loaves that never stop rising (round 1495, PitBakery.Rising) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PushedByDough</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pushed out of the way by dough</label>
+        <description>I was standing by an oven in the drowned bakery that somebody had left open, and the dough came out over the hearth and moved me along, gently, the way you would move a cat off a chair. It was warm. I didn't argue.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
