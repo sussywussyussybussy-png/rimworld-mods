@@ -237,4 +237,22 @@
     <fillPercent>0.4</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VacancyCardLit</defName>
+    <label>boarding-house window, lit</label>
+    <description>The boarding-house window at night, the lamp lit in the front room behind the lace and the card black against the glow: VACANCIES. Somebody lights it every evening for the guests who are coming. Taken apart: the frame, the lace.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VacancyCardLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

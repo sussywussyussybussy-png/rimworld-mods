@@ -107,6 +107,7 @@ namespace OpenSeas
             { "MarketStall",    new[] { Y("RawPotatoes", 2, 6), Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },   // round 132: the greengrocer's stall
             { "PackingCases",   new[] { Y("WoodLog", 2, 4), Y("@snack", 0, 1) } },             // round 134: the cases, the tea chest
             { "VacancyCard",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 1, 3) } },              // round 137: the frame, the lace
+            { "VacancyCardLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 1, 3) } },              // round 141: its night twin
             { "PlaybillHoarding", new[] { Y("WoodLog", 4, 8) } },                         // round 138: the boards
             { "GiltWindow",     new[] { Y("WoodLog", 1, 3), Y("Gold", 0, 1), Y("Cloth", 0, 2) } },   // round 140: the frame, the leaf, the curtain
             // round 125: pieces that gave nothing though there is something in them
