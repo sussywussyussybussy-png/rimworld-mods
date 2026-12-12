@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1573: the thorn shrike's pruning, in the drowned greenhouse (PitGreenhouse.Pruning) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PrunedByShrike</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pruned by the thorn shrike</label>
+        <description>The thorn shrike caught me among the beds in the drowned greenhouse, and it did not bite. It pruned me. One snip, very neat, and off it went to hang the bit of me up among the flowers. I keep putting my hand up to where it was.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1574: the crossbill's snipping, in the egg orchard (PitOrchard.Snipped) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CrossbillSnipped</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a crossbill went over the tree for me</label>
+        <description>A little red finch with its bill crossed like a pair of shears hopped up into an egg tree over my head and snipped all the dead eggs off it, and then the good ones fell into my hands. It did not look at me once. It knew its job.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

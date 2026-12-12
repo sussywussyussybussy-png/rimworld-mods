@@ -51,6 +51,14 @@
 //    sown has come up, the tray goes on sowing only if the colony has heard the shed's advice on saving seed (SaveAdvice):
 //    then every SproutDays one of the packets already come up comes up again, with its harvest and its thought
 //    (Building_PitSeedTray.Again). Otherwise it sits there, and its inspect string hints why. ErrorOnce 81237330, 81237331.
+//  - THE THORN SHRIKE'S PRUNING (round 1573). A hunting thorn shrike that comes up within PruneReach of a diver does
+//    not bite them, the first time: it prunes them, once a dive each (shrikePruned). One snip of the hooked bill and
+//    their hair is cropped short (the ShortHair style, if they had longer); if they have none to spare, it takes a
+//    snip of whatever they are wearing instead (PruneSnip hit points). They have "pruned by the thorn shrike"
+//    (OS_PitThought_PrunedByShrike, -2). Then the shrike lets go of its hunt and flies off with what it pruned to hang
+//    it on the nearest sunflower, which grows a foot taller (shrikeHung): its head, picked, has HungSeeds times the seed.
+//    A shrike does not hunt a diver it has pruned again that dive (PitGreenhouse.Pruned, a per-pair skip in PitHunt).
+//    ErrorOnce 81237640.
 //  - THE GARDENER (round 809), the end of the greenhouse. When the colony has heard every piece of Advice, the next
 //    knock opens the shed door all the way (PitLog.gardenerMet, once ever): the gardener comes out, every colonist has
 //    "the gardener came out" (OS_PitThought_GardenerCameOut; +6 there, +3 elsewhere), the knocker is given the
@@ -62,6 +70,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -343,6 +352,8 @@ namespace OpenSeas
             Ladybirds(map, mem);
             PinkHouse(map, mem);
             Sunflowers_(map, mem);
+            try { Pruning(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn shrike's pruning: " + e, 81237640); }
             List<Thing> benches = map.listerThings.ThingsOfDef(def);
             if (benches.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -454,6 +465,94 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the thorn shrike's pruning (round 1573)
+        public const string ShrikeDef = "Fish_Pit_ThornShark", ShortHair = "Shaved";
+        public const float PruneReach = 1.5f;
+        public const int PruneSnip = 12, HungSeeds = 2;
+
+        static void Pruning(Map map, PitMapMemory mem)
+        {
+            List<Pawn> shrikes = PitLido.Alive(map, ShrikeDef);
+            if (shrikes.Count == 0) return;
+            for (int i = 0; i < shrikes.Count; i++)
+            {
+                Pawn s = shrikes[i];
+                if (!s.InMentalState || s.MentalState == null) continue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || p.Downed || mem.shrikePruned.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(s.Position, PruneReach)) continue;
+                    Prune(s, p, map, mem);
+                    break;
+                }
+            }
+        }
+
+        static void Prune(Pawn s, Pawn p, Map map, PitMapMemory mem)
+        {
+            mem.shrikePruned.Add(p.thingIDNumber);
+            string what = null;
+            HairDef shortHair = DefDatabase<HairDef>.GetNamedSilentFail(ShortHair);
+            if (p.story != null && p.story.hairDef != null && shortHair != null && p.story.hairDef != shortHair && p.story.hairDef != HairDefOf.Bald)
+            {
+                p.story.hairDef = shortHair;
+                if (p.Drawer != null && p.Drawer.renderer != null) p.Drawer.renderer.SetAllGraphicsDirty();
+                what = "a lock of their hair (the rest is cropped short now, neat as a box hedge)";
+            }
+            else if (p.apparel != null)
+            {
+                var worn = new List<Apparel>();
+                foreach (Apparel ap in p.apparel.WornApparel) if (ap.def.useHitPoints && ap.HitPoints > PruneSnip) worn.Add(ap);
+                if (worn.Count > 0)
+                {
+                    Apparel ap = worn.RandomElement();
+                    ap.HitPoints -= PruneSnip;
+                    what = "a neat corner of their " + ap.def.label + ", there being no hair to spare";
+                }
+            }
+            if (what == null)
+            {
+                MoteMaker.ThrowText(p.DrawPos, map, "*looked over*", 3f);
+                return;                         // nothing to prune: it goes on hunting
+            }
+            PitThoughts.Give(p, "OS_PitThought_PrunedByShrike");
+            MoteMaker.ThrowText(p.DrawPos, map, "*snip*", 3f);
+            s.MentalState.RecoverFromState();
+            Thing fl = null;
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SunflowerDef);
+            if (sd != null)
+            {
+                float bd = float.MaxValue;
+                foreach (Thing t in map.listerThings.ThingsOfDef(sd))
+                {
+                    float dd = (t.Position - s.Position).LengthHorizontalSquared;
+                    if (dd < bd) { bd = dd; fl = t; }
+                }
+            }
+            if (fl != null)
+            {
+                if (!mem.shrikeHung.Contains(fl.thingIDNumber)) mem.shrikeHung.Add(fl.thingIDNumber);
+                MoteMaker.ThrowText(fl.DrawPos, map, "*hung up, and taller*", 3f);
+                foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(fl))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || !s.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) continue;
+                    Job go = JobMaker.MakeJob(JobDefOf.Goto, c);
+                    go.locomotionUrgency = LocomotionUrgency.Jog;
+                    s.jobs.StartJob(go, JobCondition.InterruptForced);
+                    break;
+                }
+            }
+            Messages.Message("The thorn shrike caught " + p.LabelShort + " among the beds of the drowned greenhouse, and did not bite. It pruned them: one neat snip of the hooked bill, and it has taken " + what + ", and flown off with it to hang " + (fl != null ? "on the nearest sunflower, which has grown a foot taller since" : "on the roses") + ". It does not prune the same diver twice.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        public static bool Pruned(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || f.Fish == null || f.Fish.defName != ShrikeDef || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.shrikePruned.Contains(d.thingIDNumber);
+        }
+
         // ---------------------------------------------------------------- the potting gopher's packet (round 807)
         public static void CrabPacket(Pawn crab, List<Thing> made)
         {
@@ -527,17 +626,18 @@ namespace OpenSeas
                     continue;
                 }
                 mem.seedsPicked.Add(p.thingIDNumber);
+                bool hung = mem.shrikeHung.Contains(fl.thingIDNumber);         // grown a foot since the shrike hung something on it (round 1573)
                 ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SeedsDef);
                 if (sd != null)
                 {
                     Thing s = ThingMaker.MakeThing(sd);
-                    s.stackCount = SeedCount;
+                    s.stackCount = hung ? SeedCount * HungSeeds : SeedCount;
                     if (p.inventory == null || !p.inventory.innerContainer.TryAdd(s)) GenPlace.TryPlaceThing(s, p.PositionHeld, map, ThingPlaceMode.Near);
                 }
                 MoteMaker.ThrowText(fl.DrawPos, map, "*snap*", 3f);
                 if (looking == null)
                 {
-                    Messages.Message(p.LabelShort + " reached up and broke the great heavy head off a sunflower in the drowned greenhouse, and it was full of seed, black and grey striped, a pocketful at least.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message(p.LabelShort + " reached up and broke the great heavy head off a sunflower in the drowned greenhouse, and it was full of seed, black and grey striped, a pocketful at least." + (hung ? " It was the one the thorn shrike had hung its pruning on, and it had grown a foot taller with it, and the head was twice the size." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     continue;
                 }
                 PitThoughts.Give(p, "OS_PitThought_CutALookingSunflower");

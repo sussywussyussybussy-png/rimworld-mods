@@ -478,6 +478,7 @@ namespace OpenSeas
                     if (PitSchool.Pupil(f, map)) continue;                  // a hunter that learned its lesson in detention (round 795)
                     if (PitSchool.Interviewing(f, map)) continue;           // the headmaster at parents' evening (round 796)
                     if (PitGreenhouse.ByTheShed(d, map)) continue;          // the lamp in the gardener's shed (round 801)
+                    if (PitGreenhouse.Pruned(d, f, map)) continue;          // the thorn shrike prunes a diver once, and lets them be (round 1573)
                     if (PitCinema.Seated(d, map)) continue;                 // shown to a seat by the usherette (round 811)
                     if (PitCinema.InTheirSeat(d, f, map)) continue;         // the late show tarpon lets the seated watch (round 814)
                     if (PitToyshop.Cracking(f, map)) continue;              // the nutcracker hyena is busy with a nut (round 825)

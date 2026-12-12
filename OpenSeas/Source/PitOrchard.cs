@@ -20,6 +20,11 @@
 //    first time a dive, a message. Eggs kept warm under it hatch SatHatch times as often. It gets up at dawn. Take the
 //    eggs out from under it and it goes for whoever has them (a diver carrying pit eggs within TakenReach, else the
 //    nearest diver within TakenNear of it). ErrorOnce 81237332.
+//  - THE CROSSBILL'S SNIPPING (round 1574). The pruner crossbill, curious, keeps beside a diver by day. A diver with
+//    one within CrossbillReach who stands under an egg tree that has not dropped yet does not have to wait for it: the
+//    crossbill hops up into the tree and goes over it, snipping the dead grey eggs off, and the ripe clutch falls to
+//    them at once, CrossbillExtra eggs more than a tree gives on its own. They have "a crossbill went over the tree
+//    for me" (OS_PitThought_CrossbillSnipped, +2). A brood oviraptor near enough at night still sees the eggs fall.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -210,10 +215,15 @@ namespace OpenSeas
             ThingDef eggs = DefDatabase<ThingDef>.GetNamedSilentFail(PitLandmarks.Eggs);
             if (eggs == null) return;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            List<Pawn> bills = PitLido.Alive(map, Crossbill);
             for (int j = 0; j < ours.Count; j++)
             {
                 Pawn d = ours[j];
-                if (d.Dead || d.Downed || !Rand.Chance(FallChance)) continue;
+                if (d.Dead || d.Downed) continue;
+                Pawn bill = null;                                       // a pruner crossbill with them (round 1574)
+                for (int b = 0; b < bills.Count; b++)
+                    if ((bills[b].Faction == null || bills[b].Faction == Faction.OfPlayer) && !bills[b].InMentalState && bills[b].Position.InHorDistOf(d.Position, CrossbillReach)) { bill = bills[b]; break; }
+                if (bill == null && !Rand.Chance(FallChance)) continue;
                 Thing tree = null;
                 foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(d))
                 {
@@ -225,15 +235,38 @@ namespace OpenSeas
                 if (tree == null) continue;
                 mem.picked.Add(tree.thingIDNumber);
                 Thing clutch = ThingMaker.MakeThing(eggs);
-                clutch.stackCount = Rand.RangeInclusive(2, 5);
+                clutch.stackCount = Rand.RangeInclusive(2, 5) + (bill != null ? CrossbillExtra : 0);
+                int fell = clutch.stackCount;
                 GenPlace.TryPlaceThing(clutch, d.Position, map, ThingPlaceMode.Near);
+                if (bill != null)
+                {
+                    try { Snipped(bill, d, tree, fell, map); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the crossbill's snipping: " + e, 81237641); }
+                }
                 Pawn eel = PitBiomes.NightNow() ? Nearest(map, Eel, d.Position, EelSees) : null;
                 if (eel != null && eel.mindState != null && eel.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true))
                     Messages.Message("A clutch of ripe eggs fell from an egg tree to " + d.LabelShort + ", and a brood oviraptor saw it happen. It is coming for them.", new LookTargets(eel), MessageTypeDefOf.ThreatSmall, false);
-                else if (!mem.toldEggs)
-                    Messages.Message("A clutch of ripe eggs has fallen from an egg tree to " + d.LabelShort + ". Each tree drops its ripe ones once, to whoever stands under it.", new LookTargets(clutch), MessageTypeDefOf.PositiveEvent, false);
+                else if (!mem.toldEggs && bill == null)
+                    Messages.Message("A clutch of ripe eggs has fallen from an egg tree to " + d.LabelShort + ". Each tree drops its ripe ones once, to whoever stands under it.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
                 mem.toldEggs = true;
             }
+        }
+
+        // ---------------------------------------------------------------- the crossbill's snipping (round 1574)
+        public const string Crossbill = "Fish_Pit_PrunerCrab";
+        public const float CrossbillReach = 3f;
+        public const int CrossbillExtra = 2;
+
+        static void Snipped(Pawn bill, Pawn d, Thing tree, int fell, Map map)
+        {
+            MoteMaker.ThrowText(tree.DrawPos, map, "*snip, snip*", 3f);
+            if (bill.jobs != null)
+            {
+                IntVec3 to = CellFinder.RandomClosewalkCellNear(tree.Position, map, 1);
+                if (to.IsValid && to != bill.Position) bill.jobs.StartJob(JobMaker.MakeJob(JobDefOf.GotoWander, to), JobCondition.InterruptOptional);
+            }
+            PitThoughts.Give(d, "OS_PitThought_CrossbillSnipped");
+            Messages.Message("The pruner crossbill keeping by " + d.LabelShort + " hopped up into the egg tree over their head and went along every branch of it, snip, snip, with its crossed bill, and the dead grey eggs dropped off into the silt; and then the ripe clutch came down to " + d.LabelShort + " all at once, " + fell + " eggs, more than a tree gives on its own.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Pawn Nearest(Map map, string defName, IntVec3 to, float within)
